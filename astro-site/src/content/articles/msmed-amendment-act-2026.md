@@ -7,8 +7,8 @@ excerpt: "The 2026 amendment is being implemented in phases. Distinguish the pro
 category: "Legal Update"
 tags: ["MSME", "MSMED Amendment Act 2026", "MSEFC", "TReDS", "Section 18", "Section 19", "Gazette", "Commencement"]
 author: "Chambers of AK"
-published: "2026-11-28T00:00:00+05:30"
-modified: "2026-11-28T00:00:00+05:30"
+published: "2026-11-29T00:00:00+05:30"
+modified: "2026-11-29T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msmed-amendment-act-2026.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msmed-amendment-act-2026-640.jpg"
 imageAlt: "Watercolour illustration of the MSMED Amendment Act, legal books, scales and a phased commencement calendar"
@@ -21,7 +21,7 @@ The Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 (Act N
 
 The important distinction is between enactment, commencement and practical implementation. A provision may be enacted but not commenced; a commenced provision may still require rules, notifications or administrative arrangements for its operation.
 
-This article is reviewed as of 28 November 2026 against the Gazette text and the commencement notification. No subsequent notification commencing Amendment Act sections 8–10 has been verified in the sources reviewed. This is not a certification that no further notification exists. Check the latest Gazette before taking procedural action.
+This article is reviewed as of 29 November 2026 against the Gazette text and the commencement notification. No subsequent notification commencing Amendment Act sections 8–10 has been verified in the sources reviewed. This is not a certification that no further notification exists. Check the latest Gazette before taking procedural action.
 
 ## Commencement matrix
 
@@ -73,7 +73,7 @@ Amendment Act section 8 amends Section 18 as substituted by Section 62 read with
 - Territorial jurisdiction linked to the supplier's official address under Section 8 registration, with the buyer located anywhere in India.
 - An enabling provision for a notified online dispute-resolution mechanism and prescribed procedures, including electronic pleadings, evidence and audio-video proceedings.
 
-These are enacted changes, not deadlines demonstrated to be operative on the review date. S.O. 5575(E) does not commence Amendment Act section 8. In addition, the 9 October 2023 commencement notification S.O. 4384(E) under the Mediation Act did not include Section 62. The operation of the underlying substitution requires independent examination of later notifications. A further search on 28 November 2026 did not establish commencement of Section 62; the absence of a verified later instrument is not proof that none exists.
+These are enacted changes, not deadlines demonstrated to be operative on the review date. S.O. 5575(E) does not commence Amendment Act section 8. In addition, the 9 October 2023 commencement notification S.O. 4384(E) under the Mediation Act did not include Section 62. The operation of the underlying substitution requires independent examination of later notifications. A further search on 29 November 2026 did not establish commencement of Section 62; the absence of a verified later instrument is not proof that none exists.
 
 The existing Council process should not be described as universally replaced merely because the amended language appears in a Gazette or State rules. Identify the law applicable to the date and stage of the particular reference. The actual MSME ODR filing portal is a separate administrative development: its use is not proof that every proposed amendment to Section 18 is in force. See our [MSME ODR portal guide](/updates/msme-odr-portal-filing-procedure.html) and [Council proceedings guide](/updates/msme-facilitation-council-process.html).
 
