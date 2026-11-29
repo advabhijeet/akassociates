@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '8223a6c75fd59b49c60802b4928f1c2c6aa3e5d4'
+          ref: '7c97ca6200858c693320fc37756609285b8d0e42'
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -51,7 +51,7 @@ jobs:
           const slug='msmed-amendment-act-2026';
           const path='updates/'+slug+'.html',url=origin+'/'+path;
           assert.equal(before.release,'dcd48222df09dc1dffce1d9beb4eba49785328ae');
-          assert.equal(after.release,'8223a6c75fd59b49c60802b4928f1c2c6aa3e5d4');
+          assert.equal(after.release,'7c97ca6200858c693320fc37756609285b8d0e42');
           assert.equal(Object.keys(before.urls).length,89);
           assert.equal(Object.keys(after.urls).length,90);
           assert.deepEqual(Object.keys(after.urls).filter(u=>!before.urls[u]),[url]);
