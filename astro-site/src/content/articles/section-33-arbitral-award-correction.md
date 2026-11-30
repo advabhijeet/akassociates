@@ -44,7 +44,7 @@ For example, suppose the tribunal expressly allows three independent sums of Rs.
 
 Compare that situation with a tribunal which deliberately allows Rs. 8 lakh after rejecting part of a claim. Asking it to award Rs. 9 lakh because its assessment of the evidence was wrong is not the same kind of correction.
 
-In Gyan Prakash Arya v. Titan Industries Ltd., (2023) 1 SCC 153 (22 November 2021), paragraphs 11–13, the Supreme Court restored the original award after an impermissible change to the valuation used in an alternative monetary relief. The original valuation reflected the adjudicated claim; it was not a mere calculation mistake. The decision illustrates why an application labelled as a correction cannot serve as an appeal on the merits.
+In Gyan Prakash Arya v. Titan Company Limited (originally Titan Industries Ltd.; cause title corrected on 18 February 2022), (2023) 1 SCC 153 (22 November 2021), paragraphs 11–13, the Supreme Court restored the original award after an impermissible change to the valuation used in an alternative monetary relief. The original valuation reflected the adjudicated claim; it was not a mere calculation mistake. The decision illustrates why an application labelled as a correction cannot serve as an appeal on the merits.
 
 An error affecting interest may likewise be computational if it involves applying an already determined rate or period incorrectly. Seeking a different rate or substantive entitlement to interest calls for a different analysis. The amount involved does not determine the nature of the error.
 
@@ -87,7 +87,7 @@ The following authorities are especially relevant:
 
 In 2025 INSC 1021, decided on 19 August 2025, the Supreme Court addressed whether a dismissal of a correction request prevented computation of limitation from its disposal. Paragraph 35 identifies timely filing and notice to the opposing party as material requirements. The outcome of the request is not the test. The Court distinguished the earlier Damani Construction decision, which involved belated correspondence seeking review and other directions.
 
-The Court also distinguished the disposal date from the subsequent receipt of the correction decision. For safe limitation planning, record both dates and use the earlier applicable statutory starting point rather than assuming that delivery of the correction order necessarily restarts time.
+Paragraph 35(iii) expressly identifies disposal, rather than later delivery of a corrected award or correction decision, as the relevant starting point in this situation. Record both dates, but do not postpone the challenge deadline merely because the signed correction order was communicated later.
 
 ### National Highway Authority of India v. T. Younis (2026)
 
@@ -99,13 +99,15 @@ The distinction between substantive maintainability of the requested correction 
 
 ### Earlier authority and the need for a formal request
 
+In Ved Prakash Mithal and Sons v. Union of India, 2018 SCC OnLine SC 3181 (8 August 2018), the Supreme Court distinguished disposal of a Section 33 application from the outcome of that application. Geojit develops this distinction and states the procedural conditions expressly.
+
 State of Arunachal Pradesh v. Damani Construction Co., (2007) 10 SCC 742, paragraphs 8–9, concerned belated correspondence that sought review and payment-related clarification. Such correspondence did not create a fresh challenge period. Read this authority in light of Geojit and T. Younis, rather than applying a general rule that any unsuccessful Section 33 application is irrelevant to limitation.
 
 ## Can a second Section 33 application restart limitation?
 
 A second application requires particular care. The date of the final order in a series of proceedings cannot automatically be used as the Section 34 starting point.
 
-In M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover, FAO (COMM) 140/2024, decided on 25 July 2024, the Delhi High Court considered two applications disposed of together on 24 April 2023. The court took the common disposal date into account. This is materially different from a situation in which the tribunal has already disposed of the first request and a party subsequently files a new application against the award or the correction decision.
+In M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover, FAO (COMM) 140/2024, decided on 25 July 2024, the Delhi High Court considered two applications disposed of together on 24 April 2023. The court took the common disposal date into account. The first request was filed on 19 September 2022 and the second on 21 October 2022, while the first remained pending. The Supreme Court dismissed SLP(C) No. 20348/2024 on 12 November 2024 by a brief order declining interference; that dismissal does not independently establish a general rule for successive applications. This is materially different from a situation in which the tribunal has already disposed of the first request and a party subsequently files a new application against the award or the correction decision.
 
 Separate these scenarios:
 
@@ -114,13 +116,15 @@ Separate these scenarios:
 - A second request reiterating a previously rejected correction or asking for review: do not assume it is a valid fresh invocation of the limited jurisdiction.
 - A request lodged after the applicable filing period: do not assume it cures expired Section 34 limitation.
 
+The statutory filing period is ordinarily strict. In Mintellectuals LLP v. Lava International Ltd., 2026:DHC:1873 (24 February 2026), paragraphs 35–40, the Delhi High Court reviewed earlier decisions against condonation of delayed Section 33 requests as well as an authority recognising exceptional circumstances involving an error attributable to the tribunal. In that Section 9 proceeding it expressly left the disputed applicability of those authorities undecided. The decision should not be cited as a blanket exception or a conclusive ruling on the pending correction request.
+
 The authorities discussed here do not establish a universal rule that every later request creates a fresh limitation period for every part of the award. Calculate the earlier plausible deadline and prepare the challenge in advance. Where successive orders exist, obtain a case-specific opinion on the precise instrument to challenge, the statutory starting point and whether any earlier challenge period has already expired.
 
 ## Section 33 is different from Section 34(4)
 
 Under Section 34(4), the court may, on a party's request and where appropriate, adjourn a pending setting-aside proceeding to allow the tribunal an opportunity to eliminate a ground for setting aside. That is a court-supervised procedure, not an unrestricted continuation of Section 33 jurisdiction.
 
-The Constitution Bench decision in Gayatri Balasamy v. ISG Novasoft Technologies Ltd., 2025 INSC 605, addresses limited judicial modification powers under Sections 34 and 37. Those powers must be distinguished from the tribunal's own statutory correction power and from a general merits appeal. Refer to our [Section 34 award challenge guide](/updates/section-34-arbitration-award-challenge.html) for the separate judicial remedy.
+The majority in the Constitution Bench decision in Gayatri Balasamy v. ISG Novasoft Technologies Ltd., 2025 INSC 605, paragraphs 64–65 and 85, addresses curable defects under Section 34(4) and limited judicial modification powers, including severance and apparent clerical or computational errors, under Sections 34 and 37. Those powers must be distinguished from the tribunal's own statutory correction power and from a general merits appeal. Refer to our [Section 34 award challenge guide](/updates/section-34-arbitration-award-challenge.html) for the separate judicial remedy.
 
 Filing a correction request is not an automatic stay of enforcement. Review Sections 35 and 36, the applicable challenge period, any existing stay and the procedural position of the award. Do not assume the Section 33 process replaces an application for stay where one is necessary.
 
@@ -164,12 +168,14 @@ Section 33(4) concerns claims already presented in the arbitral proceedings but 
 
 ## Statutory and judicial authorities
 
-- [Arbitration and Conciliation Act, 1996 — India Code](https://www.indiacode.nic.in/bitstream/123456789/1978/1/A1996-26.pdf), Sections 31–36.
+- [Arbitration and Conciliation Act, 1996 — India Code](https://www.indiacode.nic.in/bitstream/123456789/21922/1/the_arbitration_and_conciliation_act%2C_1996_act_no._26_of_1996.pdf), Sections 31–36.
 - [State of Arunachal Pradesh v. Damani Construction Co.](https://indiankanoon.org/doc/1684857/), (2007) 10 SCC 742, paragraphs 8–9.
-- [Gyan Prakash Arya v. Titan Industries Ltd.](https://indiankanoon.org/doc/71103553/), (2023) 1 SCC 153, paragraphs 11–13.
-- [M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover](https://indiankanoon.org/doc/140964017/), Delhi High Court, 25 July 2024, paragraphs 14–23.
+- [Gyan Prakash Arya v. Titan Company Limited](https://indiankanoon.org/doc/71103553/), (2023) 1 SCC 153, paragraphs 11–13; [cause-title correction dated 18 February 2022](https://indiankanoon.org/doc/180085192/).
+- [Ved Prakash Mithal and Sons v. Union of India](https://api.sci.gov.in/supremecourt/2017/23026/23026_2017_Order_08-Aug-2018.pdf), 2018 SCC OnLine SC 3181.
+- [M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover](https://indiankanoon.org/doc/140964017/), Delhi High Court, 25 July 2024, paragraphs 4.1, 14–23; [subsequent SLP dismissal](https://indiankanoon.org/doc/39035133/), 12 November 2024.
 - [Gayatri Balasamy v. ISG Novasoft Technologies Ltd.](https://api.sci.gov.in/supremecourt/2021/20788/20788_2021_1_1501_61506_Judgement_30-Apr-2025.pdf), Constitution Bench, 30 April 2025.
 - [Geojit Financial Services Ltd. v. Sandeep Gurav](https://api.sci.gov.in/supremecourt/2021/13430/13430_2021_6_17_63523_FinalOrder_19-Aug-2025.pdf), 2025 INSC 1021, paragraphs 25–35.
+- [Mintellectuals LLP v. Lava International Ltd.](https://delhihighcourt.nic.in/app/showFileJudgment/SMP24022026OMPICOMM152026_201128.pdf), 2026:DHC:1873, paragraphs 35–40 (Section 9 proceeding; disputed correction issue left open).
 - [National Highway Authority of India v. T. Younis](https://indiankanoon.org/doc/28425722/), 2026 INSC 616, paragraphs 13–20.
 
 This guide is general legal information. The appropriate remedy and limitation period depend on the arbitration agreement, signed award, arbitral record and applicable law.
