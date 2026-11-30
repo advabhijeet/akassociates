@@ -1,0 +1,61 @@
+name: SEO MSME contextual link exact candidate validation
+on:
+  push:
+    branches: [seo/msme-contextual-validation-20261130]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '2ec212dd6b1d0acf56bc9be6395909898eb11ef0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/verify-legacy-inventory.mjs
+      - run: node tools/validate-article-encoding.js
+        working-directory: .
+      - run: node tools/validate-insights-registry.js --strict
+        working-directory: .
+      - run: npm run build:production
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - name: Verify contextual links and target inclusion in generated production pages
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const root='dist-production/';
+          const origin='https://chambersofak.in';
+          const manifest=JSON.parse(readFileSync(root+'release-manifest.json','utf8'));
+          assert.equal(manifest.release,'2ec212dd6b1d0acf56bc9be6395909898eb11ef0');
+          assert.equal(Object.keys(manifest.urls).length,92);
+          const odr='msme-odr-portal-filing-procedure.html',reg='msme-registration-after-contract-supply.html';
+          for(const [source,targets] of [['msme-samadhaan-filing-checklist.html',[odr,reg]],['delhi-msefc-filing-procedure-msme-delayed-payment.html',[odr,reg]],['msme-45-days-payment-rule.html',[reg]]]){
+            const html=readFileSync(root+'updates/'+source,'utf8');
+            for(const target of targets){
+              const urls=[...html.matchAll(/href="([^"]+)"/g)].map(m=>new URL(m[1],origin+'/updates/'+source).href);
+              assert.ok(urls.includes(origin+'/updates/'+target),source+' missing '+target);
+              assert.ok(manifest.urls[origin+'/updates/'+target]);
+            }
+          }
+          console.log('Five contextual links verified across three established articles.');
+          NODE
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-contextual-link-browser-report
+          path: astro-site/qa-output/
+      - run: node scripts/test-publishing.mjs
