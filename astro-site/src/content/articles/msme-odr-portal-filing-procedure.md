@@ -46,7 +46,7 @@ See the [Udyam registration guide](/updates/msme-registration-benefits-eligibili
 
 ## Step 2: build an invoice-wise claim before opening the portal
 
-A useful claim schedule separates amounts from dates. Start with the contract or work order, then reconcile delivery records, invoice values, deductions, credit notes, receipts and the balance still claimed.
+A useful claim schedule separates amounts from dates. Start with the contract or work order, then reconcile delivery records, invoice values, deductions, credit notes, receipts and the balance still claimed. See the [guide to interest-only MSEFC references](/updates/msme-interest-only-claim-after-principal-payment.html) where principal has already been paid.
 
 | Field to prepare | Supporting record |
 | --- | --- |
