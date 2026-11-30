@@ -11,7 +11,7 @@ published: "2026-11-30T00:00:00+05:30"
 modified: "2026-11-30T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-interest-only-claim-after-principal-payment.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-interest-only-claim-after-principal-payment-640.jpg"
-imageAlt: "Proposed editorial illustration of settled invoices, a payment receipt and an outstanding interest calculation"
+imageAlt: "MSME Interest-Only Claims After Principal Payment, with a watercolour illustration of a paid invoice, ledger, coins, scales of justice and law books"
 draft: true
 ---
 
