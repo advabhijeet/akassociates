@@ -103,11 +103,17 @@ In Ved Prakash Mithal and Sons v. Union of India, 2018 SCC OnLine SC 3181 (8 Aug
 
 State of Arunachal Pradesh v. Damani Construction Co., (2007) 10 SCC 742, paragraphs 8–9, concerned belated correspondence that sought review and payment-related clarification. Such correspondence did not create a fresh challenge period. Read this authority in light of Geojit and T. Younis, rather than applying a general rule that any unsuccessful Section 33 application is irrelevant to limitation.
 
+## What if the tribunal corrects the award on its own initiative?
+
+A tribunal-initiated correction under Section 33(3) must be distinguished from disposal of a party's request. In USS Alliance v. State of U.P., 2023 SCC OnLine SC 778 (6 January 2023), the Supreme Court treated receipt of the corrected award following a suo motu correction as the relevant starting point and explained that the corrected award is the instrument to challenge. This does not mean that receipt of an order disposing of a party's request starts time afresh. Preserve the original and corrected instruments, their delivery records and the basis of the correction.
+
 ## Can a second Section 33 application restart limitation?
 
 A second application requires particular care. The date of the final order in a series of proceedings cannot automatically be used as the Section 34 starting point.
 
 In M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover, FAO (COMM) 140/2024, decided on 25 July 2024, the Delhi High Court considered two applications disposed of together on 24 April 2023. The court took the common disposal date into account. The first request was filed on 19 September 2022 and the second on 21 October 2022, while the first remained pending. The Supreme Court dismissed SLP(C) No. 20348/2024 on 12 November 2024 by a brief order declining interference; that dismissal does not independently establish a general rule for successive applications. This is materially different from a situation in which the tribunal has already disposed of the first request and a party subsequently files a new application against the award or the correction decision.
+
+In Ministry of Youth Affairs and Sports v. Ernst and Young Pvt. Ltd., Delhi High Court, 23 August 2023, paragraph 37, a later email stating that the tribunal had become functus officio did not alter the earlier disposal date. In Tefcil Breweries Ltd. v. Alfa Laval India Pvt. Ltd., Delhi High Court, 8 October 2025, paragraphs 51–61, the court rejected an attempt to extend limitation by relying on a subsequent rectification of a figure in an additional award. The minor correction merged into the additional award and no separate order was made. These cases illustrate why the date of the last email or correction cannot alone determine limitation.
 
 Separate these scenarios:
 
@@ -118,7 +124,7 @@ Separate these scenarios:
 
 The statutory filing period is ordinarily strict. In Mintellectuals LLP v. Lava International Ltd., 2026:DHC:1873 (24 February 2026), paragraphs 35–40, the Delhi High Court reviewed earlier decisions against condonation of delayed Section 33 requests as well as an authority recognising exceptional circumstances involving an error attributable to the tribunal. In that Section 9 proceeding it expressly left the disputed applicability of those authorities undecided. The decision should not be cited as a blanket exception or a conclusive ruling on the pending correction request.
 
-The authorities discussed here do not establish a universal rule that every later request creates a fresh limitation period for every part of the award. Calculate the earlier plausible deadline and prepare the challenge in advance. Where successive orders exist, obtain a case-specific opinion on the precise instrument to challenge, the statutory starting point and whether any earlier challenge period has already expired.
+The authorities discussed here do not establish a universal rule that every later request creates a fresh limitation period for every part of the award. Calculate the earlier plausible deadline and prepare the challenge in advance. T. Younis (paragraphs 14 and 17) explains that parties need not file a protective Section 34 challenge merely because a properly instituted Section 33 proceeding remains pending; the caution here concerns uncertain or successive invocations, not a requirement to file during every pending proceeding. Where successive orders exist, obtain a case-specific opinion on the precise instrument to challenge, the statutory starting point and whether any earlier challenge period has already expired.
 
 ## Section 33 is different from Section 34(4)
 
@@ -170,12 +176,15 @@ Section 33(4) concerns claims already presented in the arbitral proceedings but 
 
 - [Arbitration and Conciliation Act, 1996 — India Code](https://www.indiacode.nic.in/bitstream/123456789/21922/1/the_arbitration_and_conciliation_act%2C_1996_act_no._26_of_1996.pdf), Sections 31–36.
 - [State of Arunachal Pradesh v. Damani Construction Co.](https://indiankanoon.org/doc/1684857/), (2007) 10 SCC 742, paragraphs 8–9.
-- [Gyan Prakash Arya v. Titan Company Limited](https://indiankanoon.org/doc/71103553/), (2023) 1 SCC 153, paragraphs 11–13; [cause-title correction dated 18 February 2022](https://indiankanoon.org/doc/180085192/).
+- [Gyan Prakash Arya v. Titan Company Limited](https://indiankanoon.org/doc/158221008/), (2023) 1 SCC 153, paragraphs 11–13; [cause-title correction dated 18 February 2022](https://indiankanoon.org/doc/180085192/).
 - [Ved Prakash Mithal and Sons v. Union of India](https://api.sci.gov.in/supremecourt/2017/23026/23026_2017_Order_08-Aug-2018.pdf), 2018 SCC OnLine SC 3181.
 - [M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover](https://indiankanoon.org/doc/140964017/), Delhi High Court, 25 July 2024, paragraphs 4.1, 14–23; [subsequent SLP dismissal](https://indiankanoon.org/doc/39035133/), 12 November 2024.
 - [Gayatri Balasamy v. ISG Novasoft Technologies Ltd.](https://api.sci.gov.in/supremecourt/2021/20788/20788_2021_1_1501_61506_Judgement_30-Apr-2025.pdf), Constitution Bench, 30 April 2025.
 - [Geojit Financial Services Ltd. v. Sandeep Gurav](https://api.sci.gov.in/supremecourt/2021/13430/13430_2021_6_17_63523_FinalOrder_19-Aug-2025.pdf), 2025 INSC 1021, paragraphs 25–35.
 - [Mintellectuals LLP v. Lava International Ltd.](https://delhihighcourt.nic.in/app/showFileJudgment/SMP24022026OMPICOMM152026_201128.pdf), 2026:DHC:1873, paragraphs 35–40 (Section 9 proceeding; disputed correction issue left open).
+- [USS Alliance v. State of U.P.](https://indiankanoon.org/doc/187246479/), 2023 SCC OnLine SC 778, order dated 6 January 2023.
+- [Ministry of Youth Affairs and Sports v. Ernst and Young](https://indiankanoon.org/doc/91846818/), Delhi High Court, 23 August 2023, paragraph 37.
+- [Tefcil Breweries Ltd. v. Alfa Laval India Pvt. Ltd.](https://indiankanoon.org/doc/176524889/), Delhi High Court, 8 October 2025, paragraphs 51–61.
 - [National Highway Authority of India v. T. Younis](https://indiankanoon.org/doc/28425722/), 2026 INSC 616, paragraphs 13–20.
 
 This guide is general legal information. The appropriate remedy and limitation period depend on the arbitration agreement, signed award, arbitral record and applicable law.
