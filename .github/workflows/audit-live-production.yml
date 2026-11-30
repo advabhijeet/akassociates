@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'ebc1d7d1d74736f423f2d5e921427f229018f957'
+      AK_EXPECTED_RELEASE: 'fe4534081d2e809288873fbb966c6856bf85c888'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +29,8 @@ jobs:
           npm run build:production
       - name: Diagnose live asset consistency (GET only)
         run: |
-          git -C release-source fetch --no-tags origin 438273065e872098637e224feaa1c534dbac8dbe
-          git -C release-source worktree add --detach /tmp/ak-old 438273065e872098637e224feaa1c534dbac8dbe
+          git -C release-source fetch --no-tags origin ebc1d7d1d74736f423f2d5e921427f229018f957
+          git -C release-source worktree add --detach /tmp/ak-old ebc1d7d1d74736f423f2d5e921427f229018f957
           (cd /tmp/ak-old/astro-site && npm ci --no-audit --no-fund && npm run build:production)
           node --input-type=module - <<'NODE'
           import {readFileSync,writeFileSync} from 'node:fs';
