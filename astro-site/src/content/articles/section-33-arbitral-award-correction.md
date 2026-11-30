@@ -12,7 +12,7 @@ modified: "2026-11-30T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-section-33-arbitral-award-correction.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-33-arbitral-award-correction-640.jpg"
 imageAlt: "Watercolour illustration of Section 33 with a marked arbitral award, calculator, legal books and scales of justice"
-draft: true
+draft: false
 ---
 
 ## What can a party do after receiving an arbitral award?
@@ -99,7 +99,7 @@ The distinction between substantive maintainability of the requested correction 
 
 ### Earlier authority and the need for a formal request
 
-In Ved Prakash Mithal and Sons v. Union of India, 2018 SCC OnLine SC 3181 (8 August 2018), the Supreme Court distinguished disposal of a Section 33 application from the outcome of that application. Geojit develops this distinction and states the procedural conditions expressly.
+In Ved Prakash Mithal and Sons v. Union of India, 2018 SCC OnLine SC 3181 (8 August 2018), the Supreme Court distinguished disposal of a Section 33 application from its outcome. Both correction requests were dismissed together; this is direct Supreme Court authority on that factual situation. Geojit develops this distinction and states the procedural conditions expressly.
 
 State of Arunachal Pradesh v. Damani Construction Co., (2007) 10 SCC 742, paragraphs 8–9, concerned belated correspondence that sought review and payment-related clarification. Such correspondence did not create a fresh challenge period. Read this authority in light of Geojit and T. Younis, rather than applying a general rule that any unsuccessful Section 33 application is irrelevant to limitation.
 
@@ -113,7 +113,7 @@ A second application requires particular care. The date of the final order in a 
 
 In M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover, FAO (COMM) 140/2024, decided on 25 July 2024, the Delhi High Court considered two applications disposed of together on 24 April 2023. The court took the common disposal date into account. The first request was filed on 19 September 2022 and the second on 21 October 2022, while the first remained pending. The Supreme Court dismissed SLP(C) No. 20348/2024 on 12 November 2024 by a brief order declining interference; that dismissal does not independently establish a general rule for successive applications. This is materially different from a situation in which the tribunal has already disposed of the first request and a party subsequently files a new application against the award or the correction decision.
 
-In Ministry of Youth Affairs and Sports v. Ernst and Young Pvt. Ltd., Delhi High Court, 23 August 2023, paragraph 37, a later email stating that the tribunal had become functus officio did not alter the earlier disposal date. In Tefcil Breweries Ltd. v. Alfa Laval India Pvt. Ltd., Delhi High Court, 8 October 2025, paragraphs 51–61, the court rejected an attempt to extend limitation by relying on a subsequent rectification of a figure in an additional award. The minor correction merged into the additional award and no separate order was made. These cases illustrate why the date of the last email or correction cannot alone determine limitation.
+In Ministry of Youth Affairs and Sports v. Ernst and Young Pvt. Ltd., Delhi High Court, 23 August 2023, paragraph 37, a later email stating that the tribunal had become functus officio did not alter the earlier disposal date. In Tefcil Breweries Ltd. v. Alfa Laval India Pvt. Ltd., Delhi High Court, 8 October 2025, paragraphs 51–61, the court rejected an attempt to extend limitation by relying on a subsequent rectification of a figure in an additional award. The minor correction merged into the additional award and no separate order was made. The subsequent special leave petition was dismissed on 24 July 2026 (indexed order text); that dismissal does not itself establish a new ratio. These cases illustrate why the date of the last email or correction cannot alone determine limitation.
 
 Separate these scenarios:
 
@@ -174,17 +174,17 @@ Section 33(4) concerns claims already presented in the arbitral proceedings but 
 
 ## Statutory and judicial authorities
 
-- [Arbitration and Conciliation Act, 1996 — India Code](https://www.indiacode.nic.in/bitstream/123456789/21922/1/the_arbitration_and_conciliation_act%2C_1996_act_no._26_of_1996.pdf), Sections 31–36.
+- [Arbitration and Conciliation Act, 1996 — India Code](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile), Sections 31–36.
 - [State of Arunachal Pradesh v. Damani Construction Co.](https://indiankanoon.org/doc/1684857/), (2007) 10 SCC 742, paragraphs 8–9.
 - [Gyan Prakash Arya v. Titan Company Limited](https://indiankanoon.org/doc/158221008/), (2023) 1 SCC 153, paragraphs 11–13; [cause-title correction dated 18 February 2022](https://indiankanoon.org/doc/180085192/).
 - [Ved Prakash Mithal and Sons v. Union of India](https://api.sci.gov.in/supremecourt/2017/23026/23026_2017_Order_08-Aug-2018.pdf), 2018 SCC OnLine SC 3181.
-- [M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover](https://indiankanoon.org/doc/140964017/), Delhi High Court, 25 July 2024, paragraphs 4.1, 14–23; [subsequent SLP dismissal](https://indiankanoon.org/doc/39035133/), 12 November 2024.
+- [M.S. Paramount Premier Pvt. Ltd. v. Neeraj Grover](https://indiankanoon.org/doc/140964017/), Delhi High Court, 25 July 2024, paragraphs 4.1, 14–23; [subsequent SLP dismissal](https://www.casemine.com/judgement/in/67353820c1d5a07b0e7a8501), 12 November 2024.
 - [Gayatri Balasamy v. ISG Novasoft Technologies Ltd.](https://api.sci.gov.in/supremecourt/2021/20788/20788_2021_1_1501_61506_Judgement_30-Apr-2025.pdf), Constitution Bench, 30 April 2025.
 - [Geojit Financial Services Ltd. v. Sandeep Gurav](https://api.sci.gov.in/supremecourt/2021/13430/13430_2021_6_17_63523_FinalOrder_19-Aug-2025.pdf), 2025 INSC 1021, paragraphs 25–35.
 - [Mintellectuals LLP v. Lava International Ltd.](https://delhihighcourt.nic.in/app/showFileJudgment/SMP24022026OMPICOMM152026_201128.pdf), 2026:DHC:1873, paragraphs 35–40 (Section 9 proceeding; disputed correction issue left open).
 - [USS Alliance v. State of U.P.](https://indiankanoon.org/doc/187246479/), 2023 SCC OnLine SC 778, order dated 6 January 2023.
 - [Ministry of Youth Affairs and Sports v. Ernst and Young](https://indiankanoon.org/doc/91846818/), Delhi High Court, 23 August 2023, paragraph 37.
-- [Tefcil Breweries Ltd. v. Alfa Laval India Pvt. Ltd.](https://indiankanoon.org/doc/176524889/), Delhi High Court, 8 October 2025, paragraphs 51–61.
+- [Tefcil Breweries Ltd. v. Alfa Laval India Pvt. Ltd.](https://indiankanoon.org/doc/176524889/), Delhi High Court, 8 October 2025, paragraphs 51–61; [SLP dismissal dated 24 July 2026](https://indiankanoon.org/doc/195342178/) (indexed text).
 - [National Highway Authority of India v. T. Younis](https://indiankanoon.org/doc/28425722/), 2026 INSC 616, paragraphs 13–20.
 
 This guide is general legal information. The appropriate remedy and limitation period depend on the arbitration agreement, signed award, arbitral record and applicable law.
