@@ -1,0 +1,77 @@
+name: SEO MSME search snippet exact candidate validation
+on:
+  push:
+    branches: [seo/msme-snippet-validation-20261130]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '37c937bd13e739c9a7e96db575c3bc537264bed2'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/verify-legacy-inventory.mjs
+      - run: node tools/validate-article-encoding.js
+        working-directory: .
+      - run: node tools/validate-insights-registry.js --strict
+        working-directory: .
+      - run: npm run build:production
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify generated snippets and FAQ parity
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const root='dist-production/';
+          const manifest=JSON.parse(readFileSync(root+'release-manifest.json','utf8'));
+          assert.equal(manifest.release,'37c937bd13e739c9a7e96db575c3bc537264bed2');
+          assert.equal(Object.keys(manifest.urls).length,92);
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage({javaScriptEnabled:false});
+            for(const [slug,title,faq] of [
+              ['msme-45-days-payment-rule','Section 15 MSMED Act: MSME Payment Due Date | Chambers of AK',false],
+              ['msme-samadhaan-filing-checklist','MSME Samadhaan Checklist: Legacy Claims & ODR | Chambers of AK',true],
+              ['delhi-msefc-filing-procedure-msme-delayed-payment','Delhi MSEFC Filing Procedure: MSME ODR & Claims | Chambers of AK',true]
+            ]){
+              const html=readFileSync(root+'updates/'+slug+'.html','utf8');
+              await page.route('**/*',route=>route.abort());
+              await page.setContent(html,{waitUntil:'domcontentloaded'});
+              const info=await page.evaluate(()=>{
+                const meta=n=>document.querySelector('meta[name="'+n+'"],meta[property="'+n+'"]')?.content;
+                const schema=[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent));
+                const norm=s=>s.replace(/\s+/g,' ').trim();
+                const pairs=[...document.querySelectorAll('.faq-list h3')].map(h=>[norm(h.textContent),norm(h.nextElementSibling?.textContent||'')]);
+                return {title:document.title,description:meta('description'),ogTitle:meta('og:title'),twitterTitle:meta('twitter:title'),ogDesc:meta('og:description'),twitterDesc:meta('twitter:description'),canonical:document.querySelector('link[rel=canonical]')?.href,blog:schema.find(x=>x['@type']==='BlogPosting'),faq:schema.find(x=>x['@type']==='FAQPage'),pairs};
+              });
+              assert.equal(info.title,title);
+              assert.equal(info.ogTitle,title);assert.equal(info.twitterTitle,title);
+              assert.equal(info.description,info.blog.description);assert.equal(info.ogDesc,info.description);assert.equal(info.twitterDesc,info.description);
+              assert.equal(info.canonical,'https://chambersofak.in/updates/'+slug+'.html');
+              if(faq){assert.ok(info.faq.mainEntity.length>=5);for(const item of info.faq.mainEntity)assert.ok(info.pairs.some(([q,a])=>q===item.name&&a===item.acceptedAnswer.text),'FAQ mismatch: '+item.name);}
+              console.log('Verified '+slug+'; matching FAQ entries: '+(info.faq?.mainEntity?.length||0));
+            }
+          }finally{await browser.close();}
+          NODE
+      - run: node scripts/test-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-msme-snippet-browser-report
+          path: astro-site/qa-output/
+      - run: node scripts/test-publishing.mjs
