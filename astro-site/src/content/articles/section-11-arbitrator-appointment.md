@@ -9,9 +9,9 @@ tags: ["Arbitration", "Section 11", "Appointment of Arbitrators", "Section 21", 
 author: "Chambers of AK"
 published: "2026-11-30T00:00:00+05:30"
 modified: "2026-11-30T00:00:00+05:30"
-thumbnail: "assets/img/citadel/citadel-thumb-arbitration-clause-checklist-batch6-v2.jpg"
-cardThumbnail: "assets/img/citadel/cards/citadel-thumb-arbitration-clause-checklist-batch6-v2-640.jpg"
-imageAlt: "Editorial illustration of an arbitration agreement and legal records"
+thumbnail: "assets/img/citadel/citadel-thumb-section-11-arbitrator-appointment.jpg"
+cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-11-arbitrator-appointment-640.jpg"
+imageAlt: "Watercolour illustration of Section 11 arbitrator appointment with arbitration agreement, law books, scales and gavel"
 draft: true
 ---
 
