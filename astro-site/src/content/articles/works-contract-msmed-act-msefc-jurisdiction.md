@@ -58,7 +58,7 @@ A supplier should establish both its eligibility and the statutory character of 
 
 Section 11 concerns procurement policies. The Public Procurement Policy for Micro and Small Enterprises Order, 2012 and tender-specific conditions address procurement advantages. Chapter V instead concerns the liability and recovery of delayed payments.
 
-In *Shree Gee Enterprises v. Union of India*, W.P.(C) 5243/2014, decided on 2 November 2015, the Delhi High Court addressed the application of the 2012 procurement policy to a works tender. In *Sterling and Wilson Pvt. Ltd. v. Union of India*, decided on 25 July 2017, the Bombay High Court considered procurement preference in a composite tender. These decisions are relevant to the restrictive reasoning, but their procurement context must be identified before relying on them in a Section 18 dispute.
+In *Shree Gee Enterprises v. Union of India*, W.P.(C) 7201/2015, decided on 2 November 2015, the Delhi High Court addressed the application of the 2012 procurement policy to a works tender. In *Sterling and Wilson Pvt. Ltd. v. Union of India*, decided on 25 July 2017, the Bombay High Court considered procurement preference in a composite tender. These decisions are relevant to the restrictive reasoning, but their procurement context must be identified before relying on them in a Section 18 dispute.
 
 A tender's exemption from earnest money deposit, purchase preference or other MSME concession does not necessarily determine the Council's jurisdiction over subsequent contractual dues. Nor does denial of a procurement concession necessarily decide the delayed-payment question.
 
