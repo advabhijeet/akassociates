@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'fe4534081d2e809288873fbb966c6856bf85c888'
+      AK_EXPECTED_RELEASE: '60cbd0c798f41fc6fc38cfd0179686db8a470dc2'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -27,10 +27,20 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build:production
+      - name: Verify production release marker before independent audit (GET only)
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl --fail --silent --show-error --max-time 15 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json -o live-release-manifest.json && node -e "const m=require('./live-release-manifest.json'); require('node:assert/strict').equal(m.release,process.env.AK_EXPECTED_RELEASE); console.log('Live release confirmed:',m.release)"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Expected production release is not yet visible; do not certify deployment.'
+          exit 1
       - name: Diagnose live asset consistency (GET only)
         run: |
-          git -C release-source fetch --no-tags origin ebc1d7d1d74736f423f2d5e921427f229018f957
-          git -C release-source worktree add --detach /tmp/ak-old ebc1d7d1d74736f423f2d5e921427f229018f957
+          git -C release-source fetch --no-tags origin fe4534081d2e809288873fbb966c6856bf85c888
+          git -C release-source worktree add --detach /tmp/ak-old fe4534081d2e809288873fbb966c6856bf85c888
           (cd /tmp/ak-old/astro-site && npm ci --no-audit --no-fund && npm run build:production)
           node --input-type=module - <<'NODE'
           import {readFileSync,writeFileSync} from 'node:fs';
@@ -74,3 +84,4 @@ jobs:
           path: |
             live-audit-report.json
             live-consistency-diagnostic.json
+            live-release-manifest.json
