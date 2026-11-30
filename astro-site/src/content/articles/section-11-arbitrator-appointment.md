@@ -12,7 +12,7 @@ modified: "2026-11-30T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-section-11-arbitrator-appointment.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-11-arbitrator-appointment-640.jpg"
 imageAlt: "Watercolour illustration of Section 11 arbitrator appointment with arbitration agreement, law books, scales and gavel"
-draft: true
+draft: false
 ---
 
 ## When does Section 11 become relevant?
@@ -40,7 +40,7 @@ The continuing application of Section 11(6A) is recognised in the seven-judge de
 | No agreed procedure; sole arbitrator cannot be agreed within 30 days of receipt of the request | Section 11(5) |
 | Agreed procedure; party fails to perform, required agreement is not reached, or entrusted person/institution fails to act | Section 11(6), subject to other agreed means of securing appointment |
 
-Sections 11(4) and 11(5) prescribe the specific 30-day periods stated above. Section 11(6) deals with failure of an agreed procedure and does not prescribe an identical universal 30-day deadline. Read the contractual timeline and applicable precedent before deciding whether the right to apply has accrued. Do not assume a defaulting party necessarily loses every appointment right on the thirty-first day under every clause.
+Sections 11(4) and 11(5) prescribe the specific 30-day periods stated above. Section 11(6) deals with failure of an agreed procedure and does not prescribe an identical universal 30-day deadline. Read the contractual timeline and applicable precedent before deciding whether the right to apply has accrued. Datar Switchgears Ltd. v. Tata Finance Ltd., (2000) 8 SCC 151, paragraph 19, distinguishes Section 11(6) from the default mechanisms: the right to make a legally valid appointment does not necessarily lapse on day 31, but the timing of the court application is material. Read this subject to the contract and subsequent ineligibility and unilateral-appointment authorities.
 
 Where an institution administers appointments, check its rules and whether the contract provides an effective alternative mechanism. If an agreed mechanism is legally defective, consider the distinction between the continuing arbitration agreement and the validity of its appointment provision.
 
@@ -70,11 +70,11 @@ That period is distinct from limitation for the underlying substantive claim. An
 
 In SBI General Insurance Co. Ltd. v. Krish Spinning, 2024 INSC 532, the Supreme Court revisited the earlier approach to screening time-barred claims at the appointment stage. The referral court examines limitation of the Section 11 application itself; disputed limitation of the claims is ordinarily for the tribunal. The judgment must be read with the seven-judge decision in In Re: Interplay.
 
-The three-judge Bench in Aslam Ismail Khan Deshmukh v. ASAP Fluids Pvt. Ltd., (2025) 1 SCC 502, paragraphs 43 and 51–52, reaffirmed the limited inquiry into the appointment application's own limitation, leaving detailed evidentiary questions about claim limitation to the tribunal.
+The three-judge Bench in Aslam Ismail Khan Deshmukh v. ASAP Fluids Pvt. Ltd., (2025) 1 SCC 502, paragraphs 38–41, reaffirmed the limited inquiry into the appointment application's own limitation, leaving detailed evidentiary questions about claim limitation to the tribunal.
 
 A subsequent two-judge decision, State of West Bengal v. B.B.M. Enterprises, 2026 INSC 358, decided on 9 April 2026 (paragraphs 4–8), set aside an appointment order where work had ended in 2000 and arbitration was first invoked in 2022. The Court applied Article 18 to the particular recovery claim and rejected the argument that the absence of final measurements indefinitely extended limitation.
 
-Read BBM Enterprises alongside the larger-Bench authorities; it cannot be treated as overruling them or permitting a routine trial of contested claim limitation. The Bombay High Court in Urban Infrastructure Trustees Ltd. v. Bhavik Bhimjiyani, 12 August 2026, subsequently considered BBM alongside those authorities and treated the earlier larger-Bench law as undisturbed. Preserve the distinction between a manifestly dead claim on the admitted chronology and a disputed limitation question requiring evidence.
+Read BBM Enterprises alongside the larger-Bench authorities; it cannot be treated as overruling them or permitting a routine trial of contested claim limitation. Preserve the distinction between a manifestly dead claim on the admitted chronology and a disputed limitation question requiring evidence.
 
 | Record | Purpose |
 | --- | --- |
@@ -116,7 +116,7 @@ When an appointment has already been made, identify whether Section 11 is availa
 
 Prepare an indexed set containing the complete agreement and incorporated documents, the dispute chronology, the invocation notice and evidence of receipt, appointment correspondence, evidence of default, the jurisdictional basis, limitation computation, and the authority to institute the proceeding. Include any relevant institutional rules and prior orders. Identify the exact appointment relief requested and avoid treating the application as a statement of claim.
 
-The court may seek the prospective arbitrator's disclosure and have regard to agreed qualifications and independence under the operative Section 11(8). Fee arrangements, applicable rules and Fourth Schedule issues require examination of the applicable appointment mechanism rather than an assumed uniform fee.
+The court or designated person or institution must seek the prospective arbitrator's written disclosure under Section 12(1) and have regard to agreed qualifications and independence under the operative Section 11(8). Fee arrangements, applicable rules and Fourth Schedule issues require examination of the applicable appointment mechanism rather than an assumed uniform fee.
 
 Section 11(13) provides for expeditious disposal with an endeavour to dispose of the appointment application within 60 days from service of notice on the opposite party. This is not a guarantee of appointment within 60 days.
 
@@ -154,13 +154,13 @@ In Re: Interplay rejects treating insufficient stamping alone as making the arbi
 
 - [Arbitration and Conciliation Act, 1996 — India Code](https://www.indiacode.nic.in/indiacode/handle/123456789/1978?view_type=browse), Sections 2, 7, 11, 12, 16, 21, 42 and 43.
 - [S.O. 3154(E), 30 August 2019](https://egazette.gov.in/WriteReadData/2019/211902.pdf), commencement notification; [PIB explanation](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584067&lang=2&reg=48).
-- [In Re: Interplay](https://indiankanoon.org/doc/139003074/), 2023 INSC 1066, seven-judge Bench.
-- [Arif Azim v. Aptech](https://indiankanoon.org/doc/127312055/), (2024) 5 SCC 313, especially paragraph 56, read with Krish Spinning.
-- [SBI General Insurance v. Krish Spinning](https://indiankanoon.org/doc/171443079/), 2024 INSC 532.
-- [Central Organisation for Railway Electrification v. ECI SPIC SMO MCML (JV)](https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2024), 2024 INSC 857, majority conclusions, paragraph 169, and prospective direction.
-- [Aslam Ismail Khan Deshmukh v. ASAP Fluids](https://indiankanoon.org/doc/139152413/), (2025) 1 SCC 502, paragraphs 43, 51–52.
-- [State of West Bengal v. B.B.M. Enterprises](https://www.livelaw.in/pdf_upload/2026/05/11/2026-livelaw-sc-369-state-of-west-bengal-v-bbm-enterprises-9-apr-2026-673235.pdf), 2026 INSC 358, paragraphs 4–8.
-- [Urban Infrastructure Trustees v. Bhavik Bhimjiyani](https://indiankanoon.org/doc/152382358/), Bombay High Court, 12 August 2026 (indexed text reviewed; full-page retrieval unavailable).
+- [In Re: Interplay](https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf), 2023 INSC 1066, seven-judge Bench.
+- [Arif Azim v. Aptech](https://api.sci.gov.in/supremecourt/2023/16419/16419_2023_1_1501_51000_Judgement_01-Mar-2024.pdf), (2024) 5 SCC 313, especially paragraph 56, read with Krish Spinning.
+- [SBI General Insurance v. Krish Spinning](https://webapi.sci.gov.in/supremecourt/2024/6361/6361_2024_1_1501_53650_Judgement_18-Jul-2024.pdf), 2024 INSC 532.
+- [Central Organisation for Railway Electrification v. ECI SPIC SMO MCML (JV)](https://api.sci.gov.in/supremecourt/2019/28531/28531_2019_1_1502_57055_Judgement_08-Nov-2024.pdf), 2024 INSC 857, majority conclusions, paragraph 169, and prospective direction.
+- [Datar Switchgears v. Tata Finance](https://indiankanoon.org/doc/41226024/), (2000) 8 SCC 151, paragraph 19, subject to subsequent appointment jurisprudence.
+- [Aslam Ismail Khan Deshmukh v. ASAP Fluids](https://api.sci.gov.in/supremecourt/2019/13168/13168_2019_1_1503_57037_Judgement_07-Nov-2024.pdf), (2025) 1 SCC 502, paragraphs 38–41.
+- [State of West Bengal v. B.B.M. Enterprises](https://api.sci.gov.in/supremecourt/2024/38614/38614_2024_12_10_69904_FinalOrder_09-Apr-2026.pdf), 2026 INSC 358, paragraphs 4–8.
 - [Bhadra International v. Airports Authority of India](https://api.sci.gov.in/supremecourt/2025/25327/25327_2025_7_1502_67143_Judgement_05-Jan-2026.pdf), 2026 INSC 6.
 - [Nagreeka Indcon Products v. Cargocare Logistics](https://api.sci.gov.in/supremecourt/2023/23511/23511_2023_11_1501_70192_Judgement_17-Apr-2026.pdf), 2026 INSC 384.
 - [Sri Subhomoy Chakraborty v. Sri Rupesh Kumar Singh](https://indiankanoon.org/doc/102056030/), Calcutta High Court, 14 October 2026.

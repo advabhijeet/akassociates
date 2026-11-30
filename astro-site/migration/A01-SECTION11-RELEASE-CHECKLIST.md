@@ -1,0 +1,5 @@
+# A01 release checklist
+
+Baseline: 7c97ca6200858c693320fc37756609285b8d0e42 (M03, 169/169 live checks). Artwork upload 424d963 verified as exactly two JPEG additions; CI to verify both dimensions.
+
+30 November 2026 source review: official SC PDF URLs located for Interplay, Arif Azim, Krish Spinning, Aslam, BBM, CORE, Bhadra and Nagreeka. Official text of BBM paras 5–8, Aslam paras 38–41 and S.O. 3154(E) reviewed. PDF screenshots returned cache misses; no later commencement of the relevant 2019 amendment verified. Retain qualification. Removed the Bombay High Court discussion because full text unavailable. Corrected Aslam pinpoint references; added Datar qualification and mandatory disclosure wording. Original publication dates preserved, three related pages have contextual inbound links and updated metadata. Native candidate enabled on isolated branch only. Final editorial approval and exact validation required before guarded promotion. Expected 91 canonical URLs, 55 RSS entries and 57 Markdown representations. No removed URLs. Independent live audit and scoped IndexNow after promotion.
