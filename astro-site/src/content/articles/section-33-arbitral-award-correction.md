@@ -9,9 +9,9 @@ tags: ["Arbitration", "Section 33", "Arbitral Award", "Additional Award", "Secti
 author: "Chambers of AK"
 published: "2026-11-30T00:00:00+05:30"
 modified: "2026-11-30T00:00:00+05:30"
-thumbnail: "assets/img/citadel/citadel-thumb-section-11-arbitrator-appointment.jpg"
-cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-11-arbitrator-appointment-640.jpg"
-imageAlt: "Temporary editorial illustration of arbitration documents and legal books"
+thumbnail: "assets/img/citadel/citadel-thumb-section-33-arbitral-award-correction.jpg"
+cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-33-arbitral-award-correction-640.jpg"
+imageAlt: "Watercolour illustration of Section 33 with a marked arbitral award, calculator, legal books and scales of justice"
 draft: true
 ---
 
