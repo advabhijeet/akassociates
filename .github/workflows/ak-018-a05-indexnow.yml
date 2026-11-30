@@ -1,0 +1,68 @@
+name: AK-018 A05 scoped IndexNow submission
+on:
+  push:
+    branches: [ak-018-a05-indexnow]
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.event.before == 'fe4534081d2e809288873fbb966c6856bf85c888' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'fe4534081d2e809288873fbb966c6856bf85c888'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild exact verified releases
+        run: |
+          git worktree add --detach /tmp/ak-old 438273065e872098637e224feaa1c534dbac8dbe
+          (cd /tmp/ak-old/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+          (cd astro-site && npm ci --no-audit --no-fund && npm run build:production)
+      - name: Restrict to approved substantive URLs
+        working-directory: astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const prev='/tmp/ak-old/astro-site/dist-production/release-manifest.json';
+          const old=JSON.parse(readFileSync(prev)),cur=JSON.parse(readFileSync('dist-production/release-manifest.json'));
+          assert.equal(old.release,'438273065e872098637e224feaa1c534dbac8dbe');
+          assert.equal(cur.release,'fe4534081d2e809288873fbb966c6856bf85c888');
+          const origin='https://chambersofak.in';
+          const approved=['/updates/section-33-arbitral-award-correction.html','/updates/section-34-arbitration-limitation-3-months-30-days.html','/updates/section-34-arbitration-award-challenge.html','/updates/section-34-partially-reasoned-award-challenge.html'].map(p=>origin+p);
+          const changed=Object.keys(cur.urls).filter(u=>cur.urls[u]!==old.urls[u]);
+          assert.equal(changed.length,9);
+          assert.deepEqual(Object.keys(old.urls).filter(u=>!cur.urls[u]),[]);
+          assert.equal(new Set(approved).size,4);
+          for(const u of approved)assert.ok(changed.includes(u),u);
+          const path='scripts/indexnow-production.mjs';
+          let script=readFileSync(path,'utf8');
+          const target='const changed=Object.keys(current.urls).filter(u=>current.urls[u]!==previous.urls[u]);';
+          assert.ok(script.includes(target));
+          script=script.replace(target,'const approved=new Set('+JSON.stringify(approved)+');const changed=Object.keys(current.urls).filter(u=>current.urls[u]!==previous.urls[u]&&approved.has(u));assert.equal(changed.length,approved.size);');
+          writeFileSync('scripts/indexnow-a05-scoped.local.mjs',script);
+          writeFileSync('/tmp/ak-scope.json',JSON.stringify({release:cur.release,approved,excluded:changed.filter(u=>!approved.includes(u)),removed:[]},null,2));
+          console.log(readFileSync('/tmp/ak-scope.json','utf8'));
+          NODE
+          node scripts/indexnow-a05-scoped.local.mjs /tmp/ak-old/astro-site/dist-production/release-manifest.json
+      - name: Live-gated one-time submission
+        working-directory: astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: |
+          set -o pipefail
+          node scripts/indexnow-a05-scoped.local.mjs /tmp/ak-old/astro-site/dist-production/release-manifest.json --send | tee /tmp/ak-indexnow-result.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a05-indexnow-scope-and-result
+          path: |
+            /tmp/ak-scope.json
+            /tmp/ak-indexnow-result.log
+            /tmp/ak-old/astro-site/dist-production/release-manifest.json
+            astro-site/dist-production/release-manifest.json
