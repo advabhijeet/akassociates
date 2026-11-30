@@ -1,0 +1,128 @@
+name: AK-018 A01 exact publication candidate validation
+on:
+  push:
+    branches: [ak-018-a01-validation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '438273065e872098637e224feaa1c534dbac8dbe'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Verify scope and legacy sources
+        run: |
+          git diff --check 7c97ca6200858c693320fc37756609285b8d0e42 HEAD
+          git diff --stat 7c97ca6200858c693320fc37756609285b8d0e42 HEAD
+          node tools/validate-article-encoding.js
+          node tools/validate-insights-registry.js --strict
+      - name: Independently build previous release
+        run: |
+          git worktree add --detach /tmp/ak-previous 7c97ca6200858c693320fc37756609285b8d0e42
+          (cd /tmp/ak-previous/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+      - name: Build and test exact candidate
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/verify-legacy-inventory.mjs
+          npm run build:production
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-emailjs.mjs
+      - name: Verify native publication, legacy preservation and reciprocal links
+        working-directory: astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          const old='/tmp/ak-previous/astro-site/dist-production/';
+          const cur='dist-production/';
+          const before=JSON.parse(readFileSync(old+'release-manifest.json','utf8'));
+          const after=JSON.parse(readFileSync(cur+'release-manifest.json','utf8'));
+          const origin='https://chambersofak.in';
+          const slug='section-11-arbitrator-appointment';
+          const path='updates/'+slug+'.html',url=origin+'/'+path;
+          assert.equal(before.release,'7c97ca6200858c693320fc37756609285b8d0e42');
+          assert.equal(after.release,'438273065e872098637e224feaa1c534dbac8dbe');
+          assert.equal(Object.keys(before.urls).length,90);
+          assert.equal(Object.keys(after.urls).length,91);
+          assert.deepEqual(Object.keys(after.urls).filter(u=>!before.urls[u]),[url]);
+          assert.deepEqual(Object.keys(before.urls).filter(u=>!after.urls[u]),[]);
+          const html=readFileSync(cur+path,'utf8');
+          assert.ok(html.includes('Section 11 of the Arbitration Act: Appointment of Arbitrators, Limitation and Court Jurisdiction'));
+          assert.ok(html.includes('href="'+url+'"'));
+          assert.ok(html.includes('citadel-thumb-'+slug+'.jpg'));
+          assert.ok(html.includes('BlogPosting'));
+          assert.ok(html.includes('69904_FinalOrder_09-Apr-2026.pdf'));assert.ok(html.includes('53650_Judgement_18-Jul-2024.pdf'));
+          assert.ok(html.includes('211902.pdf'));
+          for(const p of ['index.html','legal-updates.html'])assert.ok(readFileSync(cur+p,'utf8').includes(slug));
+          const feed=readFileSync(cur+'feed.xml','utf8'),sitemap=readFileSync(cur+'sitemap.xml','utf8');
+          const items=s=>new Map([...s.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m=>[m[1].match(/<guid[^>]*>(.*?)<\/guid>/)?.[1],m[1].match(/<pubDate>(.*?)<\/pubDate>/)?.[1]]));
+          const prevItems=items(readFileSync(old+'feed.xml','utf8')),nextItems=items(feed);
+          assert.equal(prevItems.size,54);assert.equal(nextItems.size,55);
+          for(const [guid,date] of prevItems)assert.equal(Date.parse(nextItems.get(guid)),Date.parse(date),guid);
+          assert.ok(nextItems.has(url));
+          assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
+          assert.ok(existsSync(cur+'_ak-markdown/'+path+'.md'));
+          assert.ok(!sitemap.includes('publishing-example'));assert.ok(!feed.includes('publishing-example'));
+          for(const p of ['arbitration-notice-before-claim','arbitration-clause-checklist','section-9-arbitration-interim-relief']){
+            const f='updates/'+p+'.html',h=readFileSync(cur+f,'utf8');
+            const links=[...h.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>([^]*?)<\/a>/gi)];
+            const target=links.find(m=>/Section 11 arbitrator appointment guide/i.test(m[2])&&new URL(m[1],origin+'/'+f).href===url);
+            assert.ok(target,p+' missing contextual reciprocal link resolving to '+url);
+            console.log(p+' reciprocal href: '+target[1]);
+            assert.ok(h.includes('2026-11-30'));
+            const entry=sitemap.match(/<url>[^]*?<\/url>/g).find(x=>x.includes('<loc>'+origin+'/'+f+'</loc>'));
+            assert.ok(entry.includes('<lastmod>2026-11-30</lastmod>'),p);
+          }
+          const count=Object.keys(after.urls).filter(u=>u===origin+'/'||u===origin+'/legal-updates.html'||u.startsWith(origin+'/updates/')).length;
+          assert.equal(count,57);
+          console.log('A01 native publication verified: 91 canonicals, 55 RSS entries, 57 Markdown routes, three reciprocal links, all previous canonical URLs and RSS dates retained.');
+          NODE
+      - name: Verify JPEG dimensions
+        working-directory: astro-site
+        run: |
+          python - <<'PY'
+          import struct
+          from pathlib import Path
+          def dims(p):
+              b=p.read_bytes()
+              assert b[:2]==bytes([255,216])
+              i=2
+              while i<len(b)-4:
+                  if b[i]!=255: raise ValueError(p)
+                  while b[i]==255: i+=1
+                  marker=b[i]; i+=1
+                  if marker in (0xd8,0xd9): continue
+                  n=int.from_bytes(b[i:i+2],'big')
+                  if marker in (0xc0,0xc1,0xc2,0xc3):
+                      h,w=struct.unpack('>HH',b[i+3:i+7]); return w,h
+                  i+=n
+              raise ValueError(p)
+          for rel,expected in [('citadel-thumb-section-11-arbitrator-appointment.jpg',(1200,675)),('cards/citadel-thumb-section-11-arbitrator-appointment-640.jpg',(640,360))]:
+              for root in ('public','dist-production'):
+                  p=Path(root)/'assets/img/citadel'/rel
+                  assert dims(p)==expected,(p,dims(p))
+                  print(p,expected)
+          PY
+      - name: Dry-run changed URL comparison
+        working-directory: astro-site
+        run: |
+          mkdir -p /tmp/ak-a01
+          node scripts/indexnow-production.mjs /tmp/ak-previous/astro-site/dist-production/release-manifest.json | tee /tmp/ak-a01/indexnow-dry-run.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-publication-validation
+          path: |
+            /tmp/ak-a01/indexnow-dry-run.json
+            /tmp/ak-previous/astro-site/dist-production/release-manifest.json
+            astro-site/dist-production/release-manifest.json
