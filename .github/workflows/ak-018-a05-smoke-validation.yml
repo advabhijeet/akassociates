@@ -1,0 +1,64 @@
+name: AK-018 A05 smoke-test repair validation
+on:
+  push:
+    branches: [ak-018-a05-smoke-validation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'fe4534081d2e809288873fbb966c6856bf85c888'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Scope and syntax
+        run: |
+          git diff --check ebc1d7d1d74736f423f2d5e921427f229018f957 HEAD
+          test "$(git diff --name-only ebc1d7d1d74736f423f2d5e921427f229018f957 HEAD)" = "astro-site/scripts/test-publishing.mjs"
+          node --check astro-site/scripts/test-publishing.mjs
+      - name: Build previous production release
+        run: |
+          git worktree add --detach /tmp/ak-old ebc1d7d1d74736f423f2d5e921427f229018f957
+          (cd /tmp/ak-old/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+      - name: Validate repaired candidate
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-emailjs.mjs
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const before=JSON.parse(readFileSync('/tmp/ak-old/astro-site/dist-production/release-manifest.json','utf8'));
+          const after=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(before.release,'ebc1d7d1d74736f423f2d5e921427f229018f957');
+          assert.equal(after.release,'fe4534081d2e809288873fbb966c6856bf85c888');
+          assert.equal(Object.keys(after.urls).length,92);
+          assert.deepEqual(before.urls,after.urls);
+          console.log('No canonical URL content changed by test-only repair');
+          NODE
+      - name: Run repaired disposable publication test
+        working-directory: astro-site
+        run: |
+          node scripts/test-publishing.mjs
+          test ! -e src/content/articles/ak-ci-publishing-smoke.md
+          test ! -e dist
+          test ! -e .astro
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=normal)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a05-smoke-repair-manifests
+          path: |
+            /tmp/ak-old/astro-site/dist-production/release-manifest.json
+            astro-site/dist-production/release-manifest.json
