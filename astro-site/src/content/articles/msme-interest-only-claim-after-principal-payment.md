@@ -12,7 +12,7 @@ modified: "2026-11-30T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-interest-only-claim-after-principal-payment.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-interest-only-claim-after-principal-payment-640.jpg"
 imageAlt: "MSME Interest-Only Claims After Principal Payment, with a watercolour illustration of a paid invoice, ledger, coins, scales of justice and law books"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
