@@ -1,0 +1,21 @@
+name: SEO filter pre-promotion live manifest snapshot
+on:
+  push:
+    branches: [seo/astro-filter-preflight-20261130]
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Preserve and validate live release manifest
+        run: |
+          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json -o previous-live-manifest.json
+          node -e "const m=require('./previous-live-manifest.json'); const a=require('node:assert/strict'); a.equal(m.release,'fe4534081d2e809288873fbb966c6856bf85c888'); a.equal(Object.keys(m.urls).length,92); console.log('Verified live release:',m.release,'canonical URLs:',Object.keys(m.urls).length)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pre-promotion-live-manifest
+          path: previous-live-manifest.json
+          if-no-files-found: error
