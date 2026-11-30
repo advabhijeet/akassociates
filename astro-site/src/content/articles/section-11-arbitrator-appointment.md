@@ -70,7 +70,11 @@ That period is distinct from limitation for the underlying substantive claim. An
 
 In SBI General Insurance Co. Ltd. v. Krish Spinning, 2024 INSC 532, the Supreme Court revisited the earlier approach to screening time-barred claims at the appointment stage. The referral court examines limitation of the Section 11 application itself; disputed limitation of the claims is ordinarily for the tribunal. The judgment must be read with the seven-judge decision in In Re: Interplay.
 
-Later decisions concerning unusually stale or admitted chronologies require careful examination before formulating an absolute proposition. In particular, a reported Supreme Court decision dated 9 April 2026, State of West Bengal v. BBM Enterprises, Civil Appeal No. 4320 of 2026, concerns a claim pursued after a very long delay. Its full reasoning, factual admissions and interaction with the earlier Bench authorities require final source verification before this draft is published.
+The three-judge Bench in Aslam Ismail Khan Deshmukh v. ASAP Fluids Pvt. Ltd., (2025) 1 SCC 502, paragraphs 43 and 51–52, reaffirmed the limited inquiry into the appointment application's own limitation, leaving detailed evidentiary questions about claim limitation to the tribunal.
+
+A subsequent two-judge decision, State of West Bengal v. B.B.M. Enterprises, 2026 INSC 358, decided on 9 April 2026 (paragraphs 4–8), set aside an appointment order where work had ended in 2000 and arbitration was first invoked in 2022. The Court applied Article 18 to the particular recovery claim and rejected the argument that the absence of final measurements indefinitely extended limitation.
+
+Read BBM Enterprises alongside the larger-Bench authorities; it cannot be treated as overruling them or permitting a routine trial of contested claim limitation. The Bombay High Court in Urban Infrastructure Trustees Ltd. v. Bhavik Bhimjiyani, 12 August 2026, subsequently considered BBM alongside those authorities and treated the earlier larger-Bench law as undisturbed. Preserve the distinction between a manifestly dead claim on the admitted chronology and a disputed limitation question requiring evidence.
 
 | Record | Purpose |
 | --- | --- |
@@ -104,7 +108,7 @@ The five-judge Constitution Bench in Central Organisation for Railway Electrific
 
 The majority's prospective direction for appointments after the judgment concerns three-member tribunals. Do not apply that direction indiscriminately to sole-arbitrator appointments or treat all earlier awards as automatically invalid.
 
-Bhadra International (India) Pvt. Ltd. v. Airports Authority of India, 2026 INSC 6, decided on 5 January 2026, considered unilateral sole-arbitrator appointment in post-award proceedings. It reinforces the importance of statutory ineligibility and the specific waiver requirements. Its procedural setting differs from a fresh Section 11 application.
+Bhadra International (India) Pvt. Ltd. v. Airports Authority of India, 2026 INSC 6, decided on 5 January 2026, considered unilateral sole-arbitrator appointment in post-award proceedings. It reinforces the importance of statutory ineligibility and the specific waiver requirements. In particular, paragraph 70 identifies the requirements of a waiver under the proviso to Section 12(5): after the dispute arises and by express written agreement. Mere participation does not itself establish such waiver. Its procedural setting differs from a fresh Section 11 application.
 
 When an appointment has already been made, identify whether Section 11 is available at all or whether Sections 12–15, the agreed challenge process or a subsequent statutory remedy is appropriate. A defective appointment procedure does not necessarily extinguish the arbitration agreement itself.
 
@@ -153,7 +157,10 @@ In Re: Interplay rejects treating insufficient stamping alone as making the arbi
 - [In Re: Interplay](https://indiankanoon.org/doc/139003074/), 2023 INSC 1066, seven-judge Bench.
 - [Arif Azim v. Aptech](https://indiankanoon.org/doc/127312055/), (2024) 5 SCC 313, especially paragraph 56, read with Krish Spinning.
 - [SBI General Insurance v. Krish Spinning](https://indiankanoon.org/doc/171443079/), 2024 INSC 532.
-- [Central Organisation for Railway Electrification v. ECI SPIC SMO MCML (JV)](https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2024), 2024 INSC 857, majority conclusions and prospective direction (official summary; full judgment to be checked for final pinpoint references).
-- [Bhadra International v. Airports Authority of India](https://indiankanoon.org/doc/23027026/), 2026 INSC 6.
-- [Nagreeka Indcon Products v. Cargocare Logistics](https://indiankanoon.org/doc/125530794/), 2026 INSC 384.
+- [Central Organisation for Railway Electrification v. ECI SPIC SMO MCML (JV)](https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2024), 2024 INSC 857, majority conclusions, paragraph 169, and prospective direction.
+- [Aslam Ismail Khan Deshmukh v. ASAP Fluids](https://indiankanoon.org/doc/139152413/), (2025) 1 SCC 502, paragraphs 43, 51–52.
+- [State of West Bengal v. B.B.M. Enterprises](https://www.livelaw.in/pdf_upload/2026/05/11/2026-livelaw-sc-369-state-of-west-bengal-v-bbm-enterprises-9-apr-2026-673235.pdf), 2026 INSC 358, paragraphs 4–8.
+- [Urban Infrastructure Trustees v. Bhavik Bhimjiyani](https://indiankanoon.org/doc/152382358/), Bombay High Court, 12 August 2026 (indexed text reviewed; full-page retrieval unavailable).
+- [Bhadra International v. Airports Authority of India](https://api.sci.gov.in/supremecourt/2025/25327/25327_2025_7_1502_67143_Judgement_05-Jan-2026.pdf), 2026 INSC 6.
+- [Nagreeka Indcon Products v. Cargocare Logistics](https://api.sci.gov.in/supremecourt/2023/23511/23511_2023_11_1501_70192_Judgement_17-Apr-2026.pdf), 2026 INSC 384.
 - [Sri Subhomoy Chakraborty v. Sri Rupesh Kumar Singh](https://indiankanoon.org/doc/102056030/), Calcutta High Court, 14 October 2026.
