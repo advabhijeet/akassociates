@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ak-chambers-portal-staging",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false
+  // D1/R2 bindings and staging routes deliberately omitted until provisioned.
+}
