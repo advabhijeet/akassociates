@@ -4,6 +4,15 @@
   "main": "src/worker.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
-  "preview_urls": false
-  // D1/R2 bindings and staging routes deliberately omitted until provisioned.
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ak-chambers-db-staging",
+      "database_id": "2bd460ca-1ab2-4af0-a4e1-e7c216399554",
+      "migrations_dir": "database/migrations",
+      "remote": false
+    }
+  ]
+  // R2 and custom routes remain unconfigured.
 }
