@@ -1,3 +1,5 @@
+import {handleAuth} from "./auth.mjs";
+
 const headers = {
   "Cache-Control": "no-store",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
@@ -12,14 +14,16 @@ function json(body, status, extra = {}) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === "/health") {
       if (request.method !== "GET") return json({error: "Method not allowed"}, 405, {Allow: "GET"});
       return json({status: "ok", stage: "foundation"}, 200);
     }
-    // Fail closed until managed identity, sessions and database access are implemented.
-    if (path === "/" || path === "/office" || path.startsWith("/office/") ||
+    const authenticated = await handleAuth(request, env, json, headers);
+    if (authenticated) return authenticated;
+    // Fail closed until explicitly enabled; unknown API paths remain unavailable.
+    if (path === "/" || path === "/login" || path === "/logout" || path === "/auth" || path.startsWith("/auth/") || path === "/office" || path.startsWith("/office/") ||
         path === "/client" || path.startsWith("/client/") ||
         path === "/api" || path.startsWith("/api/") ||
         path === "/integrations" || path.startsWith("/integrations/")) {

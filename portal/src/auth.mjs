@@ -1,0 +1,176 @@
+import {canAccessOffice} from "./access-policy.mjs";
+import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
+
+const SESSION = "__Host-ak_session";
+const ATTEMPT = "__Host-ak_attempt";
+const ATTEMPT_TTL = 600;
+const SESSION_TTL = 3600;
+const encoder = new TextEncoder();
+const now = () => Math.floor(Date.now() / 1000);
+const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const random = () => b64(crypto.getRandomValues(new Uint8Array(32)));
+const hash = async value => b64(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(value))));
+const opaque = value => typeof value === "string" && /^[A-Za-z0-9_-]{43}$/.test(value);
+const cookie = (name,value,age) => name+"="+value+"; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age="+age;
+function readCookie(request, name) {
+  const matches = (request.headers.get("Cookie") || "").split(";").map(v=>v.trim()).filter(v=>v.startsWith(name+"="));
+  if (matches.length !== 1) return null;
+  const value = matches[0].slice(name.length+1);
+  return opaque(value) ? value : null;
+}
+const staffPath = path => path === "/office" || path.startsWith("/office/") ||
+  path === "/api/office" || path.startsWith("/api/office/") ||
+  path === "/integrations" || path.startsWith("/integrations/");
+const clientPath = path => path === "/client" || path.startsWith("/client/") ||
+  path === "/api/client" || path.startsWith("/api/client/");
+const one = (url,key) => url.searchParams.getAll(key).length === 1 ? url.searchParams.get(key) : null;
+
+export function config(env) {
+  if (env?.PORTAL_AUTH_ENABLED !== "true" || !env.DB ||
+      env.PORTAL_ORIGIN !== "https://portal-staging.chambersofak.in" ||
+      typeof env.AUTH0_CLIENT_SECRET !== "string" || !env.AUTH0_CLIENT_SECRET ||
+      !/^[a-z0-9-]+\.[a-z0-9-]+\.auth0\.com$/.test(env.AUTH0_DOMAIN || "") ||
+      !/^[A-Za-z0-9_-]{16,128}$/.test(env.AUTH0_CLIENT_ID || "") ||
+      !/^[a-z0-9-]+\.cloudflareaccess\.com$/.test(env.CF_ACCESS_TEAM_DOMAIN || "") ||
+      !/^[a-f0-9]{64}$/.test(env.CF_ACCESS_AUD || "")) return null;
+  return {
+    origin: env.PORTAL_ORIGIN, auth0Issuer: "https://"+env.AUTH0_DOMAIN+"/",
+    auth0ClientId: env.AUTH0_CLIENT_ID, auth0Secret: env.AUTH0_CLIENT_SECRET,
+    redirectUri: env.PORTAL_ORIGIN+"/auth/callback",
+    accessIssuer: "https://"+env.CF_ACCESS_TEAM_DOMAIN, accessAudience: env.CF_ACCESS_AUD,
+    staffEnabled: env.PORTAL_STAFF_ACCESS_ENABLED === "true"
+  };
+}
+const stmt = (db, sql, ...args) => db.prepare(sql).bind(...args);
+async function member(db,id) {
+  return !!await stmt(db,"SELECT 1 AS ok FROM client_memberships m JOIN clients c ON c.id=m.client_id WHERE m.user_id=? AND m.status='active' AND c.status='active' LIMIT 1",id).first();
+}
+async function currentSession(request, db) {
+  const raw = readCookie(request,SESSION);
+  if (!raw) return null;
+  const row = await stmt(db,`SELECT u.id AS userId,u.email,u.role,u.status,s.email AS session_email,s.role AS session_role
+    FROM portal_sessions s JOIN users u ON u.id=s.user_id
+    WHERE s.token_hash=? AND s.expires_at>?`,await hash(raw),now()).first();
+  if (!row || row.status !== "active" || normalizeEmail(row.email) !== row.session_email || row.role !== row.session_role) return null;
+  return {userId:row.userId,email:normalizeEmail(row.email),role:row.role,status:row.status};
+}
+async function staffAuthorized(db,p,access) {
+  if (!canAccessOffice(p) || !access || access.email !== p.email) return false;
+  return !!await stmt(db,"SELECT 1 AS ok FROM staff_access_identities WHERE user_id=? AND issuer=? AND subject=?",p.userId,access.issuer,access.subject).first();
+}
+async function exchange(code,verifier,cfg) {
+  const response = await fetch(cfg.auth0Issuer+"oauth/token",{
+    method:"POST",redirect:"error",signal:AbortSignal.timeout(10000),
+    headers:{"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"},
+    body:new URLSearchParams({grant_type:"authorization_code",client_id:cfg.auth0ClientId,
+      client_secret:cfg.auth0Secret,code,code_verifier:verifier,redirect_uri:cfg.redirectUri})
+  });
+  if (!response.ok) throw new Error("Identity exchange failed");
+  const data = await response.json();
+  if (typeof data.id_token !== "string") throw new Error("Missing ID token");
+  return data.id_token;
+}
+function redirect(location, cookies, headers) {
+  const h = new Headers(headers); h.set("Location",location);
+  for (const c of cookies || []) h.append("Set-Cookie",c);
+  return new Response(null,{status:303,headers:h});
+}
+
+// Dependency injection is only for synthetic tests. Production calls default providers.
+export function createAuthHandler(deps = {}) {
+  const getIdentity = deps.verifyId || verifyAuth0IdToken;
+  const getAccess = deps.verifyAccess || verifyCloudflareToken;
+  const tokenExchange = deps.exchange || exchange;
+  return async function handleAuth(request,env,json,headers) {
+    const cfg = config(env);
+    if (!cfg) return null;
+    const url = new URL(request.url), path = url.pathname, db = env.DB;
+    const denied = () => json({error:"Access denied"},403);
+    const unavailable = () => json({error:"Portal not available"},503);
+    const unauthorized = () => json({error:"Authentication required"},401);
+    const method = allowed => json({error:"Method not allowed"},405,{Allow:allowed});
+    if (url.origin !== cfg.origin) return denied();
+    // All new non-read handlers must independently require same-origin and CSRF validation.
+    try {
+      if (path === "/") {
+        if (request.method !== "GET") return method("GET");
+        return json({status:"staging",office:"/office",client:"/client"},200);
+      }
+      if (path === "/login") {
+        if (request.method !== "GET") return method("GET");
+        const area = one(url,"area") || "client";
+        if (!["office","client"].includes(area)) return denied();
+        if (area === "office" && !cfg.staffEnabled) return unavailable();
+        const state=random(), browser=random(), nonce=random(), verifier=random();
+        await stmt(db,"DELETE FROM auth_attempts WHERE expires_at<=?",now()).run();
+        await stmt(db,"INSERT INTO auth_attempts(state_hash,browser_hash,nonce,verifier,area,expires_at) VALUES(?,?,?,?,?,?)",
+          await hash(state),await hash(browser),nonce,verifier,area,now()+ATTEMPT_TTL).run();
+        const authorize = new URL(cfg.auth0Issuer+"authorize");
+        authorize.search = new URLSearchParams({response_type:"code",client_id:cfg.auth0ClientId,
+          redirect_uri:cfg.redirectUri,scope:"openid email",state,nonce,code_challenge:await hash(verifier),
+          code_challenge_method:"S256",prompt:"login"}).toString();
+        return redirect(authorize.toString(),[cookie(ATTEMPT,browser,ATTEMPT_TTL)],headers);
+      }
+      if (path === "/auth/callback") {
+        if (request.method !== "GET") return method("GET");
+        const state=one(url,"state"), code=one(url,"code"), browser=readCookie(request,ATTEMPT);
+        if (!opaque(state) || !browser || !code || code.length>2048 || url.searchParams.has("error")) return denied();
+        // Consume exactly once, atomically, before contacting the identity provider.
+        const attempt=await stmt(db,"DELETE FROM auth_attempts WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,verifier,area",
+          await hash(state),await hash(browser),now()).first();
+        if (!attempt) return denied();
+        if (attempt.area === "office" && !cfg.staffEnabled) return unavailable();
+        let identity;
+        try { identity=await getIdentity(await tokenExchange(code,attempt.verifier,cfg),cfg,attempt.nonce); }
+        catch { return denied(); }
+        const row=await stmt(db,"SELECT id AS userId,email,role,status FROM users WHERE issuer=? AND subject=?",identity.issuer,identity.subject).first();
+        if (!row || row.status!=="active" || normalizeEmail(row.email)!==identity.email) return denied();
+        if (attempt.area==="office" ? !canAccessOffice(row) : row.role!=="client" || !await member(db,row.userId)) return denied();
+        // Office session alone grants no office access: Access JWT and immutable mapping
+        // are independently required on every staff request, including future APIs.
+        const raw=random(), old=readCookie(request,SESSION);
+        const writes=[stmt(db,"DELETE FROM portal_sessions WHERE expires_at<=?",now())];
+        if (old) writes.push(stmt(db,"DELETE FROM portal_sessions WHERE token_hash=?",await hash(old)));
+        writes.push(stmt(db,"INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)",
+          await hash(raw),row.userId,identity.email,row.role,now()+SESSION_TTL));
+        await db.batch(writes);
+        return redirect(cfg.origin+"/"+attempt.area,[cookie(SESSION,raw,SESSION_TTL),cookie(ATTEMPT,"",0)],headers);
+      }
+      if (path === "/logout") {
+        if (request.method !== "POST") return method("POST");
+        if (request.headers.get("Origin") !== cfg.origin) return denied();
+        const raw=readCookie(request,SESSION);
+        if (raw) await stmt(db,"DELETE FROM portal_sessions WHERE token_hash=?",await hash(raw)).run();
+        const end=new URL(cfg.auth0Issuer+"v2/logout");
+        end.search=new URLSearchParams({client_id:cfg.auth0ClientId,returnTo:cfg.origin+"/"}).toString();
+        return redirect(end.toString(),[cookie(SESSION,"",0),cookie(ATTEMPT,"",0)],headers);
+      }
+      if (staffPath(path)) {
+        if (!cfg.staffEnabled) return unavailable();
+        if (request.method !== "GET") return method("GET");
+        let access;
+        try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
+        catch { return denied(); }
+        if (!access) return denied();
+        const p=await currentSession(request,db);
+        if (!p) return path==="/office" ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
+        if (!await staffAuthorized(db,p,access)) return denied();
+        if (path==="/office" || path==="/api/office/session") return json({status:"authenticated",area:"office",role:p.role},200);
+        return unavailable();
+      }
+      if (clientPath(path)) {
+        if (request.method !== "GET") return method("GET");
+        const p=await currentSession(request,db);
+        if (!p) return path==="/client" ? redirect(cfg.origin+"/login?area=client",[],headers) : unauthorized();
+        if (p.role!=="client" || !await member(db,p.userId)) return denied();
+        if (path==="/client" || path==="/api/client/session") return json({status:"authenticated",area:"client",role:"client"},200);
+        return unavailable();
+      }
+      return null;
+    } catch {
+      // No upstream errors, callback parameters, raw tokens or credentials in logs/responses.
+      return unavailable();
+    }
+  };
+}
+export const handleAuth=createAuthHandler();

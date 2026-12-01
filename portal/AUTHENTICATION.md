@@ -1,0 +1,69 @@
+# P02E — staging authentication implementation (review required)
+
+This is a disabled-by-default code change only, not a deployment or security certification.
+The public repository must never contain secrets, real account subjects, email addresses
+used to provision staff, OAuth codes, tokens, or actual case records.
+
+## Design
+- Regular Auth0 web application: authorization code + S256 PKCE + browser-bound one-time
+  state + nonce. Token exchange uses server-held client secret (client_secret_post);
+  confirm this application setting. ID token RS256 signature, exact issuer/audience,
+  expiration, issuance age, nonce and verified email checked using jose.
+- Active users are pre-provisioned in D1 using immutable issuer/subject, no automatic
+  account linking or signup. Current role and email checked each request; clients must
+  have an active membership in an active client record.
+- Random opaque portal session stored as SHA-256 digest, one-hour absolute expiry,
+  Secure/HttpOnly/host-only/SameSite=Lax cookie. No refresh token or provider access
+  token stored. Logout POST checks exact Origin, deletes session and redirects to Auth0
+  logout. Cloudflare Access has a separate session and must be signed out separately
+  using its documented logout flow; do not imply portal logout clears Access.
+- Office requests require a valid signed Access application JWT with correct issuer,
+  audience, type, time and an explicitly registered Access subject for the same active
+  Auth0 staff user. Never accept an email header or use email alone to link accounts.
+  MFA enforcement depends on the Access application's actual saved configuration;
+  a valid JWT by itself does not establish that an MFA challenge happened.
+- All other routes are unavailable. No actual documents or billing data returned.
+  Future mutating endpoints must require session, role, object scope, CSRF and audit
+  controls. Do not expose staff functions through shared or client APIs.
+
+## Review and local checks (Node >=22.13)
+Run npm install --ignore-scripts in portal/, review the generated package-lock.json
+and npm audit output; commit the lockfile on this feature branch before release.
+Run npm test and the root deployment boundary validator. Tests use synthetic
+identities, real signed test JWTs and an in-memory SQLite adapter; they do not prove
+D1 behavior, provider interoperability or Cloudflare MFA enforcement.
+
+Apply 0002 locally using Wrangler; inspect the new tables and test D1 DELETE RETURNING
+and atomic batch behavior before applying remotely. Never target other databases.
+Keep PORTAL_AUTH_ENABLED and PORTAL_STAFF_ACCESS_ENABLED false until approved for
+staging testing; do not change the production configuration.
+Only add AUTH0_CLIENT_SECRET via Wrangler secret put or local ignored .dev.vars.
+Do not paste the secret into chat, git, PowerShell command arguments or a log.
+No actual secret is in this change.
+
+## Staging activation gates
+1. Verify saved Access custom MFA policy, cookie security, app path coverage (including
+   nested paths), permitted identity source, plan entitlement and absence of bypass.
+   Verify Auth0 database-only connection, password configuration, verified email,
+   RS256, authorization-code grant and token endpoint auth method; no social connection
+   on this app. Verify rate limiting/abuse controls before exposing login.
+2. Review lockfile and tests, apply migration to staging only, configure secret and
+   custom staging domain only after authorization. Use synthetic accounts and data.
+3. Provision D1 test users with actual verified Auth0 issuer/subject; never seed from
+   a decoded unverified token. Provision staff_access_identities with actual Access
+   issuer/subject from verified administrative evidence. No public enrollment endpoint.
+   Confirm email match across identity providers; suspend/revoke sessions for removal.
+4. Enable auth for isolated staging; enable staff gate only after Access configuration
+   reviewed. Test actual OTP/independent MFA enrollment and challenge, deny unknown
+   users, invalid tokens, wrong subjects, revoked users, stale sessions, role changes,
+   unauthenticated routes, nested paths and alternate hostname bypass. Test sign-out
+   and reauthentication. Keep workers.dev and preview_urls disabled.
+5. Verify complete end-to-end behaviour, rate limits, revocation, operational logging
+   and cleanup of expired attempts/sessions, backup, privacy and production review.
+   No real client data, Google Drive connection or production activation in P02E.
+
+Provider references:
+- https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/
+- https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/
+- https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow
+- https://github.com/panva/jose

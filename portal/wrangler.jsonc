@@ -19,7 +19,14 @@
     "GOOGLE_OAUTH_REDIRECT_URI": "https://portal-staging.chambersofak.in/integrations/google/callback",
     "GOOGLE_OAUTH_SCOPE": "https://www.googleapis.com/auth/drive.file",
     "DOCUMENT_STORAGE_PROVIDER": "google-drive",
-    "GOOGLE_DRIVE_ENABLED": "false"
+    "GOOGLE_DRIVE_ENABLED": "false",
+    "PORTAL_AUTH_ENABLED": "false",
+    "PORTAL_STAFF_ACCESS_ENABLED": "false",
+    "PORTAL_ORIGIN": "https://portal-staging.chambersofak.in",
+    "AUTH0_DOMAIN": "chambersofak-staging.jp.auth0.com",
+    "AUTH0_CLIENT_ID": "m2CfyekOPT5imT1OLlU463sfuRDiwYVj",
+    "CF_ACCESS_TEAM_DOMAIN": "gentle-dream-ae60.cloudflareaccess.com",
+    "CF_ACCESS_AUD": "252916cfd148c99d44dfe2271586f58e7cbce124a0ed79ad88a4c8a186797d16"
   }
-  // No custom routes or secrets yet. R2 deferred.
+  // No custom routes or secrets yet. Auth remains disabled. R2 deferred.
 }
