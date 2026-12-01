@@ -1,0 +1,39 @@
+name: MSEFC writ-petition article draft exclusion validation
+on:
+  push:
+    branches: [content/msme-writ-petition-draft-validation-20261201]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '29101d7a6365a4be04ce27132ce58a04b415dced'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: node scripts/test-production.mjs
+      - name: Assert unpublished draft exclusion
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,existsSync,readdirSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const root='dist-production/';
+          const slug='writ-petition-against-msefc-proceedings';
+          const manifest=JSON.parse(readFileSync(root+'release-manifest.json','utf8'));
+          assert.equal(manifest.release,'29101d7a6365a4be04ce27132ce58a04b415dced');
+          assert.equal(Object.keys(manifest.urls).length,94);
+          assert.ok(!existsSync(root+'updates/'+slug+'.html'));
+          for(const file of ['sitemap.xml','feed.xml','index.html','legal-updates.html','release-manifest.json']){
+            assert.ok(!readFileSync(root+file,'utf8').includes(slug),'Draft leaked into '+file);
+          }
+          console.log('Unpublished article excluded from all checked discovery surfaces; 94 canonical routes retained.');
+          NODE
