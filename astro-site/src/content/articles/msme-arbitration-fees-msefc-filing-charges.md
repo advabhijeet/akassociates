@@ -11,7 +11,7 @@ published: "2026-12-01T00:00:00+05:30"
 modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-arbitration-fees-msefc-filing-charges.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-arbitration-fees-msefc-filing-charges-640.jpg"
-imageAlt: "Proposed watercolour illustration of an arbitration fee schedule, calculator, invoices and scales of justice"
+imageAlt: "MSME Arbitration Fees and MSEFC Filing Charges, with a watercolour court building, fee checklist, legal books, calculator, rupee coins and scales of justice"
 draft: true
 ---
 
