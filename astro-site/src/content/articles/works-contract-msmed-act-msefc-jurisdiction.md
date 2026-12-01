@@ -12,7 +12,7 @@ modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-works-contract-msmed-act-msefc-jurisdiction.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-works-contract-msmed-act-msefc-jurisdiction-640.jpg"
 imageAlt: "Works Contracts Under the MSMED Act, with a watercolour construction site, architectural plans, work order, legal books and scales of justice"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
@@ -72,7 +72,7 @@ The Court distinguished an integrated works contract from standalone supplies or
 
 ### Tata Power Company Ltd. v. Genesis Engineering Company
 
-In *Tata Power Company Ltd. v. Genesis Engineering Company*, 2023 SCC OnLine Del 2366, decided on 12 April 2023, the Delhi High Court treated the relevant composite work orders as works contracts and accepted the request for contractual arbitration under Section 11 of the Arbitration and Conciliation Act, 1996.
+In *Tata Power Company Ltd. v. Genesis Engineering Company*, 2023 SCC OnLine Del 2366 (2023:DHC:2649), decided on 12 April 2023, the Delhi High Court treated the relevant composite work orders as works contracts and accepted the request for contractual arbitration under Section 11 of the Arbitration and Conciliation Act, 1996.
 
 The case illustrates the risk of a competing forum application where the buyer disputes statutory coverage.
 
