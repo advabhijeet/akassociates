@@ -1,0 +1,90 @@
+name: MSEFC writ-petition article release candidate validation
+on:
+  push:
+    branches: [content/msme-writ-petition-release-validation-20261201]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd0cfd94f8cf6b7a74b4e8050692b0b2da3721695'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/verify-legacy-inventory.mjs
+      - run: node tools/validate-article-encoding.js
+        working-directory: .
+      - run: node tools/validate-insights-registry.js --strict
+        working-directory: .
+      - run: npm run build:production
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify native article discovery, metadata, links and image dimensions
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {chromium} from 'playwright';
+          const slug='writ-petition-against-msefc-proceedings';
+          const url='https://chambersofak.in/updates/'+slug+'.html';
+          const root='dist-production/';
+          const read=p=>readFileSync(root+p,'utf8');
+          const manifest=JSON.parse(read('release-manifest.json'));
+          assert.equal(manifest.release,'d0cfd94f8cf6b7a74b4e8050692b0b2da3721695');
+          assert.equal(Object.keys(manifest.urls).length,95);
+          assert.ok(manifest.urls[url]);
+          const html=read('updates/'+slug+'.html');
+          for(const p of ['sitemap.xml','feed.xml','legal-updates.html','index.html'])assert.ok(read(p).includes(slug),p);
+          assert.ok(!read('sitemap.xml').includes('publishing-example'));
+          assert.ok(!read('feed.xml').includes('publishing-example'));
+          assert.match(readFileSync('dist/updates/'+slug+'.html','utf8'),/noindex,nofollow/);
+          const browser=await chromium.launch();
+          try{
+            const page=await browser.newPage();
+            await page.route('**/*',r=>r.abort());
+            await page.setContent(html,{waitUntil:'domcontentloaded'});
+            const info=await page.evaluate(()=>{
+              const meta=n=>document.querySelector('meta[name="'+n+'"],meta[property="'+n+'"]')?.content;
+              const schemas=[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent));
+              return {title:document.title,canonical:document.querySelector('link[rel=canonical]')?.href,og:meta('og:url'),image:meta('og:image'),description:meta('description'),robots:meta('robots'),h1:[...document.querySelectorAll('h1')].map(e=>e.textContent.trim()),schema:schemas.find(s=>s['@type']==='BlogPosting'),breadcrumb:schemas.some(s=>s['@type']==='BreadcrumbList'),alt:document.querySelector('[data-reading-body] img')?.alt,links:[...document.querySelectorAll('[data-reading-body] a[href]')].map(a=>a.getAttribute('href'))};
+            });
+            assert.equal(info.title,'Writ Petition Against MSEFC: Maintainability and Remedies | Chambers of AK');
+            assert.equal(info.canonical,url);assert.equal(info.og,url);assert.equal(info.robots,'index,follow');
+            assert.equal(info.h1.length,1);assert.equal(info.h1[0],'When Can an MSEFC Proceeding Be Challenged Through a Writ Petition?');
+            assert.ok(info.description&&info.schema&&info.breadcrumb&&info.alt);
+            assert.ok(info.image.endsWith('citadel-thumb-'+slug+'.jpg'));
+            assert.ok(info.links.some(h=>h.includes('indiankanoon.org/doc/121203247/')));
+            assert.ok(info.links.some(h=>h.includes('indiankanoon.org/doc/65828442/')));
+            for(const link of info.links){const u=new URL(link,url);if(u.origin===new URL(url).origin)assert.ok(manifest.urls[u.origin+u.pathname],'Missing linked route '+u.pathname);}
+            for(const [path,w,h] of [['assets/img/citadel/citadel-thumb-'+slug+'.jpg',1200,675],['assets/img/citadel/cards/citadel-thumb-'+slug+'-640.jpg',640,360]]){
+              const data='data:image/jpeg;base64,'+readFileSync(root+path).toString('base64');
+              const dimensions=await page.evaluate(async data=>{const img=new Image();img.src=data;await img.decode();return [img.naturalWidth,img.naturalHeight];},data);
+              assert.deepEqual(dimensions,[w,h]);console.log('Verified artwork '+path+' '+w+'x'+h);
+            }
+            for(const source of ['section-19-msmed-act-75-percent-pre-deposit','section-34-arbitration-award-challenge','section-34-arbitration-limitation-3-months-30-days','msefc-notice-buyer-reply-defences-documents','works-contract-msmed-act-msefc-jurisdiction','after-msefc-award-challenge-deposit-stay-enforcement','msme-facilitation-council-process']){
+              await page.setContent(read('updates/'+source+'.html'),{waitUntil:'domcontentloaded'});
+              const links=await page.locator('[data-reading-body] a[href]').evaluateAll(a=>a.map(e=>e.getAttribute('href')));
+              assert.ok(links.some(h=>new URL(h,'https://chambersofak.in/updates/'+source+'.html').href===url),'Missing reciprocal body link '+source);
+            }
+            console.log('95 canonical routes; article metadata, references, seven reciprocal links, artwork, discovery surfaces and preview noindex verified.');
+          }finally{await browser.close();}
+          NODE
+      - run: node scripts/test-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: msme-writ-petition-release-browser-report
+          path: astro-site/qa-output/
+      - run: node scripts/test-publishing.mjs
