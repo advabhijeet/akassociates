@@ -86,7 +86,7 @@ The following examples are hypothetical. They identify issues for examination, n
 
 Create an order-wise and invoice-wise schedule recording the contract date, each amendment, registration and classification history, actual supply or certified performance date, acceptance or objections, invoice date, due date, receipts and outstanding balance. For construction or services, running-account bills and measurement records may help distinguish the billing date from the underlying performance.
 
-Where there are several work orders, do not assume they are all part of one indivisible contract or that separate invoices create separate contracts. Examine the underlying agreements and amendments. If a claim spans the registration date, segregate the amounts and articulate the legal basis for each period.
+Where there are several work orders, do not assume they are all part of one indivisible contract or that separate invoices create separate contracts. Examine the underlying agreements and amendments. If a claim spans the registration date, segregate the amounts and articulate the legal basis for each period. The [works-contract jurisdiction guide](/updates/works-contract-msmed-act-msefc-jurisdiction.html) examines the separate controversy over composite contracts.
 
 A supplier should disclose the actual chronology, including adverse dates, and explain any pre-existing registration. A buyer should preserve the objection at the earliest appropriate stage, while separately addressing performance, payment, limitation, interest and any properly maintainable counterclaim. Do not rely solely on a registration objection and neglect the merits of the dispute.
 
