@@ -11,7 +11,7 @@ published: "2026-12-01T00:00:00+05:30"
 modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-traders-distributors-delayed-payment-recovery.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-traders-distributors-delayed-payment-recovery-640.jpg"
-imageAlt: "Proposed watercolour illustration of a wholesale warehouse, distribution records, invoices and legal scales"
+imageAlt: "MSME Traders and Distributors: Delayed Payment Recovery, with a watercolour wholesale warehouse, delivery truck, Udyam registration, invoice, law books and scales of justice"
 draft: true
 ---
 
