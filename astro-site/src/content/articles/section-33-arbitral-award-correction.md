@@ -21,7 +21,7 @@ An award may contain an incorrect total, a transcription error, an ambiguous ope
 
 The distinction is important for two reasons. First, the tribunal's mandate ordinarily ends with termination of proceedings, subject to Sections 33 and 34(4). Second, a qualifying Section 33 request affects the commencement of limitation for challenging an award under Section 34(3).
 
-Begin with the signed award, the complete pleadings and the relief sought in the arbitration. Compare the tribunal's findings and operative directions with the claims submitted for decision. Identify whether the problem concerns recording the decision, understanding it, completing adjudication of an omitted claim or challenging the decision itself.
+Begin with the signed award, the complete pleadings and the relief sought in the arbitration. Compare the tribunal's findings and operative directions with the claims submitted for decision. Identify whether the problem concerns recording the decision, understanding it, completing adjudication of an omitted claim or challenging the decision itself. The [ex-parte MSEFC award challenge guide](/updates/challenge-ex-parte-msefc-arbitration-award.html) distinguishes procedural recall from correction and setting aside a final award.
 
 ## Section 33: remedies and statutory periods
 
