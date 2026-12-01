@@ -11,7 +11,7 @@ published: "2026-12-01T00:00:00+05:30"
 modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-works-contract-msmed-act-msefc-jurisdiction.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-works-contract-msmed-act-msefc-jurisdiction-640.jpg"
-imageAlt: "Proposed watercolour illustration of a works contract, construction plans, building works and scales of justice"
+imageAlt: "Works Contracts Under the MSMED Act, with a watercolour construction site, architectural plans, work order, legal books and scales of justice"
 draft: true
 ---
 
