@@ -72,7 +72,7 @@ The case also demonstrates that not every disposal order is necessarily an award
 
 In [*Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan*](https://indiankanoon.org/doc/184375427/), Civil Appeal No. 2899 of 2021, decided on 15 December 2021, the Council issued a payment direction when the buyer did not participate. The Supreme Court examined the actual procedure, including the absence of lawful arbitral adjudication. Paragraphs 9–13 distinguish unsuccessful conciliation from arbitration and identify the applicable arbitral provisions, including Sections 20, 23, 24 and 25.
 
-The Court treated the particular order as legally ineffective rather than a valid arbitral award, and did not reject the challenge simply for failure to use Section 34. The decision does not establish that every ex parte award or every defective notice is necessarily a nullity. Its reasoning depends on the absence of the statutory arbitral process itself.
+The Court treated the particular order as legally ineffective rather than a valid arbitral award, and did not reject the challenge simply for failure to use Section 34. The decision does not establish that every ex parte award or every defective notice is necessarily a nullity. See the [ex-parte MSEFC award challenge guide](/updates/challenge-ex-parte-msefc-arbitration-award.html) for the distinct remedies following procedural default or a final award. Its reasoning depends on the absence of the statutory arbitral process itself.
 
 ### Mahakali Foods and the same Council question
 
