@@ -96,7 +96,7 @@ An indicative assessment is not an arbitral award. A negotiated settlement shoul
 
 ## Step 6: follow the formal MSEFC reference
 
-Where the preliminary process is skipped or unsuccessful, follow the formal reference. Under the applicable Section 18 framework, conciliation precedes arbitration; if conciliation fails and terminates, the dispute may move to arbitration by the Council or a referred institution. Comply with actual directions and check whether the proceeding is at scrutiny, conciliation or arbitration.
+Where the preliminary process is skipped or unsuccessful, follow the formal reference. Under the applicable Section 18 framework, conciliation precedes arbitration; if conciliation fails and terminates, the dispute may move to arbitration by the Council or a referred institution. Comply with actual directions and check whether the proceeding is at scrutiny, conciliation or arbitration. See the [MSEFC award without prior conciliation guide](/updates/msefc-award-without-prior-conciliation.html) for the notice and termination records needed to establish that transition.
 
 Section 18(5) sets a 90-day statutory period for deciding a reference. Do not read this as a guarantee that payment or an award will be received within 90 days of clicking submit. Preserve separate dates for the application, reference, notices, commencement, termination of conciliation and award. These may matter for limitation or a subsequent procedural objection.
 
