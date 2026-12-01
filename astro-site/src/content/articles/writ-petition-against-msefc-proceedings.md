@@ -12,7 +12,7 @@ modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-writ-petition-against-msefc-proceedings.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-writ-petition-against-msefc-proceedings-640.jpg"
 imageAlt: "Writ Petition Against MSEFC Proceedings, with a watercolour depiction of a High Court, legal books, writ petition, arbitral award and scales of justice"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
