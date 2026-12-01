@@ -12,7 +12,7 @@ modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-challenge-ex-parte-msefc-arbitration-award.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-challenge-ex-parte-msefc-arbitration-award-640.jpg"
 imageAlt: "Ex-Parte MSEFC Award: Challenge Under Section 34, illustrated with an empty hearing chair, notice envelope, arbitral award file, legal books and scales of justice"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
