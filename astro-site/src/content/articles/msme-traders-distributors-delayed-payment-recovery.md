@@ -12,7 +12,7 @@ modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-traders-distributors-delayed-payment-recovery.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-traders-distributors-delayed-payment-recovery-640.jpg"
 imageAlt: "MSME Traders and Distributors: Delayed Payment Recovery, with a watercolour wholesale warehouse, delivery truck, Udyam registration, invoice, law books and scales of justice"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
