@@ -29,7 +29,7 @@ A registration-timing objection can involve at least three questions:
 2. Was it a supplier for the purposes of Section 2(n) and the payment and interest obligations under Sections 15–17?
 3. Is a reference under Section 18 maintainable, and can the particular relief claimed be granted?
 
-These questions overlap but are not identical. The expression concerning parties to a dispute in Section 18(1) must be read with the amount due under Section 17. An eligible reference does not establish every element of the underlying claim. The definition of supplier in Section 2(n) must be read in full, including its specific inclusive categories.
+These questions overlap but are not identical. The expression concerning parties to a dispute in Section 18(1) must be read with the amount due under Section 17. An eligible reference does not establish every element of the underlying claim. The definition of supplier in Section 2(n) must be read in full, including its specific inclusive categories. See the [traders and distributors eligibility guide](/updates/msme-traders-distributors-delayed-payment-recovery.html) for the separate issue of trading-only registration and Section 2(n)(iii).
 
 The applicable registration regime must be identified separately from current classification thresholds. A certificate issued today is not a substitute for historical evidence of the nature, classification and registration of the business. The date of commencement of business appearing on a certificate must not automatically be treated as the date of registration.
 
