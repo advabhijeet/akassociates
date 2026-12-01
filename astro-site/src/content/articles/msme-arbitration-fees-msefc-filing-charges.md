@@ -231,7 +231,7 @@ No. The identified MSE-ODR guidelines provide limited one-time assistance up to 
 
 ## Conclusion
 
-Before initiating an MSME delayed-payment claim, distinguish the Council processing fee from arbitrator remuneration, administrative expenses, advance deposits and post-award court requirements. Bihar's 2026 rules make the Fourth Schedule particularly relevant to budgeting, but accurate calculation still depends on the applicable legal framework and official fee demand. Preserve payment records, limitation and a reasoned claim valuation.
+Before initiating an MSME delayed-payment claim, distinguish the Council processing fee from arbitrator remuneration, administrative expenses, advance deposits and post-award court requirements. Bihar's 2026 rules make the Fourth Schedule particularly relevant to budgeting, but accurate calculation still depends on the applicable legal framework and official fee demand. Preserve payment records, limitation and a reasoned claim valuation. For delay-related fee reduction and extension costs, see the [Section 29A MSME arbitration guide](/updates/section-29a-msme-arbitration-mandate-extension.html).
 
 ## References / Sources
 
