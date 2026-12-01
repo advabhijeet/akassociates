@@ -78,7 +78,7 @@ Prepare a compact set of readable PDFs, retain editable originals and follow the
 
 If no formal purchase order exists, preserve correspondence, delivery records, accepted invoices and other evidence proving the underlying transaction. Do not treat a legacy Samadhaan FAQ about affidavits or combined PDF uploads as a verified current ODR upload rule.
 
-Where several work orders or projects are involved, build a separate schedule for each contract first. Whether claims can be grouped is a legal and procedural question; a portal's ability to accept multiple attachments does not resolve it.
+Where several work orders or projects are involved, build a separate schedule for each contract first. Whether claims can be grouped is a legal and procedural question; a portal's ability to accept multiple attachments does not resolve it. For composite execution contracts, see the [works-contract jurisdiction guide](/updates/works-contract-msmed-act-msefc-jurisdiction.html) before selecting the statutory forum.
 
 ## Step 4: file and preserve the submission record
 
