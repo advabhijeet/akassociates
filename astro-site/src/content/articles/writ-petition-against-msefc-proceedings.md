@@ -66,7 +66,7 @@ In *Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan*, Civil Appeal No. 289
 
 At paragraphs 9–14, the Supreme Court distinguished conciliation from adjudication. It held that the impugned order could not constitute an arbitral award in law and that Section 34 was consequently not the appropriate remedy against that order. It quashed the direction and permitted a lawful arbitration to proceed without deciding the underlying payment claim.
 
-The distinction is important. A party cannot establish that no arbitration occurred merely by pointing to an adverse award, an unsuccessful defence or its own absence. A tribunal may conduct an ex-parte arbitration in accordance with law. Examine the termination of conciliation, arbitration notice, opportunity to present the case, proceedings and award before characterising the defect.
+The distinction is important. A party cannot establish that no arbitration occurred merely by pointing to an adverse award, an unsuccessful defence or its own absence. A tribunal may conduct an ex-parte arbitration in accordance with law. Examine the termination of conciliation, arbitration notice, opportunity to present the case, proceedings and award before characterising the defect. See the [MSEFC award without prior conciliation guide](/updates/msefc-award-without-prior-conciliation.html) for the stage-specific procedural requirements and recent authorities.
 
 ## The five-judge reference in Tamil Nadu Cements
 
