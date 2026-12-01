@@ -12,7 +12,7 @@ modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-section-29a-msme-arbitration-mandate-extension.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-29a-msme-arbitration-mandate-extension-640.jpg"
 imageAlt: "Section 29A: MSME Arbitration Mandate, with a watercolour illustration of a brass clock, blank calendar, arbitration file, law books and scales of justice"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
