@@ -41,7 +41,7 @@ These are different clocks. The 90-day period is not a 90-day award-mandate limi
 
 ## Why Section 29A's application to MSME arbitration is disputed
 
-Under the existing Section 18(3), after failed and terminated conciliation, the Council may itself arbitrate or refer the dispute to an arbitration institution. The Arbitration Act applies as if the dispute arose from an arbitration agreement within Section 7. Section 2(4) of the Arbitration Act also addresses statutory arbitrations, subject to inconsistency with the governing enactment. Section 24 of the MSMED Act gives Sections 15–23 overriding effect over inconsistent law.
+Under the existing Section 18(3), after failed and terminated conciliation, the Council may itself arbitrate or refer the dispute to an arbitration institution. The [MSEFC award without prior conciliation guide](/updates/msefc-award-without-prior-conciliation.html) addresses defects in that statutory transition separately from mandate expiry. The Arbitration Act applies as if the dispute arose from an arbitration agreement within Section 7. Section 2(4) of the Arbitration Act also addresses statutory arbitrations, subject to inconsistency with the governing enactment. Section 24 of the MSMED Act gives Sections 15–23 overriding effect over inconsistent law.
 
 The question is therefore not whether the Arbitration Act applies at all. It is whether its particular mandate-expiry and substitution provisions can operate consistently with the special MSMED framework.
 
