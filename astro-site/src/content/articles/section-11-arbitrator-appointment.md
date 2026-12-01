@@ -126,7 +126,7 @@ An appointment order constitutes the tribunal; it does not decide entitlement to
 
 See our [Section 9 interim relief guide](/updates/section-9-arbitration-interim-relief.html) and [commercial contract review checklist](/updates/commercial-contract-review-checklist.html).
 
-MSME delayed-payment disputes under Section 18 of the MSMED Act operate through a separate statutory mechanism; do not assume that a contractual Section 11 petition and an MSEFC reference are interchangeable. See our [forum comparison](/updates/msme-delayed-payment-vs-civil-suit-vs-arbitration.html).
+MSME delayed-payment disputes under Section 18 of the MSMED Act operate through a separate statutory mechanism; do not assume that a contractual Section 11 petition and an MSEFC reference are interchangeable. The [Section 29A MSME arbitration guide](/updates/section-29a-msme-arbitration-mandate-extension.html) discusses the separate competent-court question for mandate extensions. See our [forum comparison](/updates/msme-delayed-payment-vs-civil-suit-vs-arbitration.html).
 
 ## Frequently asked questions
 
