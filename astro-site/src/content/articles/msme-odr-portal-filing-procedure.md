@@ -38,7 +38,7 @@ The filing channel changed in 2025. It should not be confused with the later MSM
 
 The delayed-payment mechanism concerns qualifying micro and small suppliers of goods or services. Do not assume that every enterprise carrying an MSME or Udyam certificate has an enforceable claim under Chapter V.
 
-Check the legal name of the enterprise, registration history, nature of its activity, constitution and authority to act. Compare the registration date against the contract and the supplies for which payment is claimed. A late registration or a transaction involving trading activity requires particular legal review. Eligibility may be contested even if the application is accepted by the portal.
+Check the legal name of the enterprise, registration history, nature of its activity, constitution and authority to act. Compare the registration date against the contract and the supplies for which payment is claimed. A late registration or a transaction involving trading activity requires particular legal review. Eligibility may be contested even if the application is accepted by the portal. The [traders and distributors guide](/updates/msme-traders-distributors-delayed-payment-recovery.html) examines the trading restriction and transaction-specific supplier status.
 
 Under the Section 18(4) framework, supplier-side territorial jurisdiction is central, even when the buyer is in another State. Establish the relevant supplier location and identify the competent Council rather than choosing a Council solely because the purchaser or delivery site is there.
 
