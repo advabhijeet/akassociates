@@ -11,7 +11,7 @@ published: "2026-12-01T00:00:00+05:30"
 modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msefc-award-without-prior-conciliation.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msefc-award-without-prior-conciliation-640.jpg"
-imageAlt: "Proposed watercolour illustration of a conciliation file, an arbitration award, procedural records and scales of justice"
+imageAlt: "MSEFC Award Without Conciliation: Section 18 procedural challenge, with separate conciliation and arbitration files, calendar, legal books and scales of justice"
 draft: true
 ---
 
