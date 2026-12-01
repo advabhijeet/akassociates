@@ -1,10 +1,10 @@
 # AK Chambers Portal — Phase 1 foundation
 
-Status: development only; no live client data or authentication provider connected; staging D1 resource provisioned, schema application pending. Existing public website remains unchanged. This directory is excluded from GitHub Pages by the root Jekyll config and the deployment boundary validator. Because the repository is public, source code is public even when excluded from Pages.
+Status: development only; no live client data or authentication provider connected; staging D1 resource provisioned, schema applied locally and remotely. Existing public website remains unchanged. This directory is excluded from GitHub Pages by the root Jekyll config and the deployment boundary validator. Because the repository is public, source code is public even when excluded from Pages.
 
 ## Architecture
 
-One repository; independently deployed Cloudflare Worker; D1 for relational records; private R2 for documents in a later phase. Proposed host: portal.chambersofak.in, with /office and /client namespaces. No public route, workers.dev endpoint, or preview URL is enabled in this initial configuration. No route provides private records. The health endpoint returns only a generic service status. No hardcoded user, password, token, real case data or secret.
+One repository; independently deployed Cloudflare Worker; D1 for relational records; private Google Drive for authorised documents; R2 deferred. Proposed host: portal.chambersofak.in, with /office and /client namespaces. No public route, workers.dev endpoint, or preview URL is enabled in this initial configuration. No route provides private records. The health endpoint returns only a generic service status. No hardcoded user, password, token, real case data or secret.
 
 ## Local verification
 
@@ -17,10 +17,10 @@ From portal/, with Wrangler installed and an authenticated Cloudflare account, r
 
 ## Phase 1 next steps
 
-1. Staging D1 is provisioned and bound as DB; Worker deployment and private R2 provisioning remain pending. Separate production resources and credentials.
+1. Staging D1 is provisioned and bound as DB; Worker deployment and Google Drive authorisation remain pending. Separate production resources and credentials.
 2. Select and configure managed OIDC identity provider with invitation-only accounts, verified email, MFA for staff, server-held sessions, CSRF protection and safe password recovery. Match immutable issuer/subject pairs; never trust a role supplied by the browser.
 3. Add API middleware deriving authenticated principals from verified sessions and active database memberships; load matter assignments and client associations from D1 for each request. The pure policy helpers are not authentication.
-4. Apply the SQL migration only to a new staging D1 database. Test schema, foreign keys and cross-client denial using synthetic fixtures.
+4. Initial schema applied to the dedicated staging database. Test foreign keys and cross-client denial using synthetic fixtures.
 5. Implement client/matter forms and authenticated office/client views. Only release deliberately approved hearing summaries and documents. Establish audit logging and revocation before onboarding.
 6. Add billing based on Stable v1 accounting behavior, then documents, expenses, calendar and migration.
 

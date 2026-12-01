@@ -9,7 +9,7 @@ Preserve invoice numbering by Indian financial year; separate draft/issued/revis
 Use integer paise, explicit rounding and currency, unique financial-year invoice sequences, atomic D1 batch writes and idempotency constraints. Validate all inputs server-side. No tax assumptions: confirm invoice/receipt format and GST/TDS treatment before implementation. Preserve current branding and quotation/invoice layouts.
 
 ## Security requirements
-Managed OIDC with verified accounts, staff MFA, active memberships, least privilege, short-lived server sessions, CSRF, rate limits and audit trails. Never trust client role/identity or object ID alone. Private R2; every read/upload requires scope check; short-lived signed access only when needed. No public buckets, sensitive cache, secrets or client data in GitHub. Keep office and client response schemas separate, redact internal notes, use explicit publishing. Separate staging and production resources. Review applicable privacy and professional duties and confirm backup recovery.
+Managed OIDC with verified accounts, staff MFA, active memberships, least privilege, short-lived server sessions, CSRF, rate limits and audit trails. Never trust client role/identity or object ID alone. Private Google Drive via a provider abstraction (R2 deferred); every read/upload requires scope check and explicit document registration. No public links or buckets, sensitive cache, secrets or client data in GitHub. Keep office and client response schemas separate, redact internal notes, use explicit publishing. Separate staging and production resources. Review applicable privacy and professional duties and confirm backup recovery.
 
 ## Milestones
 P01 foundation and deployment exclusion (this change).
