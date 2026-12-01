@@ -45,7 +45,7 @@ test("health is generic and all portal routes fail closed", async () => {
   assert.equal(health.headers.get("cache-control"),"no-store");
   assert.match(health.headers.get("x-robots-tag"),/noindex/);
   assert.equal((await request("/health","POST")).status,405);
-  for (const path of ["/","/office","/office/cases","/client","/client/bills","/api","/api/clients"]) {
+  for (const path of ["/","/office","/office/cases","/client","/client/bills","/api","/api/clients","/integrations","/integrations/google/connect","/integrations/google/callback?code=synthetic&state=synthetic"]) {
     assert.equal((await request(path)).status,503);
     assert.equal((await request(path,"POST")).status,503);
   }

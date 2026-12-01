@@ -21,7 +21,8 @@ export default {
     // Fail closed until managed identity, sessions and database access are implemented.
     if (path === "/" || path === "/office" || path.startsWith("/office/") ||
         path === "/client" || path.startsWith("/client/") ||
-        path === "/api" || path.startsWith("/api/")) {
+        path === "/api" || path.startsWith("/api/") ||
+        path === "/integrations" || path.startsWith("/integrations/")) {
       return json({error: "Portal not available"}, 503);
     }
     return json({error: "Not found"}, 404);
