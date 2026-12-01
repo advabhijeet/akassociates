@@ -1,0 +1,29 @@
+const headers = {
+  "Cache-Control": "no-store",
+  "X-Robots-Tag": "noindex, nofollow, noarchive",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+  "Content-Type": "application/json; charset=utf-8"
+};
+
+function json(body, status, extra = {}) {
+  return new Response(JSON.stringify(body), {status, headers: {...headers, ...extra}});
+}
+
+export default {
+  async fetch(request) {
+    const path = new URL(request.url).pathname;
+    if (path === "/health") {
+      if (request.method !== "GET") return json({error: "Method not allowed"}, 405, {Allow: "GET"});
+      return json({status: "ok", stage: "foundation"}, 200);
+    }
+    // Fail closed until managed identity, sessions and database access are implemented.
+    if (path === "/" || path === "/office" || path.startsWith("/office/") ||
+        path === "/client" || path.startsWith("/client/") ||
+        path === "/api" || path.startsWith("/api/")) {
+      return json({error: "Portal not available"}, 503);
+    }
+    return json({error: "Not found"}, 404);
+  }
+};

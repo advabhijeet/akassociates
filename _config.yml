@@ -2,6 +2,7 @@ url: "https://chambersofak.in"
 baseurl: ""
 
 exclude:
+  - portal
   - docs
   - preview
   - tools

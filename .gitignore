@@ -1,3 +1,10 @@
 .vs/
 
 node_modules/
+
+# Portal local secrets and build output
+portal/.dev.vars*
+portal/.env*
+portal/.wrangler/
+portal/dist/
+portal/coverage/

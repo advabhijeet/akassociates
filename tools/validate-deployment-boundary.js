@@ -29,6 +29,7 @@ const requiredPublicFiles = [
 ];
 
 const requiredExclusions = [
+  "portal",
   "docs",
   "preview",
   "tools",
@@ -67,6 +68,7 @@ const forbiddenPublicCopyPhrases = [
 ];
 
 const excludedPublicCopyRoots = new Set([
+  "portal",
   ".git",
   ".github",
   "docs",
