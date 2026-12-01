@@ -52,7 +52,7 @@ Sections 15 and 16 regulate delayed payment and statutory interest. Section 17 t
 
 The competing interpretations are whether an indivisible works contract is a distinct transaction outside that framework, or whether the Act covers such a contract because it includes the supply of goods or the rendering of services and contains no express works-contract exclusion.
 
-A supplier should establish both its eligibility and the statutory character of the particular amount claimed. A certificate of registration alone does not answer either the nature of the transaction or every objection to jurisdiction. See the [registration timing guide](/updates/msme-registration-after-contract-supply.html).
+A supplier should establish both its eligibility and the statutory character of the particular amount claimed. A certificate of registration alone does not answer either the nature of the transaction or every objection to jurisdiction. For mixed trading and manufacturing or service activities, see the [traders and distributors eligibility guide](/updates/msme-traders-distributors-delayed-payment-recovery.html). See the [registration timing guide](/updates/msme-registration-after-contract-supply.html).
 
 ## Public procurement preference is not the same as delayed-payment recovery
 
