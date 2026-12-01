@@ -1,6 +1,6 @@
 # AK Chambers Portal — Phase 1 foundation
 
-Status: development only; no live client data, authentication provider or cloud resources connected. Existing public website remains unchanged. This directory is excluded from GitHub Pages by the root Jekyll config and the deployment boundary validator. Because the repository is public, source code is public even when excluded from Pages.
+Status: development only; no live client data or authentication provider connected; staging D1 resource provisioned, schema application pending. Existing public website remains unchanged. This directory is excluded from GitHub Pages by the root Jekyll config and the deployment boundary validator. Because the repository is public, source code is public even when excluded from Pages.
 
 ## Architecture
 
@@ -17,7 +17,7 @@ From portal/, with Wrangler installed and an authenticated Cloudflare account, r
 
 ## Phase 1 next steps
 
-1. Establish staging Worker, D1 and private R2 resources in the existing Cloudflare account. Separate production resources and credentials.
+1. Staging D1 is provisioned and bound as DB; Worker deployment and private R2 provisioning remain pending. Separate production resources and credentials.
 2. Select and configure managed OIDC identity provider with invitation-only accounts, verified email, MFA for staff, server-held sessions, CSRF protection and safe password recovery. Match immutable issuer/subject pairs; never trust a role supplied by the browser.
 3. Add API middleware deriving authenticated principals from verified sessions and active database memberships; load matter assignments and client associations from D1 for each request. The pure policy helpers are not authentication.
 4. Apply the SQL migration only to a new staging D1 database. Test schema, foreign keys and cross-client denial using synthetic fixtures.
@@ -27,3 +27,19 @@ From portal/, with Wrangler installed and an authenticated Cloudflare account, r
 ## Release gates
 
 Verify public site build excludes portal/ including SQL and config files (and excludes secrets from git entirely). Confirm Cloudflare public website deployment settings separately if not using GitHub Pages. No production data before access-control integration tests, backup/restore tests, document authorization tests and legal privacy review. Do not import real records into previews, logs, tests, or this repository.
+
+## Staging D1 setup
+
+The staging database binding is DB. From portal/, apply and inspect the migration locally first:
+
+    npx wrangler d1 migrations list ak-chambers-db-staging --local
+    npx wrangler d1 migrations apply ak-chambers-db-staging --local
+    npx wrangler d1 execute ak-chambers-db-staging --local --command "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"
+
+After verifying the local schema, explicitly apply to the newly provisioned staging database:
+
+    npx wrangler d1 migrations list ak-chambers-db-staging --remote
+    npx wrangler d1 migrations apply ak-chambers-db-staging --remote
+    npx wrangler d1 execute ak-chambers-db-staging --remote --command "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"
+
+Never target Rule & Ratio or a production database. No real client records in staging. Database IDs are resource identifiers, not credentials; Cloudflare credentials must remain outside this public repository. Local development remains local.
