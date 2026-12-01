@@ -12,7 +12,7 @@ modified: "2026-12-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msefc-award-without-prior-conciliation.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msefc-award-without-prior-conciliation-640.jpg"
 imageAlt: "MSEFC Award Without Conciliation: Section 18 procedural challenge, with separate conciliation and arbitration files, calendar, legal books and scales of justice"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
