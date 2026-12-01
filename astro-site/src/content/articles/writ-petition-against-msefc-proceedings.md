@@ -165,7 +165,7 @@ For a proposed constitutional petition, identify the specific impugned act, the 
 
 A supplier may have a grievance about administrative inaction, failure to process a reference or prolonged pendency. Such a grievance differs from an award debtor's challenge to a completed arbitration.
 
-Consider the applicable statutory timetable, actual stage, reasons for delay, representations, any institutional remedy and the authority's legal duty. Where appropriate, a petition seeking performance of a statutory duty may be considered. A direction to process or decide a matter in accordance with law is distinct from asking a High Court to adjudicate disputed invoices or guarantee recovery.
+Consider the applicable statutory timetable, actual stage, reasons for delay, representations, any institutional remedy and the authority's legal duty. See the [Section 29A MSME arbitration guide](/updates/section-29a-msme-arbitration-mandate-extension.html) for the contested relationship between the statutory disposal period and mandate extensions. Where appropriate, a petition seeking performance of a statutory duty may be considered. A direction to process or decide a matter in accordance with law is distinct from asking a High Court to adjudicate disputed invoices or guarantee recovery.
 
 ## The 2026 statutory transition
 
