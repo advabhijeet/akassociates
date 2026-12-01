@@ -70,6 +70,8 @@ Amendment Act section 8 amends Section 18 as substituted by Section 62 read with
 - Completion of mediation within 90 days from the date fixed for first appearance.
 - The Council's action to take up or refer arbitration within 30 days of termination of unsuccessful mediation.
 - Making the award within 90 days from completion of pleadings.
+
+For the current framework and the distinction between disposal deadlines and arbitral mandate expiry, see the [Section 29A MSME arbitration guide](/updates/section-29a-msme-arbitration-mandate-extension.html).
 - Territorial jurisdiction linked to the supplier's official address under Section 8 registration, with the buyer located anywhere in India.
 - An enabling provision for a notified online dispute-resolution mechanism and prescribed procedures, including electronic pleadings, evidence and audio-video proceedings.
 
