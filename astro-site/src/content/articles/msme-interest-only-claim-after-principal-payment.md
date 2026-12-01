@@ -120,7 +120,7 @@ Do not assume either that every waiver is enforceable or that every prior settle
 | Correspondence and balance confirmations | Disputes and possible limitation issues |
 | Settlement documents and prior pleadings | Scope of earlier resolution |
 
-A buyer may challenge supplier eligibility, the dates of acceptance, delay, rates, compounding, appropriation, limitation, jurisdiction or earlier resolution. Payment of principal alone does not answer those questions. See the [MSEFC buyer reply guide](/updates/msefc-notice-buyer-reply-defences-documents.html) and [registration-timing guide](/updates/msme-registration-after-contract-supply.html).
+A buyer may challenge supplier eligibility, the dates of acceptance, delay, rates, compounding, appropriation, limitation, jurisdiction or earlier resolution. Payment of principal alone does not answer those questions. See the [MSEFC buyer reply guide](/updates/msefc-notice-buyer-reply-defences-documents.html) and [registration-timing guide](/updates/msme-registration-after-contract-supply.html). For integrated project contracts, also examine [works-contract coverage](/updates/works-contract-msmed-act-msefc-jurisdiction.html) before assuming statutory interest is available.
 
 ## Filing and the 2026 statutory transition
 
