@@ -1,0 +1,312 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {createAuthHandler, exchange} from "../src/auth.mjs";
+import {ATTEMPT_CAP, AUTH_LIMITS, checkAuthLimit, cleanupExpired} from "../src/auth-safeguards.mjs";
+import worker from "../src/worker.mjs";
+const origin="https://portal-staging.chambersofak.in";
+const issuer="https://synthetic.jp.auth0.com/";
+const accessIssuer="https://synthetic.cloudflareaccess.com";
+const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
+const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
+function fixture(overrides={}){
+  const sql=new DatabaseSync(":memory:");
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
+    sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
+  }
+  sql.exec("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('c1','TEST','Synthetic','individual'); INSERT INTO client_memberships(client_id,user_id) VALUES('c1','client');");
+  sql.prepare("INSERT INTO staff_access_identities(user_id,issuer,subject) VALUES(?,?,?)").run("staff",accessIssuer,"access-staff");
+  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null},async run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){sql.exec("BEGIN");try{for(const w of writes)await w.run();sql.exec("COMMIT")}catch(e){sql.exec("ROLLBACK");throw e}}};
+  const env={DB:db,PORTAL_AUTH_ENABLED:"true",PORTAL_STAFF_ACCESS_ENABLED:"true",PORTAL_ORIGIN:origin,AUTH0_CLIENT_SECRET:"synthetic-only",PORTAL_RATE_LIMIT_KEY:"a".repeat(43),AUTH0_DOMAIN:"synthetic.jp.auth0.com",AUTH0_CLIENT_ID:"synthetic-client-id",CF_ACCESS_TEAM_DOMAIN:"synthetic.cloudflareaccess.com",CF_ACCESS_AUD:"a".repeat(64)};
+  const seen=[];
+  const allow={async limit(input){seen.push(input.key);return {success:true}}};
+  env.LOGIN_LIMITER=allow;
+  env.CALLBACK_LIMITER=allow;
+  let exchanges=0;
+  const handler=createAuthHandler({exchange:async code=>{exchanges++;return code},verifyId:async code=>({issuer,subject:code,email:code+"@example.test"}),
+    verifyAccess:async token=>{if(!["valid","wrong-sub","wrong-email"].includes(token))throw Error("deny");return {issuer:accessIssuer,subject:token==="wrong-sub"?"other":"access-staff",email:token==="wrong-email"?"other@example.test":"staff@example.test"}},...overrides});
+  const req=(path,opts={})=>handler(new Request(origin+path,{...opts,headers:{"CF-Connecting-IP":"192.0.2.10",...opts.headers}}),env,json,headers);
+  const start=async area=>{const r=await req("/login?area="+area);assert.equal(r.status,303);const u=new URL(r.headers.get("location"));assert.equal(u.searchParams.get("code_challenge_method"),"S256");return {state:u.searchParams.get("state"),cookie:r.headers.get("set-cookie").split(";")[0]}};
+  const callback=(a,code,c=a.cookie)=>req("/auth/callback?state="+a.state+"&code="+code,{headers:{Cookie:c}});
+  const login=async(area,code)=>{const a=await start(area);const r=await callback(a,code);assert.equal(r.status,303);assert.match(r.headers.get("set-cookie"),/Secure; HttpOnly; SameSite=Lax/);return {attempt:a,cookie:r.headers.get("set-cookie").split(";")[0]}};
+  return {sql,env,req,start,callback,login,seen,count:()=>exchanges};
+}
+test("one-time state, browser binding, PKCE and unknown/suspended accounts",async()=>{
+  const f=fixture(),a=await f.start("client");
+  assert.equal((await f.callback(a,"client","")).status,403);
+  assert.equal(f.count(),0);
+  assert.equal((await f.callback(a,"client")).status,303);
+  assert.equal((await f.callback(a,"client")).status,403);
+  assert.equal(f.count(),1);
+  assert.equal((await f.callback(await f.start("client"),"unknown")).status,403);
+  assert.equal((await f.callback(await f.start("client"),"suspended")).status,403);
+  assert.equal((await f.callback(await f.start("office"),"client")).status,403);
+  f.sql.close();
+});
+test("staff session is insufficient without matched Access identity on each request",async()=>{
+  const f=fixture(),s=await f.login("office","staff");
+  const opts=token=>({headers:{Cookie:s.cookie,...(token?{"Cf-Access-Jwt-Assertion":token}:{})}});
+  for(const path of ["/office","/api/office/session","/integrations/google/callback"]){
+    assert.equal((await f.req(path,opts())).status,403);
+    assert.equal((await f.req(path,opts("wrong-sub"))).status,403);
+    assert.equal((await f.req(path,opts("wrong-email"))).status,403);
+  }
+  assert.equal((await f.req("/api/office/session",opts("valid"))).status,200);
+  assert.equal((await f.req("/integrations/google/callback",opts("valid"))).status,503);
+  assert.equal((await f.req("/api/client/session",opts("valid"))).status,403);
+  f.sql.exec("UPDATE users SET status='suspended' WHERE id='staff'");
+  assert.equal((await f.req("/api/office/session",opts("valid"))).status,401);
+  f.sql.close();
+});
+test("client membership, session expiry, role changes and same-origin logout",async()=>{
+  const f=fixture(),s=await f.login("client","client");
+  const opts={headers:{Cookie:s.cookie}};
+  assert.equal((await f.req("/api/client/session",opts)).status,200);
+  assert.equal((await f.req("/api/office/session",{headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}})).status,403);
+  f.sql.exec("UPDATE client_memberships SET status='revoked'");
+  assert.equal((await f.req("/api/client/session",opts)).status,403);
+  f.sql.exec("UPDATE client_memberships SET status='active'");
+  assert.equal((await f.req("/logout",{method:"POST",headers:{Cookie:s.cookie,Origin:"https://evil.example"}})).status,403);
+  assert.equal((await f.req("/api/client/session",opts)).status,200);
+  assert.equal((await f.req("/logout",{method:"POST",headers:{Cookie:s.cookie,Origin:origin}})).status,303);
+  assert.equal((await f.req("/api/client/session",opts)).status,401);
+  const next=await f.login("client","client");
+  f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+  assert.equal((await f.req("/api/client/session",{headers:{Cookie:next.cookie}})).status,401);
+  f.sql.close();
+});
+test("staff kill switch and missing configuration fail closed",async()=>{
+  const f=fixture();
+  f.env.PORTAL_STAFF_ACCESS_ENABLED="false";
+  assert.equal((await f.req("/office")).status,503);
+  assert.equal((await f.req("/login?area=office")).status,503);
+  delete f.env.AUTH0_CLIENT_SECRET;
+  assert.equal(await f.req("/login"),null);
+  f.sql.close();
+});
+
+test("login limiter blocks before database writes; separate callback limiter preserves attempt",async()=>{
+  const f=fixture();
+  const allow=f.env.LOGIN_LIMITER;
+  f.env.LOGIN_LIMITER={async limit(){return {success:false}}};
+  const denied=await f.req("/login");
+  assert.equal(denied.status,429);
+  assert.equal(denied.headers.get("retry-after"),"60");
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,0);
+  f.env.LOGIN_LIMITER=allow;
+  const a=await f.start("client");
+  f.env.CALLBACK_LIMITER={async limit(){return {success:false}}};
+  assert.equal((await f.callback(a,"client")).status,429);
+  assert.equal(f.count(),0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,1);
+  f.env.CALLBACK_LIMITER=allow;
+  assert.equal((await f.callback(a,"client")).status,303);
+  assert.equal(f.count(),1);
+  assert.deepEqual(f.seen,["ak-portal-staging:login:192.0.2.10","ak-portal-staging:callback:192.0.2.10"]);
+  f.sql.close();
+});
+test("missing, malformed or failing rate limiter and missing client address fail closed",async()=>{
+  const f=fixture();
+  const good=f.env.LOGIN_LIMITER;
+  for(const bad of [undefined,{async limit(){throw Error("offline")}},{async limit(){return {}}}]){
+    f.env.LOGIN_LIMITER=bad;
+    assert.equal((await f.req("/login")).status,503);
+  }
+  f.env.LOGIN_LIMITER=good;
+  assert.equal((await f.req("/login",{headers:{"CF-Connecting-IP":""}})).status,503);
+  assert.equal((await f.req("/login?area=client&area=office")).status,403);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,0);
+  const a=await f.start("client");
+  delete f.env.CALLBACK_LIMITER;
+  assert.equal((await f.callback(a,"client")).status,503);
+  assert.equal(f.count(),0);
+  f.sql.close();
+});
+test("atomic outstanding attempt cap rejects new login, expired rows release capacity",async()=>{
+  const f=fixture(),future=Math.floor(Date.now()/1000)+600;
+  const insert=f.sql.prepare("INSERT INTO auth_attempts VALUES(?,?,?,?,?,?)");
+  for(let i=0;i<ATTEMPT_CAP;i++)insert.run("s"+i,"b","n","v","client",future);
+  assert.equal((await f.req("/login")).status,429);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,ATTEMPT_CAP);
+  f.sql.exec("UPDATE auth_attempts SET expires_at=0 WHERE state_hash='s0'");
+  assert.equal((await f.req("/login")).status,303);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,ATTEMPT_CAP);
+  f.sql.close();
+});
+test("scheduled and on-demand cleanup preserve unexpired attempts and sessions",async()=>{
+  const f=fixture(),future=Math.floor(Date.now()/1000)+600;
+  const attempt=f.sql.prepare("INSERT INTO auth_attempts VALUES(?,?,?,?,?,?)");
+  const session=f.sql.prepare("INSERT INTO portal_sessions VALUES(?,?,?,?,?)");
+  attempt.run("old","b","n","v","client",0);
+  attempt.run("live","b","n","v","client",future);
+  session.run("old","client","client@example.test","client",0);
+  session.run("live","client","client@example.test","client",future);
+  await worker.scheduled({},f.env);
+  assert.deepEqual(f.sql.prepare("SELECT state_hash FROM auth_attempts").all().map(r=>r.state_hash),["live"]);
+  assert.deepEqual(f.sql.prepare("SELECT token_hash FROM portal_sessions").all().map(r=>r.token_hash),["live"]);
+  await cleanupExpired(f.env.DB,future);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM portal_sessions").get().n,0);
+  f.sql.close();
+});
+
+test("opt-in diagnostics use fixed labels and preserve generic denial responses",async()=>{
+  const labels=[];
+  const f=fixture({report:label=>labels.push(label),exchange:async code=>{
+    if(code==="exchange-failure")throw Error("synthetic-sensitive-detail");return code;
+  },verifyId:async code=>{
+    if(code==="verify-failure")throw Error("synthetic-sensitive-detail");
+    return {issuer,subject:code,email:code+"@example.test"};
+  }});
+  const a=await f.start("client");
+  assert.equal((await f.callback(a,"client","")).status,403);
+  assert.deepEqual(labels,[]);
+  f.env.PORTAL_AUTH_DIAGNOSTICS="true";
+  assert.equal((await f.callback(a,"client","")).status,403);
+  const invalid=await f.req("/auth/callback?state=invalid&code=synthetic",{headers:{Cookie:a.cookie}});
+  assert.equal(invalid.status,403);
+  assert.deepEqual(await invalid.json(),{error:"Access denied"});
+  const badCookie="__Host-ak_attempt="+"a".repeat(43);
+  assert.equal((await f.callback(a,"client",badCookie)).status,403);
+  assert.equal((await f.callback(a,"exchange-failure")).status,403);
+  assert.equal((await f.callback(await f.start("client"),"verify-failure")).status,403);
+  assert.equal((await f.callback(await f.start("client"),"unknown")).status,403);
+  assert.equal((await f.callback(await f.start("office"),"client")).status,403);
+  assert.equal((await f.callback(await f.start("client"),"client")).status,303);
+  assert.deepEqual(labels,["callback_invalid_browser_cookie","callback_invalid_state","callback_attempt_not_matched","callback_token_exchange_rejected","callback_id_token_rejected","callback_user_rejected","callback_role_rejected","callback_session_created"]);
+  f.sql.close();
+});
+
+test("real exchange constructs form POST and rejects redirects without forwarding secrets",async()=>{
+  const cfg={auth0Issuer:issuer,auth0ClientId:"synthetic-client-id",auth0Secret:"synthetic-secret+&",redirectUri:origin+"/auth/callback"};
+  let calls=0;
+  const responder=(response)=>async(url,opts)=>{
+    calls++;
+    assert.equal(url,issuer+"oauth/token");
+    assert.equal(opts.method,"POST");
+    assert.equal(opts.redirect,"manual");
+    assert.equal(opts.headers["Content-Type"],"application/x-www-form-urlencoded");
+    assert.equal(typeof opts.body,"string");
+    const body=new URLSearchParams(opts.body);
+    assert.equal(body.get("grant_type"),"authorization_code");
+    assert.equal(body.get("client_id"),cfg.auth0ClientId);
+    assert.equal(body.get("client_secret"),cfg.auth0Secret);
+    assert.equal(body.get("code"),"synthetic-code");
+    assert.equal(body.get("code_verifier"),"synthetic-verifier");
+    assert.equal(body.get("redirect_uri"),cfg.redirectUri);
+    return response;
+  };
+  const run=fetcher=>exchange("synthetic-code","synthetic-verifier",cfg,fetcher);
+  assert.equal(await run(responder(Response.json({id_token:"synthetic-token"}))),"synthetic-token");
+  for(const [status,stage] of [[302,"exchange_redirect_rejected"],[400,"exchange_http_bad_request"],[401,"exchange_http_unauthorized"],[403,"exchange_http_forbidden"],[429,"exchange_http_rate_limited"],[503,"exchange_http_upstream_error"]]){
+    await assert.rejects(run(responder(new Response("synthetic-private-body",{status,headers:{Location:"https://untrusted.example/"}}))),{message:"Identity exchange failed",stage});
+  }
+  assert.equal(calls,7);
+  await assert.rejects(run(async()=>{throw Error("synthetic-private-error")}),{message:"Identity exchange failed",stage:"exchange_transport_failed"});
+  await assert.rejects(run(responder(new Response("invalid JSON"))),{stage:"exchange_invalid_json"});
+  await assert.rejects(run(responder(Response.json({}))),{stage:"exchange_missing_id_token"});
+});
+
+test("database login limit remains strict when edge limiter admits every request",async()=>{
+  const f=fixture();
+  const responses=await Promise.all(Array.from({length:15},()=>f.req("/login?area=client")));
+  const statuses=responses.map(r=>r.status);
+  assert.equal(statuses.filter(s=>s===303).length,10);
+  assert.equal(statuses.filter(s=>s===429).length,5);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,10);
+  const rows=f.sql.prepare("SELECT rate_key,hits FROM auth_rate_windows WHERE endpoint='login'").all();
+  assert.equal(rows.find(r=>r.rate_key==="global").hits,15);
+  const ipRow=rows.find(r=>r.rate_key!=="global");
+  assert.match(ipRow.rate_key,/^[a-f0-9]{64}$/);
+  assert.equal(ipRow.hits,10);
+  assert.equal((await f.req("/login",{headers:{"CF-Connecting-IP":"192.0.2.11"}})).status,303);
+  f.sql.exec("UPDATE auth_rate_windows SET window_start=unixepoch()-60 WHERE endpoint='login'");
+  assert.equal((await f.req("/login")).status,303);
+  f.sql.close();
+});
+test("database callback limit rejects before consuming an attempt and resets after window",async()=>{
+  const f=fixture(),a=await f.start("client");
+  for(let i=0;i<20;i++)assert.equal((await f.req("/auth/callback")).status,403);
+  assert.equal((await f.callback(a,"client")).status,429);
+  assert.equal(f.count(),0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,1);
+  f.sql.exec("UPDATE auth_rate_windows SET window_start=unixepoch()-60 WHERE endpoint='callback'");
+  assert.equal((await f.callback(a,"client")).status,303);
+  assert.equal(f.count(),1);
+  f.sql.close();
+});
+test("database global window caps rotating IPs and prevents additional key rows",async()=>{
+  const f=fixture();
+  const binding={async limit(){return {success:true}}};
+  const check=(i,path="login")=>checkAuthLimit(new Request(origin+"/login",{headers:{"CF-Connecting-IP":"192.0.2."+i}}),binding,path,f.env.DB,f.env.PORTAL_RATE_LIMIT_KEY);
+  const results=await Promise.all(Array.from({length:AUTH_LIMITS.login.global+5},(_,i)=>check(i+1)));
+  assert.equal(results.filter(Boolean).length,AUTH_LIMITS.login.global);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_rate_windows WHERE endpoint='login'").get().n,AUTH_LIMITS.login.global+1);
+  assert.equal(f.sql.prepare("SELECT hits FROM auth_rate_windows WHERE endpoint='login' AND rate_key='global'").get().hits,AUTH_LIMITS.login.global);
+  assert.equal(await check(1,"callback"),true);
+  f.sql.close();
+});
+test("rate database or key failure is closed; scheduled cleanup removes stale counters",async()=>{
+  const f=fixture();
+  const secret=f.env.PORTAL_RATE_LIMIT_KEY;
+  delete f.env.PORTAL_RATE_LIMIT_KEY;
+  assert.equal((await f.req("/login")).status,503);
+  f.env.PORTAL_RATE_LIMIT_KEY=secret;
+  assert.equal((await f.req("/login")).status,303);
+  f.sql.prepare("INSERT INTO auth_rate_windows VALUES(?,?,?,?)").run("callback","global",0,1);
+  await worker.scheduled({},f.env);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_rate_windows WHERE endpoint='callback'").get().n,0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_rate_windows WHERE endpoint='login'").get().n,2);
+  f.sql.exec("DROP TABLE auth_rate_windows");
+  assert.equal((await f.req("/login")).status,503);
+  f.sql.close();
+});
+
+test("browser logout confirmation is read-only, same-origin POST revokes session and pending attempt",async()=>{
+  const f=fixture(),s=await f.login("office","staff"),a=await f.start("office");
+  const cookies=s.cookie+"; "+a.cookie;
+  const opts={headers:{Cookie:cookies,"Cf-Access-Jwt-Assertion":"valid"}};
+  const page=await f.req("/logout",opts);
+  assert.equal(page.status,200);
+  assert.match(page.headers.get("content-type"),/^text\/html/);
+  assert.equal(page.headers.get("referrer-policy"),"same-origin");
+  assert.match(page.headers.get("content-security-policy"),/default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https:\/\/synthetic\.jp\.auth0\.com\/v2\/logout/);
+  const body=await page.text();
+  assert.match(body,/<form action="\/logout" method="post">/);
+  assert.doesNotMatch(body,/<script|synthetic-client-id|staff@example.test/);
+  assert.equal((await f.req("/api/office/session",opts)).status,200);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,1);
+  for(const originHeader of [undefined,"null","https://evil.example"]){
+    const h={...opts.headers,...(originHeader===undefined?{}:{Origin:originHeader})};
+    assert.equal((await f.req("/logout",{method:"POST",headers:h})).status,403);
+  }
+  assert.equal((await f.req("/api/office/session",opts)).status,200);
+  assert.equal((await f.req("/logout",{method:"DELETE",headers:opts.headers})).status,405);
+  const result=await f.req("/logout",{method:"POST",headers:{...opts.headers,Origin:origin}});
+  assert.equal(result.status,303);
+  const target=new URL(result.headers.get("location"));
+  assert.equal(target.origin+target.pathname,issuer+"v2/logout");
+  assert.equal(target.searchParams.get("returnTo"),origin+"/?signed_out=1");
+  const cleared=result.headers.get("set-cookie");
+  assert.match(cleared,/__Host-ak_session=; Path=\/; Secure; HttpOnly; SameSite=Lax; Max-Age=0/);
+  assert.match(cleared,/__Host-ak_attempt=; Path=\/; Secure; HttpOnly; SameSite=Lax; Max-Age=0/);
+  assert.equal((await f.req("/api/office/session",opts)).status,401);
+  assert.equal((await f.callback(a,"staff")).status,403);
+  f.sql.close();
+});
+test("logout return page is fixed and does not automatically sign out shared Access applications",async()=>{
+  const f=fixture(),s=await f.login("client","client");
+  const r=await f.req("/?signed_out=1&returnTo=https://evil.example",{headers:{Cookie:s.cookie}});
+  assert.equal(r.status,200);
+  assert.equal(r.headers.get("referrer-policy"),"no-referrer");
+  const body=await r.text();
+  assert.match(body,/href="\/cdn-cgi\/access\/logout"/);
+  assert.match(body,/all applications/);
+  assert.doesNotMatch(body,/evil\.example|<script|http-equiv/i);
+  assert.equal(r.headers.get("location"),null);
+  assert.equal((await f.req("/api/client/session",{headers:{Cookie:s.cookie}})).status,200);
+  assert.deepEqual(await (await f.req("/")).json(),{status:"staging",office:"/office",client:"/client"});
+  f.sql.close();
+});

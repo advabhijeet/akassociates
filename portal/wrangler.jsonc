@@ -5,6 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{"pattern": "portal-staging.chambersofak.in", "custom_domain": true}],
   "d1_databases": [
     {
       "binding": "DB",
@@ -14,12 +15,25 @@
       "remote": false
     }
   ],
+  "ratelimits": [
+    {"name": "LOGIN_LIMITER", "namespace_id": "80426001", "simple": {"limit": 10, "period": 60}},
+    {"name": "CALLBACK_LIMITER", "namespace_id": "80426002", "simple": {"limit": 20, "period": 60}}
+  ],
+  "triggers": {"crons": ["*/15 * * * *"]},
   "vars": {
     "GOOGLE_OAUTH_CLIENT_ID": "486393348894-m1u4snotje8bnavatqjeuv1ilh29jii1.apps.googleusercontent.com",
     "GOOGLE_OAUTH_REDIRECT_URI": "https://portal-staging.chambersofak.in/integrations/google/callback",
     "GOOGLE_OAUTH_SCOPE": "https://www.googleapis.com/auth/drive.file",
     "DOCUMENT_STORAGE_PROVIDER": "google-drive",
-    "GOOGLE_DRIVE_ENABLED": "false"
+    "GOOGLE_DRIVE_ENABLED": "false",
+    "PORTAL_AUTH_ENABLED": "false",
+    "PORTAL_STAFF_ACCESS_ENABLED": "false",
+    "PORTAL_AUTH_DIAGNOSTICS": "false",
+    "PORTAL_ORIGIN": "https://portal-staging.chambersofak.in",
+    "AUTH0_DOMAIN": "chambersofak-staging.jp.auth0.com",
+    "AUTH0_CLIENT_ID": "m2CfyekOPT5imT1OLlU463sfuRDiwYVj",
+    "CF_ACCESS_TEAM_DOMAIN": "gentle-dream-ae60.cloudflareaccess.com",
+    "CF_ACCESS_AUD": "252916cfd148c99d44dfe2271586f58e7cbce124a0ed79ad88a4c8a186797d16"
   }
-  // No custom routes or secrets yet. R2 deferred.
+  // Staging only. Secrets are managed outside git. Auth defaults to disabled.
 }
