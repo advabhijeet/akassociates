@@ -1,5 +1,6 @@
 import {ATTEMPT_CAP, checkAuthLimit, expiredAttempts, expiredSessions} from "./auth-safeguards.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
+import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs";
 import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
 
 const SESSION = "__Host-ak_session";
@@ -223,9 +224,13 @@ export function createAuthHandler(deps = {}) {
         catch { return denied(); }
         if (!access) return denied();
         const p=await currentSession(request,db);
-        if (!p) return path==="/office" ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
+        if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
-        if (path==="/office" || path==="/api/office/session") return json({status:"authenticated",area:"office",role:p.role},200);
+        if (path==="/api/office/session") return json({status:"authenticated",area:"office",role:p.role},200);
+        if (isOfficePage(path)) {
+          if (!canViewOfficePage(p,path)) return denied();
+          return await officePage(db,p,path,headers);
+        }
         return unavailable();
       }
       if (clientPath(path)) {
