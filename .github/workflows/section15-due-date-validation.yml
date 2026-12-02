@@ -1,0 +1,75 @@
+name: Section 15 exact candidate validation
+on:
+  push:
+    branches: [seo/section15-due-date-validation-20261203]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '297a968aa9a5fa6dcfee75ece741787d5301686c'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/verify-legacy-inventory.mjs
+      - run: node tools/validate-article-encoding.js
+        working-directory: .
+      - run: node tools/validate-insights-registry.js --strict
+        working-directory: .
+      - run: node scripts/test-calculations.mjs
+      - run: npm run build:production
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify Section 15 revision and calculator link
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const root='dist-production/';
+          const manifest=JSON.parse(readFileSync(root+'release-manifest.json','utf8'));
+          assert.equal(manifest.release,'297a968aa9a5fa6dcfee75ece741787d5301686c');
+          const html=readFileSync(root+'updates/msme-45-days-payment-rule.html','utf8');
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+            await page.route('**/*',route=>route.abort());
+            await page.setContent(html,{waitUntil:'domcontentloaded'});
+            const info=await page.evaluate(()=>{
+              const meta=n=>document.querySelector('meta[name="'+n+'"],meta[property="'+n+'"]')?.content;
+              const schema=[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent));
+              return {title:document.title,description:meta('description'),ogTitle:meta('og:title'),twitterTitle:meta('twitter:title'),modified:meta('article:modified_time'),canonical:document.querySelector('link[rel=canonical]')?.href,blog:schema.find(s=>s['@type']==='BlogPosting'),text:document.body.innerText,links:[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))};
+            });
+            assert.equal(info.title,'Section 15 MSMED Act: MSME Payment Due Date | Chambers of AK');
+            assert.equal(info.ogTitle,info.title);assert.equal(info.twitterTitle,info.title);
+            assert.equal(info.description,info.blog.description);
+            assert.equal(info.canonical,'https://chambersofak.in/updates/msme-45-days-payment-rule.html');
+            assert.equal(info.modified,'2026-12-03');assert.equal(info.blog.dateModified,'2026-12-03');assert.equal(info.blog.datePublished,'2026-05-05');
+            for(const value of ['16 Nov 2026','1 Dec 2026','16 Dec 2026','5 Dec 2026','17 November 2026','Recording the date the amount became due'])assert.ok(info.text.includes(value),value);
+            for(const suffix of ['/legal-tools.html#msme-due','/updates/msme-odr-portal-filing-procedure.html','/updates/msme-registration-after-contract-supply.html'])assert.ok(info.links.some(h=>h?.endsWith(suffix)),suffix);
+            assert.match(readFileSync(root+'legal-tools.html','utf8'),/id="msme-due"/);
+            const sitemap=readFileSync(root+'sitemap.xml','utf8');
+            assert.ok(sitemap.includes('<loc>https://chambersofak.in/updates/msme-45-days-payment-rule.html</loc><lastmod>2026-12-03</lastmod>'));
+            assert.ok(sitemap.includes('/updates/msme-odr-portal-filing-procedure.html'));
+            assert.ok(sitemap.includes('/updates/msme-registration-after-contract-supply.html'));
+            console.log('Section 15 metadata, dates, links, sitemap and exact release checks passed.');
+          }finally{await browser.close();}
+          NODE
+      - run: node scripts/test-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: section15-browser-report
+          path: astro-site/qa-output/
