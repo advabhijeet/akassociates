@@ -180,3 +180,30 @@ Exact Origin validation is unchanged; null, missing and foreign origins remain
 denied. Cross-origin referrers remain suppressed. All other responses retain
 no-referrer. Unit assertions cover headers and rejection; repeat real browser
 submission to verify the fix. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy#effect_on_the_origin_header .
+
+## Staging deployment reconciliation (2026-12-02)
+The already attached staging custom domain is declared in wrangler.jsonc.
+The committed authentication, staff Access, Drive and diagnostics flags remain
+false. Only the explicitly reviewed staging deployment command enables auth:
+```powershell
+npx.cmd wrangler deploy --keep-vars --var PORTAL_AUTH_ENABLED:true --var PORTAL_STAFF_ACCESS_ENABLED:true --var PORTAL_AUTH_DIAGNOSTICS:false --var GOOGLE_DRIVE_ENABLED:false
+```
+Deploy from portal/ only, after tests and the public deployment boundary validator.
+Confirm the sole intended custom domain, disabled workers.dev/previews, required
+secrets (names only), staging D1 binding, no pending migrations, cron and actual
+Access policy in the dashboard; abort any unexpected DNS/route changes. A plain
+deploy is not the approved activation command. Do not overwrite production settings.
+The configuration declaration itself requires a dry run and verified deployment.
+Observed staging results before reconciliation: 23 automated tests passed before
+the final logout referrer fix; local D1 concurrent login/callback counter tests
+passed; live aggregated counters showed two IP fingerprints with maxima 10 and
+20; verified client and staff login, membership revocation/restoration, staff
+email OTP and independent MFA, portal and Access sign-out, and Rule & Ratio
+owner login following shared Access changes. Diagnostics disabled by explicit
+deployment. These are staging observations, not a production security audit.
+Outstanding: final local/CI verification, actual declared route reconciliation,
+provider free-tier entitlement after trial, negative Access policy log evidence,
+production privacy/backup/restore/object authorization and operational monitoring.
+Existing public-site Cloudflare build failures were observed on both the PR head
+and its main base; investigate separately, without modifying public deployment
+configuration in the authentication PR or treating those failures as harmless.
