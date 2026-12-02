@@ -59,16 +59,35 @@ async function staffAuthorized(db,p,access) {
   if (!canAccessOffice(p) || !access || access.email !== p.email) return false;
   return !!await stmt(db,"SELECT 1 AS ok FROM staff_access_identities WHERE user_id=? AND issuer=? AND subject=?",p.userId,access.issuer,access.subject).first();
 }
-async function exchange(code,verifier,cfg) {
-  const response = await fetch(cfg.auth0Issuer+"oauth/token",{
-    method:"POST",redirect:"error",signal:AbortSignal.timeout(10000),
-    headers:{"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"},
-    body:new URLSearchParams({grant_type:"authorization_code",client_id:cfg.auth0ClientId,
-      client_secret:cfg.auth0Secret,code,code_verifier:verifier,redirect_uri:cfg.redirectUri})
-  });
-  if (!response.ok) throw new Error("Identity exchange failed");
-  const data = await response.json();
-  if (typeof data.id_token !== "string") throw new Error("Missing ID token");
+class ExchangeFailure extends Error {
+  constructor(stage) { super("Identity exchange failed"); this.stage=stage; }
+}
+// Manual redirects work across Workers runtimes. Never follow a redirect
+// carrying an authorization code, client secret or PKCE verifier.
+export async function exchange(code,verifier,cfg,requestFetch=fetch) {
+  let response;
+  try {
+    response = await requestFetch(cfg.auth0Issuer+"oauth/token",{
+      method:"POST",redirect:"manual",signal:AbortSignal.timeout(10000),
+      headers:{"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"},
+      body:new URLSearchParams({grant_type:"authorization_code",client_id:cfg.auth0ClientId,
+        client_secret:cfg.auth0Secret,code,code_verifier:verifier,redirect_uri:cfg.redirectUri}).toString()
+    });
+  } catch { throw new ExchangeFailure("exchange_transport_failed"); }
+  if (!response.ok) {
+    // Only fixed categories are logged, never provider response bodies or error strings.
+    const status=response.status;
+    if(response.body) { try { await response.body.cancel(); } catch {} }
+    throw new ExchangeFailure(status>=300&&status<400?"exchange_redirect_rejected":
+      status===400?"exchange_http_bad_request":status===401?"exchange_http_unauthorized":
+      status===403?"exchange_http_forbidden":status===429?"exchange_http_rate_limited":
+      status>=500?"exchange_http_upstream_error":"exchange_http_other_error");
+  }
+  let data;
+  try { data=await response.json(); }
+  catch { throw new ExchangeFailure("exchange_invalid_json"); }
+  if (typeof data?.id_token !== "string" || !data.id_token)
+    throw new ExchangeFailure("exchange_missing_id_token");
   return data.id_token;
 }
 function redirect(location, cookies, headers) {
@@ -143,7 +162,10 @@ export function createAuthHandler(deps = {}) {
         }
         let token, identity;
         try { token=await tokenExchange(code,attempt.verifier,cfg); }
-        catch { return callbackDenied("callback_token_exchange_rejected"); }
+        catch (error) {
+          if (error instanceof ExchangeFailure) diagnostic(error.stage);
+          return callbackDenied("callback_token_exchange_rejected");
+        }
         try { identity=await getIdentity(token,cfg,attempt.nonce); }
         catch { return callbackDenied("callback_id_token_rejected"); }
         callbackStage = "callback_user_lookup";

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
-import {createAuthHandler} from "../src/auth.mjs";
+import {createAuthHandler, exchange} from "../src/auth.mjs";
 import {ATTEMPT_CAP, cleanupExpired} from "../src/auth-safeguards.mjs";
 import worker from "../src/worker.mjs";
 const origin="https://portal-staging.chambersofak.in";
@@ -177,4 +177,34 @@ test("opt-in diagnostics use fixed labels and preserve generic denial responses"
   assert.equal((await f.callback(await f.start("client"),"client")).status,303);
   assert.deepEqual(labels,["callback_invalid_browser_cookie","callback_invalid_state","callback_attempt_not_matched","callback_token_exchange_rejected","callback_id_token_rejected","callback_user_rejected","callback_role_rejected","callback_session_created"]);
   f.sql.close();
+});
+
+test("real exchange constructs form POST and rejects redirects without forwarding secrets",async()=>{
+  const cfg={auth0Issuer:issuer,auth0ClientId:"synthetic-client-id",auth0Secret:"synthetic-secret+&",redirectUri:origin+"/auth/callback"};
+  let calls=0;
+  const responder=(response)=>async(url,opts)=>{
+    calls++;
+    assert.equal(url,issuer+"oauth/token");
+    assert.equal(opts.method,"POST");
+    assert.equal(opts.redirect,"manual");
+    assert.equal(opts.headers["Content-Type"],"application/x-www-form-urlencoded");
+    assert.equal(typeof opts.body,"string");
+    const body=new URLSearchParams(opts.body);
+    assert.equal(body.get("grant_type"),"authorization_code");
+    assert.equal(body.get("client_id"),cfg.auth0ClientId);
+    assert.equal(body.get("client_secret"),cfg.auth0Secret);
+    assert.equal(body.get("code"),"synthetic-code");
+    assert.equal(body.get("code_verifier"),"synthetic-verifier");
+    assert.equal(body.get("redirect_uri"),cfg.redirectUri);
+    return response;
+  };
+  const run=fetcher=>exchange("synthetic-code","synthetic-verifier",cfg,fetcher);
+  assert.equal(await run(responder(Response.json({id_token:"synthetic-token"}))),"synthetic-token");
+  for(const [status,stage] of [[302,"exchange_redirect_rejected"],[400,"exchange_http_bad_request"],[401,"exchange_http_unauthorized"],[403,"exchange_http_forbidden"],[429,"exchange_http_rate_limited"],[503,"exchange_http_upstream_error"]]){
+    await assert.rejects(run(responder(new Response("synthetic-private-body",{status,headers:{Location:"https://untrusted.example/"}}))),{message:"Identity exchange failed",stage});
+  }
+  assert.equal(calls,7);
+  await assert.rejects(run(async()=>{throw Error("synthetic-private-error")}),{message:"Identity exchange failed",stage:"exchange_transport_failed"});
+  await assert.rejects(run(responder(new Response("invalid JSON"))),{stage:"exchange_invalid_json"});
+  await assert.rejects(run(responder(Response.json({}))),{stage:"exchange_missing_id_token"});
 });

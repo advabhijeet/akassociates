@@ -113,3 +113,11 @@ metadata may independently contain sensitive callback URLs: never share raw tail
 events or enable persistent invocation logging for this diagnostic. Disable the
 flag after testing. Deploy only after local tests and explicit staging deployment
 review; retain the existing staging domain, runtime flags, secret, bindings and cron.
+
+## Token exchange runtime compatibility
+Use redirect:"manual" and reject all non-success HTTP statuses, including redirects,
+rather than relying on runtime-specific redirect:"error" support. Form parameters
+are explicitly serialized. The opt-in diagnostic flag also reports fixed transport,
+HTTP category and response parsing labels; never logs response bodies or exception
+messages. The exchange tests use a simulated fetch, so live interoperability must
+still be verified. No redirect is followed and no code exchange is retried.
