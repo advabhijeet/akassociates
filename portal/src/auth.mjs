@@ -128,7 +128,7 @@ export function createAuthHandler(deps = {}) {
       }
       if (path === "/login") {
         if (request.method !== "GET") return method("GET");
-        if (!await checkAuthLimit(request,env.LOGIN_LIMITER,"login")) return limited();
+        if (!await checkAuthLimit(request,env.LOGIN_LIMITER,"login",db,env.PORTAL_RATE_LIMIT_KEY)) return limited();
         const area = url.searchParams.has("area") ? one(url,"area") : "client";
         if (!["office","client"].includes(area)) return denied();
         if (area === "office" && !cfg.staffEnabled) return unavailable();
@@ -147,7 +147,7 @@ export function createAuthHandler(deps = {}) {
       }
       if (path === "/auth/callback") {
         if (request.method !== "GET") return method("GET");
-        if (!await checkAuthLimit(request,env.CALLBACK_LIMITER,"callback")) return limited();
+        if (!await checkAuthLimit(request,env.CALLBACK_LIMITER,"callback",db,env.PORTAL_RATE_LIMIT_KEY)) return limited();
         const state=one(url,"state"), code=one(url,"code"), browser=readCookie(request,ATTEMPT);
         if (!opaque(state)) return callbackDenied("callback_invalid_state");
         if (!browser) return callbackDenied("callback_invalid_browser_cookie");

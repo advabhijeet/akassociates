@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {createAuthHandler, exchange} from "../src/auth.mjs";
-import {ATTEMPT_CAP, cleanupExpired} from "../src/auth-safeguards.mjs";
+import {ATTEMPT_CAP, AUTH_LIMITS, checkAuthLimit, cleanupExpired} from "../src/auth-safeguards.mjs";
 import worker from "../src/worker.mjs";
 const origin="https://portal-staging.chambersofak.in";
 const issuer="https://synthetic.jp.auth0.com/";
@@ -12,14 +12,14 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
   sql.exec("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('c1','TEST','Synthetic','individual'); INSERT INTO client_memberships(client_id,user_id) VALUES('c1','client');");
   sql.prepare("INSERT INTO staff_access_identities(user_id,issuer,subject) VALUES(?,?,?)").run("staff",accessIssuer,"access-staff");
   const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null},async run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){sql.exec("BEGIN");try{for(const w of writes)await w.run();sql.exec("COMMIT")}catch(e){sql.exec("ROLLBACK");throw e}}};
-  const env={DB:db,PORTAL_AUTH_ENABLED:"true",PORTAL_STAFF_ACCESS_ENABLED:"true",PORTAL_ORIGIN:origin,AUTH0_CLIENT_SECRET:"synthetic-only",AUTH0_DOMAIN:"synthetic.jp.auth0.com",AUTH0_CLIENT_ID:"synthetic-client-id",CF_ACCESS_TEAM_DOMAIN:"synthetic.cloudflareaccess.com",CF_ACCESS_AUD:"a".repeat(64)};
+  const env={DB:db,PORTAL_AUTH_ENABLED:"true",PORTAL_STAFF_ACCESS_ENABLED:"true",PORTAL_ORIGIN:origin,AUTH0_CLIENT_SECRET:"synthetic-only",PORTAL_RATE_LIMIT_KEY:"a".repeat(43),AUTH0_DOMAIN:"synthetic.jp.auth0.com",AUTH0_CLIENT_ID:"synthetic-client-id",CF_ACCESS_TEAM_DOMAIN:"synthetic.cloudflareaccess.com",CF_ACCESS_AUD:"a".repeat(64)};
   const seen=[];
   const allow={async limit(input){seen.push(input.key);return {success:true}}};
   env.LOGIN_LIMITER=allow;
@@ -207,4 +207,59 @@ test("real exchange constructs form POST and rejects redirects without forwardin
   await assert.rejects(run(async()=>{throw Error("synthetic-private-error")}),{message:"Identity exchange failed",stage:"exchange_transport_failed"});
   await assert.rejects(run(responder(new Response("invalid JSON"))),{stage:"exchange_invalid_json"});
   await assert.rejects(run(responder(Response.json({}))),{stage:"exchange_missing_id_token"});
+});
+
+test("database login limit remains strict when edge limiter admits every request",async()=>{
+  const f=fixture();
+  const responses=await Promise.all(Array.from({length:15},()=>f.req("/login?area=client")));
+  const statuses=responses.map(r=>r.status);
+  assert.equal(statuses.filter(s=>s===303).length,10);
+  assert.equal(statuses.filter(s=>s===429).length,5);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,10);
+  const rows=f.sql.prepare("SELECT rate_key,hits FROM auth_rate_windows WHERE endpoint='login'").all();
+  assert.equal(rows.find(r=>r.rate_key==="global").hits,15);
+  const ipRow=rows.find(r=>r.rate_key!=="global");
+  assert.match(ipRow.rate_key,/^[a-f0-9]{64}$/);
+  assert.equal(ipRow.hits,10);
+  assert.equal((await f.req("/login",{headers:{"CF-Connecting-IP":"192.0.2.11"}})).status,303);
+  f.sql.exec("UPDATE auth_rate_windows SET window_start=unixepoch()-60 WHERE endpoint='login'");
+  assert.equal((await f.req("/login")).status,303);
+  f.sql.close();
+});
+test("database callback limit rejects before consuming an attempt and resets after window",async()=>{
+  const f=fixture(),a=await f.start("client");
+  for(let i=0;i<20;i++)assert.equal((await f.req("/auth/callback")).status,403);
+  assert.equal((await f.callback(a,"client")).status,429);
+  assert.equal(f.count(),0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,1);
+  f.sql.exec("UPDATE auth_rate_windows SET window_start=unixepoch()-60 WHERE endpoint='callback'");
+  assert.equal((await f.callback(a,"client")).status,303);
+  assert.equal(f.count(),1);
+  f.sql.close();
+});
+test("database global window caps rotating IPs and prevents additional key rows",async()=>{
+  const f=fixture();
+  const binding={async limit(){return {success:true}}};
+  const check=(i,path="login")=>checkAuthLimit(new Request(origin+"/login",{headers:{"CF-Connecting-IP":"192.0.2."+i}}),binding,path,f.env.DB,f.env.PORTAL_RATE_LIMIT_KEY);
+  const results=await Promise.all(Array.from({length:AUTH_LIMITS.login.global+5},(_,i)=>check(i+1)));
+  assert.equal(results.filter(Boolean).length,AUTH_LIMITS.login.global);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_rate_windows WHERE endpoint='login'").get().n,AUTH_LIMITS.login.global+1);
+  assert.equal(f.sql.prepare("SELECT hits FROM auth_rate_windows WHERE endpoint='login' AND rate_key='global'").get().hits,AUTH_LIMITS.login.global);
+  assert.equal(await check(1,"callback"),true);
+  f.sql.close();
+});
+test("rate database or key failure is closed; scheduled cleanup removes stale counters",async()=>{
+  const f=fixture();
+  const secret=f.env.PORTAL_RATE_LIMIT_KEY;
+  delete f.env.PORTAL_RATE_LIMIT_KEY;
+  assert.equal((await f.req("/login")).status,503);
+  f.env.PORTAL_RATE_LIMIT_KEY=secret;
+  assert.equal((await f.req("/login")).status,303);
+  f.sql.prepare("INSERT INTO auth_rate_windows VALUES(?,?,?,?)").run("callback","global",0,1);
+  await worker.scheduled({},f.env);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_rate_windows WHERE endpoint='callback'").get().n,0);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_rate_windows WHERE endpoint='login'").get().n,2);
+  f.sql.exec("DROP TABLE auth_rate_windows");
+  assert.equal((await f.req("/login")).status,503);
+  f.sql.close();
 });

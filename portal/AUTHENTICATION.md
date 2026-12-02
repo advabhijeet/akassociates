@@ -121,3 +121,31 @@ are explicitly serialized. The opt-in diagnostic flag also reports fixed transpo
 HTTP category and response parsing labels; never logs response bodies or exception
 messages. The exchange tests use a simulated fetch, so live interoperability must
 still be verified. No redirect is followed and no code exchange is retried.
+
+## Database-backed authentication throttling (migration 0003)
+Live tests did not observe 429 from the location-local binding; retain it as the
+first layer. After an edge-admitted request, D1 atomically consumes a 60-second
+window on the primary for the endpoint globally (login 60, callback 120), then for
+a keyed IP fingerprint (login 10, callback 20). A rejected UPSERT returns no row.
+Windows start with the first admitted request, not a sliding window; bursts around
+reset boundaries remain possible. Per-IP limits apply only to a stable connecting
+IP; global limits bound rotating addresses but can temporarily deny legitimate
+requests during attack. These are conservative staging thresholds, not production
+capacity sizing. Shared NAT users can share limits.
+Generate a separate random 32-byte base64url PORTAL_RATE_LIMIT_KEY with a secure
+local generator and upload directly as a Worker secret. No raw IP is stored in D1;
+the HMAC fingerprint is pseudonymous, not anonymous. No secret or fingerprint
+should be logged or copied into the repository. Missing key, database failure or
+edge limiter failure denies login/callback with 503; existing sessions retain
+their ordinary authorization checks. Cron deletes up to 4000 rate rows whose
+window began at least 120 seconds ago, in addition to existing cleanup; verify
+actual scheduling and retention. Apply 0003 locally, test against local D1 and
+review before applying the additive migration to remote staging. Add the key before
+deploying the new version. No changes to production or real client data.
+Each edge-admitted request can incur up to two D1 counter writes even when denied
+by the per-IP limit; a denial at the global limit does not create new IP rows.
+Monitor D1 quotas and storage; rate limiting cannot guarantee availability or
+prevent exhaustion of free-tier request quotas. Never bypass limiting on failure.
+References:
+- https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+- https://developers.cloudflare.com/d1/worker-api/prepared-statements/
