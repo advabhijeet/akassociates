@@ -149,3 +149,26 @@ prevent exhaustion of free-tier request quotas. Never bypass limiting on failure
 References:
 - https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
 - https://developers.cloudflare.com/d1/worker-api/prepared-statements/
+
+## Browser logout
+GET /logout serves a static confirmation page with no mutation, no script, no
+identity information and no external assets. POST /logout retains exact Origin
+validation and deletes the current session and any current browser-bound pending
+attempt in a D1 batch; cookies are cleared before redirecting to the fixed Auth0
+v2 logout URL. Its returnTo is the already allowlisted portal root with a fixed
+signed_out=1 query (Auth0 v2 does not include query parameters in allowlist
+matching). That page is informational only and proves neither authentication
+nor logout. The HTML form CSP permits the same-origin POST and the fixed trusted
+Auth0 logout destination for browser redirect compatibility; the JSON API CSP is
+unchanged. Verify the actual browser flow before merging.
+Cloudflare Access logout is a separate explicit link, not automatic: Access
+revokes the user's sessions across applications in the shared organisation, which
+may include Rule & Ratio. Cloudflare documents a short revocation propagation
+delay. No Access policy or team-wide configuration is changed by this code.
+Test the portal logout first (API returns 401 even if Access remains valid),
+then explicitly test the Access logout in an isolated browser, verify that
+office access requires authentication again, and regression-test other affected
+applications. Do not expose secrets or copy bearer tokens.
+References:
+- https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/
+- https://support.auth0.com/center/s/article/Error-invalid-request-The-post-logout-redirect-uri-querystring-parameter-XXX-is-not-defined-as-a-valid-URL-in-Allowed-Logout-URLs

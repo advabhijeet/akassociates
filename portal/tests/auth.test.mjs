@@ -263,3 +263,48 @@ test("rate database or key failure is closed; scheduled cleanup removes stale co
   assert.equal((await f.req("/login")).status,503);
   f.sql.close();
 });
+
+test("browser logout confirmation is read-only, same-origin POST revokes session and pending attempt",async()=>{
+  const f=fixture(),s=await f.login("office","staff"),a=await f.start("office");
+  const cookies=s.cookie+"; "+a.cookie;
+  const opts={headers:{Cookie:cookies,"Cf-Access-Jwt-Assertion":"valid"}};
+  const page=await f.req("/logout",opts);
+  assert.equal(page.status,200);
+  assert.match(page.headers.get("content-type"),/^text\/html/);
+  assert.match(page.headers.get("content-security-policy"),/default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https:\/\/synthetic\.jp\.auth0\.com\/v2\/logout/);
+  const body=await page.text();
+  assert.match(body,/<form action="\/logout" method="post">/);
+  assert.doesNotMatch(body,/<script|synthetic-client-id|staff@example.test/);
+  assert.equal((await f.req("/api/office/session",opts)).status,200);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,1);
+  for(const originHeader of [undefined,"null","https://evil.example"]){
+    const h={...opts.headers,...(originHeader===undefined?{}:{Origin:originHeader})};
+    assert.equal((await f.req("/logout",{method:"POST",headers:h})).status,403);
+  }
+  assert.equal((await f.req("/api/office/session",opts)).status,200);
+  assert.equal((await f.req("/logout",{method:"DELETE",headers:opts.headers})).status,405);
+  const result=await f.req("/logout",{method:"POST",headers:{...opts.headers,Origin:origin}});
+  assert.equal(result.status,303);
+  const target=new URL(result.headers.get("location"));
+  assert.equal(target.origin+target.pathname,issuer+"v2/logout");
+  assert.equal(target.searchParams.get("returnTo"),origin+"/?signed_out=1");
+  const cleared=result.headers.get("set-cookie");
+  assert.match(cleared,/__Host-ak_session=; Path=\/; Secure; HttpOnly; SameSite=Lax; Max-Age=0/);
+  assert.match(cleared,/__Host-ak_attempt=; Path=\/; Secure; HttpOnly; SameSite=Lax; Max-Age=0/);
+  assert.equal((await f.req("/api/office/session",opts)).status,401);
+  assert.equal((await f.callback(a,"staff")).status,403);
+  f.sql.close();
+});
+test("logout return page is fixed and does not automatically sign out shared Access applications",async()=>{
+  const f=fixture(),s=await f.login("client","client");
+  const r=await f.req("/?signed_out=1&returnTo=https://evil.example",{headers:{Cookie:s.cookie}});
+  assert.equal(r.status,200);
+  const body=await r.text();
+  assert.match(body,/href="\/cdn-cgi\/access\/logout"/);
+  assert.match(body,/all applications/);
+  assert.doesNotMatch(body,/evil\.example|<script|http-equiv/i);
+  assert.equal(r.headers.get("location"),null);
+  assert.equal((await f.req("/api/client/session",{headers:{Cookie:s.cookie}})).status,200);
+  assert.deepEqual(await (await f.req("/")).json(),{status:"staging",office:"/office",client:"/client"});
+  f.sql.close();
+});

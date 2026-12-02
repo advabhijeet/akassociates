@@ -96,6 +96,18 @@ function redirect(location, cookies, headers) {
   return new Response(null,{status:303,headers:h});
 }
 
+// Only fixed HTML and validated configuration are rendered. No request or
+// identity fields, external assets, scripts, or inline styles.
+function logoutPage(headers, cfg, complete=false) {
+  const h=new Headers(headers);
+  h.set("Content-Type","text/html; charset=utf-8");
+  h.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' "+cfg.auth0Issuer+"v2/logout");
+  const body=complete
+    ? '<h1>Portal sign-out</h1><p>Your portal logout has returned. Staff: Cloudflare Access is a separate session.</p><p>Signing out of Cloudflare Access signs you out of other applications in the same Access organisation as well.</p><p><a href="/cdn-cgi/access/logout">Sign out of Cloudflare Access (all applications)</a></p><p><a href="/">Return to portal home</a></p>'
+    : '<h1>Sign out of Chambers of AK</h1><p>End your portal session and continue to Auth0 sign-out.</p><form action="/logout" method="post"><button type="submit">Sign out</button></form><p><a href="/">Cancel</a></p><p>Staff: after signing out, you can also end your Cloudflare Access session. This affects other applications in the same Access organisation.</p>';
+  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chambers of AK — Sign out</title></head><body><main>'+body+'</main></body></html>',{status:200,headers:h});
+}
+
 // Dependency injection is only for synthetic tests. Production calls default providers.
 export function createAuthHandler(deps = {}) {
   const getIdentity = deps.verifyId || verifyAuth0IdToken;
@@ -124,6 +136,7 @@ export function createAuthHandler(deps = {}) {
     try {
       if (path === "/") {
         if (request.method !== "GET") return method("GET");
+        if (one(url,"signed_out")==="1") return logoutPage(headers,cfg,true);
         return json({status:"staging",office:"/office",client:"/client"},200);
       }
       if (path === "/login") {
@@ -185,12 +198,18 @@ export function createAuthHandler(deps = {}) {
         return redirect(cfg.origin+"/"+attempt.area,[cookie(SESSION,raw,SESSION_TTL),cookie(ATTEMPT,"",0)],headers);
       }
       if (path === "/logout") {
-        if (request.method !== "POST") return method("POST");
+        if (request.method === "GET") return logoutPage(headers,cfg);
+        if (request.method !== "POST") return method("GET, POST");
         if (request.headers.get("Origin") !== cfg.origin) return denied();
-        const raw=readCookie(request,SESSION);
-        if (raw) await stmt(db,"DELETE FROM portal_sessions WHERE token_hash=?",await hash(raw)).run();
+        const raw=readCookie(request,SESSION), pending=readCookie(request,ATTEMPT);
+        const writes=[];
+        if (raw) writes.push(stmt(db,"DELETE FROM portal_sessions WHERE token_hash=?",await hash(raw)));
+        if (pending) writes.push(stmt(db,"DELETE FROM auth_attempts WHERE browser_hash=?",await hash(pending)));
+        if (writes.length) await db.batch(writes);
         const end=new URL(cfg.auth0Issuer+"v2/logout");
-        end.search=new URLSearchParams({client_id:cfg.auth0ClientId,returnTo:cfg.origin+"/"}).toString();
+        // Auth0 v2 logout validates the allowlisted base URL, excluding query
+        // parameters. The query selects a fixed, non-authoritative page.
+        end.search=new URLSearchParams({client_id:cfg.auth0ClientId,returnTo:cfg.origin+"/?signed_out=1"}).toString();
         return redirect(end.toString(),[cookie(SESSION,"",0),cookie(ATTEMPT,"",0)],headers);
       }
       if (staffPath(path)) {
