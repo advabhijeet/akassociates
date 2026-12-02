@@ -271,6 +271,7 @@ test("browser logout confirmation is read-only, same-origin POST revokes session
   const page=await f.req("/logout",opts);
   assert.equal(page.status,200);
   assert.match(page.headers.get("content-type"),/^text\/html/);
+  assert.equal(page.headers.get("referrer-policy"),"same-origin");
   assert.match(page.headers.get("content-security-policy"),/default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https:\/\/synthetic\.jp\.auth0\.com\/v2\/logout/);
   const body=await page.text();
   assert.match(body,/<form action="\/logout" method="post">/);
@@ -299,6 +300,7 @@ test("logout return page is fixed and does not automatically sign out shared Acc
   const f=fixture(),s=await f.login("client","client");
   const r=await f.req("/?signed_out=1&returnTo=https://evil.example",{headers:{Cookie:s.cookie}});
   assert.equal(r.status,200);
+  assert.equal(r.headers.get("referrer-policy"),"no-referrer");
   const body=await r.text();
   assert.match(body,/href="\/cdn-cgi\/access\/logout"/);
   assert.match(body,/all applications/);

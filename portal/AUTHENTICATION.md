@@ -172,3 +172,11 @@ applications. Do not expose secrets or copy bearer tokens.
 References:
 - https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/
 - https://support.auth0.com/center/s/article/Error-invalid-request-The-post-logout-redirect-uri-querystring-parameter-XXX-is-not-defined-as-a-valid-URL-in-Allowed-Logout-URLs
+
+### Native form referrer policy
+GET /logout uses Referrer-Policy: same-origin specifically on the confirmation
+page, because no-referrer can serialize Origin as null on native form POSTs.
+Exact Origin validation is unchanged; null, missing and foreign origins remain
+denied. Cross-origin referrers remain suppressed. All other responses retain
+no-referrer. Unit assertions cover headers and rejection; repeat real browser
+submission to verify the fix. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy#effect_on_the_origin_header .

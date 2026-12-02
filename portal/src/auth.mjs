@@ -101,6 +101,9 @@ function redirect(location, cookies, headers) {
 function logoutPage(headers, cfg, complete=false) {
   const h=new Headers(headers);
   h.set("Content-Type","text/html; charset=utf-8");
+  // Native HTML POST navigation applies referrer policy to Origin as well.
+  // Preserve the same-origin Origin header without disclosing cross-origin referrers.
+  if (!complete) h.set("Referrer-Policy","same-origin");
   h.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self' "+cfg.auth0Issuer+"v2/logout");
   const body=complete
     ? '<h1>Portal sign-out</h1><p>Your portal logout has returned. Staff: Cloudflare Access is a separate session.</p><p>Signing out of Cloudflare Access signs you out of other applications in the same Access organisation as well.</p><p><a href="/cdn-cgi/access/logout">Sign out of Cloudflare Access (all applications)</a></p><p><a href="/">Return to portal home</a></p>'
