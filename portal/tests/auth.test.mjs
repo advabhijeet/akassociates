@@ -10,7 +10,7 @@ const issuer="https://synthetic.jp.auth0.com/";
 const accessIssuer="https://synthetic.cloudflareaccess.com";
 const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
-function fixture(){
+function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
   for(const name of ["0001_foundation.sql","0002_authentication.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
@@ -26,7 +26,7 @@ function fixture(){
   env.CALLBACK_LIMITER=allow;
   let exchanges=0;
   const handler=createAuthHandler({exchange:async code=>{exchanges++;return code},verifyId:async code=>({issuer,subject:code,email:code+"@example.test"}),
-    verifyAccess:async token=>{if(!["valid","wrong-sub","wrong-email"].includes(token))throw Error("deny");return {issuer:accessIssuer,subject:token==="wrong-sub"?"other":"access-staff",email:token==="wrong-email"?"other@example.test":"staff@example.test"}}});
+    verifyAccess:async token=>{if(!["valid","wrong-sub","wrong-email"].includes(token))throw Error("deny");return {issuer:accessIssuer,subject:token==="wrong-sub"?"other":"access-staff",email:token==="wrong-email"?"other@example.test":"staff@example.test"}},...overrides});
   const req=(path,opts={})=>handler(new Request(origin+path,{...opts,headers:{"CF-Connecting-IP":"192.0.2.10",...opts.headers}}),env,json,headers);
   const start=async area=>{const r=await req("/login?area="+area);assert.equal(r.status,303);const u=new URL(r.headers.get("location"));assert.equal(u.searchParams.get("code_challenge_method"),"S256");return {state:u.searchParams.get("state"),cookie:r.headers.get("set-cookie").split(";")[0]}};
   const callback=(a,code,c=a.cookie)=>req("/auth/callback?state="+a.state+"&code="+code,{headers:{Cookie:c}});
@@ -149,5 +149,32 @@ test("scheduled and on-demand cleanup preserve unexpired attempts and sessions",
   await cleanupExpired(f.env.DB,future);
   assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM auth_attempts").get().n,0);
   assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM portal_sessions").get().n,0);
+  f.sql.close();
+});
+
+test("opt-in diagnostics use fixed labels and preserve generic denial responses",async()=>{
+  const labels=[];
+  const f=fixture({report:label=>labels.push(label),exchange:async code=>{
+    if(code==="exchange-failure")throw Error("synthetic-sensitive-detail");return code;
+  },verifyId:async code=>{
+    if(code==="verify-failure")throw Error("synthetic-sensitive-detail");
+    return {issuer,subject:code,email:code+"@example.test"};
+  }});
+  const a=await f.start("client");
+  assert.equal((await f.callback(a,"client","")).status,403);
+  assert.deepEqual(labels,[]);
+  f.env.PORTAL_AUTH_DIAGNOSTICS="true";
+  assert.equal((await f.callback(a,"client","")).status,403);
+  const invalid=await f.req("/auth/callback?state=invalid&code=synthetic",{headers:{Cookie:a.cookie}});
+  assert.equal(invalid.status,403);
+  assert.deepEqual(await invalid.json(),{error:"Access denied"});
+  const badCookie="__Host-ak_attempt="+"a".repeat(43);
+  assert.equal((await f.callback(a,"client",badCookie)).status,403);
+  assert.equal((await f.callback(a,"exchange-failure")).status,403);
+  assert.equal((await f.callback(await f.start("client"),"verify-failure")).status,403);
+  assert.equal((await f.callback(await f.start("client"),"unknown")).status,403);
+  assert.equal((await f.callback(await f.start("office"),"client")).status,403);
+  assert.equal((await f.callback(await f.start("client"),"client")).status,303);
+  assert.deepEqual(labels,["callback_invalid_browser_cookie","callback_invalid_state","callback_attempt_not_matched","callback_token_exchange_rejected","callback_id_token_rejected","callback_user_rejected","callback_role_rejected","callback_session_created"]);
   f.sql.close();
 });

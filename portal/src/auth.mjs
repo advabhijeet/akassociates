@@ -82,10 +82,19 @@ export function createAuthHandler(deps = {}) {
   const getIdentity = deps.verifyId || verifyAuth0IdToken;
   const getAccess = deps.verifyAccess || verifyCloudflareToken;
   const tokenExchange = deps.exchange || exchange;
+  const report = deps.report || (stage => console.warn("ak-auth-diagnostic:" + stage));
   return async function handleAuth(request,env,json,headers) {
     const cfg = config(env);
     if (!cfg) return null;
     const url = new URL(request.url), path = url.pathname, db = env.DB;
+    // Only constant labels, never values from requests, errors, tokens or identities.
+    const diagnostic = stage => {
+      if (env.PORTAL_AUTH_DIAGNOSTICS === "true") {
+        try { report(stage); } catch { /* diagnostics must not change authorization */ }
+      }
+    };
+    let callbackStage = "callback_entry";
+    const callbackDenied = stage => { diagnostic(stage); return denied(); };
     const denied = () => json({error:"Access denied"},403);
     const unavailable = () => json({error:"Portal not available"},503);
     const unauthorized = () => json({error:"Authentication required"},401);
@@ -121,18 +130,27 @@ export function createAuthHandler(deps = {}) {
         if (request.method !== "GET") return method("GET");
         if (!await checkAuthLimit(request,env.CALLBACK_LIMITER,"callback")) return limited();
         const state=one(url,"state"), code=one(url,"code"), browser=readCookie(request,ATTEMPT);
-        if (!opaque(state) || !browser || !code || code.length>2048 || url.searchParams.has("error")) return denied();
+        if (!opaque(state)) return callbackDenied("callback_invalid_state");
+        if (!browser) return callbackDenied("callback_invalid_browser_cookie");
+        if (!code || code.length>2048 || url.searchParams.has("error")) return callbackDenied("callback_invalid_code");
+        callbackStage = "callback_attempt_lookup";
         // Consume exactly once, atomically, before contacting the identity provider.
         const attempt=await stmt(db,"DELETE FROM auth_attempts WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,verifier,area",
           await hash(state),await hash(browser),now()).first();
-        if (!attempt) return denied();
-        if (attempt.area === "office" && !cfg.staffEnabled) return unavailable();
-        let identity;
-        try { identity=await getIdentity(await tokenExchange(code,attempt.verifier,cfg),cfg,attempt.nonce); }
-        catch { return denied(); }
+        if (!attempt) return callbackDenied("callback_attempt_not_matched");
+        if (attempt.area === "office" && !cfg.staffEnabled) {
+          diagnostic("callback_staff_disabled"); return unavailable();
+        }
+        let token, identity;
+        try { token=await tokenExchange(code,attempt.verifier,cfg); }
+        catch { return callbackDenied("callback_token_exchange_rejected"); }
+        try { identity=await getIdentity(token,cfg,attempt.nonce); }
+        catch { return callbackDenied("callback_id_token_rejected"); }
+        callbackStage = "callback_user_lookup";
         const row=await stmt(db,"SELECT id AS userId,email,role,status FROM users WHERE issuer=? AND subject=?",identity.issuer,identity.subject).first();
-        if (!row || row.status!=="active" || normalizeEmail(row.email)!==identity.email) return denied();
-        if (attempt.area==="office" ? !canAccessOffice(row) : row.role!=="client" || !await member(db,row.userId)) return denied();
+        if (!row || row.status!=="active" || normalizeEmail(row.email)!==identity.email) return callbackDenied("callback_user_rejected");
+        if (attempt.area==="office" ? !canAccessOffice(row) : row.role!=="client" || !await member(db,row.userId)) return callbackDenied("callback_role_rejected");
+        callbackStage = "callback_session_write";
         // Office session alone grants no office access: Access JWT and immutable mapping
         // are independently required on every staff request, including future APIs.
         const raw=random(), old=readCookie(request,SESSION);
@@ -141,6 +159,7 @@ export function createAuthHandler(deps = {}) {
         writes.push(stmt(db,"INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)",
           await hash(raw),row.userId,identity.email,row.role,now()+SESSION_TTL));
         await db.batch(writes);
+        diagnostic("callback_session_created");
         return redirect(cfg.origin+"/"+attempt.area,[cookie(SESSION,raw,SESSION_TTL),cookie(ATTEMPT,"",0)],headers);
       }
       if (path === "/logout") {
@@ -176,6 +195,7 @@ export function createAuthHandler(deps = {}) {
       return null;
     } catch {
       // No upstream errors, callback parameters, raw tokens or credentials in logs/responses.
+      if (path === "/auth/callback") diagnostic(callbackStage + "_failed");
       return unavailable();
     }
   };

@@ -101,3 +101,15 @@ Provider references:
 - Verify deployment plan and quota impact (including other Workers on the same
   account), cron execution and retention; no paid upgrade authorised.
 - Reference: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+
+## Temporary callback diagnosis
+The staging callback can emit fixed diagnostic labels only when the text runtime
+variable PORTAL_AUTH_DIAGNOSTICS is exactly "true". Default is off. Public error
+responses, cookie attributes and validation rules remain unchanged. Labels identify
+invalid state/code/cookie, unmatched attempt, exchange failure, ID token rejection,
+user/role rejection, or session creation/write failure. Do not log exception text,
+headers, request URL, identifiers, codes, tokens or cookie values. Platform request
+metadata may independently contain sensitive callback URLs: never share raw tail
+events or enable persistent invocation logging for this diagnostic. Disable the
+flag after testing. Deploy only after local tests and explicit staging deployment
+review; retain the existing staging domain, runtime flags, secret, bindings and cron.
