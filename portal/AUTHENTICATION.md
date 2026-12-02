@@ -207,3 +207,24 @@ production privacy/backup/restore/object authorization and operational monitorin
 Existing public-site Cloudflare build failures were observed on both the PR head
 and its main base; investigate separately, without modifying public deployment
 configuration in the authentication PR or treating those failures as harmless.
+
+### Final staging verification and public-site build isolation (2026-12-03)
+Final local validation at 9f156c8: 23/23 tests, npm audit reported zero known
+vulnerabilities, deployment boundary checked 92 public HTML files with zero
+errors, dry run passed. Staging version 72ffb65d-02aa-4ab6-ad4d-b45fa3841d23
+deployed with the declared custom domain and 15-minute cron. Unauthenticated
+smoke checks: health 200, login 303, logout 200, office and office session API
+302, client session API 401, Google integration 302. Diagnostics off; Drive
+disabled. Migrations 0001–0003 applied; two required secrets registered.
+The three unrelated Cloudflare Git builds failed because their astro-site
+root does not exist on main or the portal branch. The operator disabled
+automatic non-production branch builds in chambers-of-ak-production and
+chambers-of-ak-url-preview, and set akassociates Pages preview branches to None.
+All three retain astro-migration as their automatic production branch. Saved
+settings were inspected; existing failed records are historical. This commit
+tests whether future unrelated Git pushes no longer launch Astro builds.
+Do not retry the old builds or change the Astro production deployment commands
+to solve a portal branch failure. No public-site files changed.
+CI verification and merge remain pending. Provider entitlement after trial,
+production readiness and independently verified negative Access policy logs
+remain separate gates. No actual client records or production activation.
