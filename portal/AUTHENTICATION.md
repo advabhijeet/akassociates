@@ -67,3 +67,37 @@ Provider references:
 - https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/
 - https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow
 - https://github.com/panva/jose
+
+## Staging abuse controls and cleanup (P02E hardening)
+- Separate Cloudflare rate-limit bindings for GET /login (10 per 60 seconds) and
+  GET /auth/callback (20 per 60 seconds), using the Cloudflare connecting IP
+  before any authentication DB or provider work. Shared IPs can affect legitimate
+  users; counters are approximate and location-local, not a global guarantee.
+  Missing/failed limiter or missing client IP returns 503; excess returns 429
+  with Retry-After. No IP is persisted in application DB or application logs.
+  Confirm namespace IDs 80426001 and 80426002 do not collide with other account
+  bindings; verify availability and runtime behaviour before enabling auth.
+  No other Worker forwarding or untrusted ingress permitted.
+- Atomic INSERT SELECT with a staging-wide cap of 500 outstanding login attempts;
+  saturation returns 429. Expired attempts and sessions are deleted in batches
+  of at most 500 per table; a 15-minute cron cleans both without requiring
+  enabled authentication. Existing expiry enforcement remains independent.
+  No new migration. Check scheduled handler, cap and actual limiter behaviour
+  using local Wrangler and isolated staging before activating. A distributed
+  attack can still exhaust Workers/D1 quotas or deny access; the Auth0 hosted
+  login is independently protected by Auth0, not by these Worker limits.
+- No user creation or automatic account linking endpoint. Initial owner
+  provisioning is an explicit operator action: create an invite-only staging
+  Auth0 database account, independently confirm verified email and immutable
+  Auth0 user_id in the dashboard, and identify the same person's Access issuer
+  and immutable subject via verified Access administrative evidence or a
+  locally signature-verified application JWT. Never copy a bearer token to chat
+  or a third-party decoder, never commit identity data. If the Access subject
+  cannot be independently established, do not grant staff access. The operator
+  inserts an active owner in users and the matching staff_access_identities row
+  using private parameterized statements in one transaction, then tests both
+  valid and mismatched identities. No actual provisioning is performed by this
+  change; a verified local operator procedure is still required before activation.
+- Verify deployment plan and quota impact (including other Workers on the same
+  account), cron execution and retention; no paid upgrade authorised.
+- Reference: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/

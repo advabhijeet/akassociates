@@ -1,4 +1,5 @@
 import {handleAuth} from "./auth.mjs";
+import {cleanupExpired} from "./auth-safeguards.mjs";
 
 const headers = {
   "Cache-Control": "no-store",
@@ -14,6 +15,11 @@ function json(body, status, extra = {}) {
 }
 
 export default {
+  async scheduled(_controller, env) {
+    // No credentials or identity data in scheduled logs. Reject on failure so
+    // the platform reports the failed invocation. Only the staging DB is bound.
+    await cleanupExpired(env.DB);
+  },
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === "/health") {

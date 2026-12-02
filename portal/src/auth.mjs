@@ -1,3 +1,4 @@
+import {ATTEMPT_CAP, checkAuthLimit, expiredAttempts, expiredSessions} from "./auth-safeguards.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
 import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
 
@@ -88,6 +89,7 @@ export function createAuthHandler(deps = {}) {
     const denied = () => json({error:"Access denied"},403);
     const unavailable = () => json({error:"Portal not available"},503);
     const unauthorized = () => json({error:"Authentication required"},401);
+    const limited = () => json({error:"Too many requests"},429,{"Retry-After":"60"});
     const method = allowed => json({error:"Method not allowed"},405,{Allow:allowed});
     if (url.origin !== cfg.origin) return denied();
     // All new non-read handlers must independently require same-origin and CSRF validation.
@@ -98,13 +100,17 @@ export function createAuthHandler(deps = {}) {
       }
       if (path === "/login") {
         if (request.method !== "GET") return method("GET");
-        const area = one(url,"area") || "client";
+        if (!await checkAuthLimit(request,env.LOGIN_LIMITER,"login")) return limited();
+        const area = url.searchParams.has("area") ? one(url,"area") : "client";
         if (!["office","client"].includes(area)) return denied();
         if (area === "office" && !cfg.staffEnabled) return unavailable();
         const state=random(), browser=random(), nonce=random(), verifier=random();
-        await stmt(db,"DELETE FROM auth_attempts WHERE expires_at<=?",now()).run();
-        await stmt(db,"INSERT INTO auth_attempts(state_hash,browser_hash,nonce,verifier,area,expires_at) VALUES(?,?,?,?,?,?)",
-          await hash(state),await hash(browser),nonce,verifier,area,now()+ATTEMPT_TTL).run();
+        await expiredAttempts(db,now()).run();
+        // The cap and insertion are one SQL statement, not a racy read-then-write.
+        const inserted=await stmt(db,`INSERT INTO auth_attempts(state_hash,browser_hash,nonce,verifier,area,expires_at)
+          SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM auth_attempts) < ? RETURNING state_hash`,
+          await hash(state),await hash(browser),nonce,verifier,area,now()+ATTEMPT_TTL,ATTEMPT_CAP).first();
+        if (!inserted) return limited();
         const authorize = new URL(cfg.auth0Issuer+"authorize");
         authorize.search = new URLSearchParams({response_type:"code",client_id:cfg.auth0ClientId,
           redirect_uri:cfg.redirectUri,scope:"openid email",state,nonce,code_challenge:await hash(verifier),
@@ -113,6 +119,7 @@ export function createAuthHandler(deps = {}) {
       }
       if (path === "/auth/callback") {
         if (request.method !== "GET") return method("GET");
+        if (!await checkAuthLimit(request,env.CALLBACK_LIMITER,"callback")) return limited();
         const state=one(url,"state"), code=one(url,"code"), browser=readCookie(request,ATTEMPT);
         if (!opaque(state) || !browser || !code || code.length>2048 || url.searchParams.has("error")) return denied();
         // Consume exactly once, atomically, before contacting the identity provider.
@@ -129,7 +136,7 @@ export function createAuthHandler(deps = {}) {
         // Office session alone grants no office access: Access JWT and immutable mapping
         // are independently required on every staff request, including future APIs.
         const raw=random(), old=readCookie(request,SESSION);
-        const writes=[stmt(db,"DELETE FROM portal_sessions WHERE expires_at<=?",now())];
+        const writes=[expiredSessions(db,now())];
         if (old) writes.push(stmt(db,"DELETE FROM portal_sessions WHERE token_hash=?",await hash(old)));
         writes.push(stmt(db,"INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)",
           await hash(raw),row.userId,identity.email,row.role,now()+SESSION_TTL));
