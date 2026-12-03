@@ -115,6 +115,9 @@ jobs:
       - name: Performance and accessibility remediation validation
         run: node tools/validate-performance-remediation.js
 
+      - name: Insights filter URL regression tests
+        run: node tools/validate-insights-filter-urls.js
+
       - name: Service-page consolidation validation
         run: node tools/validate-service-consolidation.js
 
