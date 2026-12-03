@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Section 15", "Section 16", "Section 18", "Delayed Payment", "Interest", "Limitation", "Case Law"]
 author: "Chambers of AK"
 published: "2026-11-30T00:00:00+05:30"
-modified: "2026-11-30T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-interest-only-claim-after-principal-payment.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-interest-only-claim-after-principal-payment-640.jpg"
 imageAlt: "MSME Interest-Only Claims After Principal Payment, with a watercolour illustration of a paid invoice, ledger, coins, scales of justice and law books"
@@ -66,6 +66,12 @@ The Jharkhand High Court Division Bench in *State Project Director v. National P
 The Facilitation Council had rejected the supplier's claim at admission because no principal remained outstanding. The Division Bench held that unpaid interest could fall within the reference mechanism. It upheld the setting aside of the threshold rejection and directed restoration of the case for the statutory sequence of proceedings.
 
 Paragraphs 29–33 and 37–43 are especially relevant. The Court did not quantify or award the supplier's claimed interest; it restored the matter for resolution under Section 18. The ruling is direct High Court authority, not a Supreme Court judgment on Section 18 itself.
+
+### SRK Metals and Plastics v. State of Assam
+
+The Gauhati High Court in [*SRK Metals and Plastics (Pvt.) Ltd. v. State of Assam*](https://legalfirms.in/judgments/srk-metals-and-plastics-pvt-ltd-vs-the-state-of-assam-and-2-ors-20260811/), 2026:GAU-AS:11350, WP(C) 8288/2019, order dated 12 August 2026, considered a writ petition in which the principal contractual dues had been paid during its pendency. The Court held that subsequent payment did not by itself eliminate the supplier's claim for statutory interest under Sections 16 and 17. It directed submission and verification of the interest claim, leaving disputed liability to the statutory mechanism. See also the [published case report](https://www.livelawbiz.com/amp/msme/msme-suppliers-interest-claim-cannot-be-denied-merely-because-principal-dues-are-paid-gauhati-high-court-545791).
+
+The order is further High Court support for distinguishing discharge of principal from discharge of statutory interest. It is not a general entitlement to recover interest by writ instead of the MSEFC, nor does it fix the amount recoverable in every case.
 
 ## A paid invoice can leave an unpaid statutory claim
 
@@ -166,5 +172,6 @@ Clearing an invoice does not necessarily settle the statutory consequences of de
 8. [Sonali Power Equipments, Supreme Court judgment](https://api.sci.gov.in/supremecourt/2024/5361/5361_2024_7_1501_62435_Judgement_17-Jul-2025.pdf), 2025 INSC 864.
 9. Gazette of India, Notification S.O. 5575(E), 12 October 2026, Gazette ID CG-DL-E-12102026-277080 ([eGazette](https://egazette.gov.in/)).
 10. [Official MSME ODR portal](https://odr.msme.gov.in/).
+11. [SRK Metals and Plastics v. State of Assam](https://legalfirms.in/judgments/srk-metals-and-plastics-pvt-ltd-vs-the-state-of-assam-and-2-ors-20260811/), Gauhati High Court, order dated 12 August 2026, 2026:GAU-AS:11350 (judgment text reproduction; see also [case report](https://www.livelawbiz.com/amp/msme/msme-suppliers-interest-claim-cannot-be-denied-merely-because-principal-dues-are-paid-gauhati-high-court-545791)).
 
 General information only; not legal advice or solicitation.
