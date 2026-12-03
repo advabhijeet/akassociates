@@ -9,7 +9,7 @@ Last reconciled: 2026-11-11
 - Version: `4.0.0-production`
 - Status: `production`
 - Owner Product: `Citadel of Kang theme pack with Chambers implementation data`
-- Chambers Cache Key: `article-footer-v4`
+- Chambers Cache Key: `article-footer-v5`
 
 ## Purpose
 
@@ -132,7 +132,7 @@ When activated, the module currently:
 4. Normalizes the current page path.
 5. Finds the current article in the registry when possible.
 6. Falls back to current-page metadata when the registry is missing/incomplete.
-7. Builds a Tags section with links to `legal-updates.html?tag=...`.
+7. Builds a Tags section with links to `legal-updates.html#tag=...`.
 8. Builds Previous Article and Next Article buttons from registry order.
 9. Scores related registry items by category and shared tags.
 10. Renders up to 3 Recommended Reads.
