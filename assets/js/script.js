@@ -18,7 +18,7 @@
     {
       id: 'chambers-public-config-v1',
       path: 'assets/js/config/chambers-public-config.js',
-      version: 'config-v7'
+      version: 'config-v8'
     },
     {
       id: 'citadel-core-runtime-v1',
@@ -26,9 +26,9 @@
       version: 'core-runtime-v1'
     },
     {
-      id: 'citadel-insights-runtime-v2',
+      id: 'citadel-insights-runtime-v3',
       path: 'assets/js/runtime/insights-runtime.js',
-      version: 'insights-runtime-v2'
+      version: 'insights-runtime-v3'
     },
     {
       id: 'citadel-module-loader-v1',
