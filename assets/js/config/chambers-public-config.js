@@ -118,7 +118,7 @@
       "blogPage": {
             "id": "citadel-blog-page-v5",
             "path": "assets/js/themes/citadel-of-kang/modules/blog/blog-page.js",
-            "version": "blog-page-v5",
+            "version": "blog-page-v6",
             "guard": "CitadelBlogPage",
             "owner": "Legal Insights filtering, search and pagination",
             "activation": "[data-citadel-blog-page]"
@@ -134,7 +134,7 @@
       "articleFooter": {
             "id": "citadel-article-footer-v4",
             "path": "assets/js/themes/citadel-of-kang/article-footer.js",
-            "version": "article-footer-v4",
+            "version": "article-footer-v5",
             "guard": "CitadelArticleFooter",
             "owner": "Article tags, navigation and recommendations",
             "activation": "article.article-body"

@@ -70,7 +70,7 @@
     return getRootPrefix() + cleanHref;
   };
 
-  const toInsightsTagHref = (tag) => `${getRootPrefix()}legal-updates.html?tag=${encodeURIComponent(tag)}`;
+  const toInsightsTagHref = (tag) => `${getRootPrefix()}legal-updates.html#tag=${encodeURIComponent(tag)}`;
 
   const getRegistry = () => {
     if (Array.isArray(window.CitadelArticleRegistry)) return window.CitadelArticleRegistry;

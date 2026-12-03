@@ -15,7 +15,7 @@
   const insightCards = Array.from(document.querySelectorAll('.updates-grid .update-item'));
   const status = document.querySelector('.insights-filter-status');
 
-  if (!filterPanel || !filterButtons.length || !insightCards.length) {
+  if (document.querySelector('[data-citadel-blog-page]') || !filterPanel || !filterButtons.length || !insightCards.length) {
     return;
   }
 
@@ -59,12 +59,15 @@
 
     if (window.history && window.history.replaceState) {
       const url = new URL(window.location.href);
-      if (normalizedFilter === 'all') {
-        url.searchParams.delete('tag');
-      } else {
-        url.searchParams.set('tag', normalizedFilter);
-      }
-      window.history.replaceState({}, '', url);
+      const params = new URLSearchParams(url.hash.slice(1));
+      const isFilterFragment = params.size && [...params.keys()].every((key) => ['category', 'tag', 'q'].includes(key));
+      const fragment = isFilterFragment ? params : new URLSearchParams();
+      url.searchParams.delete('tag');
+      if (normalizedFilter === 'all') fragment.delete('tag');
+      else fragment.set('tag', normalizedFilter);
+      if (fragment.size) url.hash = fragment.toString();
+      else if (isFilterFragment) url.hash = '';
+      if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
     }
   };
 
@@ -97,7 +100,7 @@
     });
   });
 
-  const initialTag = new URLSearchParams(window.location.search).get('tag');
+  const initialTag = new URLSearchParams(window.location.hash.slice(1)).get('tag') ?? new URLSearchParams(window.location.search).get('tag');
   if (initialTag) {
     applyFilter(initialTag, false);
   }
@@ -230,7 +233,7 @@ window.ChambersInsightCards = (function () {
       el.title = `Filter insights tagged ${tag}`;
       if (linked) {
         const prefix = window.location.pathname.split('/').filter(Boolean).length > 1 ? '../' : '';
-        el.href = `${prefix}legal-updates.html?tag=${encodeURIComponent(tag)}`;
+        el.href = `${prefix}legal-updates.html#tag=${encodeURIComponent(tag)}`;
         el.setAttribute('aria-label', `Filter insights tagged ${tag}`);
       }
       wrap.appendChild(el);

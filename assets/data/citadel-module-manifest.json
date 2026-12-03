@@ -14,7 +14,7 @@
       "status": "production",
       "owner": "Public-safe site and module configuration",
       "path": "assets/js/config/chambers-public-config.js",
-      "version": "config-v7",
+      "version": "config-v8",
       "loadedBy": "assets/js/script.js"
     },
     {
@@ -30,7 +30,7 @@
       "status": "production",
       "owner": "Insights registry, compatibility filter and card helpers",
       "path": "assets/js/runtime/insights-runtime.js",
-      "version": "insights-runtime-v2",
+      "version": "insights-runtime-v3",
       "loadedBy": "assets/js/script.js"
     },
     {
@@ -81,7 +81,7 @@
       "status": "production",
       "id": "citadel-blog-page-v5",
       "path": "assets/js/themes/citadel-of-kang/modules/blog/blog-page.js",
-      "version": "blog-page-v5",
+      "version": "blog-page-v6",
       "guard": "CitadelBlogPage",
       "owner": "Legal Insights filtering, search and pagination",
       "activation": "[data-citadel-blog-page]",
@@ -103,7 +103,7 @@
       "status": "production",
       "id": "citadel-article-footer-v4",
       "path": "assets/js/themes/citadel-of-kang/article-footer.js",
-      "version": "article-footer-v4",
+      "version": "article-footer-v5",
       "guard": "CitadelArticleFooter",
       "owner": "Article tags, navigation and recommendations",
       "activation": "article.article-body",

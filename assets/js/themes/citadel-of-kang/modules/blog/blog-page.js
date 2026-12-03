@@ -307,23 +307,48 @@
     setDatalist(ui.tagList, uniqueSorted(items.flatMap((item) => item.tags || [])));
   };
 
+  // Filter state is client-side; only the unfiltered directory is a crawlable document.
+  const FILTER_KEYS = ['category', 'tag', 'q'];
+  const getFilterFragment = (url) => {
+    const params = new URLSearchParams(url.hash.slice(1));
+    return params.size && [...params.keys()].every((key) => FILTER_KEYS.includes(key))
+      ? params : null;
+  };
+
+  const readFilterUrl = (href) => {
+    const url = new URL(href);
+    const fragment = getFilterFragment(url);
+    return Object.fromEntries(FILTER_KEYS.map((key) => [
+      key, fragment?.get(key) ?? url.searchParams.get(key) ?? ''
+    ]));
+  };
+
+  const writeFilterUrl = (href, values) => {
+    const url = new URL(href);
+    const hadFilterFragment = Boolean(getFilterFragment(url));
+    const fragment = new URLSearchParams();
+    FILTER_KEYS.forEach((key) => {
+      url.searchParams.delete(key);
+      const value = String(values[key] || '').trim();
+      if (value) fragment.set(key, value);
+    });
+    if (fragment.size) url.hash = fragment.toString();
+    else if (hadFilterFragment) url.hash = '';
+    return url;
+  };
+
   const syncFilterParams = () => {
     const ui = controls();
     if (!window.history || !window.history.replaceState || !ui.categoryInput || !ui.tagInput || !ui.searchInput) return;
 
-    const url = new URL(window.location.href);
     const values = {
       category: ui.categoryInput.value.trim(),
       tag: ui.tagInput.value.trim(),
       q: ui.searchInput.value.trim(),
     };
 
-    Object.entries(values).forEach(([key, value]) => {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    });
-
-    window.history.replaceState({}, '', url);
+    const url = writeFilterUrl(window.location.href, values);
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
   };
 
   const setEditorialVisibility = (isResultsMode) => {
@@ -543,6 +568,11 @@
     if (document.body.dataset.citadelBlogClickBound === 'true') return;
     document.body.dataset.citadelBlogClickBound = 'true';
 
+    window.addEventListener('hashchange', () => {
+      applyInitialParams();
+      activateFilters();
+    });
+
     document.addEventListener('click', (event) => {
       if (!(event.target instanceof Element)) return;
 
@@ -577,11 +607,11 @@
 
   const applyInitialParams = () => {
     const ui = controls();
-    const params = new URLSearchParams(window.location.search);
+    const params = readFilterUrl(window.location.href);
 
-    if (ui.categoryInput && params.get('category')) ui.categoryInput.value = params.get('category');
-    if (ui.tagInput && params.get('tag')) ui.tagInput.value = params.get('tag');
-    if (ui.searchInput && params.get('q')) ui.searchInput.value = params.get('q');
+    if (ui.categoryInput) ui.categoryInput.value = params.category;
+    if (ui.tagInput) ui.tagInput.value = params.tag;
+    if (ui.searchInput) ui.searchInput.value = params.q;
   };
 
   const init = () => {
@@ -605,6 +635,8 @@
     sectionItems,
     uniqueByHref,
     normalizeHref,
+    readFilterUrl,
+    writeFilterUrl,
   };
 
   const ready = window.ChambersInsightsRegistryReady;
