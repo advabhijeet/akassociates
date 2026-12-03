@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Section 29A", "Section 18", "Arbitration", "Arbitral Mandate", "Extension of Time", "Case Law", "Jurisdiction"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-section-29a-msme-arbitration-mandate-extension.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-29a-msme-arbitration-mandate-extension-640.jpg"
 imageAlt: "Section 29A: MSME Arbitration Mandate, with a watercolour illustration of a brass clock, blank calendar, arbitration file, law books and scales of justice"
@@ -111,11 +111,13 @@ In *C. Velusamy v. K. Indhera*, 2026 INSC 112, decided on 3 February 2026, the S
 
 At paragraph 23, it held that an extension application remains maintainable even then. The award made without a subsisting mandate is ineffective and unenforceable, but its rendition does not extinguish the court's extension jurisdiction. The court must independently examine sufficient cause and decide what relief is appropriate, including terms, costs, fee reduction or substitution.
 
-This does not mean that a late award automatically becomes enforceable, or that every extension application must succeed. Nor does it establish that Section 29A governs every statutory MSME reference. First determine applicability; then assess the consequences and available relief.
+Paragraph 23 further explains that, if extension is granted, proceedings continue from the stage at which the mandate expired and conclude within the time granted. Do not assume that a late award automatically becomes enforceable, or that every extension application must succeed. Nor does it establish that Section 29A governs every statutory MSME reference. First determine applicability; then assess the consequences and available relief.
 
 ## Which court can extend the mandate?
 
 The Supreme Court in *Jagdeep Chowgule v. Sheela Chowgule*, 2026 INSC 92, decided on 29 January 2026, held that Section 29A refers to the court defined in Section 2(1)(e), not the High Court or Supreme Court merely because it appointed an arbitrator under Section 11. Paragraphs 23–26 distinguish limited appointment jurisdiction from ongoing supervision and explain why a Section 11 application does not trigger Section 42.
+
+In [*South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd. & Anr.*](https://www.verdictum.in/pdf_upload/2026/10/29/5033920232026-10-28watermark-1786821.pdf), 2026 INSC 1165, decided on 28 October 2026, Civil Appeal Nos. 9313 and 9325 of 2026, the Supreme Court expressly set aside the Patna High Court's conclusion on the third question in its order dated 15 September 2023 in Request Case Nos. 78/2022 and 36/2021. Paragraphs 32–44 reaffirm that appointment under Section 11 does not confer Section 29A supervisory jurisdiction; the court under Section 2(1)(e) exercises that power, including discretionary substitution. The Principal District Judge-cum-Commercial Court, Patna, had in the meantime granted an extension on 23 March 2026. The Supreme Court preserved the High Court's findings on the other two questions and directed completion within six weeks on the particular facts. This was a contractual arbitration, not a ruling resolving whether Section 29A applies to statutory MSME arbitration.
 
 For a domestic dispute, identify the principal civil court of original jurisdiction or High Court exercising the relevant ordinary original civil jurisdiction, read with applicable commercial court allocation rules. Check the arbitral seat, any legally effective forum stipulation and prior competent Part I applications. The statutory Council's territorial competence and the court's supervisory territorial jurisdiction require separate analysis.
 
@@ -190,7 +192,7 @@ No. *C. Velusamy* treats the award made without a mandate as ineffective and une
 
 ### Which court should hear a Section 29A application?
 
-The Section 2(1)(e) court, subject to applicable commercial court and territorial jurisdiction rules. *Jagdeep Chowgule* rejects the proposition that Section 11 appointment alone determines that court.
+The Section 2(1)(e) court, subject to applicable commercial court and territorial jurisdiction rules. *Jagdeep Chowgule* rejects the proposition that Section 11 appointment alone determines that court. *South Bihar Power Distribution Company v. India Power Corporation*, 2026 INSC 1165, expressly sets aside the contrary Patna High Court conclusion.
 
 ## Conclusion
 
@@ -208,6 +210,7 @@ The statutory 90-day disposal objective and the Section 29A mandate mechanism ar
 8. [Jagdeep Chowgule v. Sheela Chowgule](https://api.sci.gov.in/supremecourt/2024/55611/55611_2024_6_1501_68028_Judgement_29-Jan-2026.pdf), Supreme Court, 2026 INSC 92.
 9. [C. Velusamy v. K. Indhera](https://api.sci.gov.in/supremecourt/2025/8522/8522_2025_6_1501_67912_Judgement_03-Feb-2026.pdf), Supreme Court, 2026 INSC 112; [judgment text](https://indiankanoon.org/doc/104614449/).
 10. [Arbitration and Conciliation Act, 1996](https://www.indiacode.nic.in/) (Sections 2, 23, 29A, 34, 36 and 42); MSMED Act, 2006 (Sections 18 and 24).
-11. MSMED Amendment Act, 2026 ([Gazette index](https://gazettetracker.com/g/CG-DL-E-13082026-275448)) and [commencement notification S.O. 5575(E)](https://www.gazettetracker.com/g/CG-DL-E-12102026-277080), 12 October 2026.
+11. [South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd. & Anr.](https://www.verdictum.in/pdf_upload/2026/10/29/5033920232026-10-28watermark-1786821.pdf), Supreme Court, 28 October 2026, 2026 INSC 1165, paragraphs 32–46 (reproduced judgment PDF).
+12. MSMED Amendment Act, 2026 ([Gazette index](https://gazettetracker.com/g/CG-DL-E-13082026-275448)) and [commencement notification S.O. 5575(E)](https://www.gazettetracker.com/g/CG-DL-E-12102026-277080), 12 October 2026.
 
 General information only; not legal advice or solicitation.
