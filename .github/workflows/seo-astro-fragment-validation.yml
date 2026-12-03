@@ -1,0 +1,40 @@
+name: SEO Astro fragment filter exact candidate validation
+on:
+  push:
+    branches: [seo/astro-filter-fragments-validation-20261203]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c6e7c671de0b594998ad14803637709346e304b6'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/verify-legacy-inventory.mjs
+      - run: node tools/validate-article-encoding.js
+        working-directory: .
+      - run: node tools/validate-insights-registry.js --strict
+        working-directory: .
+      - run: npm run build:production
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-filter-browser-report
+          path: astro-site/qa-output/
+      - run: node scripts/test-publishing.mjs
