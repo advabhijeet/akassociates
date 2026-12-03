@@ -1,0 +1,59 @@
+name: IndexNow SEO batch 1 scoped notification
+on:
+  push:
+    branches: [ops/indexnow-seo-batch1-20261203]
+    paths: ['.github/workflows/indexnow-seo-batch1.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow-seo-batch1-20261203
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '62878c0793e837b6e6273c5d1b10d00628602d07'
+          path: production-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Retrieve prior verified live manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: live-production-audit
+          run-id: '46698686027'
+          github-token: ${{ github.token }}
+          path: previous-release
+      - name: Build exact deployed release
+        working-directory: production-source/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Dry run explicit five-URL scope
+        working-directory: production-source/astro-site
+        run: |
+          set -o pipefail
+          node "$GITHUB_WORKSPACE/astro-site/scripts/indexnow-scoped-batch1.mjs" "$GITHUB_WORKSPACE/previous-release/live-release-manifest.json" | tee "$GITHUB_WORKSPACE/indexnow-scope.log"
+      - name: Submit approved scope after live checks (first attempt only)
+        if: github.run_attempt == 1
+        working-directory: production-source/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: |
+          set -o pipefail
+          node "$GITHUB_WORKSPACE/astro-site/scripts/indexnow-scoped-batch1.mjs" "$GITHUB_WORKSPACE/previous-release/live-release-manifest.json" --send | tee "$GITHUB_WORKSPACE/indexnow-result.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: indexnow-seo-batch1-evidence
+          path: |
+            indexnow-scope.log
+            indexnow-result.log
