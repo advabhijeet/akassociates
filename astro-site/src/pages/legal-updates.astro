@@ -24,7 +24,27 @@ const more=document.querySelector('[data-more]');
 const cards=[...document.querySelectorAll('[data-insight]')];
 let limit=12;
 function render(reset=false){if(reset)limit=12;const words=(search?.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean);const cat=category?.value||'';const matches=cards.filter(c=>(!cat||c.dataset.categoryValue===cat)&&words.every(w=>(c.dataset.keywords||'').includes(w)));const visible=new Set(matches.slice(0,limit));cards.forEach(c=>c.hidden=!visible.has(c));if(results)results.textContent='Showing '+visible.size+' of '+matches.length+' articles';if(empty)empty.hidden=matches.length!==0;if(more)more.hidden=matches.length<=limit;}
-if(controls&&search&&category){search.disabled=false;category.disabled=false;document.querySelector('[data-clear]').disabled=false;const q=new URLSearchParams(location.search);search.value=q.get('q')||q.get('tag')||'';const cat=q.get('category')||'';if([...category.options].some(o=>o.value===cat))category.value=cat;search.addEventListener('input',()=>render(true));category.addEventListener('change',()=>render(true));document.querySelector('[data-clear]')?.addEventListener('click',()=>{search.value='';category.value='';render(true);search.focus();});more?.addEventListener('click',()=>{const previous=limit;limit+=12;render();const visible=cards.filter(c=>!c.hidden);visible[previous]?.querySelector('a')?.focus();});render();}
+// Retain GET forms as a no-JavaScript fallback, but keep enhanced filter state
+// in fragments so it does not introduce new crawlable document URLs.
+const filterKeys=['q','tag','category'];
+function filterHash(url){const p=new URLSearchParams(url.hash.slice(1));return p.size&&[...p.keys()].every(k=>filterKeys.includes(k))?p:null;}
+function readState(){const url=new URL(location.href),h=filterHash(url),p=url.searchParams;const term=h?.get('q')??h?.get('tag')??p.get('q')??p.get('tag')??'';const cat=h?.get('category')??p.get('category')??'';search.value=term;category.value=[...category.options].some(o=>o.value===cat)?cat:'';return h?.has('tag')&&!h.has('q')||!h?.has('q')&&!p.has('q')&&p.has('tag')?'tag':'q';}
+function writeState(key='q',push=false){const url=new URL(location.href),wasFilter=Boolean(filterHash(url)),p=new URLSearchParams();for(const k of filterKeys)url.searchParams.delete(k);if(search.value.trim())p.set(key,search.value.trim());if(category.value)p.set('category',category.value);if(p.size)url.hash=p.toString();else if(wasFilter)url.hash='';if(url.href!==location.href)history[push?'pushState':'replaceState'](history.state,'',url);}
+if(controls&&search&&category){
+  search.disabled=false;category.disabled=false;document.querySelector('[data-clear]').disabled=false;
+  function restore(){const key=readState();writeState(key);render(true);}
+  search.addEventListener('input',()=>{writeState();render(true);});
+  category.addEventListener('change',()=>{writeState();render(true);});
+  document.querySelector('[data-clear]')?.addEventListener('click',()=>{search.value='';category.value='';writeState();render(true);search.focus();});
+  document.querySelector('[data-insights-grid]')?.addEventListener('submit',event=>{
+    const form=event.target,button=event.submitter;
+    if(!(form instanceof HTMLFormElement)||!form.matches('.mini-tags')||!(button instanceof HTMLButtonElement)||button.name!=='q')return;
+    event.preventDefault();search.value=button.value;category.value='';writeState('q',true);render(true);search.focus();
+  });
+  window.addEventListener('popstate',restore);window.addEventListener('hashchange',restore);
+  more?.addEventListener('click',()=>{const previous=limit;limit+=12;render();const visible=cards.filter(c=>!c.hidden);visible[previous]?.querySelector('a')?.focus();});
+  restore();
+}
 })();
 </script>
 </BaseLayout>
