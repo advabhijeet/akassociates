@@ -1,5 +1,6 @@
 {
   "name": "chambers-of-ak-url-preview",
+  "account_id": "0a7afd23d15b4dd57a315e35331e510b",
   "main": "./worker.mjs",
   "compatibility_date": "2026-11-26",
   "workers_dev": true,
