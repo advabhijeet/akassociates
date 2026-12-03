@@ -8,7 +8,7 @@ category: "Legal Update"
 tags: ["MSME", "MSMED Amendment Act 2026", "MSEFC", "TReDS", "Section 18", "Section 19", "Gazette", "Commencement"]
 author: "Chambers of AK"
 published: "2026-11-29T00:00:00+05:30"
-modified: "2026-11-29T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msmed-amendment-act-2026.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msmed-amendment-act-2026-640.jpg"
 imageAlt: "Watercolour illustration of the MSMED Amendment Act, legal books, scales and a phased commencement calendar"
@@ -21,7 +21,7 @@ The Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 (Act N
 
 The important distinction is between enactment, commencement and practical implementation. A provision may be enacted but not commenced; a commenced provision may still require rules, notifications or administrative arrangements for its operation.
 
-This article is reviewed as of 29 November 2026 against the Gazette text and the commencement notification. No subsequent notification commencing Amendment Act sections 8–10 has been verified in the sources reviewed. This is not a certification that no further notification exists. Check the latest Gazette before taking procedural action.
+This article was updated on 3 December 2026 to distinguish TReDS onboarding from invoice settlement and recheck the commencement position against the available Gazette text. No subsequent notification commencing Amendment Act sections 8–10 has been verified in the sources reviewed. This is not a certification that no further notification exists. Check the latest Gazette before taking procedural action.
 
 ## Commencement matrix
 
@@ -54,6 +54,8 @@ Registration being voluntary in general does not necessarily establish retrospec
 The new Section 15A is one of the provisions commenced on 15 October 2026. It requires Central Public Sector Enterprises procuring goods or services from micro, small and medium enterprises to route invoice settlement through a Trade Receivables Discounting System platform authorised by the Reserve Bank, in the form and manner prescribed by the Central Government.
 
 There is also an earlier, separate administrative mandate. S.O. 3507(E), dated 30 June 2026, issued under Sections 9 and 10 of the principal Act, requires operating CPSEs to route MSME invoice settlement through an RBI-authorised TReDS platform. The Ministry's [10 July 2026 PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2283195&lang=1&reg=6) confirms this requirement. The notification text reproduced in the Gazette index expressly distinguishes mandatory routing from compulsory discounting: the MSME supplier retains the choice whether to obtain receivables financing. It also requires prescribed disclosure and an auditor's compliance certificate for operating CPSEs. Thus 15 October is not the first date on which the CPSE routing obligation arose. Check the original June notification, its continued operation under the saving provision and subsequent instructions applicable to the buyer.
+
+An earlier and distinct onboarding obligation appears in [S.O. 4845(E), dated 7 November 2024](https://www.gazettetracker.com/g/CG-DL-E-07112024-258523). Its text requires companies registered under the Companies Act, 2013 with turnover exceeding Rs. 250 crore, as well as all CPSEs, to onboard onto TReDS by 31 March 2025. Onboarding is not the same obligation as routing invoice settlement through TReDS, and neither is identical to the supplier electing to discount a receivable. Assess subsequent notifications and the 2026 saving provisions before determining current compliance for a particular buyer.
 
 The Central Government may notify other authorities, bodies or entities to come within the mechanism. State Governments have corresponding notification powers for State Public Sector Enterprises and other bodies or entities, with State-prescribed procedures.
 
