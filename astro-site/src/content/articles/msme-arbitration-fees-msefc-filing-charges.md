@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Arbitration Fees", "Fourth Schedule", "Bihar", "Section 31A", "Section 38", "Section 19", "ODR"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-arbitration-fees-msefc-filing-charges.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-arbitration-fees-msefc-filing-charges-640.jpg"
 imageAlt: "MSME Arbitration Fees and MSEFC Filing Charges, with a watercolour court building, fee checklist, legal books, calculator, rupee coins and scales of justice"
@@ -21,7 +21,7 @@ There is no single nationwide fee for an MSME delayed-payment reference. A suppl
 
 Bihar's Micro and Small Enterprises Facilitation Council (Amendment) Rules, 2026, published on 29 October 2026, introduce a processing fee benchmarked to the Fourth Schedule of the Arbitration and Conciliation Act, 1996. This is a significant change from the historical 2007 fee rule. The actual demand, competent Council, applicable commencement provisions and subsequent fee notifications need to be checked before payment.
 
-This guide is reviewed as of 1 December 2026. Its calculations explain the statutory model, not a quotation of the fee payable in every Council or institutional arbitration.
+This guide was updated on 3 December 2026 to clarify the remedies following termination of arbitral proceedings. Its calculations explain the statutory model, not a quotation of the fee payable in every Council or institutional arbitration.
 
 ## What are the different costs of an MSME reference?
 
@@ -161,6 +161,14 @@ If one party fails to pay its share, the other may pay that share. Where the req
 For example, a Rs. 78,125 total remuneration estimate for a sole arbitrator is not necessarily the full advance required: the actual deposit order may include other costs. If that amount alone were required and divided equally, the illustrative share would be Rs. 39,062.50 each. Obtain the actual deposit order and comply with its deadlines.
 
 In *Harshbir Singh Pannu v. Jaswinder Singh*, decided on 8 December 2025, the Supreme Court examined termination for non-payment of arbitral fees and the statutory consequences of termination. The judgment considered agreed Fourth Schedule remuneration, the opportunity for the other party to fund the unpaid share, and the distinction between termination of proceedings and the underlying dispute. It reinforces the importance of a proper record of fee agreement, demand and default. It does not authorise termination merely because a party disputes an unsupported fee demand.
+
+### Remedies after termination for non-payment
+
+In [*Harshbir Singh Pannu v. Jaswinder Singh*](https://api.sci.gov.in/supremecourt/2025/17124/17124_2025_7_1501_66843_Judgement_08-Dec-2025.pdf), 2025 INSC 1400, paragraph 415(I)–(X), the Supreme Court held that Section 32(2) supplies the power to terminate arbitral proceedings, while Section 38 identifies circumstances in which that power may be exercised. An actual termination ends the reference and the tribunal's adjudicatory mandate; it is not equivalent to a temporary suspension.
+
+The first remedy against an order terminating proceedings is an application for procedural recall before the tribunal itself. This is not a rehearing on the merits. If recall is refused, the aggrieved party may approach the competent court under Section 14(2). If the court finds that termination was unlawful, it may remit the matter to the tribunal or, where appropriate, appoint a substitute under Section 15. If recall is allowed and arbitration resumes, an aggrieved party should participate and may raise its legally available challenge to the eventual award under Section 34.
+
+Do not assume that a fresh Section 11 appointment automatically revives a terminated reference. Obtain the actual termination order and distinguish arbitral termination from administrative closure of an MSEFC filing or a temporary suspension. The decision concerned a consensual arbitration under the Arbitration Act; its application to statutory arbitration must be assessed against the operative MSMED provisions and competent forum. It is not a ruling on the validity or quantum of a Bihar Council processing-fee demand.
 
 ## Can a successful MSME recover arbitration and legal costs?
 

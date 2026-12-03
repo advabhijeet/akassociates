@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["Arbitration", "Section 11", "Appointment of Arbitrators", "Section 21", "Limitation", "Arbitrator Independence", "Jurisdiction"]
 author: "Chambers of AK"
 published: "2026-11-30T00:00:00+05:30"
-modified: "2026-11-30T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-section-11-arbitrator-appointment.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-11-arbitrator-appointment-640.jpg"
 imageAlt: "Watercolour illustration of Section 11 arbitrator appointment with arbitration agreement, law books, scales and gavel"
@@ -21,7 +21,7 @@ Section 11 of the Arbitration and Conciliation Act, 1996 provides a mechanism fo
 
 Begin with the complete arbitration agreement, the number of arbitrators, the appointment mechanism, the applicable institutional rules and the juridical seat. A court application is not automatically necessary whenever a dispute arises: a valid agreed procedure or institutional mechanism may resolve the appointment without judicial intervention.
 
-This guide addresses India-seated arbitration under Part I and is reviewed as of 30 November 2026. Foreign-seated arbitration, statutory references and special enactments require separate analysis.
+This guide addresses India-seated arbitration under Part I and was updated on 3 December 2026. Foreign-seated arbitration, statutory references and special enactments require separate analysis.
 
 ## Which statutory version applies?
 
@@ -58,7 +58,9 @@ Under the operative post-2015 framework, the Supreme Court is the appointing cou
 
 For domestic arbitration, identify the competent High Court by examining Section 11(12), the juridical seat, the agreement and the jurisdictional framework of Section 2(1)(e). The location of one party's office or the site of performance is not by itself decisive if the parties have agreed on a legally effective seat. Distinguish a hearing venue from the juridical seat and examine whether a forum-selection clause is consistent with the arbitration clause.
 
-A District Court may have jurisdiction over certain applications under other provisions of the Act but is not ordinarily the appointing court under this framework. Section 42 and prior proceedings require separate analysis; do not assume that an earlier application automatically determines the Section 11 forum.
+In [Arcis Clean Energy Pvt. Ltd. v. Parshva Innovation](https://www.livelaw.in/pdf_upload/2026/11/18/2026-livelaw-sc-1042-arcis-clean-energy-pvt-ltd-v-parshva-innovation-12-october-2026-712000.pdf), 2026 INSC 1109, paragraphs 20–24, the Supreme Court read conflicting Delhi and Goa location clauses with the exclusive Goa court clause and identified Goa as the juridical seat. Where competing locations are specified and the seat is unclear, examine the contract as a whole. This does not establish an invariable priority of general jurisdiction wording over an express seat. See the [arbitration clause checklist](/updates/arbitration-clause-checklist.html).
+
+A District Court may have jurisdiction over certain applications under other provisions of the Act but is not ordinarily the appointing court under this framework. In [South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd.](https://litigationindia.com/judgments/south-bihar-power-distribution-company-ltd-vs-india-power-co-dff127), 2026 INSC 1165, decided on 28 October 2026, the Supreme Court set aside the Patna High Court's conclusion that its Section 11 appointment jurisdiction also conferred Section 29A extension jurisdiction. The competent court under Section 2(1)(e) must be identified separately. See the [mandate-extension guide](/updates/section-29a-msme-arbitration-mandate-extension.html) for the distinction. Section 42 and prior proceedings require separate analysis; do not assume that an earlier application automatically determines the Section 11 forum.
 
 Check the competent court's current rules, arbitration scheme, filing classification, court fee, affidavit, service and electronic filing requirements. This guide does not purport to verify the current registry requirements of any individual High Court.
 
@@ -97,6 +99,10 @@ Nevertheless, the court is not required to constitute a tribunal without an arbi
 In Nagreeka Indcon Products Pvt. Ltd. v. Cargocare Logistics (India) Pvt. Ltd., 2026 INSC 384, decided on 17 April 2026, the Court upheld refusal to appoint where the particular clause made arbitration optional and the other party did not consent. The wording and context of the particular agreement mattered. The judgment should not be reduced to a rule that the word can invariably invalidates every clause.
 
 A valid arbitration agreement may be contained in a contract, an exchange satisfying Section 7 or incorporated by reference where the statutory requirements are met. Assemble all documents said to establish consent. Do not rely only on a draft contract, an unsigned tender or the fact that another commercial document mentions arbitration.
+
+### Multiple agreements and non-signatories
+
+In [Shubham Equipment Pvt. Ltd. v. Rothwell Water Company Ltd.](https://api.sci.gov.in/supremecourt/2025/3063/3063_2025_1_1501_75044_Judgement_08-Oct-2026.pdf), 2026 INSC 1098, decided on 8 October 2026, paragraphs 18–22, the Supreme Court examined a licence agreement providing for arbitration in Korea and later agreements with India-seated arbitration clauses. Their distinct commercial subject matter and entire-agreement clauses supported the prima facie independence of the later agreements. The Court left disputed overlap of claims and whether a non-signatory subsidiary was bound to the tribunal. This is not a rule that every affiliate is bound or that a later arbitration clause invariably supersedes an earlier one. Map each agreement, party, dispute and seat; preserve evidence of consent and identify the issues requiring adjudication under Section 16.
 
 ## Unilateral appointment and arbitrator independence
 

@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Conciliation", "Section 18", "Arbitration", "Section 34", "Natural Justice", "Section 19", "Case Law"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msefc-award-without-prior-conciliation.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msefc-award-without-prior-conciliation-640.jpg"
 imageAlt: "MSEFC Award Without Conciliation: Section 18 procedural challenge, with separate conciliation and arbitration files, calendar, legal books and scales of justice"
@@ -128,6 +128,16 @@ The Court set aside the award and directed fresh arbitral consideration. The buy
 
 This is important authority on the exceptional interaction between a purported nullity, natural justice and the deposit requirement. It does not create a general entitlement to deposit only principal, waive the statutory percentage, or substitute an appeal for a timely Section 34 application. Later appellate status has not been verified.
 
+### Contrasting Chhattisgarh High Court decisions in 2026
+
+In [*Jai Balaji Industries Ltd. v. Garuda Ispat Private Limited*](https://highcourt.cg.gov.in/Afr/view_file_afr.php?token=MzU5NTd8MTc4MjI0MTA1OA%3D%3D.d5097bacef2d2a5c3620482f0fb0b0c62c618fcb2356165d7009a3b17a191221), WP227 No. 67/2025, decided on 22 June 2026, the Court examined an Article 227 challenge to an executing court's rejection of a jurisdictional objection. Paragraphs 30–38 distinguish an erroneous award from an order made without lawful arbitral jurisdiction. The record did not establish termination of conciliation or an actual arbitral procedure. The Court set aside both the Council's purported award and the executing court's order, and remitted the reference for fresh statutory proceedings, without deciding the underlying debt. A Section 34 proceeding was also pending in that case.
+
+By contrast, in [*Seirra Infraventure Pvt. Ltd. v. Micro and Small Enterprise Facilitation Council*](https://lawlens.in/doc/8104076d-0eda-41af-b39c-b0c3624acb22), 2026:CGHC:46848, WPC No. 3364/2022, order delivered on 5 November 2026, the Court dismissed a writ against an ex parte order. It found no sufficient basis for extraordinary interference on the record, which recorded transmission of notice and the buyer's failure to appear or reply. The decision does not establish that electronic transmission alone always constitutes valid service or that prior conciliation can be dispensed with.
+
+These decisions illustrate why the actual Council record, nature of the defect and procedural posture matter. Neither non-participation nor an allegation of procedural irregularity, without more, establishes jurisdictional nullity.
+
+The Supreme Court in [*Electrosteel Steel Ltd. v. Ispat Carrier Private Limited*](https://api.sci.gov.in/supremecourt/2023/28800/28800_2023_4_1503_61073_Judgement_21-Apr-2025.pdf), 2025 INSC 525, paragraphs 67–70, recognises a limited execution-stage objection for jurisdictional nullity under Section 47 CPC. It does not authorise a merits challenge in execution. Its facts involved a claim extinguished by an approved insolvency resolution plan. The Chhattisgarh decision in *Jai Balaji* is a fact-specific application in the context of missing statutory arbitral procedure. Preserve the ordinary Section 34 deadline and assess Section 19 separately rather than rely on a possible collateral challenge.
+
 ## What constitutes a lawful arbitration after conciliation?
 
 The transition to arbitration should be identifiable in the record. Parties should know that an adjudicatory process has begun and should have a meaningful opportunity to present their cases.
@@ -168,7 +178,7 @@ A buyer receiving an ambiguous notice should promptly request clarification of t
 
 Section 34 is not an appeal on the merits. The applicant must establish a recognised statutory ground, not merely disagree with the award. The usual route against an arbitral award is a setting-aside application before the competent court, subject to the applicable Section 19 MSMED Act deposit.
 
-The exceptional writ cases involving orders that are not genuine awards should not be treated as a general workaround. The scope of constitutional intervention remains contested in the larger-Bench reference. Preserve the Section 34 deadline even while examining another remedy. The limitation period generally runs from receipt of the signed award, subject to the statutory treatment of a valid Section 33 request. The further thirty-day window is discretionary and limited.
+The exceptional writ cases involving orders that are not genuine awards should not be treated as a general workaround. The scope of constitutional intervention remains contested in the larger-Bench reference. Preserve the Section 34 deadline even while examining another remedy. The limitation period ordinarily runs from receipt of the signed award. A timely formal Section 33 request with notice to the other party may instead trigger computation from disposal, even if the relief is refused or falls outside Section 33, under *Geojit Financial Services*, 2025 INSC 1021, and *T. Younis*, 2026 INSC 616. Mere correspondence and successive or abusive requests must not be assumed to reset the clock. See the [Section 33 guide](/updates/section-33-arbitral-award-correction.html). The further thirty-day window is discretionary and limited.
 
 See the [Section 34 award challenge guide](/updates/section-34-arbitration-award-challenge.html), [Section 34 limitation guide](/updates/section-34-arbitration-limitation-3-months-30-days.html) and [post-MSEFC award remedies guide](/updates/after-msefc-award-challenge-deposit-stay-enforcement.html).
 
@@ -239,6 +249,8 @@ The debt is not necessarily extinguished. Fresh proceedings may be available sub
 A lawful transition from settlement efforts to adjudication is central to Section 18. Both suppliers and buyers benefit from a clear record of notice, unsuccessful conciliation, termination, commencement of arbitration and fair opportunity to present their cases. Challenge strategy should distinguish foundational statutory defects from curable procedural irregularities and should preserve limitation and financial requirements rather than assume that alleging nullity guarantees a writ remedy.
 
 ## References / Sources
+
+Additional authorities: [Jai Balaji Industries, official judgment](https://highcourt.cg.gov.in/Afr/view_file_afr.php?token=MzU5NTd8MTc4MjI0MTA1OA%3D%3D.d5097bacef2d2a5c3620482f0fb0b0c62c618fcb2356165d7009a3b17a191221), paragraphs 30–38; [Seirra Infraventure, reproduced judgment text](https://lawlens.in/doc/8104076d-0eda-41af-b39c-b0c3624acb22), paragraphs 21–22; [Electrosteel Steel, Supreme Court judgment](https://api.sci.gov.in/supremecourt/2023/28800/28800_2023_4_1503_61073_Judgement_21-Apr-2025.pdf), paragraphs 67–70.
 
 1. [Vijeta Construction v. Indus Smelters Ltd.](https://api.sci.gov.in/supremecourt/2013/23067/23067_2013_43_7_30261_Order_23-Sep-2021.pdf), Supreme Court, 23 September 2021; [accessible judgment text](https://indiankanoon.org/doc/47867526/).
 2. [Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan](https://indiankanoon.org/doc/184375427/), Supreme Court, 15 December 2021, paragraphs 9–13.

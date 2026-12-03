@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Writ Petition", "Article 226", "Article 227", "Section 18", "Section 19", "Section 34", "Jurisdiction", "Case Law"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-writ-petition-against-msefc-proceedings.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-writ-petition-against-msefc-proceedings-640.jpg"
 imageAlt: "Writ Petition Against MSEFC Proceedings, with a watercolour depiction of a High Court, legal books, writ petition, arbitral award and scales of justice"
@@ -23,7 +23,7 @@ In *India Glycols Ltd. v. Micro and Small Enterprises Facilitation Council*, dec
 
 In *Tamil Nadu Cements Corporation Ltd. v. Micro and Small Enterprises Facilitation Council*, 2025 INSC 91, decided on 22 January 2025, the Supreme Court referred questions about the scope of constitutional review and the Council's dual role to a five-judge Bench. That reference has not itself overruled *India Glycols*.
 
-This guide is reviewed as of 1 December 2026. A final larger-Bench determination has not been verified in the sources reviewed. Check current Supreme Court orders and binding territorial precedent before choosing a remedy.
+This guide was updated on 3 December 2026. A final larger-Bench determination has not been verified in the sources reviewed. Check current Supreme Court orders and binding territorial precedent before choosing a remedy.
 
 ## Identify the impugned action first
 
@@ -144,6 +144,18 @@ The Court relied on *Harcharan Dass Gupta v. Union of India*, decided on 14 May 
 
 A Bihar buyer or project site does not necessarily make Patna the proper court for every out-of-State Council dispute. Establish the statutory seat, competent court, relevant territorial facts and distinct constitutional jurisdiction requirements. See the [inter-State jurisdiction guide](/updates/msefc-jurisdiction-supplier-buyer-different-states.html).
 
+### Contrasting Chhattisgarh High Court decisions in 2026
+
+In [*Jai Balaji Industries Ltd. v. Garuda Ispat Private Limited*](https://highcourt.cg.gov.in/Afr/view_file_afr.php?token=MzU5NTd8MTc4MjI0MTA1OA%3D%3D.d5097bacef2d2a5c3620482f0fb0b0c62c618fcb2356165d7009a3b17a191221), WP227 No. 67/2025, decided on 22 June 2026, the Court examined an Article 227 challenge to an executing court's rejection of a jurisdictional objection. Paragraphs 30–38 distinguish an erroneous award from an order made without lawful arbitral jurisdiction. The record did not establish termination of conciliation or an actual arbitral procedure. The Court set aside both the Council's purported award and the executing court's order, and remitted the reference for fresh statutory proceedings, without deciding the underlying debt. A Section 34 proceeding was also pending in that case.
+
+By contrast, in [*Seirra Infraventure Pvt. Ltd. v. Micro and Small Enterprise Facilitation Council*](https://lawlens.in/doc/8104076d-0eda-41af-b39c-b0c3624acb22), 2026:CGHC:46848, WPC No. 3364/2022, order delivered on 5 November 2026, the Court dismissed a writ against an ex parte order. It found no sufficient basis for extraordinary interference on the record, which recorded transmission of notice and the buyer's failure to appear or reply. The decision does not establish that electronic transmission alone always constitutes valid service or that prior conciliation can be dispensed with.
+
+These decisions illustrate why the actual Council record, nature of the defect and procedural posture matter. Neither non-participation nor an allegation of procedural irregularity, without more, establishes jurisdictional nullity.
+
+### Objections to execution are a distinct and narrow remedy
+
+In [*Electrosteel Steel Ltd. v. Ispat Carrier Private Limited*](https://api.sci.gov.in/supremecourt/2023/28800/28800_2023_4_1503_61073_Judgement_21-Apr-2025.pdf), 2025 INSC 525, decided on 21 April 2025, paragraphs 67–70, the Supreme Court recognised that a genuine jurisdictional nullity may be raised under Section 47 CPC independently of whether a Section 34 challenge was filed. The underlying case concerned a claim extinguished by an approved insolvency resolution plan. This does not permit an executing court to reconsider ordinary factual or legal errors in an award, nor does it generally displace the statutory challenge and deposit requirements. *Jai Balaji* applied the narrow exception to its own Council record. The later appellate status of these High Court decisions has not been independently established.
+
 ## Documents for deciding whether a writ challenge is appropriate
 
 | Document | Relevance |
@@ -204,6 +216,8 @@ The 2025 reference expresses reservations and refers questions to a larger Bench
 The correct remedy depends on what the Council actually did, not simply on whether the affected party calls its action an award or alleges a jurisdictional defect. Preserve procedural objections, calculate limitation independently, identify the competent forum and address the statutory deposit and stay requirements. Constitutional remedies should be assessed in their proper exceptional context.
 
 ## References / Sources
+
+Additional authorities: [Jai Balaji Industries, official judgment](https://highcourt.cg.gov.in/Afr/view_file_afr.php?token=MzU5NTd8MTc4MjI0MTA1OA%3D%3D.d5097bacef2d2a5c3620482f0fb0b0c62c618fcb2356165d7009a3b17a191221) (also [published report](https://www.livelaw.in/high-court/chhattisgarh-high-court/chhattisgarh-high-court-msme-council-award-terminating-conciliation-539221)); [Seirra Infraventure, reproduced judgment text](https://lawlens.in/doc/8104076d-0eda-41af-b39c-b0c3624acb22) (also [alternate reproduction](https://legalfirms.in/judgments/m-s-seirra-infraventure-pvt-ltd-vs-micro-and-small-enterprise-facilitation-council-msefc-20261104/)); [Electrosteel Steel, Supreme Court judgment](https://api.sci.gov.in/supremecourt/2023/28800/28800_2023_4_1503_61073_Judgement_21-Apr-2025.pdf).
 
 1. [India Glycols Ltd. v. MSEFC](https://indiankanoon.org/doc/121203247/?type=print), Supreme Court, 6 November 2023, CA 7491/2023.
 2. [Tamil Nadu Cements Corporation Ltd. v. MSEFC](https://indiankanoon.org/doc/65828442/), 2025 INSC 91; [reference order](https://indiankanoon.org/doc/112696748/), 22 January 2025.

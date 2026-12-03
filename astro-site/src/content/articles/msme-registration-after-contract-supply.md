@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Udyam Registration", "Supplier Eligibility", "Section 18", "Jurisdiction", "Delayed Payment", "Case Law"]
 author: "Chambers of AK"
 published: "2026-11-27T00:00:00+05:30"
-modified: "2026-11-28T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-registration-after-contract-supply.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-registration-after-contract-supply-640.jpg"
 imageAlt: "Watercolour editorial illustration of a contract, generic MSME registration document, timeline and legal books"
@@ -19,7 +19,7 @@ draft: false
 
 A Udyam certificate obtained after a contract was signed does not, by itself, settle whether a supplier may invoke the Micro and Small Enterprises Facilitation Council (MSEFC). The dates of the contract, actual supplies, registration and claim are distinct. Earlier Supreme Court judgments contain restrictive statements about retrospective benefits. A subsequent two-judge Bench in NBCC questioned whether those decisions resolved the precise issue of access to the Council and referred the matter to a three-judge Bench.
 
-As of this research review on 27 November 2026, a conclusive later larger-Bench determination has not been verified in the available sources. Neither automatic rejection nor automatic admission should be promised. The statutory registration provisions were also amended in 2026, making it important to identify which version of the Act applies to the particular transaction.
+In the targeted review on 3 December 2026, a conclusive later larger-Bench determination was not verified. High Courts have taken differing approaches after NBCC, including a restrictive Bombay Division Bench judgment dated 18 August 2026. Neither automatic rejection nor automatic admission should be promised. The statutory registration provisions were also amended in 2026, making it important to identify which version of the Act applies to the particular transaction.
 
 ## Separate the statutory questions
 
@@ -56,6 +56,16 @@ In paragraphs 1.2 and 29, the Bench expressed the view that access to Section 18
 In [Sadbhav Infrastructure Project Ltd. v. VCS Enterprises Pvt. Ltd.](https://indiankanoon.org/doc/131396372/), order dated 18 March 2026, the Delhi High Court treated the prior-registration issue as covered by NBCC and disposed of the petition, leaving other legal issues open. This demonstrates subsequent reliance on NBCC but does not amount to a larger-Bench ruling. The status of the Supreme Court reference should still be verified before relying on a definitive proposition.
 
 A subsequent Delhi High Court order dated 13 April 2026 in [Larsen and Toubro Ltd. v. Navnirman Highway Projects Pvt. Ltd.](https://indiankanoon.org/doc/142415491/) illustrates the continuing controversy. The Court issued notice in an award challenge and granted conditional interim stay. It did not finally decide the registration issue in that order. Do not cite an interim stay as a binding final resolution of the merits. Later orders dated 6 August and 17 September 2026 are indexed, but their full text could not be retrieved during this review; the present stay and disposal status are not established.
+
+### Contrary authority: Nilay Enterprise and Omkar Publicity Promotions
+
+In [*Nilay Enterprise v. Omkar Publicity Promotions*](https://lawlens.in/doc/03340cd8-6fff-425b-bbb1-22f84d2a4666), W.P. No. 6888/2024 with I.A. No. 3071/2026, decided on 18 August 2026, the Bombay High Court Division Bench examined an award concerning transactions that admittedly preceded the supplier's registration. The Court followed the earlier restrictive decisions, including Silpi Industries and Mahakali Foods, and held the award dated 30 June 2023 to be without jurisdiction. Paragraphs 17–19 explain why the Bench did not treat NBCC's larger-Bench reference as overruling the earlier authorities. Read paragraph 17 with the [correction order of 24 August 2026](https://www.legaldeskai.in/case-law/in/hc%3A27_1/judgment/wp-6888-2024-of-m-s-nilay-enterprise-vs-m-s-omkar-publicity-promotions-and-anr-2026-hcbm010239762024-1-2026-08-24/).
+
+This is material contrary authority to decisions that have allowed references to proceed on the reasoning in NBCC. The Bombay decision concerns pre-registration transactions and an existing award, not every case in which a contract predates registration but supplies continue afterward. No subsequent appellate disposition of that judgment has been independently established in this review.
+
+### Filing a memorandum versus obtaining a certificate
+
+In [*Dewan and Sons v. Harsh International*](https://delhihighcourt.nic.in/app/showFileJudgment/68013052026OMPCOMM2372026_151739.pdf), 2026:DHC:4413, decided on 13 May 2026, paragraphs 38–45, the Delhi High Court distinguished filing the statutory memorandum from obtaining an additional registration certificate or approval. It also declined to reassess factual findings in the limited jurisdiction under Section 34. The distinction makes the actual memorandum filing date and supporting evidence important; do not equate the later certificate issue date with the filing date without examination. This decision applied the then-operative statutory wording and does not establish universal retrospective eligibility.
 
 Check the current status of the Supreme Court reference, connected matters and later orders before relying on these authorities in a live case.
 
@@ -125,6 +135,8 @@ No express retrospective validation of every earlier transaction appears in the 
 - [NBCC (India) Ltd. v. State of West Bengal](https://api.sci.gov.in/supremecourt/2022/24558/24558_2022_12_1501_58501_Judgement_10-Jan-2025.pdf), 2025 INSC 54, especially discussion of earlier authorities and paragraph 29.
 - [Sadbhav Infrastructure Project Ltd. v. VCS Enterprises Pvt. Ltd.](https://indiankanoon.org/doc/131396372/), Delhi High Court, 18 March 2026, paragraphs 1–3.
 - [Larsen and Toubro Ltd. v. Navnirman Highway Projects Pvt. Ltd.](https://indiankanoon.org/doc/142415491/), Delhi High Court, order of 13 April 2026, paragraphs 19–27 (interim order only; later status requires verification).
+- [Nilay Enterprise v. Omkar Publicity Promotions](https://lawlens.in/doc/03340cd8-6fff-425b-bbb1-22f84d2a4666), Bombay High Court Division Bench, 18 August 2026, W.P. 6888/2024, paragraphs 17–19, read with the [24 August correction order](https://www.legaldeskai.in/case-law/in/hc%3A27_1/judgment/wp-6888-2024-of-m-s-nilay-enterprise-vs-m-s-omkar-publicity-promotions-and-anr-2026-hcbm010239762024-1-2026-08-24/) (judgment text reproductions).
+- [Dewan and Sons v. Harsh International](https://delhihighcourt.nic.in/app/showFileJudgment/68013052026OMPCOMM2372026_151739.pdf), Delhi High Court, 13 May 2026, 2026:DHC:4413, paragraphs 38–45.
 - [MSMED (Amendment) Act, 2026, Act No. 16 of 2026](https://egazette.gov.in/WriteReadData/2026/275448.pdf), Sections 2 and 5.
 - [S.O. 5575(E), 12 October 2026](https://egazette.gov.in/WriteReadData/2026/277080.pdf), commencement notification.
 

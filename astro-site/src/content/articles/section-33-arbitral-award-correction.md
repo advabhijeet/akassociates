@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["Arbitration", "Section 33", "Arbitral Award", "Additional Award", "Section 34", "Limitation"]
 author: "Chambers of AK"
 published: "2026-11-30T00:00:00+05:30"
-modified: "2026-11-30T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-section-33-arbitral-award-correction.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-section-33-arbitral-award-correction-640.jpg"
 imageAlt: "Watercolour illustration of Section 33 with a marked arbitral award, calculator, legal books and scales of justice"
@@ -74,6 +74,10 @@ Consider these hypothetical situations:
 Read the award as a whole. A collective disposal of several claims, a general rejection of remaining reliefs or a finding that necessarily disposes of an issue may affect whether a claim was actually omitted. A missing discussion and a missing adjudication are not interchangeable.
 
 For the separate issue of inadequate reasoning, see our guide to [partly reasoned awards and Section 34 remedies](/updates/section-34-partially-reasoned-award-challenge.html).
+
+### A distinct omitted component of a claim
+
+In [Rajasthan Rajya Vidyut Utpadan Nigam Ltd. v. Parsa Kente Collieries Ltd.](https://api.sci.gov.in/supremecourt/2026/34332/34332_2026_15_1504_76004_Judgement_16-Nov-2026.pdf), 2026 INSC 1234, decided on 16 November 2026, paragraph 43F, the Supreme Court found no infirmity in an additional award deciding a distinct component of a claim that had escaped adjudication. The original award had rejected another component as premature. The tribunal's rejection of the deemed-rejection argument was accepted on the particular record. This does not confer a general power to reopen rejected claims: identify the previously pleaded component and whether it was actually adjudicated. The Court also held that the Commercial Court exceeded Section 34 in setting aside the additional award for an unpleaded, fact-dependent limitation issue. Raise and substantiate such objections during arbitration.
 
 ## How Section 33 affects Section 34 limitation
 

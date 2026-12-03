@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "MSME ODR", "Samadhaan", "Delayed Payment", "Section 18", "Filing", "Documents", "Buyer Defence"]
 author: "Chambers of AK"
 published: "2026-11-27T00:00:00+05:30"
-modified: "2026-11-28T00:00:00+05:30"
+modified: "2026-12-03T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-odr-portal-filing-procedure.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-odr-portal-filing-procedure-640.jpg"
 imageAlt: "Watercolour illustration of a laptop with a generic filing form, invoices and legal books beside the MSME ODR Portal headline"
@@ -17,11 +17,11 @@ draft: false
 
 ## Answer in brief: where should a fresh MSME claim be filed?
 
-For new delayed-payment applications, use the Ministry of MSME's [MSME ODR portal](https://odr.msme.gov.in/). The Ministry confirmed the change from Samadhaan in its parliamentary replies of 9 and 12 February 2026: fresh filings moved to ODR on 15 October 2025.
+For new delayed-payment applications, use the Ministry of MSME's [MSME ODR portal](https://odr.msme.gov.in/). The Ministry confirmed the change from Samadhaan in its parliamentary replies of 9 and 12 February 2026: fresh filings moved to ODR on 15 October 2025. Its [Annual Report 2025–26, section 1.7.1](https://www.msme.gov.in/static/uploads/2026/05/1bfda06b460e72543530b40817573495.pdf) also describes ongoing integration of the two portals, rather than establishing that every legacy case has been migrated.
 
 An online application is the beginning of a dispute-resolution process, not a finding that an invoice is payable. Before filing, identify the eligible supplier, the transaction, the correct Facilitation Council, the amount actually outstanding and the applicable statutory dates. Retain the original filing and subsequent notices.
 
-This guide is based on published Ministry documents and the statutory framework reviewed on 27 November 2026. It is not a walkthrough of an authenticated portal account. Screen labels, upload constraints and individual Council instructions may differ; check the current official interface before submitting.
+This guide is based on published Ministry documents and the statutory framework, with the filing-channel evidence rechecked on 3 December 2026. It is not a walkthrough of an authenticated portal account. Screen labels, upload constraints and individual Council instructions may differ; check the current official interface before submitting.
 
 ## MSME Samadhaan versus MSME ODR
 
@@ -112,7 +112,7 @@ A response submitted at the preliminary negotiation stage may not satisfy later 
 
 ## How to track a pending reference or migrated Samadhaan case
 
-Keep a dated case log with the old application number, current reference or case number, assigned Council, date of notice, current stage, latest order, next date and required action. If an older case is not visible in the new account, check the previous acknowledgement and contact the concerned Council using its current official contact details. Do not assume that nonvisibility means dismissal or that refiling preserves the earlier filing date.
+Keep a dated case log with the old application number, current reference or case number, assigned Council, date of notice, current stage, latest order, next date and required action. If an older case is not visible in the new account, check the previous acknowledgement and contact the concerned Council using its current official contact details. Request written confirmation of the existing reference number, current forum, procedural stage and any migration or further filing direction. The Ministry's statement that integration is in progress does not demonstrate that every historical case is accessible in the new interface. Do not assume that nonvisibility means dismissal or that refiling preserves the earlier filing date.
 
 If the portal and an official notice conflict, preserve both and seek clarification promptly. Follow the actual Council's directions regarding hearing mode, service, fees, affidavits or physical copies. National digital filing does not eliminate the need to comply with applicable State procedure. See the [MSEFC filing charges and arbitration fees guide](/updates/msme-arbitration-fees-msefc-filing-charges.html) for the distinction between processing charges and arbitral deposits. For Bihar, the [29 October 2026 Rules](/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html) supersede the 2007 Rules and describe district/State Council allocation and revised filing arrangements, subject to the applicable central law and actual Council constitution.
 
