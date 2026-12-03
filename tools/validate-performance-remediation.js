@@ -246,8 +246,8 @@ for (const marker of [
 }
 
 for (const marker of [
-  "config-v7",
-  "insights-runtime-v2"
+  "config-v8",
+  "insights-runtime-v3"
 ]) {
   if (!bootstrap.includes(marker)) {
     errors.push(`Bootstrap performance version is missing: ${marker}`);
@@ -300,10 +300,10 @@ const baseStyle = moduleManifest.styles.find((entry) => entry.key === "base");
 const themeStyle = moduleManifest.styles.find((entry) => entry.key === "theme");
 const latestInsightsEntry = moduleManifest.featureModules.find((entry) => entry.key === "latestInsights");
 
-if (publicConfigRuntime?.version !== "config-v7") {
+if (publicConfigRuntime?.version !== "config-v8") {
   errors.push(`Manifest publicConfig version mismatch: ${publicConfigRuntime?.version}`);
 }
-if (insightsRuntimeEntry?.version !== "insights-runtime-v2") {
+if (insightsRuntimeEntry?.version !== "insights-runtime-v3") {
   errors.push(`Manifest insightsRuntime version mismatch: ${insightsRuntimeEntry?.version}`);
 }
 if (baseStyle?.version !== CACHE_KEY) {
