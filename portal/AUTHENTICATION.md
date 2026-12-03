@@ -228,3 +228,34 @@ to solve a portal branch failure. No public-site files changed.
 CI verification and merge remain pending. Provider entitlement after trial,
 production readiness and independently verified negative Access policy logs
 remain separate gates. No actual client records or production activation.
+
+## Independent Cloudflare account reconciliation (2026-12-03)
+
+The Chambers of AK portal now uses its independent Cloudflare account,
+separate from Rule and Ratio.
+
+- Cloudflare profile: chambers-of-ak
+- Account ID: 0a7afd23d15b4dd57a315e35331e510b
+- Worker: ak-chambers-portal-staging
+- Database: ak-chambers-db-staging
+- Database ID: 534a3882-67af-49be-b4f7-c607edf64d46
+- Access organisation: chambersofak.cloudflareaccess.com
+- Custom domain: portal-staging.chambersofak.in
+
+The permanent wrangler.jsonc explicitly binds the independent account,
+database, Access organisation and application audience.
+
+Authentication, staff Access, diagnostics and Google Drive remain
+disabled by default in the committed configuration. The approved
+staging activation command remains unchanged.
+
+Verified: independent account ownership, Worker inventory, remote
+database schema, no pending migrations, required secret names,
+configuration diff and Wrangler dry run.
+
+The earlier shared-account infrastructure references are historical
+and must not be used for new deployments.
+
+Final live authentication verification, DNS and SSL verification,
+data reconciliation and legacy resource cleanup remain outstanding.
+No production portal activation is authorised.
