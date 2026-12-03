@@ -1,3 +1,8 @@
+## 2026-12-03 IST - Reduce crawlable Legal Insights filter variants
+- Migrate tag, category and search states to client-side URL fragments; preserve older query-based links and unrelated tracking parameters.
+- Update both shared card and article-footer tag links, preserve dark-mode tag styling, and synchronize module cache versions.
+- Add URL regression checks to Chambers Validation. Canonicals, sitemap, editorial content and portal files remain unchanged.
+
 ## 2026-11-11 IST - Remove unused centered gold separator on Services pages
 - Removed the inherited Citadel theme pseudo-elements that drew a centered 16rem gold rule and introduced 2rem vertical margins before each service section and after the hero.
 - Changes are scoped to the active Services pages only. Site-wide styling and other page types keep their existing decorative separators.
