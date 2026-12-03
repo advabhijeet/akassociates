@@ -48,3 +48,6 @@ After verifying the local schema, explicitly apply to the newly provisioned stag
 Never target Rule & Ratio or a production database. No real client records in staging. Database IDs are resource identifiers, not credentials; Cloudflare credentials must remain outside this public repository. Local development remains local.
 
 See [AUTHENTICATION.md](AUTHENTICATION.md) for P02E setup, gates and test requirements. Authentication and staff Access are disabled by default in source; use the explicit reviewed staging deployment command in AUTHENTICATION.md. The staging custom domain already exists; no production domain or Worker is configured.
+
+## P03A office workspace
+The authenticated /office route now renders a read-only dashboard. /api/office/session retains its JSON contract. See [OFFICE-WORKSPACE.md](OFFICE-WORKSPACE.md) for scope and staging gates.

@@ -1,0 +1,111 @@
+import {canAccessOffice} from "./access-policy.mjs";
+
+const pages=new Map([
+  ["/office","Dashboard"],["/office/clients","Clients"],
+  ["/office/matters","Cases & matters"],["/office/hearings","Hearings"],
+  ["/office/account","My account"]
+]);
+export const isOfficePage=path=>pages.has(path);
+const legalRole=p=>p.role==="owner"||p.role==="associate";
+export const canViewOfficePage=(p,path)=>canAccessOffice(p)&&pages.has(path)&&
+  (path==="/office"||path==="/office/account"||legalRole(p));
+const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const formatNumber=n=>new Intl.NumberFormat("en-IN").format(n);
+const roleLabel=p=>({owner:"Owner",associate:"Associate",accounts:"Accounts"})[p.role];
+const stmt=(db,sql,args)=>db.prepare(sql).bind(...args);
+async function rows(db,sql,args=[]){
+  const result=await stmt(db,sql,args).all();
+  if(!Array.isArray(result?.results))throw Error("Workspace query unavailable");
+  return result.results;
+}
+async function count(db,sql,args=[]){
+  const result=await stmt(db,sql,args).first();
+  if(!Number.isSafeInteger(result?.n)||result.n<0)throw Error("Workspace count unavailable");
+  return result.n;
+}
+// India civil dates: all hearings are stored as YYYY-MM-DD, not UTC instants.
+function hearingRange(now=new Date()){
+  const local=new Date(now.getTime()+330*60*1000);
+  const today=local.toISOString().slice(0,10);
+  local.setUTCDate(local.getUTCDate()+7);
+  return [today,local.toISOString().slice(0,10)];
+}
+function scope(p){
+  // SQL fragments are fixed, only the verified server-side user ID is bound.
+  const assigned=p.role==="associate";
+  return {
+    matter:assigned?" AND EXISTS (SELECT 1 FROM matter_assignments a WHERE a.matter_id=m.id AND a.user_id=?)":"",
+    client:assigned?" AND EXISTS (SELECT 1 FROM matter_clients mc JOIN matters m ON m.id=mc.matter_id JOIN matter_assignments a ON a.matter_id=m.id WHERE mc.client_id=c.id AND m.status='active' AND a.user_id=?)":"",
+    args:assigned?[p.userId]:[]
+  };
+}
+const LIMIT=25;
+async function load(db,p,path){
+  if(!legalRole(p)||path==="/office/account")return {};
+  const s=scope(p);
+  const matterBase=" FROM matters m WHERE m.status='active'"+s.matter;
+  const clientBase=" FROM clients c WHERE c.status='active'"+s.client;
+  const [today,end]=hearingRange();
+  const hearingBase=" FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE m.status='active' AND h.hearing_date>=? AND h.hearing_date<?"+s.matter;
+  const upcomingArgs=[today,end,...s.args];
+  if(path==="/office"){
+    const [clients,matters,hearings,upcoming]=await Promise.all([
+      count(db,"SELECT COUNT(*) AS n"+clientBase,s.args),
+      count(db,"SELECT COUNT(*) AS n"+matterBase,s.args),
+      count(db,"SELECT COUNT(*) AS n"+hearingBase,upcomingArgs),
+      rows(db,"SELECT h.hearing_date,m.title,m.forum,h.purpose"+hearingBase+" ORDER BY h.hearing_date,h.id LIMIT 8",upcomingArgs)
+    ]);
+    return {clients,matters,hearings,upcoming};
+  }
+  if(path==="/office/clients")return {
+    total:await count(db,"SELECT COUNT(*) AS n"+clientBase,s.args),
+    records:await rows(db,"SELECT c.client_code,c.display_name,c.client_type"+clientBase+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT "+LIMIT,s.args)
+  };
+  if(path==="/office/matters")return {
+    total:await count(db,"SELECT COUNT(*) AS n"+matterBase,s.args),
+    records:await rows(db,"SELECT m.matter_code,m.title,m.case_number,m.forum,m.stage"+matterBase+" ORDER BY m.title COLLATE NOCASE,m.id LIMIT "+LIMIT,s.args)
+  };
+  if(path==="/office/hearings")return {
+    total:await count(db,"SELECT COUNT(*) AS n"+hearingBase,upcomingArgs),
+    records:await rows(db,"SELECT h.hearing_date,m.title,m.forum,h.purpose"+hearingBase+" ORDER BY h.hearing_date,h.id LIMIT "+LIMIT,upcomingArgs)
+  };
+  return {};
+}
+
+const css=`
+:root{color-scheme:light;--ink:#222321;--muted:#666a64;--line:#e3e1db;--gold:#c4a46b;--paper:#f6f5f1;--side:#1c1e1c;--white:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:inherit}a:focus-visible{outline:3px solid #a87b32;outline-offset:3px}h1,h2,p{margin:0}h1,h2,.brand{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:500}h2{font-size:22px;font-weight:500}.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:10;background:white;padding:12px}.layout{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--side);color:#eee;display:flex;flex-direction:column;padding:28px 18px;gap:30px}.brand{font-size:25px;line-height:1.15;letter-spacing:.02em;color:#fff}.brand span{color:var(--gold)}.brand small{display:block;font:10px/1.6 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c8c9c3;margin-top:8px}.nav-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c6c8c0;margin:0 12px 8px}.nav{display:grid;gap:4px}.nav a,.nav .disabled{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-left:3px solid transparent;border-radius:4px;text-decoration:none;font-size:14px}.nav a:hover{background:#30332e}.nav a[aria-current=page]{background:#34362e;border-left-color:var(--gold);color:white}.nav .disabled{color:#a6a8a0}.nav .disabled small{font-size:10px}.side-note{margin-top:auto;font-size:12px;color:#b8bab2;border-top:1px solid #41443e;padding:14px 10px 0}.workspace{min-width:0}.topbar{min-height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 34px}.topbar>div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.environment{font-size:12px;color:#655225;border:1px solid #e8d9b7;background:#faf6ea;padding:4px 9px;border-radius:20px}.topbar a{font-size:13px;color:#474840}.main{max-width:1440px;margin:auto;padding:34px}.eyebrow{font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:#7b653a;margin-bottom:9px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:27px}.muted{color:var(--muted)}.intro p{margin-top:9px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.card,.panel{background:white;border:1px solid var(--line);border-radius:8px}.card{padding:22px;min-height:122px;border-top:3px solid var(--gold)}.card a{font-size:13px;text-decoration:none;color:#5d5140}.number{font-size:32px;line-height:1.3;font-weight:600;display:block;margin-top:10px;font-variant-numeric:tabular-nums}.panel{margin-bottom:20px;padding:23px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-head a{font-size:13px;color:#675632}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#696b65;font-weight:600;white-space:nowrap}td,th{padding:12px 10px;border-bottom:1px solid #ebe9e3;vertical-align:top}td{font-size:14px;overflow-wrap:anywhere}td:first-child,th:first-child{padding-left:0}tbody tr:last-child td{border-bottom:0}.empty{padding:26px 15px;text-align:center;color:var(--muted);background:#faf9f6;border:1px dashed #ddd9ce;border-radius:5px}.foot{font-size:12px;color:var(--muted);padding:8px 0 20px}.detail{display:grid;grid-template-columns:130px 1fr;gap:8px 20px}.detail dt{color:var(--muted)}.detail dd{margin:0}.module-note{font-size:13px;color:var(--muted);margin-top:13px}
+@media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:20px 11px}.main{padding:22px}.topbar{padding:12px 22px}.cards{grid-template-columns:1fr}.card{min-height:auto}.intro{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.layout{display:block}.sidebar{padding:17px;gap:15px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side-note{display:none}.topbar{padding:12px 16px}.main{padding:20px 15px}.panel{padding:16px}.detail{grid-template-columns:1fr}.detail dd{margin-bottom:9px}}
+`;
+const navLink=(path,label,current)=>'<a href="'+path+'"'+(current===path?' aria-current="page"':'')+'>'+label+'</a>';
+const pending=label=>'<span class="disabled">'+label+'<small>Later</small></span>';
+const table=(records,columns,empty)=>records.length?
+  '<div class="table-wrap"><table><thead><tr>'+columns.map(([label])=>'<th scope="col">'+label+'</th>').join("")+
+  '</tr></thead><tbody>'+records.map(r=>'<tr>'+columns.map(([,key])=>'<td>'+escape(r[key])+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':
+  '<p class="empty">'+empty+'</p>';
+const hearingColumns=[["Date","hearing_date"],["Matter","title"],["Forum","forum"],["Purpose","purpose"]];
+const card=(title,n,path)=>'<section class="card"><a href="'+path+'">'+title+'</a><strong class="number">'+formatNumber(n)+'</strong></section>';
+function content(p,path,data){
+  if(path==="/office/account")return '<section class="panel"><h2>Session and access</h2><dl class="detail"><dt>Role</dt><dd>'+roleLabel(p)+'</dd><dt>Environment</dt><dd>Private staging</dd><dt>Session</dt><dd>Authenticated staff session</dd></dl><p class="module-note">Use Sign out to end the portal session. Cloudflare Access sign-out is a separate action.</p></section>';
+  if(!legalRole(p))return '<section class="panel"><h2>Accounts workspace</h2><p class="module-note">Billing and accounting will be available in P04. Legal matter details are not available to this role.</p></section>';
+  if(path==="/office")return '<div class="cards">'+card("Active clients",data.clients,"/office/clients")+card("Active matters",data.matters,"/office/matters")+card("Hearings in next 7 days",data.hearings,"/office/hearings")+'</div><section class="panel"><div class="panel-head"><h2>Upcoming hearings</h2><a href="/office/hearings">View hearings</a></div>'+table(data.upcoming,hearingColumns,"No hearings in the next seven days.")+'</section><section class="panel"><h2>Practice management</h2><p class="module-note">Client and case registration, assignments and hearing management will be introduced in subsequent P03 releases. This workspace is read-only.</p></section>';
+  const columns=path==="/office/clients"?[["Client code","client_code"],["Client name","display_name"],["Type","client_type"]]:path==="/office/matters"?[["Matter code","matter_code"],["Title","title"],["Case number","case_number"],["Forum","forum"],["Stage","stage"]]:hearingColumns;
+  const empty=path==="/office/clients"?"No active clients in your scope.":path==="/office/matters"?"No active matters in your scope.":"No hearings in the next seven days.";
+  return '<section class="panel"><div class="panel-head"><h2>'+pages.get(path)+'</h2><span class="muted">'+formatNumber(data.total)+' records</span></div>'+table(data.records,columns,empty)+'<p class="module-note">Showing '+formatNumber(data.records.length)+' of '+formatNumber(data.total)+' records. '+(data.total>LIMIT?"This release shows only the first 25; search and pagination are planned. ":"")+'Read-only directory.</p></section>';
+}
+export async function officePage(db,p,path,headers){
+  if(!canViewOfficePage(p,path))throw Error("Office page unavailable");
+  const data=await load(db,p,path);
+  const title=pages.get(path),legal=legalRole(p);
+  const intro=path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearings scheduled within seven calendar days, including today (IST).":"Active records within your authorised scope.";
+  const links=navLink("/office","Dashboard",path)+(legal?navLink("/office/clients","Clients",path)+navLink("/office/matters","Cases & matters",path)+navLink("/office/hearings","Hearings",path):"");
+  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><div class="brand">Chambers <span>of</span> AK<small>Practice management</small></div><div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Workspace">'+links+pending("Billing")+pending("Expenses")+(legal?pending("Documents"):"")+pending("Calendar")+'</nav></div><div><div class="nav-label">Account</div><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",path)+'<a href="/logout">Sign out</a></nav></div><div class="side-note">Private staging · Synthetic data only</div></aside><div class="workspace"><header class="topbar"><span>Office workspace</span><div><span class="environment">Private staging</span><span>'+roleLabel(p)+'</span><a href="/logout">Sign out</a></div></header><main id="main" class="main"><div class="intro"><div><div class="eyebrow">Chambers of AK / Office</div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+content(p,path,data)+'<footer class="foot">Chambers of AK · Private workspace · P03A read-only</footer></main></div></div></body></html>';
+  // Hash only the fixed stylesheet. No script, unsafe-inline, external assets or form actions.
+  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(css)));
+  const h=new Headers(headers);
+  h.set("Content-Type","text/html; charset=utf-8");
+  h.set("Cache-Control","no-store");
+  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  return new Response(body,{status:200,headers:h});
+}

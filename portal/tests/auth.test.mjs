@@ -18,7 +18,7 @@ function fixture(overrides={}){
   }
   sql.exec("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('c1','TEST','Synthetic','individual'); INSERT INTO client_memberships(client_id,user_id) VALUES('c1','client');");
   sql.prepare("INSERT INTO staff_access_identities(user_id,issuer,subject) VALUES(?,?,?)").run("staff",accessIssuer,"access-staff");
-  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null},async run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){sql.exec("BEGIN");try{for(const w of writes)await w.run();sql.exec("COMMIT")}catch(e){sql.exec("ROLLBACK");throw e}}};
+  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}},async run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){sql.exec("BEGIN");try{for(const w of writes)await w.run();sql.exec("COMMIT")}catch(e){sql.exec("ROLLBACK");throw e}}};
   const env={DB:db,PORTAL_AUTH_ENABLED:"true",PORTAL_STAFF_ACCESS_ENABLED:"true",PORTAL_ORIGIN:origin,AUTH0_CLIENT_SECRET:"synthetic-only",PORTAL_RATE_LIMIT_KEY:"a".repeat(43),AUTH0_DOMAIN:"synthetic.jp.auth0.com",AUTH0_CLIENT_ID:"synthetic-client-id",CF_ACCESS_TEAM_DOMAIN:"synthetic.cloudflareaccess.com",CF_ACCESS_AUD:"a".repeat(64)};
   const seen=[];
   const allow={async limit(input){seen.push(input.key);return {success:true}}};
@@ -308,5 +308,69 @@ test("logout return page is fixed and does not automatically sign out shared Acc
   assert.equal(r.headers.get("location"),null);
   assert.equal((await f.req("/api/client/session",{headers:{Cookie:s.cookie}})).status,200);
   assert.deepEqual(await (await f.req("/")).json(),{status:"staging",office:"/office",client:"/client"});
+  f.sql.close();
+});
+
+function workspaceRecords(f){
+  const d=new Date(Date.now()+330*60000).toISOString().slice(0,10);
+  f.sql.exec("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('c2','OTHER','Other client','company'); INSERT INTO matters(id,matter_code,title,forum) VALUES('m1','MAT-1','Assigned <script>alert(1)</script>','Test forum'),('m2','MAT-2','Unassigned private matter','Other forum'); INSERT INTO matter_clients VALUES('m1','c1'),('m2','c2'); INSERT INTO matter_assignments VALUES('m1','staff');");
+  const hearing=f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,purpose,internal_notes) VALUES(?,?,?,?,?)");
+  hearing.run("h1","m1",d,"Assigned hearing","PRIVATE INTERNAL NOTE");
+  hearing.run("h2","m2",d,"Unassigned hearing","OTHER PRIVATE NOTE");
+}
+test("owner workspace provides read-only scoped data, escaped HTML and hash-only CSP",async()=>{
+  const f=fixture();workspaceRecords(f);const s=await f.login("office","staff");
+  const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+  const r=await f.req("/office",opts);assert.equal(r.status,200);
+  assert.match(r.headers.get("content-type"),/^text\/html/);
+  assert.equal(r.headers.get("cache-control"),"no-store");
+  const html=await r.text();
+  assert.match(html,/Upcoming hearings/);
+  assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(html,/Unassigned private matter/);
+  assert.doesNotMatch(html,/<script|PRIVATE INTERNAL NOTE|staff@example.test|OTHER PRIVATE NOTE/);
+  const style=html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(style)));
+  const policy=r.headers.get("content-security-policy");
+  assert.ok(policy.includes("style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'"));
+  assert.doesNotMatch(policy,/unsafe-inline|unsafe-eval/);
+  assert.match(await (await f.req("/office/clients",opts)).text(),/Other client/);
+  assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-2/);
+  assert.match(await (await f.req("/office/hearings",opts)).text(),/Unassigned hearing/);
+  assert.equal((await f.req("/office/account",opts)).status,200);
+  assert.equal((await f.req("/office/clients",{...opts,method:"POST"})).status,405);
+  assert.equal((await f.req("/office/unknown",opts)).status,503);
+  assert.deepEqual(await (await f.req("/api/office/session",opts)).json(),{status:"authenticated",area:"office",role:"owner"});
+  f.sql.close();
+});
+test("associate workspace exposes only assigned active matter and related client records",async()=>{
+  const f=fixture();workspaceRecords(f);
+  f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+  const s=await f.login("office","staff");
+  const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+  for(const path of ["/office","/office/clients","/office/matters","/office/hearings"]){
+    const r=await f.req(path,opts);assert.equal(r.status,200);
+    const html=await r.text();assert.doesNotMatch(html,/Unassigned private matter|Other client|Unassigned hearing|MAT-2|PRIVATE INTERNAL NOTE/);
+  }
+  assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-1/);
+  assert.match(await (await f.req("/office/clients",opts)).text(),/Synthetic/);
+  f.sql.exec("DELETE FROM matter_assignments");
+  assert.doesNotMatch(await (await f.req("/office/matters",opts)).text(),/MAT-1/);
+  assert.match(await (await f.req("/office/clients",opts)).text(),/No active clients/);
+  f.sql.close();
+});
+test("accounts role and unauthorised sessions cannot read legal workspace pages",async()=>{
+  const f=fixture();workspaceRecords(f);f.sql.exec("UPDATE users SET role='accounts' WHERE id='staff'");
+  const s=await f.login("office","staff"),client=await f.login("client","client");
+  const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+  const dash=await f.req("/office",opts);assert.equal(dash.status,200);
+  assert.doesNotMatch(await dash.text(),/MAT-1|Unassigned private matter|Active clients|Upcoming hearings|href="\/office\/clients"/);
+  for(const path of ["/office/clients","/office/matters","/office/hearings"]){
+    assert.equal((await f.req(path,opts)).status,403);
+    assert.equal((await f.req(path,{headers:{Cookie:s.cookie}})).status,403);
+    assert.equal((await f.req(path,{headers:{"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
+    assert.equal((await f.req(path,{headers:{Cookie:client.cookie,"Cf-Access-Jwt-Assertion":"valid"}})).status,403);
+  }
+  assert.equal((await f.req("/office/account",opts)).status,200);
   f.sql.close();
 });
