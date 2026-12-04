@@ -1,7 +1,8 @@
-// P03C.1: read-only owner directory. Associates keep the existing assigned
+// P03C: owner directory and create/edit forms. Associates keep the existing assigned
 // active-matter directory; no new associate detail permissions.
-const BASE="/office/matters",DETAIL=BASE+"/detail",LIMIT=25;
-export const OWNER_MATTER_DETAIL=DETAIL;
+import {matterFormToken,MATTER_FIELDS} from "./matter-mutations.mjs";
+const BASE="/office/matters",DETAIL=BASE+"/detail",NEW=BASE+"/new",LIMIT=25,CLIENT_PICKER_LIMIT=200;
+export const OWNER_MATTER_DETAIL=DETAIL,OWNER_MATTER_NEW=NEW;
 const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stmt=(db,sql,args)=>db.prepare(sql).bind(...args);
 const statuses={active:"Active",closed:"Closed",archived:"Archived",all:"All statuses"};
@@ -19,7 +20,7 @@ function href(path,values){
   const q=new URLSearchParams(values);
   return path+(q.size?"?"+q.toString():"");
 }
-const detailHref=(id,page=1)=>href(DETAIL,{id,...(page>1?{client_page:String(page)}:{})});
+export const matterDetailHref=(id,page=1)=>href(DETAIL,{id,...(page>1?{client_page:String(page)}:{})});
 const listHref=(status,page)=>href(BASE,{...(status!=="active"?{status}:{}),...(page>1?{page:String(page)}:{})});
 async function count(db,sql,args){
   const n=(await stmt(db,sql,args).first())?.n;
@@ -42,12 +43,29 @@ function table(headings,records){
   return '<div class="table-wrap"><table><thead><tr>'+headings.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+records.map(cells=>'<tr>'+cells.map(cell=>'<td>'+cell+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
 const metadata=[["Matter code","matter_code"],["Matter title","title"],["Case number","case_number"],["CNR number","cnr_number"],["Court / forum","forum"],["Jurisdiction","jurisdiction"],["Category","category"],["Current stage","stage"],["Status","status"],["Created (UTC)","created_at"]];
-export async function ownerMatterView(db,p,url){
+const hidden=(name,value)=>'<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
+const formLabels={title:"Matter title",case_number:"Case number",cnr_number:"CNR number",forum:"Court / forum",jurisdiction:"Jurisdiction",category:"Case category",stage:"Current stage"};
+async function matterForm(raw,action,record=null,clients=[]){
+  const token=await matterFormToken(raw,action,record?.id??"",record?.revision??"");
+  const fields=hidden("csrf",token)+(record?hidden("id",record.id)+hidden("revision",record.revision):"");
+  const inputs=Object.entries(MATTER_FIELDS).map(([name,max])=>'<label>'+formLabels[name]+(name==="title"?" (required)":"")+'<input type="text" name="'+name+'" maxlength="'+max+'" value="'+escape(record?.[name]??"")+'"'+(name==="title"?" required":"")+(name==="cnr_number"?' pattern="[A-Za-z0-9]{16}" aria-describedby="cnr-note"':'')+'></label>').join("");
+  const picker=action==="create"?'<fieldset class="matter-picker"><legend>Associated clients (required)</legend><p class="module-note">Select between one and ten active clients.</p><div class="matter-options">'+clients.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset>':"";
+  return '<form class="client-edit" method="post" action="'+BASE+'/'+action+'">'+fields+inputs+'<p class="module-note" id="cnr-note">CNR is optional. If supplied, enter 16 alphanumeric characters. This is not court verification.</p>'+picker+'<button class="primary-action" type="submit">'+(action==="create"?"Register matter":"Save matter changes")+'</button></form>';
+}
+export async function ownerMatterView(db,p,url,raw){
   if(p?.role!=="owner"||p.status!=="active"||!p.userId)throw Error("Owner required");
+  if(url.pathname===NEW){
+    if(!allowedParams(url,[]))return invalid();
+    const clients=await rows(db,"SELECT id,client_code,display_name FROM clients WHERE status='active' ORDER BY display_name COLLATE NOCASE,id LIMIT ?",[CLIENT_PICKER_LIMIT+1]);
+    const head='<section class="panel"><div class="panel-head"><h2>Register a matter</h2><a href="'+BASE+'">All matters</a></div>';
+    if(!clients.length)return {status:200,html:head+'<p class="empty">Register or restore an active client before creating a matter.</p><p><a href="/office/clients">Go to Clients</a></p></section>'};
+    if(clients.length>CLIENT_PICKER_LIMIT)return {status:200,html:head+'<p class="empty">The initial client selector supports up to 200 active records. Registration requires the planned private client picker for larger directories.</p></section>'};
+    return {status:200,postForms:true,html:head+'<p class="module-note">Synthetic records only. A unique matter code is assigned automatically. Case number and CNR are optional.</p>'+await matterForm(raw,"create",null,clients)+'</section>'};
+  }
   if(url.pathname===DETAIL){
     const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
     if(!allowedParams(url,["id","client_page"])||!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id)||requested===null)return invalid();
-    const m=await stmt(db,"SELECT id,matter_code,title,case_number,cnr_number,forum,jurisdiction,category,stage,status,created_at FROM matters WHERE id=?",[id]).first();
+    const m=await stmt(db,"SELECT id,matter_code,title,case_number,cnr_number,forum,jurisdiction,category,stage,status,created_at,revision FROM matters WHERE id=?",[id]).first();
     if(!m)return missing();
     const base=" FROM matter_clients mc JOIN clients c ON c.id=mc.client_id WHERE mc.matter_id=?";
     const total=await count(db,"SELECT COUNT(*) AS n"+base,[id]);
@@ -55,7 +73,9 @@ export async function ownerMatterView(db,p,url){
     const clients=await rows(db,"SELECT c.id,c.client_code,c.display_name,c.client_type,c.status"+base+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[id,LIMIT,offset]);
     const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:m[key])+'</dd>').join("");
     const linked=clients.length?table(["Client code","Client name","Type","Status"],clients.map(c=>['<a href="'+escape(href("/office/clients/detail",{id:c.id}))+'">'+escape(c.client_code)+'</a>',escape(c.display_name),escape(c.client_type),escape(statuses[c.status])])):'<p class="empty">No linked clients recorded.</p>';
-    return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Read-only matter record. Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>detailHref(id,n),"Associated client pages")+'</section>'};
+    const editable=m.status==="active";
+    const edit=editable?'<section class="panel"><h2>Edit matter</h2><p class="module-note">Editing preserves the matter code and existing client associations.</p>'+await matterForm(raw,"edit",m)+'</section>':"";
+    return {status:200,postForms:editable,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+edit};
   }
   const status=url.searchParams.get("status")??"active",requested=pageValue(url,"page");
   if(url.pathname!==BASE||!allowedParams(url,["status","page"])||!Object.hasOwn(statuses,status)||requested===null)return invalid();
@@ -65,6 +85,6 @@ export async function ownerMatterView(db,p,url){
   const records=await rows(db,"SELECT m.id,m.matter_code,m.title,m.case_number,m.forum,m.stage,m.status,(SELECT COUNT(*) FROM matter_clients mc WHERE mc.matter_id=m.id) AS client_count FROM matters m"+where+" ORDER BY m.title COLLATE NOCASE,m.id LIMIT ? OFFSET ?",[...args,LIMIT,offset]);
   const select=Object.entries(statuses).map(([value,label])=>'<option value="'+value+'"'+(value===status?' selected':'')+'>'+label+'</option>').join("");
   const filter='<form class="client-filter" action="'+BASE+'" method="get"><label>Status<select name="status">'+select+'</select></label><button type="submit">Filter</button><a href="'+BASE+'">Clear</a></form>';
-  const listing=records.length?table(["Matter code","Title","Case number","Forum","Stage","Status","Clients"],records.map(m=>['<a href="'+escape(detailHref(m.id))+'">'+escape(m.matter_code)+'</a>',escape(m.title),escape(m.case_number),escape(m.forum),escape(m.stage),escape(statuses[m.status]),escape(m.client_count)])):'<p class="empty">No matters match this status.</p>';
-  return {status:200,filterForm:true,html:'<section class="panel"><div class="panel-head"><h2>Matter directory</h2><span class="muted">'+recordLabel(total)+'</span></div>'+filter+listing+nav(page,pages,records.length,n=>listHref(status,n),"Matter directory pages")+'<p class="module-note">Owner view · read-only · synthetic data only. Registration and private search are planned separately.</p></section>'};
+  const listing=records.length?table(["Matter code","Title","Case number","Forum","Stage","Status","Clients"],records.map(m=>['<a href="'+escape(matterDetailHref(m.id))+'">'+escape(m.matter_code)+'</a>',escape(m.title),escape(m.case_number),escape(m.forum),escape(m.stage),escape(statuses[m.status]),escape(m.client_count)])):'<p class="empty">No matters match this status.</p>';
+  return {status:200,filterForm:true,html:'<section class="panel"><div class="panel-head"><h2>Matter directory</h2><span class="muted">'+recordLabel(total)+'</span><a class="primary-action" href="'+NEW+'">Register matter</a></div>'+filter+listing+nav(page,pages,records.length,n=>listHref(status,n),"Matter directory pages")+'<p class="module-note">Owner view · synthetic data only. Private search and lifecycle actions are planned separately.</p></section>'};
 }
