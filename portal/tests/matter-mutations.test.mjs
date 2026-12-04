@@ -83,3 +83,59 @@ test("P03C rejects malformed matter forms and cross-domain tokens",async()=>{
     assert.deepEqual(f.counts(),[0,0,0,0,0]);
   }finally{f.sql.close();}
 });
+
+test("P03C lifecycle guards preserve history and roll back failed audit",async()=>{
+  const f=await fixture();try{
+    const created=await f.post("create",{...details,csrf:await f.token("create")},["c1","c2"]);assert.equal(created.status,303);
+    const id=created.id,original=f.get(id);
+    const form=async action=>{const revision=f.get(id).revision;return {id,revision,csrf:await f.token(action,id,revision)};};
+    assert.equal((await f.post("archive",await form("archive"))).status,409);
+    assert.equal((await f.post("restore",await form("restore"))).status,409);
+    const close=await form("close");
+    assert.equal((await f.post("reopen",close)).status,403);
+    assert.equal((await f.post("close",{...close,title:"unexpected"})).status,400);
+    f.sql.exec("CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'synthetic'); END;");
+    await assert.rejects(f.post("close",close));
+    assert.equal(f.get(id).status,"active");assert.equal(f.get(id).revision,original.revision);
+    f.sql.exec("DROP TRIGGER audit_failure");
+    assert.equal((await f.post("close",close)).status,303);
+    assert.equal((await f.post("close",close)).status,409);
+    const reopen=await form("reopen");f.sql.exec("UPDATE clients SET status='archived' WHERE id='c2'");
+    assert.equal((await f.post("reopen",reopen)).status,409);
+    assert.equal((await f.post("archive",await form("archive"))).status,303);
+    assert.equal((await f.post("restore",await form("restore"))).status,303);
+    assert.equal(f.get(id).status,"closed");
+    f.sql.exec("UPDATE clients SET status='active' WHERE id='c2'");
+    assert.equal((await f.post("reopen",await form("reopen"))).status,303);
+    assert.equal(f.get(id).status,"active");assert.equal(f.get(id).matter_code,original.matter_code);
+    assert.deepEqual(f.links(id),["c1","c2"]);assert.deepEqual(f.counts(),[1,2,5,0,0]);
+    f.sql.exec("INSERT INTO matters(id,matter_code,title,status) VALUES('orphan','ORPHAN','Synthetic historical','closed')");
+    assert.equal((await f.post("reopen",{id:"orphan",revision:"initial",csrf:await f.token("reopen","orphan","initial")})).status,409);
+  }finally{f.sql.close();}
+});
+test("P03C add-only associations enforce capacity and atomicity",async()=>{
+  const f=await fixture();try{
+    const created=await f.post("create",{...details,csrf:await f.token("create")},["c1"]);assert.equal(created.status,303);
+    const id=created.id,m=f.get(id);
+    const form=async()=>{const revision=f.get(id).revision;return {id,revision,csrf:await f.token("add-clients",id,revision)};};
+    const add=await form();
+    for(const clients of [["c1"],["c3"],["missing"],["c2","c3"]])assert.equal((await f.post("add-clients",add,clients)).status,409);
+    assert.equal((await f.post("add-clients",add,["c2","c2"])).status,400);
+    f.sql.exec("CREATE TRIGGER link_failure BEFORE INSERT ON matter_clients BEGIN SELECT RAISE(IGNORE); END;");
+    await assert.rejects(f.post("add-clients",add,["c2"]));assert.equal(f.get(id).revision,m.revision);assert.deepEqual(f.counts(),[1,1,1,0,0]);
+    f.sql.exec("DROP TRIGGER link_failure; CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'synthetic'); END;");
+    await assert.rejects(f.post("add-clients",add,["c2"]));assert.deepEqual(f.counts(),[1,1,1,0,0]);
+    f.sql.exec("DROP TRIGGER audit_failure");
+    assert.equal((await f.post("add-clients",add,["c2"])).status,303);
+    assert.equal((await f.post("add-clients",add,["c2"])).status,409);
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')");
+    const extras=Array.from({length:9},(_,i)=>"extra-"+i);for(const c of extras)insert.run(c,c,c);
+    const next=await form();assert.equal((await f.post("add-clients",next,extras)).status,409);
+    assert.equal((await f.post("add-clients",next,extras.slice(0,8))).status,303);
+    assert.equal((await f.post("add-clients",await form(),extras.slice(8))).status,409);
+    assert.equal(f.links(id).length,10);assert.equal(f.get(id).matter_code,m.matter_code);
+    assert.deepEqual(f.counts(),[1,10,3,0,0]);
+    f.sql.exec("UPDATE matters SET status='closed'");
+    assert.equal((await f.post("add-clients",await form(),extras.slice(8))).status,409);
+  }finally{f.sql.close();}
+});
