@@ -4,17 +4,19 @@ on:
     branches: [astro-migration]
     paths:
       - '.github/workflows/production-candidate.yml'
-      - 'astro-site/deployment/**'
-      - 'astro-site/scripts/prepare-production.mjs'
-      - 'astro-site/scripts/test-production.mjs'
-      - 'astro-site/scripts/test-production-browser.mjs'
-      - 'astro-site/src/components/AnalyticsConsent.astro'
-      - 'astro-site/src/components/LocalEnquiry.astro'
-      - 'astro-site/src/components/DisclaimerNotice.astro'
-      - 'astro-site/src/pages/**'
-      - 'astro-site/src/components/**'
-      - 'astro-site/src/styles/**'
-      - 'astro-site/scripts/lighthouse-staging.mjs'
+      - '.gitattributes'
+      - 'astro-site/**'
+      - 'updates/**'
+      - 'practice/**'
+      - 'services/**'
+      - 'assets/**'
+      - '*.html'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'feed.xml'
+      - 'site.webmanifest'
+      - 'tools/**'
+      - '5c688070aeba92b5256f3a4590fd4c6e.txt'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +34,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build:production
       - run: node scripts/test-production.mjs
+      - run: npm run test:seo
       - run: npm install --no-save --package-lock=false playwright
       - name: Install Chromium using runner libraries
         run: |
