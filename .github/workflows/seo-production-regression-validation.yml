@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '9fe41368d89d810176bc0a7a881d018fd99f218c'
+          ref: '217a4252be4507d22c4070775d2ba19ff6865e55'
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
@@ -25,7 +25,7 @@ jobs:
       - run: node scripts/test-markdown.mjs
       - run: node scripts/test-security-headers.mjs
       - run: node scripts/test-emailjs.mjs
-      - name: Confirm no production HTML changes against verified baseline
+      - name: Confirm only preview footer removed from verified baseline HTML
         run: |
           git fetch --no-tags origin dbca1ad288d123852f575e47cd0db85c503cce93
           git worktree add --detach /tmp/ak-baseline dbca1ad288d123852f575e47cd0db85c503cce93
@@ -36,9 +36,21 @@ jobs:
           const base=JSON.parse(readFileSync('/tmp/ak-baseline/astro-site/dist-production/release-manifest.json','utf8'));
           const candidate=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
           assert.equal(base.release,'dbca1ad288d123852f575e47cd0db85c503cce93');
-          assert.equal(candidate.release,'9fe41368d89d810176bc0a7a881d018fd99f218c');
-          assert.deepEqual(candidate.urls,base.urls);
-          console.log('All '+Object.keys(candidate.urls).length+' canonical HTML hashes unchanged from verified baseline');
+          assert.equal(candidate.release,'217a4252be4507d22c4070775d2ba19ff6865e55');
+          assert.deepEqual(Object.keys(candidate.urls).sort(),Object.keys(base.urls).sort());
+          const {createHash}=await import('node:crypto');
+          const footer=/<small(?:\s[^>]*)?>Development preview · <a\b[^>]*href="\/design-system\.html"[^>]*>Design system<\/a><\/small>/g;
+          for(const url of Object.keys(base.urls)){
+            const p=new URL(url).pathname, file=p==='/'?'/index.html':p;
+            const before=readFileSync('/tmp/ak-baseline/astro-site/dist-production'+file,'utf8');
+            assert.equal(createHash('sha256').update(before).digest('hex'),base.urls[url]);
+            assert.equal([...before.matchAll(footer)].length,1,url);
+            const after=before.replace(footer,'');
+            assert.equal(candidate.urls[url],createHash('sha256').update(after).digest('hex'),url+' unexpected change');
+          }
+          const pdf='assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf';
+          assert.deepEqual(readFileSync('dist-production/'+pdf),readFileSync('../'+pdf));
+          console.log('All '+Object.keys(candidate.urls).length+' canonical pages differ only by the preview footer; original PDF bytes preserved');
           NODE
       - name: Inventory retired internal hyperlinks in all generated canonical pages
         run: |
@@ -100,7 +112,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '9fe41368d89d810176bc0a7a881d018fd99f218c'
+          ref: '217a4252be4507d22c4070775d2ba19ff6865e55'
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
