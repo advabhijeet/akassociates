@@ -234,7 +234,7 @@ export function createAuthHandler(deps = {}) {
       if (staffPath(path)) {
         if (!cfg.staffEnabled) return unavailable();
         const action=path.match(/^\/office\/clients\/(create|edit|archive|restore)$/)?.[1];
-        const matterAction=path.match(/^\/office\/matters\/(create|edit)$/)?.[1];
+        const matterAction=path.match(/^\/office\/matters\/(create|edit|close|reopen|archive|restore)$/)?.[1];
         const allowed=action||matterAction?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
