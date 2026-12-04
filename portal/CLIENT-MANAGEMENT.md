@@ -1,21 +1,27 @@
 # P03B — Client registration and management (implementation plan)
 
-Status: P03B.1 read-only integration tests passed (28/28 on f1c8f0d). P03B.2 mutation engine and additive migration implemented but not yet exposed through HTTP routes or forms; tests and staging acceptance pending.
+Status: P03B.1 read-only integration tests passed (28/28 on f1c8f0d). P03B.2 mutation engine and P03B.3 owner forms implemented; all 33 portal tests passed on f2a9928. Actual local D1 migration and live synthetic staging acceptance pending.
 Baseline: P03A merge b055cfc, independent Chambers of AK account. Do not deploy
 to production or use real client information.
 
 ## Implemented first increment (P03B.1)
 - Owner-only GET directory with name/code literal search, active/archived/all filter, stable sort and 25 records per page, plus owner-only client details.
-- Associate scope unchanged; accounts/client roles denied; no POST mutation route or schema change. All new HTML is escaped, SQL values bound, no-store and fixed hash-only stylesheet retained. Same-origin GET form allowed only in owner directory.
+- In P03B.1 associate scope was unchanged; accounts/client roles denied; no POST mutation route or schema change. All new HTML is escaped, SQL values bound, no-store and fixed hash-only stylesheet retained. Same-origin GET form allowed only in owner directory.
 - Search uses SQLite ASCII case folding and literal matching for non-ASCII text. Offset pagination is not a snapshot under concurrent changes. GET search terms can appear in browser history and provider request logs: synthetic use only; review privacy and move confidential search to a body-based flow before real client onboarding. Never put real names in staging search, logs or test fixtures.
-- Added synthetic integration tests for search, pagination, invalid inputs, role isolation, expired sessions and rejected writes. Execute before any staging rollout; not yet passed at time of implementation.
+- Added synthetic integration tests for search, pagination, invalid inputs, role isolation, expired sessions and rejected writes. Passed in dedicated portal CI.
 
 ## P03B.2 mutation engine
 - Migration 0004 adds a revision marker without rewriting IDs or existing client codes. Not applied remotely.
 - New records receive random UUIDs and stable AK-prefixed codes derived from a 48-bit random prefix; database uniqueness prevents collisions, which require a fresh form. This is an initial numbering convention, not a sequential numbering system.
 - Session-bound HMAC form tokens are action/resource/revision-bound and expire in 15 minutes. Successful operations consume the operation ID through an atomic audit event; rejected operations can be retried with a still-valid token. Optimistic concurrency uses an opaque revision; edit is permitted only for active clients.
-- Mutation SQL rechecks live owner session and Access identity mapping, enforces dependency guards on archive and batches the update and audit event. No route calls this module yet. Connect explicit POST routes and forms only after tests pass; separately validate the actual D1 batch behavior and live synthetic browser flows.
-- Dedicated portal CI runs npm ci, npm test, audit and public deployment boundary checks; the first run passed 28/28 tests with zero vulnerabilities. New mutation-engine test execution is pending.
+- Mutation SQL rechecks live owner session and Access identity mapping, enforces dependency guards on archive and batches the update and audit event. Engine tests passed (31/31). Explicit POST routes are connected in P03B.3; actual D1 batch behavior and live synthetic browser flows remain to be validated.
+- Dedicated portal CI runs npm ci, npm test, audit and public deployment boundary checks; the first run passed 28/28 tests with zero vulnerabilities. Subsequent engine and authenticated request integration suites passed.
+
+## P03B.3 authenticated client forms
+- Owner-only GET /office/clients/new and /office/clients/detail?id=..., and explicit POST /office/clients/create, /edit, /archive and /restore. Every request retains both verified staff identity checks and session validation. POSTs additionally require the owner role, exact Origin, signed form token and transaction-time authorization.
+- Native HTML forms with fixed hash-only CSS, no scripts, same-origin form action, no-store and same-origin referrer policy on POST-form pages. Successful updates redirect with 303 to the record detail page; invalid or conflicting forms receive a generic error page. No hard deletion.
+- Synthetic request-level integration tests passed on f2a9928 (33/33, zero vulnerabilities), including full form lifecycle, replay, stale revision, denied roles, mismatched Access, invalid/missing Origin and expired sessions.
+- Before deployment: use an isolated worktree, apply 0001–0004 to local D1, inspect clients.revision and integrity, test and dry-run the exact candidate. Back up remote staging D1 before additive migration 0004. Do not apply migrations remotely or deploy until separately approved. Live synthetic acceptance and actual D1 transaction validation remain outstanding.
 
 ## Initial scope
 - Extend the existing Clients directory with owner-only create, detail, edit,
@@ -66,8 +72,7 @@ to production or use real client information.
   Wrangler dry run and GitHub CI. Use synthetic records only for live staging.
 - P03A live associate/accounts identity tests, nonempty scoped data checks,
   independent MFA/negative Access evidence, responsive and logout regression,
-  migrated-record reconciliation, DNSSEC validation, provider entitlement and
-  legacy cleanup remain outstanding as recorded on PR #110. No real staff
+  DNSSEC validation and provider entitlement remain outstanding as recorded on PR #110. Legacy cleanup and migrated-record reconciliation were completed during the independent account migration. No real staff
   onboarding or client data until relevant security gates pass; no production
   activation without P06 acceptance.
 
