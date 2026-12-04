@@ -1,6 +1,6 @@
 # P03C — Case and matter management
 
-Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 backend passed 39/39 and local D1 at a2033b2; authenticated create/edit forms implemented, new CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
+Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 backend passed 39/39 and local D1 at a2033b2; authenticated create/edit forms passed CI on 0f96cfb; lifecycle and add-only association implementation complete, new CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
 No production deployment, real client records, or new provider identities.
 
 ## P03B baseline
@@ -68,6 +68,27 @@ No extra deployment was performed by the merge.
   metadata edits, preserved links/code, replay, denied roles, missing
   sessions, archived client rejection, escaped rendering and picker limits.
   Latest CI pending at recording. No remote schema or Worker change.
+
+## P03C.3 lifecycle and add-only associations
+
+- Explicit owner-only POST close, reopen, archive, restore and add-clients.
+  State transitions are active -> closed -> archived, archived -> closed,
+  and closed -> active. Restoration is not reopening; reopened matters
+  require at least one associated client and every associated client active.
+- Add-only client association on active matters; existing links never removed.
+  Transaction checks all selected clients active, not already linked, and
+  total associations at most ten. Revision advances, each link and one
+  audit event commit together; incomplete-link audit constraint aborts batch.
+  No automatic membership, staff assignment or publication.
+- UI lists eligible unlinked clients up to 200, with explicit capacity and
+  no silent truncation. Larger directory picker and private search remain
+  outstanding. Closed and archived metadata is read-only, with only valid
+  lifecycle forms. Same-origin CSP/referrer policy enabled for those forms.
+- Updated two older CSP tests that expected closed detail pages to have no
+  forms; added authenticated lifecycle/association coverage, backend rollback
+  and capacity tests, and extended actual local D1 smoke for lifecycle,
+  incomplete link, failed audit and cross-module client archival guards.
+  CI must pass before staging. No remote migration or deployment.
 
 ## Scope and sequence
 
