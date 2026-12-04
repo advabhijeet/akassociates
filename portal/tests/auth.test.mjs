@@ -521,3 +521,79 @@ test("P03B new and mutation routes enforce owner, session, Origin and Access map
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
+
+test("P03C owner matter directory filters statuses, paginates and escapes metadata",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const add=f.sql.prepare("INSERT INTO matters(id,matter_code,title,status,case_number,cnr_number,forum,jurisdiction,category,stage) VALUES(?,?,?,?,?,?,?,?,?,?)");
+    for(let i=0;i<30;i++)add.run("matter-"+i,"MAT-SEED-"+i,"Seed "+String(i).padStart(2,"0"),"active",null,null,null,null,null,null);
+    add.run("closed","MAT-CLOSED","Closed <script>alert(1)</script>","closed","123/2026","BRPT010000012026","Forum & court","Bihar","Commercial","Evidence");
+    add.run("archived","MAT-ARCHIVE","Archived matter","archived",null,null,null,null,null,null);
+    f.sql.exec("INSERT INTO matter_clients VALUES('closed','c1'),('closed','c2')");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const get=path=>f.req(path,opts);
+    const page=await get("/office/matters");assert.equal(page.status,200);
+    assert.equal(page.headers.get("cache-control"),"no-store");
+    assert.match(page.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await page.text();
+    assert.match(html,/32 records/);assert.match(html,/Page 1 of 2/);assert.match(html,/rel="next"/);
+    assert.match(html,/Assigned &lt;script&gt;/);assert.doesNotMatch(html,/<script|MAT-CLOSED|MAT-ARCHIVE|Seed 29/);
+    const last=await (await get("/office/matters?page=999")).text();
+    assert.match(last,/Page 2 of 2/);assert.match(last,/Seed 29/);assert.match(last,/rel="prev"/);assert.doesNotMatch(last,/rel="next"/);
+    const closed=await (await get("/office/matters?status=closed")).text();
+    assert.match(closed,/1 record<\/span>/);assert.match(closed,/MAT-CLOSED/);assert.doesNotMatch(closed,/MAT-ARCHIVE|MAT-SEED|<script/);
+    const archived=await (await get("/office/matters?status=archived")).text();
+    assert.match(archived,/MAT-ARCHIVE/);assert.doesNotMatch(archived,/MAT-CLOSED/);
+    assert.match(await (await get("/office/matters?status=all")).text(),/34 records/);
+    for(const path of ["/office/matters?status=unknown","/office/matters?status=toString","/office/matters?page=0","/office/matters?page=1&page=2","/office/matters?status=active&status=all","/office/matters?q=private","/office/matters/detail?id=closed&id=archived","/office/matters/detail?id=closed&client_page=0","/office/matters/detail?id="+encodeURIComponent("\u0000")]){
+      assert.equal((await get(path)).status,400,path);
+    }
+    const detail=await get("/office/matters/detail?id=closed");assert.equal(detail.status,200);
+    assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);
+    const d=await detail.text();assert.match(d,/MAT-CLOSED/);assert.match(d,/BRPT010000012026/);assert.match(d,/Forum &amp; court/);assert.match(d,/Bihar/);assert.match(d,/Commercial/);assert.match(d,/Evidence/);assert.match(d,/Associated clients/);assert.match(d,/Other client/);assert.match(d,/href="\/office\/clients\/detail\?id=c1"/);assert.doesNotMatch(d,/<script|PRIVATE INTERNAL NOTE/);
+    assert.equal((await get("/office/matters/detail?id=missing")).status,404);
+    assert.match(await (await get("/office/matters/detail?id=archived")).text(),/No linked clients recorded/);
+    assert.equal((await f.req("/office/matters/detail?id=closed",{...opts,method:"POST"})).status,405);
+    assert.equal((await f.req("/office/matters/create",{...opts,method:"POST"})).status,405);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+test("P03C linked-client pagination preserves historical associations",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const add=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES(?,?,?,?,?)");
+    const link=f.sql.prepare("INSERT INTO matter_clients(matter_id,client_id) VALUES(?,?)");
+    for(let i=0;i<30;i++){add.run("linked-"+i,"LC-"+i,"Linked "+String(i).padStart(2,"0"),"individual",i===29?"archived":"active");link.run("m1","linked-"+i);}
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const first=await (await f.req("/office/matters/detail?id=m1",opts)).text();
+    assert.match(first,/31 records/);assert.match(first,/Page 1 of 2/);assert.match(first,/id=m1&amp;client_page=2/);assert.doesNotMatch(first,/LC-29/);
+    const second=await (await f.req("/office/matters/detail?id=m1&client_page=2",opts)).text();
+    assert.match(second,/Page 2 of 2/);assert.match(second,/LC-29/);assert.match(second,/Archived/);assert.match(second,/Synthetic/);
+    assert.doesNotMatch(second,/Other client|PRIVATE INTERNAL NOTE/);
+  }finally{f.sql.close();}
+});
+test("P03C matter details deny non-owner roles, missing sessions and wrong Access mapping",async()=>{
+  for(const role of ["associate","accounts","client"]){
+    const f=fixture();try{
+      workspaceRecords(f);
+      f.sql.exec("UPDATE matters SET status='closed' WHERE id='m2'; INSERT INTO matter_assignments VALUES('m2','staff')");
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
+      const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,403);
+      const list=await f.req("/office/matters?status=all&page=1",opts);
+      if(role==="associate"){
+        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.doesNotMatch(html,/MAT-2|Unassigned private matter|Matter directory pages|\/office\/matters\/detail/);
+      }else assert.equal(list.status,403);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    workspaceRecords(f);
+    const s=await f.login("office","staff"),path="/office/matters/detail?id=m1";
+    assert.equal((await f.req(path,{headers:{"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
+    for(const access of ["wrong-sub","wrong-email",""])assert.equal((await f.req(path,{headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":access}})).status,403);
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await f.req(path,{headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
+  }finally{f.sql.close();}
+});
