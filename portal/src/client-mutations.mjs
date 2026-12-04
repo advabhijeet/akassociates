@@ -1,4 +1,4 @@
-// P03B.2 mutation engine, not yet routed. Only call from the verified staff
+// P03B.2 mutation engine. Only call from the verified staff
 // handler with server-derived principal, Access identity and raw session cookie.
 const ACTIONS=new Set(["create","edit","archive","restore"]);
 const TYPES=new Set(["individual","company","partnership","institution","other"]);
