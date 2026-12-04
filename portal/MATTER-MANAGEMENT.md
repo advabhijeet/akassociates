@@ -1,6 +1,6 @@
 # P03C — Case and matter management
 
-Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 backend passed 39/39 and local D1 at a2033b2; authenticated create/edit forms passed CI on 0f96cfb; lifecycle and add-only association implementation complete, new CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
+Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 backend passed 39/39 and local D1 at a2033b2; authenticated create/edit forms passed CI on 0f96cfb; lifecycle and add-only association passed 44/44 tests and local D1 on 69e8326; private search and paginated picker implemented, latest CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
 No production deployment, real client records, or new provider identities.
 
 ## P03B baseline
@@ -89,6 +89,30 @@ No extra deployment was performed by the merge.
   and capacity tests, and extended actual local D1 smoke for lifecycle,
   incomplete link, failed audit and cross-module client archival guards.
   CI must pass before staging. No remote migration or deployment.
+
+## P03C.4 private search and scalable picker
+
+- Owner-only read POST /office/clients/search and /office/matters/search.
+  Exact Origin, authenticated staff session and Access mapping, bounded
+  form body and allowlisted fields; bound literal matching and pagination.
+  GET directory permits status/page only, no search terms. Client legacy GET
+  search is deliberately rejected; existing tests migrated to POST.
+- Matter search covers title, code, case number, CNR and forum. Client
+  search covers name/code. No search query stored by the app or placed in
+  a redirect or link. No-store HTML, escaped values and same-origin form
+  policy. Browser resubmission/form history and infrastructure body logging
+  still require production review. SQLite case folding remains ASCII.
+- Owner POST /office/matters/pick-clients supports 25 results per page,
+  literal name/code search and retained selections across pages, with
+  separate review and final signed mutation form. No database writes until
+  submission of the final create/add-client form. Large directories no
+  longer block registration. Small directories retain the quick selector.
+  Selection is stateless and revalidated on each step, then transactionally
+  on final write. Max ten total links; clear all or restart to change
+  retained selections. No confidential terms/selected IDs in URLs.
+- Tests added for private search and cross-page picker flow; updated prior
+  search and large-directory expectations. Await latest CI, local migration
+  and dry run before remote changes.
 
 ## Scope and sequence
 
