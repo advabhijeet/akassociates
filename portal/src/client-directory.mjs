@@ -1,0 +1,53 @@
+// P03B read-only owner directory. The auth handler verifies both staff
+// identities before invoking this module; role is checked again here.
+const BASE="/office/clients", DETAIL=BASE+"/detail", LIMIT=25;
+export const OWNER_CLIENT_DETAIL=DETAIL;
+const escape=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stmt=(db,sql,args)=>db.prepare(sql).bind(...args);
+const invalid=()=>({status:400,html:'<section class="panel"><h2>Invalid client request</h2><p><a href="'+BASE+'">Return to Clients</a></p></section>'});
+const missing=()=>({status:404,html:'<section class="panel"><h2>Client not found</h2><p><a href="'+BASE+'">Return to Clients</a></p></section>'});
+function allowedParams(url,keys){
+  return [...url.searchParams.keys()].every(k=>keys.includes(k)&&url.searchParams.getAll(k).length===1);
+}
+function listHref(q,status,page){
+  const params=new URLSearchParams();
+  if(q)params.set("q",q);
+  if(status!=="active")params.set("status",status);
+  if(page>1)params.set("page",String(page));
+  return BASE+(params.size?"?"+params.toString():"");
+}
+function detailHref(id){return DETAIL+"?"+new URLSearchParams({id:String(id)}).toString();}
+const statusLabel=s=>s==="active"?"Active":"Archived";
+const types={individual:"Individual",company:"Company",partnership:"Partnership",institution:"Institution",other:"Other"};
+export async function ownerClientView(db,p,url){
+  if(p?.role!=="owner"||p.status!=="active")throw Error("Owner required");
+  if(url.pathname===DETAIL){
+    if(!allowedParams(url,["id"]))return invalid();
+    const id=url.searchParams.get("id");
+    if(!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id))return invalid();
+    const r=await stmt(db,"SELECT id,client_code,display_name,client_type,status,created_at FROM clients WHERE id=?",[id]).first();
+    if(!r)return missing();
+    return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Client details</h2><a href="'+BASE+'">All clients</a></div><dl class="detail"><dt>Client code</dt><dd>'+escape(r.client_code)+'</dd><dt>Client name</dt><dd>'+escape(r.display_name)+'</dd><dt>Type</dt><dd>'+escape(types[r.client_type])+'</dd><dt>Status</dt><dd>'+escape(statusLabel(r.status))+'</dd><dt>Created (UTC)</dt><dd>'+escape(r.created_at)+'</dd></dl><p class="module-note">Registration and editing will be enabled after mutation safeguards are tested. A client record does not create a login account.</p></section>'};
+  }
+  if(url.pathname!==BASE||!allowedParams(url,["q","status","page"]))return invalid();
+  const q=(url.searchParams.get("q")??"").trim(),status=url.searchParams.get("status")??"active",rawPage=url.searchParams.get("page")??"1";
+  if(q.length>100||/[\u0000-\u001f\u007f]/u.test(q)||!["active","archived","all"].includes(status)||!/^[1-9][0-9]{0,6}$/.test(rawPage))return invalid();
+  const requested=Number(rawPage),conditions=[],args=[];
+  if(status!=="all"){conditions.push("c.status=?");args.push(status);}
+  // instr avoids LIKE wildcards and binds the literal search term.
+  // SQLite lower() performs ASCII case folding; non-ASCII text matches literally.
+  if(q){conditions.push("(instr(lower(c.display_name),lower(?))>0 OR instr(lower(c.client_code),lower(?))>0)");args.push(q,q);}
+  const where=conditions.length?" WHERE "+conditions.join(" AND "):"";
+  const total=(await stmt(db,"SELECT COUNT(*) AS n FROM clients c"+where,args).first())?.n;
+  if(!Number.isSafeInteger(total)||total<0)throw Error("Client count unavailable");
+  const pages=Math.max(1,Math.ceil(total/LIMIT)),page=Math.min(requested,pages);
+  const result=await stmt(db,"SELECT c.id,c.client_code,c.display_name,c.client_type,c.status FROM clients c"+where+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]).all();
+  if(!Array.isArray(result?.results))throw Error("Client records unavailable");
+  const records=result.results;
+  const select=["active","archived","all"].map(s=>'<option value="'+s+'"'+(s===status?' selected':'')+'>'+ (s==="all"?"All statuses":statusLabel(s))+'</option>').join("");
+  const filter='<form class="client-filter" action="'+BASE+'" method="get"><label>Search name or code<input type="search" name="q" maxlength="100" value="'+escape(q)+'"></label><label>Status<select name="status">'+select+'</select></label><button type="submit">Search</button><a href="'+BASE+'">Clear</a></form>';
+  const table=records.length?'<div class="table-wrap"><table><thead><tr><th scope="col">Client code</th><th scope="col">Client name</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead><tbody>'+records.map(r=>'<tr><td><a href="'+escape(detailHref(r.id))+'">'+escape(r.client_code)+'</a></td><td>'+escape(r.display_name)+'</td><td>'+escape(types[r.client_type])+'</td><td>'+escape(statusLabel(r.status))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">No clients match these filters.</p>';
+  const previous=page>1?'<a rel="prev" href="'+escape(listHref(q,status,page-1))+'">Previous</a>':'';
+  const next=page<pages?'<a rel="next" href="'+escape(listHref(q,status,page+1))+'">Next</a>':'';
+  return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Client directory</h2><span class="muted">'+total+' records</span></div>'+filter+table+'<nav class="client-pagination" aria-label="Client directory pages">'+previous+'<span>Page '+page+' of '+pages+' · '+records.length+' shown</span>'+next+'</nav><p class="module-note">Owner view · read-only · synthetic data only</p></section>'};
+}
