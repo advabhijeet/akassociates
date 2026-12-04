@@ -11,7 +11,8 @@
     "build": "astro build && node scripts/verify-build.mjs",
     "preview": "astro preview",
     "build:worker-preview": "npm run build && node scripts/prepare-worker-preview.mjs",
-    "build:production": "npm run build && node scripts/prepare-production.mjs"
+    "build:production": "npm run build && node scripts/prepare-production.mjs && node scripts/validate-seo-production.mjs",
+    "test:seo": "node scripts/validate-seo-production.mjs --self-test"
   },
   "dependencies": {
     "astro": "7.4.11",
