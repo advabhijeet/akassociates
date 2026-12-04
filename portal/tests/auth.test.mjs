@@ -732,7 +732,7 @@ test("Owner private search uses POST bodies, literal matching and restricted pag
     assert.match(await (await search("matters",{q:"brpt010000012026",status:"closed"})).text(),/MAT-CL/);
     assert.match(await (await search("matters",{q:"%_",status:"all"})).text(),/MAT-CL/);
     assert.match(await (await search("matters",{q:"' OR 1=1 --",status:"all"})).text(),/No matters match/);
-    assert.match(await (await search("clients",{q:"Synthetic",status:"all"})).text(),/TEST-001/);
+    const clientResult=await search("clients",{q:"Synthetic",status:"all"});assert.equal(clientResult.status,200);assert.match(await clientResult.text(),/href="\/office\/clients\/detail\?id=c1">TEST<\/a>/);
     for(const kind of ["clients","matters"]){
       assert.equal((await f.req("/office/"+kind+"?q=secret",{headers})).status,400);
       assert.equal((await f.req("/office/"+kind+"/search",{headers})).status,405);
@@ -757,7 +757,10 @@ test("Paginated picker preserves selection across POST searches and creates only
     const next=await pick([...base,["q","Picker"],["choose","pick-0"],["page","2"]]);assert.equal(next.status,200);const n=await next.text();assert.match(n,/name="selected" value="pick-0"/);assert.match(n,/value="pick-25"/);assert.match(n,/Page 2 of 9/);
     const review=await pick([...base,["q","Picker"],["selected","pick-0"],["choose","pick-25"],["command","continue"]]);assert.equal(review.status,200);
     const final=await review.text();assert.match(final,/name="client_id" value="pick-0"/);assert.match(final,/name="client_id" value="pick-25"/);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
-    const fields={...matterFields(final,"create"),...syntheticMatterFields};const body=new URLSearchParams(fields);body.append("client_id","pick-0");body.append("client_id","pick-25");
+    const finalForm=final.split('<form class="client-edit" method="post" action="/office/matters/create">')[1].split("</form>")[0];
+    const body=new URLSearchParams(syntheticMatterFields);
+    for(const match of finalForm.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g))body.append(match[1],match[2]);
+    assert.deepEqual(body.getAll("client_id"),["pick-0","pick-25"]);assert.equal(body.getAll("csrf").length,1);
     const created=await f.req("/office/matters/create",{method:"POST",headers,body});assert.equal(created.status,303);
     const id=new URL(created.headers.get("location")).searchParams.get("id");
     assert.deepEqual(f.sql.prepare("SELECT client_id FROM matter_clients WHERE matter_id=? ORDER BY client_id").all(id).map(x=>x.client_id),["pick-0","pick-25"]);
