@@ -1,6 +1,6 @@
 # P03C — Case and matter management
 
-Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 backend passed 39/39 and local D1 at a2033b2; authenticated create/edit forms passed CI on 0f96cfb; lifecycle and add-only association passed 44/44 tests and local D1 on 69e8326; private search and paginated picker implemented, latest CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
+Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 backend passed 39/39 and local D1 at a2033b2; authenticated create/edit forms passed CI on 0f96cfb; lifecycle and add-only association passed 44/44 tests and local D1 on 69e8326; private search and paginated picker implemented; corrected two test-fixture errors from d07c4fd, latest CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
 No production deployment, real client records, or new provider identities.
 
 ## P03B baseline
@@ -113,6 +113,23 @@ No extra deployment was performed by the merge.
 - Tests added for private search and cross-page picker flow; updated prior
   search and large-directory expectations. Await latest CI, local migration
   and dry run before remote changes.
+
+## Final validation preparation
+
+- Initial private-search/picker CI on d07c4fd passed 44/46. The search
+  assertion expected TEST-001 rather than the fixture's actual TEST code.
+  The picker test collapsed repeated hidden client_id fields into an object,
+  then appended duplicate IDs; the engine correctly rejected the request.
+  Corrected both tests to assert the actual fixture and submit the actual
+  repeated hidden fields. Added explicit associate denial checks for all
+  three private read endpoints. No application security check weakened.
+- After exact-head CI passes, validate locally from the independent portal
+  worktree and profile. Apply 0005 only to local D1, inspect revision and
+  foreign keys, and dry-run the reviewed staging Worker config with explicit
+  auth/staff true and diagnostics/Drive false. No remote writes in this step.
+- Verify remote migration list and back up staging D1 separately before
+  approved remote migration/deployment; preserve client and audit records.
+  Keep the public site and Rule & Ratio account untouched.
 
 ## Scope and sequence
 
