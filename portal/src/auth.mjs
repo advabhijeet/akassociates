@@ -3,6 +3,8 @@ import {canAccessOffice} from "./access-policy.mjs";
 import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs";
 import {mutateClient} from "./client-mutations.mjs";
 import {detailHref} from "./client-directory.mjs";
+import {mutateMatter} from "./matter-mutations.mjs";
+import {matterDetailHref} from "./matter-directory.mjs";
 import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
 
 const SESSION = "__Host-ak_session";
@@ -114,14 +116,15 @@ function logoutPage(headers, cfg, complete=false) {
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chambers of AK — Sign out</title></head><body><main>'+body+'</main></body></html>',{status:200,headers:h});
 }
 
-function clientFormError(headers,status){
+function clientFormError(headers,status,resource="client"){
   const h=new Headers(headers);
   h.set("Content-Type","text/html; charset=utf-8");
   h.set("Cache-Control","no-store");
   h.set("Referrer-Policy","no-referrer");
   h.set("Content-Security-Policy","default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const message=status===409?"The record could not be changed. It may have changed since you opened it, already been submitted, or have active dependencies. Reopen the record before trying again.":"The submitted form was invalid. Reopen the form and check its fields.";
-  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Client update not completed</title></head><body><main><h1>Client update not completed</h1><p>'+message+'</p><p><a href="/office/clients">Return to Clients</a></p></main></body></html>',{status,headers:h});
+  const matter=resource==="matter",title=matter?"Matter update not completed":"Client update not completed",back=matter?"/office/matters":"/office/clients",label=matter?"Return to Cases &amp; matters":"Return to Clients";
+  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title></head><body><main><h1>'+title+'</h1><p>'+message+'</p><p><a href="'+back+'">'+label+'</a></p></main></body></html>',{status,headers:h});
 }
 
 // Dependency injection is only for synthetic tests. Production calls default providers.
@@ -231,7 +234,8 @@ export function createAuthHandler(deps = {}) {
       if (staffPath(path)) {
         if (!cfg.staffEnabled) return unavailable();
         const action=path.match(/^\/office\/clients\/(create|edit|archive|restore)$/)?.[1];
-        const allowed=action?"POST":"GET";
+        const matterAction=path.match(/^\/office\/matters\/(create|edit)$/)?.[1];
+        const allowed=action||matterAction?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -245,6 +249,14 @@ export function createAuthHandler(deps = {}) {
           const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
           if(result.status===303)return redirect(cfg.origin+detailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status);
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (matterAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateMatter(db,p,access,readCookie(request,SESSION),request,cfg.origin,matterAction);
+          if(result.status===303)return redirect(cfg.origin+matterDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"matter");
           if(result.status===403)return denied();
           return unavailable();
         }
