@@ -1,6 +1,6 @@
 // P03C: owner directory and create/edit forms. Associates keep the existing assigned
 // active-matter directory; no new associate detail permissions.
-import {matterFormToken,MATTER_FIELDS} from "./matter-mutations.mjs";
+import {matterFormToken,MATTER_FIELDS,MATTER_CLIENT_LIMIT} from "./matter-mutations.mjs";
 const BASE="/office/matters",DETAIL=BASE+"/detail",NEW=BASE+"/new",LIMIT=25,CLIENT_PICKER_LIMIT=200;
 export const OWNER_MATTER_DETAIL=DETAIL,OWNER_MATTER_NEW=NEW;
 const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -52,6 +52,15 @@ async function matterForm(raw,action,record=null,clients=[]){
   const picker=action==="create"?'<fieldset class="matter-picker"><legend>Associated clients (required)</legend><p class="module-note">Select between one and ten active clients.</p><div class="matter-options">'+clients.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset>':"";
   return '<form class="client-edit" method="post" action="'+BASE+'/'+action+'">'+fields+inputs+'<p class="module-note" id="cnr-note">CNR is optional. If supplied, enter 16 alphanumeric characters. This is not court verification.</p>'+picker+'<button class="primary-action" type="submit">'+(action==="create"?"Register matter":"Save matter changes")+'</button></form>';
 }
+async function addClientsForm(db,raw,m,total){
+  if(m.status!=="active")return "";
+  const head='<section class="panel"><h2>Add associated clients</h2>';
+  if(total>=MATTER_CLIENT_LIMIT)return head+'<p class="module-note">The initial association limit has been reached. Existing links are preserved.</p></section>';
+  const choices=await rows(db,"SELECT c.id,c.client_code,c.display_name FROM clients c WHERE c.status='active' AND NOT EXISTS (SELECT 1 FROM matter_clients mc WHERE mc.client_id=c.id AND mc.matter_id=?) ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ?",[m.id,CLIENT_PICKER_LIMIT+1]);
+  if(!choices.length)return head+'<p class="module-note">No additional active clients are available.</p></section>';
+  if(choices.length>CLIENT_PICKER_LIMIT)return head+'<p class="empty">The initial selector supports up to 200 eligible records. A private scalable picker is planned.</p></section>';
+  return head+'<form class="client-edit" method="post" action="'+BASE+'/add-clients">'+hidden("csrf",await matterFormToken(raw,"add-clients",m.id,m.revision))+hidden("id",m.id)+hidden("revision",m.revision)+'<fieldset class="matter-picker"><legend>Additional clients</legend><p class="module-note">Select up to '+(MATTER_CLIENT_LIMIT-total)+' more active clients. Existing associations cannot be removed.</p><div class="matter-options">'+choices.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset><button class="primary-action" type="submit">Add clients</button></form></section>';
+}
 async function lifecycleForms(raw,m){
   const actions=m.status==="active"?[["close","Close matter","Closes the matter without removing clients, assignments or hearing history."]]:m.status==="closed"?[["reopen","Reopen matter","All associated clients must be active."],["archive","Archive matter","Preserves the closed matter and its history."]]:[["restore","Restore matter","Returns the archived matter to Closed, not Active."]];
   const forms=await Promise.all(actions.map(async ([action,label,note])=>'<form class="client-edit" method="post" action="'+BASE+'/'+action+'">'+hidden("csrf",await matterFormToken(raw,action,m.id,m.revision))+hidden("id",m.id)+hidden("revision",m.revision)+'<p class="module-note">'+note+'</p><button class="'+(action==="close"||action==="archive"?"danger-action":"primary-action")+'" type="submit">'+label+'</button></form>'));
@@ -80,7 +89,7 @@ export async function ownerMatterView(db,p,url,raw){
     const linked=clients.length?table(["Client code","Client name","Type","Status"],clients.map(c=>['<a href="'+escape(href("/office/clients/detail",{id:c.id}))+'">'+escape(c.client_code)+'</a>',escape(c.display_name),escape(c.client_type),escape(statuses[c.status])])):'<p class="empty">No linked clients recorded.</p>';
     const editable=m.status==="active";
     const edit=editable?'<section class="panel"><h2>Edit matter</h2><p class="module-note">Editing preserves the matter code and existing client associations.</p>'+await matterForm(raw,"edit",m)+'</section>':"";
-    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+edit+await lifecycleForms(raw,m)};
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+edit+await addClientsForm(db,raw,m,total)+await lifecycleForms(raw,m)};
   }
   const status=url.searchParams.get("status")??"active",requested=pageValue(url,"page");
   if(url.pathname!==BASE||!allowedParams(url,["status","page"])||!Object.hasOwn(statuses,status)||requested===null)return invalid();
