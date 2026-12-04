@@ -1,6 +1,6 @@
 # P03B — Client registration and management (implementation plan)
 
-Status: P03B read-only increment implemented on feature branch; validation pending. Mutation increment not implemented or accepted.
+Status: P03B.1 read-only integration tests passed (28/28 on f1c8f0d). P03B.2 mutation engine and additive migration implemented but not yet exposed through HTTP routes or forms; tests and staging acceptance pending.
 Baseline: P03A merge b055cfc, independent Chambers of AK account. Do not deploy
 to production or use real client information.
 
@@ -9,6 +9,13 @@ to production or use real client information.
 - Associate scope unchanged; accounts/client roles denied; no POST mutation route or schema change. All new HTML is escaped, SQL values bound, no-store and fixed hash-only stylesheet retained. Same-origin GET form allowed only in owner directory.
 - Search uses SQLite ASCII case folding and literal matching for non-ASCII text. Offset pagination is not a snapshot under concurrent changes. GET search terms can appear in browser history and provider request logs: synthetic use only; review privacy and move confidential search to a body-based flow before real client onboarding. Never put real names in staging search, logs or test fixtures.
 - Added synthetic integration tests for search, pagination, invalid inputs, role isolation, expired sessions and rejected writes. Execute before any staging rollout; not yet passed at time of implementation.
+
+## P03B.2 mutation engine
+- Migration 0004 adds a revision marker without rewriting IDs or existing client codes. Not applied remotely.
+- New records receive random UUIDs and stable AK-prefixed codes derived from a 48-bit random prefix; database uniqueness prevents collisions, which require a fresh form. This is an initial numbering convention, not a sequential numbering system.
+- Session-bound HMAC form tokens are action/resource/revision-bound and expire in 15 minutes. Successful operations consume the operation ID through an atomic audit event; rejected operations can be retried with a still-valid token. Optimistic concurrency uses an opaque revision; edit is permitted only for active clients.
+- Mutation SQL rechecks live owner session and Access identity mapping, enforces dependency guards on archive and batches the update and audit event. No route calls this module yet. Connect explicit POST routes and forms only after tests pass; separately validate the actual D1 batch behavior and live synthetic browser flows.
+- Dedicated portal CI runs npm ci, npm test, audit and public deployment boundary checks; the first run passed 28/28 tests with zero vulnerabilities. New mutation-engine test execution is pending.
 
 ## Initial scope
 - Extend the existing Clients directory with owner-only create, detail, edit,
