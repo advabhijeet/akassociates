@@ -769,5 +769,12 @@ test("Paginated picker preserves selection across POST searches and creates only
     assert.equal((await pick([...base,["q",""],["selected","pick-0"],["choose","pick-0"]])).status,400);
     assert.equal((await pick([...base,["q",""]],{Origin:"null"})).status,403);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
+    // The private picker and search endpoints must never expand associate scope.
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const associate=await f.login("office","staff"),associateHeaders={...headers,Cookie:associate.cookie};
+    for(const route of ["/office/clients/search","/office/matters/search","/office/matters/pick-clients"]){
+      assert.equal((await f.req(route,{method:"POST",headers:associateHeaders,body:"q=secret&status=all"})).status,403);
+    }
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
   }finally{f.sql.close();}
 });
