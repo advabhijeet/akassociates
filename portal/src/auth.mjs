@@ -4,6 +4,7 @@ import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs"
 import {mutateClient} from "./client-mutations.mjs";
 import {detailHref} from "./client-directory.mjs";
 import {mutateMatter} from "./matter-mutations.mjs";
+import {privateFields} from "./private-read.mjs";
 import {matterDetailHref} from "./matter-directory.mjs";
 import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
 
@@ -235,7 +236,8 @@ export function createAuthHandler(deps = {}) {
         if (!cfg.staffEnabled) return unavailable();
         const action=path.match(/^\/office\/clients\/(create|edit|archive|restore)$/)?.[1];
         const matterAction=path.match(/^\/office\/matters\/(create|edit|add-clients|close|reopen|archive|restore)$/)?.[1];
-        const allowed=action||matterAction?"POST":"GET";
+        const privateRead=path.match(/^\/office\/(clients|matters)\/search$/)?.[1];
+        const allowed=action||matterAction||privateRead?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -244,6 +246,14 @@ export function createAuthHandler(deps = {}) {
         const p=await currentSession(request,db);
         if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
+        if(privateRead){
+          if(p.role!=="owner")return denied();
+          const parsed=await privateFields(request,cfg.origin);
+          if(parsed.status===403)return denied();
+          if(parsed.status!==200)return clientFormError(headers,400,privateRead==="matters"?"matter":"client");
+          const base="/office/"+privateRead;
+          return await officePage(db,p,base,headers,new URL(base,cfg.origin),readCookie(request,SESSION),parsed.fields);
+        }
         if (action) {
           if(p.role!=="owner")return denied();
           const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
