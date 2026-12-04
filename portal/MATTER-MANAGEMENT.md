@@ -1,6 +1,6 @@
 # P03C — Case and matter management
 
-Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 create/edit backend implemented, validation pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
+Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 backend passed 39/39 and local D1 at a2033b2; authenticated create/edit forms implemented, new CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
 No production deployment, real client records, or new provider identities.
 
 ## P03B baseline
@@ -47,8 +47,27 @@ No extra deployment was performed by the merge.
   if supplied must be 16 ASCII alphanumeric characters, uppercased.
 - Backend tests and local D1 runtime extension cover multi-client registration,
   replay, concurrent edit, link/audit rollback, archived client rejection
-  and existing P03B archival guard. No matter mutation routes or forms yet.
-  Actual runtime acceptance and CI execution pending when recorded.
+  and existing P03B archival guard. All passed at a2033b2, including actual
+  local D1 transaction smoke and all three CI workflows.
+
+## P03C.2 authenticated form integration
+
+- Owner GET /office/matters/new offers a native form with required title,
+  optional case metadata, and one to ten active-client checkboxes. Existing
+  active matter details offer metadata edit. Closed/archived details remain
+  read-only. Explicit POST create/edit routes require matching staff Access,
+  active portal session, owner role, exact Origin and matter-domain token.
+- Initial client picker renders up to 200 active clients. If none exist, it
+  directs the owner to Clients; if more than 200 exist, it explicitly blocks
+  registration rather than silently omit choices. A private scalable picker
+  is required before production; no confidential search in URL.
+- Successful POST redirects to details. Invalid/conflicting submissions
+  return generic no-store errors; no input or token logging. Forms use
+  same-origin referrer policy and CSP form-action self only where necessary.
+- Added two authenticated integration tests, covering multi-client creation,
+  metadata edits, preserved links/code, replay, denied roles, missing
+  sessions, archived client rejection, escaped rendering and picker limits.
+  Latest CI pending at recording. No remote schema or Worker change.
 
 ## Scope and sequence
 
