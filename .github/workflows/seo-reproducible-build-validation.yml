@@ -26,6 +26,7 @@ jobs:
       - run: node scripts/test-emailjs.mjs
       - name: Confirm no production HTML changes against verified baseline
         run: |
+          git fetch --no-tags origin 925e85b50e20ecbd9b9e046a5919f91f9b80fef3
           git worktree add --detach /tmp/ak-baseline 925e85b50e20ecbd9b9e046a5919f91f9b80fef3
           (cd /tmp/ak-baseline/astro-site && npm ci --no-audit --no-fund && npm run build:production)
           node --input-type=module - <<'NODE'
@@ -105,11 +106,11 @@ jobs:
       - name: Confirm LF policy under Windows CRLF defaults
         shell: pwsh
         run: |
-          git -c core.autocrlf=true checkout-index --force -- ../robots.txt ../updates/msme-45-days-payment-rule.html
+          git -C .. -c core.autocrlf=true checkout-index --force --all
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $eol = git ls-files --eol ../robots.txt ../updates/msme-45-days-payment-rule.html
           $eol
-          if (@($eol | Where-Object { $_ -notmatch 'w/lf' }).Count -ne 0) { throw 'Expected LF website inputs' }
+          if (@($eol).Count -ne 2 -or @($eol | Where-Object { $_ -notmatch 'w/lf' }).Count -ne 0) { throw 'Expected LF website inputs' }
       - run: npm ci --no-audit --no-fund
       - run: npm run build:production
       - uses: actions/download-artifact@v4
