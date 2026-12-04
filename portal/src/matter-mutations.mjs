@@ -1,7 +1,8 @@
 // P03C: owner-only matter mutation engine.
 // Separate token namespace from client mutations; no GET writes.
 const TRANSITIONS=Object.freeze({close:["active","closed"],reopen:["closed","active"],archive:["closed","archived"],restore:["archived","closed"]});
-const ACTIONS=new Set(["create","edit",...Object.keys(TRANSITIONS)]);
+const ACTIONS=new Set(["create","edit","add-clients",...Object.keys(TRANSITIONS)]);
+export const MATTER_CLIENT_LIMIT=10;
 const encoder=new TextEncoder();
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const validSession=raw=>typeof raw==="string"&&/^[A-Za-z0-9_-]{43}$/.test(raw);
@@ -68,7 +69,8 @@ export async function mutateMatter(db,p,access,raw,request,origin,action){
   if(!fields)return outcome(400);
   const editsMetadata=action==="create"||action==="edit";
   const single=["csrf",...(editsMetadata?names:[]),...(action!=="create"?["id","revision"]:[])];
-  const allowed=new Set([...single,...(action==="create"?["client_id"]:[])]);
+  const linksClients=action==="create"||action==="add-clients";
+  const allowed=new Set([...single,...(linksClients?["client_id"]:[])]);
   if([...fields.keys()].some(k=>!allowed.has(k))||!single.every(k=>fields.getAll(k).length===1))return outcome(400);
   const id=action==="create"?"":fields.get("id"),revision=action==="create"?"":fields.get("revision");
   if(!targetOK(action,id,revision))return outcome(400);
@@ -77,7 +79,7 @@ export async function mutateMatter(db,p,access,raw,request,origin,action){
   const values=editsMetadata?metadata(fields):[];
   if(!values)return outcome(400);
   const clients=fields.getAll("client_id");
-  if(action==="create"&&(clients.length<1||clients.length>10||!clients.every(validId)||new Set(clients).size!==clients.length))return outcome(400);
+  if(linksClients&&(clients.length<1||clients.length>MATTER_CLIENT_LIMIT||!clients.every(validId)||new Set(clients).size!==clients.length))return outcome(400);
   const resource=action==="create"?nonce:id;
   const sessionHash=b64(await crypto.subtle.digest("SHA-256",encoder.encode(raw)));
   const guard="EXISTS (SELECT 1 FROM portal_sessions s JOIN users u ON u.id=s.user_id JOIN staff_access_identities a ON a.user_id=u.id WHERE s.token_hash=? AND s.expires_at>unixepoch() AND u.id=? AND u.status='active' AND u.role='owner' AND s.role=u.role AND s.email=? AND lower(trim(u.email))=s.email AND a.issuer=? AND a.subject=?) AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)";
@@ -94,6 +96,13 @@ export async function mutateMatter(db,p,access,raw,request,origin,action){
       // Do not silently ignore failed link inserts. Failure rolls back batch.
       writes.push(stmt(db,"INSERT INTO matter_clients(matter_id,client_id) SELECT ?,? WHERE EXISTS (SELECT 1 FROM matters WHERE id=? AND revision=?) AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[resource,client,resource,nonce,nonce]));
     }
+  }else if(action==="add-clients"){
+    const placeholders=clients.map(()=>"?").join(",");
+    const eligible=" AND (SELECT COUNT(*) FROM clients c WHERE c.status='active' AND c.id IN ("+placeholders+") AND NOT EXISTS (SELECT 1 FROM matter_clients mc WHERE mc.matter_id=matters.id AND mc.client_id=c.id))=? AND (SELECT COUNT(*) FROM matter_clients mc WHERE mc.matter_id=matters.id)+?<=?";
+    writes.push(stmt(db,"UPDATE matters SET revision=? WHERE id=? AND revision=? AND status='active' AND "+guard+eligible,[nonce,resource,revision,...guards,...clients,clients.length,clients.length,MATTER_CLIENT_LIMIT]));
+    for(const client of clients){
+      writes.push(stmt(db,"INSERT INTO matter_clients(matter_id,client_id) SELECT ?,? WHERE EXISTS (SELECT 1 FROM matters WHERE id=? AND revision=?) AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[resource,client,resource,nonce,nonce]));
+    }
   }else if(action==="edit"){
     // Metadata-only edit: associations cannot be removed or replaced by a form.
     writes.push(stmt(db,"UPDATE matters SET "+names.map(n=>n+"=?").join(",")+",revision=? WHERE id=? AND revision=? AND status='active' AND "+guard,[...values,nonce,resource,revision,...guards]));
@@ -107,8 +116,8 @@ export async function mutateMatter(db,p,access,raw,request,origin,action){
   // A partial link set must fail *inside* the transaction, not after commit.
   // The audit primary key is NOT NULL; the CASE deliberately aborts if a
   // successful create has fewer/more links than requested.
-  const auditId=action==="create"?"CASE WHEN (SELECT COUNT(*) FROM matter_clients WHERE matter_id=?)=? THEN ? ELSE NULL END":"?";
-  const auditArgs=action==="create"?[resource,clients.length,nonce]:[nonce];
+  const auditId=action==="create"?"CASE WHEN (SELECT COUNT(*) FROM matter_clients WHERE matter_id=?)=? THEN ? ELSE NULL END":action==="add-clients"?"CASE WHEN (SELECT COUNT(*) FROM matter_clients WHERE matter_id=? AND client_id IN ("+clients.map(()=>"?").join(",")+"))=? THEN ? ELSE NULL END":"?";
+  const auditArgs=action==="create"?[resource,clients.length,nonce]:action==="add-clients"?[resource,...clients,clients.length,nonce]:[nonce];
   writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT "+auditId+",?,?,'matter',? FROM matters WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[...auditArgs,p.userId,"matter."+action,resource,resource,nonce,nonce]));
   const results=await db.batch(writes);
   const changes=results?.map(r=>r?.meta?.changes);
