@@ -1,6 +1,6 @@
 # P03C — Case and matter management
 
-Status: P03C.1 read-only owner matter directory implemented; CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
+Status: P03C.1 passed 36/36 tests on 1893506; P03C.2 create/edit backend implemented, validation pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
 No production deployment, real client records, or new provider identities.
 
 ## P03B baseline
@@ -30,7 +30,25 @@ No extra deployment was performed by the merge.
 - Added three integration tests covering status filters, bounded pagination,
   metadata/HTML escaping, linked-client history, invalid/duplicate parameters,
   owner-only authorization, missing/expired sessions, mismatched Access and
-  forbidden POST requests. Execution pending when recorded.
+  forbidden POST requests. All three passed in CI on 1893506.
+
+## P03C.2 backend implementation
+
+- Migration 0005 adds the opaque matter revision column. No remote migration.
+- Matter creation requires 1–10 distinct existing active client IDs, with
+  transactional eligibility check; all requested associations and one audit
+  event are inserted in the same D1 batch. Failed or incomplete link writes
+  abort the transaction. Code generation uses a UUID-derived MAT- prefix.
+- Active matter metadata edits preserve codes and all associations, reject
+  stale revisions, and record one audit event. No association changes on
+  edit yet; add-only changes require a separate reviewed operation.
+- Separate matter-domain CSRF tokens, exact Origin, current session/Access
+  recheck, bounded 32 KiB body, required title and optional metadata; CNR
+  if supplied must be 16 ASCII alphanumeric characters, uppercased.
+- Backend tests and local D1 runtime extension cover multi-client registration,
+  replay, concurrent edit, link/audit rollback, archived client rejection
+  and existing P03B archival guard. No matter mutation routes or forms yet.
+  Actual runtime acceptance and CI execution pending when recorded.
 
 ## Scope and sequence
 
