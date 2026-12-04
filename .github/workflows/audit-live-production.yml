@@ -75,6 +75,34 @@ jobs:
           for(const row of report)console.log(JSON.stringify(row));
           writeFileSync('live-consistency-diagnostic.json',JSON.stringify(report,null,2));
           NODE
+      - name: Diagnose cross-platform build and Accept response differences (GET only)
+        run: |
+          node --input-type=module - <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='release-source/astro-site/dist-production';
+          const manifest=JSON.parse(readFileSync('live-release-manifest.json','utf8'));
+          const hash=s=>createHash('sha256').update(s).digest('hex');
+          const lf=s=>s.replace(/\r\n/g,'\n');
+          const describe=s=>({bytes:Buffer.byteLength(s),hash:hash(s),lfHash:hash(lf(s)),crlf:(s.match(/\r\n/g)||[]).length});
+          const diff=(a,b)=>{let i=0;while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;return i===a.length&&i===b.length?null:{offset:i,a:a.slice(Math.max(0,i-65),i+180),b:b.slice(Math.max(0,i-65),i+180)};};
+          const result=[];
+          for(const path of ['/','/about.html','/legal-updates.html','/updates/section-33-arbitral-award-correction.html','/updates/msme-45-days-payment-rule.html','/robots.txt']){
+            const url='https://chambersofak.in'+path;
+            const expected=readFileSync(root+(path==='/'?'/index.html':path),'utf8');
+            const responses={};
+            for(const accept of ['*/*','text/html']){
+              try{
+                const res=await fetch(url,{headers:{'User-Agent':'Chambers-of-AK-post-launch-audit/1.0',Accept:accept,'Cache-Control':'no-cache'},redirect:'manual',signal:AbortSignal.timeout(20000)});
+                const body=await res.text();responses[accept]={body,info:{status:res.status,cache:res.headers.get('cf-cache-status'),type:res.headers.get('content-type'),ray:res.headers.get('cf-ray'),...describe(body),matchesLiveManifest:hash(body)===manifest.urls[url],normalizedMatchesBuild:lf(body)===lf(expected),firstDifference:diff(lf(expected),lf(body))}};
+              }catch(e){responses[accept]={info:{error:String(e)}};}
+            }
+            const a=responses['*/*'],b=responses['text/html'];
+            const row={url,expected:describe(expected),liveManifestHash:manifest.urls[url],default:a.info,explicitHtml:b.info,acceptDifference:a.body!==undefined&&b.body!==undefined?diff(a.body,b.body):null};
+            result.push(row);console.log(JSON.stringify(row));
+          }
+          writeFileSync('live-build-reproducibility.json',JSON.stringify(result,null,2));
+          NODE
       - name: Audit live production (GET only)
         run: node astro-site/scripts/audit-live-production.mjs
       - uses: actions/upload-artifact@v4
@@ -83,5 +111,6 @@ jobs:
           name: live-production-audit
           path: |
             live-audit-report.json
+            live-build-reproducibility.json
             live-consistency-diagnostic.json
             live-release-manifest.json
