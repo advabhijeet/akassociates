@@ -1,0 +1,90 @@
+# P03C — Case and matter management
+
+Status: proposed, synthetic-data staging only. Base: P03B merge 3d23eba.
+No production deployment, real client records, or new provider identities.
+
+## P03B baseline
+
+PR #116 merged after successful 33-test CI, local D1 transaction smoke,
+verified backup, additive migration 0004 and remote reconciliation. Staging
+Worker version 0c4caec1-000b-4b3b-9ae7-13e63c9e52e7 serves the validated
+application. Live owner registration, search, edit, archive, restore, audit
+attribution (six events) and Auth0 logout passed. Archived directory filter
+passed automated coverage; live demonstration deferred. Full Access logout,
+live non-owner identity tests, MFA and production privacy gates remain open.
+No extra deployment was performed by the merge.
+
+## Scope and sequence
+
+1. P03C.1: owner directory and details, active/closed/archived/all filters,
+   bounded pagination, matter code, title, case number, CNR, forum,
+   jurisdiction, category, current stage and linked client summary.
+   Associate scope stays active assigned matters only. Accounts/client roles
+   denied. Avoid confidential search terms in URLs; design body-based search
+   before any real data (also revisit P03B GET search).
+2. P03C.2: create and edit matter; server assigns stable opaque ID and unique
+   MAT-prefixed code. Require at least one existing active client at creation.
+   Allow multiple client associations. Keep case number and CNR optional
+   (pre-litigation, advisory, arbitration and unregistered matters). CNR when
+   supplied is normalized uppercase ASCII, 16 alphanumeric characters; no
+   claim of eCourts verification. Case numbers are text, not globally unique.
+   Optional case metadata is bounded text, escaped on output. No hard delete.
+3. P03C.3: close, reopen and archive with explicit allowed transitions.
+   Initially active -> closed -> archived; closed -> active; archived ->
+   closed. Preserve linked clients, hearing history, assignments and codes.
+   Reopen requires all linked clients active. Do not silently detach clients
+   or change case stage on closure. Archived matters read-only until restored.
+4. P03C.4: actual D1 runtime, authenticated HTTP forms and live synthetic
+   staging acceptance. Separate P03D staff assignments, hearings and
+   publication; P04 billing/financial records unchanged.
+
+## Data and authorization
+
+Existing tables: matters, matter_clients, matter_assignments, hearings,
+clients, audit_events. Reuse relationships and existing status values. Add
+only an opaque revision column in a reviewed additive migration if needed;
+preserve existing matter codes and rows. No unique case-number assumption
+across courts; consider duplicate CNR warning, do not impose uniqueness
+without reviewing connected proceedings. Initial numbering convention is a
+proposal, not final client-facing numbering.
+
+Owner only for writes and firm-wide read. Associates retain existing read-only
+active assigned scope; details (if introduced) independently enforce that
+scope in SQL. Accounts and client-facing API cannot read internal matter
+metadata. Link changes must not automatically create client memberships or
+publish information; future publication is explicit. No invitations,
+documents, billing or assignment management in this milestone.
+
+## Transaction and security design
+
+- Verify portal session plus immutable Access mapping on each request.
+  Explicit method/path allowlist. Owner-only mutation, exact Origin,
+  15-minute session/action/object/revision-bound CSRF. Separate token domain
+  for matters. Recheck current session, role and Access identity in writes.
+- Validate body size, fields, enum transitions, duplicate client IDs and
+  selected client count (initial limit 10 per matter; review if needed).
+  Bind every input. No query-parameter mutation, hard delete, raw error,
+  real data, secrets, inline scripts or external assets.
+- Atomically create matter and associations and audit event. An operation
+  must either persist all expected links and exactly one audit event or
+  roll back entirely. Enforce active client dependency checks transactionally
+  so client archival cannot race matter creation/reopening.
+- Review link removal separately: do not detach a historical or published
+  association by default; initial increment may add clients only. Preserve
+  audit history. Optimistic revisions reject stale forms; unique operation
+  audit ID prevents replay. Test failed link insertion and forced audit
+  failure rollback in actual local D1, not just SQLite adapter.
+- Preserve existing P03B behavior, strict no-store, hash-only CSS and
+  same-origin native form policy. Keep deployment target independent account
+  and source auth/Drive flags unchanged.
+
+## Acceptance
+
+Test multi-client registration, optional identifiers, validation, duplicate
+submissions, stale revisions, conflicting client archival/reopen, invalid
+status transitions, audit actor/resource attribution, rollback, escaped UI,
+scope isolation and unchanged client management. Run dedicated portal CI,
+npm audit, public deployment boundary, Wrangler dry run, actual local D1
+tests, backup and reviewed migration, then synthetic live browser tests.
+Do not merge merely on generic site CI. No actual data before production
+security, search privacy, backup/restore and role acceptance are complete.
