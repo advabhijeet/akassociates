@@ -99,11 +99,11 @@ function content(p,path,data){
   const empty=path==="/office/clients"?"No active clients in your scope.":path==="/office/matters"?"No active matters in your scope.":"No hearings in the next seven days.";
   return '<section class="panel"><div class="panel-head"><h2>'+pages.get(path)+'</h2><span class="muted">'+formatNumber(data.total)+' records</span></div>'+table(data.records,columns,empty)+'<p class="module-note">Showing '+formatNumber(data.records.length)+' of '+formatNumber(data.total)+' records. '+(data.total>LIMIT?"This release shows only the first 25; search and pagination are planned. ":"")+'Read-only directory.</p></section>';
 }
-export async function officePage(db,p,path,headers,url=new URL(path,"https://portal-staging.chambersofak.in"),raw=null){
+export async function officePage(db,p,path,headers,url=new URL(path,"https://portal-staging.chambersofak.in"),raw=null,privateQuery=null){
   if(!canViewOfficePage(p,path))throw Error("Office page unavailable");
   const ownerDirectory=p.role==="owner"&&(path==="/office/clients"||path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW);
   const ownerMatters=p.role==="owner"&&(path==="/office/matters"||path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW);
-  const view=ownerDirectory?await ownerClientView(db,p,url,raw):ownerMatters?await ownerMatterView(db,p,url,raw):null;
+  const view=ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):null;
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearings scheduled within seven calendar days, including today (IST)." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
