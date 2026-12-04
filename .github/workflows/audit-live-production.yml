@@ -105,12 +105,90 @@ jobs:
           NODE
       - name: Audit live production (GET only)
         run: node astro-site/scripts/audit-live-production.mjs
+      - name: SEO-006 canonical redirect matrix (GET only)
+        run: |
+          node --input-type=module - <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const origin='https://chambersofak.in';
+          const manifest=JSON.parse(readFileSync('live-release-manifest.json','utf8'));
+          const urls=Object.keys(manifest.urls);
+          const aliases={
+            '/services/cheque-bounce-lawyer-bihar.html':'/services/cheque-bounce-lawyer-patna.html',
+            '/services/civil-litigation-lawyer-bihar.html':'/services/civil-litigation-lawyer-patna.html',
+            '/services/msme-recovery-lawyer-delhi.html':'/services/msme-recovery-lawyer-delhi-ncr.html',
+            '/services/property-dispute-lawyer-bihar.html':'/services/property-dispute-lawyer-patna.html'
+          };
+          const tests=[];
+          const add=(group,start,target,maxHops)=>tests.push({group,start,target,maxHops});
+          for(const url of urls){
+            const p=new URL(url).pathname;
+            add('http',url.replace('https:','http:'),url,2);
+            add('www',url.replace(origin,'https://www.chambersofak.in'),url,1);
+            add('http-www',url.replace(origin,'http://www.chambersofak.in'),url,2);
+            if(p.endsWith('.html')){
+              add('extensionless',origin+p.slice(0,-5),url,1);
+              add('trailing-slash',origin+p.slice(0,-5)+'/',url,1);
+            }
+          }
+          for(const [p,t] of Object.entries(aliases)){
+            add('retired',origin+p,origin+t,1);
+            add('retired-extensionless',origin+p.slice(0,-5),origin+t,1);
+            add('retired-query',origin+p+'?utm_source=seo-audit',origin+t+'?utm_source=seo-audit',1);
+          }
+          add('index',origin+'/index.html',origin+'/',1);
+          add('index-query',origin+'/index.html?utm_source=seo-audit',origin+'/?utm_source=seo-audit',1);
+          add('archive-legacy-query',origin+'/legal-updates.html?tag=MSME',origin+'/legal-updates.html?tag=MSME',0);
+          add('extensionless-query',origin+'/practice?utm_source=seo-audit',origin+'/practice.html?utm_source=seo-audit',1);
+          const results=[];
+          async function run(test){
+            let current=test.start;
+            const chain=[],seen=new Set();
+            try{
+              for(let i=0;i<6;i++){
+                if(seen.has(current))throw Error('Redirect loop');
+                seen.add(current);
+                const res=await fetch(current,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{Accept:'text/html','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+                const loc=res.headers.get('location');
+                chain.push({url:current,status:res.status,location:loc});
+                if([301,302,303,307,308].includes(res.status)){
+                  if(!loc)throw Error('Missing Location');
+                  if(res.body)await res.body.cancel();
+                  const next=new URL(loc,current);
+                  if(!['http:','https:'].includes(next.protocol)||!['chambersofak.in','www.chambersofak.in'].includes(next.hostname))throw Error('Unexpected redirect host or protocol');
+                  current=next.href;continue;
+                }
+                const body=await res.text();
+                const canonical=new URL(current);canonical.search='';canonical.hash='';
+                const expectedHash=manifest.urls[canonical.href];
+                const hash=createHash('sha256').update(body).digest('hex');
+                const hops=chain.length-1;
+                const issues=[];
+                if(res.status!==200)issues.push('Final status '+res.status);
+                if(current!==test.target)issues.push('Unexpected destination');
+                if(hops>test.maxHops)issues.push('Excess redirect hops');
+                if(chain.slice(0,-1).some(h=>![301,308].includes(h.status)))issues.push('Non-permanent redirect');
+                if(!expectedHash||hash!==expectedHash)issues.push('Final HTML differs from live canonical manifest');
+                if(/noindex|nofollow/i.test(res.headers.get('x-robots-tag')||''))issues.push('Final noindex/nofollow');
+                results.push({...test,chain,issues,pass:issues.length===0});return;
+              }
+              throw Error('Redirect limit exceeded');
+            }catch(e){results.push({...test,chain,issues:[String(e.message||e)],pass:false});}
+          }
+          for(let i=0;i<tests.length;i+=6)await Promise.all(tests.slice(i,i+6).map(run));
+          const groups={};for(const r of results){const g=groups[r.group]??={passed:0,failed:0};g[r.pass?'passed':'failed']++;}
+          const failures=results.filter(r=>!r.pass);
+          const report={release:manifest.release,total:results.length,passed:results.length-failures.length,groups,failures,results};
+          writeFileSync('seo-006-redirect-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify({release:report.release,total:report.total,passed:report.passed,groups,failures:failures.slice(0,20)},null,2));
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: live-production-audit
           path: |
             live-audit-report.json
+            seo-006-redirect-audit.json
             live-build-reproducibility.json
             live-consistency-diagnostic.json
             live-release-manifest.json
