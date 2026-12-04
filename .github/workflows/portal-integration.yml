@@ -26,6 +26,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm audit --audit-level=high
+      - name: Actual local D1 transaction smoke test
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ak-d1-tools" --no-save --package-lock=false wrangler@4.171.0
+          node tests/local-d1-smoke.mjs "$RUNNER_TEMP/ak-d1-tools"
       - name: Public deployment boundary
         working-directory: .
         run: node tools/validate-deployment-boundary.js
