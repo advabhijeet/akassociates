@@ -549,7 +549,8 @@ test("P03C owner matter directory filters statuses, paginates and escapes metada
       assert.equal((await get(path)).status,400,path);
     }
     const detail=await get("/office/matters/detail?id=closed");assert.equal(detail.status,200);
-    assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);
+    assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
+    assert.equal(detail.headers.get("referrer-policy"),"same-origin");
     const d=await detail.text();assert.match(d,/MAT-CLOSED/);assert.match(d,/BRPT010000012026/);assert.match(d,/Forum &amp; court/);assert.match(d,/Bihar/);assert.match(d,/Commercial/);assert.match(d,/Evidence/);assert.match(d,/Associated clients/);assert.match(d,/Other client/);assert.match(d,/href="\/office\/clients\/detail\?id=c1"/);assert.doesNotMatch(d,/<script|PRIVATE INTERNAL NOTE/);
     assert.equal((await get("/office/matters/detail?id=missing")).status,404);
     assert.match(await (await get("/office/matters/detail?id=archived")).text(),/No linked clients recorded/);
@@ -642,7 +643,7 @@ test("P03C authenticated matter create and edit forms persist metadata and multi
     assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.create","matter.edit"]);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM client_memberships").get().n,1);
     f.sql.prepare("UPDATE matters SET status='closed' WHERE id=?").run(id);
-    const closed=await get(path);assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'none'/);assert.doesNotMatch(await closed.text(),/action="\/office\/matters\/edit"/);
+    const closed=await get(path);assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'self'/);const closedBody=await closed.text();assert.doesNotMatch(closedBody,/action="\/office\/matters\/(edit|add-clients|close)"/);matterFields(closedBody,"reopen");matterFields(closedBody,"archive");
   }finally{f.sql.close();}
 });
 test("P03C matter registration denies other roles and safely handles empty or large client pickers",async()=>{
@@ -651,7 +652,7 @@ test("P03C matter registration denies other roles and safely handles empty or la
       if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
       const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
       assert.equal((await f.req("/office/matters/new",opts)).status,403);
-      for(const action of ["create","edit"])assert.equal((await f.req("/office/matters/"+action,{method:"POST",body:"csrf=bad",headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,403);
+      for(const action of ["create","edit","add-clients","close","reopen","archive","restore"])assert.equal((await f.req("/office/matters/"+action,{method:"POST",body:"csrf=bad",headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,403);
       assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matters").get().n,0);
     }finally{f.sql.close();}
   }
@@ -666,5 +667,50 @@ test("P03C matter registration denies other roles and safely handles empty or la
     const html=await large.text();assert.match(html,/supports up to 200 active records/);assert.doesNotMatch(html,/name="csrf"|name="client_id"/);
     assert.equal((await f.req("/office/matters/new",{headers:{"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
     assert.equal((await f.req("/office/matters/create",{method:"POST",body:"csrf=bad",headers:{"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,401);
+  }finally{f.sql.close();}
+});
+
+test("P03C owner lifecycle and additional-client forms enforce state, history and fresh tokens",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('c3','OLD','Archived option','other','archived')");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const path="/office/matters/detail?id=m1",get=async()=>{const r=await f.req(path,opts);assert.equal(r.status,200);return r.text();};
+    const post=(action,fields,clients=[],extra={})=>{
+      const body=new URLSearchParams(fields);for(const id of clients)body.append("client_id",id);
+      return f.req("/office/matters/"+action,{method:"POST",body,headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded",...extra}});
+    };
+    const initial=await get(),add=matterFields(initial,"add-clients"),oldClose=matterFields(initial,"close");
+    const addBody=initial.split('action="/office/matters/add-clients">')[1].split("</form>")[0];
+    assert.match(addBody,/name="client_id" value="c2"/);assert.doesNotMatch(addBody,/name="client_id" value="c1"|Archived option/);
+    assert.equal((await post("add-clients",add,["c1"])).status,409);
+    assert.equal((await post("add-clients",add,["c3"])).status,409);
+    assert.equal((await post("add-clients",add,["c2"])).status,303);
+    assert.equal((await post("add-clients",add,["c2"])).status,409);
+    assert.equal((await post("close",oldClose)).status,409);
+    const close=matterFields(await get(),"close");
+    assert.equal((await post("close",close,[],{Origin:"null"})).status,403);
+    assert.equal((await post("close",close)).status,303);
+    const closed=await get();assert.doesNotMatch(closed,/action="\/office\/matters\/(edit|add-clients|close)"/);
+    const reopen=matterFields(closed,"reopen"),archive=matterFields(closed,"archive");
+    assert.equal((await post("archive",archive)).status,303);
+    assert.equal((await post("reopen",reopen)).status,409);
+    const archived=await get();assert.doesNotMatch(archived,/action="\/office\/matters\/(edit|add-clients|close|reopen|archive)"/);
+    assert.equal((await post("restore",matterFields(archived,"restore"))).status,303);
+    assert.equal(f.sql.prepare("SELECT status FROM matters WHERE id='m1'").get().status,"closed");
+    const fresh=matterFields(await get(),"reopen");
+    f.sql.exec("UPDATE clients SET status='archived' WHERE id='c2'");
+    assert.equal((await post("reopen",fresh)).status,409);
+    f.sql.exec("UPDATE clients SET status='active' WHERE id='c2'");
+    assert.equal((await post("reopen",fresh)).status,303);
+    assert.equal((await post("reopen",fresh)).status,409);
+    assert.equal(f.sql.prepare("SELECT status FROM matters WHERE id='m1'").get().status,"active");
+    assert.equal(f.sql.prepare("SELECT matter_code FROM matters WHERE id='m1'").get().matter_code,"MAT-1");
+    assert.deepEqual(f.sql.prepare("SELECT client_id FROM matter_clients WHERE matter_id='m1' ORDER BY client_id").all().map(r=>r.client_id),["c1","c2"]);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE matter_id='m1'").get().n,1);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings WHERE matter_id='m1'").get().n,1);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.add-clients","matter.close","matter.archive","matter.restore","matter.reopen"]);
+    for(const action of ["add-clients","close","reopen","archive","restore"])assert.equal((await f.req("/office/matters/"+action,opts)).status,405);
+    assert.equal((await f.req("/office/matters/remove-client",{...opts,method:"POST"})).status,405);
   }finally{f.sql.close();}
 });
