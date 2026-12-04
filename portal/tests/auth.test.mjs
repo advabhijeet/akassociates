@@ -391,13 +391,14 @@ test("P03B owner client directory searches literal terms, filters status, pagina
     assert.match(await (await f.req("/office/clients?page=999",opts)).text(),/Page 2 of 2/);
     const archived=await (await f.req("/office/clients?status=archived",opts)).text();
     assert.match(archived,/OLD-1/);assert.match(archived,/Archived &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.doesNotMatch(archived,/<script|SEED-0/);
-    assert.match(await (await f.req("/office/clients?status=all&q=old-1",opts)).text(),/OLD-1/);
-    assert.match(await (await f.req("/office/clients?q=synthetic",opts)).text(),/Synthetic/);
-    const literal=await (await f.req("/office/clients?q=%25_",opts)).text();
+    const search=(q,status="active",page="1")=>f.req("/office/clients/search",{method:"POST",body:new URLSearchParams({q,status,page}),headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}});
+    assert.match(await (await search("old-1","all")).text(),/OLD-1/);
+    assert.match(await (await search("synthetic")).text(),/Synthetic/);
+    const literal=await (await search("%_")).text();
     assert.match(literal,/LITERAL/);assert.doesNotMatch(literal,/SEED-0/);
-    const injection=await (await f.req("/office/clients?q="+encodeURIComponent("' OR 1=1 --"),opts)).text();
+    const injection=await (await search("' OR 1=1 --")).text();
     assert.match(injection,/No clients match/);assert.doesNotMatch(injection,/SEED-0/);
-    const reflected=await (await f.req("/office/clients?q="+encodeURIComponent('"><script>'),opts)).text();
+    const reflected=await (await search('"><script>')).text();
     assert.doesNotMatch(reflected,/<script/);
     for(const path of ["/office/clients?status=bad","/office/clients?page=0","/office/clients?page=1&page=2","/office/clients?q=a&q=b","/office/clients?unexpected=x","/office/clients?q="+"a".repeat(101)]){
       assert.equal((await f.req(path,opts)).status,400,path);
@@ -663,8 +664,8 @@ test("P03C matter registration denies other roles and safely handles empty or la
     const empty=await f.req("/office/matters/new",opts);assert.match(empty.headers.get("content-security-policy"),/form-action 'none'/);assert.match(await empty.text(),/Register or restore an active client/);
     const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')");
     for(let i=0;i<201;i++)insert.run("seed-"+i,"SEED-"+i,"Synthetic "+i);
-    const large=await f.req("/office/matters/new",opts);assert.equal(large.status,200);assert.match(large.headers.get("content-security-policy"),/form-action 'none'/);
-    const html=await large.text();assert.match(html,/supports up to 200 active records/);assert.doesNotMatch(html,/name="csrf"|name="client_id"/);
+    const large=await f.req("/office/matters/new",opts);assert.equal(large.status,200);assert.match(large.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await large.text();assert.match(html,/paginated selector/);assert.match(html,/action="\/office\/matters\/pick-clients"/);assert.doesNotMatch(html,/name="csrf"|name="client_id"/);
     assert.equal((await f.req("/office/matters/new",{headers:{"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
     assert.equal((await f.req("/office/matters/create",{method:"POST",body:"csrf=bad",headers:{"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,401);
   }finally{f.sql.close();}
@@ -712,5 +713,58 @@ test("P03C owner lifecycle and additional-client forms enforce state, history an
     assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.add-clients","matter.close","matter.archive","matter.restore","matter.reopen"]);
     for(const action of ["add-clients","close","reopen","archive","restore"])assert.equal((await f.req("/office/matters/"+action,opts)).status,405);
     assert.equal((await f.req("/office/matters/remove-client",{...opts,method:"POST"})).status,405);
+  }finally{f.sql.close();}
+});
+
+test("Owner private search uses POST bodies, literal matching and restricted pagination",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const insert=f.sql.prepare("INSERT INTO matters(id,matter_code,title,case_number,cnr_number,forum,status) VALUES(?,?,?,?,?,?,?)");
+    for(let i=0;i<31;i++)insert.run("search-"+i,"MAT-SEARCH-"+i,"Confidential <sample> "+String(i).padStart(2,"0"),"CASE-"+i,null,"Synthetic forum","active");
+    insert.run("closed-search","MAT-CL","Other","CLOSED-1","BRPT010000012026","Special %_ forum","closed");
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const search=(kind,fields,extra={})=>f.req("/office/"+kind+"/search",{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const first=await search("matters",{q:"Confidential <sample>",status:"all"});
+    assert.equal(first.status,200);assert.equal(first.headers.get("cache-control"),"no-store");assert.equal(first.headers.get("referrer-policy"),"same-origin");
+    assert.equal(first.headers.get("location"),null);
+    const html=await first.text();assert.match(html,/31 records/);assert.match(html,/Page 1 of 2/);assert.match(html,/name="page" value="2"/);assert.match(html,/Confidential &lt;sample&gt;/);assert.doesNotMatch(html,/href="[^"]*q=|MAT-SEARCH-30/);
+    const last=await search("matters",{q:"Confidential <sample>",status:"all",page:"2"});assert.match(await last.text(),/MAT-SEARCH-30/);
+    assert.match(await (await search("matters",{q:"brpt010000012026",status:"closed"})).text(),/MAT-CL/);
+    assert.match(await (await search("matters",{q:"%_",status:"all"})).text(),/MAT-CL/);
+    assert.match(await (await search("matters",{q:"' OR 1=1 --",status:"all"})).text(),/No matters match/);
+    assert.match(await (await search("clients",{q:"Synthetic",status:"all"})).text(),/TEST-001/);
+    for(const kind of ["clients","matters"]){
+      assert.equal((await f.req("/office/"+kind+"?q=secret",{headers})).status,400);
+      assert.equal((await f.req("/office/"+kind+"/search",{headers})).status,405);
+      assert.equal((await search(kind,{q:"secret",status:"all"},{Origin:"https://evil.example"})).status,403);
+      assert.equal((await search(kind,{q:"secret",status:"all"},{"Cf-Access-Jwt-Assertion":"wrong-sub"})).status,403);
+      assert.equal((await search(kind,{q:"a".repeat(101),status:"all"})).status,400);
+      assert.equal((await search(kind,[["q","x"],["q","y"],["status","all"]])).status,400);
+    }
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+test("Paginated picker preserves selection across POST searches and creates only after confirmation",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES(?,?,?,'individual',?)");
+    for(let i=0;i<210;i++)insert.run("pick-"+i,"PICK-"+i,"Picker "+String(i).padStart(3,"0"),"active");
+    insert.run("ineligible","NO-PICK","Picker archived","archived");
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const pick=(fields,extra={})=>f.req("/office/matters/pick-clients",{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const base=[["mode","create"],["id",""]];
+    const page=await pick([...base,["q","Picker"]]);assert.equal(page.status,200);const h=await page.text();assert.match(h,/Page 1 of 9/);assert.match(h,/value="pick-0"/);assert.doesNotMatch(h,/Picker archived|value="pick-25"|href="[^"]*q=/);
+    const next=await pick([...base,["q","Picker"],["choose","pick-0"],["page","2"]]);assert.equal(next.status,200);const n=await next.text();assert.match(n,/name="selected" value="pick-0"/);assert.match(n,/value="pick-25"/);assert.match(n,/Page 2 of 9/);
+    const review=await pick([...base,["q","Picker"],["selected","pick-0"],["choose","pick-25"],["command","continue"]]);assert.equal(review.status,200);
+    const final=await review.text();assert.match(final,/name="client_id" value="pick-0"/);assert.match(final,/name="client_id" value="pick-25"/);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+    const fields={...matterFields(final,"create"),...syntheticMatterFields};const body=new URLSearchParams(fields);body.append("client_id","pick-0");body.append("client_id","pick-25");
+    const created=await f.req("/office/matters/create",{method:"POST",headers,body});assert.equal(created.status,303);
+    const id=new URL(created.headers.get("location")).searchParams.get("id");
+    assert.deepEqual(f.sql.prepare("SELECT client_id FROM matter_clients WHERE matter_id=? ORDER BY client_id").all(id).map(x=>x.client_id),["pick-0","pick-25"]);
+    const add=await pick([["mode","add-clients"],["id",id],["q","Picker"],["choose","pick-1"],["command","continue"]]);assert.equal(add.status,200);assert.match(await add.text(),/name="client_id" value="pick-1"/);
+    assert.equal((await pick([...base,["q",""],["selected","ineligible"]])).status,409);
+    assert.equal((await pick([...base,["q",""],["selected","pick-0"],["choose","pick-0"]])).status,400);
+    assert.equal((await pick([...base,["q",""]],{Origin:"null"})).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
   }finally{f.sql.close();}
 });
