@@ -1,8 +1,14 @@
 # P03B — Client registration and management (implementation plan)
 
-Status: proposed for synthetic-data staging; not implemented or accepted yet.
+Status: P03B read-only increment implemented on feature branch; validation pending. Mutation increment not implemented or accepted.
 Baseline: P03A merge b055cfc, independent Chambers of AK account. Do not deploy
 to production or use real client information.
+
+## Implemented first increment (P03B.1)
+- Owner-only GET directory with name/code literal search, active/archived/all filter, stable sort and 25 records per page, plus owner-only client details.
+- Associate scope unchanged; accounts/client roles denied; no POST mutation route or schema change. All new HTML is escaped, SQL values bound, no-store and fixed hash-only stylesheet retained. Same-origin GET form allowed only in owner directory.
+- Search uses SQLite ASCII case folding and literal matching for non-ASCII text. Offset pagination is not a snapshot under concurrent changes. GET search terms can appear in browser history and provider request logs: synthetic use only; review privacy and move confidential search to a body-based flow before real client onboarding. Never put real names in staging search, logs or test fixtures.
+- Added synthetic integration tests for search, pagination, invalid inputs, role isolation, expired sessions and rejected writes. Execute before any staging rollout; not yet passed at time of implementation.
 
 ## Initial scope
 - Extend the existing Clients directory with owner-only create, detail, edit,
