@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'c6e7c671de0b594998ad14803637709346e304b6'
+      AK_EXPECTED_RELEASE: '925e85b50e20ecbd9b9e046a5919f91f9b80fef3'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
