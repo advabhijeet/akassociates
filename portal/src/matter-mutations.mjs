@@ -1,6 +1,7 @@
-// P03C.2: owner-only matter create/edit engine. Not routed until tested.
+// P03C: owner-only matter mutation engine.
 // Separate token namespace from client mutations; no GET writes.
-const ACTIONS=new Set(["create","edit"]);
+const TRANSITIONS=Object.freeze({close:["active","closed"],reopen:["closed","active"],archive:["closed","archived"],restore:["archived","closed"]});
+const ACTIONS=new Set(["create","edit",...Object.keys(TRANSITIONS)]);
 const encoder=new TextEncoder();
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const validSession=raw=>typeof raw==="string"&&/^[A-Za-z0-9_-]{43}$/.test(raw);
@@ -65,14 +66,15 @@ export async function mutateMatter(db,p,access,raw,request,origin,action){
   if(!ACTIONS.has(action)||url.origin!==origin||url.pathname!=="/office/matters/"+action||url.search||request.headers.get("Origin")!==origin)return outcome(403);
   const fields=await formBody(request);
   if(!fields)return outcome(400);
-  const single=["csrf",...names,...(action==="edit"?["id","revision"]:[])];
+  const editsMetadata=action==="create"||action==="edit";
+  const single=["csrf",...(editsMetadata?names:[]),...(action!=="create"?["id","revision"]:[])];
   const allowed=new Set([...single,...(action==="create"?["client_id"]:[])]);
   if([...fields.keys()].some(k=>!allowed.has(k))||!single.every(k=>fields.getAll(k).length===1))return outcome(400);
   const id=action==="create"?"":fields.get("id"),revision=action==="create"?"":fields.get("revision");
   if(!targetOK(action,id,revision))return outcome(400);
   const nonce=await verifyToken(raw,action,id,revision,fields.get("csrf"));
   if(!nonce)return outcome(403);
-  const values=metadata(fields);
+  const values=editsMetadata?metadata(fields):[];
   if(!values)return outcome(400);
   const clients=fields.getAll("client_id");
   if(action==="create"&&(clients.length<1||clients.length>10||!clients.every(validId)||new Set(clients).size!==clients.length))return outcome(400);
@@ -92,9 +94,15 @@ export async function mutateMatter(db,p,access,raw,request,origin,action){
       // Do not silently ignore failed link inserts. Failure rolls back batch.
       writes.push(stmt(db,"INSERT INTO matter_clients(matter_id,client_id) SELECT ?,? WHERE EXISTS (SELECT 1 FROM matters WHERE id=? AND revision=?) AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[resource,client,resource,nonce,nonce]));
     }
-  }else{
+  }else if(action==="edit"){
     // Metadata-only edit: associations cannot be removed or replaced by a form.
     writes.push(stmt(db,"UPDATE matters SET "+names.map(n=>n+"=?").join(",")+",revision=? WHERE id=? AND revision=? AND status='active' AND "+guard,[...values,nonce,resource,revision,...guards]));
+  }else{
+    const [from,to]=TRANSITIONS[action];
+    // Historical associations are preserved. Reopening requires at least
+    // one linked client and every linked client to be active in this batch.
+    const eligible=action==="reopen"?" AND EXISTS (SELECT 1 FROM matter_clients mc WHERE mc.matter_id=matters.id) AND NOT EXISTS (SELECT 1 FROM matter_clients mc LEFT JOIN clients c ON c.id=mc.client_id WHERE mc.matter_id=matters.id AND (c.id IS NULL OR c.status<>'active'))":"";
+    writes.push(stmt(db,"UPDATE matters SET status=?,revision=? WHERE id=? AND revision=? AND status=? AND "+guard+eligible,[to,nonce,resource,revision,from,...guards]));
   }
   // A partial link set must fail *inside* the transaction, not after commit.
   // The audit primary key is NOT NULL; the CASE deliberately aborts if a
