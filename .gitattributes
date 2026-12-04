@@ -1,0 +1,13 @@
+# Website build inputs only. Do not change portal or other project attributes.
+# LF is required for byte-identical Windows/Linux production manifests.
+/astro-site/** text=auto eol=lf
+/*.html text eol=lf
+/updates/*.html text eol=lf
+/practice/*.html text eol=lf
+/services/*.html text eol=lf
+/assets/data/*.json text eol=lf
+/feed.xml text eol=lf
+/sitemap.xml text eol=lf
+/robots.txt text eol=lf
+/site.webmanifest text eol=lf
+/5c688070aeba92b5256f3a4590fd4c6e.txt text eol=lf
