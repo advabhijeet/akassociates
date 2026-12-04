@@ -1,6 +1,8 @@
 import {ATTEMPT_CAP, checkAuthLimit, expiredAttempts, expiredSessions} from "./auth-safeguards.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
 import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs";
+import {mutateClient} from "./client-mutations.mjs";
+import {detailHref} from "./client-directory.mjs";
 import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
 
 const SESSION = "__Host-ak_session";
@@ -112,6 +114,16 @@ function logoutPage(headers, cfg, complete=false) {
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chambers of AK — Sign out</title></head><body><main>'+body+'</main></body></html>',{status:200,headers:h});
 }
 
+function clientFormError(headers,status){
+  const h=new Headers(headers);
+  h.set("Content-Type","text/html; charset=utf-8");
+  h.set("Cache-Control","no-store");
+  h.set("Referrer-Policy","no-referrer");
+  h.set("Content-Security-Policy","default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  const message=status===409?"The record could not be changed. It may have changed since you opened it, already been submitted, or have active dependencies. Reopen the record before trying again.":"The submitted form was invalid. Reopen the form and check its fields.";
+  return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Client update not completed</title></head><body><main><h1>Client update not completed</h1><p>'+message+'</p><p><a href="/office/clients">Return to Clients</a></p></main></body></html>',{status,headers:h});
+}
+
 // Dependency injection is only for synthetic tests. Production calls default providers.
 export function createAuthHandler(deps = {}) {
   const getIdentity = deps.verifyId || verifyAuth0IdToken;
@@ -218,7 +230,9 @@ export function createAuthHandler(deps = {}) {
       }
       if (staffPath(path)) {
         if (!cfg.staffEnabled) return unavailable();
-        if (request.method !== "GET") return method("GET");
+        const action=path.match(/^\/office\/clients\/(create|edit|archive|restore)$/)?.[1];
+        const allowed=action?"POST":"GET";
+        if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
         catch { return denied(); }
@@ -226,10 +240,18 @@ export function createAuthHandler(deps = {}) {
         const p=await currentSession(request,db);
         if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
+        if (action) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
+          if(result.status===303)return redirect(cfg.origin+detailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status);
+          if(result.status===403)return denied();
+          return unavailable();
+        }
         if (path==="/api/office/session") return json({status:"authenticated",area:"office",role:p.role},200);
         if (isOfficePage(path)) {
           if (!canViewOfficePage(p,path)) return denied();
-          return await officePage(db,p,path,headers,url);
+          return await officePage(db,p,path,headers,url,readCookie(request,SESSION));
         }
         return unavailable();
       }
