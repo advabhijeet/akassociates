@@ -64,7 +64,7 @@ async function pickerView(db,raw,fields){
   if([...fields.keys()].some(k=>!allowed.includes(k))||!single.every(k=>fields.getAll(k).length===1)||fields.getAll("page").length>1||fields.getAll("command").length>1)return invalid();
   const mode=fields.get("mode"),id=fields.get("id"),q=fields.get("q"),pageRaw=fields.get("page")??"1",command=fields.get("command")??"browse";
   const retained=fields.getAll("selected"),chosen=fields.getAll("choose"),combined=[...retained,...chosen];
-  if(!["create","add-clients"].includes(mode)||(mode==="create"?id!=="":!validId(id))||!validTerm(q)||!validPage(pageRaw)||!["browse","continue","clear"].includes(command)||combined.length>MATTER_CLIENT_LIMIT||!combined.every(validId)||new Set(combined).size!==combined.length)return invalid();
+  if(!["create","add-clients"].includes(mode)||(mode==="create"?id!=="":!validId(id))||!validTerm(q)||!validPage(pageRaw)||!["browse","continue","clear"].includes(command)||(command!=="clear"&&combined.length>MATTER_CLIENT_LIMIT)||!combined.every(validId)||new Set(combined).size!==combined.length)return invalid();
   const ids=command==="clear"?[]:combined;
   const m=mode==="add-clients"?await stmt(db,"SELECT id,status,revision FROM matters WHERE id=?",[id]).first():null;
   if(mode==="add-clients"&&(!m||m.status!=="active"))return missing();
@@ -81,14 +81,15 @@ async function pickerView(db,raw,fields){
     return {status:200,postForms:true,html:head+'<p class="module-note">Review selected clients before submitting. To change your selection, restart the picker.</p>'+final+startPicker(mode,id)+'</section>'};
   }
   const term=q.trim(),filter=term?" AND (instr(lower(c.display_name),lower(?))>0 OR instr(lower(c.client_code),lower(?))>0)":"";
-  const exclude=ids.length?" AND c.id NOT IN ("+ids.map(()=>"?").join(",")+")":"";
-  const params=[...args,...(term?[term,term]:[]),...ids];
+  // Keep the result set stable across selections so Next never skips a row.
+  const exclude="";
+  const params=[...args,...(term?[term,term]:[])];
   const total=await count(db,"SELECT COUNT(*) AS n FROM clients c WHERE "+eligible+filter+exclude,params);
   const {page,pages,offset}=pagination(total,Number(pageRaw));
   const options=await rows(db,"SELECT c.id,c.client_code,c.display_name FROM clients c WHERE "+eligible+filter+exclude+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[...params,LIMIT,offset]);
   const retainedInputs=ids.map(v=>hidden("selected",v)).join("");
   const selectedList=selected.length?'<p>Selected '+selected.length+' of '+capacity+'</p><ul>'+selected.map(c=>'<li>'+escape(c.display_name)+' · '+escape(c.client_code)+'</li>').join("")+'</ul>':'<p>No clients selected.</p>';
-  const choices=options.length?'<fieldset class="matter-picker"><legend>Available clients</legend><div class="matter-options">'+options.map(c=>'<label class="matter-option"><input type="checkbox" name="choose" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset>':'<p class="empty">No eligible clients match.</p>';
+  const choices=options.length?'<fieldset class="matter-picker"><legend>Available clients</legend><div class="matter-options">'+options.map(c=>'<label class="matter-option"><input type="checkbox" name="choose" value="'+escape(c.id)+'"'+(ids.includes(c.id)?' checked disabled':'')+'><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset>':'<p class="empty">No eligible clients match.</p>';
   const paging=(page>1?'<button type="submit" name="page" value="'+(page-1)+'">Previous</button>':'')+'<span>Page '+page+' of '+pages+'</span>'+(page<pages?'<button type="submit" name="page" value="'+(page+1)+'">Next</button>':'');
   return {status:200,postForms:true,html:head+'<p class="module-note">Checked clients are retained when searching or moving between pages. Select up to '+capacity+' in total. Clear the selection to start over.</p>'+selectedList+'<form class="client-edit" method="post" action="'+BASE+'/pick-clients">'+hidden("mode",mode)+hidden("id",id)+retainedInputs+'<label>Search name or code<input type="search" name="q" maxlength="100" value="'+escape(term)+'"></label>'+choices+'<div class="client-pagination"><button type="submit">Search / keep checked</button>'+paging+'<button class="primary-action" type="submit" name="command" value="continue">Continue</button><button type="submit" name="command" value="clear">Clear selection</button></div></form></section>'};
 }
