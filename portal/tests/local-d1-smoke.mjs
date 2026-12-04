@@ -9,8 +9,10 @@ const tools=process.argv[2];
 if(!tools)throw Error("Supply the isolated Wrangler installation directory");
 const requireTool=createRequire(resolve(tools,"package.json"));
 const requireWrangler=createRequire(requireTool.resolve("wrangler"));
-const {Miniflare}=requireWrangler("miniflare");
-const mf=new Miniflare({modules:true,script:"export default { fetch() { return new Response('local synthetic only'); } }",compatibilityDate:"2026-12-01",d1Databases:{DB:"p03b-local-acceptance"},d1Persist:false});
+const {Miniflare,convertV4MiniflareOptions}=requireWrangler("miniflare");
+// Wrangler 4.171 bundles the config-based Miniflare API; use its official
+// compatibility adapter, as Wrangler itself does for local D1 commands.
+const mf=new Miniflare(convertV4MiniflareOptions({modules:true,script:"export default { fetch() { return new Response('local synthetic only'); } }",compatibilityDate:"2026-12-01",d1Databases:{DB:"p03b-local-acceptance"}}));
 const origin="https://portal-staging.chambersofak.in";
 const p={userId:"synthetic-owner",role:"owner",status:"active",email:"owner@example.test"};
 const access={issuer:"https://synthetic.cloudflareaccess.com",subject:"synthetic-access",email:p.email};
