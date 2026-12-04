@@ -374,3 +374,63 @@ test("accounts role and unauthorised sessions cannot read legal workspace pages"
   assert.equal((await f.req("/office/account",opts)).status,200);
   f.sql.close();
 });
+
+test("P03B owner client directory searches literal terms, filters status, paginates and escapes",async()=>{
+  const f=fixture();try{
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES(?,?,?,?,?)");
+    for(let i=0;i<30;i++)insert.run("seed-"+i,"SEED-"+i,"Seed "+String(i).padStart(2,"0"),"individual","active");
+    insert.run("archived","OLD-1","Archived <script>alert(1)</script>","company","archived");
+    insert.run("literal","LITERAL","Percent 100%_ test","other","active");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const first=await f.req("/office/clients",opts);assert.equal(first.status,200);
+    assert.equal(first.headers.get("cache-control"),"no-store");
+    assert.match(first.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await first.text();assert.match(html,/Page 1 of 2/);assert.match(html,/rel="next"/);assert.doesNotMatch(html,/OLD-1|Seed 29/);
+    const second=await (await f.req("/office/clients?page=2",opts)).text();
+    assert.match(second,/Page 2 of 2/);assert.match(second,/Seed 29/);assert.match(second,/rel="prev"/);assert.doesNotMatch(second,/rel="next"/);
+    assert.match(await (await f.req("/office/clients?page=999",opts)).text(),/Page 2 of 2/);
+    const archived=await (await f.req("/office/clients?status=archived",opts)).text();
+    assert.match(archived,/OLD-1/);assert.match(archived,/Archived &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.doesNotMatch(archived,/<script|SEED-0/);
+    assert.match(await (await f.req("/office/clients?status=all&q=old-1",opts)).text(),/OLD-1/);
+    assert.match(await (await f.req("/office/clients?q=synthetic",opts)).text(),/Synthetic/);
+    const literal=await (await f.req("/office/clients?q=%25_",opts)).text();
+    assert.match(literal,/LITERAL/);assert.doesNotMatch(literal,/SEED-0/);
+    const injection=await (await f.req("/office/clients?q="+encodeURIComponent("' OR 1=1 --"),opts)).text();
+    assert.match(injection,/No clients match/);assert.doesNotMatch(injection,/SEED-0/);
+    const reflected=await (await f.req("/office/clients?q="+encodeURIComponent('"><script>'),opts)).text();
+    assert.doesNotMatch(reflected,/<script/);
+    for(const path of ["/office/clients?status=bad","/office/clients?page=0","/office/clients?page=1&page=2","/office/clients?q=a&q=b","/office/clients?unexpected=x","/office/clients?q="+"a".repeat(101)]){
+      assert.equal((await f.req(path,opts)).status,400,path);
+    }
+    const detail=await f.req("/office/clients/detail?id=archived",opts);
+    assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);
+    const body=await detail.text();assert.match(body,/OLD-1/);assert.match(body,/Archived &lt;script&gt;/);assert.doesNotMatch(body,/<script/);
+    assert.equal((await f.req("/office/clients/detail?id=missing",opts)).status,404);
+    assert.equal((await f.req("/office/clients/detail?id=c1&id=archived",opts)).status,400);
+    assert.equal((await f.req("/office/clients/detail?id=c1",{...opts,method:"POST"})).status,405);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,33);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+test("P03B owner detail cannot be reached by other roles or mismatched identities",async()=>{
+  for(const role of ["associate","accounts","client"]){
+    const f=fixture();try{
+      workspaceRecords(f);
+      f.sql.exec("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('hidden','ARCHIVE','Hidden archive','individual','archived')");
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
+      const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+      for(const id of ["c1","c2","hidden"])assert.equal((await f.req("/office/clients/detail?id="+id,opts)).status,403);
+      const list=await f.req("/office/clients?status=all&q=Hidden",opts);
+      if(role==="associate"){assert.equal(list.status,200);assert.doesNotMatch(await list.text(),/Hidden archive|Other client|Client directory pages/);}
+      else assert.equal(list.status,403);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    const s=await f.login("office","staff"),path="/office/clients/detail?id=c1";
+    for(const access of ["wrong-sub","wrong-email"])assert.equal((await f.req(path,{headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":access}})).status,403);
+    const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await f.req(path,opts)).status,303);
+  }finally{f.sql.close();}
+});
