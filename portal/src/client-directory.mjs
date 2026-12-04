@@ -1,7 +1,8 @@
-// P03B read-only owner directory. The auth handler verifies both staff
+// P03B owner directory and management forms. The auth handler verifies both staff
 // identities before invoking this module; role is checked again here.
-const BASE="/office/clients", DETAIL=BASE+"/detail", LIMIT=25;
-export const OWNER_CLIENT_DETAIL=DETAIL;
+import {clientFormToken} from "./client-mutations.mjs";
+const BASE="/office/clients", DETAIL=BASE+"/detail", NEW=BASE+"/new", LIMIT=25;
+export const OWNER_CLIENT_DETAIL=DETAIL, OWNER_CLIENT_NEW=NEW;
 const escape=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stmt=(db,sql,args)=>db.prepare(sql).bind(...args);
 const invalid=()=>({status:400,html:'<section class="panel"><h2>Invalid client request</h2><p><a href="'+BASE+'">Return to Clients</a></p></section>'});
@@ -16,18 +17,34 @@ function listHref(q,status,page){
   if(page>1)params.set("page",String(page));
   return BASE+(params.size?"?"+params.toString():"");
 }
-function detailHref(id){return DETAIL+"?"+new URLSearchParams({id:String(id)}).toString();}
+export function detailHref(id){return DETAIL+"?"+new URLSearchParams({id:String(id)}).toString();}
 const statusLabel=s=>s==="active"?"Active":"Archived";
 const types={individual:"Individual",company:"Company",partnership:"Partnership",institution:"Institution",other:"Other"};
-export async function ownerClientView(db,p,url){
+const hidden=(name,value)=>'<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
+const typeSelect=type=>'<select name="client_type" required>'+Object.entries(types).map(([value,label])=>'<option value="'+value+'"'+(value===type?' selected':'')+'>'+label+'</option>').join("")+'</select>';
+async function clientForm(raw,action,record=null){
+  const token=await clientFormToken(raw,action,record?.id??"",record?.revision??"");
+  const fields=hidden("csrf",token)+(record?hidden("id",record.id)+hidden("revision",record.revision):"");
+  const labels={create:"Register client",edit:"Save changes",archive:"Archive client",restore:"Restore client"};
+  const details=action==="create"||action==="edit"?'<label>Client name<input name="display_name" type="text" maxlength="200" required value="'+escape(record?.display_name??"")+'"></label><label>Client type'+typeSelect(record?.client_type??"individual")+'</label>':"";
+  return '<form class="client-edit" method="post" action="'+BASE+'/'+action+'">'+fields+details+'<button class="'+(action==="archive"?"danger-action":"primary-action")+'" type="submit">'+labels[action]+'</button></form>';
+}
+export async function ownerClientView(db,p,url,raw){
   if(p?.role!=="owner"||p.status!=="active")throw Error("Owner required");
+  if(url.pathname===NEW){
+    if(!allowedParams(url,[]))return invalid();
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Register a client</h2><a href="'+BASE+'">All clients</a></div><p class="module-note">Synthetic records only. A unique client code will be assigned automatically. Registration does not create a login account.</p>'+await clientForm(raw,"create")+'</section>'};
+  }
   if(url.pathname===DETAIL){
     if(!allowedParams(url,["id"]))return invalid();
     const id=url.searchParams.get("id");
     if(!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id))return invalid();
-    const r=await stmt(db,"SELECT id,client_code,display_name,client_type,status,created_at FROM clients WHERE id=?",[id]).first();
+    const r=await stmt(db,"SELECT id,client_code,display_name,client_type,status,created_at,revision FROM clients WHERE id=?",[id]).first();
     if(!r)return missing();
-    return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Client details</h2><a href="'+BASE+'">All clients</a></div><dl class="detail"><dt>Client code</dt><dd>'+escape(r.client_code)+'</dd><dt>Client name</dt><dd>'+escape(r.display_name)+'</dd><dt>Type</dt><dd>'+escape(types[r.client_type])+'</dd><dt>Status</dt><dd>'+escape(statusLabel(r.status))+'</dd><dt>Created (UTC)</dt><dd>'+escape(r.created_at)+'</dd></dl><p class="module-note">Registration and editing will be enabled after mutation safeguards are tested. A client record does not create a login account.</p></section>'};
+    const edit=r.status==="active"?'<section class="panel"><h2>Edit client</h2>'+await clientForm(raw,"edit",r)+'</section>':"";
+    const action=r.status==="active"?"archive":"restore";
+    const manage='<section class="panel"><h2>'+ (action==="archive"?"Archive client":"Restore client")+'</h2><p class="module-note">'+(action==="archive"?"Archiving preserves the record and its history. Active matters or active client memberships prevent archival.":"Restore this record to the active client directory.")+'</p>'+await clientForm(raw,action,r)+'</section>';
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Client details</h2><a href="'+BASE+'">All clients</a></div><dl class="detail"><dt>Client code</dt><dd>'+escape(r.client_code)+'</dd><dt>Client name</dt><dd>'+escape(r.display_name)+'</dd><dt>Type</dt><dd>'+escape(types[r.client_type])+'</dd><dt>Status</dt><dd>'+escape(statusLabel(r.status))+'</dd><dt>Created (UTC)</dt><dd>'+escape(r.created_at)+'</dd></dl><p class="module-note">A client record does not create a login account. Client codes are permanent.</p></section>'+edit+manage};
   }
   if(url.pathname!==BASE||!allowedParams(url,["q","status","page"]))return invalid();
   const q=(url.searchParams.get("q")??"").trim(),status=url.searchParams.get("status")??"active",rawPage=url.searchParams.get("page")??"1";
@@ -49,5 +66,5 @@ export async function ownerClientView(db,p,url){
   const table=records.length?'<div class="table-wrap"><table><thead><tr><th scope="col">Client code</th><th scope="col">Client name</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead><tbody>'+records.map(r=>'<tr><td><a href="'+escape(detailHref(r.id))+'">'+escape(r.client_code)+'</a></td><td>'+escape(r.display_name)+'</td><td>'+escape(types[r.client_type])+'</td><td>'+escape(statusLabel(r.status))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">No clients match these filters.</p>';
   const previous=page>1?'<a rel="prev" href="'+escape(listHref(q,status,page-1))+'">Previous</a>':'';
   const next=page<pages?'<a rel="next" href="'+escape(listHref(q,status,page+1))+'">Next</a>':'';
-  return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Client directory</h2><span class="muted">'+total+' records</span></div>'+filter+table+'<nav class="client-pagination" aria-label="Client directory pages">'+previous+'<span>Page '+page+' of '+pages+' · '+records.length+' shown</span>'+next+'</nav><p class="module-note">Owner view · read-only · synthetic data only</p></section>'};
+  return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Client directory</h2><span class="muted">'+total+' records</span><a class="primary-action" href="'+NEW+'">Register client</a></div>'+filter+table+'<nav class="client-pagination" aria-label="Client directory pages">'+previous+'<span>Page '+page+' of '+pages+' · '+records.length+' shown</span>'+next+'</nav><p class="module-note">Owner view · synthetic data only</p></section>'};
 }
