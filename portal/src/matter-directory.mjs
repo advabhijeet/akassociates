@@ -1,7 +1,7 @@
 // P03C: owner directory and create/edit forms. Associates keep the existing assigned
 // active-matter directory; no new associate detail permissions.
 import {matterFormToken,MATTER_FIELDS,MATTER_CLIENT_LIMIT} from "./matter-mutations.mjs";
-import {searchNav,searchParams} from "./private-read.mjs";
+import {searchNav,searchParams,validTerm,validPage,validId} from "./private-read.mjs";
 const BASE="/office/matters",DETAIL=BASE+"/detail",NEW=BASE+"/new",LIMIT=25,CLIENT_PICKER_LIMIT=200;
 export const OWNER_MATTER_DETAIL=DETAIL,OWNER_MATTER_NEW=NEW;
 const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -46,12 +46,51 @@ function table(headings,records){
 const metadata=[["Matter code","matter_code"],["Matter title","title"],["Case number","case_number"],["CNR number","cnr_number"],["Court / forum","forum"],["Jurisdiction","jurisdiction"],["Category","category"],["Current stage","stage"],["Status","status"],["Created (UTC)","created_at"]];
 const hidden=(name,value)=>'<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
 const formLabels={title:"Matter title",case_number:"Case number",cnr_number:"CNR number",forum:"Court / forum",jurisdiction:"Jurisdiction",category:"Case category",stage:"Current stage"};
-async function matterForm(raw,action,record=null,clients=[]){
+async function matterForm(raw,action,record=null,clients=[],confirmed=false){
   const token=await matterFormToken(raw,action,record?.id??"",record?.revision??"");
   const fields=hidden("csrf",token)+(record?hidden("id",record.id)+hidden("revision",record.revision):"");
   const inputs=Object.entries(MATTER_FIELDS).map(([name,max])=>'<label>'+formLabels[name]+(name==="title"?" (required)":"")+'<input type="text" name="'+name+'" maxlength="'+max+'" value="'+escape(record?.[name]??"")+'"'+(name==="title"?" required":"")+(name==="cnr_number"?' pattern="[A-Za-z0-9]{16}" aria-describedby="cnr-note"':'')+'></label>').join("");
-  const picker=action==="create"?'<fieldset class="matter-picker"><legend>Associated clients (required)</legend><p class="module-note">Select between one and ten active clients.</p><div class="matter-options">'+clients.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset>':"";
+  const picker=action==="create"&&confirmed?selectedSummary(clients):action==="create"?'<fieldset class="matter-picker"><legend>Associated clients (required)</legend><p class="module-note">Select between one and ten active clients.</p><div class="matter-options">'+clients.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset>':"";
   return '<form class="client-edit" method="post" action="'+BASE+'/'+action+'">'+fields+inputs+'<p class="module-note" id="cnr-note">CNR is optional. If supplied, enter 16 alphanumeric characters. This is not court verification.</p>'+picker+'<button class="primary-action" type="submit">'+(action==="create"?"Register matter":"Save matter changes")+'</button></form>';
+}
+function selectedSummary(clients){
+  return '<fieldset class="matter-picker"><legend>Selected clients</legend><ul>'+clients.map(c=>'<li>'+escape(c.display_name)+' · '+escape(c.client_code)+hidden("client_id",c.id)+'</li>').join("")+'</ul></fieldset>';
+}
+function startPicker(mode,id=""){
+  return '<form class="client-edit" method="post" action="'+BASE+'/pick-clients">'+hidden("mode",mode)+hidden("id",id)+hidden("q","")+'<button class="primary-action" type="submit">Search and select clients across pages</button></form>';
+}
+async function pickerView(db,raw,fields){
+  const single=["mode","id","q"],allowed=[...single,"page","selected","choose","command"];
+  if([...fields.keys()].some(k=>!allowed.includes(k))||!single.every(k=>fields.getAll(k).length===1)||fields.getAll("page").length>1||fields.getAll("command").length>1)return invalid();
+  const mode=fields.get("mode"),id=fields.get("id"),q=fields.get("q"),pageRaw=fields.get("page")??"1",command=fields.get("command")??"browse";
+  const retained=fields.getAll("selected"),chosen=fields.getAll("choose"),combined=[...retained,...chosen];
+  if(!["create","add-clients"].includes(mode)||(mode==="create"?id!=="":!validId(id))||!validTerm(q)||!validPage(pageRaw)||!["browse","continue","clear"].includes(command)||combined.length>MATTER_CLIENT_LIMIT||!combined.every(validId)||new Set(combined).size!==combined.length)return invalid();
+  const ids=command==="clear"?[]:combined;
+  const m=mode==="add-clients"?await stmt(db,"SELECT id,status,revision FROM matters WHERE id=?",[id]).first():null;
+  if(mode==="add-clients"&&(!m||m.status!=="active"))return missing();
+  const existing=m?await count(db,"SELECT COUNT(*) AS n FROM matter_clients WHERE matter_id=?",[id]):0;
+  const capacity=MATTER_CLIENT_LIMIT-existing;
+  if(capacity<=0||ids.length>capacity)return invalid();
+  const eligible="c.status='active'"+(m?" AND NOT EXISTS (SELECT 1 FROM matter_clients mc WHERE mc.matter_id=? AND mc.client_id=c.id)":"");
+  const args=m?[id]:[];
+  const selected=ids.length?await rows(db,"SELECT c.id,c.client_code,c.display_name FROM clients c WHERE "+eligible+" AND c.id IN ("+ids.map(()=>"?").join(",")+") ORDER BY c.display_name COLLATE NOCASE,c.id",[...args,...ids]):[];
+  if(selected.length!==ids.length)return {status:409,html:'<section class="panel"><h2>Client selection changed</h2><p>One or more selected clients are no longer eligible. Restart the selection.</p><a href="'+escape(m?matterDetailHref(id):NEW)+'">Return to matter</a></section>'};
+  const head='<section class="panel"><div class="panel-head"><h2>Choose associated clients</h2><a href="'+escape(m?matterDetailHref(id):NEW)+'">Cancel</a></div>';
+  if(command==="continue"&&selected.length){
+    const final=mode==="create"?await matterForm(raw,"create",null,selected,true):'<form class="client-edit" method="post" action="'+BASE+'/add-clients">'+hidden("csrf",await matterFormToken(raw,"add-clients",id,m.revision))+hidden("id",id)+hidden("revision",m.revision)+selectedSummary(selected)+'<button class="primary-action" type="submit">Add clients</button></form>';
+    return {status:200,postForms:true,html:head+'<p class="module-note">Review selected clients before submitting. To change your selection, restart the picker.</p>'+final+startPicker(mode,id)+'</section>'};
+  }
+  const term=q.trim(),filter=term?" AND (instr(lower(c.display_name),lower(?))>0 OR instr(lower(c.client_code),lower(?))>0)":"";
+  const exclude=ids.length?" AND c.id NOT IN ("+ids.map(()=>"?").join(",")+")":"";
+  const params=[...args,...(term?[term,term]:[]),...ids];
+  const total=await count(db,"SELECT COUNT(*) AS n FROM clients c WHERE "+eligible+filter+exclude,params);
+  const {page,pages,offset}=pagination(total,Number(pageRaw));
+  const options=await rows(db,"SELECT c.id,c.client_code,c.display_name FROM clients c WHERE "+eligible+filter+exclude+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[...params,LIMIT,offset]);
+  const retainedInputs=ids.map(v=>hidden("selected",v)).join("");
+  const selectedList=selected.length?'<p>Selected '+selected.length+' of '+capacity+'</p><ul>'+selected.map(c=>'<li>'+escape(c.display_name)+' · '+escape(c.client_code)+'</li>').join("")+'</ul>':'<p>No clients selected.</p>';
+  const choices=options.length?'<fieldset class="matter-picker"><legend>Available clients</legend><div class="matter-options">'+options.map(c=>'<label class="matter-option"><input type="checkbox" name="choose" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset>':'<p class="empty">No eligible clients match.</p>';
+  const paging=(page>1?'<button type="submit" name="page" value="'+(page-1)+'">Previous</button>':'')+'<span>Page '+page+' of '+pages+'</span>'+(page<pages?'<button type="submit" name="page" value="'+(page+1)+'">Next</button>':'');
+  return {status:200,postForms:true,html:head+'<p class="module-note">Checked clients are retained when searching or moving between pages. Select up to '+capacity+' in total. Clear the selection to start over.</p>'+selectedList+'<form class="client-edit" method="post" action="'+BASE+'/pick-clients">'+hidden("mode",mode)+hidden("id",id)+retainedInputs+'<label>Search name or code<input type="search" name="q" maxlength="100" value="'+escape(term)+'"></label>'+choices+'<div class="client-pagination"><button type="submit">Search / keep checked</button>'+paging+'<button class="primary-action" type="submit" name="command" value="continue">Continue</button><button type="submit" name="command" value="clear">Clear selection</button></div></form></section>'};
 }
 async function addClientsForm(db,raw,m,total){
   if(m.status!=="active")return "";
@@ -59,8 +98,8 @@ async function addClientsForm(db,raw,m,total){
   if(total>=MATTER_CLIENT_LIMIT)return head+'<p class="module-note">The initial association limit has been reached. Existing links are preserved.</p></section>';
   const choices=await rows(db,"SELECT c.id,c.client_code,c.display_name FROM clients c WHERE c.status='active' AND NOT EXISTS (SELECT 1 FROM matter_clients mc WHERE mc.client_id=c.id AND mc.matter_id=?) ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ?",[m.id,CLIENT_PICKER_LIMIT+1]);
   if(!choices.length)return head+'<p class="module-note">No additional active clients are available.</p></section>';
-  if(choices.length>CLIENT_PICKER_LIMIT)return head+'<p class="empty">The initial selector supports up to 200 eligible records. A private scalable picker is planned.</p></section>';
-  return head+'<form class="client-edit" method="post" action="'+BASE+'/add-clients">'+hidden("csrf",await matterFormToken(raw,"add-clients",m.id,m.revision))+hidden("id",m.id)+hidden("revision",m.revision)+'<fieldset class="matter-picker"><legend>Additional clients</legend><p class="module-note">Select up to '+(MATTER_CLIENT_LIMIT-total)+' more active clients. Existing associations cannot be removed.</p><div class="matter-options">'+choices.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset><button class="primary-action" type="submit">Add clients</button></form></section>';
+  if(choices.length>CLIENT_PICKER_LIMIT)return head+'<p class="module-note">Use the paginated selector for larger directories.</p>'+startPicker('add-clients',m.id)+'</section>';
+  return head+'<form class="client-edit" method="post" action="'+BASE+'/add-clients">'+hidden("csrf",await matterFormToken(raw,"add-clients",m.id,m.revision))+hidden("id",m.id)+hidden("revision",m.revision)+'<fieldset class="matter-picker"><legend>Additional clients</legend><p class="module-note">Select up to '+(MATTER_CLIENT_LIMIT-total)+' more active clients. Existing associations cannot be removed.</p><div class="matter-options">'+choices.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+escape(c.id)+'"><span>'+escape(c.display_name)+' · '+escape(c.client_code)+'</span></label>').join("")+'</div></fieldset><button class="primary-action" type="submit">Add clients</button></form>'+startPicker('add-clients',m.id)+'</section>';
 }
 async function lifecycleForms(raw,m){
   const actions=m.status==="active"?[["close","Close matter","Closes the matter without removing clients, assignments or hearing history."]]:m.status==="closed"?[["reopen","Reopen matter","All associated clients must be active."],["archive","Archive matter","Preserves the closed matter and its history."]]:[["restore","Restore matter","Returns the archived matter to Closed, not Active."]];
@@ -71,11 +110,12 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
   if(p?.role!=="owner"||p.status!=="active"||!p.userId)throw Error("Owner required");
   if(url.pathname===NEW){
     if(!allowedParams(url,[]))return invalid();
+    if(privateQuery)return pickerView(db,raw,privateQuery);
     const clients=await rows(db,"SELECT id,client_code,display_name FROM clients WHERE status='active' ORDER BY display_name COLLATE NOCASE,id LIMIT ?",[CLIENT_PICKER_LIMIT+1]);
     const head='<section class="panel"><div class="panel-head"><h2>Register a matter</h2><a href="'+BASE+'">All matters</a></div>';
     if(!clients.length)return {status:200,html:head+'<p class="empty">Register or restore an active client before creating a matter.</p><p><a href="/office/clients">Go to Clients</a></p></section>'};
-    if(clients.length>CLIENT_PICKER_LIMIT)return {status:200,html:head+'<p class="empty">The initial client selector supports up to 200 active records. Registration requires the planned private client picker for larger directories.</p></section>'};
-    return {status:200,postForms:true,html:head+'<p class="module-note">Synthetic records only. A unique matter code is assigned automatically. Case number and CNR are optional.</p>'+await matterForm(raw,"create",null,clients)+'</section>'};
+    if(clients.length>CLIENT_PICKER_LIMIT)return {status:200,postForms:true,html:head+'<p class="module-note">Use the paginated selector for larger directories.</p>'+startPicker('create')+'</section>'};
+    return {status:200,postForms:true,html:head+'<p class="module-note">Synthetic records only. A unique matter code is assigned automatically. Case number and CNR are optional.</p>'+await matterForm(raw,"create",null,clients)+startPicker('create')+'</section>'};
   }
   if(url.pathname===DETAIL){
     const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
