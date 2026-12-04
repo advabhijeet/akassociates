@@ -1,0 +1,35 @@
+name: Portal integration validation
+on:
+  pull_request:
+    paths:
+      - 'portal/**'
+      - '.github/workflows/portal-integration.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'portal/**'
+      - '.github/workflows/portal-integration.yml'
+permissions:
+  contents: read
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: portal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - name: Actual local D1 transaction smoke test
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ak-d1-tools" --no-save --package-lock=false wrangler@4.171.0
+          node tests/local-d1-smoke.mjs "$RUNNER_TEMP/ak-d1-tools"
+      - name: Public deployment boundary
+        working-directory: .
+        run: node tools/validate-deployment-boundary.js

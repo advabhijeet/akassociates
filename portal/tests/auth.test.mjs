@@ -12,13 +12,13 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
   sql.exec("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('c1','TEST','Synthetic','individual'); INSERT INTO client_memberships(client_id,user_id) VALUES('c1','client');");
   sql.prepare("INSERT INTO staff_access_identities(user_id,issuer,subject) VALUES(?,?,?)").run("staff",accessIssuer,"access-staff");
-  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}},async run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){sql.exec("BEGIN");try{for(const w of writes)await w.run();sql.exec("COMMIT")}catch(e){sql.exec("ROLLBACK");throw e}}};
+  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}},run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){sql.exec("BEGIN");try{const results=writes.map(w=>({meta:{changes:Number(w.run().changes)}}));sql.exec("COMMIT");return results;}catch(e){sql.exec("ROLLBACK");throw e}}};
   const env={DB:db,PORTAL_AUTH_ENABLED:"true",PORTAL_STAFF_ACCESS_ENABLED:"true",PORTAL_ORIGIN:origin,AUTH0_CLIENT_SECRET:"synthetic-only",PORTAL_RATE_LIMIT_KEY:"a".repeat(43),AUTH0_DOMAIN:"synthetic.jp.auth0.com",AUTH0_CLIENT_ID:"synthetic-client-id",CF_ACCESS_TEAM_DOMAIN:"synthetic.cloudflareaccess.com",CF_ACCESS_AUD:"a".repeat(64)};
   const seen=[];
   const allow={async limit(input){seen.push(input.key);return {success:true}}};
@@ -373,4 +373,151 @@ test("accounts role and unauthorised sessions cannot read legal workspace pages"
   }
   assert.equal((await f.req("/office/account",opts)).status,200);
   f.sql.close();
+});
+
+test("P03B owner client directory searches literal terms, filters status, paginates and escapes",async()=>{
+  const f=fixture();try{
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES(?,?,?,?,?)");
+    for(let i=0;i<30;i++)insert.run("seed-"+i,"SEED-"+i,"Seed "+String(i).padStart(2,"0"),"individual","active");
+    insert.run("archived","OLD-1","Archived <script>alert(1)</script>","company","archived");
+    insert.run("literal","LITERAL","Percent 100%_ test","other","active");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const first=await f.req("/office/clients",opts);assert.equal(first.status,200);
+    assert.equal(first.headers.get("cache-control"),"no-store");
+    assert.match(first.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await first.text();assert.match(html,/Page 1 of 2/);assert.match(html,/rel="next"/);assert.doesNotMatch(html,/OLD-1|Seed 29/);
+    const second=await (await f.req("/office/clients?page=2",opts)).text();
+    assert.match(second,/Page 2 of 2/);assert.match(second,/Seed 29/);assert.match(second,/rel="prev"/);assert.doesNotMatch(second,/rel="next"/);
+    assert.match(await (await f.req("/office/clients?page=999",opts)).text(),/Page 2 of 2/);
+    const archived=await (await f.req("/office/clients?status=archived",opts)).text();
+    assert.match(archived,/OLD-1/);assert.match(archived,/Archived &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.doesNotMatch(archived,/<script|SEED-0/);
+    assert.match(await (await f.req("/office/clients?status=all&q=old-1",opts)).text(),/OLD-1/);
+    assert.match(await (await f.req("/office/clients?q=synthetic",opts)).text(),/Synthetic/);
+    const literal=await (await f.req("/office/clients?q=%25_",opts)).text();
+    assert.match(literal,/LITERAL/);assert.doesNotMatch(literal,/SEED-0/);
+    const injection=await (await f.req("/office/clients?q="+encodeURIComponent("' OR 1=1 --"),opts)).text();
+    assert.match(injection,/No clients match/);assert.doesNotMatch(injection,/SEED-0/);
+    const reflected=await (await f.req("/office/clients?q="+encodeURIComponent('"><script>'),opts)).text();
+    assert.doesNotMatch(reflected,/<script/);
+    for(const path of ["/office/clients?status=bad","/office/clients?page=0","/office/clients?page=1&page=2","/office/clients?q=a&q=b","/office/clients?unexpected=x","/office/clients?q="+"a".repeat(101)]){
+      assert.equal((await f.req(path,opts)).status,400,path);
+    }
+    const detail=await f.req("/office/clients/detail?id=archived",opts);
+    assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(detail.headers.get("referrer-policy"),"same-origin");
+    const body=await detail.text();assert.match(body,/OLD-1/);assert.match(body,/Archived &lt;script&gt;/);assert.doesNotMatch(body,/<script/);
+    assert.equal((await f.req("/office/clients/detail?id=missing",opts)).status,404);
+    assert.equal((await f.req("/office/clients/detail?id=c1&id=archived",opts)).status,400);
+    assert.equal((await f.req("/office/clients/detail?id=c1",{...opts,method:"POST"})).status,405);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,33);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+test("P03B owner detail cannot be reached by other roles or mismatched identities",async()=>{
+  for(const role of ["associate","accounts","client"]){
+    const f=fixture();try{
+      workspaceRecords(f);
+      f.sql.exec("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('hidden','ARCHIVE','Hidden archive','individual','archived')");
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
+      const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+      for(const id of ["c1","c2","hidden"])assert.equal((await f.req("/office/clients/detail?id="+id,opts)).status,403);
+      const list=await f.req("/office/clients?status=all&q=Hidden",opts);
+      if(role==="associate"){assert.equal(list.status,200);assert.doesNotMatch(await list.text(),/Hidden archive|Other client|Client directory pages/);}
+      else assert.equal(list.status,403);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    const s=await f.login("office","staff"),path="/office/clients/detail?id=c1";
+    for(const access of ["wrong-sub","wrong-email"])assert.equal((await f.req(path,{headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":access}})).status,403);
+    const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await f.req(path,opts)).status,303);
+  }finally{f.sql.close();}
+});
+
+function clientFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/clients/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected form "+action);
+  const fields={};
+  for(const match of form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g))fields[match[1]]=match[2];
+  assert.ok(fields.csrf);
+  return fields;
+}
+test("P03B authenticated owner form lifecycle, replay, concurrency and audit",async()=>{
+  const f=fixture();try{
+    const s=await f.login("office","staff");
+    const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const get=path=>f.req(path,opts);
+    const post=(action,fields,extra={})=>f.req("/office/clients/"+action,{method:"POST",body:new URLSearchParams(fields).toString(),headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded",...extra}});
+    const newPage=await get("/office/clients/new");
+    assert.equal(newPage.status,200);assert.equal(newPage.headers.get("cache-control"),"no-store");
+    assert.equal(newPage.headers.get("referrer-policy"),"same-origin");
+    assert.match(newPage.headers.get("content-security-policy"),/form-action 'self'/);
+    assert.match(await (await get("/office/clients")).text(),/href="\/office\/clients\/new"/);
+    const fields={...clientFields(await newPage.text(),"create"),display_name:"Synthetic <example>",client_type:"company"};
+    assert.equal((await post("create",fields,{Origin:"null"})).status,403);
+    assert.equal((await post("create",fields,{"Cf-Access-Jwt-Assertion":"wrong-sub"})).status,403);
+    assert.equal((await get("/office/clients/create")).status,405);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,1);
+    const created=await post("create",fields);assert.equal(created.status,303);
+    assert.equal(created.headers.get("cache-control"),"no-store");
+    const location=new URL(created.headers.get("location"));assert.equal(location.origin,origin);
+    assert.equal(location.pathname,"/office/clients/detail");
+    const id=location.searchParams.get("id"),path=location.pathname+location.search;
+    const row=f.sql.prepare("SELECT * FROM clients WHERE id=?").get(id);
+    assert.match(row.client_code,/^AK-[A-F0-9]{12}$/);
+    const duplicate=await post("create",fields);assert.equal(duplicate.status,409);
+    assert.match(await duplicate.text(),/Return to Clients/);
+    const details=await (await get(path)).text();
+    assert.match(details,/Synthetic &lt;example&gt;/);
+    const edit=clientFields(details,"edit"),staleArchive=clientFields(details,"archive");
+    assert.equal((await post("edit",{...edit,display_name:"Synthetic updated",client_type:"partnership"})).status,303);
+    assert.equal((await post("archive",staleArchive)).status,409);
+    const updated=await (await get(path)).text();assert.match(updated,/Synthetic updated/);
+    const archive=clientFields(updated,"archive");
+    assert.equal((await post("archive",archive)).status,303);
+    const archived=await (await get(path)).text();assert.doesNotMatch(archived,/action="\/office\/clients\/edit"/);
+    assert.equal((await post("restore",clientFields(archived,"restore"))).status,303);
+    const restored=f.sql.prepare("SELECT * FROM clients WHERE id=?").get(id);
+    assert.equal(restored.client_code,row.client_code);assert.equal(restored.status,"active");
+    assert.equal(restored.client_type,"partnership");assert.equal(restored.display_name,"Synthetic updated");
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["client.create","client.edit","client.archive","client.restore"]);
+    const blocked=clientFields(await (await get("/office/clients/detail?id=c1")).text(),"archive");
+    assert.equal((await post("archive",blocked)).status,409);
+    assert.equal(f.sql.prepare("SELECT status FROM clients WHERE id='c1'").get().status,"active");
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,4);
+    const expired=clientFields(await (await get("/office/clients/new")).text(),"create");
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await post("create",{...expired,display_name:"No write",client_type:"other"})).status,401);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,2);
+  }finally{f.sql.close();}
+});
+test("P03B new and mutation routes enforce owner, session, Origin and Access mapping",async()=>{
+  for(const role of ["associate","accounts","client"]){
+    const f=fixture();try{
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
+      const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+      assert.equal((await f.req("/office/clients/new",opts)).status,403);
+      for(const action of ["create","edit","archive","restore"]){
+        assert.equal((await f.req("/office/clients/"+action,{method:"POST",headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:"csrf=invalid"})).status,403);
+      }
+      assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    const s=await f.login("office","staff"),headers={Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"};
+    const fields={...clientFields(await (await f.req("/office/clients/new",{headers})).text(),"create"),display_name:"Synthetic",client_type:"other"};
+    const body=new URLSearchParams(fields).toString();
+    for(const extra of [{},{Origin:"https://evil.example"},{Origin:origin,"Cf-Access-Jwt-Assertion":"wrong-email"},{Origin:origin,"Cf-Access-Jwt-Assertion":""}]){
+      assert.equal((await f.req("/office/clients/create",{method:"POST",body,headers:{...headers,"Content-Type":"application/x-www-form-urlencoded",...extra}})).status,403);
+    }
+    assert.equal((await f.req("/office/clients/create",{method:"POST",body,headers:{"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,401);
+    assert.equal((await f.req("/office/clients/new?unexpected=1",{headers})).status,400);
+    assert.equal((await f.req("/office/clients/delete",{method:"POST",body,headers:{...headers,Origin:origin}})).status,405);
+    f.sql.exec("DELETE FROM staff_access_identities");
+    assert.equal((await f.req("/office/clients/create",{method:"POST",body,headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,1);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
 });

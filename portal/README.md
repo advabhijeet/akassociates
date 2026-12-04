@@ -50,4 +50,7 @@ Never target Rule & Ratio or a production database. No real client records in st
 See [AUTHENTICATION.md](AUTHENTICATION.md) for P02E setup, gates and test requirements. Authentication and staff Access are disabled by default in source; use the explicit reviewed staging deployment command in AUTHENTICATION.md. The staging custom domain already exists; no production domain or Worker is configured.
 
 ## P03A office workspace
-The authenticated /office route now renders a read-only dashboard. /api/office/session retains its JSON contract. See [OFFICE-WORKSPACE.md](OFFICE-WORKSPACE.md) for scope and staging gates.
+The authenticated /office route renders the staff dashboard. /api/office/session retains its JSON contract. See [OFFICE-WORKSPACE.md](OFFICE-WORKSPACE.md) for scope and staging gates.
+
+## P03B client management (candidate)
+Owner directory, detail, registration, editing, archive and restore are implemented on the feature branch, pending local D1 migration and live synthetic staging acceptance. Remote staging remains on P03A until explicitly deployed. See [CLIENT-MANAGEMENT.md](CLIENT-MANAGEMENT.md) for scope, security and release gates.
