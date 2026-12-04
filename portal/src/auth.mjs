@@ -229,7 +229,7 @@ export function createAuthHandler(deps = {}) {
         if (path==="/api/office/session") return json({status:"authenticated",area:"office",role:p.role},200);
         if (isOfficePage(path)) {
           if (!canViewOfficePage(p,path)) return denied();
-          return await officePage(db,p,path,headers);
+          return await officePage(db,p,path,headers,url);
         }
         return unavailable();
       }
