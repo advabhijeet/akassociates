@@ -1,4 +1,4 @@
-import {readFile,writeFile,cp,rm} from 'node:fs/promises';
+import {readFile,writeFile,cp,rm,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -10,6 +10,10 @@ const sitemap=await readFile(resolve(src,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);
 await rm(out,{recursive:true,force:true});await cp(src,out,{recursive:true});await rm(resolve(out,'_redirects'),{force:true});
 await rm(resolve(out,'design-system.html'),{force:true});
+// Preserve the published judgment URL from the legacy article source.
+const judgment='assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf';
+const judgmentBytes=await readFile(resolve('..',judgment));assert.equal(judgmentBytes.subarray(0,5).toString(),'%PDF-');
+await mkdir(resolve(out,'assets/docs/judgments'),{recursive:true});await writeFile(resolve(out,judgment),judgmentBytes);
 const hashes={};
 for(const url of urls){const u=new URL(url);assert.equal(u.origin,origin);assert.ok(!u.search&&!u.hash);const f=resolve(out,'.'+(u.pathname==='/'?'/index.html':u.pathname));assert.ok(f.startsWith(out+'/')||f.startsWith(out+'\\'));let html=await readFile(f,'utf8');assert.ok(html.includes('href="'+url+'"'));assert.ok(html.includes('name="robots" content="noindex,nofollow"'));
  html=html.replace('name="robots" content="noindex,nofollow"','name="robots" content="index,follow"').replace(/<html\b/i,'<html data-ak-release="production"');
@@ -19,6 +23,10 @@ for(const url of urls){const u=new URL(url);assert.equal(u.origin,origin);assert
  assert.ok(!html.includes('Preview only. Information remains local.'));
  }
  if(u.pathname==='/privacy-policy.html')html=html.replace('This website uses Google Tag Manager and Google Analytics 4 to understand basic website usage','Optional analytics use Google Tag Manager and Google Analytics 4 only after visitors allow analytics. Analytics preferences can be changed using the control below the footer. These tools help understand basic website usage').replace('EmailJS for direct enquiry email delivery, Google services','EmailJS for direct enquiry email delivery, Google reCAPTCHA for spam prevention (loaded automatically only after a visitor chooses to prepare an enquiry), Google services').replace('When a visitor uses those services,','Google reCAPTCHA may process device and network information under Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a>. CAPTCHA verification is separate from optional analytics consent; visitors may copy their prepared message without completing verification. When a visitor uses those services,');
+ // The design system is intentionally preview-only; never link to it in production.
+ const previewFooter=/<small(?:\s[^>]*)?>Development preview · <a\b[^>]*href="\/design-system\.html"[^>]*>Design system<\/a><\/small>/g;
+ assert.equal([...html.matchAll(previewFooter)].length,1,'Expected one preview-only footer on '+url);
+ html=html.replace(previewFooter,'');
  await writeFile(f,html);hashes[url]=createHash('sha256').update(html).digest('hex');
 }
 await generateMarkdown(out,urls);
