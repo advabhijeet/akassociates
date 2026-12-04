@@ -1,6 +1,6 @@
 # P03C — Case and matter management
 
-Status: proposed, synthetic-data staging only. Base: P03B merge 3d23eba.
+Status: P03C.1 read-only owner matter directory implemented; CI pending. Synthetic-data staging only. Base: P03B merge 3d23eba.
 No production deployment, real client records, or new provider identities.
 
 ## P03B baseline
@@ -13,6 +13,24 @@ attribution (six events) and Auth0 logout passed. Archived directory filter
 passed automated coverage; live demonstration deferred. Full Access logout,
 live non-owner identity tests, MFA and production privacy gates remain open.
 No extra deployment was performed by the merge.
+
+## P03C.1 implementation
+
+- Owner GET /office/matters supports active (default), closed, archived and all
+  statuses, stable sorting and 25 records per page. Includes linked client count.
+- Owner GET /office/matters/detail?id=... shows existing case metadata and
+  all linked clients including historical archived clients, separately paginated
+  at 25 records per page. Links to existing owner-only client detail pages.
+- Only the status and page number are accepted on the directory. Search terms
+  intentionally not accepted in GET parameters; confidential body-based search
+  remains a later increment. Offset pagination is not a transactional snapshot.
+- Associates retain their original active assigned read-only list, without
+  new detail or expanded status access. Accounts/client roles denied; all
+  matter POST methods remain rejected. No new migration or application writes.
+- Added three integration tests covering status filters, bounded pagination,
+  metadata/HTML escaping, linked-client history, invalid/duplicate parameters,
+  owner-only authorization, missing/expired sessions, mismatched Access and
+  forbidden POST requests. Execution pending when recorded.
 
 ## Scope and sequence
 
