@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -391,13 +391,14 @@ test("P03B owner client directory searches literal terms, filters status, pagina
     assert.match(await (await f.req("/office/clients?page=999",opts)).text(),/Page 2 of 2/);
     const archived=await (await f.req("/office/clients?status=archived",opts)).text();
     assert.match(archived,/OLD-1/);assert.match(archived,/Archived &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.doesNotMatch(archived,/<script|SEED-0/);
-    assert.match(await (await f.req("/office/clients?status=all&q=old-1",opts)).text(),/OLD-1/);
-    assert.match(await (await f.req("/office/clients?q=synthetic",opts)).text(),/Synthetic/);
-    const literal=await (await f.req("/office/clients?q=%25_",opts)).text();
+    const search=(q,status="active",page="1")=>f.req("/office/clients/search",{method:"POST",body:new URLSearchParams({q,status,page}),headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}});
+    assert.match(await (await search("old-1","all")).text(),/OLD-1/);
+    assert.match(await (await search("synthetic")).text(),/Synthetic/);
+    const literal=await (await search("%_")).text();
     assert.match(literal,/LITERAL/);assert.doesNotMatch(literal,/SEED-0/);
-    const injection=await (await f.req("/office/clients?q="+encodeURIComponent("' OR 1=1 --"),opts)).text();
+    const injection=await (await search("' OR 1=1 --")).text();
     assert.match(injection,/No clients match/);assert.doesNotMatch(injection,/SEED-0/);
-    const reflected=await (await f.req("/office/clients?q="+encodeURIComponent('"><script>'),opts)).text();
+    const reflected=await (await search('"><script>')).text();
     assert.doesNotMatch(reflected,/<script/);
     for(const path of ["/office/clients?status=bad","/office/clients?page=0","/office/clients?page=1&page=2","/office/clients?q=a&q=b","/office/clients?unexpected=x","/office/clients?q="+"a".repeat(101)]){
       assert.equal((await f.req(path,opts)).status,400,path);
@@ -519,5 +520,261 @@ test("P03B new and mutation routes enforce owner, session, Origin and Access map
     assert.equal((await f.req("/office/clients/create",{method:"POST",body,headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,403);
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,1);
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+
+test("P03C owner matter directory filters statuses, paginates and escapes metadata",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const add=f.sql.prepare("INSERT INTO matters(id,matter_code,title,status,case_number,cnr_number,forum,jurisdiction,category,stage) VALUES(?,?,?,?,?,?,?,?,?,?)");
+    for(let i=0;i<30;i++)add.run("matter-"+i,"MAT-SEED-"+i,"Seed "+String(i).padStart(2,"0"),"active",null,null,null,null,null,null);
+    add.run("closed","MAT-CLOSED","Closed <script>alert(1)</script>","closed","123/2026","BRPT010000012026","Forum & court","Bihar","Commercial","Evidence");
+    add.run("archived","MAT-ARCHIVE","Archived matter","archived",null,null,null,null,null,null);
+    f.sql.exec("INSERT INTO matter_clients VALUES('closed','c1'),('closed','c2')");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const get=path=>f.req(path,opts);
+    const page=await get("/office/matters");assert.equal(page.status,200);
+    assert.equal(page.headers.get("cache-control"),"no-store");
+    assert.match(page.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await page.text();
+    assert.match(html,/32 records/);assert.match(html,/Page 1 of 2/);assert.match(html,/rel="next"/);
+    assert.match(html,/Assigned &lt;script&gt;/);assert.doesNotMatch(html,/<script|MAT-CLOSED|MAT-ARCHIVE|Seed 29/);
+    const last=await (await get("/office/matters?page=999")).text();
+    assert.match(last,/Page 2 of 2/);assert.match(last,/Seed 29/);assert.match(last,/rel="prev"/);assert.doesNotMatch(last,/rel="next"/);
+    const closed=await (await get("/office/matters?status=closed")).text();
+    assert.match(closed,/1 record<\/span>/);assert.match(closed,/MAT-CLOSED/);assert.doesNotMatch(closed,/MAT-ARCHIVE|MAT-SEED|<script/);
+    const archived=await (await get("/office/matters?status=archived")).text();
+    assert.match(archived,/MAT-ARCHIVE/);assert.doesNotMatch(archived,/MAT-CLOSED/);
+    assert.match(await (await get("/office/matters?status=all")).text(),/34 records/);
+    for(const path of ["/office/matters?status=unknown","/office/matters?status=toString","/office/matters?page=0","/office/matters?page=1&page=2","/office/matters?status=active&status=all","/office/matters?q=private","/office/matters/detail?id=closed&id=archived","/office/matters/detail?id=closed&client_page=0","/office/matters/detail?id="+encodeURIComponent("\u0000")]){
+      assert.equal((await get(path)).status,400,path);
+    }
+    const detail=await get("/office/matters/detail?id=closed");assert.equal(detail.status,200);
+    assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
+    assert.equal(detail.headers.get("referrer-policy"),"same-origin");
+    const d=await detail.text();assert.match(d,/MAT-CLOSED/);assert.match(d,/BRPT010000012026/);assert.match(d,/Forum &amp; court/);assert.match(d,/Bihar/);assert.match(d,/Commercial/);assert.match(d,/Evidence/);assert.match(d,/Associated clients/);assert.match(d,/Other client/);assert.match(d,/href="\/office\/clients\/detail\?id=c1"/);assert.doesNotMatch(d,/<script|PRIVATE INTERNAL NOTE/);
+    assert.equal((await get("/office/matters/detail?id=missing")).status,404);
+    assert.match(await (await get("/office/matters/detail?id=archived")).text(),/No linked clients recorded/);
+    assert.equal((await f.req("/office/matters/detail?id=closed",{...opts,method:"POST"})).status,405);
+    assert.equal((await f.req("/office/matters/delete",{...opts,method:"POST"})).status,405);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+test("P03C linked-client pagination preserves historical associations",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const add=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES(?,?,?,?,?)");
+    const link=f.sql.prepare("INSERT INTO matter_clients(matter_id,client_id) VALUES(?,?)");
+    for(let i=0;i<30;i++){add.run("linked-"+i,"LC-"+i,"Linked "+String(i).padStart(2,"0"),"individual",i===29?"archived":"active");link.run("m1","linked-"+i);}
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const first=await (await f.req("/office/matters/detail?id=m1",opts)).text();
+    assert.match(first,/31 records/);assert.match(first,/Page 1 of 2/);assert.match(first,/id=m1&amp;client_page=2/);assert.doesNotMatch(first,/LC-29/);
+    const second=await (await f.req("/office/matters/detail?id=m1&client_page=2",opts)).text();
+    assert.match(second,/Page 2 of 2/);assert.match(second,/LC-29/);assert.match(second,/Archived/);assert.match(second,/Synthetic/);
+    assert.doesNotMatch(second,/Other client|PRIVATE INTERNAL NOTE/);
+  }finally{f.sql.close();}
+});
+test("P03C matter details deny non-owner roles, missing sessions and wrong Access mapping",async()=>{
+  for(const role of ["associate","accounts","client"]){
+    const f=fixture();try{
+      workspaceRecords(f);
+      f.sql.exec("UPDATE matters SET status='closed' WHERE id='m2'; INSERT INTO matter_assignments VALUES('m2','staff')");
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
+      const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,403);
+      const list=await f.req("/office/matters?status=all&page=1",opts);
+      if(role==="associate"){
+        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.doesNotMatch(html,/MAT-2|Unassigned private matter|Matter directory pages|\/office\/matters\/detail/);
+      }else assert.equal(list.status,403);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    workspaceRecords(f);
+    const s=await f.login("office","staff"),path="/office/matters/detail?id=m1";
+    assert.equal((await f.req(path,{headers:{"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
+    for(const access of ["wrong-sub","wrong-email",""])assert.equal((await f.req(path,{headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":access}})).status,403);
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await f.req(path,{headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
+  }finally{f.sql.close();}
+});
+
+const syntheticMatterFields={title:"Synthetic <matter>",case_number:"123/2026",cnr_number:"brpt010000012026",forum:"Synthetic forum",jurisdiction:"Bihar",category:"Commercial",stage:"Evidence"};
+function matterFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/matters/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected matter form "+action);
+  const fields={};for(const match of form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g))fields[match[1]]=match[2];
+  assert.ok(fields.csrf);return fields;
+}
+test("P03C authenticated matter create and edit forms persist metadata and multiple clients",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('archived','OLD','Archived invisible','other','archived'),('escaped','ESC','Name <script>','company','active')");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const get=path=>f.req(path,opts);
+    const post=(action,fields,clients=[],extra={})=>{
+      const body=new URLSearchParams(fields);for(const id of clients)body.append("client_id",id);
+      return f.req("/office/matters/"+action,{method:"POST",body,headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded",...extra}});
+    };
+    const newPage=await get("/office/matters/new");
+    assert.equal(newPage.status,200);assert.equal(newPage.headers.get("cache-control"),"no-store");assert.equal(newPage.headers.get("referrer-policy"),"same-origin");assert.match(newPage.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await newPage.text();assert.match(html,/name="client_id" value="c1"/);assert.match(html,/name="client_id" value="c2"/);assert.match(html,/Name &lt;script&gt;/);assert.doesNotMatch(html,/Archived invisible|<script/);
+    assert.match(await (await get("/office/matters")).text(),/href="\/office\/matters\/new"/);
+    const fields={...matterFields(html,"create"),...syntheticMatterFields};
+    assert.equal((await post("create",fields,[])).status,400);
+    assert.equal((await post("create",fields,["c1","archived"])).status,409);
+    assert.equal((await post("create",fields,["c1","c2"],{Origin:"null"})).status,403);
+    assert.equal((await post("create",fields,["c1","c2"],{"Cf-Access-Jwt-Assertion":"wrong-sub"})).status,403);
+    assert.equal((await get("/office/matters/create")).status,405);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matters").get().n,2);
+    const created=await post("create",fields,["c1","c2"]);assert.equal(created.status,303);
+    const loc=new URL(created.headers.get("location"));assert.equal(loc.origin,origin);assert.equal(loc.pathname,"/office/matters/detail");
+    const id=loc.searchParams.get("id"),path=loc.pathname+loc.search;
+    const m=f.sql.prepare("SELECT * FROM matters WHERE id=?").get(id);
+    assert.match(m.matter_code,/^MAT-[A-F0-9]{12}$/);assert.equal(m.cnr_number,"BRPT010000012026");
+    assert.equal((await post("create",fields,["c1","c2"])).status,409);
+    const detail=await get(path);assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
+    const body=await detail.text();assert.match(body,/Synthetic &lt;matter&gt;/);assert.match(body,/Associated clients/);assert.match(body,/Other client/);assert.doesNotMatch(body,/<script/);
+    const edit={...matterFields(body,"edit"),...syntheticMatterFields,title:"Updated synthetic",stage:"Arguments"};
+    assert.equal((await post("edit",edit,["c1"])).status,400);
+    assert.equal((await post("edit",edit)).status,303);assert.equal((await post("edit",edit)).status,409);
+    const updated=f.sql.prepare("SELECT * FROM matters WHERE id=?").get(id);assert.equal(updated.title,"Updated synthetic");assert.equal(updated.stage,"Arguments");assert.equal(updated.matter_code,m.matter_code);
+    assert.deepEqual(f.sql.prepare("SELECT client_id FROM matter_clients WHERE matter_id=? ORDER BY client_id").all(id).map(r=>r.client_id),["c1","c2"]);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.create","matter.edit"]);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM client_memberships").get().n,1);
+    f.sql.prepare("UPDATE matters SET status='closed' WHERE id=?").run(id);
+    const closed=await get(path);assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'self'/);const closedBody=await closed.text();assert.doesNotMatch(closedBody,/action="\/office\/matters\/(edit|add-clients|close)"/);matterFields(closedBody,"reopen");matterFields(closedBody,"archive");
+  }finally{f.sql.close();}
+});
+test("P03C matter registration denies other roles and safely handles empty or large client pickers",async()=>{
+  for(const role of ["associate","accounts","client"]){
+    const f=fixture();try{
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+      assert.equal((await f.req("/office/matters/new",opts)).status,403);
+      for(const action of ["create","edit","add-clients","close","reopen","archive","restore"])assert.equal((await f.req("/office/matters/"+action,{method:"POST",body:"csrf=bad",headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,403);
+      assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matters").get().n,0);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    assert.equal((await f.req("/office/matters/new?x=1",opts)).status,400);
+    f.sql.exec("UPDATE clients SET status='archived'");
+    const empty=await f.req("/office/matters/new",opts);assert.match(empty.headers.get("content-security-policy"),/form-action 'none'/);assert.match(await empty.text(),/Register or restore an active client/);
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')");
+    for(let i=0;i<201;i++)insert.run("seed-"+i,"SEED-"+i,"Synthetic "+i);
+    const large=await f.req("/office/matters/new",opts);assert.equal(large.status,200);assert.match(large.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await large.text();assert.match(html,/paginated selector/);assert.match(html,/action="\/office\/matters\/pick-clients"/);assert.doesNotMatch(html,/name="csrf"|name="client_id"/);
+    assert.equal((await f.req("/office/matters/new",{headers:{"Cf-Access-Jwt-Assertion":"valid"}})).status,303);
+    assert.equal((await f.req("/office/matters/create",{method:"POST",body:"csrf=bad",headers:{"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}})).status,401);
+  }finally{f.sql.close();}
+});
+
+test("P03C owner lifecycle and additional-client forms enforce state, history and fresh tokens",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('c3','OLD','Archived option','other','archived')");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const path="/office/matters/detail?id=m1",get=async()=>{const r=await f.req(path,opts);assert.equal(r.status,200);return r.text();};
+    const post=(action,fields,clients=[],extra={})=>{
+      const body=new URLSearchParams(fields);for(const id of clients)body.append("client_id",id);
+      return f.req("/office/matters/"+action,{method:"POST",body,headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded",...extra}});
+    };
+    const initial=await get(),add=matterFields(initial,"add-clients"),oldClose=matterFields(initial,"close");
+    const addBody=initial.split('action="/office/matters/add-clients">')[1].split("</form>")[0];
+    assert.match(addBody,/name="client_id" value="c2"/);assert.doesNotMatch(addBody,/name="client_id" value="c1"|Archived option/);
+    assert.equal((await post("add-clients",add,["c1"])).status,409);
+    assert.equal((await post("add-clients",add,["c3"])).status,409);
+    assert.equal((await post("add-clients",add,["c2"])).status,303);
+    assert.equal((await post("add-clients",add,["c2"])).status,409);
+    assert.equal((await post("close",oldClose)).status,409);
+    const close=matterFields(await get(),"close");
+    assert.equal((await post("close",close,[],{Origin:"null"})).status,403);
+    assert.equal((await post("close",close)).status,303);
+    const closed=await get();assert.doesNotMatch(closed,/action="\/office\/matters\/(edit|add-clients|close)"/);
+    const reopen=matterFields(closed,"reopen"),archive=matterFields(closed,"archive");
+    assert.equal((await post("archive",archive)).status,303);
+    assert.equal((await post("reopen",reopen)).status,409);
+    const archived=await get();assert.doesNotMatch(archived,/action="\/office\/matters\/(edit|add-clients|close|reopen|archive)"/);
+    assert.equal((await post("restore",matterFields(archived,"restore"))).status,303);
+    assert.equal(f.sql.prepare("SELECT status FROM matters WHERE id='m1'").get().status,"closed");
+    const fresh=matterFields(await get(),"reopen");
+    f.sql.exec("UPDATE clients SET status='archived' WHERE id='c2'");
+    assert.equal((await post("reopen",fresh)).status,409);
+    f.sql.exec("UPDATE clients SET status='active' WHERE id='c2'");
+    assert.equal((await post("reopen",fresh)).status,303);
+    assert.equal((await post("reopen",fresh)).status,409);
+    assert.equal(f.sql.prepare("SELECT status FROM matters WHERE id='m1'").get().status,"active");
+    assert.equal(f.sql.prepare("SELECT matter_code FROM matters WHERE id='m1'").get().matter_code,"MAT-1");
+    assert.deepEqual(f.sql.prepare("SELECT client_id FROM matter_clients WHERE matter_id='m1' ORDER BY client_id").all().map(r=>r.client_id),["c1","c2"]);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE matter_id='m1'").get().n,1);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings WHERE matter_id='m1'").get().n,1);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.add-clients","matter.close","matter.archive","matter.restore","matter.reopen"]);
+    for(const action of ["add-clients","close","reopen","archive","restore"])assert.equal((await f.req("/office/matters/"+action,opts)).status,405);
+    assert.equal((await f.req("/office/matters/remove-client",{...opts,method:"POST"})).status,405);
+  }finally{f.sql.close();}
+});
+
+test("Owner private search uses POST bodies, literal matching and restricted pagination",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const insert=f.sql.prepare("INSERT INTO matters(id,matter_code,title,case_number,cnr_number,forum,status) VALUES(?,?,?,?,?,?,?)");
+    for(let i=0;i<31;i++)insert.run("search-"+i,"MAT-SEARCH-"+i,"Confidential <sample> "+String(i).padStart(2,"0"),"CASE-"+i,null,"Synthetic forum","active");
+    insert.run("closed-search","MAT-CL","Other","CLOSED-1","BRPT010000012026","Special %_ forum","closed");
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const search=(kind,fields,extra={})=>f.req("/office/"+kind+"/search",{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const first=await search("matters",{q:"Confidential <sample>",status:"all"});
+    assert.equal(first.status,200);assert.equal(first.headers.get("cache-control"),"no-store");assert.equal(first.headers.get("referrer-policy"),"same-origin");
+    assert.equal(first.headers.get("location"),null);
+    const html=await first.text();assert.match(html,/31 records/);assert.match(html,/Page 1 of 2/);assert.match(html,/name="page" value="2"/);assert.match(html,/Confidential &lt;sample&gt;/);assert.doesNotMatch(html,/href="[^"]*q=|MAT-SEARCH-30/);
+    const last=await search("matters",{q:"Confidential <sample>",status:"all",page:"2"});assert.match(await last.text(),/MAT-SEARCH-30/);
+    assert.match(await (await search("matters",{q:"brpt010000012026",status:"closed"})).text(),/MAT-CL/);
+    assert.match(await (await search("matters",{q:"%_",status:"all"})).text(),/MAT-CL/);
+    assert.match(await (await search("matters",{q:"' OR 1=1 --",status:"all"})).text(),/No matters match/);
+    const clientResult=await search("clients",{q:"Synthetic",status:"all"});assert.equal(clientResult.status,200);assert.match(await clientResult.text(),/href="\/office\/clients\/detail\?id=c1">TEST<\/a>/);
+    for(const kind of ["clients","matters"]){
+      assert.equal((await f.req("/office/"+kind+"?q=secret",{headers})).status,400);
+      assert.equal((await f.req("/office/"+kind+"/search",{headers})).status,405);
+      assert.equal((await search(kind,{q:"secret",status:"all"},{Origin:"https://evil.example"})).status,403);
+      assert.equal((await search(kind,{q:"secret",status:"all"},{"Cf-Access-Jwt-Assertion":"wrong-sub"})).status,403);
+      assert.equal((await search(kind,{q:"a".repeat(101),status:"all"})).status,400);
+      assert.equal((await search(kind,[["q","x"],["q","y"],["status","all"]])).status,400);
+    }
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+test("Paginated picker preserves selection across POST searches and creates only after confirmation",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES(?,?,?,'individual',?)");
+    for(let i=0;i<210;i++)insert.run("pick-"+i,"PICK-"+i,"Picker "+String(i).padStart(3,"0"),"active");
+    insert.run("ineligible","NO-PICK","Picker archived","archived");
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const pick=(fields,extra={})=>f.req("/office/matters/pick-clients",{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const base=[["mode","create"],["id",""]];
+    const page=await pick([...base,["q","Picker"]]);assert.equal(page.status,200);const h=await page.text();assert.match(h,/Page 1 of 9/);assert.match(h,/value="pick-0"/);assert.doesNotMatch(h,/Picker archived|value="pick-25"|href="[^"]*q=/);
+    const next=await pick([...base,["q","Picker"],["choose","pick-0"],["page","2"]]);assert.equal(next.status,200);const n=await next.text();assert.match(n,/name="selected" value="pick-0"/);assert.match(n,/value="pick-25"/);assert.match(n,/Page 2 of 9/);
+    const review=await pick([...base,["q","Picker"],["selected","pick-0"],["choose","pick-25"],["command","continue"]]);assert.equal(review.status,200);
+    const final=await review.text();assert.match(final,/name="client_id" value="pick-0"/);assert.match(final,/name="client_id" value="pick-25"/);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+    const finalForm=final.split('<form class="client-edit" method="post" action="/office/matters/create">')[1].split("</form>")[0];
+    const body=new URLSearchParams(syntheticMatterFields);
+    for(const match of finalForm.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g))body.append(match[1],match[2]);
+    assert.deepEqual(body.getAll("client_id"),["pick-0","pick-25"]);assert.equal(body.getAll("csrf").length,1);
+    const created=await f.req("/office/matters/create",{method:"POST",headers,body});assert.equal(created.status,303);
+    const id=new URL(created.headers.get("location")).searchParams.get("id");
+    assert.deepEqual(f.sql.prepare("SELECT client_id FROM matter_clients WHERE matter_id=? ORDER BY client_id").all(id).map(x=>x.client_id),["pick-0","pick-25"]);
+    const add=await pick([["mode","add-clients"],["id",id],["q","Picker"],["choose","pick-1"],["command","continue"]]);assert.equal(add.status,200);assert.match(await add.text(),/name="client_id" value="pick-1"/);
+    assert.equal((await pick([...base,["q",""],["selected","ineligible"]])).status,409);
+    assert.equal((await pick([...base,["q",""],["selected","pick-0"],["choose","pick-0"]])).status,400);
+    assert.equal((await pick([...base,["q",""]],{Origin:"null"})).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
+    // The private picker and search endpoints must never expand associate scope.
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const associate=await f.login("office","staff"),associateHeaders={...headers,Cookie:associate.cookie};
+    for(const route of ["/office/clients/search","/office/matters/search","/office/matters/pick-clients"]){
+      assert.equal((await f.req(route,{method:"POST",headers:associateHeaders,body:"q=secret&status=all"})).status,403);
+    }
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
   }finally{f.sql.close();}
 });
