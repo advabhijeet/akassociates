@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes integrated; latest CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend implemented, exact-head CI pending.
 
 ## Increments
 
@@ -205,3 +205,35 @@ multi-page picker deferred; automated coverage passed. No real data.
   Expected 64 tests; exact-head CI pending. No remote deployment.
 - Review register: P03D-REVIEW.md. Per Owner direction, revisit design
   limitations after all P03D items are implemented, before acceptance.
+
+
+## P03D.5 staff profile and account-state backend
+
+- Migration 0009 adds nullable display_name and optimistic staff_revision
+  to users plus immutable audit-linked staff_profile_history snapshots.
+  No changes to existing identities, roles, statuses or assignments.
+- Owner can rename own profile or non-owner staff; cannot suspend,
+  reactivate, rename another owner, promote to Owner or convert clients.
+  Suspend active staff; activate invited/suspended staff only with
+  existing nonempty verified Auth0 and staff Access identity mappings
+  and no client memberships. No identity linking by email.
+- Role changes between associate and accounts require suspended status,
+  no matter assignments and no client memberships; remain suspended
+  pending separate activation. All state/role transitions require
+  reasons and delete existing portal sessions in the same transaction.
+  Suspension preserves links; reactivation restores eligible assigned
+  access after fresh login. Provider sessions and external Access
+  policies are not changed.
+- Target-bound HMAC, exact Origin, optimistic revision, fresh owner
+  session and Access guard, audit and profile history snapshots including
+  old/new names, roles/statuses and actor/target emails. Sentinel forces
+  rollback on silently ignored history or session deletion.
+- Login callback now guards session issuance against identity/account
+  revision changes and current client membership within the batch.
+  A suspension/reactivation race cannot reissue an old callback session.
+- Four staff tests, one login issuance race test, actual local D1
+  upgrade/rollback tests added. Expected 69 tests; latest CI pending.
+- Staff directory, account management forms, assignment display names,
+  pending onboarding/invitation records and independently verified
+  external provisioning procedure remain next. No new live staff,
+  external invitations, credentials or remote migrations/deployment.
