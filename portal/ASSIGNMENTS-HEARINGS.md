@@ -340,3 +340,39 @@ multi-page picker deferred; automated coverage passed. No real data.
 - No remote migration, deployment or provider changes. Next P03D.7
   after exact-head CI: enhanced hearing workflows, scoped associate
   writes, shared/private notes, corrections and revision history.
+
+
+## P03D.7 — Enhanced hearing workflow engine (first increment)
+
+- P03D.6 exact head 1edab8a passed 75/75 tests, all three workflows,
+  actual local D1 and deployment boundary, zero vulnerabilities.
+- Migration 0012 adds hearing time (IST), courtroom, bench, listing
+  type, shared notes, outcome and disposition. Legacy internal_notes
+  remain Owner-confidential; no existing private text copied to shared
+  notes. Adjournment is a distinct disposition on a completed hearing,
+  not a replacement for the original hearing record.
+- New enhanced mutation engine supports schedule, revise/reschedule,
+  outcome, adjournment, cancellation by Owner or currently assigned
+  active associate. Terminal corrections require Owner and reason;
+  preserve terminal status/disposition. Active parent matter required.
+  Published hearings remain locked pending P03D.8. No automatic next
+  date creation or publication changes.
+- Dedicated HMAC namespace, exact Origin, current active session,
+  immutable Access identity and current assignment transaction guard.
+  Associate cannot submit Owner-confidential note fields. Complete
+  prior/resulting lifecycle field snapshots, including confidential
+  notes, are stored in audit-linked hearing_revision_history; these
+  must never be selected into associate/client renderers. Existing
+  legacy date/status history preserved without invented old snapshots.
+- Shared and Owner-confidential notes up to 6,000 characters each,
+  outcome 4,000, encoded request ceiling 64 KiB for enhanced workflow
+  only. Combined multibyte fields may reach the encoded cap before
+  individual text caps. Other private forms retain 16 KiB.
+- Three additional engine tests and actual D1 migration, privacy,
+  rollback, assignment and correction coverage. Expected 78 tests;
+  exact-head CI pending. Enhanced engine not yet routed. Existing
+  owner-only hearing routes remain unchanged until integrated cutover.
+- Next: replace legacy HTTP lifecycle forms/routes with enhanced
+  workflow, explicit field-level read boundaries, shared-note UI,
+  Owner-only revision history and separate next-hearing scheduling
+  in the outcome flow. No remote migration/deployment.
