@@ -1,4 +1,5 @@
 // P03D.3: scoped hearing views, owner-only lifecycle controls.
+import {ownerPublicationSection} from "./publication-directory.mjs";
 import {hearingFormToken,todayIST} from "./hearing-mutations.mjs";
 import {validId,validPage,hiddenField} from "./private-read.mjs";
 const BASE="/office/hearings",LIMIT=25;
@@ -54,26 +55,27 @@ export async function hearingView(db,p,url,raw){
     return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Schedule hearing</h2><a href="'+esc(matterHref(m.id))+'">Return to matter</a></div><p>'+esc(m.matter_code)+' · '+esc(m.title)+'</p><p class="module-note">Past dates are permitted for historical records. Internal notes remain private. No automatic client publication.</p>'+await form(raw,"create",m)+'</section>'};
   }
   if(url.pathname===HEARING_DETAIL){
-    const id=url.searchParams.get("id"),requested=readPage(url,"history_page");
-    if(!allowed(url,owner?["id","history_page"]:["id"])||!validId(id)||requested===null)return invalid();
-    const columns="h.id,h.matter_id,h.hearing_date,h.purpose,h.status,m.matter_code,m.title,m.status AS matter_status"+(owner?",h.revision,h.internal_notes,h.cancellation_reason,h.published_at,h.published_by":"");
+    const id=url.searchParams.get("id"),requested=readPage(url,"history_page"),publicationPage=readPage(url,"publication_page");
+    if(!allowed(url,owner?["id","history_page","publication_page"]:["id"])||!validId(id)||requested===null||publicationPage===null)return invalid();
+    const columns="h.id,h.matter_id,h.hearing_date,h.purpose,h.status,m.matter_code,m.title,m.status AS matter_status"+(owner?",h.revision,h.internal_notes,h.cancellation_reason,h.client_summary,h.published_at,h.published_by":"");
     const h=await stmt(db,"SELECT "+columns+" FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE h.id=?"+restriction,[id,...args]).first();
     if(!h)return missing();
     const fields=[["Matter",h.matter_code+" · "+h.title],["Hearing date (IST)",h.hearing_date],["Purpose",h.purpose],["Status",labels[h.status]]];
     if(owner)fields.push(["Internal notes",h.internal_notes],["Cancellation reason",h.cancellation_reason],["Publication",h.published_at?"Published (locked)":"Not published"]);
     const details=fields.map(([k,v])=>'<dt>'+k+'</dt><dd class="hearing-text">'+esc(v)+'</dd>').join("");
-    let extra="";
+    let extra="",publicationForms=false;
     if(owner){
       if(h.matter_status==="active"&&h.status==="scheduled"&&!h.published_at&&!h.published_by){
         extra='<section class="panel"><h2>Edit or reschedule hearing</h2>'+await form(raw,"edit",h)+'</section>';
         if(h.hearing_date<=todayIST())extra+='<section class="panel"><h2>Record hearing outcome</h2>'+await form(raw,"complete",h)+'</section>';
         else extra+='<section class="panel"><p class="module-note">Completion is available on or after the hearing date (IST).</p></section>';
         extra+='<section class="panel"><h2>Cancel hearing</h2>'+await form(raw,"cancel",h)+'</section>';
-      }else extra='<section class="panel"><p class="module-note">This hearing is locked against lifecycle edits. Completed, cancelled, published or inactive-matter records are read-only.</p></section>';
+      }else extra='<section class="panel"><p class="module-note">This hearing is locked against lifecycle edits. Publication controls may still be available below.</p></section>';
       const history=await paged(db,"SELECT a.action,a.created_at,h.previous_date,h.previous_status,h.resulting_date,h.resulting_status","FROM hearing_history h JOIN audit_events a ON a.id=h.audit_id WHERE h.hearing_id=?",[id],"ORDER BY a.created_at DESC,h.audit_id DESC",requested);
       extra+='<section class="panel"><h2>Hearing history</h2>'+(history.records.length?table(["Action","Previous date","New date","Previous status","New status","Recorded (UTC)"],history.records.map(x=>[esc(x.action),esc(x.previous_date),esc(x.resulting_date),esc(labels[x.previous_status]),esc(labels[x.resulting_status]),esc(x.created_at)])):'<p class="empty">No recorded changes. Legacy hearings have no backdated history.</p>')+nav(history,page=>href(HEARING_DETAIL,{id,history_page:String(page)}),"Hearing history pages")+'</section>';
+      const publication=await ownerPublicationSection(db,p,raw,h,url,publicationPage);extra+=publication.html;publicationForms=publication.postForms;
     }
-    return {status:200,postForms:owner&&h.matter_status==="active"&&h.status==="scheduled"&&!h.published_at&&!h.published_by,html:'<section class="panel"><div class="panel-head"><h2>Hearing details</h2><a href="'+esc(matterHref(h.matter_id))+'">Return to matter</a></div><dl class="detail">'+details+'</dl></section>'+extra};
+    return {status:200,postForms:owner&&(publicationForms||h.matter_status==="active"&&h.status==="scheduled"&&!h.published_at&&!h.published_by),html:'<section class="panel"><div class="panel-head"><h2>Hearing details</h2><a href="'+esc(matterHref(h.matter_id))+'">Return to matter</a></div><dl class="detail">'+details+'</dl></section>'+extra};
   }
   const status=url.searchParams.get("status")??"week",matterId=url.searchParams.get("matter_id"),requested=readPage(url);
   if(url.pathname!==BASE||!allowed(url,["status","matter_id","page"])||!Object.hasOwn(filters,status)||requested===null||(matterId!==null&&!validId(matterId)))return invalid();
