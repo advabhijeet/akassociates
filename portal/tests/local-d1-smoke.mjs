@@ -10,6 +10,7 @@ import {assignmentFormToken,mutateAssignment} from "../src/assignment-mutations.
 import {hearingFormToken,mutateHearing} from "../src/hearing-mutations.mjs";
 import {publicationFormToken,mutatePublication} from "../src/publication-mutations.mjs";
 import {staffFormToken,mutateStaff} from "../src/staff-mutations.mjs";
+import {onboardingFormToken,mutateOnboarding} from "../src/onboarding-mutations.mjs";
 import {clientHearingData} from "../src/client-hearings.mjs";
 const tools=process.argv[2];
 if(!tools)throw Error("Supply the isolated Wrangler installation directory");
@@ -264,6 +265,30 @@ try{
   assert.equal((await staffRow()).status,"active");assert.equal(await staffSessionCount(),0);assert.deepEqual(await staffCounts(),[3,24]);
   assert.equal((await staffRow()).subject,staffBefore.subject);assert.equal((await staffRow()).email,staffBefore.email);
   console.log("P03D staff D1 acceptance passed: additive profile upgrade, audit history, suspension/session revocation, existing links, reactivation and rollback.");
+  // P03D.5: a request is not an identity; explicit linkage and activation.
+  const onboardingCfg={origin,auth0Issuer:"https://synthetic.jp.auth0.com/",accessIssuer:access.issuer};
+  const onboardingPost=(action,fields)=>mutateOnboarding(db,p,access,raw,new Request(origin+"/office/staff/onboarding/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fields)}),onboardingCfg,action);
+  const onboardingRequest={id:"new",revision:"initial",csrf:await onboardingFormToken(raw,"request","new","initial"),display_name:"Synthetic New Advocate",email:"new-staff@example.test",role:"associate"};
+  const onboardingCounts=async()=>[(await first("SELECT COUNT(*) n FROM staff_onboarding")).n,(await first("SELECT COUNT(*) n FROM staff_onboarding_history")).n,await count()];
+  await run("CREATE TRIGGER synthetic_onboarding_failure BEFORE INSERT ON staff_onboarding_history BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(onboardingPost("request",onboardingRequest));assert.deepEqual(await onboardingCounts(),[0,0,24]);
+  await run("DROP TRIGGER synthetic_onboarding_failure");
+  const onboarded=await onboardingPost("request",onboardingRequest);assert.equal(onboarded.status,303);assert.equal((await onboardingPost("request",onboardingRequest)).status,409);
+  assert.equal((await first("SELECT COUNT(*) n FROM users WHERE email=?","new-staff@example.test")).n,0);
+  await run("INSERT INTO users(id,issuer,subject,email,role,status,display_name) VALUES(?,?,?,?,?,?,?)","new-staff",onboardingCfg.auth0Issuer,"synthetic-new","new-staff@example.test","associate","invited","Synthetic New Advocate");
+  await run("INSERT INTO staff_access_identities VALUES(?,?,?)","new-staff",access.issuer,"synthetic-new-access");
+  const newActivation={id:"new-staff",revision:"initial",csrf:await staffFormToken(raw,"activate","new-staff","initial"),reason:"Synthetic activation"};
+  assert.equal((await staffPost("activate",newActivation)).status,409);
+  const pendingOnboarding=await first("SELECT * FROM staff_onboarding WHERE id=?",onboarded.id);
+  const onboardingLink={id:onboarded.id,revision:pendingOnboarding.revision,csrf:await onboardingFormToken(raw,"link",onboarded.id,pendingOnboarding.revision),user_id:"new-staff",confirm:"yes",reason:"Synthetic independent verification"};
+  await run("CREATE TRIGGER synthetic_onboarding_failure BEFORE INSERT ON staff_onboarding_history BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(onboardingPost("link",onboardingLink));assert.deepEqual(await first("SELECT * FROM staff_onboarding WHERE id=?",onboarded.id),pendingOnboarding);assert.deepEqual(await onboardingCounts(),[1,1,25]);
+  await run("DROP TRIGGER synthetic_onboarding_failure");
+  assert.equal((await onboardingPost("link",onboardingLink)).status,303);assert.equal((await onboardingPost("link",onboardingLink)).status,409);
+  assert.equal((await first("SELECT status FROM users WHERE id=?","new-staff")).status,"invited");
+  assert.equal((await staffPost("activate",newActivation)).status,303);
+  assert.equal((await first("SELECT status FROM users WHERE id=?","new-staff")).status,"active");assert.deepEqual(await onboardingCounts(),[1,2,27]);
+  console.log("P03D onboarding D1 acceptance passed: no implicit account creation, explicit verified link, activation gate, replay and rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
