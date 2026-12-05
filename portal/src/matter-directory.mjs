@@ -1,5 +1,6 @@
 // Owner matter management and independently scoped read-only associate details.
 import {matterFormToken,MATTER_FIELDS,MATTER_CLIENT_LIMIT} from "./matter-mutations.mjs";
+import {matterHearingLinks} from "./hearing-directory.mjs";
 import {ownerAssignmentSection} from "./assignment-directory.mjs";
 import {searchNav,searchParams,validTerm,validPage,validId} from "./private-read.mjs";
 const BASE="/office/matters",DETAIL=BASE+"/detail",NEW=BASE+"/new",LIMIT=25,CLIENT_PICKER_LIMIT=200;
@@ -132,7 +133,7 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
     const linked=clients.length?table(["Client code","Client name","Type","Status"],clients.map(c=>['<a href="'+escape(href("/office/clients/detail",{id:c.id}))+'">'+escape(c.client_code)+'</a>',escape(c.display_name),escape(c.client_type),escape(statuses[c.status])])):'<p class="empty">No linked clients recorded.</p>';
     const editable=m.status==="active";
     const edit=editable?'<section class="panel"><h2>Edit matter</h2><p class="module-note">Editing preserves the matter code and existing client associations.</p>'+await matterForm(raw,"edit",m)+'</section>':"";
-    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+edit+await addClientsForm(db,raw,m,total)+await ownerAssignmentSection(db,p,raw,m,url,assignmentPages)+await lifecycleForms(raw,m)};
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,m.id,m.status)+edit+await addClientsForm(db,raw,m,total)+await ownerAssignmentSection(db,p,raw,m,url,assignmentPages)+await lifecycleForms(raw,m)};
   }
   const query=privateQuery?searchParams(privateQuery,Object.keys(statuses)):{q:"",status:url.searchParams.get("status")??"active",page:url.searchParams.get("page")??"1"};
   if(url.pathname!==BASE||!allowedParams(url,["status","page"])||!query||!Object.hasOwn(statuses,query.status)||!/^[1-9][0-9]{0,6}$/.test(query.page))return invalid();
@@ -171,5 +172,5 @@ export async function associateMatterView(db,p,url){
   if(!await stmt(db,"SELECT 1 AS ok FROM matters m WHERE "+scope,args).first())return missing();
   const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:m[key])+'</dd>').join("");
   const linked=clients.length?table(["Client code","Client name","Type"],clients.map(c=>[escape(c.client_code),escape(c.display_name),escape(c.client_type)])):'<p class="empty">No active linked clients in your scope.</p>';
-  return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">Assigned matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Read-only assigned matter. Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'};
+  return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">Assigned matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Read-only assigned matter. Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,id,m.status)};
 }
