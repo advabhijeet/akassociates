@@ -164,3 +164,72 @@ silently suppressed; include this resilience hardening in the remaining
 pre-deployment audit. Provider MFA, entitlements, request logging,
 verified backup/recovery, exact migration inventory, dry run and
 synthetic role acceptance remain mandatory. No remote changes or merge.
+
+
+## P03D.9.4 legacy audit hardening and staging preparation
+
+7c33793 passed all three workflows. c03aa6a adds an independent
+transaction-integrity guard to client and matter mutations. A missing
+expected audit row (actor, action, resource type and ID) after a successful
+revision causes the resource table's NOT NULL constraint to abort the
+batch. This deliberately uses a different table from audit_events so the
+check is not defeated by the same ignored audit INSERT. Existing guarded
+write, replay, eligibility and association checks remain unchanged.
+Extended SQLite and actual local D1 regression checks cover ignored
+audit writes during client creation/archival, matter creation,
+add-only client association and matter closure. Exact c03aa6a passed
+all three workflows, 86/86 tests, actual local D1 and deployment boundary,
+zero reported dependency vulnerabilities (portal run 47516930037).
+No new migrations; 0006–0013 remain the expected pending remote set,
+subject to actual inventory verification.
+
+### Operator gate A — local-only candidate rehearsal
+
+Use a clean detached worktree at the exact code candidate c03aa6a
+(full SHA c03aa6a9588755c3717f8eea514f8e3c6c69cb8c).
+Confirm origin is advabhijeet/akassociates before fetching. Preserve
+any existing local changes and use a new worktree path; do not switch
+or reset an existing workspace. Use Node 22.23.4 and Wrangler 4.171.0,
+matching CI. From the candidate portal directory:
+
+    npm ci --ignore-scripts
+    npm test
+    npm audit --audit-level=high
+    npx --yes --package=wrangler@4.171.0 wrangler d1 migrations list ak-chambers-db-staging --local
+    npx --yes --package=wrangler@4.171.0 wrangler d1 migrations apply ak-chambers-db-staging --local
+    npx --yes --package=wrangler@4.171.0 wrangler d1 migrations list ak-chambers-db-staging --local
+    npx --yes --package=wrangler@4.171.0 wrangler d1 execute ak-chambers-db-staging --local --command "PRAGMA foreign_key_check;"
+    npx --yes --package=wrangler@4.171.0 wrangler deploy --dry-run --keep-vars --var PORTAL_AUTH_ENABLED:true --var PORTAL_STAFF_ACCESS_ENABLED:true --var PORTAL_AUTH_DIAGNOSTICS:false --var GOOGLE_DRIVE_ENABLED:false
+
+Run node tools/validate-deployment-boundary.js from the worktree root.
+Stop on any nonzero exit or unexpected account/binding/config warning.
+The local D1 must be isolated in the new worktree. Do not remove
+--local or --dry-run. CI already exercised incremental upgrades from
+0001 through 0013 with synthetic pre-existing records; this operator
+step checks the actual Wrangler configuration and fresh migration path.
+The dry run is not evidence of remote binding health or provider policies.
+
+### Operator gate B — remote read-only inventory and backup (not started)
+
+Verify staging account, Worker, database ID and current deployed
+version against wrangler.jsonc, not against Rule & Ratio resources.
+Check actual remote migration inventory and schema before proposing
+any write; expect 0001–0005 applied and 0006–0013 pending, but stop if
+the inventory differs. Inventory synthetic row counts, foreign keys,
+database restore point and current Worker configuration. Take and
+verify a protected backup outside the public repository and establish
+a recovery procedure before applying migrations. Do not share backup
+contents, provider secrets or session identifiers. Remote migration
+and deployment are separate gated actions after review of evidence.
+
+### Operator gate C — live synthetic acceptance (not started)
+
+Verify Auth0 and Access configuration, exact immutable identities,
+MFA, logout, entitlement and no bypass before creating synthetic
+accounts. Exercise Owner, assigned/unassigned Associate, Accounts and
+approved/unapproved Client roles; negative access, stale requests,
+revocation, publication withdrawal, closed/archive/restore and audit
+reconciliation. Check provider logs, browser history and privacy.
+Keep PR draft until live acceptance, with production separately gated.
+No remote actions, dry-run execution, merge or real records performed
+by this documentation change.
