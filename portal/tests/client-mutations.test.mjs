@@ -58,6 +58,12 @@ test("archive dependency guards, failed writes and audit rollback",async()=>{
     await assert.rejects(f.post("archive",fields));
     assert.equal(f.get("existing").status,"active");
     assert.equal(f.get("existing").revision,"initial");assert.deepEqual(f.audit(),[]);
+    f.sql.exec("DROP TRIGGER audit_failure; CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END;");
+    await assert.rejects(f.post("archive",fields));
+    assert.equal(f.get("existing").status,"active");assert.equal(f.get("existing").revision,"initial");assert.deepEqual(f.audit(),[]);
+    const create={csrf:await f.token("create"),display_name:"Synthetic ignored audit",client_type:"individual"};
+    await assert.rejects(f.post("create",create));
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM clients").get().n,1);assert.deepEqual(f.audit(),[]);
     f.sql.exec("DROP TRIGGER audit_failure");
     assert.equal((await f.post("archive",fields)).status,303);
     assert.equal(f.get("existing").status,"archived");assert.equal(f.audit().length,1);
