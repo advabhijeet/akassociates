@@ -410,3 +410,36 @@ multi-page picker deferred; automated coverage passed. No real data.
   deployment, publication changes or real records.
 - Next: validate the integrated candidate and address any defects;
   then P03D.8 client drafts, approval/context and publication invalidation.
+
+
+## P03D.8 — Separate client draft engine (first increment)
+
+- Enhanced hearing interface 50ed094 initially passed 75/78 tests.
+  Three Owner hearing detail tests returned 503 due to a missing SELECT
+  in the revision history query. Application fix 38ff96f passed all
+  three workflows, 78/78 tests, actual local D1 and deployment boundary,
+  zero vulnerabilities. No security assertion weakened.
+- Migration 0013 adds immutable client-facing draft versions and current
+  draft pointers, with actor name/email snapshots, expected hearing and
+  matter revisions, explicit proposed case title, optional case number
+  and forum, and summary. Adds nullable context columns and optional
+  draft-version reference to approved publication snapshots. Existing
+  approved publications remain unchanged; no implicit metadata disclosure.
+- Owner and currently assigned active associates can save draft versions
+  on active matters. Explicit client-safe title and summary required;
+  no automatic copy from internal fields, no audience or approval fields,
+  no hearing or publication changes. Draft can be prepared while an
+  earlier publication remains visible. Draft text limit 4,000 characters;
+  encoded draft form ceiling 64 KiB. Drafts are internal legal staff
+  records, not client-approved content.
+- Dedicated HMAC binds hearing ID and expected hearing/matter/current
+  draft revisions. Current role, session, Access mapping and assignment
+  guard checked inside write transaction. Audit, immutable version and
+  current pointer atomic; stale form, replay, ignored-write rollback.
+- Three new tests and actual D1 extension added; expected 81 tests,
+  latest CI pending. Draft engine not yet routed. Existing publication
+  and client projection behavior unchanged.
+- Next: draft forms and review, Owner-only explicit approval of current
+  draft/context, snapshot projection (including optional approved time),
+  material-change invalidation and closed-matter client history. No
+  remote migrations, deployment or notifications.
