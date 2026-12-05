@@ -1,5 +1,5 @@
 // P03D.1 owner-only effective staff assignments and historical attribution.
-// Intentionally not routed until transaction tests pass.
+// Effective access and target-specific history change in one guarded batch.
 import {privateFields,validId} from "./private-read.mjs";
 const actions=new Set(["assign","revoke"]);
 const encoder=new TextEncoder();
@@ -60,8 +60,11 @@ export async function mutateAssignment(db,p,access,raw,request,origin,action){
   writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT CASE WHEN (SELECT COUNT(*) FROM matter_assignments WHERE matter_id=? AND user_id=?)=? THEN ? ELSE NULL END,?,?,'matter',? FROM matters WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[id,target,expected,nonce,p.userId,"matter."+action,id,id,nonce,nonce]));
   // The history FK also forces failure if the audit insert did not occur.
   writes.push(stmt(db,"INSERT INTO matter_assignment_history(audit_id,matter_id,user_id,action) SELECT ?,?,?,? FROM matters WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM matter_assignment_history WHERE audit_id=?)",[nonce,id,target,action,id,nonce,nonce]));
+  // Detect even a silently ignored history insertion before the batch commits.
+  // A NOT NULL failure rolls back the revision, effective link and audit.
+  writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT NULL,?,'matter.assignment-integrity','matter',? FROM matters WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM matter_assignment_history WHERE audit_id=? AND matter_id=? AND user_id=? AND action=?)",[p.userId,id,id,nonce,nonce,id,target,action]));
   const results=await db.batch(writes),changes=results?.map(r=>r?.meta?.changes);
-  if(changes?.length===writes.length&&changes.every(n=>n===1))return {status:303,id};
+  if(changes?.length===writes.length&&changes.slice(0,-1).every(n=>n===1)&&changes.at(-1)===0)return {status:303,id};
   if(changes?.length===writes.length&&changes.every(n=>n===0))return {status:409};
   throw Error("Assignment mutation unavailable");
 }
