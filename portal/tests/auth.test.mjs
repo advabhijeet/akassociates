@@ -575,7 +575,7 @@ test("P03C linked-client pagination preserves historical associations",async()=>
     assert.doesNotMatch(second,/Other client|PRIVATE INTERNAL NOTE/);
   }finally{f.sql.close();}
 });
-test("P03C matter details deny non-owner roles, missing sessions and wrong Access mapping",async()=>{
+test("Matter details deny unrelated matters, accounts, clients, missing sessions and wrong Access mapping",async()=>{
   for(const role of ["associate","accounts","client"]){
     const f=fixture();try{
       workspaceRecords(f);
@@ -583,10 +583,10 @@ test("P03C matter details deny non-owner roles, missing sessions and wrong Acces
       if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
       const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
       const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,403);
+      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,role==="associate"?(id==="m1"?200:404):403);
       const list=await f.req("/office/matters?status=all&page=1",opts);
       if(role==="associate"){
-        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.doesNotMatch(html,/MAT-2|Unassigned private matter|Matter directory pages|\/office\/matters\/detail/);
+        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.doesNotMatch(html,/MAT-2|Unassigned private matter|Matter directory pages/);assert.match(html,/href="\/office\/matters\/detail\?id=m1">MAT-1<\/a>/);
       }else assert.equal(list.status,403);
     }finally{f.sql.close();}
   }
@@ -819,7 +819,39 @@ test("P03D owner assignment forms, history and revocation preserve scope",async(
     for(const q of ["assigned_page=0","eligible_page=1&eligible_page=2","history_page=x"])assert.equal((await f.req("/office/matters/detail?id=m1&"+q,{headers})).status,400);
     f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
     const associate=await f.login("office","staff"),ah={...headers,Cookie:associate.cookie};
-    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,403);
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,404);
     for(const action of ["assign","revoke"])assert.equal((await f.req("/office/matters/"+action,{method:"POST",headers:ah,body:new URLSearchParams(assign)})).status,403);
+  }finally{f.sql.close();}
+});
+
+test("P03D associate detail is independently scoped, escaped, read-only and immediately revoked on subsequent requests",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE matters SET cnr_number='BRPT010000012026',stage='Evidence',jurisdiction='Bihar',category='Commercial' WHERE id='m1'; INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('archived-linked','OLD-LINK','Archived secret','individual','archived'); INSERT INTO matter_clients VALUES('m1','archived-linked')");
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')");
+    const link=f.sql.prepare("INSERT INTO matter_clients VALUES('m1',?)");
+    for(let i=0;i<26;i++){const id="linked-"+i;insert.run(id,"LINK-"+i,"Linked "+String(i).padStart(2,"0"));link.run(id);}
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
+    const path="/office/matters/detail?id=m1";
+    const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"no-referrer");assert.match(res.headers.get("content-security-policy"),/form-action 'none'/);
+    const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);
+    assert.doesNotMatch(html,/<script|<form|name="csrf"|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);
+    const page2=await f.req(path+"&client_page=2",opts);assert.equal(page2.status,200);assert.match(await page2.text(),/Page 2 of 2/);
+    const hidden=await f.req("/office/matters/detail?id=m2",opts),unknown=await f.req("/office/matters/detail?id=unknown",opts);assert.equal(hidden.status,404);assert.equal(unknown.status,404);assert.equal(await hidden.text(),await unknown.text());
+    for(const q of ["&assigned_page=1","&client_page=0","&id=m2","&q=secret"])assert.equal((await f.req(path+q,opts)).status,400);
+    assert.equal((await f.req(path,{...opts,method:"POST"})).status,405);
+    for(const token of ["wrong-sub","wrong-email",""])assert.equal((await f.req(path,{headers:{...headers,"Cf-Access-Jwt-Assertion":token}})).status,403);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await f.req(path,opts)).status,404);
+    f.sql.exec("UPDATE matters SET status='archived' WHERE id='m1'");
+    assert.equal((await f.req(path,opts)).status,404);
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m1'; DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
+    assert.equal((await f.req(path,opts)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/matters",opts)).text(),/MAT-1/);
+    f.sql.exec("INSERT INTO matter_assignments VALUES('m1','staff')");
+    assert.equal((await f.req(path,opts)).status,200);
+    f.sql.exec("DELETE FROM staff_access_identities WHERE user_id='staff'");
+    assert.equal((await f.req(path,opts)).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
