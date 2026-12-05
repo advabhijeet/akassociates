@@ -131,3 +131,36 @@ This is implementation/CI evidence, not live acceptance.
   reapproval; reconcile audit/database evidence.
 - Keep PR #122 draft until documented acceptance. No production, real
   client data, Google Drive, live provider changes or merge by this register.
+
+
+## P03D.9.3 integrated source review — 2026-12-05
+
+Baseline 335e8d0 passed all three workflows. Reviewed authentication
+and identity verification, staff/client routes, role and assignment
+scopes, form parsing, mutation session/Access/revision guards, explicit
+approval/audience projection, hearing invalidation and security headers.
+No role broadening or changes to provider configuration.
+
+Identified a rollback gap: the enhanced hearing workflow integrity
+sentinel checked detailed revision history but not the parallel
+date/status history. An ignored date/status history INSERT could
+commit the hearing change before the handler detected the bad count.
+485aa16 adds the missing in-transaction requirement and regression
+checks for schedule and published-hearing correction, including
+preservation of the previously visible publication on rollback.
+All three workflows passed at 485aa16; portal run 47516649582
+reported 86/86 tests, zero vulnerabilities, actual local D1 and public
+deployment boundary success. No new migration.
+
+Remaining limitations: this is a targeted source and automated review,
+not an independent penetration test. In-flight reads authorized before
+revocation are not a transactional snapshot; browser history and provider
+session/logout behavior require live tests. The rollback fault model
+covers tested write failures; arbitrary privileged database changes or
+triggers are not an application authorization boundary. Existing legacy
+client/matter mutations handle failing audit statements atomically but
+do not independently assert audit insertion within the batch if it is
+silently suppressed; include this resilience hardening in the remaining
+pre-deployment audit. Provider MFA, entitlements, request logging,
+verified backup/recovery, exact migration inventory, dry run and
+synthetic role acceptance remain mandatory. No remote changes or merge.
