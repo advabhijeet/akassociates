@@ -125,6 +125,8 @@ Before filing, examine repository history, employee and contractor agreements, t
 
 A website can contain several categories of copyright work, such as original text, graphics, photographs, source code and videos. Identify the particular work and rights being claimed instead of assuming that one registration automatically covers everything hosted under a domain name. A domain registration is not itself copyright registration.
 
+For the separate protection of qualifying inventions and the statutory exclusions affecting computer-related inventions, see [Patent Registration in India](/updates/patent-registration-india.html).
+
 ## Step-by-step copyright registration procedure
 
 1. Identify the particular work, category and current copyright owner.
