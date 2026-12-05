@@ -12,7 +12,7 @@ modified: "2026-12-05T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-payment-tax-disallowance-section-43b-h.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-payment-tax-disallowance-section-43b-h-640.jpg"
 imageAlt: "Editorial illustration of supplier invoices, a payment calendar, accounting ledger and tax records"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
