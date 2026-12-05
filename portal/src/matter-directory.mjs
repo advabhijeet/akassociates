@@ -1,5 +1,4 @@
-// P03C: owner directory and create/edit forms. Associates keep the existing assigned
-// active-matter directory; no new associate detail permissions.
+// Owner matter management and independently scoped read-only associate details.
 import {matterFormToken,MATTER_FIELDS,MATTER_CLIENT_LIMIT} from "./matter-mutations.mjs";
 import {ownerAssignmentSection} from "./assignment-directory.mjs";
 import {searchNav,searchParams,validTerm,validPage,validId} from "./private-read.mjs";
@@ -152,4 +151,25 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
   const filter='<form class="client-filter" action="'+BASE+'/search" method="post"><label>Search title, code, case, CNR or forum<input type="search" name="q" maxlength="100" value="'+escape(q)+'"></label><label>Status<select name="status">'+select+'</select></label><button type="submit">Filter</button><a href="'+BASE+'">Clear</a></form>';
   const listing=records.length?table(["Matter code","Title","Case number","Forum","Stage","Status","Clients"],records.map(m=>['<a href="'+escape(matterDetailHref(m.id))+'">'+escape(m.matter_code)+'</a>',escape(m.title),escape(m.case_number),escape(m.forum),escape(m.stage),escape(statuses[m.status]),escape(m.client_count)])):'<p class="empty">No matters match this search and status.</p>';
   return {status:200,filterForm:true,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter directory</h2><span class="muted">'+recordLabel(total)+'</span><a class="primary-action" href="'+NEW+'">Register matter</a></div>'+filter+listing+(privateQuery?searchNav(BASE+"/search",q,status,page,pages,records.length,"Matter directory pages"):nav(page,pages,records.length,n=>listHref(status,n),"Matter directory pages"))+'<p class="module-note">Owner view · synthetic data only. Search terms are submitted in the request body.</p></section>'};
+}
+
+// P03D.2: never reuse the owner renderer or expose owner form tokens.
+// Missing, inactive and unassigned matters are indistinguishable to associates.
+export async function associateMatterView(db,p,url){
+  if(p?.role!=="associate"||p.status!=="active"||!p.userId)throw Error("Associate required");
+  const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
+  if(url.pathname!==DETAIL||!allowedParams(url,["id","client_page"])||!validId(id)||requested===null)return invalid();
+  const scope="m.id=? AND m.status='active' AND EXISTS (SELECT 1 FROM matter_assignments ma JOIN users u ON u.id=ma.user_id JOIN staff_access_identities sa ON sa.user_id=u.id WHERE ma.matter_id=m.id AND ma.user_id=? AND u.role='associate' AND u.status='active')";
+  const args=[id,p.userId];
+  const m=await stmt(db,"SELECT m.matter_code,m.title,m.case_number,m.cnr_number,m.forum,m.jurisdiction,m.category,m.stage,m.status,m.created_at FROM matters m WHERE "+scope,args).first();
+  if(!m)return missing();
+  const base=" FROM matter_clients mc JOIN clients c ON c.id=mc.client_id JOIN matters m ON m.id=mc.matter_id WHERE c.status='active' AND "+scope;
+  const total=await count(db,"SELECT COUNT(*) AS n"+base,args);
+  const {page,pages,offset}=pagination(total,requested);
+  const clients=await rows(db,"SELECT c.client_code,c.display_name,c.client_type"+base+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[...args,LIMIT,offset]);
+  // Recheck effective scope before returning separately loaded records.
+  if(!await stmt(db,"SELECT 1 AS ok FROM matters m WHERE "+scope,args).first())return missing();
+  const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:m[key])+'</dd>').join("");
+  const linked=clients.length?table(["Client code","Client name","Type"],clients.map(c=>[escape(c.client_code),escape(c.display_name),escape(c.client_type)])):'<p class="empty">No active linked clients in your scope.</p>';
+  return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">Assigned matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Read-only assigned matter. Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'};
 }
