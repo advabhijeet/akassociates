@@ -1,3 +1,4 @@
+import {STAFF_DETAIL,isStaffPage,staffView} from "./staff-directory.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
 import {HEARING_DETAIL,HEARING_NEW,hearingView,hearingDetailHref} from "./hearing-directory.mjs";
 import {OWNER_CLIENT_DETAIL,OWNER_CLIENT_NEW,ownerClientView} from "./client-directory.mjs";
@@ -6,12 +7,12 @@ import {OWNER_MATTER_DETAIL,OWNER_MATTER_NEW,ownerMatterView,associateMatterView
 const pages=new Map([
   ["/office","Dashboard"],["/office/clients","Clients"],[OWNER_CLIENT_DETAIL,"Client details"],[OWNER_CLIENT_NEW,"Register client"],
   ["/office/matters","Cases & matters"],[OWNER_MATTER_DETAIL,"Matter details"],[OWNER_MATTER_NEW,"Register matter"],["/office/hearings","Hearings"],[HEARING_DETAIL,"Hearing details"],[HEARING_NEW,"Schedule hearing"],
-  ["/office/account","My account"]
+  ["/office/staff","Staff"],[STAFF_DETAIL,"Staff profile"],["/office/account","My account"]
 ]);
 export const isOfficePage=path=>pages.has(path);
 const legalRole=p=>p.role==="owner"||p.role==="associate";
 export const canViewOfficePage=(p,path)=>canAccessOffice(p)&&pages.has(path)&&
-  ((path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_NEW||path===HEARING_NEW)?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
+  ((path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_NEW||path===HEARING_NEW||isStaffPage(path))?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
 const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const formatNumber=n=>new Intl.NumberFormat("en-IN").format(n);
 const roleLabel=p=>({owner:"Owner",associate:"Associate",accounts:"Accounts"})[p.role];
@@ -106,12 +107,13 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const ownerMatters=p.role==="owner"&&(path==="/office/matters"||path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW);
   const associateDetail=p.role==="associate"&&path===OWNER_MATTER_DETAIL;
   const hearingPage=path==="/office/hearings"||path===HEARING_DETAIL||path===HEARING_NEW;
-  const view=hearingPage?await hearingView(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url):null;
+  const staffPage=isStaffPage(path);
+  const view=staffPage?await staffView(db,p,url,raw,privateQuery):hearingPage?await hearingView(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url):null;
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
-  const links=navLink("/office","Dashboard",path)+(legal?navLink("/office/clients","Clients",(path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW)?"/office/clients":path)+navLink("/office/matters","Cases & matters",(path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW)?"/office/matters":path)+navLink("/office/hearings","Hearings",hearingPage?"/office/hearings":path):"");
-  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><div class="brand">Chambers <span>of</span> AK<small>Practice management</small></div><div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Workspace">'+links+pending("Billing")+pending("Expenses")+(legal?pending("Documents"):"")+pending("Calendar")+'</nav></div><div><div class="nav-label">Account</div><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",path)+'<a href="/logout">Sign out</a></nav></div><div class="side-note">Private staging · Synthetic data only</div></aside><div class="workspace"><header class="topbar"><span>Office workspace</span><div><span class="environment">Private staging</span><span>'+roleLabel(p)+'</span><a href="/logout">Sign out</a></div></header><main id="main" class="main"><div class="intro"><div><div class="eyebrow">Chambers of AK / Office</div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace · P03D hearings</footer></main></div></div></body></html>';
+  const links=navLink("/office","Dashboard",path)+(legal?navLink("/office/clients","Clients",(path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW)?"/office/clients":path)+navLink("/office/matters","Cases & matters",(path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW)?"/office/matters":path)+navLink("/office/hearings","Hearings",hearingPage?"/office/hearings":path):"")+(p.role==="owner"?navLink("/office/staff","Staff",staffPage?"/office/staff":path):"");
+  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><div class="brand">Chambers <span>of</span> AK<small>Practice management</small></div><div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Workspace">'+links+pending("Billing")+pending("Expenses")+(legal?pending("Documents"):"")+pending("Calendar")+'</nav></div><div><div class="nav-label">Account</div><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",path)+'<a href="/logout">Sign out</a></nav></div><div class="side-note">Private staging · Synthetic data only</div></aside><div class="workspace"><header class="topbar"><span>Office workspace</span><div><span class="environment">Private staging</span><span>'+roleLabel(p)+'</span><a href="/logout">Sign out</a></div></header><main id="main" class="main"><div class="intro"><div><div class="eyebrow">Chambers of AK / Office</div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace · P03D staff management</footer></main></div></div></body></html>';
   // Hash only the fixed stylesheet. Only authorised client and matter forms may submit same-origin requests; no scripts or external assets.
   const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(css)));
   const h=new Headers(headers);
@@ -120,6 +122,6 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   // Native same-origin POSTs require a non-null Origin in browsers. Do not
   // send referrers to other origins; keep no-referrer for read-only pages.
   if(view?.postForms)h.set("Referrer-Policy","same-origin");
-  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||hearingPage&&p.role==="owner"&&view?.postForms)?"'self'":"'none'"));
+  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||(hearingPage||staffPage)&&p.role==="owner"&&view?.postForms)?"'self'":"'none'"));
   return new Response(body,{status:view?.status??200,headers:h});
 }
