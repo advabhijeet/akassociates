@@ -83,7 +83,14 @@ export async function hearingView(db,p,url,raw){
       workflowForms=true;
       extra='<section class="panel"><h2>Correct historical hearing</h2><p class="module-note">Status and disposition are preserved. A correction reason and full revision history are required.</p>'+await form(raw,"correct",h,owner)+'</section>';
     }else extra='<section class="panel"><p class="module-note">This hearing is locked against lifecycle edits.</p></section>';
-    if(h.matter_status==="active"&&h.status==="completed")extra+='<section class="panel"><h2>Next hearing</h2><p>Record the next date as a separate hearing without changing this historical record.</p><a class="primary-action" href="'+esc(href(HEARING_NEW,{matter_id:h.matter_id}))+'">Schedule next hearing</a></section>';
+    if(h.matter_status==="active"&&h.status==="completed"){
+      const nextMatter=await stmt(db,"SELECT m.id,m.revision FROM matters m WHERE m.id=? AND m.status='active'"+restriction,[h.matter_id,...args]).first();
+      if(!nextMatter)return missing();
+      // Fresh schedule token against the parent matter; no confidential
+      // historical notes or outcomes are copied into the next record.
+      workflowForms=true;
+      extra+='<section class="panel"><h2>Schedule next hearing</h2><p class="module-note">Record the next date below as a separate hearing. Review the date before saving; the previous hearing is retained.</p>'+await form(raw,"schedule",{...nextMatter,hearing_date:""},owner)+'</section>';
+    }
     if(owner){
       const history=await paged(db,"SELECT a.action,a.created_at,h.previous_date,h.previous_status,h.resulting_date,h.resulting_status","FROM hearing_history h JOIN audit_events a ON a.id=h.audit_id WHERE h.hearing_id=?",[id],"ORDER BY a.created_at DESC,h.audit_id DESC",requested);
       extra+='<section class="panel"><h2>Hearing history</h2>'+(history.records.length?table(["Action","Previous date","New date","Previous status","New status","Recorded (UTC)"],history.records.map(x=>[esc(x.action),esc(x.previous_date),esc(x.resulting_date),esc(labels[x.previous_status]),esc(labels[x.resulting_status]),esc(x.created_at)])):'<p class="empty">No recorded changes. Legacy hearings have no backdated history.</p>')+nav(history,page=>href(HEARING_DETAIL,{id,history_page:String(page)}),"Hearing history pages")+'</section>';
