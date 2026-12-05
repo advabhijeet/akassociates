@@ -4,6 +4,8 @@ import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs"
 import {mutateClient} from "./client-mutations.mjs";
 import {detailHref} from "./client-directory.mjs";
 import {mutateMatter} from "./matter-mutations.mjs";
+import {mutateStaff} from "./staff-mutations.mjs";
+import {staffDetailHref} from "./staff-directory.mjs";
 import {mutatePublication} from "./publication-mutations.mjs";
 import {CLIENT_HEARINGS,CLIENT_HEARING_DETAIL,clientHearingData} from "./client-hearings.mjs";
 import {isClientHearingPage,clientHearingPage} from "./client-workspace.mjs";
@@ -130,7 +132,7 @@ function clientFormError(headers,status,resource="client"){
   h.set("Referrer-Policy","no-referrer");
   h.set("Content-Security-Policy","default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const message=status===409?"The record could not be changed. It may have changed since you opened it, already been submitted, or have active dependencies. Reopen the record before trying again.":"The submitted form was invalid. Reopen the form and check its fields.";
-  const matter=resource==="matter",hearing=resource==="hearing",title=hearing?"Hearing update not completed":matter?"Matter update not completed":"Client update not completed",back=hearing?"/office/hearings":matter?"/office/matters":"/office/clients",label=hearing?"Return to Hearings":matter?"Return to Cases &amp; matters":"Return to Clients";
+  const matter=resource==="matter",hearing=resource==="hearing",staff=resource==="staff",title=staff?"Staff update not completed":hearing?"Hearing update not completed":matter?"Matter update not completed":"Client update not completed",back=staff?"/office/staff":hearing?"/office/hearings":matter?"/office/matters":"/office/clients",label=staff?"Return to Staff":hearing?"Return to Hearings":matter?"Return to Cases &amp; matters":"Return to Clients";
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title></head><body><main><h1>'+title+'</h1><p>'+message+'</p><p><a href="'+back+'">'+label+'</a></p></main></body></html>',{status,headers:h});
 }
 
@@ -250,9 +252,10 @@ export function createAuthHandler(deps = {}) {
         const assignmentAction=path.match(/^\/office\/matters\/(assign|revoke)$/)?.[1];
         const hearingAction=path.match(/^\/office\/hearings\/(create|edit|complete|cancel)$/)?.[1];
         const publicationAction=path.match(/^\/office\/hearings\/(publish|withdraw)$/)?.[1];
-        const privateRead=path.match(/^\/office\/(clients|matters)\/search$/)?.[1];
+        const staffAction=path.match(/^\/office\/staff\/(edit-profile|suspend|activate|change-role)$/)?.[1];
+        const privateRead=path.match(/^\/office\/(clients|matters|staff)\/search$/)?.[1];
         const picker=path==="/office/matters/pick-clients";
-        const allowed=action||matterAction||assignmentAction||hearingAction||publicationAction||privateRead||picker?"POST":"GET";
+        const allowed=action||matterAction||assignmentAction||hearingAction||publicationAction||staffAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -265,7 +268,7 @@ export function createAuthHandler(deps = {}) {
           if(p.role!=="owner")return denied();
           const parsed=await privateFields(request,cfg.origin);
           if(parsed.status===403)return denied();
-          if(parsed.status!==200)return clientFormError(headers,400,privateRead==="matters"||picker?"matter":"client");
+          if(parsed.status!==200)return clientFormError(headers,400,privateRead==="staff"?"staff":privateRead==="matters"||picker?"matter":"client");
           const base=picker?"/office/matters/new":"/office/"+privateRead;
           return await officePage(db,p,base,headers,new URL(base,cfg.origin),readCookie(request,SESSION),parsed.fields);
         }
@@ -274,6 +277,14 @@ export function createAuthHandler(deps = {}) {
           const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
           if(result.status===303)return redirect(cfg.origin+detailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status);
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (staffAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateStaff(db,p,access,readCookie(request,SESSION),request,cfg.origin,staffAction);
+          if(result.status===303)return redirect(cfg.origin+staffDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"staff");
           if(result.status===403)return denied();
           return unavailable();
         }
