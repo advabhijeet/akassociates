@@ -12,7 +12,7 @@ modified: "2026-12-05T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-recovery-ibc-moratorium.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-recovery-ibc-moratorium-640.jpg"
 imageAlt: "Editorial illustration of unpaid invoices, insolvency case papers and balanced scales of justice"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
