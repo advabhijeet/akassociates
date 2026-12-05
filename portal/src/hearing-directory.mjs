@@ -70,10 +70,10 @@ export async function hearingView(db,p,url,raw){
     const h=await stmt(db,"SELECT "+columns+" FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE h.id=?"+restriction,[id,...args]).first();
     if(!h)return missing();
     const fields=[["Matter",h.matter_code+" · "+h.title],["Hearing date (IST)",h.hearing_date],["Purpose",h.purpose],["Status",labels[h.status]],["Disposition",h.disposition],["Time (IST)",h.hearing_time],["Courtroom",h.courtroom],["Bench",h.bench],["Listing type",h.listing_type],["Shared internal notes",h.shared_notes],["Hearing outcome",h.outcome]];
-    if(owner)fields.push(["Owner-confidential notes",h.internal_notes],["Cancellation reason",h.cancellation_reason],["Publication",h.published_at?"Published (locked)":"Not published"]);
+    if(owner)fields.push(["Owner-confidential notes",h.internal_notes],["Cancellation reason",h.cancellation_reason],["Publication",h.published_at?"Published":"Not published"]);
     const details=fields.map(([k,v])=>'<dt>'+k+'</dt><dd class="hearing-text">'+esc(v)+'</dd>').join("");
     let extra="",publicationForms=false,workflowForms=false;
-    const editable=h.matter_status==="active"&&!h.published_at&&!h.published_by;
+    const editable=h.matter_status==="active";
     if(editable&&h.status==="scheduled"){
       workflowForms=true;
       extra='<section class="panel"><h2>Edit or reschedule hearing</h2>'+await form(raw,"revise",h,owner)+'</section>';
@@ -84,6 +84,7 @@ export async function hearingView(db,p,url,raw){
       workflowForms=true;
       extra='<section class="panel"><h2>Correct historical hearing</h2><p class="module-note">Status and disposition are preserved. A correction reason and full revision history are required.</p>'+await form(raw,"correct",h,owner)+'</section>';
     }else extra='<section class="panel"><p class="module-note">This hearing is locked against lifecycle edits.</p></section>';
+    if(editable&&h.published_at&&(h.status==="scheduled"||owner))extra='<section class="panel"><p class="module-note">Saving a hearing revision will withdraw the currently published update. Fresh Owner approval is required before clients can see a replacement.</p></section>'+extra;
     if(h.matter_status==="active"&&h.status==="completed"){
       const nextMatter=await stmt(db,"SELECT m.id,m.revision FROM matters m WHERE m.id=? AND m.status='active'"+restriction,[h.matter_id,...args]).first();
       if(!nextMatter)return missing();
