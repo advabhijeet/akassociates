@@ -188,8 +188,8 @@ try{
   assert.equal((await hearingPost("create",createHearing)).status,409);
   const getHearing=()=>first("SELECT * FROM hearings WHERE id=?",h.id);
   const hearingForm=async(action,fields)=>{const row=await getHearing();return {id:row.id,revision:row.revision,csrf:await hearingFormToken(raw,action,row.id,row.revision),...fields};};
-  const edits=await Promise.all([hearingForm("edit",{...hearingDetails,hearing_date:"2024-03-01"}),hearingForm("edit",{...hearingDetails,hearing_date:"2024-03-02"})]);
-  const hearingEdits=await Promise.all(edits.map(f=>hearingPost("edit",f)));assert.deepEqual(hearingEdits.map(r=>r.status).sort(),[303,409]);
+  const hearingEditForms=await Promise.all([hearingForm("edit",{...hearingDetails,hearing_date:"2024-03-01"}),hearingForm("edit",{...hearingDetails,hearing_date:"2024-03-02"})]);
+  const hearingEdits=await Promise.all(hearingEditForms.map(f=>hearingPost("edit",f)));assert.deepEqual(hearingEdits.map(r=>r.status).sort(),[303,409]);
   const beforeComplete=await getHearing(),complete=await hearingForm("complete",{internal_notes:"Synthetic outcome"});
   await run("CREATE TRIGGER synthetic_hearing_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'synthetic audit failure'); END");
   await assert.rejects(hearingPost("complete",complete));assert.deepEqual(await getHearing(),beforeComplete);assert.deepEqual(await hearingCounts(),[2,2,17]);
