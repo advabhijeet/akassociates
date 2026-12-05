@@ -1060,3 +1060,78 @@ test("P03D.5 login callback cannot issue a session after staff state changes dur
     assert.equal((await f.req("/api/office/session",{headers:{Cookie:fresh.cookie,"Cf-Access-Jwt-Assertion":"valid"}})).status,200);
   }finally{f.sql.close();}
 });
+
+function staffFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/staff/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected staff form "+action);
+  return Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+}
+test("P03D.5 Owner staff directory, private search, profile history and session revocation",async()=>{
+  const f=fixture({verifyAccess:async token=>{
+    if(token==="valid")return {issuer:accessIssuer,subject:"access-staff",email:"staff@example.test"};
+    if(token==="associate-token")return {issuer:accessIssuer,subject:"access-a1",email:"a1@example.test"};
+    throw Error("deny");
+  }});
+  try{
+    workspaceRecords(f);
+    const insert=f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status,display_name) VALUES(?,?,?,?,?,?,?)");
+    insert.run("a1",issuer,"a1","a1@example.test","associate","active","Synthetic Advocate");
+    insert.run("a2",issuer,"a2","a2@example.test","associate","invited","Unmapped Advocate");
+    insert.run("accounts-a",issuer,"accounts-a","accounts-a@example.test","accounts","suspended","Synthetic Accounts");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("a1",accessIssuer,"access-a1");
+    f.sql.prepare("INSERT INTO matter_assignments VALUES(?,?)").run("m1","a1");
+    const owner=await f.login("office","staff"),associate=await f.login("office","a1");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const ah={Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token"};
+    const get=path=>f.req(path,{headers:oh});
+    const post=(action,fields,extra={})=>f.req("/office/staff/"+action,{method:"POST",headers:{...oh,...extra},body:new URLSearchParams(fields)});
+    const dir=await get("/office/staff");assert.equal(dir.status,200);assert.match(dir.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(dir.headers.get("referrer-policy"),"same-origin");
+    const listing=await dir.text();assert.match(listing,/Synthetic Advocate/);assert.match(listing,/Unmapped Advocate/);assert.match(listing,/Synthetic Accounts/);assert.doesNotMatch(listing,/client@example.test|access-a1|synthetic.jp.auth0.com/);
+    const filtered=await post("search",{q:"Synthetic Advocate",role:"associate",status:"active"});assert.equal(filtered.status,200);const filteredHtml=await filtered.text();assert.match(filteredHtml,/1 records/);assert.match(filteredHtml,/Synthetic Advocate/);assert.doesNotMatch(filteredHtml,/Unmapped Advocate|Synthetic Accounts|staff@example.test/);
+    const empty=await post("search",{q:"unmatched",role:"all",status:"all"});assert.match(await empty.text(),/No staff match this filter/);
+    assert.equal((await post("search",{q:"",role:"client",status:"all"})).status,400);
+    assert.equal((await post("search",{q:"",role:"all",status:"all"},{Origin:"null"})).status,403);
+    assert.equal((await get("/office/staff?q=secret")).status,400);
+    assert.equal((await get("/office/staff/detail?id=client")).status,404);
+    assert.equal((await get("/office/staff/detail?id=unknown")).status,404);
+    const path="/office/staff/detail?id=a1",detail=await get(path),html=await detail.text();assert.equal(detail.status,200);assert.match(html,/Assigned matters/);assert.match(html,/MAT-1/);assert.match(html,/Account history/);
+    assert.doesNotMatch(html,/action="\/office\/staff\/change-role"/);
+    const edit={...staffFields(html,"edit-profile"),display_name:"Advocate <Renamed>"};
+    assert.equal((await post("edit-profile",edit)).status,303);
+    assert.equal((await post("edit-profile",edit)).status,409);
+    const changed=await (await get(path)).text();assert.match(changed,/Advocate &lt;Renamed&gt;/);assert.match(changed,/Synthetic Advocate/);assert.doesNotMatch(changed,/<Renamed>/);
+    assert.match(await (await get("/office/matters/detail?id=m1")).text(),/Advocate &lt;Renamed&gt;/);
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,200);
+    assert.equal((await f.req("/office/staff",{headers:ah})).status,403);
+    assert.equal((await f.req(path,{headers:ah})).status,403);
+    assert.equal((await f.req("/office/staff/search",{method:"POST",headers:{...ah,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({q:"",role:"all",status:"all"})})).status,403);
+    assert.equal((await f.req("/office/staff/edit-profile",{method:"POST",headers:{...ah,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(edit)})).status,403);
+    const suspend={...staffFields(changed,"suspend"),reason:"Synthetic leave"};
+    assert.equal((await post("suspend",suspend)).status,303);
+    assert.equal((await f.req("/api/office/session",{headers:ah})).status,401);
+    const suspended=await (await get(path)).text();assert.match(suspended,/Synthetic leave/);assert.match(suspended,/MAT-1/);assert.doesNotMatch(suspended,/action="\/office\/staff\/change-role"/);
+    assert.equal((await post("activate",{...staffFields(suspended,"activate"),reason:"Synthetic return"})).status,303);
+    assert.equal((await f.req("/api/office/session",{headers:ah})).status,401);
+    const fresh=await f.login("office","a1");
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:{...ah,Cookie:fresh.cookie}})).status,200);
+    const unmapped=await (await get("/office/staff/detail?id=a2")).text();assert.match(unmapped,/Activation unavailable/);assert.doesNotMatch(unmapped,/action="\/office\/staff\/activate"/);
+    const own=await (await get("/office/staff/detail?id=staff")).text();assert.doesNotMatch(own,/action="\/office\/staff\/(suspend|activate|change-role)"/);
+    const account=await (await get("/office/staff/detail?id=accounts-a")).text();
+    assert.equal((await post("change-role",{...staffFields(account,"change-role"),role:"associate",reason:"Synthetic role change"})).status,303);
+    assert.equal(f.sql.prepare("SELECT role FROM users WHERE id='accounts-a'").get().role,"associate");
+    assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='accounts-a'").get().status,"suspended");
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_profile_history").get().n,4);
+    for(const action of ["edit-profile","suspend","activate","change-role","search"])assert.equal((await get("/office/staff/"+action)).status,405);
+    for(const query of ["id=a1&history_page=0","id=a1&matter_page=1&matter_page=2"])assert.equal((await get("/office/staff/detail?"+query)).status,400);
+  }finally{f.sql.close();}
+});
+test("P03D.5 staff private search and pagination never expose client accounts",async()=>{
+  const f=fixture();try{
+    const insert=f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status,display_name) VALUES(?,?,?,?,?,?,?)");
+    for(let i=0;i<27;i++){const id="staff-"+String(i).padStart(2,"0");insert.run(id,issuer,id,id+"@example.test","associate","active","Synthetic Staff "+String(i).padStart(2,"0"));}
+    const owner=await f.login("office","staff"),headers={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const search=page=>f.req("/office/staff/search",{method:"POST",headers,body:new URLSearchParams({q:"Synthetic Staff",role:"associate",status:"active",page:String(page)})});
+    const first=await search(1);assert.equal(first.status,200);const a=await first.text();assert.match(a,/27 records/);assert.match(a,/Page 1 of 2/);assert.match(a,/Synthetic Staff 00/);assert.doesNotMatch(a,/Synthetic Staff 26|client@example.test/);
+    const second=await search(2);assert.equal(second.status,200);const b=await second.text();assert.match(b,/Page 2 of 2/);assert.match(b,/Synthetic Staff 26/);assert.doesNotMatch(b,/Synthetic Staff 00|client@example.test/);
+  }finally{f.sql.close();}
+});
