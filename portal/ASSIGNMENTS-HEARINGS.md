@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface and routes implemented; expanded CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail implemented; expanded CI pending.
 
 ## Increments
 
@@ -68,5 +68,27 @@ multi-page picker deferred; automated coverage passed. No real data.
 - Pagination uses only opaque matter ID and numeric page parameters.
   History is ordered by UTC timestamp and opaque event ID, not a definitive
   sub-second causal sequence. No assignment/search data in request URLs.
-- Associate detail remains denied until P03D.2; owner-only staff labels
-  are not exposed to other roles. No remote changes.
+- Owner-only staff labels are not exposed to other roles. No remote changes.
+
+
+## P03D.2 scoped associate detail
+
+- Active assigned matter list links to the existing matter detail URL.
+  A separate associate renderer loads only metadata and active linked
+  client summaries, with independent SQL scope on every detail query
+  and a final scope check before rendering. Missing, closed, archived
+  and unassigned records return the same 404 response. Accounts/client
+  roles remain denied. Existing auth/session/Access checks run first.
+- No owner mutation forms/tokens, staff identities, assignment history,
+  private hearing notes or owner client-detail links. CSP form-action
+  none, no-referrer and no-store. Linked clients paginated at 25 rows.
+- Added two HTTP integration tests including actual owner assignment
+  and revocation against an unchanged associate session, direct URL
+  guesses, closed/archived records, HTML escaping, malformed pagination,
+  wrong Access identity and restricted client metadata.
+- Associate list retains existing first-25 limit; no expansion of list
+  search or staff provisioning in this increment. Revocation blocks
+  subsequent requests, not data already viewed. Live non-owner testing
+  awaits synthetic staff provisioning and reviewed Access configuration.
+- Exact-head CI pending, no migration/deployment. Hearing management
+  and explicit publication remain separate increments.
