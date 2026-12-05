@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -824,7 +824,7 @@ test("P03D owner assignment forms, history and revocation preserve scope",async(
   }finally{f.sql.close();}
 });
 
-test("P03D associate detail is independently scoped, escaped, read-only and immediately revoked on subsequent requests",async()=>{
+test("P03D associate detail is independently scoped, escaped and immediately revoked on subsequent requests",async()=>{
   const f=fixture();try{
     workspaceRecords(f);
     f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE matters SET cnr_number='BRPT010000012026',stage='Evidence',jurisdiction='Bihar',category='Commercial' WHERE id='m1'; INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('archived-linked','OLD-LINK','Archived secret','individual','archived'); INSERT INTO matter_clients VALUES('m1','archived-linked')");
@@ -833,9 +833,9 @@ test("P03D associate detail is independently scoped, escaped, read-only and imme
     for(let i=0;i<26;i++){const id="linked-"+i;insert.run(id,"LINK-"+i,"Linked "+String(i).padStart(2,"0"));link.run(id);}
     const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
     const path="/office/matters/detail?id=m1";
-    const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"no-referrer");assert.match(res.headers.get("content-security-policy"),/form-action 'none'/);
+    const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"same-origin");assert.match(res.headers.get("content-security-policy"),/form-action 'self'/);
     const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);
-    assert.doesNotMatch(html,/<script|<form|name="csrf"|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);
+    assert.doesNotMatch(html,/<script|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);matterFields(html,"associate-edit");
     const page2=await f.req(path+"&client_page=2",opts);assert.equal(page2.status,200);assert.match(await page2.text(),/Page 2 of 2/);
     const hidden=await f.req("/office/matters/detail?id=m2",opts),unknown=await f.req("/office/matters/detail?id=unknown",opts);assert.equal(hidden.status,404);assert.equal(unknown.status,404);assert.equal(await hidden.text(),await unknown.text());
     for(const q of ["&assigned_page=1","&client_page=0","&id=m2","&q=secret"])assert.equal((await f.req(path+q,opts)).status,400);
@@ -884,7 +884,7 @@ test("P03D owner assignment and revocation change access for the same authentica
     assert.doesNotMatch(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
     assert.equal((await mutate("assign")).status,303);
     const granted=await f.req(detail,ao);assert.equal(granted.status,200);
-    const html=await granted.text();assert.match(html,/Unassigned private matter/);assert.match(html,/Other client/);assert.doesNotMatch(html,/<form|Assignment history|OTHER PRIVATE NOTE/);
+    const html=await granted.text();assert.match(html,/Unassigned private matter/);assert.match(html,/Other client/);assert.doesNotMatch(html,/Assignment history|OTHER PRIVATE NOTE/);matterFields(html,"associate-edit");
     assert.match(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
     assert.match(await (await f.req("/office/hearings",ao)).text(),/Unassigned hearing/);
     assert.equal((await mutate("revoke")).status,303);
@@ -1260,5 +1260,53 @@ test("P03D.6 associate private search and pagination include assigned closed mat
     f.sql.exec("UPDATE matters SET status='archived' WHERE id='page-m-26'");
     assert.doesNotMatch(await (await search("/office/clients","Pagination client 26")).text(),/PAGE-C-26<\/td>/);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+
+test("P03D.6 delegated edits protect owner fields and retain audit snapshots",async()=>{
+  const f=fixture({verifyAccess:async token=>{
+    if(token==="owner-token")return {issuer:accessIssuer,subject:"access-staff",email:"staff@example.test"};
+    if(token==="associate-token")return {issuer:accessIssuer,subject:"access-a1",email:"a1@example.test"};
+    throw Error("deny");
+  }});
+  try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO users(id,issuer,subject,email,role,status,display_name) SELECT 'a1',issuer,'a1','a1@example.test','associate','active','Synthetic Advocate' FROM users WHERE id='staff'");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("a1",accessIssuer,"access-a1");
+    f.sql.exec("INSERT INTO matter_assignments VALUES('m1','a1')");
+    const owner=await f.login("office","staff"),associate=await f.login("office","a1");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"owner-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const ah={Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const path="/office/matters/detail?id=m1",get=()=>f.req(path,{headers:ah});
+    const post=(fields,headers=ah)=>f.req("/office/matters/associate-edit",{method:"POST",headers,body:new URLSearchParams(fields)});
+    const form=async()=>({...matterFields(await (await get()).text(),"associate-edit"),case_number:"123/2026",cnr_number:"brpt010000012026",forum:"Patna High Court",jurisdiction:"Bihar",stage:"Arguments"});
+    const original=f.sql.prepare("SELECT * FROM matters WHERE id='m1'").get(),edit=await form();
+    assert.equal((await post({...edit,title:"Forbidden"})).status,400);
+    assert.equal((await post({...edit,client_id:"c2"})).status,400);
+    assert.equal((await post({...edit,status:"closed"})).status,400);
+    assert.equal((await post({...edit,cnr_number:"invalid"})).status,400);
+    assert.equal((await post({...edit,id:"m2"})).status,403);
+    assert.equal((await post(edit,{...ah,Origin:"null"})).status,403);
+    assert.equal((await post(edit,oh)).status,403);
+    assert.equal((await f.req("/office/matters/associate-edit",{headers:ah})).status,405);
+    f.sql.exec("CREATE TRIGGER delegated_failure BEFORE INSERT ON associate_matter_edit_history BEGIN SELECT RAISE(IGNORE); END");
+    assert.equal((await post(edit)).status,503);assert.deepEqual(f.sql.prepare("SELECT * FROM matters WHERE id='m1'").get(),original);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+    f.sql.exec("DROP TRIGGER delegated_failure");
+    assert.equal((await post(edit)).status,303);assert.equal((await post(edit)).status,409);
+    const updated=f.sql.prepare("SELECT * FROM matters WHERE id='m1'").get();
+    for(const k of ["id","matter_code","title","category","status","created_at"])assert.equal(updated[k],original[k]);
+    assert.equal(updated.cnr_number,"BRPT010000012026");assert.equal(updated.stage,"Arguments");
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_clients WHERE matter_id='m1'").get().n,1);
+    const history=f.sql.prepare("SELECT h.*,a.actor_id,a.action FROM associate_matter_edit_history h JOIN audit_events a ON a.id=h.audit_id").get();
+    assert.equal(history.previous_stage,original.stage);assert.equal(history.resulting_stage,"Arguments");assert.equal(history.actor_name,"Synthetic Advocate");assert.equal(history.actor_id,"a1");assert.equal(history.action,"matter.associate-edit");
+    const ownerHtml=await (await f.req(path,{headers:oh})).text();assert.match(ownerHtml,/Associate case edit history/);assert.match(ownerHtml,/Synthetic Advocate/);
+    const stale=await form();
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await post(stale)).status,409);
+    const closed=await get();assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'none'/);assert.doesNotMatch(await closed.text(),/action="\/office\/matters\/associate-edit"/);
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m1'; DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='a1'");
+    assert.equal((await post(stale)).status,409);assert.equal((await get()).status,404);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
   }finally{f.sql.close();}
 });
