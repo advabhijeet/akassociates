@@ -14,7 +14,7 @@ import {onboardingFormToken,mutateOnboarding} from "../src/onboarding-mutations.
 import {associateMatterToken,mutateAssociateMatter} from "../src/associate-matter-mutations.mjs";
 import {workflowFormToken,mutateHearingWorkflow} from "../src/hearing-workflow.mjs";
 import {draftFormToken,draftRevision,mutateDraft} from "../src/client-draft-mutations.mjs";
-import {clientHearingData} from "../src/client-hearings.mjs";
+import {legacyClientHearingData as clientHearingData} from "../src/client-hearings.mjs";
 const tools=process.argv[2];
 if(!tools)throw Error("Supply the isolated Wrangler installation directory");
 const requireTool=createRequire(resolve(tools,"package.json"));
