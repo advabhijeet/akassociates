@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -1037,5 +1037,26 @@ test("P03D publication controls are denied to associates and legacy publications
     const scoped=await f.req(path,{headers:ah});assert.equal(scoped.status,200);assert.doesNotMatch(await scoped.text(),/Client publication|Publication history|Legacy approved text|<form/);
     for(const action of ["publish","withdraw"])assert.equal((await f.req("/office/hearings/"+action,{method:"POST",headers:ah,body:new URLSearchParams(withdrawal)})).status,403);
     assert.equal((await f.req(path+"&publication_page=1",{headers:ah})).status,400);
+  }finally{f.sql.close();}
+});
+
+test("P03D.5 login callback cannot issue a session after staff state changes during issuance",async()=>{
+  const f=fixture();try{
+    const pending=await f.start("office");
+    const batch=f.env.DB.batch.bind(f.env.DB);
+    let changed=false;
+    f.env.DB.batch=async writes=>{
+      if(!changed){
+        changed=true;
+        // Simulate suspension followed by activation after identity lookup
+        // and before the guarded session insert. Role/status alone match.
+        f.sql.exec("UPDATE users SET status='suspended',staff_revision='synthetic-suspension' WHERE id='staff'; DELETE FROM portal_sessions WHERE user_id='staff'; UPDATE users SET status='active',staff_revision='synthetic-reactivation' WHERE id='staff'");
+      }
+      return batch(writes);
+    };
+    const denied=await f.callback(pending,"staff");assert.equal(denied.status,403);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM portal_sessions WHERE user_id='staff'").get().n,0);
+    f.env.DB.batch=batch;
+    const fresh=await f.login("office","staff");
+    assert.equal((await f.req("/api/office/session",{headers:{Cookie:fresh.cookie,"Cf-Access-Jwt-Assertion":"valid"}})).status,200);
   }finally{f.sql.close();}
 });
