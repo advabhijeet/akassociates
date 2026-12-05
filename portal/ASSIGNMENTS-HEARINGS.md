@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend passed 69/69 tests and actual D1 on 1896c3b; Owner staff interface passed 71/71 tests and actual D1 at 8e84d1e; onboarding queue and reconciliation integrated, latest CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend passed 69/69 tests and actual D1 on 1896c3b; Owner staff interface passed 71/71 tests and actual D1 at 8e84d1e; onboarding queue and reconciliation passed 73/73 tests and actual D1 on 10e2902; P03D.6 associate directory and historical read expansion implemented, latest CI pending.
 
 ## Increments
 
@@ -288,3 +288,29 @@ multi-page picker deferred; automated coverage passed. No real data.
 - Two authenticated tests and actual local D1 onboarding transaction
   tests added; expected 73 tests, latest CI pending. No remote migration,
   provider changes, invitations sent, or deployment.
+
+
+## P03D.6 — Associate directories and historical reads
+
+- Shared SQL scope requires current active associate identity mapping
+  and assignment. Assigned active and closed matters are readable;
+  archived and unrelated matters remain inaccessible. Historical hearing
+  details follow the same scope, while upcoming/overdue hearing views
+  and dashboard remain restricted to active matters.
+- Private POST search of matter title/code/case/CNR/forum and active
+  related client name/code, status filters active/closed/all and stable
+  25-row pagination. No confidential terms in URLs. Matter directory
+  defaults active; client directory defaults all eligible related active
+  clients, including those linked solely through a closed matter.
+  Dashboard active-client count links to the active filter.
+- Client profiles, archived client records, registration, assignment,
+  lifecycle writes and Owner-only staff controls remain inaccessible.
+  Associate directory forms use same-origin CSP solely for private reads;
+  matter and hearing details remain read-only in this increment.
+- One new authenticated integration test covers 27-result pagination,
+  closed history, archived exclusion, revoked assignment, strict query
+  parameters, Origin and no writes. Prior tests updated only for the
+  approved expanded read scope. Expected 74 tests; exact-head CI pending.
+- Next: restricted assigned-active-matter metadata edits, atomic fresh
+  assignment/session checks and audit history. No remote migration,
+  provider changes or deployment.
