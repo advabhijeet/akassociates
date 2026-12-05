@@ -4,6 +4,7 @@ import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs"
 import {mutateClient} from "./client-mutations.mjs";
 import {detailHref} from "./client-directory.mjs";
 import {mutateMatter} from "./matter-mutations.mjs";
+import {mutateAssignment} from "./assignment-mutations.mjs";
 import {privateFields} from "./private-read.mjs";
 import {matterDetailHref} from "./matter-directory.mjs";
 import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
@@ -236,9 +237,10 @@ export function createAuthHandler(deps = {}) {
         if (!cfg.staffEnabled) return unavailable();
         const action=path.match(/^\/office\/clients\/(create|edit|archive|restore)$/)?.[1];
         const matterAction=path.match(/^\/office\/matters\/(create|edit|add-clients|close|reopen|archive|restore)$/)?.[1];
+        const assignmentAction=path.match(/^\/office\/matters\/(assign|revoke)$/)?.[1];
         const privateRead=path.match(/^\/office\/(clients|matters)\/search$/)?.[1];
         const picker=path==="/office/matters/pick-clients";
-        const allowed=action||matterAction||privateRead||picker?"POST":"GET";
+        const allowed=action||matterAction||assignmentAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -260,6 +262,14 @@ export function createAuthHandler(deps = {}) {
           const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
           if(result.status===303)return redirect(cfg.origin+detailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status);
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (assignmentAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateAssignment(db,p,access,readCookie(request,SESSION),request,cfg.origin,assignmentAction);
+          if(result.status===303)return redirect(cfg.origin+matterDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"matter");
           if(result.status===403)return denied();
           return unavailable();
         }
