@@ -1016,7 +1016,7 @@ test("P03D authenticated Owner publication and client pages enforce explicit aud
     assert.equal((await post("approve-draft",form,["c1"],{Origin:"null"})).status,403);
     assert.equal((await post("approve-draft",form,["c1"])).status,303);
     assert.equal((await post("approve-draft",form,["c1"])).status,409);
-    const published=await get(),publishedHtml=await published.text();assert.match(publishedHtml,/Approved &lt;script&gt;/);assert.match(publishedHtml,/Approved client accounts/);assert.match(publishedHtml,/Publication history/);assert.doesNotMatch(publishedHtml,/action="\/office\/hearings\/(workflow\/[a-z-]+|publish)"/);assert.match(published.headers.get("content-security-policy"),/form-action 'self'/);
+    const published=await get(),publishedHtml=await published.text();assert.match(publishedHtml,/Approved &lt;script&gt;/);assert.match(publishedHtml,/Approved client accounts/);assert.match(publishedHtml,/Publication history/);assert.match(publishedHtml,/Saving a hearing revision will withdraw/);assert.match(publishedHtml,/action="\/office\/hearings\/workflow\/revise"/);assert.doesNotMatch(publishedHtml,/action="\/office\/hearings\/(approve-draft|publish)"/);assert.match(published.headers.get("content-security-policy"),/form-action 'self'/);
     const api=await list(one);assert.equal(api.status,200);assert.equal(api.headers.get("cache-control"),"no-store");
     const data=(await api.json()).hearings;assert.equal(data.length,1);assert.deepEqual(Object.keys(data[0]),["hearing_id","matter_code","hearing_date","status","summary","published_at","case_title","case_number","forum","hearing_time"]);assert.equal(data[0].summary,summary);assert.equal(data[0].case_title,context.case_title);assert.equal(data[0].case_number,context.case_number);assert.equal(data[0].forum,context.forum);
     const view=await page(one);assert.equal(view.status,200);assert.equal(view.headers.get("cache-control"),"no-store");assert.equal(view.headers.get("referrer-policy"),"no-referrer");assert.match(view.headers.get("content-security-policy"),/form-action 'none'/);assert.match(view.headers.get("x-robots-tag"),/noindex/);
@@ -1028,7 +1028,13 @@ test("P03D authenticated Owner publication and client pages enforce explicit aud
     assert.equal((await f.req("/api/client/hearings",{...co(one),method:"POST"})).status,405);
     assert.equal((await f.req("/office/hearings/publish",{method:"POST",headers:{...co(one).headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(form)})).status,403);
     f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await (await list(one)).json()).hearings.length,1);
+    assert.equal((await detail(one)).status,200);
+    f.sql.exec("UPDATE matters SET status='archived' WHERE id='m1'");
     assert.deepEqual((await (await list(one)).json()).hearings,[]);
+    assert.equal((await detail(one)).status,404);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await detail(one)).status,200);
     const closed=await get();assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'self'/);
     const withdrawal={...hearingFields(await closed.text(),"withdraw"),reason:"Private withdrawal reason"};
     assert.equal((await post("withdraw",withdrawal)).status,303);
