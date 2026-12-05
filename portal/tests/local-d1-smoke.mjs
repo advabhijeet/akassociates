@@ -238,6 +238,7 @@ try{
   console.log("P03D publication D1 acceptance passed: explicit audience, membership revocation, immutable versions, withdrawal and atomic rollback.");
   // P03D.5: verified staff profiles and state changes on actual D1.
   await migration("0009_staff_profiles.sql");
+  await migration("0010_staff_onboarding.sql");
   const staffId="synthetic-associate";
   const staffRow=()=>first("SELECT * FROM users WHERE id=?",staffId);
   const staffBefore=await staffRow();
