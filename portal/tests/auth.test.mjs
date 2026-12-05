@@ -1135,3 +1135,80 @@ test("P03D.5 staff private search and pagination never expose client accounts",a
     const second=await search(2);assert.equal(second.status,200);const b=await second.text();assert.match(b,/Page 2 of 2/);assert.match(b,/Synthetic Staff 26/);assert.doesNotMatch(b,/Synthetic Staff 00|client@example.test/);
   }finally{f.sql.close();}
 });
+
+function onboardingFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/staff/onboarding/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected onboarding form "+action);
+  return Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+}
+test("P03D.5 local invitation request never grants login; explicit link and separate activation required",async()=>{
+  const f=fixture();try{
+    const owner=await f.login("office","staff"),oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=path=>f.req(path,{headers:oh});
+    const base="/office/staff/onboarding";
+    const post=(action,fields,extra={})=>f.req(base+"/"+action,{method:"POST",headers:{...oh,...extra},body:new URLSearchParams(fields)});
+    const requestForm=async()=>onboardingFields(await (await get(base)).text(),"request");
+    const form={...await requestForm(),display_name:"Advocate <Synthetic>",email:"NEW@example.test",role:"associate"};
+    assert.equal((await post("request",{...form,role:"owner"})).status,400);
+    assert.equal((await post("request",{...form,email:"client@example.test"})).status,409);
+    assert.equal((await post("request",form,{Origin:"null"})).status,403);
+    const created=await post("request",form);assert.equal(created.status,303);
+    const u=new URL(created.headers.get("location")),path=u.pathname+u.search,id=u.searchParams.get("id");
+    assert.equal(u.pathname,base+"/detail");assert.equal(u.searchParams.has("email"),false);
+    assert.equal((await post("request",form)).status,409);
+    assert.equal((await post("request",{...form,...await requestForm()})).status,409);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM users WHERE email='new@example.test'").get().n,0);
+    const pending=await f.start("office");assert.equal((await f.callback(pending,"new")).status,403);
+    const detail=await get(path);assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);const pendingHtml=await detail.text();
+    assert.match(pendingHtml,/Advocate &lt;Synthetic&gt;/);assert.doesNotMatch(pendingHtml,/action="\/office\/staff\/onboarding\/link"/);
+    // Simulate an administrator's separate verified provider provisioning.
+    f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status,display_name) VALUES(?,?,?,?,?,?,?)").run("new",issuer,"new","new@example.test","associate","invited","Synthetic Advocate");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("new",accessIssuer,"access-new");
+    const before=await (await get("/office/staff/detail?id=new")).text();assert.match(before,/Activation unavailable/);assert.doesNotMatch(before,/action="\/office\/staff\/activate"/);
+    // Construct a valid staff token to verify the backend gate too.
+    const {staffFormToken}=await import("../src/staff-mutations.mjs");
+    const raw=owner.cookie.split("=")[1],activation={id:"new",revision:"initial",csrf:await staffFormToken(raw,"activate","new","initial"),reason:"Synthetic activation"};
+    const activate=()=>f.req("/office/staff/activate",{method:"POST",headers:oh,body:new URLSearchParams(activation)});
+    assert.equal((await activate()).status,409);
+    const candidate=await (await get(path)).text();assert.match(candidate,/Select verified record/);assert.doesNotMatch(candidate,/access-new|synthetic.jp.auth0.com/);
+    const link={...onboardingFields(candidate,"link"),user_id:"new",confirm:"yes",reason:"Independently verified synthetic provider records"};
+    assert.equal((await post("link",{...link,confirm:"no"})).status,400);
+    assert.equal((await post("link",{...link,user_id:"staff"})).status,409);
+    assert.equal((await post("link",link)).status,303);
+    assert.equal((await post("link",link)).status,409);
+    assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='new'").get().status,"invited");
+    assert.equal(f.sql.prepare("SELECT user_id FROM staff_onboarding WHERE id=?").get(id).user_id,"new");
+    const linked=await get(path);assert.match(linked.headers.get("content-security-policy"),/form-action 'none'/);assert.match(await linked.text(),/Open linked staff profile/);
+    const after=await (await get("/office/staff/detail?id=new")).text();assert.match(after,/action="\/office\/staff\/activate"/);
+    assert.equal((await activate()).status,303);assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='new'").get().status,"active");
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM portal_sessions WHERE user_id='new'").get().n,0);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding_history").get().n,2);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["staff-onboarding.request","staff-onboarding.link","staff.activate"]);
+    const client=await f.login("client","client");const ch={Cookie:client.cookie,"Cf-Access-Jwt-Assertion":"valid"};
+    assert.equal((await f.req(base,{headers:ch})).status,403);
+    for(const action of ["request","cancel","link"])assert.equal((await get(base+"/"+action)).status,405);
+  }finally{f.sql.close();}
+});
+test("P03D.5 cancelled onboarding cannot activate a provisioned account; fresh request and audit rollback",async()=>{
+  const f=fixture();try{
+    const owner=await f.login("office","staff"),oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const base="/office/staff/onboarding",get=path=>f.req(path,{headers:oh}),post=(action,fields)=>f.req(base+"/"+action,{method:"POST",headers:oh,body:new URLSearchParams(fields)});
+    const make=async()=>({...onboardingFields(await (await get(base)).text(),"request"),display_name:"Synthetic Accounts",email:"new@example.test",role:"accounts"});
+    const form=await make();
+    f.sql.exec("CREATE TRIGGER onboarding_fail BEFORE INSERT ON staff_onboarding_history BEGIN SELECT RAISE(IGNORE); END");
+    assert.equal((await post("request",form)).status,503);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding").get().n,0);
+    f.sql.exec("DROP TRIGGER onboarding_fail");
+    const created=await post("request",form);assert.equal(created.status,303);const loc=new URL(created.headers.get("location")),path=loc.pathname+loc.search;
+    f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run("new",issuer,"new","new@example.test","accounts","invited");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("new",accessIssuer,"access-new");
+    const cancel={...onboardingFields(await (await get(path)).text(),"cancel"),reason:"Synthetic cancellation"};
+    assert.equal((await post("cancel",cancel)).status,303);assert.equal((await post("cancel",cancel)).status,409);
+    assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='new'").get().status,"invited");
+    assert.match(await (await get("/office/staff/detail?id=new")).text(),/Activation unavailable/);
+    assert.match(await (await get(base+"?status=cancelled")).text(),/Synthetic Accounts/);
+    const fresh=await post("request",await make());assert.equal(fresh.status,303);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding WHERE status='pending'").get().n,1);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding_history").get().n,3);
+    assert.equal((await get(base+"?status=unknown")).status,400);
+  }finally{f.sql.close();}
+});
