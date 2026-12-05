@@ -12,7 +12,7 @@ modified: "2026-12-05T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-registration-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-registration-india-640.jpg"
 imageAlt: "Editorial illustration of a trademark application, brand-name and logo specimens, classification records and legal documents"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
