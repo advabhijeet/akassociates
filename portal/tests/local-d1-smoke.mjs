@@ -327,6 +327,10 @@ try{
   await run("CREATE TRIGGER synthetic_workflow_failure BEFORE INSERT ON hearing_revision_history BEGIN SELECT RAISE(IGNORE); END");
   await assert.rejects(workflowPost(p,access,raw,"schedule",workflowCreate));assert.equal(await count(),28);
   await run("DROP TRIGGER synthetic_workflow_failure");
+  await run("CREATE TRIGGER synthetic_workflow_failure BEFORE INSERT ON hearing_history BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(workflowPost(p,access,raw,"schedule",workflowCreate));assert.equal(await count(),28);
+  assert.equal((await first("SELECT COUNT(*) n FROM hearings WHERE revision=?",workflowCreate.csrf.split(".")[0])).n,0);
+  await run("DROP TRIGGER synthetic_workflow_failure");
   const workflowHearing=await workflowPost(p,access,raw,"schedule",workflowCreate);assert.equal(workflowHearing.status,303);
   const workflowRow=()=>first("SELECT * FROM hearings WHERE id=?",workflowHearing.id);
   const workflowFields=async(session,action,fields)=>{const rec=await workflowRow();return {id:rec.id,revision:rec.revision,csrf:await workflowFormToken(session,action,rec.id,rec.revision),...fields};};
@@ -394,6 +398,9 @@ try{
   const beforeInvalidation=await workflowRow();
   const invalidateForm=await workflowFields(raw,"correct",{...workflowDetails,outcome:"Corrected after publication",cancellation_reason:"",reason:"Synthetic corrected order",internal_notes:"Corrected confidential note"});
   await run("CREATE TRIGGER synthetic_invalidation_failure BEFORE INSERT ON hearing_publication_withdrawals BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(workflowPost(p,access,raw,"correct",invalidateForm));assert.deepEqual(await workflowRow(),beforeInvalidation);assert.equal(await count(),35);assert.ok(await readApprovedWorkflow());
+  await run("DROP TRIGGER synthetic_invalidation_failure");
+  await run("CREATE TRIGGER synthetic_invalidation_failure BEFORE INSERT ON hearing_history BEGIN SELECT RAISE(IGNORE); END");
   await assert.rejects(workflowPost(p,access,raw,"correct",invalidateForm));assert.deepEqual(await workflowRow(),beforeInvalidation);assert.equal(await count(),35);assert.ok(await readApprovedWorkflow());
   await run("DROP TRIGGER synthetic_invalidation_failure");
   assert.equal((await workflowPost(p,access,raw,"correct",invalidateForm)).status,303);assert.equal((await workflowPost(p,access,raw,"correct",invalidateForm)).status,409);

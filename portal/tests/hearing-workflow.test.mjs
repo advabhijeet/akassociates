@@ -83,6 +83,10 @@ test("P03D.7 full history and audit rollback; larger bounded multilingual notes"
     f.sql.exec("CREATE TRIGGER fail_workflow BEFORE INSERT ON hearing_revision_history BEGIN SELECT RAISE(IGNORE); END");
     await assert.rejects(f.post(owner,"schedule",form));assert.equal(f.count(),0);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings").get().n,1);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
     f.sql.exec("DROP TRIGGER fail_workflow");
+    f.sql.exec("CREATE TRIGGER fail_workflow BEFORE INSERT ON hearing_history BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(f.post(owner,"schedule",form));
+    assert.equal(f.count(),0);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings").get().n,1);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+    f.sql.exec("DROP TRIGGER fail_workflow");
     const r=await f.post(owner,"schedule",form);assert.equal(r.status,303);assert.equal(f.get(r.id).shared_notes,text);
     const cancel=await f.form(associate,"cancel",r.id,{cancellation_reason:"Cancelled by court"});
     assert.equal((await f.post(associate,"cancel",cancel)).status,303);
