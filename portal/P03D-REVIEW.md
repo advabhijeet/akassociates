@@ -1,0 +1,46 @@
+# P03D consolidated design and limitations review
+
+The Owner directed on 2026-12-05 that the accumulated decisions and
+limitations be reviewed after implementation of all P03D items.
+This register is not an approval or a release waiver. Resolve the
+workflow choices, document any intentional deferrals and preserve
+production security gates before final acceptance. No real data yet.
+
+| ID | Current implementation / limitation | Review decision needed |
+| --- | --- | --- |
+| R01 | Owner-only assignment and revocation; active mapped associates only; explicit revocation on any matter status | Confirm staff authority and delegation model |
+| R02 | Staff identified by current account email, not advocate name; no staff provisioning UI; historical labels reflect current email | Staff directory, display names, invitations, onboarding/suspension and historical attribution |
+| R03 | Associate scope limited to assigned active matters; related active clients summarized; no owner client-detail access; closed/archived inaccessible | Confirm access to historical cases and permitted client details |
+| R04 | Associate matter/client directories show first 25; Owner directories/pickers and hearing directories are paginated | Add scoped search and pagination for growing associate workloads |
+| R05 | Only Owner may schedule/edit/complete/cancel hearings; associates see date/purpose/status but no internal notes, cancellation reason or audit | Decide which hearing operations and notes assigned advocates need; preserve role and matter scope |
+| R06 | Civil dates only, 1900–2099, IST; past dates allowed; completion not before date | Need time, court room/bench, listing type, next date, reminders and conflict checks? |
+| R07 | Completed/cancelled hearings terminal; active parent matter required for lifecycle changes; no correction flow | Controlled corrections, adjournments, outcomes and future scheduling workflow |
+| R08 | Hearing history captures dates/status, not prior versions of purpose/notes; cancellation reason stored in record | Decide free-text revision history and retention policy |
+| R09 | Legacy hearings default scheduled; no fabricated backdated history | Reconcile any actual legacy data before production |
+| R10 | Publication is separate from lifecycle; selected 1–10 active linked client accounts, approval per version, no automatic copy of notes | Confirm approval workflow, multi-client confidentiality, preview, summary length and limits |
+| R11 | Client sees only matter code and approved date/status/summary/timestamp; no matter title/purpose | Decide safe client-facing labels and case context without exposing internal metadata |
+| R12 | Publication locks hearing lifecycle, including scheduled dates; withdrawal before corrections; withdrawal reason required; old version retained | Decide revision/correction and reapproval workflow; whether scheduled updates should be allowed |
+| R13 | Publication active matters only; closing hides still-published updates, reopening restores access; withdrawal works on any status | Confirm closed/archived client history policy and whether reopening should require fresh approval |
+| R14 | New linked accounts do not inherit publications; newly authorized representatives of an approved account do | Confirm client-account versus individual representative audience model and membership revocation policy |
+| R15 | No notifications, automatic publishing, email reminders, client acknowledgement or delivery receipts | Decide subsequent communication features |
+| R16 | History ordered by UTC timestamp/opaque ID, not definitive sub-second order; withdrawal cannot recall previously viewed/copied information | Confirm display timezone, audit requirements and retention |
+| R17 | Client workspace minimal approved updates only; billing/documents/account onboarding later | Confirm navigation, branding, client experience and phase boundaries |
+| R18 | Initial encoded body limit 16 KiB, notes/summary 2,000 chars, purpose 200, reasons 500; ten associated clients | Confirm practical language, length, scale limits |
+| R19 | Legacy publication without approved audience remains hidden; withdrawal and reapproval required | Confirm legacy handling; no implicit disclosure |
+| R20 | No real non-owner live identity verification, MFA/full Access logout, request-body logging/privacy, browser history review, provider entitlement or production recovery acceptance | Mandatory security/operational gates, not routine UX deferrals |
+
+## Acceptance sequence
+
+1. Verify all four increments and exact-head CI. Inspect the integrated
+   implementation for regressions, including prior P03C and public boundary.
+2. Review R01–R20 with the Owner; record approved changes and intentional
+   phase deferrals. Distinguish functional preferences from security gates.
+3. Local migration upgrade and dry run; verified remote backup before
+   migrations 0006, 0007, 0008; staging deployment from exact candidate.
+4. Synthetic owner, associate and client end-to-end testing, including
+   negative scope, publication and withdrawal; audit/database reconciliation.
+   Provision synthetic identities through reviewed provider/Access setup.
+5. Merge only after documented acceptance; production remains gated.
+
+No external notifications, real client data, production activation,
+Drive enablement or permission broadening by this register.
