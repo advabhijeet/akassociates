@@ -15,7 +15,7 @@ const pages=new Map([
 export const isOfficePage=path=>pages.has(path);
 const legalRole=p=>p.role==="owner"||p.role==="associate";
 export const canViewOfficePage=(p,path)=>canAccessOffice(p)&&pages.has(path)&&
-  ((path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_NEW||path===HEARING_NEW||isStaffPage(path)||isOnboardingPage(path))?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
+  ((path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_NEW||isStaffPage(path)||isOnboardingPage(path))?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
 const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const formatNumber=n=>new Intl.NumberFormat("en-IN").format(n);
 const roleLabel=p=>({owner:"Owner",associate:"Associate",accounts:"Accounts"})[p.role];
@@ -126,6 +126,6 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   // Native same-origin POSTs require a non-null Origin in browsers. Do not
   // send referrers to other origins; keep no-referrer for read-only pages.
   if(view?.postForms)h.set("Referrer-Policy","same-origin");
-  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||(hearingPage||staffPage)&&p.role==="owner"&&view?.postForms||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
+  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||staffPage&&p.role==="owner"&&view?.postForms||hearingPage&&legal&&view?.postForms||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
   return new Response(body,{status:view?.status??200,headers:h});
 }
