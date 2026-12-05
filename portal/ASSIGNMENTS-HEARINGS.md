@@ -3,6 +3,8 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
+P03D.1 backend and migration 0006 implemented. Three engine tests and actual local D1 smoke extension added; CI pending. No authenticated forms or new routes yet.
+
 ## Increments
 
 1. Owner-only staff assignment/revocation. Reuse matter_assignments as the
