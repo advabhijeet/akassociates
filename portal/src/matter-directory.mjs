@@ -1,4 +1,5 @@
 // Owner matter management and independently scoped read-only associate details.
+import {associateMatterScope} from "./associate-scope.mjs";
 import {matterFormToken,MATTER_FIELDS,MATTER_CLIENT_LIMIT} from "./matter-mutations.mjs";
 import {matterHearingLinks} from "./hearing-directory.mjs";
 import {ownerAssignmentSection} from "./assignment-directory.mjs";
@@ -160,7 +161,7 @@ export async function associateMatterView(db,p,url){
   if(p?.role!=="associate"||p.status!=="active"||!p.userId)throw Error("Associate required");
   const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
   if(url.pathname!==DETAIL||!allowedParams(url,["id","client_page"])||!validId(id)||requested===null)return invalid();
-  const scope="m.id=? AND m.status='active' AND EXISTS (SELECT 1 FROM matter_assignments ma JOIN users u ON u.id=ma.user_id JOIN staff_access_identities sa ON sa.user_id=u.id WHERE ma.matter_id=m.id AND ma.user_id=? AND u.role='associate' AND u.status='active')";
+  const scope="m.id=? AND "+associateMatterScope;
   const args=[id,p.userId];
   const m=await stmt(db,"SELECT m.matter_code,m.title,m.case_number,m.cnr_number,m.forum,m.jurisdiction,m.category,m.stage,m.status,m.created_at FROM matters m WHERE "+scope,args).first();
   if(!m)return missing();
