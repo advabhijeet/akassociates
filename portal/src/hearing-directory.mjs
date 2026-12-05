@@ -1,4 +1,5 @@
 // P03D.3: scoped hearing views, owner-only lifecycle controls.
+import {associateMatterScope} from "./associate-scope.mjs";
 import {ownerPublicationSection} from "./publication-directory.mjs";
 import {hearingFormToken,todayIST} from "./hearing-mutations.mjs";
 import {validId,validPage,hiddenField} from "./private-read.mjs";
@@ -15,7 +16,7 @@ const invalid=()=>({status:400,html:'<section class="panel"><h2>Invalid hearing 
 const missing=()=>({status:404,html:'<section class="panel"><h2>Hearing or matter not found</h2><a href="'+BASE+'">Return to hearings</a></section>'});
 const allowed=(url,keys)=>[...url.searchParams.keys()].every(k=>keys.includes(k)&&url.searchParams.getAll(k).length===1);
 const readPage=(url,key="page")=>{const v=url.searchParams.get(key)??"1";return validPage(v)?Number(v):null;};
-const scope=p=>p.role==="associate"?" AND m.status='active' AND EXISTS (SELECT 1 FROM matter_assignments ma JOIN users u ON u.id=ma.user_id JOIN staff_access_identities sa ON sa.user_id=u.id WHERE ma.matter_id=m.id AND ma.user_id=? AND u.role='associate' AND u.status='active')":"";
+const scope=p=>p.role==="associate"?" AND "+associateMatterScope:"";
 const scopeArgs=p=>p.role==="associate"?[p.userId]:[];
 async function paged(db,select,base,args,order,requested){
   const total=(await stmt(db,"SELECT COUNT(*) n "+base,args).first())?.n;
