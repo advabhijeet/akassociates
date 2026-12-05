@@ -53,7 +53,7 @@ test("P03D.7 assigned associate workflow preserves Owner notes and records compl
     assert.equal(f.count(),3);
   }finally{f.sql.close();}
 });
-test("P03D.7 workflow rejects unassigned, revoked, closed and published records and malformed forms",async()=>{
+test("P03D.7 workflow rejects unassigned, revoked, closed records and malformed forms; invalidates legacy publication",async()=>{
   const f=await fixture();try{
     const unassigned=await f.form(associate,"schedule","m2",details);
     assert.equal((await f.post(associate,"schedule",unassigned)).status,409);
@@ -70,8 +70,10 @@ test("P03D.7 workflow rejects unassigned, revoked, closed and published records 
     const r=await f.post(associate,"schedule",form);assert.equal(r.status,303);
     f.sql.prepare("UPDATE hearings SET client_summary='Approved',published_at=CURRENT_TIMESTAMP,published_by='owner' WHERE id=?").run(r.id);
     const edit=await f.form(associate,"revise",r.id,details);
-    assert.equal((await f.post(associate,"revise",edit)).status,409);
-    assert.equal(f.count(),1);
+    assert.equal((await f.post(associate,"revise",edit)).status,303);
+    assert.equal(f.get(r.id).published_at,null);assert.equal(f.get(r.id).published_by,null);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_publication_withdrawals WHERE hearing_id=? AND publication_id IS NULL").get(r.id).n,1);
+    assert.equal(f.count(),2);
   }finally{f.sql.close();}
 });
 test("P03D.7 full history and audit rollback; larger bounded multilingual notes",async()=>{
