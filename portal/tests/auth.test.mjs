@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -894,5 +894,75 @@ test("P03D owner assignment and revocation change access for the same authentica
     assert.doesNotMatch(await (await f.req("/office/hearings",ao)).text(),/Unassigned hearing/);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignment_history").get().n,2);
     assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.assign","matter.revoke"]);
+  }finally{f.sql.close();}
+});
+
+function hearingFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/hearings/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected hearing form "+action);
+  return Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+}
+test("P03D owner hearing forms and filters preserve private notes and exclude terminal hearings from dashboard",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=path=>f.req(path,{headers});
+    const post=(action,fields,extra={})=>f.req("/office/hearings/"+action,{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const matter=await get("/office/matters/detail?id=m1");assert.match(await matter.text(),/href="\/office\/hearings\/new\?matter_id=m1"/);
+    const form=await get("/office/hearings/new?matter_id=m1");assert.equal(form.status,200);assert.match(form.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(form.headers.get("referrer-policy"),"same-origin");
+    const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);
+    const create={...hearingFields(await form.text(),"create"),hearing_date:today,purpose:"Synthetic current hearing",internal_notes:"Private <script>\nSecond line"};
+    assert.equal((await post("create",create,{Origin:"null"})).status,403);
+    const created=await post("create",create);assert.equal(created.status,303);
+    const location=new URL(created.headers.get("location"));assert.equal(location.pathname,"/office/hearings/detail");
+    const id=location.searchParams.get("id"),path=location.pathname+location.search;
+    assert.equal((await post("create",create)).status,409);
+    const detail=await get(path);assert.equal(detail.status,200);const detailHtml=await detail.text();assert.match(detailHtml,/Private &lt;script&gt;/);assert.doesNotMatch(detailHtml,/<script>/);
+    assert.match(await (await get("/office")).text(),/Synthetic current hearing/);
+    assert.match(await (await get("/office/hearings")).text(),/Synthetic current hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings?status=all")).text(),/Private &lt;script&gt;|PRIVATE INTERNAL NOTE/);
+    const edit={...hearingFields(detailHtml,"edit"),hearing_date:today,purpose:"Synthetic revised hearing",internal_notes:"Private revised notes"};
+    assert.equal((await post("edit",edit)).status,303);
+    const updated=await (await get(path)).text();assert.match(updated,/Synthetic revised hearing/);
+    assert.equal((await post("complete",{...hearingFields(updated,"complete"),internal_notes:"Private final outcome"})).status,303);
+    const complete=await get(path);const final=await complete.text();assert.match(final,/Private final outcome/);assert.match(final,/Completed/);assert.match(final,/hearing.complete/);assert.doesNotMatch(final,/action="\/office\/hearings\/(edit|complete|cancel)"/);assert.match(complete.headers.get("content-security-policy"),/form-action 'none'/);
+    assert.doesNotMatch(await (await get("/office")).text(),/Synthetic revised hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings")).text(),/Synthetic revised hearing/);
+    assert.match(await (await get("/office/hearings?status=completed")).text(),/Synthetic revised hearing/);
+    const futureForm=await (await get("/office/hearings/new?matter_id=m1")).text();
+    const future=await post("create",{...hearingFields(futureForm,"create"),hearing_date:"2099-12-31",purpose:"Synthetic future hearing",internal_notes:"Private preparation"});
+    assert.equal(future.status,303);const futureUrl=new URL(future.headers.get("location"));const fp=futureUrl.pathname+futureUrl.search;
+    const futureHtml=await (await get(fp)).text();assert.doesNotMatch(futureHtml,/action="\/office\/hearings\/complete"/);
+    assert.equal((await post("cancel",{...hearingFields(futureHtml,"cancel"),cancellation_reason:"Synthetic cancellation"})).status,303);
+    assert.match(await (await get("/office/hearings?status=cancelled")).text(),/Synthetic future hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings?status=upcoming")).text(),/Synthetic future hearing/);
+    assert.match(await (await get("/office/hearings?matter_id=m1&status=all")).text(),/Synthetic future hearing/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_history").get().n,5);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,5);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings WHERE published_at IS NOT NULL").get().n,0);
+    for(const action of ["create","edit","complete","cancel"])assert.equal((await get("/office/hearings/"+action)).status,405);
+    for(const query of ["status=toString","page=0","status=all&status=week","q=secret"])assert.equal((await get("/office/hearings?"+query)).status,400);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await get("/office/hearings/new?matter_id=m1")).status,404);
+    assert.equal((await get(path)).status,200);
+  }finally{f.sql.close();}
+});
+test("P03D associate hearing directory and details are scoped read-only without internal notes",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE hearings SET client_summary='Synthetic private draft', cancellation_reason='Private reason' WHERE id='h1'");
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
+    const list=await f.req("/office/hearings?status=all",opts);assert.equal(list.status,200);assert.match(list.headers.get("content-security-policy"),/form-action 'none'/);const html=await list.text();assert.match(html,/Assigned hearing/);assert.doesNotMatch(html,/Unassigned hearing|OTHER PRIVATE NOTE|PRIVATE INTERNAL NOTE|Schedule hearing/);
+    const detail=await f.req("/office/hearings/detail?id=h1",opts);assert.equal(detail.status,200);assert.equal(detail.headers.get("referrer-policy"),"no-referrer");assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);
+    const body=await detail.text();assert.match(body,/Assigned hearing/);assert.doesNotMatch(body,/PRIVATE INTERNAL NOTE|Synthetic private draft|Private reason|<form|Hearing history|name="csrf"/);
+    const inaccessible=await f.req("/office/hearings/detail?id=h2",opts),missing=await f.req("/office/hearings/detail?id=unknown",opts);assert.equal(inaccessible.status,404);assert.equal(missing.status,404);assert.equal(await inaccessible.text(),await missing.text());
+    assert.equal((await f.req("/office/hearings?matter_id=m2&status=all",opts)).status,404);
+    assert.equal((await f.req("/office/hearings/new?matter_id=m1",opts)).status,403);
+    assert.equal((await f.req("/office/hearings/detail?id=h1&history_page=1",opts)).status,400);
+    for(const action of ["create","edit","complete","cancel"])assert.equal((await f.req("/office/hearings/"+action,{method:"POST",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:"id=h1"})).status,403);
+    f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
+    assert.equal((await f.req("/office/hearings/detail?id=h1",opts)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/hearings?status=all",opts)).text(),/Assigned hearing/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
