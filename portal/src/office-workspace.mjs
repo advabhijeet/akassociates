@@ -1,3 +1,5 @@
+import {associateDirectory} from "./associate-directory.mjs";
+import {associateLinkScope} from "./associate-scope.mjs";
 import {ONBOARDING_DETAIL,isOnboardingPage,onboardingView} from "./onboarding-directory.mjs";
 import {STAFF_DETAIL,isStaffPage,staffView} from "./staff-directory.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
@@ -39,8 +41,8 @@ function scope(p){
   // SQL fragments are fixed, only the verified server-side user ID is bound.
   const assigned=p.role==="associate";
   return {
-    matter:assigned?" AND EXISTS (SELECT 1 FROM matter_assignments a WHERE a.matter_id=m.id AND a.user_id=?)":"",
-    client:assigned?" AND EXISTS (SELECT 1 FROM matter_clients mc JOIN matters m ON m.id=mc.matter_id JOIN matter_assignments a ON a.matter_id=m.id WHERE mc.client_id=c.id AND m.status='active' AND a.user_id=?)":"",
+    matter:assigned?" AND "+associateLinkScope:"",
+    client:assigned?" AND EXISTS (SELECT 1 FROM matter_clients mc JOIN matters m ON m.id=mc.matter_id WHERE mc.client_id=c.id AND m.status='active' AND "+associateLinkScope+")":"",
     args:assigned?[p.userId]:[]
   };
 }
@@ -97,7 +99,7 @@ const card=(title,n,path)=>'<section class="card"><a href="'+path+'">'+title+'</
 function content(p,path,data){
   if(path==="/office/account")return '<section class="panel"><h2>Session and access</h2><dl class="detail"><dt>Role</dt><dd>'+roleLabel(p)+'</dd><dt>Environment</dt><dd>Private staging</dd><dt>Session</dt><dd>Authenticated staff session</dd></dl><p class="module-note">Use Sign out to end the portal session. Cloudflare Access sign-out is a separate action.</p></section>';
   if(!legalRole(p))return '<section class="panel"><h2>Accounts workspace</h2><p class="module-note">Billing and accounting will be available in P04. Legal matter details are not available to this role.</p></section>';
-  if(path==="/office")return '<div class="cards">'+card("Active clients",data.clients,"/office/clients")+card("Active matters",data.matters,"/office/matters")+card("Hearings in next 7 days",data.hearings,"/office/hearings")+'</div><section class="panel"><div class="panel-head"><h2>Upcoming hearings</h2><a href="/office/hearings">View hearings</a></div>'+table(data.upcoming,hearingColumns,"No hearings in the next seven days.")+'</section><section class="panel"><h2>Practice management</h2><p class="module-note">' +(p.role==="owner"?"Client and matter registration, staff assignments and hearing management are available.":"Your active assigned matter details and related clients are available in read-only views.")+'</p></section>';
+  if(path==="/office")return '<div class="cards">'+card("Active clients",data.clients,p.role==="associate"?"/office/clients?status=active":"/office/clients")+card("Active matters",data.matters,"/office/matters")+card("Hearings in next 7 days",data.hearings,"/office/hearings")+'</div><section class="panel"><div class="panel-head"><h2>Upcoming hearings</h2><a href="/office/hearings">View hearings</a></div>'+table(data.upcoming,hearingColumns,"No hearings in the next seven days.")+'</section><section class="panel"><h2>Practice management</h2><p class="module-note">' +(p.role==="owner"?"Client and matter registration, staff assignments and hearing management are available.":"Your assigned active and closed matters and related clients are available in read-only views.")+'</p></section>';
   const columns=path==="/office/clients"?[["Client code","client_code"],["Client name","display_name"],["Type","client_type"]]:path==="/office/matters"?[["Matter code","matter_code",r=>'<a href="'+escape(matterDetailHref(r.id))+'">'+escape(r.matter_code)+'</a>'],["Title","title"],["Case number","case_number"],["Forum","forum"],["Stage","stage"]]:hearingColumns;
   const empty=path==="/office/clients"?"No active clients in your scope.":path==="/office/matters"?"No active matters in your scope.":"No hearings in the next seven days.";
   return '<section class="panel"><div class="panel-head"><h2>'+pages.get(path)+'</h2><span class="muted">'+formatNumber(data.total)+' records</span></div>'+table(data.records,columns,empty)+'<p class="module-note">Showing '+formatNumber(data.records.length)+' of '+formatNumber(data.total)+' records. '+(data.total>LIMIT?"This release shows only the first 25; search and pagination are planned. ":"")+'Read-only directory.</p></section>';
@@ -107,9 +109,10 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const ownerDirectory=p.role==="owner"&&(path==="/office/clients"||path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW);
   const ownerMatters=p.role==="owner"&&(path==="/office/matters"||path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW);
   const associateDetail=p.role==="associate"&&path===OWNER_MATTER_DETAIL;
+  const associateList=p.role==="associate"&&(path==="/office/matters"||path==="/office/clients");
   const hearingPage=path==="/office/hearings"||path===HEARING_DETAIL||path===HEARING_NEW;
   const onboardingPage=isOnboardingPage(path),staffPage=isStaffPage(path)||onboardingPage;
-  const view=onboardingPage?await onboardingView(db,p,url,raw,cfg):staffPage?await staffView(db,p,url,raw,privateQuery):hearingPage?await hearingView(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url):null;
+  const view=onboardingPage?await onboardingView(db,p,url,raw,cfg):staffPage?await staffView(db,p,url,raw,privateQuery):hearingPage?await hearingView(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url):associateList?await associateDirectory(db,p,url,privateQuery):null;
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
@@ -123,6 +126,6 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   // Native same-origin POSTs require a non-null Origin in browsers. Do not
   // send referrers to other origins; keep no-referrer for read-only pages.
   if(view?.postForms)h.set("Referrer-Policy","same-origin");
-  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||(hearingPage||staffPage)&&p.role==="owner"&&view?.postForms)?"'self'":"'none'"));
+  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||(hearingPage||staffPage)&&p.role==="owner"&&view?.postForms||associateList&&view?.postForms)?"'self'":"'none'"));
   return new Response(body,{status:view?.status??200,headers:h});
 }
