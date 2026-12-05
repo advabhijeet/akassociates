@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: '925e85b50e20ecbd9b9e046a5919f91f9b80fef3'
+      AK_EXPECTED_RELEASE: '90b9e2fe3157a1b46398bfec92260b2fef533baa'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -37,44 +37,6 @@ jobs:
           done
           echo 'Expected production release is not yet visible; do not certify deployment.'
           exit 1
-      - name: Diagnose live asset consistency (GET only)
-        run: |
-          git -C release-source fetch --no-tags origin 62878c0793e837b6e6273c5d1b10d00628602d07
-          git -C release-source worktree add --detach /tmp/ak-old 62878c0793e837b6e6273c5d1b10d00628602d07
-          (cd /tmp/ak-old/astro-site && npm ci --no-audit --no-fund && npm run build:production)
-          node --input-type=module - <<'NODE'
-          import {readFileSync,writeFileSync} from 'node:fs';
-          import {createHash} from 'node:crypto';
-          const cur=JSON.parse(readFileSync('release-source/astro-site/dist-production/release-manifest.json'));
-          const old=JSON.parse(readFileSync('/tmp/ak-old/astro-site/dist-production/release-manifest.json'));
-          const origin='https://chambersofak.in';
-          const changed=Object.keys(cur.urls).filter(u=>cur.urls[u]!==old.urls[u]);
-          const report=[];
-          for(const url of changed){
-            for(const mode of ['normal','revalidate','query']){
-              const u=new URL(url);
-              if(mode==='query')u.searchParams.set('ak_audit',cur.release.slice(0,12));
-              try {
-                const headers={'User-Agent':'Chambers-of-AK-post-launch-audit/1.0','Accept':'text/html'};
-                if(mode!=='normal')headers['Cache-Control']='no-cache';
-                const res=await fetch(u,{headers,redirect:'manual',signal:AbortSignal.timeout(20000)});
-                const body=await res.text();
-                const hash=createHash('sha256').update(body).digest('hex');
-                report.push({url,mode,status:res.status,match:hash===cur.urls[url]?'new':hash===old.urls[url]?'old':'other',cache:res.headers.get('cf-cache-status'),age:res.headers.get('age'),ray:res.headers.get('cf-ray'),etag:res.headers.get('etag'),cacheControl:res.headers.get('cache-control')});
-              }catch(e){report.push({url,mode,error:String(e)});}
-            }
-          }
-          const url=origin+'/updates/section-33-arbitral-award-correction.html';
-          for(const mode of ['normal','revalidate','query']){
-            const u=new URL(url);
-            if(mode==='query')u.searchParams.set('ak_audit',cur.release.slice(0,12));
-            const headers={'Accept':'text/markdown','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'};
-            if(mode!=='normal')headers['Cache-Control']='no-cache';
-            try{const res=await fetch(u,{headers,redirect:'manual',signal:AbortSignal.timeout(20000)});const body=await res.text();report.push({url,mode:'markdown-'+mode,status:res.status,type:res.headers.get('content-type'),hasTitle:body.includes('Section 33 of the Arbitration Act'),cache:res.headers.get('cf-cache-status'),ray:res.headers.get('cf-ray')});}catch(e){report.push({url,mode,error:String(e)});}
-          }
-          for(const row of report)console.log(JSON.stringify(row));
-          writeFileSync('live-consistency-diagnostic.json',JSON.stringify(report,null,2));
-          NODE
       - name: Diagnose cross-platform build and Accept response differences (GET only)
         run: |
           node --input-type=module - <<'NODE'
@@ -181,6 +143,35 @@ jobs:
           const report={release:manifest.release,total:results.length,passed:results.length-failures.length,groups,failures,results};
           writeFileSync('seo-006-redirect-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify({release:report.release,total:report.total,passed:report.passed,groups,failures:failures.slice(0,20)},null,2));
+          if(failures.length)process.exitCode=1;
+          NODE
+      - name: SEO-008 verify restored judgment asset and release (GET only)
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const origin='https://chambersofak.in';
+          const pdf='/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf';
+          const article='/updates/summary-judgment-commercial-suits-order-xiii-a.html';
+          const root='release-source/astro-site/dist-production';
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          const get=p=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const res=await get(pdf),bytes=Buffer.from(await res.arrayBuffer()),expected=readFileSync(root+pdf);
+          const page=await get(article),html=await page.text();
+          const marker=await get('/release-manifest.json'),manifest=await marker.json();
+          const checks=[
+            {name:'PDF HTTP 200',pass:res.status===200},
+            {name:'PDF MIME type',pass:/^application\/pdf\b/i.test(res.headers.get('content-type')||'')},
+            {name:'PDF byte-identical to repository build',pass:sha(bytes)===sha(expected)&&bytes.subarray(0,5).toString()==='%PDF-'},
+            {name:'Article HTTP 200 and judgment link',pass:page.status===200&&html.includes(pdf)},
+            {name:'Article preview-only link removed',pass:!html.includes('href="/design-system.html"')},
+            {name:'Live release unchanged after audit',pass:marker.status===200&&manifest.release===process.env.AK_EXPECTED_RELEASE}
+          ];
+          const report={checks,sha256:sha(bytes),expectedSha256:sha(expected),bytes:bytes.length};
+          writeFileSync('seo-008-live-asset-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass),'SEO-008 live asset validation failed');
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
@@ -190,5 +181,5 @@ jobs:
             live-audit-report.json
             seo-006-redirect-audit.json
             live-build-reproducibility.json
-            live-consistency-diagnostic.json
+            seo-008-live-asset-audit.json
             live-release-manifest.json
