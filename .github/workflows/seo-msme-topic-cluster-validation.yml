@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '341039a79755d295fdf0d44d543bc34bb7d683e3'
+          ref: '77c8cfc23f13cbf05eab7fee959cfbd4832df615'
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
@@ -39,7 +39,7 @@ jobs:
           const base=JSON.parse(readFileSync(old+'/release-manifest.json','utf8'));
           const candidate=JSON.parse(readFileSync(now+'/release-manifest.json','utf8'));
           assert.equal(base.release,'90b9e2fe3157a1b46398bfec92260b2fef533baa');
-          assert.equal(candidate.release,'341039a79755d295fdf0d44d543bc34bb7d683e3');
+          assert.equal(candidate.release,'77c8cfc23f13cbf05eab7fee959cfbd4832df615');
           assert.deepEqual(Object.keys(base.urls).sort(),Object.keys(candidate.urls).sort());
           for(const f of ['/feed.xml','/sitemap.xml','/robots.txt'])assert.deepEqual(readFileSync(old+f),readFileSync(now+f),f+' unexpected change');
           const hub=origin+'/practice/msme-disputes.html';
@@ -53,8 +53,13 @@ jobs:
             assert.equal(links.length,1,u);
             assert.equal(links[0].attributes.href,'/practice/msme-disputes.html',u);
             assert.equal(a.match(/<head>[\s\S]*?<\/head>/i)?.[0],b.match(/<head>[\s\S]*?<\/head>/i)?.[0],u+' changed head');
-            const stripped=b.replace(/<p class="reader-notice">Explore the <a[^>]*data-msme-hub-link[^>]*>[\s\S]*?<\/a> for eligibility, filing, buyer responses and award-related reading\.<\/p>/,'');
+            const stripped=b.replace(/<p class="reader-hub-link">Explore the <a[^>]*data-msme-hub-link[^>]*>[\s\S]*?<\/a> for eligibility, filing, buyer responses and award-related reading\.<\/p>/,'');
             assert.equal(stripped,a,u+' unexpected article HTML difference');
+            const mdPath='/_ak-markdown'+p+'.md';
+            const beforeMd=readFileSync(old+mdPath,'utf8'),afterMd=readFileSync(now+mdPath,'utf8');
+            const hubNotice='Explore the [MSME delayed-payment and MSEFC practice guide](https://chambersofak.in/practice/msme-disputes.html) for eligibility, filing, buyer responses and award-related reading.\n\n';
+            assert.ok(afterMd.includes(hubNotice),u+' missing Markdown hub link');
+            assert.equal(afterMd.replace(hubNotice,''),beforeMd,u+' unexpected Markdown difference');
             linked.push(u);
           }
           assert.equal(linked.length,28,'Expected all existing MSME articles');
@@ -128,7 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '341039a79755d295fdf0d44d543bc34bb7d683e3'
+          ref: '77c8cfc23f13cbf05eab7fee959cfbd4832df615'
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
