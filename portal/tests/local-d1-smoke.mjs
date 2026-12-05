@@ -9,6 +9,7 @@ import {matterFormToken,mutateMatter} from "../src/matter-mutations.mjs";
 import {assignmentFormToken,mutateAssignment} from "../src/assignment-mutations.mjs";
 import {hearingFormToken,mutateHearing} from "../src/hearing-mutations.mjs";
 import {publicationFormToken,mutatePublication} from "../src/publication-mutations.mjs";
+import {staffFormToken,mutateStaff} from "../src/staff-mutations.mjs";
 import {clientHearingData} from "../src/client-hearings.mjs";
 const tools=process.argv[2];
 if(!tools)throw Error("Supply the isolated Wrangler installation directory");
@@ -235,6 +236,33 @@ try{
   assert.equal((await clientRead()).body.hearings[0].summary,"Synthetic revised approved update");
   assert.equal((await first("SELECT summary FROM hearing_publications WHERE audit_id=?",beforeWithdrawal.revision)).summary,"Synthetic client-approved update");
   console.log("P03D publication D1 acceptance passed: explicit audience, membership revocation, immutable versions, withdrawal and atomic rollback.");
+  // P03D.5: verified staff profiles and state changes on actual D1.
+  await migration("0009_staff_profiles.sql");
+  const staffId="synthetic-associate";
+  const staffRow=()=>first("SELECT * FROM users WHERE id=?",staffId);
+  const staffBefore=await staffRow();
+  assert.equal(staffBefore.staff_revision,"initial");assert.equal(staffBefore.display_name,null);assert.equal(staffBefore.status,"active");
+  const staffSessionCount=async()=>(await first("SELECT COUNT(*) n FROM portal_sessions WHERE user_id=?",staffId)).n;
+  await run("INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)","synthetic-staff-session",staffId,staffBefore.email,staffBefore.role,Math.floor(Date.now()/1000)+600);
+  const staffForm=async(action,fields)=>{const record=await staffRow();return {id:record.id,revision:record.staff_revision,csrf:await staffFormToken(raw,action,record.id,record.staff_revision),...fields};};
+  const staffPost=(action,fields)=>mutateStaff(db,p,access,raw,new Request(origin+"/office/staff/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fields)}),origin,action);
+  const staffCounts=async()=>[(await first("SELECT COUNT(*) n FROM staff_profile_history")).n,await count()];
+  const staffEdit=await staffForm("edit-profile",{display_name:"Synthetic Advocate"});
+  assert.equal((await staffPost("edit-profile",staffEdit)).status,303);assert.equal((await staffRow()).display_name,"Synthetic Advocate");assert.equal(await staffSessionCount(),1);
+  const beforeSuspend=await staffRow(),staffSuspend=await staffForm("suspend",{reason:"Synthetic leave"});
+  for(const [table,operation] of [["staff_profile_history","INSERT"],["portal_sessions","DELETE"]]){
+    await run("CREATE TRIGGER synthetic_staff_failure BEFORE "+operation+" ON "+table+" BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(staffPost("suspend",staffSuspend));assert.deepEqual(await staffRow(),beforeSuspend);assert.equal(await staffSessionCount(),1);assert.deepEqual(await staffCounts(),[1,22]);
+    await run("DROP TRIGGER synthetic_staff_failure");
+  }
+  assert.equal((await staffPost("suspend",staffSuspend)).status,303);assert.equal((await staffRow()).status,"suspended");assert.equal(await staffSessionCount(),0);
+  assert.equal((await staffPost("suspend",staffSuspend)).status,409);
+  assert.equal((await first("SELECT COUNT(*) n FROM matter_assignments WHERE user_id=?",staffId)).n,1);
+  assert.equal((await staffPost("change-role",await staffForm("change-role",{role:"accounts",reason:"Synthetic change"}))).status,409);
+  assert.equal((await staffPost("activate",await staffForm("activate",{reason:"Synthetic return"}))).status,303);
+  assert.equal((await staffRow()).status,"active");assert.equal(await staffSessionCount(),0);assert.deepEqual(await staffCounts(),[3,24]);
+  assert.equal((await staffRow()).subject,staffBefore.subject);assert.equal((await staffRow()).email,staffBefore.email);
+  console.log("P03D staff D1 acceptance passed: additive profile upgrade, audit history, suspension/session revocation, existing links, reactivation and rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
