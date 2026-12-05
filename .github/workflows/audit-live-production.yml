@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: '8bdd0b0dd778fc236049c7ab0b0c6c495d3b77bd'
+      AK_EXPECTED_RELEASE: 'b4dfb11c87f5c7e5ffccdf598911f9b3789822b3'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -238,6 +238,40 @@ jobs:
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'IPR-001 live audit failed');
           NODE
+      - name: IPR-002 verify live trademark article and reciprocal links (GET only)
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',root='dist-production',path='/updates/trademark-registration-india.html',url=origin+path,hub='/practice/intellectual-property.html';
+          const hero='/assets/img/citadel/citadel-thumb-trademark-registration-india.jpg',card='/assets/img/citadel/cards/citadel-thumb-trademark-registration-india-640.jpg';
+          const manifest=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const [res,m,h,home,archive,feed,sitemap,im,ic]=await Promise.all([get(path),get(path,'text/markdown'),get(hub),get('/'),get('/legal-updates.html'),get('/feed.xml','application/xml'),get('/sitemap.xml','application/xml'),get(hero,'image/jpeg'),get(card,'image/jpeg')]);
+          const [html,md,hubHtml,homeHtml,archiveHtml,rss,xml,heroBytes,cardBytes]=await Promise.all([res.text(),m.text(),h.text(),home.text(),archive.text(),feed.text(),sitemap.text(),im.arrayBuffer(),ic.arrayBuffer()]);
+          const doc=parse(html),attr=(s,k)=>querySelector(doc,s)?.attributes?.[k];
+          const checks=[
+            {name:'Live HTML exact candidate hash',pass:res.status===200&&hash(html)===manifest.urls[url]},
+            {name:'Self canonical and indexable',pass:attr('link[rel="canonical"]','href')===url&&attr('meta[name="robots"]','content')==='index,follow'&&!/noindex|nofollow/i.test(res.headers.get('x-robots-tag')||'')},
+            {name:'Article heading, corrected authorisation and disclaimer',pass:querySelectorAll(doc,'h1').length===1&&html.includes('Trademark Registration in India: Procedure, Documents and Government Fees')&&html.includes('Rule 19 in Form TM-M')&&!html.includes('Form TM-48')&&html.includes('General information only; not legal advice or solicitation')},
+            {name:'Article return link to IPR practice',pass:!!querySelector(doc,'[data-reading-body] a[href="'+hub+'"]')},
+            {name:'IPR trademark section link to article',pass:h.status===200&&!!querySelector(parse(hubHtml),'#trademarks a[href="'+path+'"]')},
+            {name:'Homepage and archive discovery',pass:home.status===200&&archive.status===200&&[homeHtml,archiveHtml].every(s=>!!querySelector(parse(s),'a[href="'+path+'"]'))},
+            {name:'RSS and sitemap inclusion',pass:feed.status===200&&sitemap.status===200&&rss.includes(url)&&xml.includes('<loc>'+url+'</loc>')},
+            {name:'Markdown exact candidate and reciprocal link',pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8')&&md.includes('[Intellectual Property Rights practice guide]('+origin+hub+')')},
+            {name:'Live hero JPEG exact bytes and OG image',pass:im.status===200&&/^image\/jpeg\b/i.test(im.headers.get('content-type')||'')&&hash(Buffer.from(heroBytes))===hash(readFileSync(root+hero))&&attr('meta[property="og:image"]','content')===origin+hero},
+            {name:'Live card JPEG exact bytes',pass:ic.status===200&&/^image\/jpeg\b/i.test(ic.headers.get('content-type')||'')&&hash(Buffer.from(cardBytes))===hash(readFileSync(root+card))}
+          ];
+          const report={release:manifest.release,total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          writeFileSync('../../ipr-002-live-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass),'IPR-002 live audit failed');
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -249,4 +283,5 @@ jobs:
             seo-008-live-asset-audit.json
             seo-010-live-cluster-audit.json
             ipr-001-live-audit.json
+            ipr-002-live-audit.json
             live-release-manifest.json
