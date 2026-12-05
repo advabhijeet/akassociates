@@ -12,7 +12,7 @@ modified: "2026-12-05T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-examination-objection-reply-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-examination-objection-reply-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of a trademark examination report, legal submissions, supporting records and a response deadline calendar"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
