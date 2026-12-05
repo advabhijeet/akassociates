@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend implemented; expanded CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory integrated; latest CI pending.
 
 ## Increments
 
@@ -119,7 +119,29 @@ multi-page picker deferred; automated coverage passed. No real data.
   modified by these actions. No client-summary or publication writes.
 - Four engine tests and actual local D1 smoke extension for schema
   upgrade, legacy publication preservation, concurrent edits, replay,
-  date history and rollback. CI pending. No hearing mutation routes,
-  forms, schedule filtering or history renderer yet. The existing
-  upcoming dashboard must exclude completed/cancelled hearings when
-  integrating these routes. No remote changes.
+  date history and rollback. All three workflows passed on 49cd8f6 after
+  a test-only duplicate variable correction. No remote changes.
+
+
+## P03D.3 hearing workspace integration
+
+- Owner schedules from an active matter, opens hearing detail and edits
+  or reschedules a scheduled unpublished hearing, records completion on
+  or after its IST date, or cancels with required reason. Completed,
+  cancelled, published and inactive-matter hearing lifecycle forms are
+  suppressed. Explicit POST routes, same-origin form policy.
+- Global and per-matter hearing directories have link-based filters:
+  next seven days (default), all upcoming, past scheduled, completed,
+  cancelled, all; 25 records per page. Next-seven-day dashboard counts
+  and rows include only scheduled hearings on active matters.
+- Owner hearing detail shows internal notes and cancellation reason,
+  date/status audit history, and current publication state. List and
+  dashboard omit private notes. Associates get assigned active matter
+  hearing details (date, purpose, status) only, no internal notes,
+  cancellation reasons, client drafts, audit history or forms. Scope
+  applied in SQL, denied/missing records share 404. Account/client
+  roles denied. No client-facing publication changes.
+- Two HTTP tests cover actual generated forms, lifecycle, dashboard
+  exclusion, filters and direct URL authorization. Latest CI pending.
+  No production or remote changes. Correcting terminal records,
+  full free-text history, and publication/withdrawal are deferred.
