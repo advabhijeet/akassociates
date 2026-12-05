@@ -75,3 +75,59 @@ must remain independently verified; pending onboarding records are not
 login credentials. Detailed role transitions and invitation lifecycle
 will be tested before exposing controls. No live provider actions or
 permission changes merely by creating this branch.
+
+
+## P03D.9 reconciliation — 2026-12-05
+
+Exact 8faeead passed 85/85 tests; timestamp implementation 62c4084
+passed 86/86 tests, all three workflows, actual local D1 and deployment
+boundary, with zero reported dependency vulnerabilities (Portal run
+47516259505). Human-facing audit instants use IST; storage, ordering,
+JSON API timestamps and hearing civil dates/times are unchanged.
+This is implementation/CI evidence, not live acceptance.
+
+| ID | Current disposition | Remaining decision or acceptance |
+| --- | --- | --- |
+| R01 | Owner-only assignment/revocation and target-specific history | Verify live revocation and reassignment denial |
+| R02 | Named staff directory, lifecycle, request/link/activate onboarding and profile snapshots | External verified identities; legacy assignment labels remain current account labels |
+| R03 | Assigned active/closed reads, restricted linked client summaries; archived/unassigned denied | Live role and direct-object denial |
+| R04 | Scoped private POST search and pagination | Synthetic usability and browser-history checks |
+| R05 | Assigned advocate active hearing operations, shared notes/outcomes; Owner-confidential fields/history protected | Live scope and privacy tests |
+| R06 | Optional time, courtroom, bench, listing type and separate next-hearing scheduling | Reminders P05; no conflict detection or unique successor |
+| R07 | Outcome/adjournment/cancellation and reasoned Owner-only terminal correction | No automatic stage change; test separate next-date workflow |
+| R08 | Enhanced before/after history; legacy date/status history preserved | Retention/deletion policy before production |
+| R09 | Legacy scheduled default; no invented history | Inspect staging and reconcile any actual legacy data before production |
+| R10 | Separate draft, exact-version Owner approval, explicit selection of 1–10 eligible accounts and immutable snapshot | Live audience, stale form and withdrawal tests |
+| R11 | Explicit approved title, number, forum and time; legacy null context retained | Client negative disclosure tests |
+| R12 | Every successful hearing revision withdraws publication atomically; fresh draft and approval required | Notes-only/no-op invalidation is broader than material-change rule; independent matter edits leave approved snapshot intact; Owner review |
+| R13 | Active/closed approved history visible; archived hidden; restoration returns still-published updates; new approval active-only | Live lifecycle tests |
+| R14 | Account-based audience, current membership/link/user checks, no inheritance for new client accounts | Live representative grant/revoke; previously viewed content cannot be recalled |
+| R15 | No automatic publishing, notifications, delivery receipts or acknowledgement | Reminders P05; notifications/client experience P06 |
+| R16 | UTC storage/API; IST display; timestamp/opaque-ID ordering | Retention and evidentiary policy; no definitive sub-second ordering |
+| R17 | Minimal approved client workspace | Billing P04; full client experience P06; document access separately gated |
+| R18 | Shared and confidential notes each 6000 chars, outcome and draft summary each 4000; enhanced hearing/draft body 64 KiB, other private forms 16 KiB, ten-client limit | Combined encoded multilingual fields can hit body ceiling |
+| R19 | Legacy publication without approved audience invisible; withdrawal and reviewed approval | No retrospective inference of audience/context |
+| R20 | Automated role/scope, transaction, rollback and deployment-boundary evidence | Mandatory live identity/MFA/logout/privacy/entitlement/backup and production recovery gates open |
+
+### Remaining acceptance gates
+
+- Review intentional differences, especially R12, deferrals and retention.
+  This reconciliation does not constitute new Owner approval.
+- Integrated route/query/mutation review, operator dry run and remote
+  schema inventory; local D1 CI already covers additive upgrades/rollback.
+- Verify exact staging Worker/database, deployed version, provider/Access
+  configuration and account. Source defaults disable authentication and
+  staff Access; do not deploy using unreviewed defaults.
+- Capture and verify protected staging backup/recovery point before applying
+  only pending migrations 0006–0013. Verify inventory, schema, foreign keys,
+  row counts and prior synthetic data. Stop if unexpected migrations or
+  real records appear. Do not expose backup contents in this repository.
+- Deploy exact validated candidate to staging only. Review MFA, Auth0 and
+  Access logout, request logging, no-store/browser history and provider
+  entitlements. No wildcard or bypass policy.
+- Exercise synthetic Owner, assigned/unassigned Associate, Accounts,
+  approved/unapproved Client representatives, expired/revoked sessions,
+  stale forms, direct URLs, lifecycle, publication invalidation and
+  reapproval; reconcile audit/database evidence.
+- Keep PR #122 draft until documented acceptance. No production, real
+  client data, Google Drive, live provider changes or merge by this register.
