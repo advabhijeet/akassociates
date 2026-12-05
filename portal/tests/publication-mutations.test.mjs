@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {publicationFormToken,mutatePublication} from "../src/publication-mutations.mjs";
-import {clientHearingData} from "../src/client-hearings.mjs";
+import {legacyClientHearingData as clientHearingData} from "../src/client-hearings.mjs";
 import {hearingFormToken,mutateHearing} from "../src/hearing-mutations.mjs";
 const origin="https://portal-staging.chambersofak.in";
 const owner={userId:"owner",role:"owner",status:"active",email:"owner@example.test"};
