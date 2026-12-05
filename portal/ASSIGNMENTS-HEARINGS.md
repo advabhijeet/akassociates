@@ -477,3 +477,46 @@ multi-page picker deferred; automated coverage passed. No real data.
   history remain next. Published lifecycle still locked until that
   increment; new approvals currently active matters only.
 - No remote migrations, deployment, merge, real data or notifications.
+
+
+## P03D.8 — Publication invalidation and closed-matter history
+
+- Integrated 96c0c78 initially passed 81/83 tests; two new draft
+  approval tests used a test adapter without the list-query all()
+  method. Test adapter fix dad08fc passed 83/83 tests, all three
+  workflows, actual D1 draft approval acceptance and deployment
+  boundary; zero vulnerabilities. No authorization assertions weakened.
+- Hearing lifecycle revisions on active matters no longer require
+  manual withdrawal before editing. Any successful revision of a
+  published hearing, including an internal-notes-only or unchanged
+  resubmission, conservatively invalidates publication. Clear publication
+  flags and atomically record a separate hearing.invalidate-publication
+  audit event and withdrawal referencing the prior approved snapshot
+  (nullable for unreviewed legacy publication). Preserve old approved
+  text, audience and revision history internally. Failure of the
+  withdrawal/history write rolls back the hearing change as well.
+  Current session, role, Access mapping, assignment, matter status and
+  expected hearing revision still checked. Owner-only terminal correction
+  remains. Stale or rejected mutations never withdraw a publication.
+- Hearing forms warn staff before revising published records. Owner
+  publication history distinguishes automatic from manual withdrawals.
+  Fresh draft saved against the new revision and explicit Owner
+  approval of selected clients required; no automatic republishing.
+  Internal-only matter metadata edits do not invalidate immutable
+  approved case context; an independent change to that approved context
+  requires draft review and publication approval. This is a conservative
+  hearing-revision policy rather than field-level materiality detection.
+- Current approved updates remain visible for active and closed matters
+  to still-eligible client members; archived matters are hidden. Restoring
+  an archived matter to closed restores still-published updates, not
+  withdrawn ones. No new draft or approval on closed matters. Existing
+  audience, membership and active-client/user guards remain. Older
+  pre-0013 migration test projection retains its original active-only
+  scope; runtime client projection uses the new policy.
+- Two new engine tests, updated authenticated coverage and actual D1
+  invalidation/rollback/reapproval and closed/archived checks. Expected
+  85 tests; exact-head CI pending. No new migration beyond 0013.
+- Next P03D.9 after validation: consolidated review reconciliation,
+  IST timestamps, integrated security review, local migration upgrade
+  and dry run, then remote backup/migration and synthetic staging
+  identity and role acceptance. No remote changes or merge yet.
