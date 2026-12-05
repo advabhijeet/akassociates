@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend passed 69/69 tests and actual D1 on 1896c3b; Owner staff interface integrated, latest CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend passed 69/69 tests and actual D1 on 1896c3b; Owner staff interface passed 71/71 tests and actual D1 at 8e84d1e; onboarding queue and reconciliation integrated, latest CI pending.
 
 ## Increments
 
@@ -259,3 +259,32 @@ multi-page picker deferred; automated coverage passed. No real data.
 - No external identity changes, invitations sent, remote migrations or
   deployment. Existing assignment audit labels remain current emails;
   profile history preserves historical name and email values.
+
+
+## P03D.5 onboarding workflow
+
+- Migration 0010 adds local pending/cancelled/linked requests and
+  immutable audit-linked history. Request is not a credential, does
+  not send email or create a user or provider mapping. Unique pending
+  email and duplicate-account checks, no Owner/client invitations.
+- Owner-only request, cancel and explicit link forms. Reconcile a
+  uniquely eligible pre-provisioned invited staff record by exact ID,
+  matching requested role, canonical email, configured issuers,
+  nonempty immutable subjects, no memberships/assignments/sessions,
+  and Owner's independent verification attestation and reference.
+  Link does not activate or modify identity records. Dedicated HMAC
+  domain, fresh transactional Owner guard, revision/replay protection
+  and atomic history. Failed or ignored history writes roll back.
+- Staff activation checks onboarding history: pending blocks, cancelled
+  without linked exact account blocks. Fresh request can reconcile a
+  matching uniquely eligible invited account. Existing legacy staff
+  without onboarding history retain existing activation policy.
+- Owner queue with status filters and pagination, separate detail,
+  cancellation and history; no identity subjects or secrets displayed.
+  Operator procedure in STAFF-ONBOARDING.md. No automated external
+  provisioning or email delivery, and attestation is not proof of
+  provider verification. Live synthetic identity setup and reviewed
+  commands remain P03D.9 gates.
+- Two authenticated tests and actual local D1 onboarding transaction
+  tests added; expected 73 tests, latest CI pending. No remote migration,
+  provider changes, invitations sent, or deployment.
