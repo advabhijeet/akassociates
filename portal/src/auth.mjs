@@ -9,6 +9,8 @@ import {onboardingDetailHref} from "./onboarding-directory.mjs";
 import {mutateAssociateMatter} from "./associate-matter-mutations.mjs";
 import {mutateStaff} from "./staff-mutations.mjs";
 import {staffDetailHref} from "./staff-directory.mjs";
+import {mutateDraft} from "./client-draft-mutations.mjs";
+import {approveDraft} from "./draft-approval.mjs";
 import {mutatePublication} from "./publication-mutations.mjs";
 import {CLIENT_HEARINGS,CLIENT_HEARING_DETAIL,clientHearingData} from "./client-hearings.mjs";
 import {isClientHearingPage,clientHearingPage} from "./client-workspace.mjs";
@@ -256,12 +258,13 @@ export function createAuthHandler(deps = {}) {
         const assignmentAction=path.match(/^\/office\/matters\/(assign|revoke)$/)?.[1];
         const workflowAction=path.match(/^\/office\/hearings\/workflow\/(schedule|revise|record-outcome|adjourn|cancel|correct)$/)?.[1];
         const hearingAction=path.match(/^\/office\/hearings\/(create|edit|complete|cancel)$/)?.[1];
+        const draftAction=path.match(/^\/office\/hearings\/(save-draft|approve-draft)$/)?.[1];
         const publicationAction=path.match(/^\/office\/hearings\/(publish|withdraw)$/)?.[1];
         const staffAction=path.match(/^\/office\/staff\/(edit-profile|suspend|activate|change-role)$/)?.[1];
         const onboardingAction=path.match(/^\/office\/staff\/onboarding\/(request|cancel|link)$/)?.[1];
         const privateRead=path.match(/^\/office\/(clients|matters|staff)\/search$/)?.[1];
         const picker=path==="/office/matters/pick-clients";
-        const allowed=action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
+        const allowed=action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -302,8 +305,17 @@ export function createAuthHandler(deps = {}) {
           if(result.status===403)return denied();
           return unavailable();
         }
+        if (draftAction) {
+          if(!["owner","associate"].includes(p.role)||draftAction==="approve-draft"&&p.role!=="owner")return denied();
+          const result=await (draftAction==="approve-draft"?approveDraft:mutateDraft)(db,p,access,readCookie(request,SESSION),request,cfg.origin);
+          if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
         if (publicationAction) {
           if(p.role!=="owner")return denied();
+          if(publicationAction==="publish")return clientFormError(headers,409,"hearing");
           const result=await mutatePublication(db,p,access,readCookie(request,SESSION),request,cfg.origin,publicationAction);
           if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
