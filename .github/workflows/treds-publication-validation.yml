@@ -1,0 +1,195 @@
+name: TReDS Section 15A exact publication candidate
+on:
+  push:
+    branches: [article/treds-validation-20261205]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'a5cc34f1da7de6c5abb348ebe139b54824f1bf33'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: npm run test:seo
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - name: Verify new article, artwork dimensions and bounded publication changes
+        run: |
+          git fetch --no-tags origin 04775a10e404dc9fd3d6ccf1236dfa3ef822b3dd
+          git worktree add --detach /tmp/ak-baseline 04775a10e404dc9fd3d6ccf1236dfa3ef822b3dd
+          (cd /tmp/ak-baseline/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',old='/tmp/ak-baseline/astro-site/dist-production',now='dist-production';
+          const path='/updates/treds-msme-invoice-settlement-section-15a.html',url=origin+path,hub=origin+'/practice/msme-disputes.html';
+          const base=JSON.parse(readFileSync(old+'/release-manifest.json','utf8'));
+          const candidate=JSON.parse(readFileSync(now+'/release-manifest.json','utf8'));
+          assert.equal(base.release,'04775a10e404dc9fd3d6ccf1236dfa3ef822b3dd');
+          assert.equal(candidate.release,'a5cc34f1da7de6c5abb348ebe139b54824f1bf33');
+          assert.equal(Object.keys(base.urls).length,101);
+          assert.equal(Object.keys(candidate.urls).length,102);
+          assert.deepEqual(Object.keys(candidate.urls).sort(),[...Object.keys(base.urls),url].sort());
+          const html=readFileSync(now+path,'utf8'),doc=parse(html);
+          const get=(s,a)=>querySelector(doc,s)?.attributes?.[a];
+          assert.equal(get('link[rel="canonical"]','href'),url);
+          assert.equal(get('meta[property="og:url"]','content'),url);
+          assert.equal(get('meta[name="author"]','content'),'Chambers of AK');
+          assert.equal(get('meta[property="article:published_time"]','content'),'2026-12-05T00:00:00+05:30');
+          assert.equal(get('meta[property="article:modified_time"]','content'),'2026-12-05T00:00:00+05:30');
+          assert.match(html,/TReDS for MSMEs: Mandatory Invoice Settlement Under Section 15A of the MSMED Act/);
+          assert.match(html,/Assignment of receivables and default/);
+          assert.match(html,/data-msme-hub-link/);
+          assert.match(html,/General information only; not legal advice or solicitation/);
+          assert.ok(querySelector(doc,'[data-reading-body]'));
+          assert.ok(querySelector(doc,'.related-section'));
+          assert.equal(get('meta[property="og:image"]','content'),origin+'/assets/img/citadel/citadel-thumb-treds-msme-invoice-settlement-section-15a.jpg');
+          const md=readFileSync(now+'/_ak-markdown'+path+'.md','utf8');
+          assert.ok(md.startsWith('Source: '+url+'\n'));
+          assert.ok(md.includes('[MSME delayed-payment and MSEFC practice guide]('+hub+')'));
+          assert.ok(md.includes('General information only; not legal advice or solicitation'));
+          for(const f of ['/index.html','/legal-updates.html','/practice/msme-disputes.html'])assert.ok(readFileSync(now+f,'utf8').includes(path),f+' missing new article');
+          const feed=readFileSync(now+'/feed.xml','utf8'),sitemap=readFileSync(now+'/sitemap.xml','utf8');
+          assert.equal([...feed.matchAll(/<item>/g)].length,66);
+          assert.equal([...sitemap.matchAll(/<loc>/g)].length,102);
+          assert.ok(feed.includes(url));
+          assert.ok(sitemap.includes(url));
+          const changes=Object.keys(base.urls).filter(u=>base.urls[u]!==candidate.urls[u]);
+          for(const u of changes){
+            const p=new URL(u).pathname;
+            assert.ok(['/', '/legal-updates.html','/practice/msme-disputes.html'].includes(p)||p.startsWith('/updates/'),u+' unexpected existing page change');
+            if(p.startsWith('/updates/')){
+              const a=parse(readFileSync(old+p,'utf8')),b=parse(readFileSync(now+p,'utf8'));
+              const extract=s=>s.slice(s.indexOf('<div class="source-article"'),s.indexOf('<form class="reader-tags"')); assert.equal(extract(readFileSync(old+p,'utf8')),extract(readFileSync(now+p,'utf8')),u+' existing reading body changed');
+              assert.equal(readFileSync(old+'/_ak-markdown'+p+'.md','utf8'),readFileSync(now+'/_ak-markdown'+p+'.md','utf8'),u+' existing Markdown changed');
+            }
+          }
+          const report={release:candidate.release,newUrl:url,existingChanged:changes,canonicalPages:102,articles:66};
+          writeFileSync('article-publication-report.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          def jpeg_dimensions(p):
+              data=Path(p).read_bytes()
+              assert data[:2]==b'\xff\xd8', p
+              pos=2
+              while pos<len(data):
+                  assert data[pos]==255,p
+                  while data[pos]==255: pos+=1
+                  marker=data[pos];pos+=1
+                  size=int.from_bytes(data[pos:pos+2],'big')
+                  if marker in (0xc0,0xc1,0xc2,0xc3):
+                      h,w=struct.unpack('>HH',data[pos+3:pos+7])
+                      return w,h
+                  pos+=size
+              raise AssertionError(p)
+          for path,expected in [
+              ('dist-production/assets/img/citadel/citadel-thumb-treds-msme-invoice-settlement-section-15a.jpg',(1200,675)),
+              ('dist-production/assets/img/citadel/cards/citadel-thumb-treds-msme-invoice-settlement-section-15a-640.jpg',(640,360))]:
+              assert jpeg_dimensions(path)==expected,path
+              print(path,expected)
+          PY
+      - name: Inventory retired internal hyperlinks in all generated canonical pages
+        run: |
+          node --input-type=module - <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelectorAll} from 'ultrahtml/selector';
+          import {decodeHTML} from 'entities';
+          const origin='https://chambersofak.in';
+          const m=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          const aliases=new Map(Object.entries({
+            '/services/cheque-bounce-lawyer-bihar.html':'/services/cheque-bounce-lawyer-patna.html',
+            '/services/civil-litigation-lawyer-bihar.html':'/services/civil-litigation-lawyer-patna.html',
+            '/services/msme-recovery-lawyer-delhi.html':'/services/msme-recovery-lawyer-delhi-ncr.html',
+            '/services/property-dispute-lawyer-bihar.html':'/services/property-dispute-lawyer-patna.html',
+            '/index.html':'/'
+          }));
+          const canonical=new Set(Object.keys(m.urls).map(x=>new URL(x).pathname));
+          const retired=[],otherRedirects=[],noncanonicalHost=[];
+          let links=0;
+          for(const source of Object.keys(m.urls)){
+            const p=new URL(source).pathname;
+            const doc=parse(readFileSync('dist-production'+(p==='/'?'/index.html':p),'utf8'));
+            for(const a of querySelectorAll(doc,'a[href]')){
+              const raw=decodeHTML(a.attributes.href||'');
+              if(!raw||raw.startsWith('#'))continue;
+              let u;try{u=new URL(raw,source)}catch{continue}
+              if(!['http:','https:'].includes(u.protocol)||!['chambersofak.in','www.chambersofak.in'].includes(u.hostname))continue;
+              links++;
+              const path=u.pathname,expanded=path.endsWith('.html')?path:path.replace(/\/$/,'')+'.html';
+              const target=aliases.get(path)||aliases.get(expanded);
+              const row={source,href:raw,path};
+              if(target)retired.push({...row,target});
+              else if(!canonical.has(path)&&canonical.has(expanded))otherRedirects.push({...row,target:expanded});
+              if(u.origin!==origin)noncanonicalHost.push(row);
+            }
+          }
+          const report={release:m.release,pages:Object.keys(m.urls).length,links,retired,otherRedirects,noncanonicalHost};
+          writeFileSync('retired-link-inventory.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-linux-manifest-and-inventory
+          path: |
+            astro-site/dist-production/release-manifest.json
+            astro-site/retired-link-inventory.json
+            astro-site/article-publication-report.json
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-browser.mjs
+      - run: node scripts/test-publishing.mjs
+  windows:
+    needs: linux
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'a5cc34f1da7de6c5abb348ebe139b54824f1bf33'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Confirm LF policy under Windows CRLF defaults
+        shell: pwsh
+        run: |
+          git -C .. -c core.autocrlf=true checkout-index --force --all
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $eol = git ls-files --eol ../robots.txt ../updates/msme-45-days-payment-rule.html
+          $eol
+          if (@($eol).Count -ne 2 -or @($eol | Where-Object { $_ -notmatch 'w/lf' }).Count -ne 0) { throw 'Expected LF website inputs' }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: npm run test:seo
+      - uses: actions/download-artifact@v4
+        with:
+          name: seo-linux-manifest-and-inventory
+          path: linux-reference
+      - name: Compare all canonical hashes across operating systems
+        shell: pwsh
+        run: |
+          node -e "const a=require('node:assert/strict'); const fs=require('node:fs'); const win=JSON.parse(fs.readFileSync('dist-production/release-manifest.json')); const lin=JSON.parse(fs.readFileSync('../linux-reference/dist-production/release-manifest.json')); a.deepEqual(win,lin); console.log('All '+Object.keys(win.urls).length+' canonical hashes and release match across Linux and Windows');"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
