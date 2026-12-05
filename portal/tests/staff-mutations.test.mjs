@@ -8,7 +8,7 @@ const p={userId:"owner",role:"owner",status:"active",email:"owner@example.test"}
 const access={issuer:"https://synthetic.cloudflareaccess.com",subject:"owner-access",email:p.email};
 async function fixture(){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql"])sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql"])sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   const user=sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,'synthetic',?,?,?,?)");
   const identity=sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)");
   for(const [id,role,status,mapped] of [["owner","owner","active",true],["other-owner","owner","active",true],["a1","associate","active",true],["a2","associate","invited",true],["unmapped","associate","invited",false],["accounts","accounts","suspended",true],["client","client","active",false]]){
