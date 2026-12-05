@@ -268,7 +268,7 @@ export function createAuthHandler(deps = {}) {
         if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
         if(privateRead||picker){
-          if(p.role!=="owner")return denied();
+          if(p.role!=="owner"&&!(p.role==="associate"&&!picker&&["clients","matters"].includes(privateRead)))return denied();
           const parsed=await privateFields(request,cfg.origin);
           if(parsed.status===403)return denied();
           if(parsed.status!==200)return clientFormError(headers,400,privateRead==="staff"?"staff":privateRead==="matters"||picker?"matter":"client");
