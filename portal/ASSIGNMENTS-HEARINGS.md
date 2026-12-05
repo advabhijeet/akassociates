@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 implemented. Three engine tests and actual local D1 smoke extension added; CI pending. No authenticated forms or new routes yet.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface and routes implemented; expanded CI pending.
 
 ## Increments
 
@@ -50,3 +50,23 @@ Non-owner live identity provisioning, MFA, full Access logout, provider
 request-body logging, browser form history, production recovery and
 privacy acceptance remain open. P03C live closed/archived filters and
 multi-page picker deferred; automated coverage passed. No real data.
+
+
+## P03D.1 owner interface
+
+- Owner matter detail has current links, eligible active mapped associates,
+  and history, each independently paginated at 25 rows. Use current staff
+  email as the visible label (not as identity key); historical actor/target
+  labels reflect current email, not a snapshot of email at the event.
+- Target-bound individual POST forms; only assign on active matters, revoke
+  on all statuses. Older owner/non-associate links remain visible for
+  cleanup, not eligible for new assignment. No new account creation.
+- New transaction integrity sentinel aborts the whole batch if a history
+  insertion is silently ignored. Regression tests cover ignored inserts
+  in SQLite and actual local D1. Authenticated HTTP test checks eligibility,
+  stale lifecycle forms, origin/identity, history and associate denial.
+- Pagination uses only opaque matter ID and numeric page parameters.
+  History is ordered by UTC timestamp and opaque event ID, not a definitive
+  sub-second causal sequence. No assignment/search data in request URLs.
+- Associate detail remains denied until P03D.2; owner-only staff labels
+  are not exposed to other roles. No remote changes.
