@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: '90b9e2fe3157a1b46398bfec92260b2fef533baa'
+      AK_EXPECTED_RELEASE: '77c8cfc23f13cbf05eab7fee959cfbd4832df615'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -173,6 +173,39 @@ jobs:
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'SEO-008 live asset validation failed');
           NODE
+      - name: SEO-010 verify four MSME reading clusters and 28 reciprocal article links (GET only)
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelectorAll} from 'ultrahtml/selector';
+          import {decodeHTML} from 'entities';
+          const origin='https://chambersofak.in',root='dist-production',hub=origin+'/practice/msme-disputes.html';
+          const manifest=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          const backlink=doc=>querySelectorAll(doc,'a[data-msme-hub-link]');
+          const expected=Object.keys(manifest.urls).filter(u=>new URL(u).pathname.startsWith('/updates/')&&backlink(parse(readFileSync(root+new URL(u).pathname,'utf8'))).length===1);
+          assert.equal(expected.length,28,'Expected 28 MSME articles in exact deployed candidate');
+          const get=(url,accept)=>fetch(url,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const res=await get(hub,'text/html'),html=await res.text(),doc=parse(html);
+          const links=new Set(querySelectorAll(doc,'a[href]').map(a=>{try{return new URL(decodeHTML(a.attributes.href),hub).href}catch{return ''}}));
+          const checks=['Supplier eligibility, payment and interest','Preparing and filing a reference','Buyer response and disputed supplies','Arbitration, award challenges and enforcement'].map(label=>({name:label,pass:res.status===200&&html.includes(label)}));
+          for(let i=0;i<expected.length;i+=4)await Promise.all(expected.slice(i,i+4).map(async url=>{
+            try{
+              const [h,m]=await Promise.all([get(url,'text/html'),get(url,'text/markdown')]);
+              const [body,md]=await Promise.all([h.text(),m.text()]);
+              const back=backlink(parse(body));
+              const expectedMd=readFileSync(root+'/_ak-markdown'+new URL(url).pathname+'.md','utf8');
+              const details={hubLink:links.has(url),htmlStatus:h.status,returnLink:back.length===1&&back[0].attributes.href==='/practice/msme-disputes.html',markdownStatus:m.status,markdownType:/^text\/markdown\b/i.test(m.headers.get('content-type')||''),markdownExact:md===expectedMd,markdownHubLink:md.includes('[MSME delayed-payment and MSEFC practice guide]('+hub+')'),disclaimer:md.includes('General information only; not legal advice or solicitation')};
+              checks.push({name:url,details,pass:details.hubLink&&details.htmlStatus===200&&details.returnLink&&details.markdownStatus===200&&details.markdownType&&details.markdownExact&&details.markdownHubLink&&details.disclaimer});
+            }catch(e){checks.push({name:url,pass:false,error:String(e)});}
+          }));
+          const report={release:manifest.release,total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          writeFileSync('../../seo-010-live-cluster-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify({release:report.release,total:report.total,passed:report.passed,failures:checks.filter(c=>!c.pass)},null,2));
+          assert.equal(report.passed,32,'MSME cluster live audit failed');
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -182,4 +215,5 @@ jobs:
             seo-006-redirect-audit.json
             live-build-reproducibility.json
             seo-008-live-asset-audit.json
+            seo-010-live-cluster-audit.json
             live-release-manifest.json
