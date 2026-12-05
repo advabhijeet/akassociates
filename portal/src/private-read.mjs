@@ -1,9 +1,10 @@
-// Owner-only read requests. Auth and Access checks run before this parser.
+// Private form requests. Auth and Access checks run before this parser.
 // Keep confidential terms and selected IDs out of request URLs.
-export async function privateFields(request,origin){
+export async function privateFields(request,origin,max=16384){
+  if(!Number.isSafeInteger(max)||max<1||max>65536)throw Error("Invalid form limit");
   if(request.method!=="POST"||new URL(request.url).origin!==origin||new URL(request.url).search||request.headers.get("Origin")!==origin)return {status:403};
   if(!/^application\/x-www-form-urlencoded(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get("Content-Type")||""))return {status:400};
-  const length=request.headers.get("Content-Length"),max=16384;
+  const length=request.headers.get("Content-Length");
   if(length!==null&&(!/^\d+$/.test(length)||Number(length)>max)||!request.body)return {status:400};
   const reader=request.body.getReader(),chunks=[];let size=0;
   try{
