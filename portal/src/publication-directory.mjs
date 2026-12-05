@@ -16,24 +16,18 @@ const audienceList=clients=>clients.length?'<ul>'+clients.map(c=>'<li>'+esc(c.cl
 export async function ownerPublicationSection(db,p,raw,h,url,requested){
   if(p?.role!=="owner"||p.status!=="active"||!p.userId)throw Error("Owner required");
   const published=!!h.published_at&&!!h.published_by;
-  const current=published?await stmt(db,"SELECT audit_id,summary,hearing_date,hearing_status FROM hearing_publications WHERE audit_id=? AND hearing_id=?",[h.revision,h.id]).first():null;
+  const current=published?await stmt(db,"SELECT audit_id,summary,hearing_date,hearing_status,case_title,case_number,forum,hearing_time FROM hearing_publications WHERE audit_id=? AND hearing_id=?",[h.revision,h.id]).first():null;
   let forms=false,body='<section class="panel"><h2>Client publication</h2>';
   if(published){
     if(current){
       const clients=await rows(db,"SELECT c.client_code,c.display_name,c.status FROM hearing_publication_clients pc JOIN clients c ON c.id=pc.client_id WHERE pc.publication_id=? ORDER BY c.display_name COLLATE NOCASE,c.id",[current.audit_id]);
-      body+='<p>Published (UTC): '+esc(h.published_at)+'</p><dl class="detail"><dt>Approved hearing date</dt><dd>'+esc(current.hearing_date)+'</dd><dt>Approved status</dt><dd>'+esc(current.hearing_status)+'</dd><dt>Approved summary</dt><dd class="hearing-text">'+esc(current.summary)+'</dd></dl><h3>Approved client accounts</h3>'+audienceList(clients);
+      body+='<p>Published (UTC): '+esc(h.published_at)+'</p><dl class="detail"><dt>Approved case title</dt><dd>'+esc(current.case_title)+'</dd><dt>Approved case number</dt><dd>'+esc(current.case_number)+'</dd><dt>Approved forum</dt><dd>'+esc(current.forum)+'</dd><dt>Approved hearing date and time (IST)</dt><dd>'+esc(current.hearing_date)+' '+esc(current.hearing_time??"")+'</dd><dt>Approved status</dt><dd>'+esc(current.hearing_status)+'</dd><dt>Approved summary</dt><dd class="hearing-text">'+esc(current.summary)+'</dd></dl><h3>Approved client accounts</h3>'+audienceList(clients);
       if(h.matter_status!=="active")body+='<p class="module-note">Inactive matter: client access is currently hidden. Reopening restores still-published updates.</p>';
     }else body+='<p class="module-note">Legacy publication has no reviewed audience and is not visible to clients. Withdraw and review before publishing again.</p><p class="hearing-text">'+esc(h.client_summary)+'</p>';
     forms=true;
     body+='<form class="client-edit" method="post" action="/office/hearings/withdraw">'+await formFields(raw,"withdraw",h)+'<label>Withdrawal reason (required)<textarea name="reason" maxlength="500" rows="3" required></textarea></label><button class="danger-action" type="submit">Withdraw client update</button></form><p class="module-note">Withdrawal removes subsequent client access. Previously viewed copies cannot be recalled.</p>';
   }else if(h.matter_status==="active"){
-    const clients=await rows(db,"SELECT c.id,c.client_code,c.display_name FROM matter_clients mc JOIN clients c ON c.id=mc.client_id WHERE mc.matter_id=? AND c.status='active' ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT 11",[h.matter_id]);
-    if(clients.length>10)body+='<p class="module-note">More than ten eligible linked clients; review associations before publication.</p>';
-    else if(!clients.length)body+='<p class="empty">No active linked client accounts are eligible.</p>';
-    else{
-      forms=true;
-      body+='<p class="module-note">Write a separate client-safe summary. The date and status below will also be shared. Internal purpose, notes and cancellation reasons are not included.</p><p>'+esc(h.hearing_date)+' · '+esc(h.status)+'</p><form class="client-edit" method="post" action="/office/hearings/publish">'+await formFields(raw,"publish",h)+'<label>Client-facing summary (required)<textarea name="summary" maxlength="2000" rows="6" required></textarea></label><fieldset class="matter-picker"><legend>Approve specific client accounts</legend><p class="module-note">Active representatives of the selected accounts may view this update.</p><div class="matter-options">'+clients.map(c=>'<label class="matter-option"><input type="checkbox" name="client_id" value="'+esc(c.id)+'"><span>'+esc(c.client_code)+' · '+esc(c.display_name)+'</span></label>').join("")+'</div></fieldset><label class="matter-option"><input type="checkbox" name="approve" value="yes" required><span>I have reviewed the summary, hearing date, status and selected audience and approve disclosure.</span></label><button class="primary-action" type="submit">Publish hearing update</button></form>';
-    }
+    body+='<p class="module-note">Save and review a client-facing draft below before approving publication.</p>';
   }else body+='<p class="module-note">New publication requires an active matter.</p>';
   body+='</section>';
   const total=(await stmt(db,"SELECT (SELECT COUNT(*) FROM hearing_publications WHERE hearing_id=?)+(SELECT COUNT(*) FROM hearing_publication_withdrawals WHERE hearing_id=?) AS n",[h.id,h.id]).first())?.n;
