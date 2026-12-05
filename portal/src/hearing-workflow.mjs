@@ -1,4 +1,4 @@
-// P03D.7 enhanced lifecycle engine; not routed until integration.
+// P03D.8 lifecycle changes atomically invalidate existing client publications.
 import {privateFields,validId} from "./private-read.mjs";
 const actions=new Set(["schedule","revise","record-outcome","adjourn","cancel","correct"]);
 const encoder=new TextEncoder();
@@ -78,7 +78,7 @@ export async function mutateHearingWorkflow(db,p,access,raw,request,origin,actio
   const scopeArgs=owner?[]:[p.userId];
   const resource=create?nonce:id;
   const state=correct?"status IN ('completed','cancelled')":"status='scheduled'";
-  const prior=create?null:await stmt(db,"SELECT "+snapshotKeys.join(",")+",matter_id FROM hearings WHERE id=? AND revision=? AND "+state+" AND published_at IS NULL AND published_by IS NULL AND "+guard+" AND EXISTS (SELECT 1 FROM matters m WHERE m.id=hearings.matter_id AND m.status='active'"+scope("m.id")+")",[id,revision,...guards,...scopeArgs]).first();
+  const prior=create?null:await stmt(db,"SELECT "+snapshotKeys.join(",")+",matter_id,published_at,published_by,(SELECT pub.audit_id FROM hearing_publications pub WHERE pub.audit_id=hearings.revision AND pub.hearing_id=hearings.id) AS publication_id FROM hearings WHERE id=? AND revision=? AND "+state+" AND "+guard+" AND EXISTS (SELECT 1 FROM matters m WHERE m.id=hearings.matter_id AND m.status='active'"+scope("m.id")+")",[id,revision,...guards,...scopeArgs]).first();
   if(!create&&!prior)return {status:409};
   if(finish&&prior.hearing_date>todayIST())return {status:409};
   if(correct){
@@ -87,19 +87,28 @@ export async function mutateHearingWorkflow(db,p,access,raw,request,origin,actio
   if(finish){changes.status="completed";changes.disposition=action==="adjourn"?"adjourned":"heard";}
   if(action==="cancel")changes.status="cancelled";
   const resulting={...(prior??{status:"scheduled"}),...changes};
+  // Every committed lifecycle revision of a published hearing requires fresh approval.
+  // Conservative policy: even an internal-notes-only edit may change the legal context.
+  const invalidating=!!prior?.published_at&&!!prior?.published_by;
+  const withdrawalId=invalidating?crypto.randomUUID():null;
   const keys=Object.keys(changes),values=Object.values(changes),writes=[];
   if(create){
     writes.push(stmt(db,"INSERT INTO hearings(id,matter_id,revision,"+keys.join(",")+") SELECT ?,m.id,?,"+keys.map(()=>"?").join(",")+" FROM matters m WHERE m.id=? AND m.revision=? AND m.status='active' AND "+guard+scope("m.id")+" ON CONFLICT DO NOTHING",[resource,nonce,...values,id,revision,...guards,...scopeArgs]));
   }else{
-    writes.push(stmt(db,"UPDATE hearings SET "+keys.map(k=>k+"=?").join(",")+",revision=? WHERE id=? AND revision=? AND "+state+" AND published_at IS NULL AND published_by IS NULL AND "+guard+" AND EXISTS (SELECT 1 FROM matters m WHERE m.id=hearings.matter_id AND m.status='active'"+scope("m.id")+")",[...values,nonce,id,revision,...guards,...scopeArgs]));
+    writes.push(stmt(db,"UPDATE hearings SET "+keys.map(k=>k+"=?").join(",")+",revision=?,published_at=NULL,published_by=NULL WHERE id=? AND revision=? AND "+state+" AND published_at IS ? AND published_by IS ? AND "+guard+" AND EXISTS (SELECT 1 FROM matters m WHERE m.id=hearings.matter_id AND m.status='active'"+scope("m.id")+")",[...values,nonce,id,revision,prior.published_at,prior.published_by,...guards,...scopeArgs]));
   }
   const event=create?"create":action==="revise"?(prior.hearing_date===changes.hearing_date?"edit":"reschedule"):action==="record-outcome"?"complete":action;
   writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT ?,?,?,'hearing',id FROM hearings WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[nonce,p.userId,"hearing."+event,resource,nonce,nonce]));
   writes.push(stmt(db,"INSERT INTO hearing_history(audit_id,hearing_id,previous_date,previous_status,resulting_date,resulting_status) SELECT ?,id,?,?,hearing_date,status FROM hearings WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM hearing_history WHERE audit_id=?)",[nonce,prior?.hearing_date??null,prior?.status??null,resource,nonce,nonce]));
   writes.push(stmt(db,"INSERT INTO hearing_revision_history(audit_id,hearing_id,previous_snapshot,resulting_snapshot,actor_email,actor_name,reason) SELECT ?,h.id,?,?,u.email,u.display_name,? FROM hearings h JOIN users u ON u.id=? WHERE h.id=? AND h.revision=? AND NOT EXISTS (SELECT 1 FROM hearing_revision_history WHERE audit_id=?)",[nonce,snapshot(prior),snapshot(resulting),reason,p.userId,resource,nonce,nonce]));
-  writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT NULL,?,'hearing.workflow-integrity','hearing',id FROM hearings WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM hearing_revision_history WHERE audit_id=? AND hearing_id=?)",[p.userId,resource,nonce,nonce,resource]));
+  if(invalidating){
+    writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT ?,?,'hearing.invalidate-publication','hearing',id FROM hearings WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[withdrawalId,p.userId,resource,nonce,withdrawalId]));
+    writes.push(stmt(db,"INSERT INTO hearing_publication_withdrawals(audit_id,hearing_id,publication_id,reason) SELECT ?,id,?,? FROM hearings WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM hearing_publication_withdrawals WHERE audit_id=?)",[withdrawalId,prior.publication_id,"Automatically withdrawn after hearing lifecycle revision; fresh approval required.",resource,nonce,withdrawalId]));
+  }
+  const integrity=invalidating?" OR NOT EXISTS (SELECT 1 FROM hearing_publication_withdrawals w JOIN audit_events a ON a.id=w.audit_id WHERE w.audit_id=? AND w.hearing_id=hearings.id AND w.publication_id IS ? AND a.action='hearing.invalidate-publication')":"";
+  writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT NULL,?,'hearing.workflow-integrity','hearing',id FROM hearings WHERE id=? AND revision=? AND (NOT EXISTS (SELECT 1 FROM hearing_revision_history WHERE audit_id=? AND hearing_id=?) OR published_at IS NOT NULL OR published_by IS NOT NULL"+integrity+")",[p.userId,resource,nonce,nonce,resource,...(invalidating?[withdrawalId,prior.publication_id]:[])]));
   const results=await db.batch(writes),counts=results?.map(r=>r?.meta?.changes);
-  if(counts?.length===5&&counts.slice(0,4).every(n=>n===1)&&counts[4]===0)return {status:303,id:resource,matterId:create?id:prior.matter_id};
-  if(counts?.length===5&&counts.every(n=>n===0))return {status:409};
+  if(counts?.length===writes.length&&counts.slice(0,-1).every(n=>n===1)&&counts.at(-1)===0)return {status:303,id:resource,matterId:create?id:prior.matter_id};
+  if(counts?.length===writes.length&&counts.every(n=>n===0))return {status:409};
   throw Error("Hearing workflow unavailable");
 }
