@@ -423,7 +423,7 @@ test("P03B owner detail cannot be reached by other roles or mismatched identitie
       const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
       for(const id of ["c1","c2","hidden"])assert.equal((await f.req("/office/clients/detail?id="+id,opts)).status,403);
       const list=await f.req("/office/clients?status=all&q=Hidden",opts);
-      if(role==="associate"){assert.equal(list.status,200);assert.doesNotMatch(await list.text(),/Hidden archive|Other client|Client directory pages/);}
+      if(role==="associate"){assert.equal(list.status,400);assert.doesNotMatch(await list.text(),/Hidden archive|Other client/);}
       else assert.equal(list.status,403);
     }finally{f.sql.close();}
   }
@@ -773,7 +773,7 @@ test("Paginated picker preserves selection across POST searches and creates only
     f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
     const associate=await f.login("office","staff"),associateHeaders={...headers,Cookie:associate.cookie};
     for(const route of ["/office/clients/search","/office/matters/search","/office/matters/pick-clients"]){
-      assert.equal((await f.req(route,{method:"POST",headers:associateHeaders,body:"q=secret&status=all"})).status,403);
+      assert.equal((await f.req(route,{method:"POST",headers:associateHeaders,body:"q=secret&status=all"})).status,route.endsWith("pick-clients")?403:200);
     }
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
   }finally{f.sql.close();}
@@ -842,7 +842,7 @@ test("P03D associate detail is independently scoped, escaped, read-only and imme
     assert.equal((await f.req(path,{...opts,method:"POST"})).status,405);
     for(const token of ["wrong-sub","wrong-email",""])assert.equal((await f.req(path,{headers:{...headers,"Cf-Access-Jwt-Assertion":token}})).status,403);
     f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
-    assert.equal((await f.req(path,opts)).status,404);
+    assert.equal((await f.req(path,opts)).status,200);
     f.sql.exec("UPDATE matters SET status='archived' WHERE id='m1'");
     assert.equal((await f.req(path,opts)).status,404);
     f.sql.exec("UPDATE matters SET status='active' WHERE id='m1'; DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
@@ -1210,5 +1210,55 @@ test("P03D.5 cancelled onboarding cannot activate a provisioned account; fresh r
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding WHERE status='pending'").get().n,1);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding_history").get().n,3);
     assert.equal((await get(base+"?status=unknown")).status,400);
+  }finally{f.sql.close();}
+});
+
+test("P03D.6 associate private search and pagination include assigned closed matters only",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE matters SET status='closed' WHERE id='m1'; INSERT INTO matters(id,matter_code,title,status) VALUES('arch-m','ARCH-SECRET','Archived secret matter','archived'); INSERT INTO matter_assignments VALUES('arch-m','staff'); INSERT INTO matter_clients VALUES('arch-m','c2')");
+    const matter=f.sql.prepare("INSERT INTO matters(id,matter_code,title,case_number,forum,status) VALUES(?,?,?,?,?,?)");
+    const client=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')");
+    const assign=f.sql.prepare("INSERT INTO matter_assignments VALUES(?,'staff')");
+    const link=f.sql.prepare("INSERT INTO matter_clients VALUES(?,?)");
+    for(let i=0;i<27;i++){
+      const n=String(i).padStart(2,"0"),id="page-m-"+n,cid="page-c-"+n;
+      matter.run(id,"PAGE-"+n,"Pagination matter "+n,"CASE/"+n,"Test forum",i===26?"closed":"active");
+      client.run(cid,"PAGE-C-"+n,"Pagination client "+n);
+      assign.run(id);link.run(id,cid);
+    }
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=path=>f.req(path,{headers});
+    const search=(path,q,status="all",page=1,extra={})=>f.req(path+"/search",{method:"POST",headers:{...headers,...extra},body:new URLSearchParams({q,status,page:String(page)})});
+    for(const [path,q,last,first] of [["/office/matters","Pagination matter","PAGE-26","PAGE-00"],["/office/clients","Pagination client","PAGE-C-26","PAGE-C-00"]]){
+      const a=await search(path,q);assert.equal(a.status,200);assert.equal(a.headers.get("cache-control"),"no-store");assert.equal(a.headers.get("referrer-policy"),"same-origin");assert.match(a.headers.get("content-security-policy"),/form-action 'self'/);
+      const html=await a.text();assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);assert.ok(html.includes(first));assert.ok(!html.includes(last));assert.doesNotMatch(html,/ARCH-SECRET|Other client|Unassigned private matter/);
+      const b=await search(path,q,"all",2);assert.equal(b.status,200);const body=await b.text();assert.match(body,/Page 2 of 2/);assert.ok(body.includes(last));assert.ok(!body.includes(first));
+      assert.equal((await search(path,q,"archived")).status,400);
+      assert.equal((await search(path,q,"all",1,{Origin:"null"})).status,403);
+      assert.equal((await get(path+"?q=private")).status,400);
+      assert.equal((await get(path+"?status=all&status=closed")).status,400);
+      assert.equal((await get(path+"?page=0")).status,400);
+      assert.equal((await get(path+"/search")).status,405);
+    }
+    assert.doesNotMatch(await (await get("/office/matters")).text(),/MAT-1|PAGE-26/);
+    assert.match(await (await get("/office/matters?status=closed")).text(),/MAT-1/);
+    assert.match(await (await search("/office/matters","CASE/26","closed")).text(),/PAGE-26/);
+    assert.match(await (await search("/office/clients","Pagination client 26","closed")).text(),/PAGE-C-26/);
+    assert.doesNotMatch(await (await search("/office/clients","Other client")).text(),/OTHER<\/td>/);
+    assert.equal((await get("/office/matters/detail?id=m1")).status,200);
+    assert.equal((await get("/office/matters/detail?id=arch-m")).status,404);
+    assert.equal((await get("/office/hearings/detail?id=h1")).status,200);
+    assert.match(await (await get("/office/hearings?matter_id=m1&status=all")).text(),/Assigned hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings")).text(),/Assigned hearing/);
+    assert.doesNotMatch(await (await get("/office")).text(),/Assigned hearing/);
+    assert.equal((await get("/office/clients/detail?id=c1")).status,403);
+    f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1'");
+    assert.equal((await get("/office/matters/detail?id=m1")).status,404);
+    assert.equal((await get("/office/hearings/detail?id=h1")).status,404);
+    assert.doesNotMatch(await (await get("/office/matters?status=closed")).text(),/MAT-1/);
+    f.sql.exec("UPDATE matters SET status='archived' WHERE id='page-m-26'");
+    assert.doesNotMatch(await (await search("/office/clients","Pagination client 26")).text(),/PAGE-C-26<\/td>/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
