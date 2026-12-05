@@ -1,5 +1,6 @@
 // P03D.7: enhanced scoped hearing views and lifecycle controls.
 import {associateMatterScope} from "./associate-scope.mjs";
+import {draftSection} from "./draft-directory.mjs";
 import {ownerPublicationSection} from "./publication-directory.mjs";
 import {todayIST} from "./hearing-mutations.mjs";
 import {workflowFormToken,WORKFLOW_FIELDS} from "./hearing-workflow.mjs";
@@ -98,7 +99,8 @@ export async function hearingView(db,p,url,raw){
       extra+='<section class="panel"><h2>Confidential revision history</h2><p class="module-note">Owner only. Older events may have date/status history only.</p>'+(revisions.records.length?revisions.records.map(x=>'<article><h3>'+esc(x.action)+' · '+esc(x.actor_name??x.actor_email)+' · '+esc(x.created_at)+' UTC</h3><p>'+esc(x.reason)+'</p>'+revisionTable(x.previous_snapshot?JSON.parse(x.previous_snapshot):null,JSON.parse(x.resulting_snapshot))+'</article>').join(""):'<p class="empty">No enhanced revision snapshots recorded.</p>')+nav(revisions,page=>href(HEARING_DETAIL,{id,history_page:String(page)}),"Revision history pages")+'</section>';
       const publication=await ownerPublicationSection(db,p,raw,h,url,publicationPage);extra+=publication.html;publicationForms=publication.postForms;
     }
-    return {status:200,postForms:workflowForms||publicationForms,html:'<section class="panel"><div class="panel-head"><h2>Hearing details</h2><a href="'+esc(matterHref(h.matter_id))+'">Return to matter</a></div><dl class="detail">'+details+'</dl></section>'+extra};
+    const draft=await draftSection(db,p,raw,h);extra+=draft.html;
+    return {status:200,postForms:workflowForms||publicationForms||draft.postForms,html:'<section class="panel"><div class="panel-head"><h2>Hearing details</h2><a href="'+esc(matterHref(h.matter_id))+'">Return to matter</a></div><dl class="detail">'+details+'</dl></section>'+extra};
   }
   const status=url.searchParams.get("status")??"week",matterId=url.searchParams.get("matter_id"),requested=readPage(url);
   if(url.pathname!==BASE||!allowed(url,["status","matter_id","page"])||!Object.hasOwn(filters,status)||requested===null||(matterId!==null&&!validId(matterId)))return invalid();
