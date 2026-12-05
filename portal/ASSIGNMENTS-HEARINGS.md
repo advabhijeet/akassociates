@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection implemented; latest CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes integrated; latest CI pending.
 
 ## Increments
 
@@ -181,7 +181,27 @@ multi-page picker deferred; automated coverage passed. No real data.
   hearing flags, audit, snapshot, audience and withdrawal history; integrity
   sentinel forces rollback if a history or audience insert is ignored.
 - Four engine/projection tests plus actual local D1 acceptance extension
-  added. Expected 62 tests; latest CI pending. No new HTTP routes or forms
-  yet. Next integrate the owner review and withdrawal interface, restricted
-  client list/detail routes and end-to-end authenticated acceptance tests.
+  passed on b2932e5; all three workflows successful, zero vulnerabilities.
   No remote migrations, deployment or real data.
+
+
+## P03D.4 publication interface
+
+- Owner hearing detail includes a separate blank client-facing summary,
+  explicit unchecked account selection and required approval of summary,
+  date, status and audience. A current published update shows the approved
+  snapshot and intended accounts. Withdrawal requires a reason. Publication
+  history retains prior versions and audiences, paginated at 25 events.
+  Legacy publication remains hidden from clients and can be withdrawn.
+- Owner-only POST /office/hearings/publish and /withdraw; standard session,
+  Access identity and same-origin form rules. Client read-only workspace
+  at /client and /client/hearings, detail at /client/hearings/detail.
+  Corresponding /api/client/hearings and /detail return allowlisted JSON.
+  Existing /api/client/session contract unchanged. Client page uses
+  escaped HTML, hash-only CSS, no-store, no-referrer, noindex and no forms.
+- Two additional authenticated integration tests cover actual generated
+  forms, selected versus unselected accounts, legacy records, withdrawal,
+  republication, revocation, client HTML/API and unauthorized roles.
+  Expected 64 tests; exact-head CI pending. No remote deployment.
+- Review register: P03D-REVIEW.md. Per Owner direction, revisit design
+  limitations after all P03D items are implemented, before acceptance.
