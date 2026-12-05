@@ -83,7 +83,16 @@ for(const p of ["about.html","case-enquiry.html","contact.html","courts.html","d
 const tools=await readFile(new URL('legal-tools.html',root),'utf8');for(const id of ['msme-due','msme-interest','section34','cheque','deposit','rera'])assert.ok(tools.includes('data-tool="'+id+'"'));assert.ok(locs.includes(inventory.origin+'/legal-tools.html'));
 for(const url of inventory.sitemap)assert.ok(locs.includes(url),'Missing original sitemap route '+url);
 await import('./test-calculations.mjs');
-console.log('AK-008: core pages, complete legacy sitemap coverage and tools verified.');
+const iprPath='/practice/intellectual-property.html',iprUrl=inventory.origin+iprPath;
+const ipr=await readFile(new URL('practice/intellectual-property.html',root),'utf8');
+assert.ok(locs.includes(iprUrl),'Missing IPR sitemap route');
+assert.ok(ipr.includes('href="'+iprUrl+'"'),'Missing IPR canonical');
+assert.match(ipr,/name="robots" content="noindex,nofollow"/);
+for(const term of ['Intellectual Property Rights','Trademark registration','Copyright registration','Professional scope','Section 132','Page contents'])assert.ok(ipr.includes(term),'Missing IPR content '+term);
+assert.ok(home.includes('href="'+iprPath+'"'),'Missing homepage IPR link');
+const overview=await readFile(new URL('practice.html',root),'utf8');
+assert.ok(overview.includes('href="'+iprPath+'"'),'Missing practice directory IPR link');
+console.log('AK-008: core pages, complete legacy sitemap coverage, tools and IPR practice page verified.');
 
 await import('./test-url-adapter.mjs');
 
