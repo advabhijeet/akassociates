@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/practice.css';
+const canonical='https://chambersofak.in/practice/intellectual-property.html';
+const title='Intellectual Property Rights: Trademark, Copyright and Patent Law | Chambers of AK';
+const description='Intellectual property law practice information in Patna, Bihar: trademark registration and disputes, copyright ownership and registration, patent-related legal advice and IP agreements.';
+const image='https://chambersofak.in/assets/img/social-preview.png';
+const sections=[
+ ['trademarks','Trademarks'],
+ ['copyright','Copyright'],
+ ['patents','Patents'],
+ ['ownership','Ownership, assignment and licensing'],
+ ['disputes','Disputes and proceedings'],
+ ['documents','Documents and information'],
+ ['references','Official legal resources']
+];
+const schemas=[
+ {'@context':'https://schema.org','@type':'WebPage','@id':canonical+'#page',url:canonical,name:title,description,inLanguage:'en-IN',publisher:{'@type':'LegalService',name:'Chambers of AK',url:'https://chambersofak.in/'}},
+ {'@context':'https://schema.org','@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://chambersofak.in/'},{'@type':'ListItem',position:2,name:'Practice areas',item:'https://chambersofak.in/practice.html'},{'@type':'ListItem',position:3,name:'Intellectual Property Rights',item:canonical}]}
+];
+---
+<BaseLayout title={title} description={description}>
+ <Fragment slot="head">
+  <link rel="canonical" href={canonical}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content={image}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={image}/>
+  {schemas.map(s=><script type="application/ld+json" set:html={JSON.stringify(s)}/>)}
+ </Fragment>
+ <section class="practice-hero"><div class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/practice.html">Practice areas</a><span aria-hidden="true">/</span><span aria-current="page">Intellectual property</span></nav>
+  <p class="eyebrow">Practice area / IPR</p>
+  <h1>Intellectual Property Rights</h1>
+  <div class="practice-intro"><p>Trademark and copyright registration, intellectual property agreements and disputes, and patent-related legal issues. Intellectual property protection depends on the subject matter, ownership, existing rights, applicable registration procedure and supporting records. Chambers of AK is based in Patna, Bihar.</p></div>
+ </div></section>
+ <div class="wrap practice-reading">
+  <aside class="practice-toc"><details open><summary>On this page</summary><nav aria-label="Page contents">{sections.map(([id,label],i)=><a href={'#'+id}><span>{String(i+1).padStart(2,'0')}</span>{label}</a>)}</nav></details></aside>
+  <div class="practice-content">
+   <section id="trademarks" class="detail-section"><p class="section-number" aria-hidden="true">01 /</p><h2>Trademarks</h2><div class="legacy-content">
+    <p>Under the Trade Marks Act, 1999, trademark protection concerns signs that distinguish the goods or services of one undertaking from those of others. Names, logos and other marks must be assessed in their particular commercial context.</p>
+    <div class="info-grid">
+     <article class="info-item"><h3>Search and classification</h3><p>Identify the proposed proprietor, relevant goods or services, applicable classes, earlier marks and possible grounds of refusal.</p></article>
+     <article class="info-item"><h3>Trademark registration</h3><p>Application particulars, use claims, supporting records and authorisation; examination, publication, opposition and registration under the applicable procedure. Section 145 recognises authorised legal practitioners for relevant acts before the Registrar, subject to statutory exceptions.</p></article>
+     <article class="info-item"><h3>Objections and opposition</h3><p>Review examination reports, relative and absolute grounds of refusal, opposition notices, evidence, hearing requirements and deadlines.</p></article>
+     <article class="info-item"><h3>Renewal and ownership changes</h3><p>Review renewal dates, assignments, changes in registered particulars and applicable recordal requirements.</p></article>
+    </div>
+   </div></section>
+   <section id="copyright" class="detail-section"><p class="section-number" aria-hidden="true">02 /</p><h2>Copyright</h2><div class="legacy-content">
+    <p>The Copyright Act, 1957 protects qualifying works, including literary, artistic, musical and dramatic works, cinematograph films and sound recordings. Registration is not generally a prerequisite for copyright to subsist; entries in the register have evidentiary significance under Section 48.</p>
+    <div class="info-grid">
+     <article class="info-item"><h3>Copyright registration</h3><p>Identify the work, author, ownership, publication status and required supporting documents for an application under Section 45 and applicable rules.</p></article>
+     <article class="info-item"><h3>Software and creative works</h3><p>Review authorship, source records, commissioned work, employment arrangements, licences and ownership of qualifying creative or software works.</p></article>
+     <article class="info-item"><h3>Artistic works and brands</h3><p>Where artistic works are used or capable of use for goods or services, examine the trademark search-certificate requirement under the applicable copyright registration rules.</p></article>
+     <article class="info-item"><h3>Rights and permitted use</h3><p>Distinguish ownership, licensing, statutory exceptions and alleged infringement. Copyright does not generally protect a mere idea.</p></article>
+    </div>
+   </div></section>
+   <section id="patents" class="detail-section"><p class="section-number" aria-hidden="true">03 /</p><h2>Patents</h2><div class="legacy-content">
+    <p>Patent protection for inventions is governed by the Patents Act, 1970 and applicable rules. Novelty, inventive step, industrial applicability and statutory exclusions are relevant to patentability. Premature public disclosure can affect patent rights; preserve confidentiality before obtaining appropriate advice.</p>
+    <div class="info-grid">
+     <article class="info-item"><h3>Patent-related legal issues</h3><p>Ownership, inventor and employer arrangements, confidentiality, assignments, licences, alleged infringement and proceedings under the applicable legislation.</p></article>
+     <article class="info-item"><h3>Professional scope</h3><p>Technical specification drafting, patent-agent filing and prosecution work require the appropriate qualified professional. Sections 126–129 regulate patent-agent practice; Section 132 permits an advocate who is not a patent agent to participate in hearings before the Controller on behalf of a party. No registered patent-agent status is represented here.</p></article>
+    </div>
+   </div></section>
+   <section id="ownership" class="detail-section"><p class="section-number" aria-hidden="true">04 /</p><h2>Ownership, assignment and licensing</h2><div class="legacy-content"><p>Intellectual property ownership can depend on creation, employment, commissioning, contractual transfer and statutory requirements. Review written assignments, licence scope, territory, duration, royalties, permitted use, termination and recordal obligations. A brand name, company name, domain name and registered trademark are distinct rights and records.</p><p>Related reading: <a href="/updates/commercial-contract-review-checklist.html">Commercial contract review checklist</a>.</p></div></section>
+   <section id="disputes" class="detail-section"><p class="section-number" aria-hidden="true">05 /</p><h2>Disputes and proceedings</h2><div class="legacy-content"><p>IP disputes may involve trademark infringement or passing off, copyright infringement, disputed authorship or ownership, unauthorised licensing, patent infringement and validity questions. The available relief and competent forum depend on the right asserted, facts, valuation, territorial jurisdiction and procedural stage. Preserve registration records, evidence of use, communications and alleged infringement before assessing remedies.</p></div></section>
+   <section id="documents" class="detail-section"><p class="section-number" aria-hidden="true">06 /</p><h2>Documents and information</h2><div class="legacy-content"><div class="info-grid">
+    <article class="info-item"><h3>Trademark</h3><ul><li>Proprietor identity and constitution.</li><li>Mark representation and goods or services.</li><li>Use history and supporting records, if applicable.</li><li>Existing applications, certificates and notices.</li></ul></article>
+    <article class="info-item"><h3>Copyright</h3><ul><li>Work and dated creation records.</li><li>Author and owner particulars.</li><li>Assignment, employment or commissioning documents.</li><li>Publication and relevant permissions.</li></ul></article>
+    <article class="info-item"><h3>Patent-related matters</h3><ul><li>Inventor and ownership records.</li><li>Disclosure and filing chronology.</li><li>Existing application or patent particulars.</li><li>Confidentiality and assignment arrangements.</li></ul></article>
+    <article class="info-item"><h3>Disputes</h3><ul><li>Relevant rights and registration records.</li><li>Chronology and evidence of alleged infringement.</li><li>Notices, replies and pending proceeding details.</li><li>Documents establishing the remedy sought.</li></ul></article>
+   </div><p class="article-note">Do not send unpublished technical specifications or confidential client material through an unsecured public form.</p></div></section>
+   <section id="references" class="detail-section"><p class="section-number" aria-hidden="true">07 /</p><h2>Official legal resources</h2><div class="legacy-content"><ul>
+    <li><a href="https://ipindia.gov.in/tm-act-1999">Trade Marks Act, 1999</a> and <a href="https://ipindia.gov.in/tm-rules-2017">Trade Marks Rules, 2017</a>.</li>
+    <li><a href="https://copyright.gov.in/Copyright_Act_1957/chapter_x.html">Copyright Act, 1957, Chapter X</a> and <a href="https://copyright.gov.in/Copyright_Rules_2013/chapter_xiii.html">Copyright Rules, 2013, Chapter XIII</a>.</li>
+    <li><a href="https://ipindia.gov.in/acts/patent-act-1970">Patents Act, 1970</a>, particularly Sections 126–132.</li>
+    <li><a href="/legal-updates.html">Legal insights archive</a>.</li>
+   </ul><p>Check the current statutory text, rules, notifications, prescribed forms and official fees applicable to the particular matter.</p></div></section>
+   <p class="professional-note">General information only. Not legal advice or solicitation. Access does not create an advocate-client relationship. <a href="/disclaimer.html">Full disclaimer</a>.</p>
+  </div>
+ </div>
+</BaseLayout>
