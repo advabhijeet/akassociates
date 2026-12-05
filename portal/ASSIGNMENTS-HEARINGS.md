@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory integrated; latest CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection implemented; latest CI pending.
 
 ## Increments
 
@@ -145,3 +145,43 @@ multi-page picker deferred; automated coverage passed. No real data.
   exclusion, filters and direct URL authorization. Latest CI pending.
   No production or remote changes. Correcting terminal records,
   full free-text history, and publication/withdrawal are deferred.
+
+
+## P03D.4 approved hearing publication
+
+- Migration 0008 adds immutable publication snapshots, explicit approved
+  client-account audience links and withdrawal history. The existing
+  hearing revision identifies the current published snapshot; lifecycle
+  changes are blocked while published. Legacy publications without a
+  reviewed audience are not exposed to clients and may be withdrawn
+  for review without inventing a historical audience.
+- Owner must supply a nonempty separate client summary (max 2,000
+  characters), explicitly approve, and select 1–10 distinct active
+  linked client accounts. All checked inside the transaction. Initially
+  publication is allowed only on active matters. No automatic publication,
+  copied notes, notifications or client membership changes.
+- Withdrawal requires a reason (max 500 characters), allowed even on
+  closed/archived matters. Clears publication flags, retains prior text
+  internally and preserves the immutable approved snapshot and its
+  audience. Republishing requires fresh approval and a new version.
+  The old approval cannot be reused. No permanent deletion.
+- Client projection includes only opaque hearing ID, matter code, approved
+  date/status/summary snapshot and publication timestamp; no internal
+  purpose, title, notes, cancellation reason, staff or other clients.
+  Every read checks the approved audience, current matter association,
+  active client account, active membership and active client user.
+  Active parent matters only; closing hides updates, reopening restores
+  access to still-published approved versions. Withdrawal removes access
+  on subsequent requests even after reopening. Already viewed copies
+  cannot be recalled. A newly linked client does not automatically gain
+  access; representatives later granted active membership in an approved
+  client account can see its still-published summaries.
+- Dedicated publication HMAC domain and current owner/session/Access guard,
+  optimistic revision, exact Origin and 16 KiB encoded form limit. Atomic
+  hearing flags, audit, snapshot, audience and withdrawal history; integrity
+  sentinel forces rollback if a history or audience insert is ignored.
+- Four engine/projection tests plus actual local D1 acceptance extension
+  added. Expected 62 tests; latest CI pending. No new HTTP routes or forms
+  yet. Next integrate the owner review and withdrawal interface, restricted
+  client list/detail routes and end-to-end authenticated acceptance tests.
+  No remote migrations, deployment or real data.
