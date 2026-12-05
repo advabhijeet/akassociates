@@ -12,7 +12,7 @@ const payload=(action,id,revision,nonce,expiry)=>encoder.encode(JSON.stringify([
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,"0")).join("");
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 export async function staffFormToken(raw,action,id,revision){
-  if(!validRaw(raw)||!validTarget(action,id,revision))throw Error("Invalid hearing form target");
+  if(!validRaw(raw)||!validTarget(action,id,revision))throw Error("Invalid staff form target");
   const nonce=crypto.randomUUID(),expiry=now()+900;
   const mac=await crypto.subtle.sign("HMAC",await key(raw),payload(action,id,revision,nonce,expiry));
   return nonce+"."+expiry+"."+hex(mac);
@@ -62,7 +62,8 @@ export async function mutateStaff(db,p,access,raw,request,origin,action){
   // independently verified staff Access mapping and nonempty Auth0 subject.
   const mapped=" AND length(trim(issuer))>0 AND length(trim(subject))>0 AND EXISTS (SELECT 1 FROM staff_access_identities a WHERE a.user_id=users.id AND length(trim(a.issuer))>0 AND length(trim(a.subject))>0)";
   const noRelationships=" AND NOT EXISTS (SELECT 1 FROM matter_assignments ma WHERE ma.user_id=users.id) AND NOT EXISTS (SELECT 1 FROM client_memberships cm WHERE cm.user_id=users.id)";
-  const eligible=action==="activate"?mapped+" AND NOT EXISTS (SELECT 1 FROM client_memberships cm WHERE cm.user_id=users.id)":changeRole?noRelationships:"";
+  const onboarding=" AND NOT EXISTS (SELECT 1 FROM staff_onboarding o WHERE o.email=lower(trim(users.email)) AND o.status='pending') AND (NOT EXISTS (SELECT 1 FROM staff_onboarding o WHERE o.email=lower(trim(users.email))) OR EXISTS (SELECT 1 FROM staff_onboarding o WHERE o.user_id=users.id AND o.status='linked' AND o.email=lower(trim(users.email))))";
+  const eligible=action==="activate"?mapped+onboarding+" AND NOT EXISTS (SELECT 1 FROM client_memberships cm WHERE cm.user_id=users.id)":changeRole?noRelationships:"";
   const resultName=profile?name:prior.display_name,resultRole=changeRole?role:prior.role,resultStatus=action==="suspend"?"suspended":action==="activate"?"active":prior.status;
   const writes=[stmt(db,"UPDATE users SET display_name=?,role=?,status=?,staff_revision=? WHERE id=? AND staff_revision=? AND role=? AND status=? AND email=? AND issuer=? AND subject=? AND display_name IS ? AND "+guard+eligible,[resultName,resultRole,resultStatus,nonce,id,revision,prior.role,prior.status,prior.email,prior.issuer,prior.subject,prior.display_name,...guards])];
   if(!profile)writes.push(stmt(db,"DELETE FROM portal_sessions WHERE user_id=? AND EXISTS (SELECT 1 FROM users WHERE id=? AND staff_revision=?) AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[id,id,nonce,nonce]));
