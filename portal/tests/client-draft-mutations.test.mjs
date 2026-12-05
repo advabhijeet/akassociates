@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync,readdirSync} from "node:fs";
 import {draftFormToken,draftRevision,mutateDraft} from "../src/client-draft-mutations.mjs";
+import {approvalFormToken,approveDraft} from "../src/draft-approval.mjs";
+import {clientHearingData} from "../src/client-hearings.mjs";
 const origin="https://portal-staging.chambersofak.in",issuer="https://synthetic.cloudflareaccess.com";
 const actor=(id,role)=>({userId:id,role,status:"active",email:id+"@example.test"});
 const owner=actor("owner","owner"),associate=actor("a1","associate");
@@ -24,7 +26,10 @@ async function fixture(){
   const form=async(p,id,fields=details)=>{const row=sql.prepare("SELECT h.revision hr,m.revision mr,d.version_id dr FROM hearings h JOIN matters m ON m.id=h.matter_id LEFT JOIN hearing_client_drafts d ON d.hearing_id=h.id WHERE h.id=?").get(id);const revision=draftRevision(row.hr,row.mr,row.dr);return {id,revision,csrf:await draftFormToken(raw(p),"save-draft",id,revision),...fields};};
   const post=(p,fields,headers={})=>mutateDraft(db,p,access(p),raw(p),new Request(origin+"/office/hearings/save-draft",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded",...headers},body:new URLSearchParams(fields)}),origin);
   const counts=()=>["hearing_client_drafts","hearing_client_draft_versions","audit_events"].map(t=>sql.prepare("SELECT COUNT(*) n FROM "+t).get().n);
-  return {sql,form,post,counts};
+  const approval=async(p,id)=>{const row=sql.prepare("SELECT h.revision hr,m.revision mr,d.version_id dr FROM hearings h JOIN matters m ON m.id=h.matter_id LEFT JOIN hearing_client_drafts d ON d.hearing_id=h.id WHERE h.id=?").get(id);const revision=draftRevision(row.hr,row.mr,row.dr);return {id,revision,csrf:await approvalFormToken(raw(p),"approve-draft",id,revision),approve:"yes"};};
+  const publish=(p,fields,clients=["c1"])=>{const body=new URLSearchParams(fields);for(const id of clients)body.append("client_id",id);return approveDraft(db,p,access(p),raw(p),new Request(origin+"/office/hearings/approve-draft",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body}),origin);};
+  const read=()=>clientHearingData(db,actor("client","client"),new URL(origin+"/api/client/hearings"));
+  return {sql,form,post,counts,approval,publish,read};
 }
 test("P03D.8 draft versions retain explicit context, actor and separate approval boundary",async()=>{
   const f=await fixture();try{
@@ -79,5 +84,42 @@ test("P03D.8 draft versions and pointer roll back on silently ignored writes",as
     await assert.rejects(f.post(owner,next));assert.deepEqual(f.counts(),[1,1,1]);assert.deepEqual(f.sql.prepare("SELECT * FROM hearing_client_drafts").get(),old);
     f.sql.exec("DROP TRIGGER draft_fail");
     assert.equal((await f.post(owner,next)).status,303);assert.deepEqual(f.counts(),[1,2,2]);
+  }finally{f.sql.close();}
+});
+
+test("P03D.8 approval uses exact current draft and immutable approved case context",async()=>{
+  const f=await fixture();try{
+    assert.equal((await f.post(associate,await f.form(associate,"legacy"))).status,303);
+    const old=await f.approval(owner,"legacy");
+    assert.equal((await f.publish(associate,await f.approval(associate,"legacy"))).status,403);
+    assert.deepEqual((await f.read()).body.hearings,[]);
+    assert.equal((await f.post(associate,await f.form(associate,"legacy",{...details,summary:"Latest approved text"}))).status,303);
+    assert.equal((await f.publish(owner,old)).status,409);
+    const stale=await f.approval(owner,"legacy");
+    f.sql.exec("UPDATE matters SET revision='00000000-0000-4000-8000-000000000001' WHERE id='m1'");
+    assert.equal((await f.publish(owner,stale)).status,409);
+    assert.equal((await f.post(associate,await f.form(associate,"legacy",{...details,summary:"Reviewed text"}))).status,303);
+    const current=await f.approval(owner,"legacy");
+    assert.equal((await f.publish(owner,{...current,summary:"tamper"})).status,400);
+    assert.equal((await f.publish(owner,current,["missing"])).status,409);
+    assert.equal((await f.publish(owner,current,["c1","c1"])).status,400);
+    assert.equal((await f.publish(owner,current)).status,303);
+    assert.equal((await f.publish(owner,current)).status,409);
+    const published=(await f.read()).body.hearings[0];assert.equal(published.summary,"Reviewed text");assert.equal(published.case_title,details.case_title);assert.equal(published.case_number,details.case_number);assert.equal(published.forum,details.forum);
+    assert.doesNotMatch(JSON.stringify(published),/Existing Owner secret|actor_email|draft_version_id/);
+    assert.equal((await f.post(associate,await f.form(associate,"legacy",{...details,summary:"Unapproved later draft"}))).status,303);
+    assert.equal((await f.read()).body.hearings[0].summary,"Reviewed text");
+  }finally{f.sql.close();}
+});
+test("P03D.8 approval rolls back flags, snapshot, audience and audit on failed writes",async()=>{
+  const f=await fixture();try{
+    assert.equal((await f.post(owner,await f.form(owner,"legacy"))).status,303);
+    const form=await f.approval(owner,"legacy"),before=f.sql.prepare("SELECT * FROM hearings WHERE id='legacy'").get();
+    for(const table of ["hearing_publications","hearing_publication_clients"]){
+      f.sql.exec("CREATE TRIGGER approval_fail BEFORE INSERT ON "+table+" BEGIN SELECT RAISE(IGNORE); END");
+      await assert.rejects(f.publish(owner,form));assert.deepEqual(f.sql.prepare("SELECT * FROM hearings WHERE id='legacy'").get(),before);assert.deepEqual(f.counts(),[1,1,1]);assert.deepEqual((await f.read()).body.hearings,[]);
+      f.sql.exec("DROP TRIGGER approval_fail");
+    }
+    assert.equal((await f.publish(owner,form)).status,303);assert.deepEqual(f.counts(),[1,1,2]);
   }finally{f.sql.close();}
 });
