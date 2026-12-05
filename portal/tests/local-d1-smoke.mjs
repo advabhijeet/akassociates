@@ -156,6 +156,9 @@ try{
   await run("CREATE TRIGGER synthetic_history_failure BEFORE INSERT ON matter_assignment_history BEGIN SELECT RAISE(ABORT,'synthetic history failure'); END");
   await assert.rejects(assignmentPost("assign",assign));assert.deepEqual(await assignmentCounts(),[1,0,13]);assert.equal((await currentMatter()).revision,assign.revision);
   await run("DROP TRIGGER synthetic_history_failure");
+  await run("CREATE TRIGGER synthetic_history_failure BEFORE INSERT ON matter_assignment_history BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(assignmentPost("assign",assign));assert.deepEqual(await assignmentCounts(),[1,0,13]);assert.equal((await currentMatter()).revision,assign.revision);
+  await run("DROP TRIGGER synthetic_history_failure");
   assert.equal((await assignmentPost("assign",assign)).status,303);assert.deepEqual(await assignmentCounts(),[2,1,14]);
   assert.equal((await assignmentPost("assign",assign)).status,409);
   const revoke=await assignmentForm("revoke");
