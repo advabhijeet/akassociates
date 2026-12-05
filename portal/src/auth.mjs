@@ -4,6 +4,8 @@ import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs"
 import {mutateClient} from "./client-mutations.mjs";
 import {detailHref} from "./client-directory.mjs";
 import {mutateMatter} from "./matter-mutations.mjs";
+import {mutateOnboarding} from "./onboarding-mutations.mjs";
+import {onboardingDetailHref} from "./onboarding-directory.mjs";
 import {mutateStaff} from "./staff-mutations.mjs";
 import {staffDetailHref} from "./staff-directory.mjs";
 import {mutatePublication} from "./publication-mutations.mjs";
@@ -253,9 +255,10 @@ export function createAuthHandler(deps = {}) {
         const hearingAction=path.match(/^\/office\/hearings\/(create|edit|complete|cancel)$/)?.[1];
         const publicationAction=path.match(/^\/office\/hearings\/(publish|withdraw)$/)?.[1];
         const staffAction=path.match(/^\/office\/staff\/(edit-profile|suspend|activate|change-role)$/)?.[1];
+        const onboardingAction=path.match(/^\/office\/staff\/onboarding\/(request|cancel|link)$/)?.[1];
         const privateRead=path.match(/^\/office\/(clients|matters|staff)\/search$/)?.[1];
         const picker=path==="/office/matters/pick-clients";
-        const allowed=action||matterAction||assignmentAction||hearingAction||publicationAction||staffAction||privateRead||picker?"POST":"GET";
+        const allowed=action||matterAction||assignmentAction||hearingAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -277,6 +280,14 @@ export function createAuthHandler(deps = {}) {
           const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
           if(result.status===303)return redirect(cfg.origin+detailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status);
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (onboardingAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateOnboarding(db,p,access,readCookie(request,SESSION),request,cfg,onboardingAction);
+          if(result.status===303)return redirect(cfg.origin+onboardingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"staff");
           if(result.status===403)return denied();
           return unavailable();
         }
@@ -323,7 +334,7 @@ export function createAuthHandler(deps = {}) {
         if (path==="/api/office/session") return json({status:"authenticated",area:"office",role:p.role},200);
         if (isOfficePage(path)) {
           if (!canViewOfficePage(p,path)) return denied();
-          return await officePage(db,p,path,headers,url,readCookie(request,SESSION));
+          return await officePage(db,p,path,headers,url,readCookie(request,SESSION),null,cfg);
         }
         return unavailable();
       }
