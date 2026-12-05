@@ -114,6 +114,23 @@ export async function validateProduction({dir='dist-production',overrides=new Ma
    if(u.origin===origin){counts.localImages++;check(await exists(u.pathname),url,'Missing local image '+src);}
   }
  }
+ // Every MSME-tagged article has an explicit return link, and the hub must
+ // list it in a curated reading group. Update the hub when publishing new MSME articles.
+ const hubUrl=origin+'/practice/msme-disputes.html';
+ const hub=pages.get(hubUrl)?.doc;
+ const hubLinks=new Set(hub?querySelectorAll(hub,'a[href]').map(n=>{try{return new URL(attr(n,'href'),hubUrl).href;}catch{return '';}}):[]);
+ counts.msmeHubArticles=0;
+ for(const [url,{doc,path}] of pages){
+  if(!article(path))continue;
+  const tags=querySelectorAll(doc,'meta[property="article:tag"]').map(n=>attr(n,'content').trim().toLowerCase());
+  const links=querySelectorAll(doc,'a[data-msme-hub-link]');
+  const isMsme=tags.includes('msme')||links.length>0;
+  if(!isMsme)continue;
+  counts.msmeHubArticles++;
+  check(links.length===1&&attr(links[0],'href')==='/practice/msme-disputes.html',url,'Missing or incorrect MSME hub return link');
+  check(hubLinks.has(url),hubUrl,'Missing MSME reading-cluster entry '+url);
+ }
+ check(counts.msmeHubArticles>=28,hubUrl,'MSME article coverage fell below established baseline');
  const feed=await read('/feed.xml');
  const items=[...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m=>m[1]);
  const articleUrls=[...urlSet].filter(u=>article(new URL(u).pathname));
