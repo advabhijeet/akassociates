@@ -968,12 +968,19 @@ test("P03D.7 associate hearing forms are scoped and never expose confidential no
     assert.equal((await post("revise",edit)).status,303);
     const changed=await (await f.req("/office/hearings/detail?id=h1",opts)).text();assert.match(changed,/Shared advocate note/);assert.doesNotMatch(changed,/PRIVATE INTERNAL NOTE|Private reason|Confidential revision history/);
     assert.equal((await post("adjourn",{...hearingFields(changed,"workflow/adjourn"),shared_notes:"Shared adjournment note",outcome:"Adjourned by court"})).status,303);
-    const done=await f.req("/office/hearings/detail?id=h1",opts);assert.match(done.headers.get("content-security-policy"),/form-action 'none'/);const completed=await done.text();assert.match(completed,/Schedule next hearing/);assert.doesNotMatch(completed,/workflow\/correct|PRIVATE INTERNAL NOTE/);
+    const done=await f.req("/office/hearings/detail?id=h1",opts);assert.match(done.headers.get("content-security-policy"),/form-action 'self'/);const completed=await done.text();assert.match(completed,/Schedule next hearing/);assert.doesNotMatch(completed,/workflow\/correct|PRIVATE INTERNAL NOTE/);
+    assert.equal(f.sql.prepare("SELECT disposition FROM hearings WHERE id='h1'").get().disposition,"adjourned");
+    const next={...hearingFields(completed,"workflow/schedule"),...workflowDefaults,hearing_date:"2099-12-31",purpose:"Next listing"};
+    const scheduled=await post("schedule",next);assert.equal(scheduled.status,303);
+    assert.equal((await post("schedule",next)).status,409);
+    const nextID=new URL(scheduled.headers.get("location")).searchParams.get("id");
+    const nextRecord=f.sql.prepare("SELECT matter_id,status,shared_notes,internal_notes FROM hearings WHERE id=?").get(nextID);
+    assert.deepEqual(Object.values(nextRecord),["m1","scheduled",null,null]);
     assert.equal(f.sql.prepare("SELECT disposition FROM hearings WHERE id='h1'").get().disposition,"adjourned");
     f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
     assert.equal((await f.req("/office/hearings/detail?id=h1",opts)).status,404);
     assert.doesNotMatch(await (await f.req("/office/hearings?status=all",opts)).text(),/Assigned hearing/);
-    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,2);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,3);
   }finally{f.sql.close();}
 });
 
