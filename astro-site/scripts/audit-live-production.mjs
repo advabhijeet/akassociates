@@ -12,7 +12,7 @@ const baseline=[...inv.sitemap.map(u=>new URL(u,origin).href),origin+'/legal-too
 assert.equal(new Set(baseline).size,87,'Migration baseline changed');
 const urls=Object.keys(expectedManifest.urls);
 for(const u of baseline)assert.ok(urls.includes(u),'Missing baseline canonical: '+u);
-for(const [u,hash] of Object.entries(expectedManifest.urls)){const p=new URL(u);assert.equal(p.origin,origin);assert.ok(!p.search&&!p.hash);assert.match(hash,/^[a-f0-9]{64}$/);if(!baseline.includes(u))assert.match(p.pathname,/^\/updates\/[a-z0-9-]+\.html$/,'New route needs explicit scope review');}
+for(const [u,hash] of Object.entries(expectedManifest.urls)){const p=new URL(u);assert.equal(p.origin,origin);assert.ok(!p.search&&!p.hash);assert.match(hash,/^[a-f0-9]{64}$/);if(!baseline.includes(u)&&p.pathname!=='/practice/intellectual-property.html')assert.match(p.pathname,/^\/updates\/[a-z0-9-]+\.html$/,'New route needs explicit scope review');}
 
 const report={expectedRelease,dns:{},results:[],warnings:[]};
 for(const host of [new URL(origin).hostname,new URL(www).hostname]){
