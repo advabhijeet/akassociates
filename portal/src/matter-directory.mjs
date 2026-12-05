@@ -1,4 +1,5 @@
 // Owner matter management and independently scoped read-only associate details.
+import {associateMatterToken,ASSOCIATE_FIELDS} from "./associate-matter-mutations.mjs";
 import {associateMatterScope} from "./associate-scope.mjs";
 import {matterFormToken,MATTER_FIELDS,MATTER_CLIENT_LIMIT} from "./matter-mutations.mjs";
 import {matterHearingLinks} from "./hearing-directory.mjs";
@@ -122,8 +123,9 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
   }
   if(url.pathname===DETAIL){
     const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
+    const editPage=pageValue(url,"edit_page");
     const assignmentPages={assigned:pageValue(url,"assigned_page"),eligible:pageValue(url,"eligible_page"),history:pageValue(url,"history_page")};
-    if(!allowedParams(url,["id","client_page","assigned_page","eligible_page","history_page"])||!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id)||requested===null||Object.values(assignmentPages).includes(null))return invalid();
+    if(!allowedParams(url,["id","client_page","assigned_page","eligible_page","history_page","edit_page"])||!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id)||requested===null||editPage===null||Object.values(assignmentPages).includes(null))return invalid();
     const m=await stmt(db,"SELECT id,matter_code,title,case_number,cnr_number,forum,jurisdiction,category,stage,status,created_at,revision FROM matters WHERE id=?",[id]).first();
     if(!m)return missing();
     const base=" FROM matter_clients mc JOIN clients c ON c.id=mc.client_id WHERE mc.matter_id=?";
@@ -134,7 +136,7 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
     const linked=clients.length?table(["Client code","Client name","Type","Status"],clients.map(c=>['<a href="'+escape(href("/office/clients/detail",{id:c.id}))+'">'+escape(c.client_code)+'</a>',escape(c.display_name),escape(c.client_type),escape(statuses[c.status])])):'<p class="empty">No linked clients recorded.</p>';
     const editable=m.status==="active";
     const edit=editable?'<section class="panel"><h2>Edit matter</h2><p class="module-note">Editing preserves the matter code and existing client associations.</p>'+await matterForm(raw,"edit",m)+'</section>':"";
-    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,m.id,m.status)+edit+await addClientsForm(db,raw,m,total)+await ownerAssignmentSection(db,p,raw,m,url,assignmentPages)+await lifecycleForms(raw,m)};
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,m.id,m.status)+edit+await addClientsForm(db,raw,m,total)+await ownerAssignmentSection(db,p,raw,m,url,assignmentPages)+await delegatedEditHistory(db,id,url,editPage)+await lifecycleForms(raw,m)};
   }
   const query=privateQuery?searchParams(privateQuery,Object.keys(statuses)):{q:"",status:url.searchParams.get("status")??"active",page:url.searchParams.get("page")??"1"};
   if(url.pathname!==BASE||!allowedParams(url,["status","page"])||!query||!Object.hasOwn(statuses,query.status)||!/^[1-9][0-9]{0,6}$/.test(query.page))return invalid();
@@ -157,13 +159,13 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
 
 // P03D.2: never reuse the owner renderer or expose owner form tokens.
 // Missing, inactive and unassigned matters are indistinguishable to associates.
-export async function associateMatterView(db,p,url){
+export async function associateMatterView(db,p,url,raw){
   if(p?.role!=="associate"||p.status!=="active"||!p.userId)throw Error("Associate required");
   const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
   if(url.pathname!==DETAIL||!allowedParams(url,["id","client_page"])||!validId(id)||requested===null)return invalid();
   const scope="m.id=? AND "+associateMatterScope;
   const args=[id,p.userId];
-  const m=await stmt(db,"SELECT m.matter_code,m.title,m.case_number,m.cnr_number,m.forum,m.jurisdiction,m.category,m.stage,m.status,m.created_at FROM matters m WHERE "+scope,args).first();
+  const m=await stmt(db,"SELECT m.id,m.revision,m.matter_code,m.title,m.case_number,m.cnr_number,m.forum,m.jurisdiction,m.category,m.stage,m.status,m.created_at FROM matters m WHERE "+scope,args).first();
   if(!m)return missing();
   const base=" FROM matter_clients mc JOIN clients c ON c.id=mc.client_id JOIN matters m ON m.id=mc.matter_id WHERE c.status='active' AND "+scope;
   const total=await count(db,"SELECT COUNT(*) AS n"+base,args);
@@ -173,5 +175,21 @@ export async function associateMatterView(db,p,url){
   if(!await stmt(db,"SELECT 1 AS ok FROM matters m WHERE "+scope,args).first())return missing();
   const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:m[key])+'</dd>').join("");
   const linked=clients.length?table(["Client code","Client name","Type"],clients.map(c=>[escape(c.client_code),escape(c.display_name),escape(c.client_type)])):'<p class="empty">No active linked clients in your scope.</p>';
-  return {status:200,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">Assigned matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Read-only assigned matter. Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,id,m.status)};
+  const editable=m.status==="active";
+  return {status:200,postForms:editable,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">Assigned matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Assigned matter. Case and CNR values are recorded metadata, not court-verified. Closed matters are read-only.</p></section><section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,id,m.status)+(editable?await delegatedEditForm(raw,m):"")};
+}
+
+async function delegatedEditForm(raw,m){
+  const fields=hidden("csrf",await associateMatterToken(raw,"associate-edit",m.id,m.revision))+hidden("id",m.id)+hidden("revision",m.revision);
+  const inputs=Object.entries(ASSOCIATE_FIELDS).map(([name,max])=>'<label>'+formLabels[name]+'<input type="text" name="'+name+'" maxlength="'+max+'" value="'+escape(m[name]??"")+'"'+(name==="cnr_number"?' pattern="[A-Za-z0-9]{16}"':'')+'></label>').join("");
+  return '<section class="panel"><h2>Update case details</h2><p class="module-note">Only these five fields may be edited. Changes are recorded for Owner review. Matter title, category, client links and lifecycle are protected.</p><form class="client-edit" method="post" action="/office/matters/associate-edit">'+fields+inputs+'<button class="primary-action" type="submit">Save case details</button></form></section>';
+}
+async function delegatedEditHistory(db,id,url,requested){
+  const base=" FROM associate_matter_edit_history h JOIN audit_events a ON a.id=h.audit_id WHERE h.matter_id=?";
+  const total=await count(db,"SELECT COUNT(*) AS n"+base,[id]);
+  const {page,pages,offset}=pagination(total,requested);
+  const cols=Object.keys(ASSOCIATE_FIELDS).flatMap(k=>["h.previous_"+k,"h.resulting_"+k]);
+  const history=await rows(db,"SELECT "+cols.join(",")+",h.actor_name,h.actor_email,a.created_at"+base+" ORDER BY a.created_at DESC,h.audit_id DESC LIMIT ? OFFSET ?",[id,LIMIT,offset]);
+  const link=n=>{const q=new URLSearchParams(url.searchParams);q.set("edit_page",String(n));return DETAIL+"?"+q.toString();};
+  return '<section class="panel"><h2>Associate case edit history</h2>'+(history.length?history.map(h=>'<article><h3>'+escape(h.actor_name??h.actor_email)+' · '+escape(h.created_at)+' UTC</h3><p>'+escape(h.actor_email)+'</p>'+table(["Field","Previous","Resulting"],Object.keys(ASSOCIATE_FIELDS).map(k=>[formLabels[k],escape(h["previous_"+k]),escape(h["resulting_"+k])]))+'</article>').join(""):'<p class="empty">No delegated case edits recorded.</p>')+nav(page,pages,history.length,link,"Associate edit history pages")+'</section>';
 }
