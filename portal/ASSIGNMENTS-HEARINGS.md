@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend implemented, exact-head CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend passed 69/69 tests and actual D1 on 1896c3b; Owner staff interface integrated, latest CI pending.
 
 ## Increments
 
@@ -237,3 +237,25 @@ multi-page picker deferred; automated coverage passed. No real data.
   pending onboarding/invitation records and independently verified
   external provisioning procedure remain next. No new live staff,
   external invitations, credentials or remote migrations/deployment.
+
+
+## P03D.5 staff directory and profile interface
+
+- Owner-only /office/staff and /office/staff/detail, private POST
+  name/email search with role/status filters and 25-row pagination.
+  Staff records exclude clients and never render identity subjects,
+  provider credentials or session tokens. Display names are labels,
+  not identity keys. Staff profile links appear on Owner assignment lists.
+- Profile detail includes assigned matters and audit-linked account
+  history, each independently paginated. Name updates, suspension,
+  activation and restricted role changes use dedicated existing guarded
+  POST actions. No owner-state changes; eligibility and dependencies
+  checked in the backend. Suspension invalidates old sessions; activation
+  requires fresh login. Provider sessions and Access policies unchanged.
+- Two authenticated integration tests added for search/pagination,
+  name escaping, assignment links, role denial and session revocation.
+  Expected 71 tests, latest CI pending. Staff onboarding/invitation
+  records and independently verified provisioning remain next.
+- No external identity changes, invitations sent, remote migrations or
+  deployment. Existing assignment audit labels remain current emails;
+  profile history preserves historical name and email values.
