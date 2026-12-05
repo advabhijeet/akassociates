@@ -1,7 +1,9 @@
 // Owner-only staff management section. No account provisioning or role changes.
+import {staffDetailHref} from "./staff-directory.mjs";
 import {assignmentFormToken} from "./assignment-mutations.mjs";
 const LIMIT=25;
 const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const staffLabel=u=>'<a href="'+esc(staffDetailHref(u.id))+'">'+esc(u.display_name??u.email)+'</a>'+(u.display_name?' · '+esc(u.email):"");
 const hidden=(k,v)=>'<input type="hidden" name="'+k+'" value="'+esc(v)+'">';
 const stmt=(db,sql,args)=>db.prepare(sql).bind(...args);
 async function paged(db,select,base,args,order,requested){
@@ -25,12 +27,12 @@ function table(headings,records){
 }
 export async function ownerAssignmentSection(db,p,raw,m,url,pages){
   if(p?.role!=="owner"||p.status!=="active"||!p.userId)throw Error("Owner required");
-  const linked=await paged(db,"SELECT u.id,u.email,u.role,u.status,EXISTS (SELECT 1 FROM staff_access_identities a WHERE a.user_id=u.id) AS mapped","FROM matter_assignments ma JOIN users u ON u.id=ma.user_id WHERE ma.matter_id=?",[m.id],"ORDER BY u.email COLLATE NOCASE,u.id",pages.assigned);
-  const effective=linked.rows.length?table(["Staff account","Role","Account status","Eligibility","Action"],await Promise.all(linked.rows.map(async u=>[esc(u.email),esc(u.role),esc(u.status),u.role==="associate"&&u.status==="active"&&u.mapped?(m.status==="active"?"Eligible":"Matter inactive"):"Not eligible",await actionForm(raw,m,u,"revoke")]))):'<p class="empty">No staff assignments recorded.</p>';
+  const linked=await paged(db,"SELECT u.id,u.display_name,u.email,u.role,u.status,EXISTS (SELECT 1 FROM staff_access_identities a WHERE a.user_id=u.id) AS mapped","FROM matter_assignments ma JOIN users u ON u.id=ma.user_id WHERE ma.matter_id=?",[m.id],"ORDER BY coalesce(u.display_name,u.email) COLLATE NOCASE,u.id",pages.assigned);
+  const effective=linked.rows.length?table(["Staff account","Role","Account status","Eligibility","Action"],await Promise.all(linked.rows.map(async u=>[staffLabel(u),esc(u.role),esc(u.status),u.role==="associate"&&u.status==="active"&&u.mapped?(m.status==="active"?"Eligible":"Matter inactive"):"Not eligible",await actionForm(raw,m,u,"revoke")]))):'<p class="empty">No staff assignments recorded.</p>';
   let candidates='<p class="module-note">New assignments require an active matter.</p>';
   if(m.status==="active"){
-    const eligible=await paged(db,"SELECT u.id,u.email","FROM users u JOIN staff_access_identities a ON a.user_id=u.id WHERE u.role='associate' AND u.status='active' AND NOT EXISTS (SELECT 1 FROM matter_assignments ma WHERE ma.matter_id=? AND ma.user_id=u.id)",[m.id],"ORDER BY u.email COLLATE NOCASE,u.id",pages.eligible);
-    candidates=(eligible.rows.length?table(["Eligible associate","Action"],await Promise.all(eligible.rows.map(async u=>[esc(u.email),await actionForm(raw,m,u,"assign")]))):'<p class="empty">No eligible unassigned associates. Provisioning staff accounts is a separate operation.</p>')+nav(url,"eligible_page",eligible,"Eligible associate pages");
+    const eligible=await paged(db,"SELECT u.id,u.display_name,u.email","FROM users u JOIN staff_access_identities a ON a.user_id=u.id WHERE u.role='associate' AND u.status='active' AND NOT EXISTS (SELECT 1 FROM matter_assignments ma WHERE ma.matter_id=? AND ma.user_id=u.id)",[m.id],"ORDER BY coalesce(u.display_name,u.email) COLLATE NOCASE,u.id",pages.eligible);
+    candidates=(eligible.rows.length?table(["Eligible associate","Action"],await Promise.all(eligible.rows.map(async u=>[staffLabel(u),await actionForm(raw,m,u,"assign")]))):'<p class="empty">No eligible unassigned associates. Provisioning staff accounts is a separate operation.</p>')+nav(url,"eligible_page",eligible,"Eligible associate pages");
   }
   const history=await paged(db,"SELECT h.action,a.created_at,target.email AS target_email,actor.email AS actor_email","FROM matter_assignment_history h JOIN audit_events a ON a.id=h.audit_id JOIN users target ON target.id=h.user_id JOIN users actor ON actor.id=a.actor_id WHERE h.matter_id=?",[m.id],"ORDER BY a.created_at DESC,h.audit_id DESC",pages.history);
   const timeline=history.rows.length?table(["Event","Staff account (current email)","Owner account (current email)","Recorded (UTC)"],history.rows.map(h=>[h.action==="assign"?"Assigned":"Revoked",esc(h.target_email),esc(h.actor_email),esc(h.created_at)])):'<p class="empty">No recorded assignment changes. Pre-existing assignments have no backdated history.</p>';
