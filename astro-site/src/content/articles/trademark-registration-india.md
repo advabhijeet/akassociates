@@ -161,6 +161,8 @@ Trademark registration is a statutory process, not a purchase of unrestricted ow
 
 For related legal issues, see the [Intellectual Property Rights practice guide](/practice/intellectual-property.html) and the [commercial contract review checklist](/updates/commercial-contract-review-checklist.html).
 
+For a detailed pre-filing assessment, see [Trademark Search and Classification in India](/updates/trademark-search-classification-india.html).
+
 ## Primary references
 
 - [Trade Marks Act, 1999 — IP India](https://ipindia.gov.in/tm-act-1999): Sections 2, 9, 11, 17, 18, 20, 21, 23, 25, 27–29, 34, 107 and 145.
