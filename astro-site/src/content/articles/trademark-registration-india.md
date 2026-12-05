@@ -163,6 +163,8 @@ For related legal issues, see the [Intellectual Property Rights practice guide](
 
 For a detailed pre-filing assessment, see [Trademark Search and Classification in India](/updates/trademark-search-classification-india.html).
 
+For guidance after receiving an examination report, see [Trademark Examination and Objections in India](/updates/trademark-examination-objection-reply-india.html).
+
 ## Primary references
 
 - [Trade Marks Act, 1999 — IP India](https://ipindia.gov.in/tm-act-1999): Sections 2, 9, 11, 17, 18, 20, 21, 23, 25, 27–29, 34, 107 and 145.
