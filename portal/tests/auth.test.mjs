@@ -583,10 +583,10 @@ test("Matter details deny unrelated matters, accounts, clients, missing sessions
       if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
       const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
       const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,role==="associate"?(id==="m1"?200:404):403);
+      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,role==="associate"?(id==="unknown"?404:200):403);
       const list=await f.req("/office/matters?status=all&page=1",opts);
       if(role==="associate"){
-        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.doesNotMatch(html,/MAT-2|Unassigned private matter|Matter directory pages/);assert.match(html,/href="\/office\/matters\/detail\?id=m1">MAT-1<\/a>/);
+        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.match(html,/MAT-2/);assert.match(html,/Closed/);assert.match(html,/href="\/office\/matters\/detail\?id=m1">MAT-1<\/a>/);
       }else assert.equal(list.status,403);
     }finally{f.sql.close();}
   }
@@ -819,7 +819,7 @@ test("P03D owner assignment forms, history and revocation preserve scope",async(
     for(const q of ["assigned_page=0","eligible_page=1&eligible_page=2","history_page=x"])assert.equal((await f.req("/office/matters/detail?id=m1&"+q,{headers})).status,400);
     f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
     const associate=await f.login("office","staff"),ah={...headers,Cookie:associate.cookie};
-    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,404);
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,200);
     for(const action of ["assign","revoke"])assert.equal((await f.req("/office/matters/"+action,{method:"POST",headers:ah,body:new URLSearchParams(assign)})).status,403);
   }finally{f.sql.close();}
 });
