@@ -376,3 +376,37 @@ multi-page picker deferred; automated coverage passed. No real data.
   workflow, explicit field-level read boundaries, shared-note UI,
   Owner-only revision history and separate next-hearing scheduling
   in the outcome flow. No remote migration/deployment.
+
+
+## P03D.7 — Enhanced hearing workspace integration
+
+- Exact db5b6f4 passed 78/78 tests, all three workflows, actual D1
+  enhanced hearing acceptance and deployment boundary; zero vulnerabilities.
+- Enhanced forms replace legacy hearing lifecycle HTTP routes. Old
+  Owner POSTs return 409 (refresh the form), other roles denied; old
+  GETs return 405. This prevents bypassing the full revision history.
+- Owner and currently assigned associates can schedule, revise,
+  record as heard, adjourn or cancel unpublished hearings on active
+  matters. Assigned closed matters remain read-only. Archived and
+  unassigned matter reads remain denied. Associates see shared notes,
+  outcome and listing details; old internal notes, cancellation
+  reasons, publication text and complete confidential snapshots are
+  never rendered to associates. Cancellation reason stays Owner-only
+  after submission, preserving legacy confidentiality.
+- Owner correction forms for completed/cancelled unpublished records,
+  with mandatory reason, preserve terminal status and disposition.
+  Confidential before/after history is paginated; legacy date/status
+  history retained. No retroactive reconstruction.
+- Completed hearing detail includes an inline next-hearing schedule
+  form for an active matter, using fresh parent revision and scope.
+  No notes or outcomes copied; explicit date entry, separate transaction
+  and new hearing record. It is not an atomic outcome-and-next-date
+  operation, does not enforce one successor, and does not automatically
+  change matter stage. The user must review date and avoid duplicates.
+- Hearing directory now includes time and adjournment label. Updated
+  authenticated regression tests for enhanced routes, legacy denial,
+  shared notes, next hearing and privacy. Expected 78 tests (existing
+  HTTP tests extended); exact-head CI pending. No remote migrations,
+  deployment, publication changes or real records.
+- Next: validate the integrated candidate and address any defects;
+  then P03D.8 client drafts, approval/context and publication invalidation.
