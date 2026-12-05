@@ -64,7 +64,7 @@ test("P03D rejects ineligible targets and forged or stale authority",async()=>{
 test("P03D failed effective link, audit and history writes roll back",async()=>{
   const f=await fixture();try{
     const assign=await f.form("assign","a1");
-    for(const [table,raise] of [["matter_assignments","RAISE(IGNORE)"],["audit_events","RAISE(ABORT,'synthetic')"],["matter_assignment_history","RAISE(ABORT,'synthetic')"]]){
+    for(const [table,raise] of [["matter_assignments","RAISE(IGNORE)"],["audit_events","RAISE(ABORT,'synthetic')"],["matter_assignment_history","RAISE(ABORT,'synthetic')"],["matter_assignment_history","RAISE(IGNORE)"]]){
       f.sql.exec("CREATE TRIGGER synthetic_failure BEFORE INSERT ON "+table+" BEGIN SELECT "+raise+"; END;");
       await assert.rejects(f.post("assign",assign));assert.deepEqual(f.counts(),[0,0,0]);assert.equal(f.revision(),"initial");
       f.sql.exec("DROP TRIGGER synthetic_failure");
