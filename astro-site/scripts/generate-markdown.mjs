@@ -53,6 +53,8 @@ export async function generateMarkdown(out,urls){
   const article=querySelector(main,'[data-reading-body]');
   const nodes=article?[querySelector(main,'.article-hero-content'),querySelector(main,'.byline'),article,querySelector(main,'.reader-notice')]:[main];
   assert.ok(!article||nodes.every(Boolean),'Incomplete article '+url);
+  const hubNotice=article?querySelector(main,'.reader-hub-link'):null;
+  if(hubNotice)nodes.splice(nodes.length-1,0,hubNotice);
   const body=nodes.filter(Boolean).map(n=>markdown(n,url)).join('\n\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
   assert.ok(body.length>200,'Empty Markdown '+url);
   assert.ok(body.includes('# '),'Missing heading '+url);
