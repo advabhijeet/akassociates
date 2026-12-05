@@ -1,0 +1,169 @@
+name: IPR practice page exact candidate validation
+on:
+  push:
+    branches: [feature/ipr-practice-validation-20261205]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '8bdd0b0dd778fc236049c7ab0b0c6c495d3b77bd'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: npm run test:seo
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - name: Verify new IPR route, navigation, metadata and existing article preservation
+        run: |
+          git fetch --no-tags origin a5cc34f1da7de6c5abb348ebe139b54824f1bf33
+          git worktree add --detach /tmp/ak-baseline a5cc34f1da7de6c5abb348ebe139b54824f1bf33
+          (cd /tmp/ak-baseline/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',old='/tmp/ak-baseline/astro-site/dist-production',now='dist-production';
+          const path='/practice/intellectual-property.html',url=origin+path;
+          const b=JSON.parse(readFileSync(old+'/release-manifest.json','utf8'));
+          const n=JSON.parse(readFileSync(now+'/release-manifest.json','utf8'));
+          assert.equal(b.release,'a5cc34f1da7de6c5abb348ebe139b54824f1bf33');assert.equal(n.release,'8bdd0b0dd778fc236049c7ab0b0c6c495d3b77bd');
+          assert.equal(Object.keys(b.urls).length,102);assert.equal(Object.keys(n.urls).length,103);
+          assert.deepEqual(Object.keys(n.urls).sort(),[...Object.keys(b.urls),url].sort());
+          const html=readFileSync(now+path,'utf8'),doc=parse(html);
+          const attr=(node,key)=>node?.attributes?.[key];
+          assert.equal(attr(querySelector(doc,'link[rel="canonical"]'),'href'),url);
+          assert.equal(attr(querySelector(doc,'meta[property="og:url"]'),'content'),url);
+          assert.equal(attr(querySelector(doc,'meta[name="robots"]'),'content'),'index,follow');
+          assert.match(readFileSync('dist'+path,'utf8'),/name="robots" content="noindex,nofollow"/);
+          assert.equal(querySelectorAll(doc,'h1').length,1);
+          for(const id of ['trademarks','copyright','patents','ownership','disputes','documents','references']){
+            assert.ok(querySelector(doc,'#'+id),'Missing section '+id);
+            assert.ok(querySelector(doc,'a[href="#'+id+'"]'),'Missing TOC link '+id);
+          }
+          for(const phrase of ['Trademark registration','Copyright registration','Section 132','No registered patent-agent status is represented here','General information only. Not legal advice or solicitation'])assert.ok(html.includes(phrase),phrase);
+          const schemas=querySelectorAll(doc,'script[type="application/ld+json"]').map(x=>JSON.parse(x.children[0].value));
+          assert.equal(schemas.find(x=>x['@type']==='WebPage').url,url);
+          assert.equal(schemas.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item,url);
+          for(const f of ['/index.html','/practice.html']){
+            const p=parse(readFileSync(now+f,'utf8'));
+            assert.ok(querySelector(p,'a[href="'+path+'"]'),f+' missing local IPR link');
+          }
+          assert.equal(readFileSync(now+'/feed.xml','utf8'),readFileSync(old+'/feed.xml','utf8'),'RSS changed unexpectedly');
+          const oldSitemap=readFileSync(old+'/sitemap.xml','utf8');
+          assert.equal(readFileSync(now+'/sitemap.xml','utf8').replace('<url><loc>'+url+'</loc></url>\n',''),oldSitemap,'Unexpected existing sitemap change');
+          const changes=Object.keys(b.urls).filter(u=>b.urls[u]!==n.urls[u]);
+          for(const u of Object.keys(b.urls)){
+            const p=new URL(u).pathname;
+            if(p.startsWith('/updates/')){
+              assert.equal(readFileSync(old+'/_ak-markdown'+p+'.md','utf8'),readFileSync(now+'/_ak-markdown'+p+'.md','utf8'),u+' article Markdown changed');
+            }
+            if(p==='/'||p==='/practice.html')continue;
+            const f=p==='/'?'/index.html':p;
+            const a=readFileSync(old+f,'utf8'),z=readFileSync(now+f,'utf8');
+            const main=s=>s.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
+            assert.equal(main(a),main(z),u+' existing main content changed');
+          }
+          const report={release:n.release,newUrl:url,existingChanged:changes,canonicalPages:103,articles:66};
+          writeFileSync('ipr-practice-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+          NODE
+      - name: Inventory retired internal hyperlinks in all generated canonical pages
+        run: |
+          node --input-type=module - <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelectorAll} from 'ultrahtml/selector';
+          import {decodeHTML} from 'entities';
+          const origin='https://chambersofak.in';
+          const m=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          const aliases=new Map(Object.entries({
+            '/services/cheque-bounce-lawyer-bihar.html':'/services/cheque-bounce-lawyer-patna.html',
+            '/services/civil-litigation-lawyer-bihar.html':'/services/civil-litigation-lawyer-patna.html',
+            '/services/msme-recovery-lawyer-delhi.html':'/services/msme-recovery-lawyer-delhi-ncr.html',
+            '/services/property-dispute-lawyer-bihar.html':'/services/property-dispute-lawyer-patna.html',
+            '/index.html':'/'
+          }));
+          const canonical=new Set(Object.keys(m.urls).map(x=>new URL(x).pathname));
+          const retired=[],otherRedirects=[],noncanonicalHost=[];
+          let links=0;
+          for(const source of Object.keys(m.urls)){
+            const p=new URL(source).pathname;
+            const doc=parse(readFileSync('dist-production'+(p==='/'?'/index.html':p),'utf8'));
+            for(const a of querySelectorAll(doc,'a[href]')){
+              const raw=decodeHTML(a.attributes.href||'');
+              if(!raw||raw.startsWith('#'))continue;
+              let u;try{u=new URL(raw,source)}catch{continue}
+              if(!['http:','https:'].includes(u.protocol)||!['chambersofak.in','www.chambersofak.in'].includes(u.hostname))continue;
+              links++;
+              const path=u.pathname,expanded=path.endsWith('.html')?path:path.replace(/\/$/,'')+'.html';
+              const target=aliases.get(path)||aliases.get(expanded);
+              const row={source,href:raw,path};
+              if(target)retired.push({...row,target});
+              else if(!canonical.has(path)&&canonical.has(expanded))otherRedirects.push({...row,target:expanded});
+              if(u.origin!==origin)noncanonicalHost.push(row);
+            }
+          }
+          const report={release:m.release,pages:Object.keys(m.urls).length,links,retired,otherRedirects,noncanonicalHost};
+          writeFileSync('retired-link-inventory.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-linux-manifest-and-inventory
+          path: |
+            astro-site/dist-production/release-manifest.json
+            astro-site/retired-link-inventory.json
+            astro-site/ipr-practice-report.json
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-browser.mjs
+      - run: node scripts/test-publishing.mjs
+  windows:
+    needs: linux
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '8bdd0b0dd778fc236049c7ab0b0c6c495d3b77bd'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Confirm LF policy under Windows CRLF defaults
+        shell: pwsh
+        run: |
+          git -C .. -c core.autocrlf=true checkout-index --force --all
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $eol = git ls-files --eol ../robots.txt ../updates/msme-45-days-payment-rule.html
+          $eol
+          if (@($eol).Count -ne 2 -or @($eol | Where-Object { $_ -notmatch 'w/lf' }).Count -ne 0) { throw 'Expected LF website inputs' }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: npm run test:seo
+      - uses: actions/download-artifact@v4
+        with:
+          name: seo-linux-manifest-and-inventory
+          path: linux-reference
+      - name: Compare all canonical hashes across operating systems
+        shell: pwsh
+        run: |
+          node -e "const a=require('node:assert/strict'); const fs=require('node:fs'); const win=JSON.parse(fs.readFileSync('dist-production/release-manifest.json')); const lin=JSON.parse(fs.readFileSync('../linux-reference/dist-production/release-manifest.json')); a.deepEqual(win,lin); console.log('All '+Object.keys(win.urls).length+' canonical hashes and release match across Linux and Windows');"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
