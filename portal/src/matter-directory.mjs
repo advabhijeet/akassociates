@@ -1,6 +1,10 @@
-// P03C: owner directory and create/edit forms. Associates keep the existing assigned
-// active-matter directory; no new associate detail permissions.
+import {formatAuditIST} from "./display-time.mjs";
+// Owner matter management and independently scoped read-only associate details.
+import {associateMatterToken,ASSOCIATE_FIELDS} from "./associate-matter-mutations.mjs";
+import {associateMatterScope} from "./associate-scope.mjs";
 import {matterFormToken,MATTER_FIELDS,MATTER_CLIENT_LIMIT} from "./matter-mutations.mjs";
+import {matterHearingLinks} from "./hearing-directory.mjs";
+import {ownerAssignmentSection} from "./assignment-directory.mjs";
 import {searchNav,searchParams,validTerm,validPage,validId} from "./private-read.mjs";
 const BASE="/office/matters",DETAIL=BASE+"/detail",NEW=BASE+"/new",LIMIT=25,CLIENT_PICKER_LIMIT=200;
 export const OWNER_MATTER_DETAIL=DETAIL,OWNER_MATTER_NEW=NEW;
@@ -43,7 +47,7 @@ function nav(page,pages,shown,link,label){
 function table(headings,records){
   return '<div class="table-wrap"><table><thead><tr>'+headings.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+records.map(cells=>'<tr>'+cells.map(cell=>'<td>'+cell+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
 }
-const metadata=[["Matter code","matter_code"],["Matter title","title"],["Case number","case_number"],["CNR number","cnr_number"],["Court / forum","forum"],["Jurisdiction","jurisdiction"],["Category","category"],["Current stage","stage"],["Status","status"],["Created (UTC)","created_at"]];
+const metadata=[["Matter code","matter_code"],["Matter title","title"],["Case number","case_number"],["CNR number","cnr_number"],["Court / forum","forum"],["Jurisdiction","jurisdiction"],["Category","category"],["Current stage","stage"],["Status","status"],["Created (IST)","created_at"]];
 const hidden=(name,value)=>'<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
 const formLabels={title:"Matter title",case_number:"Case number",cnr_number:"CNR number",forum:"Court / forum",jurisdiction:"Jurisdiction",category:"Case category",stage:"Current stage"};
 async function matterForm(raw,action,record=null,clients=[],confirmed=false){
@@ -120,18 +124,20 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
   }
   if(url.pathname===DETAIL){
     const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
-    if(!allowedParams(url,["id","client_page"])||!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id)||requested===null)return invalid();
+    const editPage=pageValue(url,"edit_page");
+    const assignmentPages={assigned:pageValue(url,"assigned_page"),eligible:pageValue(url,"eligible_page"),history:pageValue(url,"history_page")};
+    if(!allowedParams(url,["id","client_page","assigned_page","eligible_page","history_page","edit_page"])||!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id)||requested===null||editPage===null||Object.values(assignmentPages).includes(null))return invalid();
     const m=await stmt(db,"SELECT id,matter_code,title,case_number,cnr_number,forum,jurisdiction,category,stage,status,created_at,revision FROM matters WHERE id=?",[id]).first();
     if(!m)return missing();
     const base=" FROM matter_clients mc JOIN clients c ON c.id=mc.client_id WHERE mc.matter_id=?";
     const total=await count(db,"SELECT COUNT(*) AS n"+base,[id]);
     const {page,pages,offset}=pagination(total,requested);
     const clients=await rows(db,"SELECT c.id,c.client_code,c.display_name,c.client_type,c.status"+base+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[id,LIMIT,offset]);
-    const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:m[key])+'</dd>').join("");
+    const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:key==="created_at"?formatAuditIST(m[key]):m[key])+'</dd>').join("");
     const linked=clients.length?table(["Client code","Client name","Type","Status"],clients.map(c=>['<a href="'+escape(href("/office/clients/detail",{id:c.id}))+'">'+escape(c.client_code)+'</a>',escape(c.display_name),escape(c.client_type),escape(statuses[c.status])])):'<p class="empty">No linked clients recorded.</p>';
     const editable=m.status==="active";
     const edit=editable?'<section class="panel"><h2>Edit matter</h2><p class="module-note">Editing preserves the matter code and existing client associations.</p>'+await matterForm(raw,"edit",m)+'</section>':"";
-    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+edit+await addClientsForm(db,raw,m,total)+await lifecycleForms(raw,m)};
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,m.id,m.status)+edit+await addClientsForm(db,raw,m,total)+await ownerAssignmentSection(db,p,raw,m,url,assignmentPages)+await delegatedEditHistory(db,id,url,editPage)+await lifecycleForms(raw,m)};
   }
   const query=privateQuery?searchParams(privateQuery,Object.keys(statuses)):{q:"",status:url.searchParams.get("status")??"active",page:url.searchParams.get("page")??"1"};
   if(url.pathname!==BASE||!allowedParams(url,["status","page"])||!query||!Object.hasOwn(statuses,query.status)||!/^[1-9][0-9]{0,6}$/.test(query.page))return invalid();
@@ -150,4 +156,41 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
   const filter='<form class="client-filter" action="'+BASE+'/search" method="post"><label>Search title, code, case, CNR or forum<input type="search" name="q" maxlength="100" value="'+escape(q)+'"></label><label>Status<select name="status">'+select+'</select></label><button type="submit">Filter</button><a href="'+BASE+'">Clear</a></form>';
   const listing=records.length?table(["Matter code","Title","Case number","Forum","Stage","Status","Clients"],records.map(m=>['<a href="'+escape(matterDetailHref(m.id))+'">'+escape(m.matter_code)+'</a>',escape(m.title),escape(m.case_number),escape(m.forum),escape(m.stage),escape(statuses[m.status]),escape(m.client_count)])):'<p class="empty">No matters match this search and status.</p>';
   return {status:200,filterForm:true,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter directory</h2><span class="muted">'+recordLabel(total)+'</span><a class="primary-action" href="'+NEW+'">Register matter</a></div>'+filter+listing+(privateQuery?searchNav(BASE+"/search",q,status,page,pages,records.length,"Matter directory pages"):nav(page,pages,records.length,n=>listHref(status,n),"Matter directory pages"))+'<p class="module-note">Owner view · synthetic data only. Search terms are submitted in the request body.</p></section>'};
+}
+
+// P03D.2: never reuse the owner renderer or expose owner form tokens.
+// Missing, inactive and unassigned matters are indistinguishable to associates.
+export async function associateMatterView(db,p,url,raw){
+  if(p?.role!=="associate"||p.status!=="active"||!p.userId)throw Error("Associate required");
+  const id=url.searchParams.get("id"),requested=pageValue(url,"client_page");
+  if(url.pathname!==DETAIL||!allowedParams(url,["id","client_page"])||!validId(id)||requested===null)return invalid();
+  const scope="m.id=? AND "+associateMatterScope;
+  const args=[id,p.userId];
+  const m=await stmt(db,"SELECT m.id,m.revision,m.matter_code,m.title,m.case_number,m.cnr_number,m.forum,m.jurisdiction,m.category,m.stage,m.status,m.created_at FROM matters m WHERE "+scope,args).first();
+  if(!m)return missing();
+  const base=" FROM matter_clients mc JOIN clients c ON c.id=mc.client_id JOIN matters m ON m.id=mc.matter_id WHERE c.status='active' AND "+scope;
+  const total=await count(db,"SELECT COUNT(*) AS n"+base,args);
+  const {page,pages,offset}=pagination(total,requested);
+  const clients=await rows(db,"SELECT c.client_code,c.display_name,c.client_type"+base+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[...args,LIMIT,offset]);
+  // Recheck effective scope before returning separately loaded records.
+  if(!await stmt(db,"SELECT 1 AS ok FROM matters m WHERE "+scope,args).first())return missing();
+  const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:key==="created_at"?formatAuditIST(m[key]):m[key])+'</dd>').join("");
+  const linked=clients.length?table(["Client code","Client name","Type"],clients.map(c=>[escape(c.client_code),escape(c.display_name),escape(c.client_type)])):'<p class="empty">No active linked clients in your scope.</p>';
+  const editable=m.status==="active";
+  return {status:200,postForms:editable,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">Assigned matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Assigned matter. Case and CNR values are recorded metadata, not court-verified. Closed matters are read-only.</p></section><section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+recordLabel(total)+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,id,m.status)+(editable?await delegatedEditForm(raw,m):"")};
+}
+
+async function delegatedEditForm(raw,m){
+  const fields=hidden("csrf",await associateMatterToken(raw,"associate-edit",m.id,m.revision))+hidden("id",m.id)+hidden("revision",m.revision);
+  const inputs=Object.entries(ASSOCIATE_FIELDS).map(([name,max])=>'<label>'+formLabels[name]+'<input type="text" name="'+name+'" maxlength="'+max+'" value="'+escape(m[name]??"")+'"'+(name==="cnr_number"?' pattern="[A-Za-z0-9]{16}"':'')+'></label>').join("");
+  return '<section class="panel"><h2>Update case details</h2><p class="module-note">Only these five fields may be edited. Changes are recorded for Owner review. Matter title, category, client links and lifecycle are protected.</p><form class="client-edit" method="post" action="/office/matters/associate-edit">'+fields+inputs+'<button class="primary-action" type="submit">Save case details</button></form></section>';
+}
+async function delegatedEditHistory(db,id,url,requested){
+  const base=" FROM associate_matter_edit_history h JOIN audit_events a ON a.id=h.audit_id WHERE h.matter_id=?";
+  const total=await count(db,"SELECT COUNT(*) AS n"+base,[id]);
+  const {page,pages,offset}=pagination(total,requested);
+  const cols=Object.keys(ASSOCIATE_FIELDS).flatMap(k=>["h.previous_"+k,"h.resulting_"+k]);
+  const history=await rows(db,"SELECT "+cols.join(",")+",h.actor_name,h.actor_email,a.created_at"+base+" ORDER BY a.created_at DESC,h.audit_id DESC LIMIT ? OFFSET ?",[id,LIMIT,offset]);
+  const link=n=>{const q=new URLSearchParams(url.searchParams);q.set("edit_page",String(n));return DETAIL+"?"+q.toString();};
+  return '<section class="panel"><h2>Associate case edit history</h2>'+(history.length?history.map(h=>'<article><h3>'+escape(h.actor_name??h.actor_email)+' · '+escape(formatAuditIST(h.created_at))+' IST</h3><p>'+escape(h.actor_email)+'</p>'+table(["Field","Previous","Resulting"],Object.keys(ASSOCIATE_FIELDS).map(k=>[formLabels[k],escape(h["previous_"+k]),escape(h["resulting_"+k])]))+'</article>').join(""):'<p class="empty">No delegated case edits recorded.</p>')+nav(page,pages,history.length,link,"Associate edit history pages")+'</section>';
 }

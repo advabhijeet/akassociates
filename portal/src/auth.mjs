@@ -4,6 +4,19 @@ import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs"
 import {mutateClient} from "./client-mutations.mjs";
 import {detailHref} from "./client-directory.mjs";
 import {mutateMatter} from "./matter-mutations.mjs";
+import {mutateOnboarding} from "./onboarding-mutations.mjs";
+import {onboardingDetailHref} from "./onboarding-directory.mjs";
+import {mutateAssociateMatter} from "./associate-matter-mutations.mjs";
+import {mutateStaff} from "./staff-mutations.mjs";
+import {staffDetailHref} from "./staff-directory.mjs";
+import {mutateDraft} from "./client-draft-mutations.mjs";
+import {approveDraft} from "./draft-approval.mjs";
+import {mutatePublication} from "./publication-mutations.mjs";
+import {CLIENT_HEARINGS,CLIENT_HEARING_DETAIL,clientHearingData} from "./client-hearings.mjs";
+import {isClientHearingPage,clientHearingPage} from "./client-workspace.mjs";
+import {mutateHearingWorkflow} from "./hearing-workflow.mjs";
+import {hearingDetailHref} from "./hearing-directory.mjs";
+import {mutateAssignment} from "./assignment-mutations.mjs";
 import {privateFields} from "./private-read.mjs";
 import {matterDetailHref} from "./matter-directory.mjs";
 import {normalizeEmail, verifyAuth0IdToken, verifyCloudflareToken} from "./identity.mjs";
@@ -124,7 +137,7 @@ function clientFormError(headers,status,resource="client"){
   h.set("Referrer-Policy","no-referrer");
   h.set("Content-Security-Policy","default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const message=status===409?"The record could not be changed. It may have changed since you opened it, already been submitted, or have active dependencies. Reopen the record before trying again.":"The submitted form was invalid. Reopen the form and check its fields.";
-  const matter=resource==="matter",title=matter?"Matter update not completed":"Client update not completed",back=matter?"/office/matters":"/office/clients",label=matter?"Return to Cases &amp; matters":"Return to Clients";
+  const matter=resource==="matter",hearing=resource==="hearing",staff=resource==="staff",title=staff?"Staff update not completed":hearing?"Hearing update not completed":matter?"Matter update not completed":"Client update not completed",back=staff?"/office/staff":hearing?"/office/hearings":matter?"/office/matters":"/office/clients",label=staff?"Return to Staff":hearing?"Return to Hearings":matter?"Return to Cases &amp; matters":"Return to Clients";
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title></head><body><main><h1>'+title+'</h1><p>'+message+'</p><p><a href="'+back+'">'+label+'</a></p></main></body></html>',{status,headers:h});
 }
 
@@ -202,7 +215,7 @@ export function createAuthHandler(deps = {}) {
         try { identity=await getIdentity(token,cfg,attempt.nonce); }
         catch { return callbackDenied("callback_id_token_rejected"); }
         callbackStage = "callback_user_lookup";
-        const row=await stmt(db,"SELECT id AS userId,email,role,status FROM users WHERE issuer=? AND subject=?",identity.issuer,identity.subject).first();
+        const row=await stmt(db,"SELECT id AS userId,email,role,status,staff_revision FROM users WHERE issuer=? AND subject=?",identity.issuer,identity.subject).first();
         if (!row || row.status!=="active" || normalizeEmail(row.email)!==identity.email) return callbackDenied("callback_user_rejected");
         if (attempt.area==="office" ? !canAccessOffice(row) : row.role!=="client" || !await member(db,row.userId)) return callbackDenied("callback_role_rejected");
         callbackStage = "callback_session_write";
@@ -211,9 +224,14 @@ export function createAuthHandler(deps = {}) {
         const raw=random(), old=readCookie(request,SESSION);
         const writes=[expiredSessions(db,now())];
         if (old) writes.push(stmt(db,"DELETE FROM portal_sessions WHERE token_hash=?",await hash(old)));
-        writes.push(stmt(db,"INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)",
-          await hash(raw),row.userId,identity.email,row.role,now()+SESSION_TTL));
-        await db.batch(writes);
+        // Recheck identity and account revision in the same transaction as
+        // session issuance. An in-flight callback must not resurrect a
+        // session across suspension/reactivation or role reassignment.
+        const membership=attempt.area==="client"?" AND EXISTS (SELECT 1 FROM client_memberships cm JOIN clients c ON c.id=cm.client_id WHERE cm.user_id=users.id AND cm.status='active' AND c.status='active')":"";
+        writes.push(stmt(db,"INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) SELECT ?,id,?,?,? FROM users WHERE id=? AND issuer=? AND subject=? AND lower(trim(email))=? AND role=? AND status='active' AND staff_revision=?"+membership,
+          await hash(raw),identity.email,row.role,now()+SESSION_TTL,row.userId,identity.issuer,identity.subject,identity.email,row.role,row.staff_revision));
+        const issued=await db.batch(writes);
+        if(issued?.at(-1)?.meta?.changes!==1)return callbackDenied("callback_user_changed");
         diagnostic("callback_session_created");
         return redirect(cfg.origin+"/"+attempt.area,[cookie(SESSION,raw,SESSION_TTL),cookie(ATTEMPT,"",0)],headers);
       }
@@ -236,9 +254,17 @@ export function createAuthHandler(deps = {}) {
         if (!cfg.staffEnabled) return unavailable();
         const action=path.match(/^\/office\/clients\/(create|edit|archive|restore)$/)?.[1];
         const matterAction=path.match(/^\/office\/matters\/(create|edit|add-clients|close|reopen|archive|restore)$/)?.[1];
-        const privateRead=path.match(/^\/office\/(clients|matters)\/search$/)?.[1];
+        const associateEdit=path==="/office/matters/associate-edit";
+        const assignmentAction=path.match(/^\/office\/matters\/(assign|revoke)$/)?.[1];
+        const workflowAction=path.match(/^\/office\/hearings\/workflow\/(schedule|revise|record-outcome|adjourn|cancel|correct)$/)?.[1];
+        const hearingAction=path.match(/^\/office\/hearings\/(create|edit|complete|cancel)$/)?.[1];
+        const draftAction=path.match(/^\/office\/hearings\/(save-draft|approve-draft)$/)?.[1];
+        const publicationAction=path.match(/^\/office\/hearings\/(publish|withdraw)$/)?.[1];
+        const staffAction=path.match(/^\/office\/staff\/(edit-profile|suspend|activate|change-role)$/)?.[1];
+        const onboardingAction=path.match(/^\/office\/staff\/onboarding\/(request|cancel|link)$/)?.[1];
+        const privateRead=path.match(/^\/office\/(clients|matters|staff)\/search$/)?.[1];
         const picker=path==="/office/matters/pick-clients";
-        const allowed=action||matterAction||privateRead||picker?"POST":"GET";
+        const allowed=action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -248,10 +274,10 @@ export function createAuthHandler(deps = {}) {
         if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
         if(privateRead||picker){
-          if(p.role!=="owner")return denied();
+          if(p.role!=="owner"&&!(p.role==="associate"&&!picker&&["clients","matters"].includes(privateRead)))return denied();
           const parsed=await privateFields(request,cfg.origin);
           if(parsed.status===403)return denied();
-          if(parsed.status!==200)return clientFormError(headers,400,privateRead==="matters"||picker?"matter":"client");
+          if(parsed.status!==200)return clientFormError(headers,400,privateRead==="staff"?"staff":privateRead==="matters"||picker?"matter":"client");
           const base=picker?"/office/matters/new":"/office/"+privateRead;
           return await officePage(db,p,base,headers,new URL(base,cfg.origin),readCookie(request,SESSION),parsed.fields);
         }
@@ -260,6 +286,68 @@ export function createAuthHandler(deps = {}) {
           const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
           if(result.status===303)return redirect(cfg.origin+detailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status);
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (onboardingAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateOnboarding(db,p,access,readCookie(request,SESSION),request,cfg,onboardingAction);
+          if(result.status===303)return redirect(cfg.origin+onboardingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"staff");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (staffAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateStaff(db,p,access,readCookie(request,SESSION),request,cfg.origin,staffAction);
+          if(result.status===303)return redirect(cfg.origin+staffDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"staff");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (draftAction) {
+          if(!["owner","associate"].includes(p.role)||draftAction==="approve-draft"&&p.role!=="owner")return denied();
+          const result=await (draftAction==="approve-draft"?approveDraft:mutateDraft)(db,p,access,readCookie(request,SESSION),request,cfg.origin);
+          if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (publicationAction) {
+          if(p.role!=="owner")return denied();
+          if(publicationAction==="publish")return clientFormError(headers,409,"hearing");
+          const result=await mutatePublication(db,p,access,readCookie(request,SESSION),request,cfg.origin,publicationAction);
+          if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        // Retire the old lifecycle routes: an old open form must not bypass full revision history.
+        if (hearingAction) {
+          if(p.role!=="owner")return denied();
+          return clientFormError(headers,409,"hearing");
+        }
+        if (workflowAction) {
+          if(!["owner","associate"].includes(p.role))return denied();
+          const result=await mutateHearingWorkflow(db,p,access,readCookie(request,SESSION),request,cfg.origin,workflowAction);
+          if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (assignmentAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutateAssignment(db,p,access,readCookie(request,SESSION),request,cfg.origin,assignmentAction);
+          if(result.status===303)return redirect(cfg.origin+matterDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"matter");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (associateEdit) {
+          if(p.role!=="associate")return denied();
+          const result=await mutateAssociateMatter(db,p,access,readCookie(request,SESSION),request,cfg.origin);
+          if(result.status===303)return redirect(cfg.origin+matterDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"matter");
           if(result.status===403)return denied();
           return unavailable();
         }
@@ -274,16 +362,18 @@ export function createAuthHandler(deps = {}) {
         if (path==="/api/office/session") return json({status:"authenticated",area:"office",role:p.role},200);
         if (isOfficePage(path)) {
           if (!canViewOfficePage(p,path)) return denied();
-          return await officePage(db,p,path,headers,url,readCookie(request,SESSION));
+          return await officePage(db,p,path,headers,url,readCookie(request,SESSION),null,cfg);
         }
         return unavailable();
       }
       if (clientPath(path)) {
         if (request.method !== "GET") return method("GET");
         const p=await currentSession(request,db);
-        if (!p) return path==="/client" ? redirect(cfg.origin+"/login?area=client",[],headers) : unauthorized();
+        if (!p) return isClientHearingPage(path) ? redirect(cfg.origin+"/login?area=client",[],headers) : unauthorized();
         if (p.role!=="client" || !await member(db,p.userId)) return denied();
-        if (path==="/client" || path==="/api/client/session") return json({status:"authenticated",area:"client",role:"client"},200);
+        if (path==="/api/client/session") return json({status:"authenticated",area:"client",role:"client"},200);
+        if (isClientHearingPage(path)) return await clientHearingPage(db,p,url,headers);
+        if (path===CLIENT_HEARINGS||path===CLIENT_HEARING_DETAIL){const result=await clientHearingData(db,p,url);return json(result.body,result.status); }
         return unavailable();
       }
       return null;

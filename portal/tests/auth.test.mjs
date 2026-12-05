@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql","0012_hearing_workflow.sql","0013_client_publication_drafts.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -423,7 +423,7 @@ test("P03B owner detail cannot be reached by other roles or mismatched identitie
       const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
       for(const id of ["c1","c2","hidden"])assert.equal((await f.req("/office/clients/detail?id="+id,opts)).status,403);
       const list=await f.req("/office/clients?status=all&q=Hidden",opts);
-      if(role==="associate"){assert.equal(list.status,200);assert.doesNotMatch(await list.text(),/Hidden archive|Other client|Client directory pages/);}
+      if(role==="associate"){assert.equal(list.status,400);assert.doesNotMatch(await list.text(),/Hidden archive|Other client/);}
       else assert.equal(list.status,403);
     }finally{f.sql.close();}
   }
@@ -575,7 +575,7 @@ test("P03C linked-client pagination preserves historical associations",async()=>
     assert.doesNotMatch(second,/Other client|PRIVATE INTERNAL NOTE/);
   }finally{f.sql.close();}
 });
-test("P03C matter details deny non-owner roles, missing sessions and wrong Access mapping",async()=>{
+test("Matter details deny unrelated matters, accounts, clients, missing sessions and wrong Access mapping",async()=>{
   for(const role of ["associate","accounts","client"]){
     const f=fixture();try{
       workspaceRecords(f);
@@ -583,10 +583,10 @@ test("P03C matter details deny non-owner roles, missing sessions and wrong Acces
       if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
       const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
       const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,403);
+      for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,role==="associate"?(id==="unknown"?404:200):403);
       const list=await f.req("/office/matters?status=all&page=1",opts);
       if(role==="associate"){
-        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.doesNotMatch(html,/MAT-2|Unassigned private matter|Matter directory pages|\/office\/matters\/detail/);
+        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.match(html,/MAT-2/);assert.match(html,/Closed/);assert.match(html,/href="\/office\/matters\/detail\?id=m1">MAT-1<\/a>/);
       }else assert.equal(list.status,403);
     }finally{f.sql.close();}
   }
@@ -773,8 +773,573 @@ test("Paginated picker preserves selection across POST searches and creates only
     f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
     const associate=await f.login("office","staff"),associateHeaders={...headers,Cookie:associate.cookie};
     for(const route of ["/office/clients/search","/office/matters/search","/office/matters/pick-clients"]){
-      assert.equal((await f.req(route,{method:"POST",headers:associateHeaders,body:"q=secret&status=all"})).status,403);
+      assert.equal((await f.req(route,{method:"POST",headers:associateHeaders,body:"q=secret&status=all"})).status,route.endsWith("pick-clients")?403:200);
     }
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
+  }finally{f.sql.close();}
+});
+
+test("P03D owner assignment forms, history and revocation preserve scope",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const user=f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)");
+    const identity=f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)");
+    for(const [id,role,status,mapped,email] of [["eligible","associate","active",true,"eligible@example.test"],["suspended-a","associate","suspended",true,"suspended-a@example.test"],["unmapped","associate","active",false,"unmapped@example.test"],["accounts-a","accounts","active",true,"accounts-a@example.test"]]){
+      user.run(id,issuer,id,email,role,status);if(mapped)identity.run(id,accessIssuer,id+"-access");
+    }
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=async()=>{const r=await f.req("/office/matters/detail?id=m1",{headers});assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.match(r.headers.get("content-security-policy"),/form-action 'self'/);return r.text();};
+    const post=(action,fields,extra={})=>f.req("/office/matters/"+action,{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const form=(html,action,target)=>{
+      const forms=html.split('<form class="client-edit" method="post" action="/office/matters/'+action+'">').slice(1);
+      for(const candidate of forms){
+        const fields=Object.fromEntries([...candidate.split("</form>")[0].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+        if(fields.user_id===target)return fields;
+      }throw Error("Missing assignment form");
+    };
+    const initial=await get();assert.match(initial,/Assigned staff/);assert.match(initial,/eligible@example.test/);assert.doesNotMatch(initial,/suspended-a@example.test|unmapped@example.test|accounts-a@example.test/);
+    assert.match(initial,/No recorded assignment changes/);
+    const assign=form(initial,"assign","eligible"),oldClose=matterFields(initial,"close");
+    assert.equal((await post("assign",{...assign,user_id:"unmapped"})).status,403);
+    assert.equal((await post("assign",assign,{Origin:"null"})).status,403);
+    assert.equal((await post("assign",assign,{"Cf-Access-Jwt-Assertion":"wrong-sub"})).status,403);
+    assert.equal((await post("assign",assign)).status,303);
+    assert.equal((await post("assign",assign)).status,409);
+    assert.equal((await post("close",oldClose)).status,409);
+    const linked=await get();assert.match(linked,/Assignment history/);assert.match(linked,/>Assigned</);assert.match(linked,/No eligible unassigned associates/);
+    assert.equal((await post("close",matterFields(linked,"close"))).status,303);
+    const closed=await get();assert.doesNotMatch(closed,/action="\/office\/matters\/assign"/);assert.match(closed,/New assignments require an active matter/);
+    assert.equal((await post("revoke",form(closed,"revoke","eligible"))).status,303);
+    assert.match(await get(),/>Revoked</);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE user_id='eligible'").get().n,0);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE user_id='staff'").get().n,1);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignment_history").get().n,2);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.assign","matter.close","matter.revoke"]);
+    for(const action of ["assign","revoke"])assert.equal((await f.req("/office/matters/"+action,{headers})).status,405);
+    for(const q of ["assigned_page=0","eligible_page=1&eligible_page=2","history_page=x"])assert.equal((await f.req("/office/matters/detail?id=m1&"+q,{headers})).status,400);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const associate=await f.login("office","staff"),ah={...headers,Cookie:associate.cookie};
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,200);
+    for(const action of ["assign","revoke"])assert.equal((await f.req("/office/matters/"+action,{method:"POST",headers:ah,body:new URLSearchParams(assign)})).status,403);
+  }finally{f.sql.close();}
+});
+
+test("P03D associate detail is independently scoped, escaped and immediately revoked on subsequent requests",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE matters SET cnr_number='BRPT010000012026',stage='Evidence',jurisdiction='Bihar',category='Commercial' WHERE id='m1'; INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('archived-linked','OLD-LINK','Archived secret','individual','archived'); INSERT INTO matter_clients VALUES('m1','archived-linked')");
+    const insert=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')");
+    const link=f.sql.prepare("INSERT INTO matter_clients VALUES('m1',?)");
+    for(let i=0;i<26;i++){const id="linked-"+i;insert.run(id,"LINK-"+i,"Linked "+String(i).padStart(2,"0"));link.run(id);}
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
+    const path="/office/matters/detail?id=m1";
+    const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"same-origin");assert.match(res.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);
+    assert.doesNotMatch(html,/<script|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);matterFields(html,"associate-edit");
+    const page2=await f.req(path+"&client_page=2",opts);assert.equal(page2.status,200);assert.match(await page2.text(),/Page 2 of 2/);
+    const hidden=await f.req("/office/matters/detail?id=m2",opts),unknown=await f.req("/office/matters/detail?id=unknown",opts);assert.equal(hidden.status,404);assert.equal(unknown.status,404);assert.equal(await hidden.text(),await unknown.text());
+    for(const q of ["&assigned_page=1","&client_page=0","&id=m2","&q=secret"])assert.equal((await f.req(path+q,opts)).status,400);
+    assert.equal((await f.req(path,{...opts,method:"POST"})).status,405);
+    for(const token of ["wrong-sub","wrong-email",""])assert.equal((await f.req(path,{headers:{...headers,"Cf-Access-Jwt-Assertion":token}})).status,403);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await f.req(path,opts)).status,200);
+    f.sql.exec("UPDATE matters SET status='archived' WHERE id='m1'");
+    assert.equal((await f.req(path,opts)).status,404);
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m1'; DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
+    assert.equal((await f.req(path,opts)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/matters",opts)).text(),/MAT-1/);
+    f.sql.exec("INSERT INTO matter_assignments VALUES('m1','staff')");
+    assert.equal((await f.req(path,opts)).status,200);
+    f.sql.exec("DELETE FROM staff_access_identities WHERE user_id='staff'");
+    assert.equal((await f.req(path,opts)).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+
+test("P03D owner assignment and revocation change access for the same authenticated associate session",async()=>{
+  const f=fixture({verifyAccess:async token=>{
+    if(token==="owner-token")return {issuer:accessIssuer,subject:"access-staff",email:"staff@example.test"};
+    if(token==="associate-token")return {issuer:accessIssuer,subject:"access-a1",email:"a1@example.test"};
+    throw Error("deny");
+  }});
+  try{
+    workspaceRecords(f);
+    f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run("a1",issuer,"a1","a1@example.test","associate","active");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("a1",accessIssuer,"access-a1");
+    const owner=await f.login("office","staff"),associate=await f.login("office","a1");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"owner-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const ao={headers:{Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token"}};
+    const detail="/office/matters/detail?id=m2";
+    const ownerForm=async action=>{
+      const res=await f.req(detail,{headers:oh});assert.equal(res.status,200);
+      const html=await res.text(),forms=html.split('<form class="client-edit" method="post" action="/office/matters/'+action+'">').slice(1);
+      for(const candidate of forms){
+        const fields=Object.fromEntries([...candidate.split("</form>")[0].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+        if(fields.user_id==="a1")return fields;
+      }
+      throw Error("Expected target-specific assignment form");
+    };
+    const mutate=async action=>f.req("/office/matters/"+action,{method:"POST",headers:oh,body:new URLSearchParams(await ownerForm(action))});
+    assert.equal((await f.req(detail,ao)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
+    assert.equal((await mutate("assign")).status,303);
+    const granted=await f.req(detail,ao);assert.equal(granted.status,200);
+    const html=await granted.text();assert.match(html,/Unassigned private matter/);assert.match(html,/Other client/);assert.doesNotMatch(html,/Assignment history|OTHER PRIVATE NOTE/);matterFields(html,"associate-edit");
+    assert.match(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
+    assert.match(await (await f.req("/office/hearings",ao)).text(),/Unassigned hearing/);
+    assert.equal((await mutate("revoke")).status,303);
+    assert.equal((await f.req(detail,ao)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
+    assert.doesNotMatch(await (await f.req("/office/clients",ao)).text(),/Other client/);
+    assert.doesNotMatch(await (await f.req("/office/hearings",ao)).text(),/Unassigned hearing/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignment_history").get().n,2);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.assign","matter.revoke"]);
+  }finally{f.sql.close();}
+});
+
+const workflowDefaults={hearing_time:"",courtroom:"",bench:"",listing_type:"",shared_notes:""};
+function hearingFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/hearings/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected hearing form "+action);
+  return Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+}
+test("P03D owner hearing forms and filters preserve private notes and exclude terminal hearings from dashboard",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=path=>f.req(path,{headers});
+    const post=(action,fields,extra={})=>f.req("/office/hearings/"+action,{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const matter=await get("/office/matters/detail?id=m1");assert.match(await matter.text(),/href="\/office\/hearings\/new\?matter_id=m1"/);
+    const form=await get("/office/hearings/new?matter_id=m1");assert.equal(form.status,200);assert.match(form.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(form.headers.get("referrer-policy"),"same-origin");
+    const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);
+    const create={...hearingFields(await form.text(),"workflow/schedule"),...workflowDefaults,hearing_date:today,purpose:"Synthetic current hearing",internal_notes:"Private <script>\nSecond line"};
+    assert.equal((await post("workflow/schedule",create,{Origin:"null"})).status,403);
+    const created=await post("workflow/schedule",create);assert.equal(created.status,303);
+    const location=new URL(created.headers.get("location"));assert.equal(location.pathname,"/office/hearings/detail");
+    const id=location.searchParams.get("id"),path=location.pathname+location.search;
+    assert.equal((await post("workflow/schedule",create)).status,409);
+    const detail=await get(path);assert.equal(detail.status,200);const detailHtml=await detail.text();assert.match(detailHtml,/Private &lt;script&gt;/);assert.doesNotMatch(detailHtml,/<script>/);
+    assert.match(await (await get("/office")).text(),/Synthetic current hearing/);
+    assert.match(await (await get("/office/hearings")).text(),/Synthetic current hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings?status=all")).text(),/Private &lt;script&gt;|PRIVATE INTERNAL NOTE/);
+    const edit={...hearingFields(detailHtml,"workflow/revise"),...workflowDefaults,hearing_date:today,purpose:"Synthetic revised hearing",internal_notes:"Private revised notes"};
+    assert.equal((await post("workflow/revise",edit)).status,303);
+    const updated=await (await get(path)).text();assert.match(updated,/Synthetic revised hearing/);
+    assert.equal((await post("workflow/record-outcome",{...hearingFields(updated,"workflow/record-outcome"),internal_notes:"Private final outcome",shared_notes:"Shared outcome notes",outcome:"Synthetic heard"})).status,303);
+    const complete=await get(path);const final=await complete.text();assert.match(final,/Private final outcome/);assert.match(final,/Completed/);assert.match(final,/hearing.complete/);assert.doesNotMatch(final,/action="\/office\/hearings\/workflow\/(revise|record-outcome|adjourn|cancel)"/);assert.match(final,/Confidential revision history/);assert.match(final,/Schedule next hearing/);assert.match(complete.headers.get("content-security-policy"),/form-action 'self'/);assert.match(final,/action="\/office\/hearings\/save-draft"/);
+    assert.doesNotMatch(await (await get("/office")).text(),/Synthetic revised hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings")).text(),/Synthetic revised hearing/);
+    assert.match(await (await get("/office/hearings?status=completed")).text(),/Synthetic revised hearing/);
+    const futureForm=await (await get("/office/hearings/new?matter_id=m1")).text();
+    const future=await post("workflow/schedule",{...hearingFields(futureForm,"workflow/schedule"),...workflowDefaults,hearing_date:"2099-12-31",purpose:"Synthetic future hearing",internal_notes:"Private preparation"});
+    assert.equal(future.status,303);const futureUrl=new URL(future.headers.get("location"));const fp=futureUrl.pathname+futureUrl.search;
+    const futureHtml=await (await get(fp)).text();assert.doesNotMatch(futureHtml,/action="\/office\/hearings\/workflow\/(record-outcome|adjourn)"/);
+    assert.equal((await post("workflow/cancel",{...hearingFields(futureHtml,"workflow/cancel"),cancellation_reason:"Synthetic cancellation"})).status,303);
+    assert.match(await (await get("/office/hearings?status=cancelled")).text(),/Synthetic future hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings?status=upcoming")).text(),/Synthetic future hearing/);
+    assert.match(await (await get("/office/hearings?matter_id=m1&status=all")).text(),/Synthetic future hearing/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_history").get().n,5);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,5);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings WHERE published_at IS NOT NULL").get().n,0);
+    for(const action of ["create","edit","complete","cancel"]){assert.equal((await get("/office/hearings/"+action)).status,405);assert.equal((await post(action,create)).status,409);}
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_revision_history").get().n,5);
+    for(const query of ["status=toString","page=0","status=all&status=week","q=secret"])assert.equal((await get("/office/hearings?"+query)).status,400);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await get("/office/hearings/new?matter_id=m1")).status,404);
+    assert.equal((await get(path)).status,200);
+  }finally{f.sql.close();}
+});
+test("P03D.7 associate hearing forms are scoped and never expose confidential notes",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE hearings SET client_summary='Synthetic private draft', cancellation_reason='Private reason' WHERE id='h1'");
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
+    const list=await f.req("/office/hearings?status=all",opts);assert.equal(list.status,200);assert.match(list.headers.get("content-security-policy"),/form-action 'none'/);const html=await list.text();assert.match(html,/Assigned hearing/);assert.doesNotMatch(html,/Unassigned hearing|OTHER PRIVATE NOTE|PRIVATE INTERNAL NOTE|Schedule hearing/);
+    const detail=await f.req("/office/hearings/detail?id=h1",opts);assert.equal(detail.status,200);assert.equal(detail.headers.get("referrer-policy"),"same-origin");assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
+    const body=await detail.text();assert.match(body,/Assigned hearing/);assert.doesNotMatch(body,/PRIVATE INTERNAL NOTE|Synthetic private draft|Private reason|Confidential revision history|name="internal_notes"|Publication history/);assert.match(body,/name="shared_notes"/);
+    const inaccessible=await f.req("/office/hearings/detail?id=h2",opts),missing=await f.req("/office/hearings/detail?id=unknown",opts);assert.equal(inaccessible.status,404);assert.equal(missing.status,404);assert.equal(await inaccessible.text(),await missing.text());
+    assert.equal((await f.req("/office/hearings?matter_id=m2&status=all",opts)).status,404);
+    assert.equal((await f.req("/office/hearings/new?matter_id=m1",opts)).status,200);assert.equal((await f.req("/office/hearings/new?matter_id=m2",opts)).status,404);
+    assert.equal((await f.req("/office/hearings/detail?id=h1&history_page=1",opts)).status,400);
+    for(const action of ["create","edit","complete","cancel"])assert.equal((await f.req("/office/hearings/"+action,{method:"POST",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:"id=h1"})).status,403);
+    const edit={...hearingFields(body,"workflow/revise"),...workflowDefaults,hearing_date:"2024-03-01",purpose:"Assigned hearing",shared_notes:"Shared advocate note"};
+    const post=(action,fields)=>f.req("/office/hearings/workflow/"+action,{method:"POST",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fields)});
+    assert.equal((await post("revise",{...edit,internal_notes:"Forbidden"})).status,400);
+    assert.equal((await post("revise",edit)).status,303);
+    const changed=await (await f.req("/office/hearings/detail?id=h1",opts)).text();assert.match(changed,/Shared advocate note/);assert.doesNotMatch(changed,/PRIVATE INTERNAL NOTE|Private reason|Confidential revision history/);
+    assert.equal((await post("adjourn",{...hearingFields(changed,"workflow/adjourn"),shared_notes:"Shared adjournment note",outcome:"Adjourned by court"})).status,303);
+    const done=await f.req("/office/hearings/detail?id=h1",opts);assert.match(done.headers.get("content-security-policy"),/form-action 'self'/);const completed=await done.text();assert.match(completed,/Schedule next hearing/);assert.doesNotMatch(completed,/workflow\/correct|PRIVATE INTERNAL NOTE/);
+    assert.equal(f.sql.prepare("SELECT disposition FROM hearings WHERE id='h1'").get().disposition,"adjourned");
+    const next={...hearingFields(completed,"workflow/schedule"),...workflowDefaults,hearing_date:"2099-12-31",purpose:"Next listing"};
+    const scheduled=await post("schedule",next);assert.equal(scheduled.status,303);
+    assert.equal((await post("schedule",next)).status,409);
+    const nextID=new URL(scheduled.headers.get("location")).searchParams.get("id");
+    const nextRecord=f.sql.prepare("SELECT matter_id,status,shared_notes,internal_notes FROM hearings WHERE id=?").get(nextID);
+    assert.deepEqual(Object.values(nextRecord),["m1","scheduled",null,null]);
+    assert.equal(f.sql.prepare("SELECT disposition FROM hearings WHERE id='h1'").get().disposition,"adjourned");
+    f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
+    assert.equal((await f.req("/office/hearings/detail?id=h1",opts)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/hearings?status=all",opts)).text(),/Assigned hearing/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,3);
+  }finally{f.sql.close();}
+});
+
+test("P03D authenticated Owner publication and client pages enforce explicit audiences and withdrawal",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO matter_clients VALUES('m1','c2'); INSERT INTO users(id,issuer,subject,email,role,status) SELECT 'second-client',issuer,'second-client','second-client@example.test','client','active' FROM users WHERE id='client'; INSERT INTO client_memberships VALUES('c2','second-client','active')");
+    const owner=await f.login("office","staff"),one=await f.login("client","client"),two=await f.login("client","second-client");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const co=login=>({headers:{Cookie:login.cookie}});
+    const path="/office/hearings/detail?id=h1",get=()=>f.req(path,{headers:oh});
+    const post=(action,fields,clients=[],extra={})=>{const body=new URLSearchParams(fields);for(const id of clients)body.append("client_id",id);return f.req("/office/hearings/"+action,{method:"POST",headers:{...oh,...extra},body});};
+    const list=login=>f.req("/api/client/hearings",co(login));
+    const page=login=>f.req("/client",co(login));
+    const detail=login=>f.req("/api/client/hearings/detail?id=h1",co(login));
+    assert.deepEqual((await (await list(one)).json()).hearings,[]);
+    assert.match(await (await page(one)).text(),/No approved hearing updates/);
+    assert.equal((await f.req("/client/hearings/detail?id=h1")).status,303);
+    assert.equal((await f.req("/api/client/hearings")).status,401);
+    assert.equal((await f.req("/api/client/hearings",{headers:oh})).status,403);
+    const initial=await get();assert.equal(initial.status,200);assert.match(initial.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await initial.text();assert.match(html,/Client-facing draft/);assert.doesNotMatch(html,/action="\/office\/hearings\/approve-draft"/);
+    const context={case_title:"Approved case <label>",case_number:"CASE/123",forum:"Approved court"};
+    const summary="Approved <script>\nSynthetic summary";
+    const save={...hearingFields(html,"save-draft"),...context,summary};
+    assert.equal((await post("save-draft",save)).status,303);
+    assert.equal((await post("publish",save,["c1"])).status,409);
+    assert.deepEqual((await (await list(one)).json()).hearings,[]);
+    const review=await (await get()).text();assert.match(review,/Approve specific client accounts/);assert.match(review,/name="client_id" value="c1"/);assert.match(review,/name="client_id" value="c2"/);assert.doesNotMatch(review,/name="client_id"[^>]*checked/);
+    const form={...hearingFields(review,"approve-draft"),approve:"yes"};
+    assert.equal((await post("approve-draft",{...form,summary:"Tampered"},["c1"])).status,400);
+    assert.equal((await post("approve-draft",{...form,approve:"no"},["c1"])).status,400);
+    assert.equal((await post("approve-draft",form,["c1"],{Origin:"null"})).status,403);
+    assert.equal((await post("approve-draft",form,["c1"])).status,303);
+    assert.equal((await post("approve-draft",form,["c1"])).status,409);
+    const published=await get(),publishedHtml=await published.text();assert.match(publishedHtml,/Approved &lt;script&gt;/);assert.match(publishedHtml,/Approved client accounts/);assert.match(publishedHtml,/Publication history/);assert.match(publishedHtml,/Saving a hearing revision will withdraw/);assert.match(publishedHtml,/action="\/office\/hearings\/workflow\/revise"/);assert.doesNotMatch(publishedHtml,/action="\/office\/hearings\/(approve-draft|publish)"/);assert.match(published.headers.get("content-security-policy"),/form-action 'self'/);
+    const api=await list(one);assert.equal(api.status,200);assert.equal(api.headers.get("cache-control"),"no-store");
+    const data=(await api.json()).hearings;assert.equal(data.length,1);assert.deepEqual(Object.keys(data[0]),["hearing_id","matter_code","hearing_date","status","summary","published_at","case_title","case_number","forum","hearing_time"]);assert.equal(data[0].summary,summary);assert.equal(data[0].case_title,context.case_title);assert.equal(data[0].case_number,context.case_number);assert.equal(data[0].forum,context.forum);
+    const view=await page(one);assert.equal(view.status,200);assert.equal(view.headers.get("cache-control"),"no-store");assert.equal(view.headers.get("referrer-policy"),"no-referrer");assert.match(view.headers.get("content-security-policy"),/form-action 'none'/);assert.match(view.headers.get("x-robots-tag"),/noindex/);
+    const clientHtml=await view.text();assert.match(clientHtml,/Published \(IST\): \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/);assert.match(publishedHtml,/Published \(IST\): \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/);assert.doesNotMatch(clientHtml,/Published \(UTC\)/);assert.match(clientHtml,/Approved &lt;script&gt;/);assert.match(clientHtml,/MAT-1/);assert.match(clientHtml,/Approved case &lt;label&gt;/);assert.match(clientHtml,/CASE\/123/);assert.match(clientHtml,/Approved court/);assert.doesNotMatch(clientHtml,/<script>|PRIVATE INTERNAL NOTE|Assigned hearing|Assigned &lt;script&gt;|Other client|staff@example.test|<form|Publication history/);
+    assert.equal((await detail(one)).status,200);assert.equal((await f.req("/client/hearings/detail?id=h1",co(one))).status,200);
+    assert.deepEqual((await (await list(two)).json()).hearings,[]);assert.equal((await detail(two)).status,404);
+    const denied=await f.req("/client/hearings/detail?id=h1",co(two)),missing=await f.req("/client/hearings/detail?id=unknown",co(two));assert.equal(denied.status,404);assert.equal(await denied.text(),await missing.text());
+    assert.equal((await f.req("/client?page=0",co(one))).status,400);assert.equal((await f.req("/api/client/hearings/detail?id=h1&id=h2",co(one))).status,400);
+    assert.equal((await f.req("/api/client/hearings",{...co(one),method:"POST"})).status,405);
+    assert.equal((await f.req("/office/hearings/publish",{method:"POST",headers:{...co(one).headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(form)})).status,403);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await (await list(one)).json()).hearings.length,1);
+    assert.equal((await detail(one)).status,200);
+    f.sql.exec("UPDATE matters SET status='archived' WHERE id='m1'");
+    assert.deepEqual((await (await list(one)).json()).hearings,[]);
+    assert.equal((await detail(one)).status,404);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await detail(one)).status,200);
+    const closed=await get();assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'self'/);
+    const withdrawal={...hearingFields(await closed.text(),"withdraw"),reason:"Private withdrawal reason"};
+    assert.equal((await post("withdraw",withdrawal)).status,303);
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m1'");
+    assert.equal((await detail(one)).status,404);
+    const withdrawn=await (await get()).text();assert.match(withdrawn,/Private withdrawal reason/);assert.match(withdrawn,/Approved &lt;script&gt;/);
+    assert.doesNotMatch(withdrawn,/action="\/office\/hearings\/approve-draft"/);
+    assert.equal((await post("save-draft",{...hearingFields(withdrawn,"save-draft"),...context,summary:"Corrected client update"})).status,303);
+    const next={...hearingFields(await (await get()).text(),"approve-draft"),approve:"yes"};
+    assert.equal((await post("approve-draft",next,["c2"])).status,303);
+    assert.equal((await detail(one)).status,404);assert.equal((await detail(two)).status,200);assert.match(await (await page(two)).text(),/Corrected client update/);
+    assert.doesNotMatch(await (await page(two)).text(),/Private withdrawal reason|Synthetic summary/);
+    f.sql.exec("UPDATE client_memberships SET status='revoked' WHERE user_id='second-client'");
+    assert.equal((await list(two)).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_publications").get().n,2);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_publication_clients").get().n,2);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_publication_withdrawals").get().n,1);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["hearing.save-draft","hearing.publish","hearing.withdraw","hearing.save-draft","hearing.publish"]);
+  }finally{f.sql.close();}
+});
+test("P03D publication controls are denied to associates and legacy publications require review",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);f.sql.exec("UPDATE hearings SET client_summary='Legacy approved text',published_at=CURRENT_TIMESTAMP,published_by='staff' WHERE id='h1'");
+    const owner=await f.login("office","staff"),client=await f.login("client","client");
+    const headers={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const path="/office/hearings/detail?id=h1",r=await f.req(path,{headers});assert.equal(r.status,200);const html=await r.text();assert.match(html,/Legacy publication has no reviewed audience/);assert.match(html,/action="\/office\/hearings\/withdraw"/);assert.doesNotMatch(html,/action="\/office\/hearings\/publish"/);
+    assert.deepEqual((await (await f.req("/api/client/hearings",{headers:{Cookie:client.cookie}})).json()).hearings,[]);
+    const withdrawal={...hearingFields(html,"withdraw"),reason:"Review legacy"};
+    for(const action of ["publish","withdraw"])assert.equal((await f.req("/office/hearings/"+action,{headers})).status,405);
+    assert.equal((await f.req(path+"&publication_page=0",{headers})).status,400);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const associate=await f.login("office","staff"),ah={...headers,Cookie:associate.cookie};
+    const scoped=await f.req(path,{headers:ah});assert.equal(scoped.status,200);const scopedHtml=await scoped.text();assert.doesNotMatch(scopedHtml,/Client publication|Publication history|Legacy approved text|action="\/office\/hearings\/approve-draft"|action="\/office\/hearings\/withdraw"/);assert.match(scopedHtml,/action="\/office\/hearings\/save-draft"/);
+    for(const action of ["publish","withdraw","approve-draft"])assert.equal((await f.req("/office/hearings/"+action,{method:"POST",headers:ah,body:new URLSearchParams(withdrawal)})).status,403);
+    assert.equal((await f.req(path+"&publication_page=1",{headers:ah})).status,400);
+  }finally{f.sql.close();}
+});
+
+test("P03D.5 login callback cannot issue a session after staff state changes during issuance",async()=>{
+  const f=fixture();try{
+    const pending=await f.start("office");
+    const batch=f.env.DB.batch.bind(f.env.DB);
+    let changed=false;
+    f.env.DB.batch=async writes=>{
+      if(!changed){
+        changed=true;
+        // Simulate suspension followed by activation after identity lookup
+        // and before the guarded session insert. Role/status alone match.
+        f.sql.exec("UPDATE users SET status='suspended',staff_revision='synthetic-suspension' WHERE id='staff'; DELETE FROM portal_sessions WHERE user_id='staff'; UPDATE users SET status='active',staff_revision='synthetic-reactivation' WHERE id='staff'");
+      }
+      return batch(writes);
+    };
+    const denied=await f.callback(pending,"staff");assert.equal(denied.status,403);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM portal_sessions WHERE user_id='staff'").get().n,0);
+    f.env.DB.batch=batch;
+    const fresh=await f.login("office","staff");
+    assert.equal((await f.req("/api/office/session",{headers:{Cookie:fresh.cookie,"Cf-Access-Jwt-Assertion":"valid"}})).status,200);
+  }finally{f.sql.close();}
+});
+
+function staffFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/staff/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected staff form "+action);
+  return Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+}
+test("P03D.5 Owner staff directory, private search, profile history and session revocation",async()=>{
+  const f=fixture({verifyAccess:async token=>{
+    if(token==="valid")return {issuer:accessIssuer,subject:"access-staff",email:"staff@example.test"};
+    if(token==="associate-token")return {issuer:accessIssuer,subject:"access-a1",email:"a1@example.test"};
+    throw Error("deny");
+  }});
+  try{
+    workspaceRecords(f);
+    const insert=f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status,display_name) VALUES(?,?,?,?,?,?,?)");
+    insert.run("a1",issuer,"a1","a1@example.test","associate","active","Synthetic Advocate");
+    insert.run("a2",issuer,"a2","a2@example.test","associate","invited","Unmapped Advocate");
+    insert.run("accounts-a",issuer,"accounts-a","accounts-a@example.test","accounts","suspended","Synthetic Accounts");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("a1",accessIssuer,"access-a1");
+    f.sql.prepare("INSERT INTO matter_assignments VALUES(?,?)").run("m1","a1");
+    const owner=await f.login("office","staff"),associate=await f.login("office","a1");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const ah={Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token"};
+    const get=path=>f.req(path,{headers:oh});
+    const post=(action,fields,extra={})=>f.req("/office/staff/"+action,{method:"POST",headers:{...oh,...extra},body:new URLSearchParams(fields)});
+    const dir=await get("/office/staff");assert.equal(dir.status,200);assert.match(dir.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(dir.headers.get("referrer-policy"),"same-origin");
+    const listing=await dir.text();assert.match(listing,/Synthetic Advocate/);assert.match(listing,/Unmapped Advocate/);assert.match(listing,/Synthetic Accounts/);assert.doesNotMatch(listing,/client@example.test|access-a1|synthetic.jp.auth0.com/);
+    const filtered=await post("search",{q:"Synthetic Advocate",role:"associate",status:"active"});assert.equal(filtered.status,200);const filteredHtml=await filtered.text();assert.match(filteredHtml,/1 records/);assert.match(filteredHtml,/Synthetic Advocate/);assert.doesNotMatch(filteredHtml,/Unmapped Advocate|Synthetic Accounts|staff@example.test/);
+    const empty=await post("search",{q:"unmatched",role:"all",status:"all"});assert.match(await empty.text(),/No staff match this filter/);
+    assert.equal((await post("search",{q:"",role:"client",status:"all"})).status,400);
+    assert.equal((await post("search",{q:"",role:"all",status:"all"},{Origin:"null"})).status,403);
+    assert.equal((await get("/office/staff?q=secret")).status,400);
+    assert.equal((await get("/office/staff/detail?id=client")).status,404);
+    assert.equal((await get("/office/staff/detail?id=unknown")).status,404);
+    const path="/office/staff/detail?id=a1",detail=await get(path),html=await detail.text();assert.equal(detail.status,200);assert.match(html,/Assigned matters/);assert.match(html,/MAT-1/);assert.match(html,/Account history/);
+    assert.doesNotMatch(html,/action="\/office\/staff\/change-role"/);
+    const edit={...staffFields(html,"edit-profile"),display_name:"Advocate <Renamed>"};
+    assert.equal((await post("edit-profile",edit)).status,303);
+    assert.equal((await post("edit-profile",edit)).status,409);
+    const changed=await (await get(path)).text();assert.match(changed,/Advocate &lt;Renamed&gt;/);assert.match(changed,/Synthetic Advocate/);assert.doesNotMatch(changed,/<Renamed>/);
+    assert.match(await (await get("/office/matters/detail?id=m1")).text(),/Advocate &lt;Renamed&gt;/);
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,200);
+    assert.equal((await f.req("/office/staff",{headers:ah})).status,403);
+    assert.equal((await f.req(path,{headers:ah})).status,403);
+    assert.equal((await f.req("/office/staff/search",{method:"POST",headers:{...ah,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({q:"",role:"all",status:"all"})})).status,403);
+    assert.equal((await f.req("/office/staff/edit-profile",{method:"POST",headers:{...ah,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(edit)})).status,403);
+    const suspend={...staffFields(changed,"suspend"),reason:"Synthetic leave"};
+    assert.equal((await post("suspend",suspend)).status,303);
+    assert.equal((await f.req("/api/office/session",{headers:ah})).status,401);
+    const suspended=await (await get(path)).text();assert.match(suspended,/Synthetic leave/);assert.match(suspended,/MAT-1/);assert.doesNotMatch(suspended,/action="\/office\/staff\/change-role"/);
+    assert.equal((await post("activate",{...staffFields(suspended,"activate"),reason:"Synthetic return"})).status,303);
+    assert.equal((await f.req("/api/office/session",{headers:ah})).status,401);
+    const fresh=await f.login("office","a1");
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:{...ah,Cookie:fresh.cookie}})).status,200);
+    const unmapped=await (await get("/office/staff/detail?id=a2")).text();assert.match(unmapped,/Activation unavailable/);assert.doesNotMatch(unmapped,/action="\/office\/staff\/activate"/);
+    const own=await (await get("/office/staff/detail?id=staff")).text();assert.doesNotMatch(own,/action="\/office\/staff\/(suspend|activate|change-role)"/);
+    const account=await (await get("/office/staff/detail?id=accounts-a")).text();
+    assert.equal((await post("change-role",{...staffFields(account,"change-role"),role:"associate",reason:"Synthetic role change"})).status,303);
+    assert.equal(f.sql.prepare("SELECT role FROM users WHERE id='accounts-a'").get().role,"associate");
+    assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='accounts-a'").get().status,"suspended");
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_profile_history").get().n,4);
+    for(const action of ["edit-profile","suspend","activate","change-role","search"])assert.equal((await get("/office/staff/"+action)).status,405);
+    for(const query of ["id=a1&history_page=0","id=a1&matter_page=1&matter_page=2"])assert.equal((await get("/office/staff/detail?"+query)).status,400);
+  }finally{f.sql.close();}
+});
+test("P03D.5 staff private search and pagination never expose client accounts",async()=>{
+  const f=fixture();try{
+    const insert=f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status,display_name) VALUES(?,?,?,?,?,?,?)");
+    for(let i=0;i<27;i++){const id="staff-"+String(i).padStart(2,"0");insert.run(id,issuer,id,id+"@example.test","associate","active","Synthetic Staff "+String(i).padStart(2,"0"));}
+    const owner=await f.login("office","staff"),headers={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const search=page=>f.req("/office/staff/search",{method:"POST",headers,body:new URLSearchParams({q:"Synthetic Staff",role:"associate",status:"active",page:String(page)})});
+    const first=await search(1);assert.equal(first.status,200);const a=await first.text();assert.match(a,/27 records/);assert.match(a,/Page 1 of 2/);assert.match(a,/Synthetic Staff 00/);assert.doesNotMatch(a,/Synthetic Staff 26|client@example.test/);
+    const second=await search(2);assert.equal(second.status,200);const b=await second.text();assert.match(b,/Page 2 of 2/);assert.match(b,/Synthetic Staff 26/);assert.doesNotMatch(b,/Synthetic Staff 00|client@example.test/);
+  }finally{f.sql.close();}
+});
+
+function onboardingFields(html,action){
+  const form=html.split('<form class="client-edit" method="post" action="/office/staff/onboarding/'+action+'">')[1]?.split("</form>")[0];
+  assert.ok(form,"Expected onboarding form "+action);
+  return Object.fromEntries([...form.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+}
+test("P03D.5 local invitation request never grants login; explicit link and separate activation required",async()=>{
+  const f=fixture();try{
+    const owner=await f.login("office","staff"),oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=path=>f.req(path,{headers:oh});
+    const base="/office/staff/onboarding";
+    const post=(action,fields,extra={})=>f.req(base+"/"+action,{method:"POST",headers:{...oh,...extra},body:new URLSearchParams(fields)});
+    const requestForm=async()=>onboardingFields(await (await get(base)).text(),"request");
+    const form={...await requestForm(),display_name:"Advocate <Synthetic>",email:"NEW@example.test",role:"associate"};
+    assert.equal((await post("request",{...form,role:"owner"})).status,400);
+    assert.equal((await post("request",{...form,email:"client@example.test"})).status,409);
+    assert.equal((await post("request",form,{Origin:"null"})).status,403);
+    const created=await post("request",form);assert.equal(created.status,303);
+    const u=new URL(created.headers.get("location")),path=u.pathname+u.search,id=u.searchParams.get("id");
+    assert.equal(u.pathname,base+"/detail");assert.equal(u.searchParams.has("email"),false);
+    assert.equal((await post("request",form)).status,409);
+    assert.equal((await post("request",{...form,...await requestForm()})).status,409);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM users WHERE email='new@example.test'").get().n,0);
+    const pending=await f.start("office");assert.equal((await f.callback(pending,"new")).status,403);
+    const detail=await get(path);assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);const pendingHtml=await detail.text();
+    assert.match(pendingHtml,/Advocate &lt;Synthetic&gt;/);assert.doesNotMatch(pendingHtml,/action="\/office\/staff\/onboarding\/link"/);
+    // Simulate an administrator's separate verified provider provisioning.
+    f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status,display_name) VALUES(?,?,?,?,?,?,?)").run("new",issuer,"new","new@example.test","associate","invited","Synthetic Advocate");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("new",accessIssuer,"access-new");
+    const before=await (await get("/office/staff/detail?id=new")).text();assert.match(before,/Activation unavailable/);assert.doesNotMatch(before,/action="\/office\/staff\/activate"/);
+    // Construct a valid staff token to verify the backend gate too.
+    const {staffFormToken}=await import("../src/staff-mutations.mjs");
+    const raw=owner.cookie.split("=")[1],activation={id:"new",revision:"initial",csrf:await staffFormToken(raw,"activate","new","initial"),reason:"Synthetic activation"};
+    const activate=()=>f.req("/office/staff/activate",{method:"POST",headers:oh,body:new URLSearchParams(activation)});
+    assert.equal((await activate()).status,409);
+    const candidate=await (await get(path)).text();assert.match(candidate,/Select verified record/);assert.doesNotMatch(candidate,/access-new|synthetic.jp.auth0.com/);
+    const link={...onboardingFields(candidate,"link"),user_id:"new",confirm:"yes",reason:"Independently verified synthetic provider records"};
+    assert.equal((await post("link",{...link,confirm:"no"})).status,400);
+    assert.equal((await post("link",{...link,user_id:"staff"})).status,409);
+    assert.equal((await post("link",link)).status,303);
+    assert.equal((await post("link",link)).status,409);
+    assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='new'").get().status,"invited");
+    assert.equal(f.sql.prepare("SELECT user_id FROM staff_onboarding WHERE id=?").get(id).user_id,"new");
+    const linked=await get(path);assert.match(linked.headers.get("content-security-policy"),/form-action 'none'/);assert.match(await linked.text(),/Open linked staff profile/);
+    const after=await (await get("/office/staff/detail?id=new")).text();assert.match(after,/action="\/office\/staff\/activate"/);
+    assert.equal((await activate()).status,303);assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='new'").get().status,"active");
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM portal_sessions WHERE user_id='new'").get().n,0);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding_history").get().n,2);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["staff-onboarding.request","staff-onboarding.link","staff.activate"]);
+    const client=await f.login("client","client");const ch={Cookie:client.cookie,"Cf-Access-Jwt-Assertion":"valid"};
+    assert.equal((await f.req(base,{headers:ch})).status,403);
+    for(const action of ["request","cancel","link"])assert.equal((await get(base+"/"+action)).status,405);
+  }finally{f.sql.close();}
+});
+test("P03D.5 cancelled onboarding cannot activate a provisioned account; fresh request and audit rollback",async()=>{
+  const f=fixture();try{
+    const owner=await f.login("office","staff"),oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const base="/office/staff/onboarding",get=path=>f.req(path,{headers:oh}),post=(action,fields)=>f.req(base+"/"+action,{method:"POST",headers:oh,body:new URLSearchParams(fields)});
+    const make=async()=>({...onboardingFields(await (await get(base)).text(),"request"),display_name:"Synthetic Accounts",email:"new@example.test",role:"accounts"});
+    const form=await make();
+    f.sql.exec("CREATE TRIGGER onboarding_fail BEFORE INSERT ON staff_onboarding_history BEGIN SELECT RAISE(IGNORE); END");
+    assert.equal((await post("request",form)).status,503);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding").get().n,0);
+    f.sql.exec("DROP TRIGGER onboarding_fail");
+    const created=await post("request",form);assert.equal(created.status,303);const loc=new URL(created.headers.get("location")),path=loc.pathname+loc.search;
+    f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run("new",issuer,"new","new@example.test","accounts","invited");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("new",accessIssuer,"access-new");
+    const cancel={...onboardingFields(await (await get(path)).text(),"cancel"),reason:"Synthetic cancellation"};
+    assert.equal((await post("cancel",cancel)).status,303);assert.equal((await post("cancel",cancel)).status,409);
+    assert.equal(f.sql.prepare("SELECT status FROM users WHERE id='new'").get().status,"invited");
+    assert.match(await (await get("/office/staff/detail?id=new")).text(),/Activation unavailable/);
+    assert.match(await (await get(base+"?status=cancelled")).text(),/Synthetic Accounts/);
+    const fresh=await post("request",await make());assert.equal(fresh.status,303);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding WHERE status='pending'").get().n,1);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM staff_onboarding_history").get().n,3);
+    assert.equal((await get(base+"?status=unknown")).status,400);
+  }finally{f.sql.close();}
+});
+
+test("P03D.6 associate private search and pagination include assigned closed matters only",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE matters SET status='closed' WHERE id='m1'; INSERT INTO matters(id,matter_code,title,status) VALUES('arch-m','ARCH-SECRET','Archived secret matter','archived'); INSERT INTO matter_assignments VALUES('arch-m','staff'); INSERT INTO matter_clients VALUES('arch-m','c2')");
+    const matter=f.sql.prepare("INSERT INTO matters(id,matter_code,title,case_number,forum,status) VALUES(?,?,?,?,?,?)");
+    const client=f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')");
+    const assign=f.sql.prepare("INSERT INTO matter_assignments VALUES(?,'staff')");
+    const link=f.sql.prepare("INSERT INTO matter_clients VALUES(?,?)");
+    for(let i=0;i<27;i++){
+      const n=String(i).padStart(2,"0"),id="page-m-"+n,cid="page-c-"+n;
+      matter.run(id,"PAGE-"+n,"Pagination matter "+n,"CASE/"+n,"Test forum",i===26?"closed":"active");
+      client.run(cid,"PAGE-C-"+n,"Pagination client "+n);
+      assign.run(id);link.run(id,cid);
+    }
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=path=>f.req(path,{headers});
+    const search=(path,q,status="all",page=1,extra={})=>f.req(path+"/search",{method:"POST",headers:{...headers,...extra},body:new URLSearchParams({q,status,page:String(page)})});
+    for(const [path,q,last,first] of [["/office/matters","Pagination matter","PAGE-26","PAGE-00"],["/office/clients","Pagination client","PAGE-C-26","PAGE-C-00"]]){
+      const a=await search(path,q);assert.equal(a.status,200);assert.equal(a.headers.get("cache-control"),"no-store");assert.equal(a.headers.get("referrer-policy"),"same-origin");assert.match(a.headers.get("content-security-policy"),/form-action 'self'/);
+      const html=await a.text();assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);assert.ok(html.includes(first));assert.ok(!html.includes(last));assert.doesNotMatch(html,/ARCH-SECRET|Other client|Unassigned private matter/);
+      const b=await search(path,q,"all",2);assert.equal(b.status,200);const body=await b.text();assert.match(body,/Page 2 of 2/);assert.ok(body.includes(last));assert.ok(!body.includes(first));
+      assert.equal((await search(path,q,"archived")).status,400);
+      assert.equal((await search(path,q,"all",1,{Origin:"null"})).status,403);
+      assert.equal((await get(path+"?q=private")).status,400);
+      assert.equal((await get(path+"?status=all&status=closed")).status,400);
+      assert.equal((await get(path+"?page=0")).status,400);
+      assert.equal((await get(path+"/search")).status,405);
+    }
+    assert.doesNotMatch(await (await get("/office/matters")).text(),/MAT-1|PAGE-26/);
+    assert.match(await (await get("/office/matters?status=closed")).text(),/MAT-1/);
+    assert.match(await (await search("/office/matters","CASE/26","closed")).text(),/PAGE-26/);
+    assert.match(await (await search("/office/clients","Pagination client 26","closed")).text(),/PAGE-C-26/);
+    assert.doesNotMatch(await (await search("/office/clients","Other client")).text(),/OTHER<\/td>/);
+    assert.equal((await get("/office/matters/detail?id=m1")).status,200);
+    assert.equal((await get("/office/matters/detail?id=arch-m")).status,404);
+    assert.equal((await get("/office/hearings/detail?id=h1")).status,200);
+    assert.match(await (await get("/office/hearings?matter_id=m1&status=all")).text(),/Assigned hearing/);
+    assert.doesNotMatch(await (await get("/office/hearings")).text(),/Assigned hearing/);
+    assert.doesNotMatch(await (await get("/office")).text(),/Assigned hearing/);
+    assert.equal((await get("/office/clients/detail?id=c1")).status,403);
+    f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1'");
+    assert.equal((await get("/office/matters/detail?id=m1")).status,404);
+    assert.equal((await get("/office/hearings/detail?id=h1")).status,404);
+    assert.doesNotMatch(await (await get("/office/matters?status=closed")).text(),/MAT-1/);
+    f.sql.exec("UPDATE matters SET status='archived' WHERE id='page-m-26'");
+    assert.doesNotMatch(await (await search("/office/clients","Pagination client 26")).text(),/PAGE-C-26<\/td>/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+
+test("P03D.6 delegated edits protect owner fields and retain audit snapshots",async()=>{
+  const f=fixture({verifyAccess:async token=>{
+    if(token==="owner-token")return {issuer:accessIssuer,subject:"access-staff",email:"staff@example.test"};
+    if(token==="associate-token")return {issuer:accessIssuer,subject:"access-a1",email:"a1@example.test"};
+    throw Error("deny");
+  }});
+  try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO users(id,issuer,subject,email,role,status,display_name) SELECT 'a1',issuer,'a1','a1@example.test','associate','active','Synthetic Advocate' FROM users WHERE id='staff'");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("a1",accessIssuer,"access-a1");
+    f.sql.exec("INSERT INTO matter_assignments VALUES('m1','a1')");
+    const owner=await f.login("office","staff"),associate=await f.login("office","a1");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"owner-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const ah={Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const path="/office/matters/detail?id=m1",get=()=>f.req(path,{headers:ah});
+    const post=(fields,headers=ah)=>f.req("/office/matters/associate-edit",{method:"POST",headers,body:new URLSearchParams(fields)});
+    const form=async()=>({...matterFields(await (await get()).text(),"associate-edit"),case_number:"123/2026",cnr_number:"brpt010000012026",forum:"Patna High Court",jurisdiction:"Bihar",stage:"Arguments"});
+    const original=f.sql.prepare("SELECT * FROM matters WHERE id='m1'").get(),edit=await form();
+    assert.equal((await post({...edit,title:"Forbidden"})).status,400);
+    assert.equal((await post({...edit,client_id:"c2"})).status,400);
+    assert.equal((await post({...edit,status:"closed"})).status,400);
+    assert.equal((await post({...edit,cnr_number:"invalid"})).status,400);
+    assert.equal((await post({...edit,id:"m2"})).status,403);
+    assert.equal((await post(edit,{...ah,Origin:"null"})).status,403);
+    assert.equal((await post(edit,oh)).status,403);
+    assert.equal((await f.req("/office/matters/associate-edit",{headers:ah})).status,405);
+    f.sql.exec("CREATE TRIGGER delegated_failure BEFORE INSERT ON associate_matter_edit_history BEGIN SELECT RAISE(IGNORE); END");
+    assert.equal((await post(edit)).status,503);assert.deepEqual(f.sql.prepare("SELECT * FROM matters WHERE id='m1'").get(),original);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+    f.sql.exec("DROP TRIGGER delegated_failure");
+    assert.equal((await post(edit)).status,303);assert.equal((await post(edit)).status,409);
+    const updated=f.sql.prepare("SELECT * FROM matters WHERE id='m1'").get();
+    for(const k of ["id","matter_code","title","category","status","created_at"])assert.equal(updated[k],original[k]);
+    assert.equal(updated.cnr_number,"BRPT010000012026");assert.equal(updated.stage,"Arguments");
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_clients WHERE matter_id='m1'").get().n,1);
+    const history=f.sql.prepare("SELECT h.*,a.actor_id,a.action FROM associate_matter_edit_history h JOIN audit_events a ON a.id=h.audit_id").get();
+    assert.equal(history.previous_stage,original.stage);assert.equal(history.resulting_stage,"Arguments");assert.equal(history.actor_name,"Synthetic Advocate");assert.equal(history.actor_id,"a1");assert.equal(history.action,"matter.associate-edit");
+    const ownerHtml=await (await f.req(path,{headers:oh})).text();assert.match(ownerHtml,/Associate case edit history/);assert.match(ownerHtml,/Synthetic Advocate/);
+    const stale=await form();
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await post(stale)).status,409);
+    const closed=await get();assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'none'/);assert.doesNotMatch(await closed.text(),/action="\/office\/matters\/associate-edit"/);
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m1'; DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='a1'");
+    assert.equal((await post(stale)).status,409);assert.equal((await get()).status,404);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
   }finally{f.sql.close();}
 });

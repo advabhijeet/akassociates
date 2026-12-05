@@ -61,6 +61,8 @@ test("P03C association failures and audit failures roll back all writes",async()
     }
     f.sql.exec("CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'synthetic audit failure'); END;");
     await assert.rejects(f.post("create",fields,["c1","c2"]));assert.deepEqual(f.counts(),[0,0,0,0,0]);
+    f.sql.exec("DROP TRIGGER audit_failure; CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END;");
+    await assert.rejects(f.post("create",fields,["c1","c2"]));assert.deepEqual(f.counts(),[0,0,0,0,0]);
     f.sql.exec("DROP TRIGGER audit_failure");
     assert.equal((await f.post("create",fields,["c1","c2"])).status,303);assert.deepEqual(f.counts(),[1,2,1,0,0]);
   }finally{f.sql.close();}
@@ -97,6 +99,8 @@ test("P03C lifecycle guards preserve history and roll back failed audit",async()
     f.sql.exec("CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'synthetic'); END;");
     await assert.rejects(f.post("close",close));
     assert.equal(f.get(id).status,"active");assert.equal(f.get(id).revision,original.revision);
+    f.sql.exec("DROP TRIGGER audit_failure; CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END;");
+    await assert.rejects(f.post("close",close));assert.deepEqual(f.get(id),original);assert.deepEqual(f.counts(),[1,2,1,0,0]);
     f.sql.exec("DROP TRIGGER audit_failure");
     assert.equal((await f.post("close",close)).status,303);
     assert.equal((await f.post("close",close)).status,409);
@@ -125,6 +129,8 @@ test("P03C add-only associations enforce capacity and atomicity",async()=>{
     await assert.rejects(f.post("add-clients",add,["c2"]));assert.equal(f.get(id).revision,m.revision);assert.deepEqual(f.counts(),[1,1,1,0,0]);
     f.sql.exec("DROP TRIGGER link_failure; CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(ABORT,'synthetic'); END;");
     await assert.rejects(f.post("add-clients",add,["c2"]));assert.deepEqual(f.counts(),[1,1,1,0,0]);
+    f.sql.exec("DROP TRIGGER audit_failure; CREATE TRIGGER audit_failure BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END;");
+    await assert.rejects(f.post("add-clients",add,["c2"]));assert.equal(f.get(id).revision,m.revision);assert.deepEqual(f.counts(),[1,1,1,0,0]);
     f.sql.exec("DROP TRIGGER audit_failure");
     assert.equal((await f.post("add-clients",add,["c2"])).status,303);
     assert.equal((await f.post("add-clients",add,["c2"])).status,409);

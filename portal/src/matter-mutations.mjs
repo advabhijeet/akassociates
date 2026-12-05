@@ -119,9 +119,12 @@ export async function mutateMatter(db,p,access,raw,request,origin,action){
   const auditId=action==="create"?"CASE WHEN (SELECT COUNT(*) FROM matter_clients WHERE matter_id=?)=? THEN ? ELSE NULL END":action==="add-clients"?"CASE WHEN (SELECT COUNT(*) FROM matter_clients WHERE matter_id=? AND client_id IN ("+clients.map(()=>"?").join(",")+"))=? THEN ? ELSE NULL END":"?";
   const auditArgs=action==="create"?[resource,clients.length,nonce]:action==="add-clients"?[resource,...clients,clients.length,nonce]:[nonce];
   writes.push(stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT "+auditId+",?,?,'matter',? FROM matters WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[...auditArgs,p.userId,"matter."+action,resource,resource,nonce,nonce]));
+  // Independently require the audit row even if its INSERT was silently ignored.
+  // An impossible resource primary key aborts the whole batch on that path.
+  writes.push(stmt(db,"UPDATE matters SET id=NULL WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=? AND actor_id=? AND action=? AND resource_type='matter' AND resource_id=?)",[resource,nonce,nonce,p.userId,"matter."+action,resource]));
   const results=await db.batch(writes);
   const changes=results?.map(r=>r?.meta?.changes);
-  if(changes?.length===writes.length&&changes.every(n=>n===1))return {status:303,id:resource};
+  if(changes?.length===writes.length&&changes.slice(0,-1).every(n=>n===1)&&changes.at(-1)===0)return {status:303,id:resource};
   if(changes?.length===writes.length&&changes.every(n=>n===0))return outcome(409);
   throw Error("Matter mutation unavailable");
 }
