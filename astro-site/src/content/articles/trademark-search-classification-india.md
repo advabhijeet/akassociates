@@ -142,6 +142,8 @@ See the [Intellectual Property Rights practice guide](/practice/intellectual-pro
 
 For objections arising during examination, see [Trademark Examination and Objections in India](/updates/trademark-examination-objection-reply-india.html).
 
+For the separate trademark search certificate required for qualifying commercial artwork, see [Copyright Registration in India](/updates/copyright-registration-india.html).
+
 ## Primary references
 
 - [Trade Marks Act, 1999](https://www.ipindia.gov.in/tm-act-1999): Sections 7–9, 11, 18, 22, 34 and 47.
