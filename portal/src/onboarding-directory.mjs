@@ -1,3 +1,4 @@
+import {formatAuditIST} from "./display-time.mjs";
 // Owner-only onboarding queue. An invitation request is not a login credential.
 import {onboardingFormToken} from "./onboarding-mutations.mjs";
 import {staffDetailHref} from "./staff-directory.mjs";
@@ -24,7 +25,7 @@ export async function onboardingView(db,p,url,raw,cfg){
     if(!allowed(url,["id"])||!validId(id))return invalid();
     const o=await stmt(db,"SELECT id,display_name,email,role,status,revision,user_id,created_at FROM staff_onboarding WHERE id=?",[id]).first();
     if(!o)return missing();
-    const fields=[["Name",o.display_name],["Email",o.email],["Requested role",o.role],["Status",statuses[o.status]],["Created (UTC)",o.created_at]];
+    const fields=[["Name",o.display_name],["Email",o.email],["Requested role",o.role],["Status",statuses[o.status]],["Created (IST)",formatAuditIST(o.created_at)]];
     let body='<section class="panel"><div class="panel-head"><h2>Onboarding request</h2><a href="'+BASE+'">All requests</a></div><dl class="detail">'+fields.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl></section>',postForms=false;
     if(o.status==="pending"){
       postForms=true;
@@ -41,7 +42,7 @@ export async function onboardingView(db,p,url,raw,cfg){
     }
     const history=(await stmt(db,"SELECT h.action,h.actor_email,h.reason,a.created_at FROM staff_onboarding_history h JOIN audit_events a ON a.id=h.audit_id WHERE h.onboarding_id=? ORDER BY a.created_at DESC,h.audit_id DESC",[id]).all())?.results;
     if(!Array.isArray(history))throw Error("Onboarding history unavailable");
-    body+='<section class="panel"><h2>Request history</h2>'+(history.length?table(["Action","Actor","Reason / reference","Recorded (UTC)"],history.map(h=>[esc(h.action),esc(h.actor_email),esc(h.reason),esc(h.created_at)])):'<p class="empty">No recorded events.</p>')+'</section>';
+    body+='<section class="panel"><h2>Request history</h2>'+(history.length?table(["Action","Actor","Reason / reference","Recorded (IST)"],history.map(h=>[esc(h.action),esc(h.actor_email),esc(h.reason),esc(formatAuditIST(h.created_at))])):'<p class="empty">No recorded events.</p>')+'</section>';
     return {status:200,html:body,postForms};
   }
   if(url.pathname!==BASE)return invalid();

@@ -1,3 +1,4 @@
+import {formatAuditIST} from "./display-time.mjs";
 // P03B owner directory and management forms. The auth handler verifies both staff
 // identities before invoking this module; role is checked again here.
 import {clientFormToken} from "./client-mutations.mjs";
@@ -44,7 +45,7 @@ export async function ownerClientView(db,p,url,raw,privateQuery=null){
     const edit=r.status==="active"?'<section class="panel"><h2>Edit client</h2>'+await clientForm(raw,"edit",r)+'</section>':"";
     const action=r.status==="active"?"archive":"restore";
     const manage='<section class="panel"><h2>'+ (action==="archive"?"Archive client":"Restore client")+'</h2><p class="module-note">'+(action==="archive"?"Archiving preserves the record and its history. Active matters or active client memberships prevent archival.":"Restore this record to the active client directory.")+'</p>'+await clientForm(raw,action,r)+'</section>';
-    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Client details</h2><a href="'+BASE+'">All clients</a></div><dl class="detail"><dt>Client code</dt><dd>'+escape(r.client_code)+'</dd><dt>Client name</dt><dd>'+escape(r.display_name)+'</dd><dt>Type</dt><dd>'+escape(types[r.client_type])+'</dd><dt>Status</dt><dd>'+escape(statusLabel(r.status))+'</dd><dt>Created (UTC)</dt><dd>'+escape(r.created_at)+'</dd></dl><p class="module-note">A client record does not create a login account. Client codes are permanent.</p></section>'+edit+manage};
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Client details</h2><a href="'+BASE+'">All clients</a></div><dl class="detail"><dt>Client code</dt><dd>'+escape(r.client_code)+'</dd><dt>Client name</dt><dd>'+escape(r.display_name)+'</dd><dt>Type</dt><dd>'+escape(types[r.client_type])+'</dd><dt>Status</dt><dd>'+escape(statusLabel(r.status))+'</dd><dt>Created (IST)</dt><dd>'+escape(formatAuditIST(r.created_at))+'</dd></dl><p class="module-note">A client record does not create a login account. Client codes are permanent.</p></section>'+edit+manage};
   }
   if(url.pathname!==BASE||!allowedParams(url,["status","page"]))return invalid();
   const query=privateQuery?searchParams(privateQuery,["active","archived","all"]):{q:"",status:url.searchParams.get("status")??"active",page:url.searchParams.get("page")??"1"};

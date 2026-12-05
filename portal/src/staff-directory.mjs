@@ -1,3 +1,4 @@
+import {formatAuditIST} from "./display-time.mjs";
 // Owner-only staff directory and account controls. External identities are never edited here.
 import {staffFormToken} from "./staff-mutations.mjs";
 import {validId,validPage,hiddenField,validTerm} from "./private-read.mjs";
@@ -43,7 +44,7 @@ export async function staffView(db,p,url,raw,privateQuery=null){
     const matters=await paged(db,"m.id,m.matter_code,m.title,m.status","FROM matter_assignments ma JOIN matters m ON m.id=ma.matter_id WHERE ma.user_id=?",[id],"ORDER BY m.title COLLATE NOCASE,m.id",mp);
     const history=await paged(db,"h.previous_name,h.resulting_name,h.previous_role,h.resulting_role,h.previous_status,h.resulting_status,h.target_email,h.actor_email,h.reason,a.action,a.created_at","FROM staff_profile_history h JOIN audit_events a ON a.id=h.audit_id WHERE h.user_id=?",[id],"ORDER BY a.created_at DESC,h.audit_id DESC",hp);
     const link=(key,n)=>{const q=new URLSearchParams(url.searchParams);q.set(key,String(n));return STAFF_DETAIL+"?"+q.toString();};
-    const fields=[["Display name",u.display_name??"Not set"],["Account email",u.email],["Role",roles[u.role]],["Status",statuses[u.status]],["Identity records",u.mapped&&u.identity_present?"Mapped — provider access still required":"Incomplete"],["Created (UTC)",u.created_at]];
+    const fields=[["Display name",u.display_name??"Not set"],["Account email",u.email],["Role",roles[u.role]],["Status",statuses[u.status]],["Identity records",u.mapped&&u.identity_present?"Mapped — provider access still required":"Incomplete"],["Created (IST)",formatAuditIST(u.created_at)]];
     let body='<section class="panel"><div class="panel-head"><h2>Staff profile</h2><a href="'+BASE+'">All staff</a></div><dl class="detail">'+fields.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl></section>',postForms=false;
     if(u.role!=="owner"||u.id===p.userId){body+='<section class="panel"><h2>Edit display name</h2>'+await form(raw,u,"edit-profile")+'</section>';postForms=true;}
     if(u.role!=="owner"&&u.id!==p.userId){
@@ -53,7 +54,7 @@ export async function staffView(db,p,url,raw,privateQuery=null){
       if(u.status==="suspended"&&matters.total===0&&u.memberships===0){body+='<section class="panel"><h2>Change staff role</h2><p class="module-note">Account remains suspended until separately activated.</p>'+await form(raw,u,"change-role")+'</section>';postForms=true;}
     }
     body+='<section class="panel"><h2>Assigned matters</h2>'+(matters.records.length?table(["Matter code","Title","Status"],matters.records.map(m=>['<a href="'+esc(href("/office/matters/detail",{id:m.id}))+'">'+esc(m.matter_code)+'</a>',esc(m.title),esc(m.status)])):'<p class="empty">No assigned matters.</p>')+nav(matters,n=>link("matter_page",n),"Assigned matter pages")+'</section>';
-    body+='<section class="panel"><h2>Account history</h2>'+(history.records.length?table(["Action","Previous name / role / status","Resulting name / role / status","Target email at event","Actor email at event","Reason","Recorded (UTC)"],history.records.map(h=>[esc(h.action),esc([h.previous_name??"Not set",h.previous_role,h.previous_status].join(" · ")),esc([h.resulting_name??"Not set",h.resulting_role,h.resulting_status].join(" · ")),esc(h.target_email),esc(h.actor_email),esc(h.reason),esc(h.created_at)])):'<p class="empty">No recorded profile changes. Existing accounts have no invented history.</p>')+nav(history,n=>link("history_page",n),"Account history pages")+'</section>';
+    body+='<section class="panel"><h2>Account history</h2>'+(history.records.length?table(["Action","Previous name / role / status","Resulting name / role / status","Target email at event","Actor email at event","Reason","Recorded (IST)"],history.records.map(h=>[esc(h.action),esc([h.previous_name??"Not set",h.previous_role,h.previous_status].join(" · ")),esc([h.resulting_name??"Not set",h.resulting_role,h.resulting_status].join(" · ")),esc(h.target_email),esc(h.actor_email),esc(h.reason),esc(formatAuditIST(h.created_at))])):'<p class="empty">No recorded profile changes. Existing accounts have no invented history.</p>')+nav(history,n=>link("history_page",n),"Account history pages")+'</section>';
     return {status:200,html:body,postForms};
   }
   if(url.pathname!==BASE)return invalid();

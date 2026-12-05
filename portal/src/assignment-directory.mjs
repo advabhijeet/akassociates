@@ -1,3 +1,4 @@
+import {formatAuditIST} from "./display-time.mjs";
 // Owner-only staff management section. No account provisioning or role changes.
 import {staffDetailHref} from "./staff-directory.mjs";
 import {assignmentFormToken} from "./assignment-mutations.mjs";
@@ -35,6 +36,6 @@ export async function ownerAssignmentSection(db,p,raw,m,url,pages){
     candidates=(eligible.rows.length?table(["Eligible associate","Action"],await Promise.all(eligible.rows.map(async u=>[staffLabel(u),await actionForm(raw,m,u,"assign")]))):'<p class="empty">No eligible unassigned associates. Provisioning staff accounts is a separate operation.</p>')+nav(url,"eligible_page",eligible,"Eligible associate pages");
   }
   const history=await paged(db,"SELECT h.action,a.created_at,target.email AS target_email,actor.email AS actor_email","FROM matter_assignment_history h JOIN audit_events a ON a.id=h.audit_id JOIN users target ON target.id=h.user_id JOIN users actor ON actor.id=a.actor_id WHERE h.matter_id=?",[m.id],"ORDER BY a.created_at DESC,h.audit_id DESC",pages.history);
-  const timeline=history.rows.length?table(["Event","Staff account (current email)","Owner account (current email)","Recorded (UTC)"],history.rows.map(h=>[h.action==="assign"?"Assigned":"Revoked",esc(h.target_email),esc(h.actor_email),esc(h.created_at)])):'<p class="empty">No recorded assignment changes. Pre-existing assignments have no backdated history.</p>';
+  const timeline=history.rows.length?table(["Event","Staff account (current email)","Owner account (current email)","Recorded (IST)"],history.rows.map(h=>[h.action==="assign"?"Assigned":"Revoked",esc(h.target_email),esc(h.actor_email),esc(formatAuditIST(h.created_at))])):'<p class="empty">No recorded assignment changes. Pre-existing assignments have no backdated history.</p>';
   return '<section class="panel"><div class="panel-head"><h2>Assigned staff</h2><span class="muted">'+linked.total+' linked</span></div><p class="module-note">Revocation removes the effective assignment, not its history. Archived matters are not visible in associate directories. Assigned closed matters remain read-only. Account eligibility also depends on a valid session and staff Access.</p>'+effective+nav(url,"assigned_page",linked,"Assigned staff pages")+'<h3>Assign an associate</h3>'+candidates+'</section><section class="panel"><h2>Assignment history</h2>'+timeline+nav(url,"history_page",history,"Assignment history pages")+'</section>';
 }
