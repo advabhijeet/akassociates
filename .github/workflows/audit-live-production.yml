@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: '04775a10e404dc9fd3d6ccf1236dfa3ef822b3dd'
+      AK_EXPECTED_RELEASE: 'a5cc34f1da7de6c5abb348ebe139b54824f1bf33'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -173,7 +173,7 @@ jobs:
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'SEO-008 live asset validation failed');
           NODE
-      - name: SEO-010 verify four MSME reading clusters and 30 reciprocal article links (GET only)
+      - name: SEO-010 verify four MSME reading clusters and 31 reciprocal article links (GET only)
         working-directory: release-source/astro-site
         run: |
           node --input-type=module - <<'NODE'
@@ -186,7 +186,7 @@ jobs:
           const manifest=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
           const backlink=doc=>querySelectorAll(doc,'a[data-msme-hub-link]');
           const expected=Object.keys(manifest.urls).filter(u=>new URL(u).pathname.startsWith('/updates/')&&backlink(parse(readFileSync(root+new URL(u).pathname,'utf8'))).length===1);
-          assert.equal(expected.length,30,'Expected 30 MSME articles in exact deployed candidate');
+          assert.equal(expected.length,31,'Expected 31 MSME articles in exact deployed candidate');
           const get=(url,accept)=>fetch(url,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
           const res=await get(hub,'text/html'),html=await res.text(),doc=parse(html);
           const links=new Set(querySelectorAll(doc,'a[href]').map(a=>{try{return new URL(decodeHTML(a.attributes.href),hub).href}catch{return ''}}));
@@ -204,7 +204,7 @@ jobs:
           const report={release:manifest.release,total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../seo-010-live-cluster-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify({release:report.release,total:report.total,passed:report.passed,failures:checks.filter(c=>!c.pass)},null,2));
-          assert.equal(report.passed,34,'MSME cluster live audit failed');
+          assert.equal(report.passed,35,'MSME cluster live audit failed');
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
