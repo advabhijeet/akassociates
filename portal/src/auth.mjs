@@ -208,7 +208,7 @@ export function createAuthHandler(deps = {}) {
         try { identity=await getIdentity(token,cfg,attempt.nonce); }
         catch { return callbackDenied("callback_id_token_rejected"); }
         callbackStage = "callback_user_lookup";
-        const row=await stmt(db,"SELECT id AS userId,email,role,status FROM users WHERE issuer=? AND subject=?",identity.issuer,identity.subject).first();
+        const row=await stmt(db,"SELECT id AS userId,email,role,status,staff_revision FROM users WHERE issuer=? AND subject=?",identity.issuer,identity.subject).first();
         if (!row || row.status!=="active" || normalizeEmail(row.email)!==identity.email) return callbackDenied("callback_user_rejected");
         if (attempt.area==="office" ? !canAccessOffice(row) : row.role!=="client" || !await member(db,row.userId)) return callbackDenied("callback_role_rejected");
         callbackStage = "callback_session_write";
@@ -217,9 +217,14 @@ export function createAuthHandler(deps = {}) {
         const raw=random(), old=readCookie(request,SESSION);
         const writes=[expiredSessions(db,now())];
         if (old) writes.push(stmt(db,"DELETE FROM portal_sessions WHERE token_hash=?",await hash(old)));
-        writes.push(stmt(db,"INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)",
-          await hash(raw),row.userId,identity.email,row.role,now()+SESSION_TTL));
-        await db.batch(writes);
+        // Recheck identity and account revision in the same transaction as
+        // session issuance. An in-flight callback must not resurrect a
+        // session across suspension/reactivation or role reassignment.
+        const membership=attempt.area==="client"?" AND EXISTS (SELECT 1 FROM client_memberships cm JOIN clients c ON c.id=cm.client_id WHERE cm.user_id=users.id AND cm.status='active' AND c.status='active')":"";
+        writes.push(stmt(db,"INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) SELECT ?,id,?,?,? FROM users WHERE id=? AND issuer=? AND subject=? AND lower(trim(email))=? AND role=? AND status='active' AND staff_revision=?"+membership,
+          await hash(raw),identity.email,row.role,now()+SESSION_TTL,row.userId,identity.issuer,identity.subject,identity.email,row.role,row.staff_revision));
+        const issued=await db.batch(writes);
+        if(issued?.at(-1)?.meta?.changes!==1)return callbackDenied("callback_user_changed");
         diagnostic("callback_session_created");
         return redirect(cfg.origin+"/"+attempt.area,[cookie(SESSION,raw,SESSION_TTL),cookie(ATTEMPT,"",0)],headers);
       }
