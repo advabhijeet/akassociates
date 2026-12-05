@@ -11,8 +11,8 @@ published: "2026-12-05T00:00:00+05:30"
 modified: "2026-12-05T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-search-classification-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-search-classification-india-640.jpg"
-imageAlt: "Editorial illustration of trademark search records, a magnifying glass, brand specimens and goods and services classification documents"
-draft: true
+imageAlt: "Watercolour illustration of a trademark search screen, magnifying glass, classification folders and application documents"
+draft: false
 ---
 
 ## Answer in brief
