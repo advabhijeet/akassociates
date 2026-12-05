@@ -165,6 +165,8 @@ For a detailed pre-filing assessment, see [Trademark Search and Classification i
 
 For guidance after receiving an examination report, see [Trademark Examination and Objections in India](/updates/trademark-examination-objection-reply-india.html).
 
+For copyright protection of original logos and the commercial-artwork search certificate, see [Copyright Registration in India](/updates/copyright-registration-india.html).
+
 ## Primary references
 
 - [Trade Marks Act, 1999 — IP India](https://ipindia.gov.in/tm-act-1999): Sections 2, 9, 11, 17, 18, 20, 21, 23, 25, 27–29, 34, 107 and 145.
