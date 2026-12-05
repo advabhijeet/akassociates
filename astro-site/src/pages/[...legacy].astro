@@ -29,7 +29,7 @@ const isCore=!page.slug.includes('/')&&page.slug!=='practice';
  <div class="wrap practice-reading">
   <aside class="practice-toc"><details open><summary>On this page</summary><nav aria-label="Page contents">{page.sections.map((s,i)=><a href={'#'+s.id}><span>{String(i+1).padStart(2,'0')}</span>{s.label}</a>)}</nav></details></aside>
   <div class="practice-content">{page.sections.map((s,i)=><section id={s.id} class="detail-section"><p class="section-number" aria-hidden="true">{String(i+1).padStart(2,'0')} /</p><h2>{s.label}</h2><div class="legacy-content" set:html={s.html}/></section>)}
-   {page.slug==='practice'&&<section class="detail-section"><p class="section-number">Practice directory</p><h2>All six practice areas</h2><div class="practice-directory">{practices.map(p=><a href={p.href}><span>{p.number}</span>{p.title}<span aria-hidden="true">↗</span></a>)}</div></section>}
+   {page.slug==='practice'&&<section class="detail-section"><p class="section-number">Practice directory</p><h2>All practice areas</h2><div class="practice-directory">{practices.map(p=><a href={p.href}><span>{p.number}</span>{p.title}<span aria-hidden="true">↗</span></a>)}</div></section>}
    {page.slug==='contact'&&<LocalEnquiry/>}
    {page.slug==='document-checklists'&&<p><a href="/legal-tools.html#checklists">Open interactive document checklists →</a></p>}
    <p class="professional-note">General information only. Not legal advice or solicitation. Access does not create an advocate-client relationship. <a href="/disclaimer.html">Full disclaimer</a>.</p>
