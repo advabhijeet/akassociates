@@ -855,3 +855,44 @@ test("P03D associate detail is independently scoped, escaped, read-only and imme
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
+
+test("P03D owner assignment and revocation change access for the same authenticated associate session",async()=>{
+  const f=fixture({verifyAccess:async token=>{
+    if(token==="owner-token")return {issuer:accessIssuer,subject:"access-staff",email:"staff@example.test"};
+    if(token==="associate-token")return {issuer:accessIssuer,subject:"access-a1",email:"a1@example.test"};
+    throw Error("deny");
+  }});
+  try{
+    workspaceRecords(f);
+    f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run("a1",issuer,"a1","a1@example.test","associate","active");
+    f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)").run("a1",accessIssuer,"access-a1");
+    const owner=await f.login("office","staff"),associate=await f.login("office","a1");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"owner-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const ao={headers:{Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token"}};
+    const detail="/office/matters/detail?id=m2";
+    const ownerForm=async action=>{
+      const res=await f.req(detail,{headers:oh});assert.equal(res.status,200);
+      const html=await res.text(),forms=html.split('<form class="client-edit" method="post" action="/office/matters/'+action+'">').slice(1);
+      for(const candidate of forms){
+        const fields=Object.fromEntries([...candidate.split("</form>")[0].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+        if(fields.user_id==="a1")return fields;
+      }
+      throw Error("Expected target-specific assignment form");
+    };
+    const mutate=async action=>f.req("/office/matters/"+action,{method:"POST",headers:oh,body:new URLSearchParams(await ownerForm(action))});
+    assert.equal((await f.req(detail,ao)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
+    assert.equal((await mutate("assign")).status,303);
+    const granted=await f.req(detail,ao);assert.equal(granted.status,200);
+    const html=await granted.text();assert.match(html,/Unassigned private matter/);assert.match(html,/Other client/);assert.doesNotMatch(html,/<form|Assignment history|OTHER PRIVATE NOTE/);
+    assert.match(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
+    assert.match(await (await f.req("/office/hearings",ao)).text(),/Unassigned hearing/);
+    assert.equal((await mutate("revoke")).status,303);
+    assert.equal((await f.req(detail,ao)).status,404);
+    assert.doesNotMatch(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
+    assert.doesNotMatch(await (await f.req("/office/clients",ao)).text(),/Other client/);
+    assert.doesNotMatch(await (await f.req("/office/hearings",ao)).text(),/Unassigned hearing/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignment_history").get().n,2);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.assign","matter.revoke"]);
+  }finally{f.sql.close();}
+});
