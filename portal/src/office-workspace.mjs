@@ -1,6 +1,6 @@
 import {canAccessOffice} from "./access-policy.mjs";
 import {OWNER_CLIENT_DETAIL,OWNER_CLIENT_NEW,ownerClientView} from "./client-directory.mjs";
-import {OWNER_MATTER_DETAIL,OWNER_MATTER_NEW,ownerMatterView} from "./matter-directory.mjs";
+import {OWNER_MATTER_DETAIL,OWNER_MATTER_NEW,ownerMatterView,associateMatterView,matterDetailHref} from "./matter-directory.mjs";
 
 const pages=new Map([
   ["/office","Dashboard"],["/office/clients","Clients"],[OWNER_CLIENT_DETAIL,"Client details"],[OWNER_CLIENT_NEW,"Register client"],
@@ -10,7 +10,7 @@ const pages=new Map([
 export const isOfficePage=path=>pages.has(path);
 const legalRole=p=>p.role==="owner"||p.role==="associate";
 export const canViewOfficePage=(p,path)=>canAccessOffice(p)&&pages.has(path)&&
-  ((path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW)?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
+  ((path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_NEW)?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
 const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const formatNumber=n=>new Intl.NumberFormat("en-IN").format(n);
 const roleLabel=p=>({owner:"Owner",associate:"Associate",accounts:"Accounts"})[p.role];
@@ -65,7 +65,7 @@ async function load(db,p,path){
   };
   if(path==="/office/matters")return {
     total:await count(db,"SELECT COUNT(*) AS n"+matterBase,s.args),
-    records:await rows(db,"SELECT m.matter_code,m.title,m.case_number,m.forum,m.stage"+matterBase+" ORDER BY m.title COLLATE NOCASE,m.id LIMIT "+LIMIT,s.args)
+    records:await rows(db,"SELECT m.id,m.matter_code,m.title,m.case_number,m.forum,m.stage"+matterBase+" ORDER BY m.title COLLATE NOCASE,m.id LIMIT "+LIMIT,s.args)
   };
   if(path==="/office/hearings")return {
     total:await count(db,"SELECT COUNT(*) AS n"+hearingBase,upcomingArgs),
@@ -87,15 +87,15 @@ const navLink=(path,label,current)=>'<a href="'+path+'"'+(current===path?' aria-
 const pending=label=>'<span class="disabled">'+label+'<small>Later</small></span>';
 const table=(records,columns,empty)=>records.length?
   '<div class="table-wrap"><table><thead><tr>'+columns.map(([label])=>'<th scope="col">'+label+'</th>').join("")+
-  '</tr></thead><tbody>'+records.map(r=>'<tr>'+columns.map(([,key])=>'<td>'+escape(r[key])+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':
+  '</tr></thead><tbody>'+records.map(r=>'<tr>'+columns.map(([,key,render])=>'<td>'+(render?render(r):escape(r[key]))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':
   '<p class="empty">'+empty+'</p>';
 const hearingColumns=[["Date","hearing_date"],["Matter","title"],["Forum","forum"],["Purpose","purpose"]];
 const card=(title,n,path)=>'<section class="card"><a href="'+path+'">'+title+'</a><strong class="number">'+formatNumber(n)+'</strong></section>';
 function content(p,path,data){
   if(path==="/office/account")return '<section class="panel"><h2>Session and access</h2><dl class="detail"><dt>Role</dt><dd>'+roleLabel(p)+'</dd><dt>Environment</dt><dd>Private staging</dd><dt>Session</dt><dd>Authenticated staff session</dd></dl><p class="module-note">Use Sign out to end the portal session. Cloudflare Access sign-out is a separate action.</p></section>';
   if(!legalRole(p))return '<section class="panel"><h2>Accounts workspace</h2><p class="module-note">Billing and accounting will be available in P04. Legal matter details are not available to this role.</p></section>';
-  if(path==="/office")return '<div class="cards">'+card("Active clients",data.clients,"/office/clients")+card("Active matters",data.matters,"/office/matters")+card("Hearings in next 7 days",data.hearings,"/office/hearings")+'</div><section class="panel"><div class="panel-head"><h2>Upcoming hearings</h2><a href="/office/hearings">View hearings</a></div>'+table(data.upcoming,hearingColumns,"No hearings in the next seven days.")+'</section><section class="panel"><h2>Practice management</h2><p class="module-note">' +(p.role==="owner"?"Client and matter registration are available. Assignments and hearing management will follow in subsequent releases.":"Your assigned matters and related clients are available in read-only directories.")+'</p></section>';
-  const columns=path==="/office/clients"?[["Client code","client_code"],["Client name","display_name"],["Type","client_type"]]:path==="/office/matters"?[["Matter code","matter_code"],["Title","title"],["Case number","case_number"],["Forum","forum"],["Stage","stage"]]:hearingColumns;
+  if(path==="/office")return '<div class="cards">'+card("Active clients",data.clients,"/office/clients")+card("Active matters",data.matters,"/office/matters")+card("Hearings in next 7 days",data.hearings,"/office/hearings")+'</div><section class="panel"><div class="panel-head"><h2>Upcoming hearings</h2><a href="/office/hearings">View hearings</a></div>'+table(data.upcoming,hearingColumns,"No hearings in the next seven days.")+'</section><section class="panel"><h2>Practice management</h2><p class="module-note">' +(p.role==="owner"?"Client and matter registration and staff assignments are available. Hearing management will follow in a subsequent release.":"Your active assigned matter details and related clients are available in read-only views.")+'</p></section>';
+  const columns=path==="/office/clients"?[["Client code","client_code"],["Client name","display_name"],["Type","client_type"]]:path==="/office/matters"?[["Matter code","matter_code",r=>'<a href="'+escape(matterDetailHref(r.id))+'">'+escape(r.matter_code)+'</a>'],["Title","title"],["Case number","case_number"],["Forum","forum"],["Stage","stage"]]:hearingColumns;
   const empty=path==="/office/clients"?"No active clients in your scope.":path==="/office/matters"?"No active matters in your scope.":"No hearings in the next seven days.";
   return '<section class="panel"><div class="panel-head"><h2>'+pages.get(path)+'</h2><span class="muted">'+formatNumber(data.total)+' records</span></div>'+table(data.records,columns,empty)+'<p class="module-note">Showing '+formatNumber(data.records.length)+' of '+formatNumber(data.total)+' records. '+(data.total>LIMIT?"This release shows only the first 25; search and pagination are planned. ":"")+'Read-only directory.</p></section>';
 }
@@ -103,12 +103,13 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   if(!canViewOfficePage(p,path))throw Error("Office page unavailable");
   const ownerDirectory=p.role==="owner"&&(path==="/office/clients"||path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW);
   const ownerMatters=p.role==="owner"&&(path==="/office/matters"||path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW);
-  const view=ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):null;
+  const associateDetail=p.role==="associate"&&path===OWNER_MATTER_DETAIL;
+  const view=ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url):null;
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearings scheduled within seven calendar days, including today (IST)." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
   const links=navLink("/office","Dashboard",path)+(legal?navLink("/office/clients","Clients",(path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW)?"/office/clients":path)+navLink("/office/matters","Cases & matters",(path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW)?"/office/matters":path)+navLink("/office/hearings","Hearings",path):"");
-  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><div class="brand">Chambers <span>of</span> AK<small>Practice management</small></div><div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Workspace">'+links+pending("Billing")+pending("Expenses")+(legal?pending("Documents"):"")+pending("Calendar")+'</nav></div><div><div class="nav-label">Account</div><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",path)+'<a href="/logout">Sign out</a></nav></div><div class="side-note">Private staging · Synthetic data only</div></aside><div class="workspace"><header class="topbar"><span>Office workspace</span><div><span class="environment">Private staging</span><span>'+roleLabel(p)+'</span><a href="/logout">Sign out</a></div></header><main id="main" class="main"><div class="intro"><div><div class="eyebrow">Chambers of AK / Office</div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace · P03C matter management</footer></main></div></div></body></html>';
+  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><div class="brand">Chambers <span>of</span> AK<small>Practice management</small></div><div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Workspace">'+links+pending("Billing")+pending("Expenses")+(legal?pending("Documents"):"")+pending("Calendar")+'</nav></div><div><div class="nav-label">Account</div><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",path)+'<a href="/logout">Sign out</a></nav></div><div class="side-note">Private staging · Synthetic data only</div></aside><div class="workspace"><header class="topbar"><span>Office workspace</span><div><span class="environment">Private staging</span><span>'+roleLabel(p)+'</span><a href="/logout">Sign out</a></div></header><main id="main" class="main"><div class="intro"><div><div class="eyebrow">Chambers of AK / Office</div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace · P03D staff assignments</footer></main></div></div></body></html>';
   // Hash only the fixed stylesheet. Only authorised client and matter forms may submit same-origin requests; no scripts or external assets.
   const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(css)));
   const h=new Headers(headers);
