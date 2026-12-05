@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -925,7 +925,7 @@ test("P03D owner hearing forms and filters preserve private notes and exclude te
     assert.equal((await post("edit",edit)).status,303);
     const updated=await (await get(path)).text();assert.match(updated,/Synthetic revised hearing/);
     assert.equal((await post("complete",{...hearingFields(updated,"complete"),internal_notes:"Private final outcome"})).status,303);
-    const complete=await get(path);const final=await complete.text();assert.match(final,/Private final outcome/);assert.match(final,/Completed/);assert.match(final,/hearing.complete/);assert.doesNotMatch(final,/action="\/office\/hearings\/(edit|complete|cancel)"/);assert.match(complete.headers.get("content-security-policy"),/form-action 'none'/);
+    const complete=await get(path);const final=await complete.text();assert.match(final,/Private final outcome/);assert.match(final,/Completed/);assert.match(final,/hearing.complete/);assert.doesNotMatch(final,/action="\/office\/hearings\/(edit|complete|cancel)"/);assert.match(complete.headers.get("content-security-policy"),/form-action 'self'/);assert.match(final,/action="\/office\/hearings\/publish"/);
     assert.doesNotMatch(await (await get("/office")).text(),/Synthetic revised hearing/);
     assert.doesNotMatch(await (await get("/office/hearings")).text(),/Synthetic revised hearing/);
     assert.match(await (await get("/office/hearings?status=completed")).text(),/Synthetic revised hearing/);
@@ -964,5 +964,78 @@ test("P03D associate hearing directory and details are scoped read-only without 
     assert.equal((await f.req("/office/hearings/detail?id=h1",opts)).status,404);
     assert.doesNotMatch(await (await f.req("/office/hearings?status=all",opts)).text(),/Assigned hearing/);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+
+test("P03D authenticated Owner publication and client pages enforce explicit audiences and withdrawal",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO matter_clients VALUES('m1','c2'); INSERT INTO users(id,issuer,subject,email,role,status) SELECT 'second-client',issuer,'second-client','second-client@example.test','client','active' FROM users WHERE id='client'; INSERT INTO client_memberships VALUES('c2','second-client','active')");
+    const owner=await f.login("office","staff"),one=await f.login("client","client"),two=await f.login("client","second-client");
+    const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const co=login=>({headers:{Cookie:login.cookie}});
+    const path="/office/hearings/detail?id=h1",get=()=>f.req(path,{headers:oh});
+    const post=(action,fields,clients=[],extra={})=>{const body=new URLSearchParams(fields);for(const id of clients)body.append("client_id",id);return f.req("/office/hearings/"+action,{method:"POST",headers:{...oh,...extra},body});};
+    const list=login=>f.req("/api/client/hearings",co(login));
+    const page=login=>f.req("/client",co(login));
+    const detail=login=>f.req("/api/client/hearings/detail?id=h1",co(login));
+    assert.deepEqual((await (await list(one)).json()).hearings,[]);
+    assert.match(await (await page(one)).text(),/No approved hearing updates/);
+    assert.equal((await f.req("/client/hearings/detail?id=h1")).status,303);
+    assert.equal((await f.req("/api/client/hearings")).status,401);
+    assert.equal((await f.req("/api/client/hearings",{headers:oh})).status,403);
+    const initial=await get();assert.equal(initial.status,200);assert.match(initial.headers.get("content-security-policy"),/form-action 'self'/);
+    const html=await initial.text();assert.match(html,/Approve specific client accounts/);assert.match(html,/name="client_id" value="c1"/);assert.match(html,/name="client_id" value="c2"/);assert.doesNotMatch(html,/name="client_id"[^>]*checked/);
+    const form={...hearingFields(html,"publish"),summary:"Approved <script>\nSynthetic summary",approve:"yes"};
+    assert.equal((await post("publish",{...form,approve:"no"},["c1"])).status,400);
+    assert.equal((await post("publish",form,["c1"],{Origin:"null"})).status,403);
+    assert.equal((await post("publish",form,["c1"])).status,303);
+    assert.equal((await post("publish",form,["c1"])).status,409);
+    const published=await get(),publishedHtml=await published.text();assert.match(publishedHtml,/Approved &lt;script&gt;/);assert.match(publishedHtml,/Approved client accounts/);assert.match(publishedHtml,/Publication history/);assert.doesNotMatch(publishedHtml,/action="\/office\/hearings\/(edit|complete|cancel|publish)"/);assert.match(published.headers.get("content-security-policy"),/form-action 'self'/);
+    const api=await list(one);assert.equal(api.status,200);assert.equal(api.headers.get("cache-control"),"no-store");
+    const data=(await api.json()).hearings;assert.equal(data.length,1);assert.deepEqual(Object.keys(data[0]),["hearing_id","matter_code","hearing_date","status","summary","published_at"]);assert.equal(data[0].summary,form.summary);
+    const view=await page(one);assert.equal(view.status,200);assert.equal(view.headers.get("cache-control"),"no-store");assert.equal(view.headers.get("referrer-policy"),"no-referrer");assert.match(view.headers.get("content-security-policy"),/form-action 'none'/);assert.match(view.headers.get("x-robots-tag"),/noindex/);
+    const clientHtml=await view.text();assert.match(clientHtml,/Approved &lt;script&gt;/);assert.match(clientHtml,/MAT-1/);assert.doesNotMatch(clientHtml,/<script>|PRIVATE INTERNAL NOTE|Assigned hearing|Assigned &lt;script&gt;|Other client|staff@example.test|<form|Publication history/);
+    assert.equal((await detail(one)).status,200);assert.equal((await f.req("/client/hearings/detail?id=h1",co(one))).status,200);
+    assert.deepEqual((await (await list(two)).json()).hearings,[]);assert.equal((await detail(two)).status,404);
+    const denied=await f.req("/client/hearings/detail?id=h1",co(two)),missing=await f.req("/client/hearings/detail?id=unknown",co(two));assert.equal(denied.status,404);assert.equal(await denied.text(),await missing.text());
+    assert.equal((await f.req("/client?page=0",co(one))).status,400);assert.equal((await f.req("/api/client/hearings/detail?id=h1&id=h2",co(one))).status,400);
+    assert.equal((await f.req("/api/client/hearings",{...co(one),method:"POST"})).status,405);
+    assert.equal((await f.req("/office/hearings/publish",{method:"POST",headers:{...co(one).headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(form)})).status,403);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.deepEqual((await (await list(one)).json()).hearings,[]);
+    const closed=await get();assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'self'/);
+    const withdrawal={...hearingFields(await closed.text(),"withdraw"),reason:"Private withdrawal reason"};
+    assert.equal((await post("withdraw",withdrawal)).status,303);
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m1'");
+    assert.equal((await detail(one)).status,404);
+    const withdrawn=await (await get()).text();assert.match(withdrawn,/Private withdrawal reason/);assert.match(withdrawn,/Approved &lt;script&gt;/);
+    const next={...hearingFields(withdrawn,"publish"),summary:"Corrected client update",approve:"yes"};
+    assert.equal((await post("publish",next,["c2"])).status,303);
+    assert.equal((await detail(one)).status,404);assert.equal((await detail(two)).status,200);assert.match(await (await page(two)).text(),/Corrected client update/);
+    assert.doesNotMatch(await (await page(two)).text(),/Private withdrawal reason|Synthetic summary/);
+    f.sql.exec("UPDATE client_memberships SET status='revoked' WHERE user_id='second-client'");
+    assert.equal((await list(two)).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_publications").get().n,2);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_publication_clients").get().n,2);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_publication_withdrawals").get().n,1);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["hearing.publish","hearing.withdraw","hearing.publish"]);
+  }finally{f.sql.close();}
+});
+test("P03D publication controls are denied to associates and legacy publications require review",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);f.sql.exec("UPDATE hearings SET client_summary='Legacy approved text',published_at=CURRENT_TIMESTAMP,published_by='staff' WHERE id='h1'");
+    const owner=await f.login("office","staff"),client=await f.login("client","client");
+    const headers={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const path="/office/hearings/detail?id=h1",r=await f.req(path,{headers});assert.equal(r.status,200);const html=await r.text();assert.match(html,/Legacy publication has no reviewed audience/);assert.match(html,/action="\/office\/hearings\/withdraw"/);assert.doesNotMatch(html,/action="\/office\/hearings\/publish"/);
+    assert.deepEqual((await (await f.req("/api/client/hearings",{headers:{Cookie:client.cookie}})).json()).hearings,[]);
+    const withdrawal={...hearingFields(html,"withdraw"),reason:"Review legacy"};
+    for(const action of ["publish","withdraw"])assert.equal((await f.req("/office/hearings/"+action,{headers})).status,405);
+    assert.equal((await f.req(path+"&publication_page=0",{headers})).status,400);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const associate=await f.login("office","staff"),ah={...headers,Cookie:associate.cookie};
+    const scoped=await f.req(path,{headers:ah});assert.equal(scoped.status,200);assert.doesNotMatch(await scoped.text(),/Client publication|Publication history|Legacy approved text|<form/);
+    for(const action of ["publish","withdraw"])assert.equal((await f.req("/office/hearings/"+action,{method:"POST",headers:ah,body:new URLSearchParams(withdrawal)})).status,403);
+    assert.equal((await f.req(path+"&publication_page=1",{headers:ah})).status,400);
   }finally{f.sql.close();}
 });
