@@ -6,6 +6,7 @@ import {createRequire} from "node:module";
 import {resolve} from "node:path";
 import {clientFormToken,mutateClient} from "../src/client-mutations.mjs";
 import {matterFormToken,mutateMatter} from "../src/matter-mutations.mjs";
+import {assignmentFormToken,mutateAssignment} from "../src/assignment-mutations.mjs";
 const tools=process.argv[2];
 if(!tools)throw Error("Supply the isolated Wrangler installation directory");
 const requireTool=createRequire(resolve(tools,"package.json"));
@@ -23,7 +24,7 @@ try{
   const run=(sql,...args)=>db.prepare(sql).bind(...args).run();
   const first=(sql,...args)=>db.prepare(sql).bind(...args).first();
   async function migration(name){
-    // These four migration files contain ordinary semicolon-delimited SQL,
+    // These migration files contain ordinary semicolon-delimited SQL,
     // with only line comments and no triggers or semicolons in literals.
     const statements=readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8")
       .replace(/^\s*--.*$/gm,"").split(";").map(s=>s.trim()).filter(Boolean)
@@ -142,6 +143,29 @@ try{
   assert.equal((await currentMatter()).status,"active");assert.equal((await currentMatter()).matter_code,m.matter_code);
   assert.deepEqual(await matterCounts(),[2,4,13]);
   console.log("P03C lifecycle D1 acceptance passed: add-only associations, incomplete-link rollback, failed audit rollback, close/archive/restore/reopen and inactive client guard.");
+  // P03D.1: actual D1 assignment history upgrade and transaction acceptance.
+  await run("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)","synthetic-associate","synthetic","synthetic-associate","associate@example.test","associate","active");
+  await run("INSERT INTO staff_access_identities(user_id,issuer,subject) VALUES(?,?,?)","synthetic-associate",access.issuer,"associate-access");
+  await run("INSERT INTO matter_assignments VALUES(?,?)","synthetic-matter","synthetic-associate");
+  await migration("0006_assignment_history.sql");
+  const assignmentCounts=async()=>[(await first("SELECT COUNT(*) n FROM matter_assignments")).n,(await first("SELECT COUNT(*) n FROM matter_assignment_history")).n,await count()];
+  assert.deepEqual(await assignmentCounts(),[1,0,13]);
+  const assignmentForm=async action=>{const row=await currentMatter(),user_id="synthetic-associate";return {id:row.id,revision:row.revision,user_id,csrf:await assignmentFormToken(raw,action,row.id,row.revision,user_id)};};
+  const assignmentPost=(action,fields)=>mutateAssignment(db,p,access,raw,new Request(origin+"/office/matters/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fields)}),origin,action);
+  const assign=await assignmentForm("assign");
+  await run("CREATE TRIGGER synthetic_history_failure BEFORE INSERT ON matter_assignment_history BEGIN SELECT RAISE(ABORT,'synthetic history failure'); END");
+  await assert.rejects(assignmentPost("assign",assign));assert.deepEqual(await assignmentCounts(),[1,0,13]);assert.equal((await currentMatter()).revision,assign.revision);
+  await run("DROP TRIGGER synthetic_history_failure");
+  assert.equal((await assignmentPost("assign",assign)).status,303);assert.deepEqual(await assignmentCounts(),[2,1,14]);
+  assert.equal((await assignmentPost("assign",assign)).status,409);
+  const revoke=await assignmentForm("revoke");
+  await run("CREATE TRIGGER synthetic_revoke_failure BEFORE DELETE ON matter_assignments WHEN OLD.matter_id='"+m.id+"' BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(assignmentPost("revoke",revoke));assert.deepEqual(await assignmentCounts(),[2,1,14]);assert.equal((await currentMatter()).revision,revoke.revision);
+  await run("DROP TRIGGER synthetic_revoke_failure");
+  assert.equal((await assignmentPost("revoke",revoke)).status,303);assert.deepEqual(await assignmentCounts(),[1,2,15]);
+  assert.equal((await assignmentPost("revoke",revoke)).status,409);
+  assert.equal((await first("SELECT COUNT(*) n FROM matter_assignment_history h JOIN audit_events a ON a.id=h.audit_id WHERE h.matter_id=? AND h.user_id=? AND a.actor_id=?",m.id,"synthetic-associate",p.userId)).n,2);
+  console.log("P03D local D1 acceptance passed: existing link preservation, target-specific history, atomic assignment/revocation, replay and forced rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
