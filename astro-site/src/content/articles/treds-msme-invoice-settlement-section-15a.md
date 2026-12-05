@@ -12,7 +12,7 @@ modified: "2026-12-05T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-treds-msme-invoice-settlement-section-15a.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-treds-msme-invoice-settlement-section-15a-640.jpg"
 imageAlt: "Editorial illustration of MSME supplier invoices, electronic settlement records, a payment calendar and receivables financing documents"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
