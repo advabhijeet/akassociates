@@ -443,3 +443,37 @@ multi-page picker deferred; automated coverage passed. No real data.
   draft/context, snapshot projection (including optional approved time),
   material-change invalidation and closed-matter client history. No
   remote migrations, deployment or notifications.
+
+
+## P03D.8 — Draft preparation, explicit approval and client context
+
+- Exact dd06298 passed 81/81 tests, all three workflows, actual local D1
+  draft acceptance and deployment boundary; zero vulnerabilities.
+- Owner and currently assigned associates can prepare and revise
+  separate client-facing drafts on active matter hearing details.
+  Existing drafts are labelled stale when hearing or matter revisions
+  change. Closed/archived drafts are not editable. No automatic copying
+  of internal notes or case metadata.
+- Owner-only approval is a separate immutable saved-draft review with
+  explicit unchecked audience selection, approval checkbox and HMAC
+  bound to hearing, matter and draft revisions. No editable text or
+  unreviewed context accepted in the approval POST. Save a revision
+  first if changes are needed. Atomic hearing publication flags,
+  audit, snapshot and audience links; current active matter, audience
+  and Owner session/Access checked in transaction.
+- Old direct publish HTTP route retired (Owner POST 409, non-Owner
+  denied). Withdrawal route retained. A later unpublished draft never
+  replaces the currently approved client view. Republish after withdrawal
+  requires a fresh saved draft against the current hearing revision.
+- Client HTML/API now include explicitly approved case title, case
+  number, court/forum and hearing time from publication snapshots only.
+  Existing snapshots without context remain visible by matter code;
+  no retrospective copying. Legacy schema projection retained only
+  for pre-0013 migration tests. Internal purpose, notes, actor and draft
+  version ID excluded from client responses.
+- Two additional tests, expanded authenticated HTTP tests and actual
+  D1 approval rollback/context checks; expected 83 tests, exact-head
+  CI pending. Material-change invalidation and closed-matter approved
+  history remain next. Published lifecycle still locked until that
+  increment; new approvals currently active matters only.
+- No remote migrations, deployment, merge, real data or notifications.
