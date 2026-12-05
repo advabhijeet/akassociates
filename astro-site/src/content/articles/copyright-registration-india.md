@@ -12,7 +12,7 @@ modified: "2026-12-06T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-copyright-registration-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-copyright-registration-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of a copyright application, manuscript, creative works, software code and registration records"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
