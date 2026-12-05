@@ -140,6 +140,8 @@ Class selection and clearance searches should be completed together. Select clas
 
 See the [Intellectual Property Rights practice guide](/practice/intellectual-property.html) for related topics.
 
+For objections arising during examination, see [Trademark Examination and Objections in India](/updates/trademark-examination-objection-reply-india.html).
+
 ## Primary references
 
 - [Trade Marks Act, 1999](https://www.ipindia.gov.in/tm-act-1999): Sections 7–9, 11, 18, 22, 34 and 47.
