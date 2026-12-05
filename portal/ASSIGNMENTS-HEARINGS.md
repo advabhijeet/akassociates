@@ -3,7 +3,7 @@
 Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
 Staging synthetic data only; no production activation.
 
-P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend passed 69/69 tests and actual D1 on 1896c3b; Owner staff interface passed 71/71 tests and actual D1 at 8e84d1e; onboarding queue and reconciliation passed 73/73 tests and actual D1 on 10e2902; P03D.6 associate directory and historical read expansion implemented, latest CI pending.
+P03D.1 backend and migration 0006 passed 49/49 tests and actual local D1 at 03857f0. Owner assignment/history interface passed 50/50 tests and actual local D1 at 059647b. P03D.2 associate detail passed 52/52 tests and actual local D1 at 8473ebd. P03D.3 hearing lifecycle backend passed 56/56 tests and actual local D1 after correcting a duplicate test variable on 49cd8f6. Hearing forms and scoped directory passed 58/58 tests and actual local D1 at 6be4490. P03D.4 publication backend and client-safe projection passed 62/62 tests and actual local D1 on b2932e5. Owner and client interfaces and HTTP routes passed 64/64 tests and actual local D1 on 0a91bde. Owner approved the P03D.5–P03D.9 extension; staff profile backend passed 69/69 tests and actual D1 on 1896c3b; Owner staff interface passed 71/71 tests and actual D1 at 8e84d1e; onboarding queue and reconciliation passed 73/73 tests and actual D1 on 10e2902; P03D.6 associate directory and historical reads passed CI on eb392f4 after two legacy closed-matter assertion corrections; delegated editing integrated, latest CI pending.
 
 ## Increments
 
@@ -314,3 +314,29 @@ multi-page picker deferred; automated coverage passed. No real data.
 - Next: restricted assigned-active-matter metadata edits, atomic fresh
   assignment/session checks and audit history. No remote migration,
   provider changes or deployment.
+
+
+## P03D.6 — Restricted delegated metadata edits
+
+- Assigned active matters only: associates may edit case number, CNR,
+  court/forum, jurisdiction and current stage. Existing bounds and
+  CNR normalization retained; title, category, matter code, lifecycle,
+  associations, assignments and publication remain protected. Closed
+  matter details stay read-only. Separate POST route and HMAC domain.
+- Migration 0011 adds audit-linked before/after snapshots of these
+  five fields for delegated edits, including actor's display name
+  and email at event. Owner matter detail shows paginated history.
+  Owner's existing edit behavior and its audit records remain unchanged;
+  this table is not a retrospective complete metadata history.
+- Current active role, session, Access mapping and assignment checked
+  inside write transaction; shared matter revision rejects stale forms
+  across Owner and associate operations. Mutation, audit and history
+  atomic with integrity sentinel. No automatic changes to hearings or
+  client publication. CNR remains unverified recorded metadata.
+- Two old assertions failed at fc273a2 because the fixtures retained
+  an assignment on a closed matter; corrected to approved read policy
+  at eb392f4, all three workflows passed. New HTTP and actual D1
+  delegated edit coverage added; expected 75 tests, latest CI pending.
+- No remote migration, deployment or provider changes. Next P03D.7
+  after exact-head CI: enhanced hearing workflows, scoped associate
+  writes, shared/private notes, corrections and revision history.
