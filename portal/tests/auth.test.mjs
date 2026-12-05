@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql","0012_hearing_workflow.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -897,6 +897,7 @@ test("P03D owner assignment and revocation change access for the same authentica
   }finally{f.sql.close();}
 });
 
+const workflowDefaults={hearing_time:"",courtroom:"",bench:"",listing_type:"",shared_notes:""};
 function hearingFields(html,action){
   const form=html.split('<form class="client-edit" method="post" action="/office/hearings/'+action+'">')[1]?.split("</form>")[0];
   assert.ok(form,"Expected hearing form "+action);
@@ -911,59 +912,68 @@ test("P03D owner hearing forms and filters preserve private notes and exclude te
     const matter=await get("/office/matters/detail?id=m1");assert.match(await matter.text(),/href="\/office\/hearings\/new\?matter_id=m1"/);
     const form=await get("/office/hearings/new?matter_id=m1");assert.equal(form.status,200);assert.match(form.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(form.headers.get("referrer-policy"),"same-origin");
     const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);
-    const create={...hearingFields(await form.text(),"create"),hearing_date:today,purpose:"Synthetic current hearing",internal_notes:"Private <script>\nSecond line"};
-    assert.equal((await post("create",create,{Origin:"null"})).status,403);
-    const created=await post("create",create);assert.equal(created.status,303);
+    const create={...hearingFields(await form.text(),"workflow/schedule"),...workflowDefaults,hearing_date:today,purpose:"Synthetic current hearing",internal_notes:"Private <script>\nSecond line"};
+    assert.equal((await post("workflow/schedule",create,{Origin:"null"})).status,403);
+    const created=await post("workflow/schedule",create);assert.equal(created.status,303);
     const location=new URL(created.headers.get("location"));assert.equal(location.pathname,"/office/hearings/detail");
     const id=location.searchParams.get("id"),path=location.pathname+location.search;
-    assert.equal((await post("create",create)).status,409);
+    assert.equal((await post("workflow/schedule",create)).status,409);
     const detail=await get(path);assert.equal(detail.status,200);const detailHtml=await detail.text();assert.match(detailHtml,/Private &lt;script&gt;/);assert.doesNotMatch(detailHtml,/<script>/);
     assert.match(await (await get("/office")).text(),/Synthetic current hearing/);
     assert.match(await (await get("/office/hearings")).text(),/Synthetic current hearing/);
     assert.doesNotMatch(await (await get("/office/hearings?status=all")).text(),/Private &lt;script&gt;|PRIVATE INTERNAL NOTE/);
-    const edit={...hearingFields(detailHtml,"edit"),hearing_date:today,purpose:"Synthetic revised hearing",internal_notes:"Private revised notes"};
-    assert.equal((await post("edit",edit)).status,303);
+    const edit={...hearingFields(detailHtml,"workflow/revise"),...workflowDefaults,hearing_date:today,purpose:"Synthetic revised hearing",internal_notes:"Private revised notes"};
+    assert.equal((await post("workflow/revise",edit)).status,303);
     const updated=await (await get(path)).text();assert.match(updated,/Synthetic revised hearing/);
-    assert.equal((await post("complete",{...hearingFields(updated,"complete"),internal_notes:"Private final outcome"})).status,303);
-    const complete=await get(path);const final=await complete.text();assert.match(final,/Private final outcome/);assert.match(final,/Completed/);assert.match(final,/hearing.complete/);assert.doesNotMatch(final,/action="\/office\/hearings\/(edit|complete|cancel)"/);assert.match(complete.headers.get("content-security-policy"),/form-action 'self'/);assert.match(final,/action="\/office\/hearings\/publish"/);
+    assert.equal((await post("workflow/record-outcome",{...hearingFields(updated,"workflow/record-outcome"),internal_notes:"Private final outcome",shared_notes:"Shared outcome notes",outcome:"Synthetic heard"})).status,303);
+    const complete=await get(path);const final=await complete.text();assert.match(final,/Private final outcome/);assert.match(final,/Completed/);assert.match(final,/hearing.complete/);assert.doesNotMatch(final,/action="\/office\/hearings\/workflow\/(revise|record-outcome|adjourn|cancel)"/);assert.match(final,/Confidential revision history/);assert.match(final,/Schedule next hearing/);assert.match(complete.headers.get("content-security-policy"),/form-action 'self'/);assert.match(final,/action="\/office\/hearings\/publish"/);
     assert.doesNotMatch(await (await get("/office")).text(),/Synthetic revised hearing/);
     assert.doesNotMatch(await (await get("/office/hearings")).text(),/Synthetic revised hearing/);
     assert.match(await (await get("/office/hearings?status=completed")).text(),/Synthetic revised hearing/);
     const futureForm=await (await get("/office/hearings/new?matter_id=m1")).text();
-    const future=await post("create",{...hearingFields(futureForm,"create"),hearing_date:"2099-12-31",purpose:"Synthetic future hearing",internal_notes:"Private preparation"});
+    const future=await post("workflow/schedule",{...hearingFields(futureForm,"workflow/schedule"),...workflowDefaults,hearing_date:"2099-12-31",purpose:"Synthetic future hearing",internal_notes:"Private preparation"});
     assert.equal(future.status,303);const futureUrl=new URL(future.headers.get("location"));const fp=futureUrl.pathname+futureUrl.search;
-    const futureHtml=await (await get(fp)).text();assert.doesNotMatch(futureHtml,/action="\/office\/hearings\/complete"/);
-    assert.equal((await post("cancel",{...hearingFields(futureHtml,"cancel"),cancellation_reason:"Synthetic cancellation"})).status,303);
+    const futureHtml=await (await get(fp)).text();assert.doesNotMatch(futureHtml,/action="\/office\/hearings\/workflow\/(record-outcome|adjourn)"/);
+    assert.equal((await post("workflow/cancel",{...hearingFields(futureHtml,"workflow/cancel"),cancellation_reason:"Synthetic cancellation"})).status,303);
     assert.match(await (await get("/office/hearings?status=cancelled")).text(),/Synthetic future hearing/);
     assert.doesNotMatch(await (await get("/office/hearings?status=upcoming")).text(),/Synthetic future hearing/);
     assert.match(await (await get("/office/hearings?matter_id=m1&status=all")).text(),/Synthetic future hearing/);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_history").get().n,5);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,5);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings WHERE published_at IS NOT NULL").get().n,0);
-    for(const action of ["create","edit","complete","cancel"])assert.equal((await get("/office/hearings/"+action)).status,405);
+    for(const action of ["create","edit","complete","cancel"]){assert.equal((await get("/office/hearings/"+action)).status,405);assert.equal((await post(action,create)).status,409);}
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_revision_history").get().n,5);
     for(const query of ["status=toString","page=0","status=all&status=week","q=secret"])assert.equal((await get("/office/hearings?"+query)).status,400);
     f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
     assert.equal((await get("/office/hearings/new?matter_id=m1")).status,404);
     assert.equal((await get(path)).status,200);
   }finally{f.sql.close();}
 });
-test("P03D associate hearing directory and details are scoped read-only without internal notes",async()=>{
+test("P03D.7 associate hearing forms are scoped and never expose confidential notes",async()=>{
   const f=fixture();try{
     workspaceRecords(f);
     f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE hearings SET client_summary='Synthetic private draft', cancellation_reason='Private reason' WHERE id='h1'");
     const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
     const list=await f.req("/office/hearings?status=all",opts);assert.equal(list.status,200);assert.match(list.headers.get("content-security-policy"),/form-action 'none'/);const html=await list.text();assert.match(html,/Assigned hearing/);assert.doesNotMatch(html,/Unassigned hearing|OTHER PRIVATE NOTE|PRIVATE INTERNAL NOTE|Schedule hearing/);
-    const detail=await f.req("/office/hearings/detail?id=h1",opts);assert.equal(detail.status,200);assert.equal(detail.headers.get("referrer-policy"),"no-referrer");assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);
-    const body=await detail.text();assert.match(body,/Assigned hearing/);assert.doesNotMatch(body,/PRIVATE INTERNAL NOTE|Synthetic private draft|Private reason|<form|Hearing history|name="csrf"/);
+    const detail=await f.req("/office/hearings/detail?id=h1",opts);assert.equal(detail.status,200);assert.equal(detail.headers.get("referrer-policy"),"same-origin");assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
+    const body=await detail.text();assert.match(body,/Assigned hearing/);assert.doesNotMatch(body,/PRIVATE INTERNAL NOTE|Synthetic private draft|Private reason|Confidential revision history|name="internal_notes"|Publication history/);assert.match(body,/name="shared_notes"/);
     const inaccessible=await f.req("/office/hearings/detail?id=h2",opts),missing=await f.req("/office/hearings/detail?id=unknown",opts);assert.equal(inaccessible.status,404);assert.equal(missing.status,404);assert.equal(await inaccessible.text(),await missing.text());
     assert.equal((await f.req("/office/hearings?matter_id=m2&status=all",opts)).status,404);
-    assert.equal((await f.req("/office/hearings/new?matter_id=m1",opts)).status,403);
+    assert.equal((await f.req("/office/hearings/new?matter_id=m1",opts)).status,200);assert.equal((await f.req("/office/hearings/new?matter_id=m2",opts)).status,404);
     assert.equal((await f.req("/office/hearings/detail?id=h1&history_page=1",opts)).status,400);
     for(const action of ["create","edit","complete","cancel"])assert.equal((await f.req("/office/hearings/"+action,{method:"POST",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:"id=h1"})).status,403);
+    const edit={...hearingFields(body,"workflow/revise"),...workflowDefaults,hearing_date:"2024-03-01",purpose:"Assigned hearing",shared_notes:"Shared advocate note"};
+    const post=(action,fields)=>f.req("/office/hearings/workflow/"+action,{method:"POST",headers:{...headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fields)});
+    assert.equal((await post("revise",{...edit,internal_notes:"Forbidden"})).status,400);
+    assert.equal((await post("revise",edit)).status,303);
+    const changed=await (await f.req("/office/hearings/detail?id=h1",opts)).text();assert.match(changed,/Shared advocate note/);assert.doesNotMatch(changed,/PRIVATE INTERNAL NOTE|Private reason|Confidential revision history/);
+    assert.equal((await post("adjourn",{...hearingFields(changed,"workflow/adjourn"),shared_notes:"Shared adjournment note",outcome:"Adjourned by court"})).status,303);
+    const done=await f.req("/office/hearings/detail?id=h1",opts);assert.match(done.headers.get("content-security-policy"),/form-action 'none'/);const completed=await done.text();assert.match(completed,/Schedule next hearing/);assert.doesNotMatch(completed,/workflow\/correct|PRIVATE INTERNAL NOTE/);
+    assert.equal(f.sql.prepare("SELECT disposition FROM hearings WHERE id='h1'").get().disposition,"adjourned");
     f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
     assert.equal((await f.req("/office/hearings/detail?id=h1",opts)).status,404);
     assert.doesNotMatch(await (await f.req("/office/hearings?status=all",opts)).text(),/Assigned hearing/);
-    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,2);
   }finally{f.sql.close();}
 });
 
@@ -991,7 +1001,7 @@ test("P03D authenticated Owner publication and client pages enforce explicit aud
     assert.equal((await post("publish",form,["c1"],{Origin:"null"})).status,403);
     assert.equal((await post("publish",form,["c1"])).status,303);
     assert.equal((await post("publish",form,["c1"])).status,409);
-    const published=await get(),publishedHtml=await published.text();assert.match(publishedHtml,/Approved &lt;script&gt;/);assert.match(publishedHtml,/Approved client accounts/);assert.match(publishedHtml,/Publication history/);assert.doesNotMatch(publishedHtml,/action="\/office\/hearings\/(edit|complete|cancel|publish)"/);assert.match(published.headers.get("content-security-policy"),/form-action 'self'/);
+    const published=await get(),publishedHtml=await published.text();assert.match(publishedHtml,/Approved &lt;script&gt;/);assert.match(publishedHtml,/Approved client accounts/);assert.match(publishedHtml,/Publication history/);assert.doesNotMatch(publishedHtml,/action="\/office\/hearings\/(workflow\/[a-z-]+|publish)"/);assert.match(published.headers.get("content-security-policy"),/form-action 'self'/);
     const api=await list(one);assert.equal(api.status,200);assert.equal(api.headers.get("cache-control"),"no-store");
     const data=(await api.json()).hearings;assert.equal(data.length,1);assert.deepEqual(Object.keys(data[0]),["hearing_id","matter_code","hearing_date","status","summary","published_at"]);assert.equal(data[0].summary,form.summary);
     const view=await page(one);assert.equal(view.status,200);assert.equal(view.headers.get("cache-control"),"no-store");assert.equal(view.headers.get("referrer-policy"),"no-referrer");assert.match(view.headers.get("content-security-policy"),/form-action 'none'/);assert.match(view.headers.get("x-robots-tag"),/noindex/);
