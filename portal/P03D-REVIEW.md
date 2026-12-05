@@ -2,9 +2,10 @@
 
 The Owner directed on 2026-12-05 that the accumulated decisions and
 limitations be reviewed after implementation of all P03D items.
-This register is not an approval or a release waiver. Resolve the
-workflow choices, document any intentional deferrals and preserve
-production security gates before final acceptance. No real data yet.
+The Owner accepted the proposed P03D extension by directing us to proceed.
+The following implementation plan records the reviewed direction, not a
+waiver of security gates or blanket authorization to change live identities.
+No real data yet.
 
 | ID | Current implementation / limitation | Review decision needed |
 | --- | --- | --- |
@@ -44,3 +45,33 @@ production security gates before final acceptance. No real data yet.
 
 No external notifications, real client data, production activation,
 Drive enablement or permission broadening by this register.
+
+
+## Agreed extension (2026-12-05)
+
+- P03D.5: Owner staff directory, display names, account status and
+  onboarding/invitations with explicit provider identity verification.
+  Owner-only assignment/revocation retained. No automatic email-based
+  identity binding, self-registration or external account changes.
+- P03D.6: assigned active/closed matter reads, archived Owner-only,
+  scoped associate search/pagination and restricted case metadata edits.
+  No associate client association, ownership or matter lifecycle writes.
+- P03D.7: assigned associate hearing operations and shared internal notes,
+  distinct Owner-only notes, optional court/time/listing information,
+  outcomes/adjournment/next date, controlled terminal corrections and
+  full internal revision history.
+- P03D.8: associate client-summary drafts, Owner approval, explicitly
+  approved case context, material hearing changes invalidate publication,
+  closed client history retained, archived hidden. Account-based audiences
+  and legacy review remain. Increase bounded text capacity for legal notes
+  and Indian languages; ten-client initial limit remains.
+- P03D.9: IST display timestamps (UTC storage), consolidated regression,
+  security review, identity provisioning and synthetic staging acceptance.
+- P05 hearing reminders; P06 client notifications and complete client
+  experience. No automatic disclosure or retrospective fabricated history.
+
+P03D.5 starts with profile/account-state management. Identity provisioning
+must remain independently verified; pending onboarding records are not
+login credentials. Detailed role transitions and invitation lifecycle
+will be tested before exposing controls. No live provider actions or
+permission changes merely by creating this branch.
