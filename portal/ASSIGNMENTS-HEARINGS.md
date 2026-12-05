@@ -1,0 +1,50 @@
+# P03D — Staff assignments and hearing management
+
+Base: accepted P03C merge a70a263. All three post-merge CI workflows passed.
+Staging synthetic data only; no production activation.
+
+## Increments
+
+1. Owner-only staff assignment/revocation. Reuse matter_assignments as the
+   effective access relationship; retain immutable assignment history in an
+   additive table linked to the existing audit event. Assign only active
+   associates with an existing staff Access identity to active matters.
+   Explicit revocation allowed on any matter status, including suspended
+   associates; matter closure itself does not remove assignments. No account
+   provisioning, role change or client membership creation.
+2. Associate read-only matter detail restricted to current active assigned
+   matters, checked in SQL on every request. Never render owner mutation
+   forms, unassigned matters or unrelated clients. Owner remains firm-wide.
+3. Hearing scheduling/history: civil dates in IST, bounded purpose and
+   private notes; explicit revision/concurrency and cancellation design,
+   no hard delete, no implicit case-stage change. Owner writes initially;
+   review associate scheduling authority separately.
+4. Client-facing summaries: distinct internal notes and approved summary,
+   explicit owner publication/withdrawal, current membership and publication
+   checks on every read. No implicit sharing or notification. Edits to
+   published material require reviewed version/approval policy.
+
+## P03D.1 transaction contract
+
+Use the existing matter revision to invalidate stale forms across assignment,
+metadata and lifecycle actions. Dedicated action/object/revision/target-bound
+session token, exact Origin, bounded body, server-derived identity and fresh
+database owner/session/Access recheck. The active assignment link, one audit
+event and immutable target-specific history row must commit or roll back
+together. An audit event identifies the matter and actor; history identifies
+the assigned associate and assign/revoke action. Only the effective link
+may be removed on explicit revocation; the history is never deleted by UI.
+Pre-existing links, if any, remain valid and are not falsely backdated.
+Do not expand access by using an email as an identity key.
+
+## Gates
+
+Test wrong roles, unassigned access, suspended/changed role targets,
+duplicate/replay, stale forms, wrong target token, session revocation,
+transaction rollback, closure/reopening and existing P03C regression.
+Actual local D1 acceptance, local migration/dry run, backed-up remote
+migration and synthetic live checks required before staging merge.
+Non-owner live identity provisioning, MFA, full Access logout, provider
+request-body logging, browser form history, production recovery and
+privacy acceptance remain open. P03C live closed/archived filters and
+multi-page picker deferred; automated coverage passed. No real data.
