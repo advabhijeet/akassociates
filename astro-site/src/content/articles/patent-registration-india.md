@@ -12,7 +12,7 @@ modified: "2026-12-06T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-patent-registration-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-patent-registration-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of an invention prototype, engineering drawings, patent specifications and application records"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
