@@ -70,7 +70,7 @@ Prepare the following before filing:
 - Whether the application is proposed to be used or based on prior use.
 - A prior-use affidavit and supporting evidence where earlier use is claimed.
 - Documentary support for startup or small-enterprise fee eligibility, if claimed.
-- Appropriate authorisation if a representative is appointed, including Form TM-48 where applicable.
+- Duly executed authorisation of agent under Section 145 and Rule 19 in Form TM-M, with applicable supporting power-of-attorney and stamping requirements.
 - Translation or transliteration particulars where applicable, and other special requirements for the mark concerned.
 
 Under Rule 25, a claim to use before the application date requires an affidavit supported by documents. Relevant evidence may include dated invoices, packaging, catalogues, advertisements and business records linking the mark, applicant and specified goods or services. Do not invent a first-use date or claim use by the wrong legal person.
@@ -164,7 +164,7 @@ For related legal issues, see the [Intellectual Property Rights practice guide](
 ## Primary references
 
 - [Trade Marks Act, 1999 — IP India](https://ipindia.gov.in/tm-act-1999): Sections 2, 9, 11, 17, 18, 20, 21, 23, 25, 27–29, 34, 107 and 145.
-- [Trade Marks Rules, 2017 — IP India](https://ipindia.gov.in/tm-rules-2017): Rules 2, 20, 23, 25, 33, 34, 42, 57 and the First Schedule.
+- [Trade Marks Rules, 2017 — IP India](https://ipindia.gov.in/tm-rules-2017): Rules 2, 19, 20, 23, 25, 33, 34, 42, 57 and the First Schedule.
 - [Forms and official fees — IP India](https://www.ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees).
 - [Trademark filing process — IP India](https://ipindia.gov.in/application-workflow/trademark-filing-process).
 - [Official e-services directory](https://ipindia.gov.in/pages/e-services).
