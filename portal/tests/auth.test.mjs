@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -776,5 +776,50 @@ test("Paginated picker preserves selection across POST searches and creates only
       assert.equal((await f.req(route,{method:"POST",headers:associateHeaders,body:"q=secret&status=all"})).status,403);
     }
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
+  }finally{f.sql.close();}
+});
+
+test("P03D owner assignment forms, history and revocation preserve scope",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const user=f.sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)");
+    const identity=f.sql.prepare("INSERT INTO staff_access_identities VALUES(?,?,?)");
+    for(const [id,role,status,mapped,email] of [["eligible","associate","active",true,"eligible@example.test"],["suspended-a","associate","suspended",true,"suspended-a@example.test"],["unmapped","associate","active",false,"unmapped@example.test"],["accounts-a","accounts","active",true,"accounts-a@example.test"]]){
+      user.run(id,issuer,id,email,role,status);if(mapped)identity.run(id,accessIssuer,id+"-access");
+    }
+    const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=async()=>{const r=await f.req("/office/matters/detail?id=m1",{headers});assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.match(r.headers.get("content-security-policy"),/form-action 'self'/);return r.text();};
+    const post=(action,fields,extra={})=>f.req("/office/matters/"+action,{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
+    const form=(html,action,target)=>{
+      const forms=html.split('<form class="client-edit" method="post" action="/office/matters/'+action+'">').slice(1);
+      for(const candidate of forms){
+        const fields=Object.fromEntries([...candidate.split("</form>")[0].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+        if(fields.user_id===target)return fields;
+      }throw Error("Missing assignment form");
+    };
+    const initial=await get();assert.match(initial,/Assigned staff/);assert.match(initial,/eligible@example.test/);assert.doesNotMatch(initial,/suspended-a@example.test|unmapped@example.test|accounts-a@example.test/);
+    assert.match(initial,/No recorded assignment changes/);
+    const assign=form(initial,"assign","eligible"),oldClose=matterFields(initial,"close");
+    assert.equal((await post("assign",{...assign,user_id:"unmapped"})).status,403);
+    assert.equal((await post("assign",assign,{Origin:"null"})).status,403);
+    assert.equal((await post("assign",assign,{"Cf-Access-Jwt-Assertion":"wrong-sub"})).status,403);
+    assert.equal((await post("assign",assign)).status,303);
+    assert.equal((await post("assign",assign)).status,409);
+    assert.equal((await post("close",oldClose)).status,409);
+    const linked=await get();assert.match(linked,/Assignment history/);assert.match(linked,/>Assigned</);assert.match(linked,/No eligible unassigned associates/);
+    assert.equal((await post("close",matterFields(linked,"close"))).status,303);
+    const closed=await get();assert.doesNotMatch(closed,/action="\/office\/matters\/assign"/);assert.match(closed,/New assignments require an active matter/);
+    assert.equal((await post("revoke",form(closed,"revoke","eligible"))).status,303);
+    assert.match(await get(),/>Revoked</);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE user_id='eligible'").get().n,0);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE user_id='staff'").get().n,1);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignment_history").get().n,2);
+    assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.assign","matter.close","matter.revoke"]);
+    for(const action of ["assign","revoke"])assert.equal((await f.req("/office/matters/"+action,{headers})).status,405);
+    for(const q of ["assigned_page=0","eligible_page=1&eligible_page=2","history_page=x"])assert.equal((await f.req("/office/matters/detail?id=m1&"+q,{headers})).status,400);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const associate=await f.login("office","staff"),ah={...headers,Cookie:associate.cookie};
+    assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,403);
+    for(const action of ["assign","revoke"])assert.equal((await f.req("/office/matters/"+action,{method:"POST",headers:ah,body:new URLSearchParams(assign)})).status,403);
   }finally{f.sql.close();}
 });
