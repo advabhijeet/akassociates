@@ -4,6 +4,9 @@ import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs"
 import {mutateClient} from "./client-mutations.mjs";
 import {detailHref} from "./client-directory.mjs";
 import {mutateMatter} from "./matter-mutations.mjs";
+import {mutatePublication} from "./publication-mutations.mjs";
+import {CLIENT_HEARINGS,CLIENT_HEARING_DETAIL,clientHearingData} from "./client-hearings.mjs";
+import {isClientHearingPage,clientHearingPage} from "./client-workspace.mjs";
 import {mutateHearing} from "./hearing-mutations.mjs";
 import {hearingDetailHref} from "./hearing-directory.mjs";
 import {mutateAssignment} from "./assignment-mutations.mjs";
@@ -241,9 +244,10 @@ export function createAuthHandler(deps = {}) {
         const matterAction=path.match(/^\/office\/matters\/(create|edit|add-clients|close|reopen|archive|restore)$/)?.[1];
         const assignmentAction=path.match(/^\/office\/matters\/(assign|revoke)$/)?.[1];
         const hearingAction=path.match(/^\/office\/hearings\/(create|edit|complete|cancel)$/)?.[1];
+        const publicationAction=path.match(/^\/office\/hearings\/(publish|withdraw)$/)?.[1];
         const privateRead=path.match(/^\/office\/(clients|matters)\/search$/)?.[1];
         const picker=path==="/office/matters/pick-clients";
-        const allowed=action||matterAction||assignmentAction||hearingAction||privateRead||picker?"POST":"GET";
+        const allowed=action||matterAction||assignmentAction||hearingAction||publicationAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -265,6 +269,14 @@ export function createAuthHandler(deps = {}) {
           const result=await mutateClient(db,p,access,readCookie(request,SESSION),request,cfg.origin,action);
           if(result.status===303)return redirect(cfg.origin+detailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status);
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if (publicationAction) {
+          if(p.role!=="owner")return denied();
+          const result=await mutatePublication(db,p,access,readCookie(request,SESSION),request,cfg.origin,publicationAction);
+          if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
           if(result.status===403)return denied();
           return unavailable();
         }
@@ -302,9 +314,11 @@ export function createAuthHandler(deps = {}) {
       if (clientPath(path)) {
         if (request.method !== "GET") return method("GET");
         const p=await currentSession(request,db);
-        if (!p) return path==="/client" ? redirect(cfg.origin+"/login?area=client",[],headers) : unauthorized();
+        if (!p) return isClientHearingPage(path) ? redirect(cfg.origin+"/login?area=client",[],headers) : unauthorized();
         if (p.role!=="client" || !await member(db,p.userId)) return denied();
-        if (path==="/client" || path==="/api/client/session") return json({status:"authenticated",area:"client",role:"client"},200);
+        if (path==="/api/client/session") return json({status:"authenticated",area:"client",role:"client"},200);
+        if (isClientHearingPage(path)) return await clientHearingPage(db,p,url,headers);
+        if (path===CLIENT_HEARINGS||path===CLIENT_HEARING_DETAIL){const result=await clientHearingData(db,p,url);return json(result.body,result.status); }
         return unavailable();
       }
       return null;
