@@ -60,7 +60,7 @@ For identifying earlier marks and comparing specifications, see [Trademark Searc
 
 ## Limitation period for filing a trademark opposition
 
-Section 21(1), as substituted by the Trade Marks (Amendment) Act, 2010, prescribes four months from advertisement or re-advertisement. Rule 42(1) applies this period by reference to publication of the relevant Journal.
+Section 21(1), as substituted by Act 40 of 2010 with effect from 8 July 2013, prescribes four months from advertisement or re-advertisement. Rule 42(1) applies this period by reference to publication of the relevant Journal.
 
 Do not calculate the period from the date on which the opponent first discovered the advertisement. Preserve the Journal entry and its publication date and calculate the deadline under the applicable law, including any legally applicable holiday or special order.
 
@@ -81,7 +81,7 @@ Prepare the notice with:
 - Verification by the opponent or duly authorised agent, distinguishing personal knowledge from information believed to be true.
 - Applicable authorisation and address for service.
 
-File Form TM-O through the permitted official filing facility, pay the applicable fee and preserve the acknowledgement. Rule 42(5) states that the Registrar ordinarily serves the notice on the applicant within three months of receipt by the appropriate office.
+File Form TM-O through the permitted official filing facility, pay the applicable fee and preserve the acknowledgement. This guide describes the published requirements; the authenticated online TM-O filing screens have not been independently tested. Rule 42(5) states that the Registrar ordinarily serves the notice on the applicant within three months of receipt by the appropriate office.
 
 A Registry processing period is not an additional period available to a party for filing.
 
@@ -120,12 +120,12 @@ Section 131 permits a discretionary extension for certain acts where the time is
 
 Judicial interpretation of the evidence periods has not been uniform.
 
-- In SAP SE v. Swiss Auto Products, 2024 SCC OnLine Del 1750, the Delhi High Court held that the two-month periods in Rules 45 and 46 are mandatory and do not permit an extension.
+- In the consolidated Division Bench judgment in Mahesh Gupta v. Registrar of Trademarks and SAP SE v. Swiss Auto Products, 2024:DHC:2017 (13 March 2024), the Delhi High Court held that the two-month periods in Rules 45 and 46 are mandatory and do not permit an extension.
 - In Black Diamond Motors Pvt. Ltd. v. Registrar of Trade Marks, Mumbai, decided on 17 June 2026, the Bombay High Court took a different view in rectification proceedings involving Rule 45 through Rule 98, holding that the evidence deadline is directory and that Section 131 can permit an extension.
 - In V-Guard Industries Limited v. M/s Kangaro Industries, LPA No. 18 of 2026, decided on 30 July 2026, the Madras High Court Division Bench adopted the mandatory interpretation of Rule 45.
-- In Kumar Equipments (India) Pvt. Ltd. v. Registrar of Trademark, 2026:DHC:9718, the Delhi High Court applied the mandatory interpretation and considered the significance of service on the attorney of record.
+- In Kumar Equipments (India) Pvt. Ltd. v. Registrar of Trademark, 2026:DHC:9718, paragraphs 14–27, the Delhi High Court treated valid service on the attorney of record as sufficient on the facts, rejected the use of review under Section 127(c) to reopen the abandoned opposition, and recognised the distinct remedy of rectification.
 
-The Supreme Court proceedings arising from Black Diamond Motors, SLP(C) No. 26470/2026, involve the conflicting interpretations. The reported order of 24 August 2026 issued notice and stayed the relevant rectification proceedings; it should not be represented as a general extension of evidence deadlines. The latest docket and orders must be checked before relying on any proposed extension or restoration.
+The proceedings in Black Diamond Motors, SLP(C) No. 26470/2026, concern the conflicting interpretations. The Delhi High Court in Kumar Equipments (paragraph 23) records the issuance of notice and stay of the underlying rectification proceedings by the Supreme Court. The reported interim order is dated 24 August 2026. A case-specific stay is not a general extension of evidence deadlines. The complete current Supreme Court docket and subsequent orders could not be independently verified for this guide; no assertion is made that the interim order remains operative or that the issue has been finally decided. Check the latest docket before relying on any proposed extension or restoration.
 
 The practical course is to comply within the original period, preserve proof of valid service and seek case-specific advice immediately if default has occurred. The availability and maintainability of an extension, further-evidence request, review or appeal depend on the facts and applicable authority.
 
@@ -208,14 +208,13 @@ For the wider registration process, see [Trademark Registration in India](/updat
 
 ## Primary references and judicial materials
 
-- [Trade Marks Act, 1999 — India Code](https://www.indiacode.nic.in/handle/123456789/1993): Sections 9, 11, 12, 18–23, 27, 34, 47, 57, 91, 127 and 131.
+- [Trade Marks Act, 1999 — consolidated India Code text](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_11_60_00004_199947_1517807323972&filename=a1999-47.pdf&type=actfile): Sections 9, 11, 12, 18–23, 27, 34, 47, 57, 91, 127 and 131.
 - [Trade Marks Rules, 2017 — IP India](https://ipindia.gov.in/tm-rules-2017): Rules 42–53, 98, 108, 109 and 115.
 - [Official forms and government fees — IP India](https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees): First Schedule, Entry 2.
-- [Official trademark application workflow](https://ipindia.gov.in/trademark-application-workflow).
 - [Kumar Equipments (India) Pvt. Ltd. v. Registrar of Trademark, 2026:DHC:9718 — Delhi High Court judgment](https://delhihighcourt.nic.in/app/showFileJudgment/68727102026CAT412026_172848.pdf).
-- SAP SE v. Swiss Auto Products, 2024 SCC OnLine Del 1750.
-- Black Diamond Motors Pvt. Ltd. v. Registrar of Trade Marks, Mumbai, Commercial Miscellaneous Petition No. 23 of 2026, judgment dated 17 June 2026.
-- V-Guard Industries Limited v. M/s Kangaro Industries, LPA No. 18 of 2026, judgment dated 30 July 2026.
-- Black Diamond Motors Pvt. Ltd. v. Registrar of Trade Marks, Mumbai & Anr., SLP(C) No. 26470/2026. Verify the current Supreme Court docket and orders before publication.
+- [Mahesh Gupta v. Registrar of Trademarks and SAP SE v. Swiss Auto Products, 2024:DHC:2017 (judgment reproduction)](https://www.casemine.com/judgement/in/65f1c736e2644469636cca43), Delhi High Court Division Bench, 13 March 2024.
+- [Black Diamond Motors Pvt. Ltd. v. Registrar of Trade Marks, Mumbai (judgment reproduction)](https://www.casemine.com/judgement/in/6a32f7c64dd1ac63620306db), Commercial Miscellaneous Petition No. 23 of 2026, 17 June 2026.
+- [V-Guard Industries Limited v. M/s Kangaro Industries (judgment reproduction)](https://legalminuteindia.com/judgment/hc-mad-HCMA013075212025_1_2026-07-30/index.html), LPA No. 18 of 2026, 30 July 2026.
+- [Report of the Supreme Court interim order of 24 August 2026](https://www.livelawbiz.com/top-stories/supreme-court-issues-notice-on-plea-against-bombay-hc-ruling-trademark-evidence-filing-deadline-is-directory-not-mandatory-547480), SLP(C) No. 26470/2026 (secondary report). Current docket not independently verified.
 
 Verify the latest statutory amendments, applicable orders, fee schedule and procedural instructions before filing. 
