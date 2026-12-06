@@ -147,7 +147,7 @@ Do not delete documentation blindly. The current useful docs are:
 - `CHANGELOG.md`
 - `docs/README.md`
 - `docs/audits/WEBSITE_REPOSITORY_AUDIT_2026-05-06.md`
-- `docs/codex/HANDOFF.md`
+- historical Codex handoff (now guidebook Chapter 8)
 - `docs/codex/PROMPT_RULE.md`
 - `docs/google/GOOGLE_SETUP.md`
 - `docs/maintenance/operations/LEGAL_DOCUMENTATION_MAINTENANCE.md`

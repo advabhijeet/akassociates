@@ -101,7 +101,7 @@ New sitemap URLs added:
 The original version of this record contained pending internal-link work. That work was later completed through Codex/local edits and is now tracked in:
 
 ```text
-docs/codex/HANDOFF.md
+historical Codex handoff (now guidebook Chapter 8)
 CHANGELOG.md
 ```
 

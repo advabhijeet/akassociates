@@ -233,8 +233,8 @@ Update the following documents after the visual/layout patch:
 ```text
 docs/maintenance/CASE_BRIEF_TEMPLATE.md
 docs/maintenance/publishing/ARTICLE_PUBLISHING_WORKFLOW.md
-docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md
-docs/codex/HANDOFF.md
+docs/PROJECT_ROADMAP.md (Chapter 2)
+docs/PROJECT_ROADMAP.md (Chapter 8)
 ```
 
 ## Current Recommendation
