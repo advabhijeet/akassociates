@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'f58be2e543ea3b46a3318020d728c757a4fb7fa5'
+      AK_EXPECTED_RELEASE: '7e68a5aaa485dd90e559a5861ffd5ce8fbf13003'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -484,6 +484,51 @@ jobs:
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'IPR-007 live audit failed');
           NODE
+      - name: IPR-008 verify live trademark renewal and restoration article and reciprocal cluster (GET only)
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',root='dist-production',path='/updates/trademark-renewal-restoration-india.html',url=origin+path,hub='/practice/intellectual-property.html';
+          const hero='/assets/img/citadel/citadel-thumb-trademark-renewal-restoration-india.jpg',card='/assets/img/citadel/cards/citadel-thumb-trademark-renewal-restoration-india-640.jpg';
+          const manifest=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const [res,m,h,home,archive,feed,sitemap,im,ic]=await Promise.all([get(path),get(path,'text/markdown'),get(hub),get('/'),get('/legal-updates.html'),get('/feed.xml','application/xml'),get('/sitemap.xml','application/xml'),get(hero,'image/jpeg'),get(card,'image/jpeg')]);
+          const [html,md,hubHtml,homeHtml,archiveHtml,rss,xml,heroBytes,cardBytes]=await Promise.all([res.text(),m.text(),h.text(),home.text(),archive.text(),feed.text(),sitemap.text(),im.arrayBuffer(),ic.arrayBuffer()]);
+          const doc=parse(html),attr=(s,k)=>querySelector(doc,s)?.attributes?.[k];
+          const checks=[
+            {name:'Live HTML exact candidate hash',pass:res.status===200&&hash(html)===manifest.urls[url]},
+            {name:'Self canonical and indexable',pass:attr('link[rel="canonical"]','href')===url&&attr('meta[name="robots"]','content')==='index,follow'&&!/noindex|nofollow/i.test(res.headers.get('x-robots-tag')||'')},
+            {name:'Article heading, renewal procedure, deadlines, fees and disclaimer',pass:querySelectorAll(doc,'h1').length===1&&html.includes('Trademark Renewal and Restoration in India: Validity, Limitation, Procedure and Government Fees')&&html.includes('Rs 9,000')&&html.includes('Rs 13,500')&&html.includes('Rs 18,000')&&html.includes('Rule 58')&&html.includes('2026:DHC:6177')&&html.includes('2024:MHC:3109')&&html.includes('Form RG-3')&&html.includes('General information only; not legal advice or solicitation')},
+            {name:'Article return link to IPR practice',pass:!!querySelector(doc,'[data-reading-body] a[href="'+hub+'"]')},
+            {name:'IPR trademark section link to article',pass:h.status===200&&!!querySelector(parse(hubHtml),'#trademarks a[href="'+path+'"]')},
+            {name:'Archive discovery and release-accurate rotating homepage presence',pass:home.status===200&&archive.status===200&&!!querySelector(parse(archiveHtml),'a[href="'+path+'"]')&&!!querySelector(parse(homeHtml),'a[href="'+path+'"]')===!!querySelector(parse(readFileSync(root+'/index.html','utf8')),'a[href="'+path+'"]')},
+            {name:'RSS and sitemap inclusion',pass:feed.status===200&&sitemap.status===200&&rss.includes(url)&&xml.includes('<loc>'+url+'</loc>')},
+            {name:'Markdown exact candidate and reciprocal link',pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8')&&md.includes('[Intellectual Property Rights practice guide]('+origin+hub+')')},
+            {name:'Live hero JPEG exact bytes and OG image',pass:im.status===200&&/^image\/jpeg\b/i.test(im.headers.get('content-type')||'')&&hash(Buffer.from(heroBytes))===hash(readFileSync(root+hero))&&attr('meta[property="og:image"]','content')===origin+hero},
+            {name:'Live card JPEG exact bytes',pass:ic.status===200&&/^image\/jpeg\b/i.test(ic.headers.get('content-type')||'')&&hash(Buffer.from(cardBytes))===hash(readFileSync(root+card))}
+          ];
+          const priorArticles=[
+            {path:'/updates/trademark-registration-india.html',label:'Trademark Registration in India'},
+            {path:'/updates/trademark-search-classification-india.html',label:'Trademark Search and Classification in India'},
+            {path:'/updates/trademark-opposition-india.html',label:'Trademark Opposition in India'}
+          ];
+          for(const prior of priorArticles){
+            const [ph,pm]=await Promise.all([get(prior.path),get(prior.path,'text/markdown')]);
+            const [priorHtml,priorMd]=await Promise.all([ph.text(),pm.text()]);
+            checks.push({name:'Reciprocal HTML links and exact prior article: '+prior.path,pass:ph.status===200&&hash(priorHtml)===manifest.urls[origin+prior.path]&&!!querySelector(doc,'[data-reading-body] a[href="'+prior.path+'"]')&&!!querySelector(parse(priorHtml),'[data-reading-body] a[href="'+path+'"]')});
+            checks.push({name:'Reciprocal Markdown links and exact prior Markdown: '+prior.path,pass:pm.status===200&&/^text\/markdown\b/i.test(pm.headers.get('content-type')||'')&&priorMd===readFileSync(root+'/_ak-markdown'+prior.path+'.md','utf8')&&priorMd.includes('[Trademark Renewal and Restoration in India]('+url+')')&&md.includes('['+prior.label+']('+origin+prior.path+')')});
+          }
+          const report={release:manifest.release,total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          writeFileSync('../../ipr-008-live-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass),'IPR-008 live audit failed');
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -501,4 +546,5 @@ jobs:
             ipr-005-live-audit.json
             ipr-006-live-audit.json
             ipr-007-live-audit.json
+            ipr-008-live-audit.json
             live-release-manifest.json
