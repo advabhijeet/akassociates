@@ -1,0 +1,225 @@
+name: IPR-007 trademark opposition exact publication candidate
+on:
+  push:
+    branches: [article/trademark-opposition-validation-20261206]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'f58be2e543ea3b46a3318020d728c757a4fb7fa5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: npm run test:seo
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - name: Verify new article, artwork dimensions and bounded publication changes
+        run: |
+          git fetch --no-tags origin 026e0d0d714198745ae2f8d29a2ef304d867aff0
+          git worktree add --detach /tmp/ak-baseline 026e0d0d714198745ae2f8d29a2ef304d867aff0
+          (cd /tmp/ak-baseline/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',old='/tmp/ak-baseline/astro-site/dist-production',now='dist-production';
+          const path='/updates/trademark-opposition-india.html',url=origin+path,hub=origin+'/practice/intellectual-property.html';
+          const base=JSON.parse(readFileSync(old+'/release-manifest.json','utf8'));
+          const candidate=JSON.parse(readFileSync(now+'/release-manifest.json','utf8'));
+          assert.equal(base.release,'026e0d0d714198745ae2f8d29a2ef304d867aff0');
+          assert.equal(candidate.release,'f58be2e543ea3b46a3318020d728c757a4fb7fa5');
+          assert.equal(Object.keys(base.urls).length,108);
+          assert.equal(Object.keys(candidate.urls).length,109);
+          assert.deepEqual(Object.keys(candidate.urls).sort(),[...Object.keys(base.urls),url].sort());
+          const html=readFileSync(now+path,'utf8'),doc=parse(html);
+          const get=(s,a)=>querySelector(doc,s)?.attributes?.[a];
+          assert.equal(get('link[rel="canonical"]','href'),url);
+          assert.equal(get('meta[property="og:url"]','content'),url);
+          assert.equal(get('meta[name="author"]','content'),'Chambers of AK');
+          assert.equal(get('meta[property="article:published_time"]','content'),'2026-12-06T00:00:00+05:30');
+          assert.equal(get('meta[property="article:modified_time"]','content'),'2026-12-06T00:00:00+05:30');
+          assert.match(html,/Trademark Opposition in India: Procedure, Limitation, Evidence and Government Fees/);
+          assert.match(html,/four months/);assert.match(html,/two months/);assert.match(html,/Rs 2,700/);assert.match(html,/2026:DHC:9718/);assert.match(html,/26470\/2026/);
+          assert.ok(querySelector(doc,'[data-reading-body] a[href="/practice/intellectual-property.html"]'));assert.ok(querySelector(doc,'[data-reading-body] a[href="/updates/trademark-registration-india.html"]'));
+          assert.match(html,/General information only; not legal advice or solicitation/);
+          assert.ok(querySelector(doc,'[data-reading-body]'));
+          assert.ok(querySelector(doc,'.related-section'));
+          assert.equal(get('meta[property="og:image"]','content'),origin+'/assets/img/citadel/citadel-thumb-trademark-opposition-india.jpg');
+          const md=readFileSync(now+'/_ak-markdown'+path+'.md','utf8');
+          assert.ok(md.startsWith('Source: '+url+'\n'));
+          assert.ok(md.includes('[Intellectual Property Rights practice guide]('+hub+')'));
+          assert.ok(md.includes('General information only; not legal advice or solicitation'));
+          for(const f of ['/index.html','/legal-updates.html','/practice/intellectual-property.html'])assert.ok(readFileSync(now+f,'utf8').includes(path),f+' missing new article');
+          const feed=readFileSync(now+'/feed.xml','utf8'),sitemap=readFileSync(now+'/sitemap.xml','utf8');
+          assert.equal([...feed.matchAll(/<item>/g)].length,72);
+          assert.equal([...sitemap.matchAll(/<loc>/g)].length,109);
+          assert.ok(feed.includes(url));
+          assert.ok(sitemap.includes(url));
+          const hubDoc=parse(readFileSync(now+'/practice/intellectual-property.html','utf8'));
+          assert.ok(querySelector(hubDoc,'#trademarks a[href="'+path+'"]'));
+          const priorArticles=[
+            {"slug":"trademark-registration-india","prefix":"For the procedure after advertisement, including Form TM-O, counterstatements and evidence deadlines, see ","label":"Trademark Registration in India","heading":"Registration validity and renewal"},
+            {"slug":"trademark-search-classification-india","prefix":"For contested applications and the effect of opposition on multi-class filings, see ","label":"Trademark Search and Classification in India","heading":"Pre-filing checklist"},
+            {"slug":"trademark-examination-objection-reply-india","prefix":"For the distinct third-party opposition procedure after advertisement, see ","label":"Trademark Examination and Objections in India","heading":"Common mistakes to avoid"}
+          ];
+          const normalizeHtml=s=>s.replace(/>\s+</g,'><').trim();
+          const extract=s=>{const a=s.indexOf('<div class="source-article"'),b=s.indexOf('<form class="reader-tags"',a);assert.ok(a>=0&&b>a,'Reading body boundary missing');return normalizeHtml(s.slice(a,b));};
+          const stripOnce=(s,t)=>{assert.equal(s.split(t).length,2,'Expected exactly one approved link paragraph');return s.replace(t,'');};
+          const priorPaths=new Set();
+          for(const {slug,prefix,label,heading} of priorArticles){
+            const prior='/updates/'+slug+'.html';
+            priorPaths.add(prior);
+            const oldArticle=readFileSync(old+prior,'utf8'),newArticle=readFileSync(now+prior,'utf8');
+            const addedHtml='<p>'+prefix+'<a href="'+path+'">Trademark Opposition in India</a>.</p>';
+            const addedMd=prefix+'[Trademark Opposition in India]('+url+').';
+            assert.ok(querySelector(doc,'[data-reading-body] a[href="'+prior+'"]'));
+            assert.ok(querySelector(parse(newArticle),'[data-reading-body] a[href="'+path+'"]'));
+            assert.ok(md.includes('['+label+']('+origin+prior+')'));
+            assert.ok(querySelector(hubDoc,'#trademarks a[href="'+prior+'"]'));
+            assert.equal(normalizeHtml(stripOnce(extract(newArticle),addedHtml)),extract(oldArticle),prior+' reading body changed beyond approved link');
+            const oldMd=readFileSync(old+'/_ak-markdown'+prior+'.md','utf8'),newMd=readFileSync(now+'/_ak-markdown'+prior+'.md','utf8');
+            assert.equal(stripOnce(newMd,addedMd+'\n\n'),oldMd,prior+' Markdown changed beyond approved link');
+            const previousSource=readFileSync('/tmp/ak-baseline/astro-site/src/content/articles/'+slug+'.md','utf8');
+            const currentSource=readFileSync('src/content/articles/'+slug+'.md','utf8');
+            assert.equal(currentSource,previousSource.replace('## '+heading+'\n',prefix+'[Trademark Opposition in India]('+path+').\n\n## '+heading+'\n'));
+          }
+          const changes=Object.keys(base.urls).filter(u=>base.urls[u]!==candidate.urls[u]);
+          for(const u of Object.keys(base.urls)){
+            const p=new URL(u).pathname;
+            if(p.startsWith('/updates/')&&!priorPaths.has(p)){
+              assert.equal(extract(readFileSync(old+p,'utf8')),extract(readFileSync(now+p,'utf8')),u+' existing reading body changed');
+              assert.equal(readFileSync(old+'/_ak-markdown'+p+'.md','utf8'),readFileSync(now+'/_ak-markdown'+p+'.md','utf8'),u+' existing Markdown changed');
+            }
+          }
+          for(const u of changes){
+            const p=new URL(u).pathname;
+            assert.ok(['/', '/legal-updates.html','/practice/intellectual-property.html'].includes(p)||p.startsWith('/updates/'),u+' unexpected existing page change');
+          }
+          const report={release:candidate.release,newUrl:url,existingChanged:changes,canonicalPages:109,articles:72};
+          writeFileSync('article-publication-report.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          def jpeg_dimensions(p):
+              data=Path(p).read_bytes()
+              assert data[:2]==b'\xff\xd8', p
+              pos=2
+              while pos<len(data):
+                  assert data[pos]==255,p
+                  while data[pos]==255: pos+=1
+                  marker=data[pos];pos+=1
+                  size=int.from_bytes(data[pos:pos+2],'big')
+                  if marker in (0xc0,0xc1,0xc2,0xc3):
+                      h,w=struct.unpack('>HH',data[pos+3:pos+7])
+                      return w,h
+                  pos+=size
+              raise AssertionError(p)
+          for path,expected in [
+              ('dist-production/assets/img/citadel/citadel-thumb-trademark-opposition-india.jpg',(1200,675)),
+              ('dist-production/assets/img/citadel/cards/citadel-thumb-trademark-opposition-india-640.jpg',(640,360))]:
+              assert jpeg_dimensions(path)==expected,path
+              print(path,expected)
+          PY
+      - name: Inventory retired internal hyperlinks in all generated canonical pages
+        run: |
+          node --input-type=module - <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelectorAll} from 'ultrahtml/selector';
+          import {decodeHTML} from 'entities';
+          const origin='https://chambersofak.in';
+          const m=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          const aliases=new Map(Object.entries({
+            '/services/cheque-bounce-lawyer-bihar.html':'/services/cheque-bounce-lawyer-patna.html',
+            '/services/civil-litigation-lawyer-bihar.html':'/services/civil-litigation-lawyer-patna.html',
+            '/services/msme-recovery-lawyer-delhi.html':'/services/msme-recovery-lawyer-delhi-ncr.html',
+            '/services/property-dispute-lawyer-bihar.html':'/services/property-dispute-lawyer-patna.html',
+            '/index.html':'/'
+          }));
+          const canonical=new Set(Object.keys(m.urls).map(x=>new URL(x).pathname));
+          const retired=[],otherRedirects=[],noncanonicalHost=[];
+          let links=0;
+          for(const source of Object.keys(m.urls)){
+            const p=new URL(source).pathname;
+            const doc=parse(readFileSync('dist-production'+(p==='/'?'/index.html':p),'utf8'));
+            for(const a of querySelectorAll(doc,'a[href]')){
+              const raw=decodeHTML(a.attributes.href||'');
+              if(!raw||raw.startsWith('#'))continue;
+              let u;try{u=new URL(raw,source)}catch{continue}
+              if(!['http:','https:'].includes(u.protocol)||!['chambersofak.in','www.chambersofak.in'].includes(u.hostname))continue;
+              links++;
+              const path=u.pathname,expanded=path.endsWith('.html')?path:path.replace(/\/$/,'')+'.html';
+              const target=aliases.get(path)||aliases.get(expanded);
+              const row={source,href:raw,path};
+              if(target)retired.push({...row,target});
+              else if(!canonical.has(path)&&canonical.has(expanded))otherRedirects.push({...row,target:expanded});
+              if(u.origin!==origin)noncanonicalHost.push(row);
+            }
+          }
+          const report={release:m.release,pages:Object.keys(m.urls).length,links,retired,otherRedirects,noncanonicalHost};
+          writeFileSync('retired-link-inventory.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-linux-manifest-and-inventory
+          path: |
+            astro-site/dist-production/release-manifest.json
+            astro-site/retired-link-inventory.json
+            astro-site/article-publication-report.json
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-browser.mjs
+      - run: node scripts/test-publishing.mjs
+  windows:
+    needs: linux
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'f58be2e543ea3b46a3318020d728c757a4fb7fa5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Confirm LF policy under Windows CRLF defaults
+        shell: pwsh
+        run: |
+          git -C .. -c core.autocrlf=true checkout-index --force --all
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $eol = git ls-files --eol ../robots.txt ../updates/msme-45-days-payment-rule.html
+          $eol
+          if (@($eol).Count -ne 2 -or @($eol | Where-Object { $_ -notmatch 'w/lf' }).Count -ne 0) { throw 'Expected LF website inputs' }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: npm run test:seo
+      - uses: actions/download-artifact@v4
+        with:
+          name: seo-linux-manifest-and-inventory
+          path: linux-reference
+      - name: Compare all canonical hashes across operating systems
+        shell: pwsh
+        run: |
+          node -e "const a=require('node:assert/strict'); const fs=require('node:fs'); const win=JSON.parse(fs.readFileSync('dist-production/release-manifest.json')); const lin=JSON.parse(fs.readFileSync('../linux-reference/dist-production/release-manifest.json')); a.deepEqual(win,lin); console.log('All '+Object.keys(win.urls).length+' canonical hashes and release match across Linux and Windows');"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: node scripts/test-production.mjs
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
