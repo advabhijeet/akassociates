@@ -150,6 +150,8 @@ A review before the Registrar under Section 127(c) and Rule 119 is a separate re
 
 Acceptance at examination does not amount to registration. Publication ordinarily follows acceptance, subject to the exceptional pre-acceptance publication provisions in Section 20. A third party may oppose within the prescribed four-month period from advertisement or republication.
 
+For the distinct third-party opposition procedure after advertisement, see [Trademark Opposition in India](/updates/trademark-opposition-india.html).
+
 ## Common mistakes to avoid
 
 - Treating the examination report as a final refusal.

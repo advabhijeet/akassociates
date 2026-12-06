@@ -130,6 +130,8 @@ The opposition process may involve evidence and a hearing. Where there is no opp
 
 No fixed total registration time is assured. Examination, deficiencies, objections, hearings and opposition can affect the duration. Expedited processing under Rule 34 is a separate procedure, not a guaranteed registration date.
 
+For the procedure after advertisement, including Form TM-O, counterstatements and evidence deadlines, see [Trademark Opposition in India](/updates/trademark-opposition-india.html).
+
 ## Registration validity and renewal
 
 Under Section 25, registration is valid for ten years and may be renewed for further ten-year periods. Section 23(1) generally deems registration effective from the application date, subject to Section 154.

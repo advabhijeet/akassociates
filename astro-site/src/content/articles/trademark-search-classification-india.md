@@ -122,6 +122,8 @@ Different classes do not automatically prevent confusion. Conversely, being in t
 
 Search relevant market sources, such as trade directories, websites, product listings and business records, to identify possible unregistered use. Company-name and domain availability checks do not replace trademark clearance.
 
+For contested applications and the effect of opposition on multi-class filings, see [Trademark Opposition in India](/updates/trademark-opposition-india.html).
+
 ## Pre-filing checklist
 
 - Confirm the actual proprietor of the proposed mark.
