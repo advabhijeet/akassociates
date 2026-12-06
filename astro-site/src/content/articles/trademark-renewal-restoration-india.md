@@ -66,7 +66,7 @@ If the mark is removed for non-payment and the proprietor discovers that fact in
 
 The date of actual registration can be important where examination, opposition or other proceedings take several years.
 
-Rule 58(2) addresses registrations granted in the six months before renewal becomes due. Rule 58(3) addresses registrations granted after the renewal date has already passed. In both situations, the rule permits payment within six months after actual registration.
+Rule 58(2) addresses registrations granted in the six months before renewal becomes due. Rule 58(3) addresses registrations granted after the renewal date has already passed. In both situations, the rule permits payment within six months after actual registration. The notified rule also provides for removal following non-payment within that period, subject to Rule 60; formal removal and its advertisement must be distinguished from the mere expiry of that period.
 
 For example, if an application filed on 15 March 2017 is actually registered on 15 December 2026, the first ordinary expiry is around 15 March 2027. The Rule 58(2) window is calculated from actual registration, giving a six-month reference point of 15 June 2027. This does not shift the underlying ten-year renewal cycle.
 
@@ -152,7 +152,7 @@ Section 25(3) requires the Registrar to notify the proprietor before expiry. Und
 
 The current prescribed notice is Form RG-3. Older proceedings and judgments frequently refer to Form O-3 under earlier rules. Identify the applicable rule and notice form according to the period and facts of the registration.
 
-Rule 59 requires advertisement of removal in the Journal. Rule 61 requires notice and advertisement following renewal or restoration and renewal.
+Rule 59 requires advertisement of removal in the Journal. Rule 61 requires notice to the registered proprietor and every registered user, as well as advertisement in the Journal, following renewal or restoration and renewal.
 
 Maintain an accurate address for service and monitor registration records independently. A proprietor should not deliberately allow a renewal deadline to pass in expectation that a notice defect will later provide a remedy.
 
@@ -160,15 +160,15 @@ Maintain an accurate address for service and monitor registration records indepe
 
 Distinguish three situations: a mark whose term has expired but which remains on the register, a mark validly removed for non-payment, and a mark removed without compliance with the applicable notice procedure.
 
-In Jaisuryas Retail Ventures Pvt. Ltd. v. Registrar of Trade Marks, 2024:MHC:3109, the Madras High Court distinguished renewal from restoration and interpreted Rule 57(1) as fixing the earliest renewal date. It considered whether marks remaining on the register could be renewed despite expiry.
+In Jaisuryas Retail Ventures Pvt. Ltd. v. Registrar of Trade Marks, 2024:MHC:3109 (13 August 2024), the Madras High Court held that Rule 57(1) fixes the earliest renewal date rather than a final date where a mark has not been removed. On the particular facts, the assignee first had to obtain registration of the assignment and was then permitted to apply for renewal within one month of that recordal. The Court distinguished a case involving duly served renewal notice. See paragraphs 11–15.
 
-The official IP India October 2026 judicial digest reports that the Madras High Court applied that approach in R. Booma Rani v. Registrar of Trade Marks, W.P.(IPD) No. 14 of 2026, decided on 1 October 2026, involving delayed registration and a mark that had not been formally removed.
+The official IP India October 2026 judicial digest reports that the Madras High Court applied that approach in R. Booma Rani v. Registrar of Trade Marks, W.P.(IPD) No. 14 of 2026, decided on 1 October 2026. The mark had been registered after its first renewal date and remained on the register despite the portal's rejection of renewal. The reported order permitted Form TM-R within four weeks of receipt of the order, with the prescribed fee and any applicable surcharge, and directed the Registry to enable filing. The relief was based on non-removal, not a general condonation of delay or a rule that the six-month period always begins on receipt of the certificate.
 
-In Arun Kumar Gupta v. Registrar of Trademarks, 2026:DHC:6177, decided on 17 July 2026, the Delhi High Court dealt with the mark ODEON and directed restoration in circumstances where the required renewal notice had not been issued. The decision concerns the legality of the particular removal, rather than creating a general unlimited statutory restoration period.
+In Arun Kumar Gupta v. Registrar of Trademarks, 2026:DHC:6177, decided on 17 July 2026, the Delhi High Court dealt with the mark ODEON and directed restoration in circumstances where the required renewal notice had not been issued. The Court directed reinstatement and permitted an appropriate renewal application within six weeks, subject to prescribed fees and other formalities. The decision concerns the legality of the particular removal, rather than creating a general unlimited statutory restoration period. See paragraphs 8–10.
 
 These authorities do not make every late renewal automatically permissible. Examine the actual register, the applicable historical rules, notice and service evidence, reasons for delay and potential third-party interests. Where necessary, consider the appropriate statutory remedy or judicial review, subject to maintainability and delay.
 
-The later Madras decision is described using the published Registry digest and available reporting; its full official judgment and the appellate status of these authorities require further verification before case-specific reliance.
+The later Madras decision is described using the official Registry digest and available reporting, not independently verified full judgment text. The current appellate status of these authorities has not been independently established. Obtain the applicable judgment and check subsequent orders before case-specific reliance.
 
 ## What happens to rights after removal?
 
@@ -210,11 +210,11 @@ For the wider legal framework, see the [Intellectual Property Rights practice gu
 ## Primary references and judicial materials
 
 - [Trade Marks Act, 1999 — IP India](https://ipindia.gov.in/tm-act-1999): Sections 23, 25–28, 45, 47, 57–59 and 154.
-- [Trade Marks Rules, 2017 — IP India](https://ipindia.gov.in/tm-rules-2017): Rules 57–61.
+- [Trade Marks Rules, 2017 — IP India](https://ipindia.gov.in/tm-rules-2017): Rules 57–61. Consult the [notified rules PDF](https://www.ipindia.gov.in/frontend/pdf/trade-mark/act/1_69_1_Trade_Marks_Rules_2017.pdf) for the complete wording of Rule 58.
 - [Official forms and fees directory](https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees): First Schedule, Entry 3.
 - [Official Form TM-R](https://ipindia.gov.in/frontend/pdf/trade-mark/Form-and-Fees/FORM-TM-R.pdf).
 - [Jaisuryas Retail Ventures Pvt. Ltd. v. Registrar of Trade Marks, 2024:MHC:3109 — judgment reproduction](https://www.casemine.com/judgement/in/66cc98f09ded974bea0d93fd), decided 13 August 2024.
 - [Arun Kumar Gupta v. Registrar of Trademarks, 2026:DHC:6177 — court judgment](https://delhihighcourt.nic.in/app/showFileJudgment/JIS17072026WO282026_232957.pdf), decided 17 July 2026; also discussed in the [July 2026 IP India judicial digest](https://ipindia.gov.in/resource/bouddhik-nyayavritt-ip-lex/docs/833).
-- R. Booma Rani v. Registrar of Trade Marks, W.P.(IPD) No. 14 of 2026, decided 1 October 2026, as reported in the [October 2026 IP India judicial digest](https://ipindia.gov.in/resource/bouddhik-nyayavritt-ip-lex/docs/854).
+- R. Booma Rani v. Registrar of Trade Marks, W.P.(IPD) No. 14 of 2026, decided 1 October 2026, as reported in the [October 2026 IP India judicial digest](https://ipindia.gov.in/resource/bouddhik-nyayavritt-ip-lex/docs/854), [digest PDF, printed pages 79–81](https://ipindia.gov.in/storage/uploads/docs-operator/e9ebcf9d-2dce-4b49-ab89-ce4c4ddd84a1.pdf#page=79).
 
 Verify the current rules, government fee schedule, relevant judicial authorities and official filing requirements before taking action.
