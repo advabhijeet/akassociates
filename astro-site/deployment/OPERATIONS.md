@@ -1,7 +1,7 @@
 # Production operations — AK-017
 
 ## Deployment configuration (account separation, 4 December 2026)
-Repository advabhijeet/akassociates, branch astro-migration. The main branch retains legacy website files and is also used for separate portal development; do not publish the Astro site from main. Last validated application release 9e79bec8ecac701c59964ad0e5000dafed42fd5a.
+Repository advabhijeet/akassociates, branch astro-migration. The main branch retains legacy website files and is also used for separate portal development; do not publish the Astro site from main. Last independently verified live release (6 December 2026): 7e68a5aaa485dd90e559a5861ffd5ce8fbf13003; Worker version 1c8fe042-f1e0-4580-a9bc-f2391b0a1ce4; independent live audit 47670709826. Public release marker remains this SHA until a new deployment is verified.
 
 | Setting | Production | Staging |
 |---|---|---|
@@ -28,6 +28,7 @@ Before any deployment, verify the active Wrangler OAuth profile with `npx wrangl
 6. Notify search engines only for approved substantive additions/updates/removals after live verification (see publishing). Keep pre/post manifests and CI evidence. Documentation-only changes need no IndexNow submission. The production-candidate workflow's indexnow-production.mjs --initial invocation is a dry run (no --send), not a repeat initial submission.
 
 ## Documentation-only releases
+A documentation candidate is not itself a live application release. Keep it on a separate branch for review and exact-output comparison; never advance the pinned live audit merely because documentation was committed. Compare full canonical URL/hash maps and production assets, allowing only the expected release identifier change. No deployment is needed just to review a documentation PR.
 If Git integration is restored in the independent account, a documentation-only promotion to astro-migration may trigger a build/deploy; prepare-production.mjs records the checked-out Git SHA in release-manifest.json even if HTML content hashes are identical. Before promotion compare the exact candidate's output to the current baseline, retain old manifest and deployment version, and apply the release procedure. After deployment verify the new manifest and rerun the pinned independent live audit. Do not mistake a documentation-only commit for a new article or automatically send IndexNow notifications. Keep the candidate branch separate until validation and owner review are complete.
 
 ## Infrastructure

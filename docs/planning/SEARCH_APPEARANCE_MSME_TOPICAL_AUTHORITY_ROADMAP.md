@@ -1,8 +1,12 @@
 ﻿# Search Appearance + MSME Topical Authority Roadmap
 
-Last updated: 2026-05-20
+Original plan: 2026-05-20. Status reconciliation: 2026-12-06.
 
-## Status
+## Current status
+
+The 31-article MSME cluster and its four reading groups passed live audit 47670709826 at release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`; 73 articles and 110 canonical URLs sitewide. Technical hub, redirect and discovery work is implemented. Actual rankings/indexing and competitor performance require fresh evidence. Prioritize legal accuracy of ODR/Samadhaan, amendment implementation and Bihar/Delhi procedures before additional near-duplicate topics. IPR is an active additional cluster. Current source and release instructions are in astro-site; the May phase list and implementation log below are historical planning context, not uncompleted mandatory work. Do not reintroduce promotional article CTAs. See master roadmap and monitoring.
+
+## Historical starting status
 
 This roadmap begins after completion of:
 
@@ -56,7 +60,7 @@ Target sitelinks Google may eventually show:
 
 Google controls sitelinks automatically. The website can only improve eligibility through clear navigation, crawlable structure, concise titles, useful internal links, sitemap hygiene, and distinct page purposes.
 
-## Competitor Observation: NB Associates
+## Historical Competitor Observation: NB Associates (May 2026; reverify current results)
 
 NB Associates appears frequently for MSME-related queries because its site repeatedly reinforces:
 
@@ -281,7 +285,7 @@ For every new major page or article:
 5. check coverage after 48–72 hours;
 6. monitor impressions after 7–14 days.
 
-## First Implementation Sequence
+## Historical First Implementation Sequence
 
 1. MSME Recovery Hub v1
 2. Arbitration Hub v1

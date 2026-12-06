@@ -1,10 +1,10 @@
 # Active Documentation Index
 
-Last reconciled: **16 October 2026**
+Last reconciled: **6 December 2026**
 
-Use this file to identify current instructions and project status. Where older documentation says publishing is paused or lists 30 articles, the 16 October 2026 project roadmap and repository registry supersede that historical checkpoint.
+Use this file to identify current instructions and project status. Older static-site and October status documents are historical where inconsistent with the Astro production workflow. The public website source is astro-migration; main is separate portal/legacy development.
 
-## Status definitions (16 October 2026)
+## Status definitions (6 December 2026)
 
 - **Production:** implemented in the public website; do not infer that Google has indexed every URL.
 - **Active operations:** maintained or executed as ongoing website, publishing, legal-review or SEO work.
@@ -13,7 +13,7 @@ Use this file to identify current instructions and project status. Where older d
 - **Deferred / planned:** not currently authorised as a production feature; not a blocker for routine article publication.
 - **Historical:** preserves an older plan or checkpoint but must not override current operational documentation.
 
-The official registry currently contains **48** article entries, the RSS feed **48** items and the sitemap **83** URL elements. These represent repository totals checked on 16 October 2026, not a verified Google index count.
+The independently verified production release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` contains **73** articles (51 legacy + 22 native), **73** RSS items and **110** canonical sitemap URLs. These are release totals, not Google indexed counts.
 
 ## Start here
 
@@ -43,8 +43,11 @@ The official registry currently contains **48** article entries, the RSS feed **
 
 | Document | Status |
 |---|---|
-| `docs/maintenance/publishing/ARTICLE_PUBLISHING_WORKFLOW.md` | Active operations |
-| `docs/maintenance/publishing/ARTICLE_HTML_TEMPLATE.md` | Active template |
+| `astro-site/migration/PUBLISHING.md` | Current production publishing authority |
+| `astro-site/deployment/OPERATIONS.md` | Current deployment authority |
+| `astro-site/deployment/MONITORING.md` | Current monitoring authority |
+| `docs/maintenance/publishing/ARTICLE_PUBLISHING_WORKFLOW.md` | Legacy HTML reference; not native Astro instructions |
+| `docs/maintenance/publishing/ARTICLE_HTML_TEMPLATE.md` | Legacy template |
 | `docs/maintenance/publishing/ARTICLE_REUSABLE_MODULES.md` | Production reference |
 | `docs/maintenance/publishing/CHAMBERS_ARTICLE_AND_SOCIAL_GUIDELINES.md` | Active standard |
 | `docs/maintenance/operations/LEGAL_DOCUMENTATION_MAINTENANCE.md` | Active operations |
@@ -73,7 +76,7 @@ The official registry currently contains **48** article entries, the RSS feed **
 | `docs/maintenance/modules/reading-progress.md` | Standalone extraction deferred; in-page behavior already present |
 | `docs/maintenance/modules/article-comments.md` | Planned; backend and moderation required |
 | `docs/maintenance/product/CITADEL_OF_KANG_THEME_MANAGER.md` | Deferred; no authenticated CMS |
-| `docs/maintenance/product/CLIENT_PORTAL_ROADMAP.md` | Deferred; security/backend prerequisites |
+| `docs/maintenance/product/CLIENT_PORTAL_ROADMAP.md` | Separate staging track; current implementation evidence on main in portal/ |
 
 ## Standards
 
@@ -89,6 +92,8 @@ The official registry currently contains **48** article entries, the RSS feed **
 |---|---|
 | `docs/planning/SEARCH_APPEARANCE_MSME_TOPICAL_AUTHORITY_ROADMAP.md` | Active supporting plan |
 | `docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md` | Active content queue |
+| `docs/seo/SEO_ROADMAP.txt` | Active search strategy |
+| `docs/planning/CHAMBERS_OF_AK_PLATFORM_V2_ROADMAP.md` | Active product boundaries and proposed development |
 | `docs/planning/LEGAL_MONITORING_AND_ORIGINAL_ARTICLE_WORKFLOW.md` | Active monitoring workflow |
 | `docs/planning/LEGAL_MONITORING_OUTPUT_TEMPLATE.md` | Active template |
 | `docs/planning/LEGAL_SOURCE_WATCHLIST.md` | Active source list |

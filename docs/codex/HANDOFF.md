@@ -13,7 +13,7 @@ Use this document only when a repository change cannot be completed directly thr
 
 When Codex completes an item:
 
-1. Sync with the latest `main` branch.
+1. Select the correct product branch: `astro-migration` for the public Astro site; `main` only for separately authorised portal/legacy work. Never cross-promote.
 2. Apply the change locally.
 3. Run the relevant checks.
 4. Commit with a clear message.
@@ -32,9 +32,13 @@ Rules:
 - Codex/local automation may perform browser smoke tests or live route checks when it has a functioning browser/network environment.
 - Record source checks, local smoke tests, live visual checks and manual user checks separately.
 
-## Current handoff — 16 October 2026
+## Current handoff — 6 December 2026
 
-This supersedes the former **May 2026** "Current Repository State" and "Active Handoff Items" below. Completed May tasks have been retained in the historical section. Consult the latest `main`, `docs/PROJECT_ROADMAP.md`, `docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md` and `CHANGELOG.md` before any change.
+Public live release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`, 73 articles / 110 canonical URLs, IPR-008 live audit 47670709826 passed. Current public workflow: `astro-site/migration/PUBLISHING.md` and `astro-site/deployment/OPERATIONS.md`; current queue and monitoring: master roadmap and MONITORING.md. Priorities: documentation reconciliation, MSME procedural legal audit, proposed IPR-009, fresh search evidence. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
+
+## Historical handoff — 16 October 2026 (superseded for public operations)
+
+This supersedes the former **May 2026** "Current Repository State" and "Active Handoff Items" below. Completed May tasks have been retained in the historical section. Historical instruction (do not apply to current public release): consult the then-current `main`, `docs/PROJECT_ROADMAP.md`, `docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md` and `CHANGELOG.md` before any change.
 
 **Repository snapshot (main `ccdf7a0`, 13 October 2026):**
 

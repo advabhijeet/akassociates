@@ -1,63 +1,73 @@
 # Chambers of AK — Master Roadmap
 
-Last reconciled: **16 October 2026** (repository main at `ccdf7a0`; counts are code-level, not Search Console indexing results)
+Last reconciled: **6 December 2026 (IST)**. Public production release: `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` (IPR-008). This is the active project roadmap; historical plans are not production instructions.
 
-This is the single active roadmap for the Chambers of AK public website, the Chambers Citadel production frontend, article publishing, SEO operations and future product work.
+## Product boundaries and current state
 
-## Product boundaries
+| Track | Status | Source of truth |
+|---|---|---|
+| Public website | Production; Astro static build on Cloudflare Worker | `astro-migration`, `astro-site/` |
+| Citadel visual system | Production design; maintain responsive, accessible UI | Astro components and shared assets |
+| Editorial workflow | Active native Markdown publishing, owner approval, exact-candidate CI, manual Cloudflare release | `astro-site/migration/PUBLISHING.md` |
+| Search and analytics | Technical validation implemented; actual index coverage, field CWV and conversion reporting require fresh evidence | `astro-site/deployment/MONITORING.md` |
+| Authenticated editorial CMS | Proposed; no approved implementation | Separate protected management layer |
+| Secure chambers portal | Separate staging development, not a live client product | `main`, `portal/`; portal-specific documentation and gates |
+| Standalone Citadel theme | Deferred | Historical theme-lab records |
 
-### Chambers of AK public website
+Never publish the Astro site from main or merge unrelated portal changes into the website. Public repository source and assets must not contain confidential client records, credentials or private documents. Keep Cloudflare accounts and environments separate.
 
-**Status:** production.
+## Verified public baseline
 
-The repository owns the public static website, Chambers-specific branding and content, legal articles, practice and service pages, enquiry flows, discovery files, analytics integrations and compliance pages.
+| Metric | Value |
+|---|---:|
+| Static routes | 116 |
+| Indexable canonical pages / sitemap URLs | 110 |
+| Published articles / RSS items | 73 |
+| Legacy article sources | 51 |
+| Native published Markdown articles | 22 |
+| MSME hub articles | 31 |
+| IPR articles (excluding practice hub) | 7 |
+| Negotiated Markdown representations | 75 |
+| Link checks | 5550 |
+| Local image checks | 1029 |
+| JSON-LD entries | 247 |
+| Blocking SEO errors | 0 |
 
-### Chambers Citadel v1
+IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Windows validation [47660390954](https://github.com/advabhijeet/akassociates/actions/runs/47660390954), post-promotion CI 47669301495/47669301511/47669301542, Worker version `1c8fe042-f1e0-4580-a9bc-f2391b0a1ce4`, successful [live audit 47670709826](https://github.com/advabhijeet/akassociates/actions/runs/47670709826). Owner supplied Search Console live-test and indexing-request confirmation on 6 December; actual Google indexing unverified. The legal-tools JSON-LD applicability warning remains non-blocking. IPR-008 explicitly qualifies full R. Booma Rani judgment, appellate status, PDF visual verification and authenticated TM-R interface limitations.
 
-**Status:** production baseline.
+## Execution priorities
 
-The current Citadel-derived Chambers implementation includes the active visual theme, light and dark modes, Global Shell, article modules, Insights modules and semantic page-template modules.
+1. Reconcile documentation before further editorial work. Maintain an exact release record, including the separate live SHA.
+2. Audit MSME ODR/Samadhaan and state-specific filing instructions; verify official transition dates and MSMED Amendment Act 2026 commencement, rules and judgments before edits. Preserve established canonical URLs; maintain 31-article cluster and expand only for distinct intent.
+3. Evaluate IPR-009 trademark infringement and passing off, then rectification, assignment/licensing, industrial designs and other IPR topics. Research and owner approval remain mandatory.
+4. Obtain fresh Search Console and Bing/GA4 evidence; address indexing, query gaps, low CTR and legal-content decay. Preserve Patna/Bihar positioning and accurate jurisdictional scope; MSME remains the primary visibility priority.
+5. Expand arbitration, NI Act, commercial recovery, property/RERA, consumer and SARFAESI coverage using the topic queue. Avoid redundant articles and thin location pages.
+6. Audit current calculators and resources before proposing new tools. Possible extensions: trademark renewal/fee estimator, limitation and interest tools, document checklists and official legal-resource directory. Require statutory assumptions, boundary tests and appropriate disclaimers.
+7. Evaluate authorised editorial CMS and controlled deployment automation without replacing the stable Astro public architecture. Preserve legal approval, preview, exact-commit validation, production authorization, live audit and rollback.
+8. Continue secure portal work independently according to portal-specific milestones and explicit staging/production gates.
 
-### Citadel of Kang theme pack
+## Proposed planning horizons (not deadlines or approved release commitments)
 
-**Status:** production configuration and runtime modules implemented inside Chambers; standalone theme packaging/extraction deferred.
+| Period | Focus |
+|---|---|
+| December 2026 | MSME legal-content review, IPR enforcement, fresh search evidence |
+| January 2027 | Arbitration/NI Act and selective content refresh |
+| February 2027 | Legal tools, checklists, practice-page quality |
+| March 2027 | CMS/controlled automation architecture |
+| April–June 2027 | Approved CMS implementation and operational integrations, subject to security and capacity |
 
-Public-safe configuration, a production module manifest and runtime segmentation were completed during July cleanup. A neutral standalone release has **not** been approved or delivered; continue to keep theme-development work outside the production asset boundary.
+Directional article milestones: 100 then 200 total, selective MSME expansion toward 50+, IPR toward 15 then 25+. No quotas; quality and search intent take precedence. Actual indexing, rankings, conversion or revenue outcomes are not guaranteed. See the monitoring plan for the separate evidence-based search targets.
 
-### Citadel Manager / Website CMS
+## Standing requirements
 
-**Status:** planned; not built.
+- Use official legal sources and disclose material verification limits. No invented citations, outcome promises, misleading specialization/location claims or solicitation. No embedded promotional article enquiry CTAs; retain the shared informational disclaimer.
+- Keep canonical URLs, primary-source links, accessibility, consent, metadata, RSS, sitemap, structured data, and negotiated Markdown correct. Do not hand-edit generated output.
+- Preserve original publication dates, change modified dates for substantive revisions only, and use unbranded editorial artwork without official-affiliation implications.
+- No paid services, ads, public comments, new service pages, team profiles, portal production data or automatic deployment without applicable owner approval.
+- Document-only commits also change generated release markers if deployed; compare HTML hashes and use the normal release gate before any production promotion. Do not send IndexNow for documentation-only changes.
+- Check current portal evidence in main, not this branch's old portal notes; never infer live acceptance from merged code.
 
-A real manager requires authenticated local or server-side tooling. Do not create a public static admin page protected only by frontend JavaScript.
-
-### Chambers Client Portal
-
-**Status:** future separate secure product.
-
-It requires authentication, authorization, secure storage, audit logging and private matter/document controls. It is not part of the public theme.
-
-## Production baseline
-
-The following are live:
-
-1. Custom-domain GitHub Pages deployment.
-2. Controlled deployment boundary through `_config.yml`.
-3. Chambers Citadel light and dark visual theme.
-4. Global Shell, desktop topbar, mobile drawer and grouped footer.
-5. Article Index, reading-progress behavior and Article Footer.
-6. Registry-driven Homepage and Legal Insights sections.
-7. Crawlable static Insights snapshots.
-8. Blog filtering, category and tag views, search and pagination.
-9. Contact and structured enquiry flows.
-10. Practice, service and general-content semantic modules.
-11. Article thumbnail frame and featured-image handling.
-12. Central registry, sitemap and full RSS parity.
-13. Sitewide SEO, registry, encoding, structure, documentation, deployment and public-asset validators.
-14. Branded custom 404 page.
-15. Forty-eight published article entries in the registry as checked on 16 October 2026.
-16. Optimized JPEG article-thumbnail delivery with native lazy card images.
-
-## Completed phases
+## Historical completed work (pre-Astro)
 
 ### Phase 0 — Initial repository and documentation organization
 
@@ -150,97 +160,5 @@ Completed on 13 July 2026.
 - resumed neutral standalone extraction work under `docs/theme-lab/standalone-extraction/`;
 - added Citadel runtime validation to GitHub Actions.
 
-## Current phase — October 2026 operating status
 
-The July cleanup sequence and its original content-resumption checkpoint are **historically complete**. The repository has resumed article publication and content refreshes. The five-item Article 6–10 plan below is therefore **not an active publication ceiling or a pause condition**.
-
-| Workstream | Status | Evidence / next decision |
-| --- | --- | --- |
-| Chambers public website and Citadel v1 | Production | July cleanup batches completed; maintain and validate before shared changes. |
-| Article publishing and existing-page legal updates | Active | 48 registry articles, 48 feed items and 83 sitemap URLs at the 16 October 2026 repository check; topic selection should avoid duplicates. |
-| Technical SEO, static links and article metadata | Implemented; ongoing verification | Validators, static directory and synchronised feed exist; Search Console recrawl/coverage must be checked separately. |
-| Google indexing, search terms and CTR | Awaiting external evidence | Review Search Console URL status, impressions, queries and clicks; do not equate sitemap/registry totals with indexed URLs. |
-| Core Web Vitals and live mobile UX | Awaiting fresh verification | Recheck after image and runtime optimisation; do not infer pass from GitHub validation alone. |
-| Enquiry conversion reporting | Implemented; awaiting reporting validation | `enquiry_submit` event added after confirmed EmailJS success on 2 October 2026; verify GTM/GA4 capture and attribution. |
-| New practice/service location pages | Conditional | Require distinct jurisdictional usefulness and review of existing indexing/cannibalisation first. |
-| AdSense / article-only advertisements | Conditional on account approval | No approval or live ad placement established by this roadmap. |
-| Team page | Waiting for approved details | Do not publish or place in navigation/sitemap before approved profiles. |
-| Standalone Citadel theme | Deferred product | Production modularisation exists; a separate reusable theme release is not complete. |
-| Citadel Manager / CMS | Planned, not built | Requires an authenticated local/server-side design. |
-| Secure Client Portal | Future separate product | Requires security architecture, authenticated backend and private-data boundary. |
-| Native article comments / standalone reading-time | Planned | Do not infer production activation from module-contract documents. |
-
-### Current execution order
-
-1. Reconcile core documentation and Codex handoff with the 48-article October baseline.
-2. Obtain fresh Search Console coverage and search-performance data. The connected third-party reporting subscription may be unavailable; use the Search Console interface/export if necessary.
-3. Verify live Core Web Vitals, internal links, enquiry tracking and representative page routes.
-4. Prioritise targeted improvements to existing MSME, NI Act, arbitration, RERA and recovery clusters based on actual performance and legal accuracy.
-5. Select next genuinely new content topics; retain registry / sitemap / RSS / metadata parity.
-6. Reassess additional service pages and separate-product development only after the relevant dependencies or approval.
-
-**Closed historical milestone:** the controlled Article 6–10 publication run was the post-cleanup restart plan, not a present limit. Later registry publication exceeds that scope.
-
-## SEO and reachability track
-
-After cleanup:
-
-1. inspect indexed versus submitted URLs;
-2. request removal or recrawl of formerly exposed internal-document URLs where needed;
-3. monitor 404 and coverage reports;
-4. strengthen practice and article topical clusters;
-5. improve primary-source presentation and legal-review dates;
-6. assess Core Web Vitals after image optimization;
-7. avoid duplicate service and location intent.
-
-## Conversion and enquiry track
-
-Future work:
-
-- practice-specific enquiry variants;
-- clearer post-submission next steps;
-- verify conversion attribution and GTM/GA4 reporting for the privacy-safe `enquiry_submit` event introduced on 2 October 2026;
-- downloadable checklists only where legally and operationally appropriate;
-- accessibility and error-state review.
-
-## Future product track
-
-### Config-driven Citadel foundation
-
-Move public-safe identity, navigation, footer, social and module settings into an explicit configuration layer without exposing secrets.
-
-### Local Admin Generator
-
-Potential first management tool:
-
-- local article form;
-- metadata and registry generation;
-- thumbnail selection;
-- sitemap and feed generation;
-- preview;
-- controlled patch export.
-
-### Authenticated manager
-
-Proceed only after proper GitHub OAuth, GitHub App or protected backend architecture is selected.
-
-### Standalone theme repository
-
-Extract only reusable, neutral modules after production code is separated from Chambers-specific values.
-
-### Client Portal
-
-Treat as a separate project after security, data-model and operational requirements are defined.
-
-## Standing principles
-
-1. Public URLs remain stable unless a redirect or consolidation plan exists.
-2. Internal documentation and tools remain outside the public artifact.
-3. No frontend-only fake security.
-4. Public configuration contains no credentials or private matter data.
-5. Production behavior takes precedence over obsolete documentation.
-6. Reusable modules are preferred over page-by-page patches.
-7. Legal accuracy and source quality take precedence over publishing volume.
-8. Article thumbnails remain topic-specific, editorial and logo-free.
-9. The fallback theme remains until a documented rollback baseline exists.
-10. Every meaningful change is validated, committed separately and recorded in `CHANGELOG.md`.
+The October 48-article/83-URL snapshot and GitHub Pages operating instructions are historical. The former controlled Article 6–10 batch was not a publication ceiling. Current operations are in astro-site.

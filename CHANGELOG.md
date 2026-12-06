@@ -1,3 +1,9 @@
+## 2026-12-06 IST — Public website documentation reconciliation (candidate)
+- Reconciled master roadmap, editorial queue, SEO/monitoring, public README, operations, publishing, documentation index, Codex handoff and product boundaries with verified IPR-008 release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` (PR #133, live audit 47670709826).
+- Recorded 73 articles, 110 canonical pages, 31 MSME articles, 7 IPR articles, 75 Markdown representations, current Cloudflare deployment and separate main portal snapshot. Google indexing request accepted; actual indexing and fresh search/analytics metrics unverified.
+- Proposed future editorial/CMS/tool milestones remain conditional, not approved releases. Historical portal and GitHub Pages guidance superseded for current public-site operations.
+- Documentation-only candidate; no article, application, workflow, asset, secret, portal code or deployed release changed. Candidate output comparison and owner review required before promotion; no IndexNow for documentation-only work.
+
 ## 2026-11-11 IST - Remove unused centered gold separator on Services pages
 - Removed the inherited Citadel theme pseudo-elements that drew a centered 16rem gold rule and introduced 2rem vertical margins before each service section and after the hero.
 - Changes are scoped to the active Services pages only. Site-wide styling and other page types keep their existing decorative separators.

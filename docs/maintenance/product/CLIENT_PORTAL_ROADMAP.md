@@ -4,9 +4,13 @@ This document records the future client-portal direction for Chambers of AK.
 
 The user wants a future feature where visitors/clients can log in and view case-related information such as case status, progress, documents filed, next date of hearing and other matter updates, similar in concept to public case-status systems like eCourts, but limited to the firm's own clients and matters.
 
-## Status
+## Current status — 6 December 2026
 
-Current status: future roadmap only.
+Separate secure portal staging development exists on main; the old roadmap-only status is superseded. Repository snapshot main `a70a2639a5083438cd3d785ac2d01b721e98c35a` contains merged P03C PR #119. Portal-specific documents record staging authentication, P03B client management and P03C matter-management implementation. Fresh P03C staging acceptance/deployment, remote migration, Drive authorization, MFA/role and production privacy gates are not established by this documentation review. Consult main/portal/README.md, AUTHENTICATION.md, CLIENT-MANAGEMENT.md and MATTER-MANAGEMENT.md and actual release evidence. Public website is Astro on Cloudflare, not GitHub Pages. No real client records, production launch or cross-branch changes authorised by this roadmap.
+
+## Historical conceptual roadmap (retain for requirements; superseded for status and stack)
+
+Original status: future roadmap only.
 
 Do not implement this inside the static public website yet.
 
@@ -225,7 +229,7 @@ Next.js app with secure backend
 Django/Laravel/ASP.NET backend if full server is preferred later
 ```
 
-No final stack is selected yet.
+Historical options only. The current staging architecture is Cloudflare Worker/D1, managed OIDC and planned private Drive integration; confirm current configuration from main/portal documentation.
 
 ## Integration With Chambers Website
 
