@@ -12,7 +12,7 @@ modified: "2026-12-06T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-renewal-restoration-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-renewal-restoration-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of a trademark registration certificate, renewal records, a calendar and restoration documents"
-draft: true
+draft: false
 ---
 
 ## Answer in brief

@@ -187,6 +187,8 @@ An aggrieved party may consider an appeal under Section 91 to the competent High
 
 Review under Section 127(c) is distinct from an appeal and is not an unrestricted mechanism for reopening proceedings. After registration, removal or rectification under Sections 47 and 57 may be relevant depending on the particular grounds. Seek case-specific assessment of maintainability, forum, limitation and relief.
 
+For the renewal obligations that follow registration, including cases of delayed registration, see [Trademark Renewal and Restoration in India](/updates/trademark-renewal-restoration-india.html).
+
 ## Common mistakes to avoid
 
 - Counting four months from discovery of a Journal entry instead of its publication.

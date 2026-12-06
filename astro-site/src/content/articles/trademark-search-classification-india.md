@@ -124,6 +124,8 @@ Search relevant market sources, such as trade directories, websites, product lis
 
 For contested applications and the effect of opposition on multi-class filings, see [Trademark Opposition in India](/updates/trademark-opposition-india.html).
 
+For the effect of expiry and removal on earlier registered marks, see [Trademark Renewal and Restoration in India](/updates/trademark-renewal-restoration-india.html).
+
 ## Pre-filing checklist
 
 - Confirm the actual proprietor of the proposed mark.

@@ -140,6 +140,8 @@ Renewal is requested in Form TM-R. Under Rule 57, the ordinary renewal applicati
 
 Section 25 provides for renewal with surcharge within six months after expiration, and a restoration route subject to the statutory requirements after six months and within one year of expiration. Additional fees apply. Preserve renewal records and do not rely solely on receiving a reminder.
 
+For detailed renewal, surcharge and restoration deadlines, government fees and removal notices, see [Trademark Renewal and Restoration in India](/updates/trademark-renewal-restoration-india.html).
+
 ## When can the TM and registered symbols be used?
 
 The TM symbol indicates a claim to a trademark; it does not establish registration and is not proof of ownership. Filing an application does not entitle the applicant to represent that the mark is already registered.
