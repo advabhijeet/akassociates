@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'bd6b123a230e933fc8f5fc7445e4a9699157e0f7'
+          ref: 'a58ae4f68e1f17772b6f01a011171214ccd61164'
           path: candidate
       - uses: actions/checkout@v4
         with:
@@ -66,7 +66,7 @@ jobs:
           assert [k for k in x if x[k]!=y[k]]==['release-manifest.json'], [k for k in x if x[k]!=y[k]]
           m=json.loads((a/'release-manifest.json').read_text())
           n=json.loads((b/'release-manifest.json').read_text())
-          assert m['release']=='7e68a5aaa485dd90e559a5861ffd5ce8fbf13003' and n['release']=='bd6b123a230e933fc8f5fc7445e4a9699157e0f7'
+          assert m['release']=='7e68a5aaa485dd90e559a5861ffd5ce8fbf13003' and n['release']=='a58ae4f68e1f17772b6f01a011171214ccd61164'
           assert m['urls']==n['urls'] and len(m['urls'])==110
           print(f'PASS: {len(x)} production files; all 110 canonical hashes unchanged; release ID only differs')
           PY
