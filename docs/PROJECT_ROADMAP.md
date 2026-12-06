@@ -6,6 +6,14 @@ Last reconciled: **6 December 2026** (IST).
 
 **Live application vs repository:** the last verified public release remains `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` (IPR-008), not the documentation-only Git HEAD. No Cloudflare deployment or search-engine submission is required solely for merging this guidebook.
 
+## Quick start
+
+- New public article: follow Chapters 2 and 4, then Chapter 5 release gates and Chapter 6 live indexing follow-up.
+- Website or SEO maintenance: begin with Chapters 1 and 3; validate and release under Chapter 5.
+- Local development or connector handoff: use Chapter 8. Do not change the portal branch as part of a public-site task.
+- CMS and secure portal decisions: Chapter 7; separate operational authorization and staging gates apply.
+- Incident or rollback: Chapter 5 and the specialist recovery runbook. Do not substitute historical SHAs for the current verified release.
+
 ## Contents
 
 1. [Current position and development roadmap](#1-current-position-and-development-roadmap)
@@ -454,7 +462,7 @@ New articles are native Markdown in astro-site/src/content/articles/. Existing 5
 - Copy astro-site/src/content/articles/publishing-example.md to a unique filename. Set explicit slug, title, seoTitle, description, excerpt, category, tags, author, published/modified ISO timestamps with +05:30, thumbnail, cardThumbnail, imageAlt. Start article body with H2; include verified primary sources and relevant internal links. Preserve the draft example. Check the slug against both native content and legacy registry, and replace every example title, description, date, image and placeholder before approval. The schema checks date format/order, required fields and image path syntax; published content checks reject duplicate slugs, missing files and empty bodies, but do not establish legal accuracy, actual image dimensions or absence of every placeholder.
 - Add approved assets in astro-site/public/assets/img/ (full 1200x675, card 640x360, verify actual dimensions and social composition). Set draft: true until approved, then false for release.
 - Collection generates /updates/<slug>.html, archive, related reading (where category/tag matches exist), metadata, JSON-LD, RSS and sitemap; homepage displays only the five newest articles by publication date, not modification date. Production build also generates Markdown automatically, negotiated at the canonical HTML URL with Accept: text/markdown. Do not submit internal Markdown storage paths. Do not hand-edit generated output, legacy registry or legacy homepage to add a native Markdown article.
-- Run npm ci, npm run build:production, relevant tests in Operations. Run node scripts/test-publishing.mjs only separately (temporary non-legal fixture, deletes dist); rebuild cleanly before release. Run isolated candidate CI (see Chapter 5 for candidate branch trigger limitations). Verify exact canonical and OG URL, title/description, BlogPosting/BreadcrumbList JSON-LD, author and dates, internal links and source references, sitemap lastmod, RSS GUID/pubDate, archive entry, homepage placement if among newest five, related links, actual hero/card dimensions, social preview, alt text, and preview noindex. On the clean production candidate check index/follow, manifest membership, Markdown negotiation and exclusion of all drafts/fixtures. Do not assume a preview smoke-test pass alone establishes the production gate.
+- Run npm ci, npm run build:production, relevant tests in Chapter 5. Run node scripts/test-publishing.mjs only separately (temporary non-legal fixture, deletes dist); rebuild cleanly before release. Run isolated candidate CI (see Chapter 5 for candidate branch trigger limitations). Verify exact canonical and OG URL, title/description, BlogPosting/BreadcrumbList JSON-LD, author and dates, internal links and source references, sitemap lastmod, RSS GUID/pubDate, archive entry, homepage placement if among newest five, related links, actual hero/card dimensions, social preview, alt text, and preview noindex. On the clean production candidate check index/follow, manifest membership, Markdown negotiation and exclusion of all drafts/fixtures. Do not assume a preview smoke-test pass alone establishes the production gate.
 - For an article tagged MSME, add its canonical URL under the appropriate reading group in practice/msme-disputes.html. The shared article layout provides the return link automatically; the production SEO gate requires reciprocal hub coverage. Keep existing URLs and avoid duplicate entries.
 - Promote exact validated commit; wait for actual production release and independent audit. Do not publish directly from a draft or skip owner approval.
 
@@ -772,7 +780,7 @@ When Codex completes an item:
 4. Commit with a clear message.
 5. Update this file by moving the item to the completed section or marking it done.
 6. Update `CHANGELOG.md` with date, time, changed files, validation and commit hash.
-7. Update `README.md`, `docs/planning/SEO_GROWTH_AGENDA.md` or relevant docs if the work affects structure, SEO, tracking, positioning or maintenance.
+7. Update the relevant guidebook chapter and the changelog if the work affects structure, SEO, tracking, positioning or maintenance.
 
 ### Live Check Boundary
 
@@ -787,7 +795,7 @@ Rules:
 
 ### Current handoff — 6 December 2026
 
-Public live release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`, 73 articles / 110 canonical URLs, IPR-008 live audit 47670709826 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: master roadmap and MONITORING.md. Priorities: documentation reconciliation, MSME procedural legal audit, proposed IPR-009, fresh search evidence. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
+Public live release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`, 73 articles / 110 canonical URLs, IPR-008 live audit 47670709826 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: Chapters 2 and 6 of this guidebook. Priorities: documentation reconciliation, MSME procedural legal audit, proposed IPR-009, fresh search evidence. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
 
 ### Status classes
 

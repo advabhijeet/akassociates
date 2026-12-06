@@ -6,8 +6,8 @@ Full original record: `docs/archive/historical-planning/PHASE_4A_BATCH6_PLAN_202
 
 Current authoritative sources:
 - `docs/PROJECT_ROADMAP.md` — current workstream statuses and priorities
-- `docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md` — active vs historical documentation
-- `docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md` — current topic selection
+- Guidebook Chapter 9 — specialist and historical documentation
+- Guidebook Chapter 2 — current topic selection
 - `CHANGELOG.md` — implementation history
 
 This compatibility pointer remains at the historical path to prevent broken references in earlier records.

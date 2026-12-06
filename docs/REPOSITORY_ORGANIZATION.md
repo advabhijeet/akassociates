@@ -52,7 +52,7 @@ docs/
   REPOSITORY_ORGANIZATION.md
 
   maintenance/
-    ACTIVE_DOCUMENTATION_INDEX.md
+
     README.md
     modules/
     operations/
@@ -78,8 +78,8 @@ docs/
 
 ## Placement rules
 
-- Current roadmap: `docs/PROJECT_ROADMAP.md`.
-- Active document inventory: `docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md`.
+- Authoritative public website guidebook: `docs/PROJECT_ROADMAP.md`.
+- Specialist document inventory: Chapter 9 of the guidebook.
 - Theme production reality: `docs/maintenance/theme/`.
 - Article publishing: `docs/maintenance/publishing/`.
 - Legal/social operations: `docs/maintenance/operations/`.

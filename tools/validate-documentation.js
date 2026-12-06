@@ -13,7 +13,6 @@ const CORE_DOCS = [
   "docs/PROJECT_ROADMAP.md",
   "docs/REPOSITORY_ORGANIZATION.md",
   "docs/maintenance/README.md",
-  "docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md",
   "docs/maintenance/theme/THEME_SYSTEM.md",
   "docs/maintenance/theme/CITADEL_OF_KANG_THEME.md",
   "docs/maintenance/theme/CITADEL_PRODUCTION_MODULE_INVENTORY.md",
@@ -130,7 +129,7 @@ for (const file of nonArchiveMarkdown) {
   }
 }
 
-const activeIndexPath = "docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md";
+const activeIndexPath = "docs/PROJECT_ROADMAP.md";
 
 if (exists(activeIndexPath)) {
   const activeIndex = read(activeIndexPath);
@@ -272,6 +271,22 @@ if (exists(roadmapPath)) {
   const marker = content.match(/^Last (?:consolidated|reconciled): \*\*(\d{1,2} [A-Za-z]+ \d{4})\*\*/m);
   if (!marker || Number.isNaN(Date.parse(marker[1] + " UTC"))) {
     errors.push(`${roadmapPath}: missing or invalid dated consolidation/reconciliation marker.`);
+  }
+
+  for (const chapter of [
+    "## 1. Current position and development roadmap",
+    "## 2. Editorial calendar and topic queue",
+    "## 3. Search visibility and topical authority",
+    "## 4. Article publishing handbook",
+    "## 5. Production operations",
+    "## 6. Monitoring and measurement",
+    "## 7. Platform, CMS and secure portal",
+    "## 8. Development handoff and documentation governance",
+    "## 9. Specialist references and historical evidence",
+  ]) {
+    if (!content.includes(chapter)) {
+      errors.push(`${roadmapPath}: guidebook chapter missing: ${chapter}`);
+    }
   }
 
   for (const required of [

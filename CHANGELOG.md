@@ -1,3 +1,8 @@
+## 2026-12-06 IST — Consolidate public website guidebook (candidate)
+- Combined the active roadmap, editorial queue, SEO strategy, publishing, operations, monitoring, platform boundaries and handoff into nine chapters at `docs/PROJECT_ROADMAP.md`.
+- Removed ten redundant source documents from the candidate tree after consolidation; their original versions are retained in Git commit `9a5f1117de05e9df125d61d0c007ba73693d911c`. Retained short README entry points, chronological CHANGELOG, specialist standards, recovery, historical evidence and separate main portal documentation.
+- Rewired documentation references and adapted the legacy documentation validator to the guidebook structure. No application, article, asset or portal code change; no Cloudflare deployment or search-engine submission authorised.
+
 ## 2026-12-06 IST — Public website documentation reconciliation (candidate)
 - Reconciled master roadmap, editorial queue, SEO/monitoring, public README, operations, publishing, documentation index, Codex handoff and product boundaries with verified IPR-008 release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` (PR #133, live audit 47670709826).
 - Recorded 73 articles, 110 canonical pages, 31 MSME articles, 7 IPR articles, 75 Markdown representations, current Cloudflare deployment and separate main portal snapshot. Google indexing request accepted; actual indexing and fresh search/analytics metrics unverified.

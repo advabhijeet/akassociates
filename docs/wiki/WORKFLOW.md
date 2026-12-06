@@ -1,5 +1,7 @@
 # Codex Wiki Workflow
 
+**Legacy workflow reference.** For current Astro publishing and deployment, the public website guidebook controls; do not publish from main.
+
 This document mirrors the practical GitHub Wiki notes for the Chambers of AK website. It is kept inside `docs/wiki/` so maintainers, Codex, and ChatGPT can follow the same workflow even when the GitHub Wiki is unavailable through repository tools.
 
 ## Project Reference
@@ -10,8 +12,8 @@ This document mirrors the practical GitHub Wiki notes for the Chambers of AK web
 - Tagline: `Advocates & Legal Consultants`
 - Change log: `CHANGELOG.md`
 - Latest audit: `docs/audits/WEBSITE_REPOSITORY_AUDIT_2026-05-06.md`
-- Active roadmap: `docs/PROJECT_ROADMAP.md`
-- Active documentation index: `docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md`
+- Current guidebook: `docs/PROJECT_ROADMAP.md`
+- Specialist document inventory: guidebook Chapter 9
 
 Official public profile inventory:
 
@@ -306,7 +308,7 @@ ChatGPT may inspect repository files through connected GitHub access, but it sho
 Use this rule:
 
 ```text
-If ChatGPT cannot directly and safely patch, validate, commit and push through its available connector, it should prepare a manual patch package or update docs/codex/HANDOFF.md for Codex.
+If ChatGPT cannot directly and safely patch, validate, commit and push through its available connector, it should prepare a manual patch package or update Chapter 8 of docs/PROJECT_ROADMAP.md for Codex.
 ```
 
 For local/manual updates, follow `docs/maintenance/MANUAL_PATCH_AND_CODEX_HANDOFF_WORKFLOW.md`. The patch package should include intended files only, validation commands, changelog entry text, commit guidance and a push path using the `advabhijeet` Git identity.

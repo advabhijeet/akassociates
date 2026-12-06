@@ -4,14 +4,14 @@ This guide records the standing rule for future ChatGPT-to-Codex handoffs in the
 
 ## Standing Rule
 
-Whenever ChatGPT creates or updates `docs/codex/HANDOFF.md`, ChatGPT should also provide a ready-to-paste Codex prompt in the chat response.
+Whenever ChatGPT creates or updates the active Codex handoff in Chapter 8 of `docs/PROJECT_ROADMAP.md`, ChatGPT should also provide a ready-to-paste Codex prompt in the chat response.
 
 Every prompt should tell Codex to read these first:
 
 - `README.md`
 - `CHANGELOG.md`
 - `docs/README.md`
-- `docs/codex/HANDOFF.md`
+- `docs/PROJECT_ROADMAP.md`
 - `docs/wiki/WORKFLOW.md`
 - `docs/planning/SEO_GROWTH_AGENDA.md`
 - `docs/maintenance/operations/LEGAL_DOCUMENTATION_MAINTENANCE.md`
@@ -48,7 +48,7 @@ Also validate where relevant:
 - footer legal links;
 - WhatsApp, email, phone and case-enquiry CTAs.
 
-## Standard Handoff Prompt
+## Standard Handoff Prompt (guidebook Chapter 8)
 
 ```text
 You are working on the GitHub repository advabhijeet/akassociates on branch main.
@@ -57,13 +57,13 @@ Before making changes, sync with the latest main branch and read:
 - README.md
 - CHANGELOG.md
 - docs/README.md
-- docs/codex/HANDOFF.md
+- docs/PROJECT_ROADMAP.md
 - docs/wiki/WORKFLOW.md
 - docs/planning/SEO_GROWTH_AGENDA.md
 - docs/maintenance/operations/LEGAL_DOCUMENTATION_MAINTENANCE.md
 - docs/audits/WEBSITE_REPOSITORY_AUDIT_2026-05-06.md
 
-Complete the active handoff items in docs/codex/HANDOFF.md. If there are no active handoff items, perform only the specific task requested by the user.
+Complete the active handoff items in Chapter 8 of docs/PROJECT_ROADMAP.md. If there are no active handoff items, perform only the specific task requested by the user.
 
 Rules:
 - Preserve the Chambers of AK black/white/gold premium legal branding.
@@ -94,7 +94,7 @@ Read first:
 - README.md
 - CHANGELOG.md
 - docs/README.md
-- docs/codex/HANDOFF.md
+- docs/PROJECT_ROADMAP.md
 - docs/wiki/WORKFLOW.md
 - docs/maintenance/operations/LEGAL_DOCUMENTATION_MAINTENANCE.md
 - docs/audits/WEBSITE_REPOSITORY_AUDIT_2026-05-06.md
