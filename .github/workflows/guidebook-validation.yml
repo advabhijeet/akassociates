@@ -1,0 +1,78 @@
+name: Unified guidebook integrity and production equivalence
+on:
+  push:
+    branches: [docs/guidebook-validation-20261206]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3ed93a24ae1b7ac169d738644b9ace5f60077e31'
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: '7e68a5aaa485dd90e559a5861ffd5ce8fbf13003'
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Validate documentation and guidebook references
+        working-directory: candidate
+        run: |
+          node tools/validate-documentation.js
+          python - <<'PY'
+          import pathlib, subprocess
+          retired=["docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md","docs/seo/SEO_ROADMAP.txt","docs/planning/CHAMBERS_OF_AK_PLATFORM_V2_ROADMAP.md","docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md","astro-site/migration/PUBLISHING.md","astro-site/deployment/OPERATIONS.md","astro-site/deployment/MONITORING.md","docs/codex/HANDOFF.md","docs/planning/SEARCH_APPEARANCE_MSME_TOPICAL_AUTHORITY_ROADMAP.md","docs/maintenance/product/CLIENT_PORTAL_ROADMAP.md"]
+          for p in retired:
+              assert not pathlib.Path(p).exists(), p
+          names=[p.split('/')[-1] for p in retired]
+          stale=[]
+          for p in subprocess.check_output(['git','ls-files'],text=True).splitlines():
+              if p=='CHANGELOG.md' or p.startswith(('docs/archive/','docs/theme-lab/','portal/')):
+                  continue
+              if not (p.startswith(('docs/','astro-site/','tools/','.github/')) or p in ('README.md','SECURITY.md')):
+                  continue
+              if pathlib.Path(p).suffix.lower() not in ('.md','.txt','.js','.mjs','.yml','.yaml'):
+                  continue
+              for n,l in enumerate(pathlib.Path(p).read_text(encoding='utf-8',errors='replace').splitlines(),1):
+                  if '/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/' in l:
+                      continue
+                  if any(s in l for s in names):
+                      stale.append(f'{p}:{n}: {l[:250]}')
+          print('\n'.join(stale))
+          assert not stale, f'{len(stale)} possible stale references require review'
+          print('All ten redundant files removed; active reference scan passed.')
+          PY
+      - name: Build exact candidate and deployed baseline
+        run: |
+          set -e
+          for source in baseline candidate; do
+            (cd "$source/astro-site" && npm ci && npm run build:production && npm run test:seo)
+          done
+      - name: Compare full generated production inventory
+        run: |
+          python - <<'PY'
+          import pathlib, hashlib, json
+          a=pathlib.Path('baseline/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def inventory(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          x,y=inventory(a),inventory(b)
+          assert set(x)==set(y), (set(x)-set(y),set(y)-set(x))
+          assert [k for k in x if x[k]!=y[k]]==['release-manifest.json'], [k for k in x if x[k]!=y[k]]
+          m=json.loads((a/'release-manifest.json').read_text())
+          n=json.loads((b/'release-manifest.json').read_text())
+          assert m['release']=='7e68a5aaa485dd90e559a5861ffd5ce8fbf13003' and n['release']=='3ed93a24ae1b7ac169d738644b9ace5f60077e31'
+          assert m['urls']==n['urls'] and len(m['urls'])==110
+          print(f'PASS: {len(x)} production files; all 110 canonical hashes unchanged; release ID only differs')
+          PY
+      - name: Production contract checks
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
