@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'f205cdb902735c65b382369420aeb77139a66407'
+      AK_EXPECTED_RELEASE: '026e0d0d714198745ae2f8d29a2ef304d867aff0'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -396,6 +396,49 @@ jobs:
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'IPR-005 live audit failed');
           NODE
+      - name: IPR-006 verify live patent registration article and reciprocal cluster (GET only)
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',root='dist-production',path='/updates/patent-registration-india.html',url=origin+path,hub='/practice/intellectual-property.html';
+          const hero='/assets/img/citadel/citadel-thumb-patent-registration-india.jpg',card='/assets/img/citadel/cards/citadel-thumb-patent-registration-india-640.jpg';
+          const manifest=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const [res,m,h,home,archive,feed,sitemap,im,ic]=await Promise.all([get(path),get(path,'text/markdown'),get(hub),get('/'),get('/legal-updates.html'),get('/feed.xml','application/xml'),get('/sitemap.xml','application/xml'),get(hero,'image/jpeg'),get(card,'image/jpeg')]);
+          const [html,md,hubHtml,homeHtml,archiveHtml,rss,xml,heroBytes,cardBytes]=await Promise.all([res.text(),m.text(),h.text(),home.text(),archive.text(),feed.text(),sitemap.text(),im.arrayBuffer(),ic.arrayBuffer()]);
+          const doc=parse(html),attr=(s,k)=>querySelector(doc,s)?.attributes?.[k];
+          const checks=[
+            {name:'Live HTML exact candidate hash',pass:res.status===200&&hash(html)===manifest.urls[url]},
+            {name:'Self canonical and indexable',pass:attr('link[rel="canonical"]','href')===url&&attr('meta[name="robots"]','content')==='index,follow'&&!/noindex|nofollow/i.test(res.headers.get('x-robots-tag')||'')},
+            {name:'Article heading, patent procedure, deadlines and disclaimer',pass:querySelectorAll(doc,'h1').length===1&&html.includes('Patent Registration in India: Eligibility, Application Procedure, Documents and Government Fees')&&html.includes('31 months')&&html.includes('48 months')&&html.includes('Rs 5,600')&&html.includes('Section 132(b)')&&html.includes('Form 27')&&html.includes('General information only; not legal advice or solicitation')},
+            {name:'Article return link to IPR practice',pass:!!querySelector(doc,'[data-reading-body] a[href="'+hub+'"]')},
+            {name:'IPR patents section link to article',pass:h.status===200&&!!querySelector(parse(hubHtml),'#patents a[href="'+path+'"]')},
+            {name:'Archive discovery and release-accurate rotating homepage presence',pass:home.status===200&&archive.status===200&&!!querySelector(parse(archiveHtml),'a[href="'+path+'"]')&&!!querySelector(parse(homeHtml),'a[href="'+path+'"]')===!!querySelector(parse(readFileSync(root+'/index.html','utf8')),'a[href="'+path+'"]')},
+            {name:'RSS and sitemap inclusion',pass:feed.status===200&&sitemap.status===200&&rss.includes(url)&&xml.includes('<loc>'+url+'</loc>')},
+            {name:'Markdown exact candidate and reciprocal link',pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8')&&md.includes('[Intellectual Property Rights practice guide]('+origin+hub+')')},
+            {name:'Live hero JPEG exact bytes and OG image',pass:im.status===200&&/^image\/jpeg\b/i.test(im.headers.get('content-type')||'')&&hash(Buffer.from(heroBytes))===hash(readFileSync(root+hero))&&attr('meta[property="og:image"]','content')===origin+hero},
+            {name:'Live card JPEG exact bytes',pass:ic.status===200&&/^image\/jpeg\b/i.test(ic.headers.get('content-type')||'')&&hash(Buffer.from(cardBytes))===hash(readFileSync(root+card))}
+          ];
+          const priorArticles=[
+            {path:'/updates/copyright-registration-india.html',label:'Copyright Registration in India'}
+          ];
+          for(const prior of priorArticles){
+            const [ph,pm]=await Promise.all([get(prior.path),get(prior.path,'text/markdown')]);
+            const [priorHtml,priorMd]=await Promise.all([ph.text(),pm.text()]);
+            checks.push({name:'Reciprocal HTML links and exact prior article: '+prior.path,pass:ph.status===200&&hash(priorHtml)===manifest.urls[origin+prior.path]&&!!querySelector(doc,'[data-reading-body] a[href="'+prior.path+'"]')&&!!querySelector(parse(priorHtml),'[data-reading-body] a[href="'+path+'"]')});
+            checks.push({name:'Reciprocal Markdown links and exact prior Markdown: '+prior.path,pass:pm.status===200&&/^text\/markdown\b/i.test(pm.headers.get('content-type')||'')&&priorMd===readFileSync(root+'/_ak-markdown'+prior.path+'.md','utf8')&&priorMd.includes('[Patent Registration in India]('+url+')')&&md.includes('['+prior.label+']('+origin+prior.path+')')});
+          }
+          const report={release:manifest.release,total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          writeFileSync('../../ipr-006-live-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass),'IPR-006 live audit failed');
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -411,4 +454,5 @@ jobs:
             ipr-003-live-audit.json
             ipr-004-live-audit.json
             ipr-005-live-audit.json
+            ipr-006-live-audit.json
             live-release-manifest.json
