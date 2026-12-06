@@ -1,22 +1,40 @@
-# Chambers of AK — Master Roadmap
+# Chambers of AK — Public Website and Development Guidebook
 
-Last reconciled: **6 December 2026 (IST)**. Public production release: `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` (IPR-008). This is the active project roadmap; historical plans are not production instructions.
+Last reconciled: **6 December 2026** (IST).
 
-## Product boundaries and current state
+**Authority:** This guidebook is the single current public-website planning, publishing, deployment, SEO and product-boundary document on `astro-migration`. It consolidates the 13-file December documentation reconciliation, retaining a short repository README and chronological CHANGELOG. It is not a replacement for executable validation, security policies, specialist recovery instructions, historical evidence or the separately developed portal documentation on main. Read the relevant chapter before acting. All source materials remain recoverable at the pre-consolidation commit `9a5f1117de05e9df125d61d0c007ba73693d911c`.
+
+**Live application vs repository:** the last verified public release remains `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` (IPR-008), not the documentation-only Git HEAD. No Cloudflare deployment or search-engine submission is required solely for merging this guidebook.
+
+## Contents
+
+1. [Current position and development roadmap](#1-current-position-and-development-roadmap)
+2. [Editorial calendar and topic queue](#2-editorial-calendar-and-topic-queue)
+3. [Search visibility and topical authority](#3-search-visibility-and-topical-authority)
+4. [Article publishing handbook](#4-article-publishing-handbook)
+5. [Production operations](#5-production-operations)
+6. [Monitoring and measurement](#6-monitoring-and-measurement)
+7. [Platform, CMS and secure portal](#7-platform-cms-and-secure-portal)
+8. [Development handoff and documentation governance](#8-development-handoff-and-documentation-governance)
+9. [Specialist references and historical evidence](#9-specialist-references-and-historical-evidence)
+
+## 1. Current position and development roadmap
+
+### Product boundaries and current state
 
 | Track | Status | Source of truth |
 |---|---|---|
 | Public website | Production; Astro static build on Cloudflare Worker | `astro-migration`, `astro-site/` |
 | Citadel visual system | Production design; maintain responsive, accessible UI | Astro components and shared assets |
-| Editorial workflow | Active native Markdown publishing, owner approval, exact-candidate CI, manual Cloudflare release | `astro-site/migration/PUBLISHING.md` |
-| Search and analytics | Technical validation implemented; actual index coverage, field CWV and conversion reporting require fresh evidence | `astro-site/deployment/MONITORING.md` |
+| Editorial workflow | Active native Markdown publishing, owner approval, exact-candidate CI, manual Cloudflare release | `Chapter 4 (Article publishing)` |
+| Search and analytics | Technical validation implemented; actual index coverage, field CWV and conversion reporting require fresh evidence | `Chapter 6 (Monitoring)` |
 | Authenticated editorial CMS | Proposed; no approved implementation | Separate protected management layer |
 | Secure chambers portal | Separate staging development, not a live client product | `main`, `portal/`; portal-specific documentation and gates |
 | Standalone Citadel theme | Deferred | Historical theme-lab records |
 
 Never publish the Astro site from main or merge unrelated portal changes into the website. Public repository source and assets must not contain confidential client records, credentials or private documents. Keep Cloudflare accounts and environments separate.
 
-## Verified public baseline
+### Verified public baseline
 
 | Metric | Value |
 |---|---:|
@@ -35,7 +53,7 @@ Never publish the Astro site from main or merge unrelated portal changes into th
 
 IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Windows validation [47660390954](https://github.com/advabhijeet/akassociates/actions/runs/47660390954), post-promotion CI 47669301495/47669301511/47669301542, Worker version `1c8fe042-f1e0-4580-a9bc-f2391b0a1ce4`, successful [live audit 47670709826](https://github.com/advabhijeet/akassociates/actions/runs/47670709826). Owner supplied Search Console live-test and indexing-request confirmation on 6 December; actual Google indexing unverified. The legal-tools JSON-LD applicability warning remains non-blocking. IPR-008 explicitly qualifies full R. Booma Rani judgment, appellate status, PDF visual verification and authenticated TM-R interface limitations.
 
-## Execution priorities
+### Execution priorities
 
 1. Reconcile documentation before further editorial work. Maintain an exact release record, including the separate live SHA.
 2. Audit MSME ODR/Samadhaan and state-specific filing instructions; verify official transition dates and MSMED Amendment Act 2026 commencement, rules and judgments before edits. Preserve established canonical URLs; maintain 31-article cluster and expand only for distinct intent.
@@ -46,7 +64,7 @@ IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Wind
 7. Evaluate authorised editorial CMS and controlled deployment automation without replacing the stable Astro public architecture. Preserve legal approval, preview, exact-commit validation, production authorization, live audit and rollback.
 8. Continue secure portal work independently according to portal-specific milestones and explicit staging/production gates.
 
-## Proposed planning horizons (not deadlines or approved release commitments)
+### Proposed planning horizons (not deadlines or approved release commitments)
 
 | Period | Focus |
 |---|---|
@@ -58,7 +76,7 @@ IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Wind
 
 Directional article milestones: 100 then 200 total, selective MSME expansion toward 50+, IPR toward 15 then 25+. No quotas; quality and search intent take precedence. Actual indexing, rankings, conversion or revenue outcomes are not guaranteed. See the monitoring plan for the separate evidence-based search targets.
 
-## Standing requirements
+### Standing requirements
 
 - Use official legal sources and disclose material verification limits. No invented citations, outcome promises, misleading specialization/location claims or solicitation. No embedded promotional article enquiry CTAs; retain the shared informational disclaimer.
 - Keep canonical URLs, primary-source links, accessibility, consent, metadata, RSS, sitemap, structured data, and negotiated Markdown correct. Do not hand-edit generated output.
@@ -67,25 +85,807 @@ Directional article milestones: 100 then 200 total, selective MSME expansion tow
 - Document-only commits also change generated release markers if deployed; compare HTML hashes and use the normal release gate before any production promotion. Do not send IndexNow for documentation-only changes.
 - Check current portal evidence in main, not this branch's old portal notes; never infer live acceptance from merged code.
 
-## Historical completed work (pre-Astro)
+## 2. Editorial calendar and topic queue
 
-### Phase 0 — Initial repository and documentation organization
+Reconciled **6 December 2026** against the live IPR-008 release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`: 73 articles, 110 canonicals, 31 MSME articles, 7 IPR articles. This is a selection aid, not an obligation to publish every topic. Search demand and actual index coverage require fresh dashboard evidence.
+
+### Immediate selection order
+
+1. Review published MSME ODR, Samadhaan, Bihar/Delhi MSEFC, amendment and related procedural articles against current primary sources. Update existing URLs where appropriate; do not assume a portal change or statutory commencement.
+2. Research IPR-009 trademark infringement and passing off; subsequent IPR topics below.
+3. Review Search Console, existing source inventory and legal developments; select the highest-value distinct topics in the other clusters.
+
+### Proposed IPR queue
+
+| ID | Topic | Priority |
+|---|---|---|
+| IPR-009 | Trademark infringement and passing off: grounds, remedies, jurisdiction, procedure | High |
+| IPR-010 | Trademark rectification and cancellation | High |
+| IPR-011 | Trademark assignment and licensing | High |
+| IPR-012 | Industrial design registration | High |
+| IPR-013 | Copyright infringement and remedies | High |
+| IPR-014 | Patent infringement and remedies | Medium |
+| IPR-015 | Patent opposition and revocation | Medium |
+| IPR-016 | Geographical indications registration | Medium |
+| IPR-017 | Trade secrets and confidential business information | Medium |
+| IPR-018 | IP due diligence for businesses | Medium |
+| IPR-019 | IPR cluster audit (maintenance, not an article) | Final review |
+
+Already published: trademark registration, search/classification, examination/objections, opposition, renewal/restoration, copyright registration and patent registration, supported by the IPR practice hub. Keep reciprocal links relevant and bounded.
+
+### Other candidate topics
+
+| Cluster | Candidate topics (verify overlap first) |
+|---|---|
+| Arbitration | Sections 17, 36, 37, 16, 12, 21, 31(7); domestic/international commercial arbitration; statement of claim checklist |
+| NI Act | Security cheque defence; Sections 141, 143A, 148; settlement and compounding; conviction appeal; Sections 118/139 presumptions; complainant/defence documents |
+| Commercial recovery | Order XXXVII; summary versus commercial suit; invoice/ledger evidence; execution; interest; settlement deeds |
+| Property/civil | Specific performance; partition; declaration/cancellation; mutation versus title |
+| RERA/consumer | RERA appeals; RERA versus Consumer Commission; complaint filing; territorial/pecuniary jurisdiction |
+| SARFAESI/DRT | Section 17 challenge; Sections 13(2)/(4), demand/possession notices; DRT evidence; OTS |
+| Contracts | Business lease, settlement deed, POA and will review checklists |
+
+Section 11 appointment, Section 33 correction, Section 9 interim relief, Section 34 challenge/limitation, RERA execution and homebuyer documents, property title search, commercial contract review, SARFAESI notice reply and Order XIII-A summary judgment are already covered by published topics. Check the full generated article inventory (native collection plus legacy registry), not just a slug match, before every draft.
+
+### Conditional service-page candidates
+
+Property title search Bihar, real-estate due diligence Bihar, DRT Patna, SARFAESI Bihar, commercial contracts Patna, trademark Patna, arbitration Patna and banking recovery Bihar. No new location pages without distinct jurisdictional utility, demand/overlap review and owner approval.
+
+### Selection and publishing
+
+Select practical distinct questions supported by official statutes, rules, judgments and court/forum materials. Prioritise existing-page updates where search intent overlaps. Maintain informational rather than solicitation-oriented copy; no embedded promotional article enquiry CTAs. Proposed cadence: two useful articles per month minimum when capacity permits, stronger weekly pace only if review quality is maintained; monthly practice-page and Search Console review. These are planning preferences, not quotas.
+
+Use [Chapter 4](#4-article-publishing-handbook), not legacy static HTML publication instructions. Native source in astro-site/src/content/articles/, legacy revisions only in original HTML/registry source; preserve dates and canonical routes. Owner approves legal draft and artwork; exact-candidate CI, independent live audit and targeted URL Inspection follow. Record verified versus unverified legal and search facts in handoff and release notes.
+
+## 3. Search visibility and topical authority
+
+Reconciled: 6 December 2026
+Production: astro-migration / Cloudflare Worker, release 7e68a5aaa485dd90e559a5861ffd5ce8fbf13003.
+110 canonical pages, 73 articles, 31 MSME articles, 7 IPR articles; these are verified release totals, not indexed counts. See Chapter 6 (Monitoring) for dated search evidence and measurement definitions.
+
+### 1. Positioning
+Informational, document-first legal chambers website. MSME recovery remains the primary search priority; arbitration, commercial/consumer recovery, RERA/property and cheque bounce are core pillars. IPR is an active additional content/practice cluster. Patna High Court and Bihar courts/forums remain primary location signals; Delhi and Supreme Court secondary where accurate; Noida, Ghaziabad and Allahabad High Court only where contextually justified. Do not create doorway pages, claim rankings, guarantee results or solicit work.
+
+### 2. Technical foundation (implemented; maintain)
+Canonical apex HTTPS and stable .html URLs; exact redirects; XML sitemap/RSS; indexable production and isolated noindex preview; metadata, appropriate schema and negotiated Markdown; consent-gated analytics; responsive and accessible design. Exact candidate build, SEO, cross-platform, browser, Lighthouse and live audit gates. Existing legal-tools JSON-LD warning requires applicability review, not fabricated schema. Lab performance is not field CWV.
+
+### 3. Search evidence (immediate)
+Obtain fresh GSC canonical sitemap coverage, page/query impressions, clicks, CTR, position, selected canonicals and indexing exclusions. Use native free dashboards if connector subscription unavailable. Review Bing separately, including the previously recorded Delhi MSEFC warning. No assumption of actual indexing from live test or request acceptance. No repeated or blanket indexing submissions. IndexNow only after approved substantive live changes and scoped manifest review; do not rerun the initial submission. See monitoring calendar for comparable windows and targets.
+
+### 4. Content priorities
+MSME: legal audit of ODR/Samadhaan transitions, amendment commencement, state MSEFC guides, current authorities; preserve four established reading groups and 31 reciprocal links. IPR: enforcement, rectification, assignment, designs, other distinct topics. Arbitration, NI Act, commercial, consumer, RERA, property and SARFAESI: evidence-led expansion. Compare competing pages and query gaps (including NB Associates) with fresh evidence; never copy text. Improve existing pages before adding duplicates. See Chapter 2 (Editorial calendar).
+
+### 5. Discovery and local accuracy
+Keep clear navigation, relevant hubs and contextual reciprocal links. Maintain factual NAP and Google Business details where professionally appropriate; review applicable professional rules before any promotional activity. No fabricated reviews, incentives or misleading locations. Google controls sitelinks. New practice/service URLs are conditional on distinct utility, owner approval and overlap review.
+
+### 6. Enquiry and trust
+Maintain neutral informational navigation, accurate contact details, privacy policy, consent and shared disclaimers. Do not reintroduce promotional article CTAs removed in November. Verify the six approved analytics events, including enquiry_submit only after success; no private enquiry fields in analytics. Distinguish contact clicks from successful enquiries. Verify actual attribution in GA4 separately.
+
+### 7. Rhythm and maintenance
+Weekly: search coverage, crawl/redirect errors, analytics and service health. Monthly: query/content-decay review, legal updates, CTR/title improvements where justified. Quarterly: practice clusters and field performance. Apply the formal 30/60/90-day monitoring plan. No paid subscriptions or ads without separate approval; no native public comments without security/moderation and professional-responsibility review.
+
+Current authority: this guidebook, Chapters 4–6. Former GitHub Pages procedures and October baseline are historical.
+
+### Historical search-intent research — verify before use
+
+### Objective
+
+Improve Chambers of AK's organic Google appearance, sitelink readiness, MSME recovery visibility, and arbitration topical authority.
+
+Primary positioning:
+
+1. MSME Recovery
+2. Arbitration
+3. Commercial / Consumer Recovery
+4. RERA / Property
+5. Cheque Bounce
+
+Primary location signal:
+
+- Patna High Court
+- District Courts and forums of Bihar
+- Bihar-linked statutory/forums where applicable
+
+Secondary location signal:
+
+- Delhi courts and forums
+- Supreme Court of India
+
+Limited contextual signal:
+
+- Noida
+- Ghaziabad
+- Allahabad High Court-linked matters
+
+### Desired Google Brand Result
+
+Target sitelinks Google may eventually show:
+
+- About
+- Practice Areas
+- MSME Recovery
+- Arbitration
+- Legal Insights
+- Case Enquiry
+- Contact
+
+Google controls sitelinks automatically. The website can only improve eligibility through clear navigation, crawlable structure, concise titles, useful internal links, sitemap hygiene, and distinct page purposes.
+
+### Historical Competitor Observation: NB Associates (May 2026; reverify current results)
+
+NB Associates appears frequently for MSME-related queries because its site repeatedly reinforces:
+
+- MSME payment / dues recovery;
+- arbitration and alternate dispute resolution;
+- statutory MSME Act topics;
+- multiple MSME blog articles;
+- service pages supported by informational pages;
+- clear contact and location signals.
+
+Chambers of AK should not copy their text or structure directly. The strategy is to compete with cleaner legal writing, better UX, updated legal accuracy, stronger Patna/Bihar positioning, and a document-first approach.
+
+### MSME Recovery Cluster
+
+Target queries:
+
+- MSME recovery lawyer Patna
+- MSME payment recovery Bihar
+- MSEFC claim lawyer Bihar
+- MSME delayed payment arbitration
+- MSME Samadhan filing lawyer
+- Section 18 MSME Act claim
+- Section 19 MSME Act 75 percent deposit
+- MSME award challenge Section 34
+- MSME delayed payment interest
+- MSME invoice recovery Bihar
+
+Priority content:
+
+1. MSME Recovery Hub
+2. MSME Act Section 15 explained
+3. MSME Act Section 16 delayed payment interest
+4. MSME Act Section 17 recovery of amount due
+5. MSME Act Section 18 MSEFC process
+6. MSME Act Section 19 75% deposit before award challenge
+7. MSME Samadhan filing checklist
+8. MSME delayed payment arbitration
+9. MSME award execution
+10. Buyer defence in MSME delayed payment claims
+11. MSME limitation and document preparation
+
+### Arbitration Cluster
+
+Target queries:
+
+- arbitration lawyer Patna
+- arbitration lawyer Bihar
+- arbitration notice before claim
+- Section 21 arbitration notice
+- Section 34 arbitration award challenge
+- Section 34 limitation 3 months 30 days
+- arbitration award enforcement
+- Section 9 interim relief arbitration
+- MSME arbitration lawyer Bihar
+
+Priority content:
+
+1. Arbitration Hub
+2. Arbitration notice before claim
+3. Section 21 invocation checklist
+4. Section 11 appointment of arbitrator
+5. Section 9 interim relief
+6. Statement of claim document checklist
+7. Section 34 award challenge
+8. Section 34 limitation
+9. Enforcement of arbitral award
+10. MSME arbitration overlap guide
+
+### Commercial / Consumer Recovery Cluster
+
+Target queries:
+
+- commercial recovery lawyer Patna
+- consumer case lawyer Patna
+- unpaid invoice recovery Bihar
+- business dues recovery Bihar
+- commercial suit documents checklist
+- summary judgment commercial suit
+- business payment dispute lawyer
+
+Priority content:
+
+1. Commercial / Consumer Recovery Hub
+2. unpaid invoice recovery checklist
+3. commercial suit limitation
+4. pre-suit notice strategy
+5. ledger and admission evidence
+6. summary judgment under Order XIII-A CPC
+7. consumer complaint document checklist
+
+### RERA / Property Cluster
+
+Target queries:
+
+- RERA lawyer Patna
+- Bihar RERA complaint lawyer
+- builder dispute lawyer Patna
+- property dispute lawyer Patna
+- delayed possession refund interest
+- RERA complaint documents Bihar
+
+Priority content:
+
+1. RERA / Property Hub
+2. Bihar RERA complaint preparation
+3. delayed possession refund or interest
+4. builder-buyer agreement checklist
+5. title search before purchase
+6. property injunction suit documents
+7. possession and mutation document checklist
+
+### Cheque Bounce Cluster
+
+Target queries:
+
+- cheque bounce lawyer Patna
+- Section 138 lawyer Bihar
+- cheque bounce notice Patna
+- cheque bounce 30-day notice
+- Section 138 complaint limitation
+- cheque bounce defence after summons
+
+Priority content:
+
+1. Cheque Bounce Hub
+2. 30-day notice timeline
+3. Section 138 complaint limitation
+4. defence after summons
+5. settlement in cheque bounce matters
+6. documents for complainant
+7. documents for accused / defence
+
+### Sitelink readiness principles (historical proposal, subject to current compliance and navigation)
+
+#### Phase 1: Navigation Clarity
+
+Primary navigation should consistently use:
+
+- Home
+- About
+- Practice
+- Enquiry
+- Courts
+- Insights
+- Contact
+
+Footer should repeat the most important links with concise anchor text.
+
+#### Phase 2: Hub Pages
+
+Create or strengthen these hub pages:
+
+- MSME Recovery
+- Arbitration
+- Commercial / Consumer Recovery
+- RERA / Property
+- Cheque Bounce
+
+Each hub should include:
+
+- overview;
+- who the page is for;
+- documents required;
+- route options;
+- limitation/date issues;
+- forum/location notes;
+- related articles;
+- neutral contact information where professionally appropriate;
+- professional disclaimer note.
+
+#### Phase 3: Internal Linking
+
+Rules:
+
+- MSME articles link to MSME Recovery Hub.
+- Arbitration articles link to Arbitration Hub.
+- Section 34 articles link to Arbitration Hub and MSME Hub where relevant.
+- Cheque bounce articles link to Cheque Bounce Hub.
+- RERA articles link to RERA / Property Hub.
+- Each hub links to 4–8 related articles.
+
+#### Phase 4: Schema
+
+Use only appropriate structured data:
+
+- Organization
+- LegalService
+- WebSite
+- BreadcrumbList
+- Article
+- FAQPage only where the page genuinely contains FAQ content
+
+Do not add fake reviews, unsupported rankings, or outcome guarantees.
+
+#### Phase 5: Sitemap Hygiene
+
+Sitemap should include:
+
+- homepage;
+- important root pages;
+- active practice hubs;
+- active service pages;
+- article pages;
+- useful policy pages.
+
+Sitemap should exclude:
+
+- noindexed retired pages;
+- preview/demo pages;
+- duplicate pages;
+- feed.xml;
+- internal maintenance pages.
+
+#### Phase 6: Search Console Workflow
+
+For every new major page or article:
+
+1. update sitemap;
+2. validate registry if article;
+3. inspect URL in Google Search Console;
+4. request indexing;
+5. check coverage after 48–72 hours;
+6. monitor impressions after 7–14 days.
+
+May 2026 competitor and search-intent observations are historical, not live ranking evidence. The implementation record and former hub priorities are available in the immutable source linked in Chapter 9. The current execution order in Chapter 1 and evidence requirements in Chapter 6 control.
+
+## 4. Article publishing handbook
+
+### Current release checkpoint (6 December 2026)
+IPR-008 is live at `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`: 73 articles, 110 canonical URLs, 75 Markdown representations. Independent validation 47660390954 and live audit 47670709826 passed; owner requested Google indexing after successful live test. Actual indexing remains unverified. Use the exact candidate and isolated validation branch; no promotional article enquiry CTAs, government emblems implying affiliation, or confidential material in artwork. Preserve legal verification limitations in the published text. Documentation-only work does not trigger IndexNow.
+
+### Editorial requirements
+Maintain Chambers of AK's existing legal editorial style. Verify statutes, judgments, dates, applicability, court/forum jurisdiction and primary links. No fabricated citations, outcome promises or solicitation. Obtain owner approval of legal content, author/date and illustrations before publication. Use original artwork or lawfully licensed assets; article-specific alt text. No client or privileged data in source.
+
+### Source of truth
+New articles are native Markdown in astro-site/src/content/articles/. Existing 51 articles remain sourced from legacy HTML and registry. All publication actions start from astro-migration, never main. The old static-site publishing handoffs and root README describe legacy workflows; do not apply them to new native articles.
+
+### New Markdown articles
+- Branch from astro-migration into a distinct article candidate branch; do not edit legacy main.
+- Copy astro-site/src/content/articles/publishing-example.md to a unique filename. Set explicit slug, title, seoTitle, description, excerpt, category, tags, author, published/modified ISO timestamps with +05:30, thumbnail, cardThumbnail, imageAlt. Start article body with H2; include verified primary sources and relevant internal links. Preserve the draft example. Check the slug against both native content and legacy registry, and replace every example title, description, date, image and placeholder before approval. The schema checks date format/order, required fields and image path syntax; published content checks reject duplicate slugs, missing files and empty bodies, but do not establish legal accuracy, actual image dimensions or absence of every placeholder.
+- Add approved assets in astro-site/public/assets/img/ (full 1200x675, card 640x360, verify actual dimensions and social composition). Set draft: true until approved, then false for release.
+- Collection generates /updates/<slug>.html, archive, related reading (where category/tag matches exist), metadata, JSON-LD, RSS and sitemap; homepage displays only the five newest articles by publication date, not modification date. Production build also generates Markdown automatically, negotiated at the canonical HTML URL with Accept: text/markdown. Do not submit internal Markdown storage paths. Do not hand-edit generated output, legacy registry or legacy homepage to add a native Markdown article.
+- Run npm ci, npm run build:production, relevant tests in Operations. Run node scripts/test-publishing.mjs only separately (temporary non-legal fixture, deletes dist); rebuild cleanly before release. Run isolated candidate CI (see Chapter 5 for candidate branch trigger limitations). Verify exact canonical and OG URL, title/description, BlogPosting/BreadcrumbList JSON-LD, author and dates, internal links and source references, sitemap lastmod, RSS GUID/pubDate, archive entry, homepage placement if among newest five, related links, actual hero/card dimensions, social preview, alt text, and preview noindex. On the clean production candidate check index/follow, manifest membership, Markdown negotiation and exclusion of all drafts/fixtures. Do not assume a preview smoke-test pass alone establishes the production gate.
+- For an article tagged MSME, add its canonical URL under the appropriate reading group in practice/msme-disputes.html. The shared article layout provides the return link automatically; the production SEO gate requires reciprocal hub coverage. Keep existing URLs and avoid duplicate entries.
+- Promote exact validated commit; wait for actual production release and independent audit. Do not publish directly from a draft or skip owner approval.
+
+### Existing legacy HTML articles
+51 migrated legacy articles are sourced from original updates/*.html and assets/data/insights-registry.json. Edit these sources for existing content; preserve canonical .html URLs, publication dates and RSS GUIDs, approved artwork, citations and judgment files. Align title/description, OG/Twitter and JSON-LD where relevant. Update modified date only for real editorial revisions. For these legacy articles, sitemap.xml.ts prefers the existing lastmod in root sitemap.xml, so synchronize that entry with the actual revision date when editing the legacy source. Preserve the legacy RSS publication date and GUID. For new native Markdown articles, sitemap lastmod is derived automatically from modified. Native Markdown is preferred for new articles. Do not duplicate an existing slug in the new collection.
+
+### IndexNow
+Initial post-migration submission: 87 URLs accepted HTTP 200 on 27 Nov 2026 (run 45932646623). Never rerun that one-time initial job. Save old live release-manifest.json before release, and retain it outside dist-production.
+From astro-site after clean candidate build, run node scripts/indexnow-production.mjs <previous-manifest-path> for dry run. Review changed/removed URLs: build-wide shared layout changes can affect all hashes; do not treat them as substantive editorial changes. The existing script sends all detected changes and cannot filter approved subsets; if the list is broader than intended, stop and implement explicit scope support before sending. For approved exact diff, only after live audit, set AK_INDEXNOW_APPROVED=YES and pass --send; script checks live marker, sitemap, robots, key, hashes and removal status. Do not send from staging or before deployment. Automation not enabled; maintain an operator-approved log. IndexNow acceptance is not indexing or ranking confirmation.
+
+Google: sitemap is the canonical sitemap.xml. Use normal crawl and targeted URL Inspection for priority additions; do not repeatedly request indexing or resubmit unchanged URLs. Track actual indexing in Search Console. See Chapter 6.
+
+### Verification evidence and release gate
+- Production application release 9e79bec8ecac701c59964ad0e5000dafed42fd5a: GitHub Actions run https://github.com/advabhijeet/akassociates/actions/runs/45959923835 passed the disposable native Markdown publication smoke test on 27 November 2026. Baseline 51 RSS entries / 87 sitemap routes; fixture build 52 / 88. The fixture verifies heading/TOC anchors, homepage/archive/RSS/sitemap inclusion, preview noindex and exclusion of the draft example. Finally it removes the fixture, dist and .astro. The test does not build a production fixture or deploy it.
+- Production Markdown negotiation and canonical HTML integrity are checked separately by scripts/test-markdown.mjs; live baseline exact-release audit https://github.com/advabhijeet/akassociates/actions/runs/45966997152 passed 163/163 with 53 Markdown representations.
+- Historical note: no actual new legal article was published as part of the 27 November documentation work. Subsequent releases have published native articles. Each owner-approved native article must pass the clean production candidate and live audit, then verify its visible rendering, archive, feed, sitemap, HTML and Markdown representations. The final live audit accepts new article paths after independent exact-release build; its pinned SHA must be updated per release. Retain evidence and do not submit test URLs to search engines.
+
+## 5. Production operations
+
+### Deployment configuration (account separation, 4 December 2026)
+Repository advabhijeet/akassociates, branch astro-migration. The main branch retains legacy website files and is also used for separate portal development; do not publish the Astro site from main. Last independently verified live release (6 December 2026): 7e68a5aaa485dd90e559a5861ffd5ce8fbf13003; Worker version 1c8fe042-f1e0-4580-a9bc-f2391b0a1ce4; independent live audit 47670709826. Public release marker remains this SHA until a new deployment is verified.
+
+| Setting | Production | Staging |
+|---|---|---|
+| Worker | chambers-of-ak-production | chambers-of-ak-url-preview |
+| Root | astro-site | astro-site |
+| Node | 22.23.4 | 22.23.4 |
+| Build | npm run build:production | npm run build:worker-preview |
+| Deploy (approved release only) | npx wrangler deploy --config wrangler.production.jsonc --profile chambers-of-ak | npx wrangler deploy --config wrangler.jsonc --profile chambers-of-ak |
+| Assets | dist-production | dist |
+| Account | Chambers of AK (`0a7afd23d15b4dd57a315e35331e510b`) | Same independent account |
+| Domain | chambersofak.in and www | Current preview workers.dev hostname in the independent account dashboard |
+| Indexing | canonical indexable HTML | noindex, robots disallow, no live enquiry or analytics |
+
+Production workers.dev and preview URLs are disabled. Exact .html route handling; WWW redirects to apex. The former Rule and Ratio Workers and their build token were removed. Git integration on the replacement Workers has not been established; do not assume a Git push deploys either Worker. Candidate branches do not attach domains. GitHub's default branch remains main; the Astro publishing source remains astro-migration. For current production instructions, select astro-migration (or the operations candidate during review) and open astro-site/README.md. Keep secrets in the correct independent service settings; never commit secret keys or private enquiry data.
+
+Before any deployment, verify the active Wrangler OAuth profile with `npx wrangler whoami` (it uses the currently active profile; confirm the output reports `chambers-of-ak`), inspect the target account in the dashboard, and check the explicit account_id in the selected config. Stop if any credential or environment override targets another account. Do not recreate deleted Workers in Rule and Ratio. Run dry-run validation separately; a dry run is not a release.
+
+### Release procedure
+1. Start a candidate branch from current production HEAD. Record the current deployed release manifest and commit before changes. Keep scope small; verify legal text and privacy changes with the owner.
+2. From astro-site: npm ci; npm run build:production; node scripts/test-production.mjs; node scripts/test-markdown.mjs; node scripts/test-security-headers.mjs; node scripts/test-emailjs.mjs. For browser tests install Playwright using existing CI instructions. Run publishing smoke test separately; it cleans dist and must never be deployed.
+3. Check candidate CI on the exact candidate SHA. The current push triggers in astro-migration.yml and production-candidate.yml target astro-migration; ak-016-ai-readiness.yml targets only named branches. Arbitrary candidate branches do not automatically receive these checks. Before promotion, use an isolated, explicitly enabled candidate workflow or run the equivalent checks locally on the exact SHA and preserve evidence. Do not push to production merely to trigger CI. Manual workflow dispatch may require the workflow to be present on the default branch; do not merge into main just to enable it. Promote only the exact validated commit via fast-forward with expected old SHA. No force push. If no verified Git integration exists, deploy the exact validated release manually using the approved production command above, only after owner approval. Confirm Cloudflare deployment and exact live release marker; GitHub build success alone does not prove deployment.
+4. Update the pinned release in .github/workflows/audit-live-production.yml on ak-live-audit; run independent audit and inspect result. Its expected release is built separately; old baseline URLs must remain. New article URLs allowed; additional non-article route types or intentional removals require explicit audit scope revision. A cached manifest mismatch is a real failed release gate; investigate and rerun only after correction or cache stabilisation.
+5. Verify changed UI on actual device. For form changes use one synthetic owner-approved test and check mailbox. For analytics check allow/decline, cross-page persistence, withdrawal and network; no raw enquiry fields in events. No automatic external test sends.
+6. Notify search engines only for approved substantive additions/updates/removals after live verification (see Chapter 4). Keep pre/post manifests and CI evidence. Documentation-only changes need no IndexNow submission. The production-candidate workflow's indexnow-production.mjs --initial invocation is a dry run (no --send), not a repeat initial submission.
+
+### Documentation-only releases
+A documentation candidate is not itself a live application release. Keep it on a separate branch for review and exact-output comparison; never advance the pinned live audit merely because documentation was committed. Compare full canonical URL/hash maps and production assets, allowing only the expected release identifier change. No deployment is needed just to review a documentation PR.
+If Git integration is restored in the independent account, a documentation-only promotion to astro-migration may trigger a build/deploy; prepare-production.mjs records the checked-out Git SHA in release-manifest.json even if HTML content hashes are identical. Before promotion compare the exact candidate's output to the current baseline, retain old manifest and deployment version, and apply the release procedure. After deployment verify the new manifest and rerun the pinned independent live audit. Do not mistake a documentation-only commit for a new article or automatically send IndexNow notifications. Keep the candidate branch separate until validation and owner review are complete.
+
+### Infrastructure
+Cloudflare Free, DNSSEC active, TLS minimum 1.2, TLS 1.3 and Always Use HTTPS enabled; HSTS max-age=2592000, no includeSubDomains/preload; nosniff, strict-origin-when-cross-origin, DENY, restricted permissions and baseline CSP. Strict script/connect/style CSP deferred; evaluate in report-only first. RUM disabled because it injected a beacon outside consent and changed HTML checksums. Keep Bot Fight Mode and AI Labyrinth disabled unless measured abuse warrants review; no custom/rate rules currently. Free default protections remain active. No paid upgrade required for current scope.
+
+Robots Content-Signal search=yes, ai-input=yes, ai-train=no is advisory; no training crawler block promised. Markdown served only on eligible canonical URLs when requested via Accept; HTML remains default. Keep canonical links, Vary: Accept, and no-store for Markdown. No API catalog or agent auth needed.
+
+### Integrations
+GTM container GTM-5GMHQTJJ, GA4 G-DCP7MK6V0V. Preserve consent and six named events; no analytics before opt-in. EmailJS direct browser template with server-validated reCAPTCHA v2, explicit send, no private data retention setting (owner confirmed). Site key public; secret configured in EmailJS only. CAPTCHA loads after preparing message; copying available without solving. SPF v=spf1 -all, DMARC p=reject, Google MX preserved. No domain sender currently. Before future domain mail, configure provider-authorized SPF and DKIM before sending.
+
+Historical checkpoint docs are not instructions to recreate staging or cut over DNS again.
+
+### Recovery and emergency changes
+
+Use [Recovery and backup runbook](../astro-site/deployment/RECOVERY.md) for backup, rollback, DNSSEC, HSTS and recovery rehearsal. Its November release identifiers are historical; use the actual last verified healthy release and current Worker version in Chapter 1. A runbook is not proof of a backup, live rollback or recovery drill. Keep the public and portal environments independent.
+
+## 6. Monitoring and measurement
+
+Status reviewed 27 November 2026. All search performance and coverage figures below are historical dashboard observations recorded before or around cutover, not a new live data pull. Production HTTP verification and search engine indexing are separate gates.
+
+Baseline dates matter. Google Search Console performance 25 Aug–24 Nov 2026: 110 clicks, 6.17k impressions, 1.8% CTR, avg position 9.8. Pre-cutover sitemap subset: 68 indexed of 86, 18 excluded (3 noindex, 7 crawled not indexed, 8 discovered not indexed). Latest sitemap submission 26 Nov: 87 discovered. Validation started for noindex and crawled categories; manual URL indexing quota reached. Recrawl and actual index coverage remain unverified. Do not interpret successful deployment as indexing.
+
+Bing Web and Chat 22 Oct–24 Nov: 37 clicks, ~1.4k impressions, 2.66% CTR, avg position 5.9. AI performance ~1k citations (not traffic), highest topics MSME and arbitration. IndexNow 87 accepted 27 Nov (HTTP 200 confirmed in the execution log of https://github.com/advabhijeet/akassociates/actions/runs/45932646623). Bing webmaster guidelines warning on Delhi MSEFC article unresolved; metadata issues addressed and live inspection returned one alt-related notice. Old HTTP/WWW sitemaps and historical indexed variants need normal recrawl; no blanket deletions.
+
+Weekly first month: compare same periods and property filters, indexed canonical sitemap URLs, coverage categories, priority pages, query impressions/CTR, traffic and actual enquiry events. Check GSC manual actions/security issues, sitemap errors, Bing crawl errors, AI citations separately from visits, Cloudflare security events and DNS status, EmailJS quota and failures. Track newly published articles by date. GSC Wizard access was rechecked on 27 November 2026 and refused with subscription_required (expired trial or no active subscription). No fresh GSC, Bing or GA4 metrics were retrieved through that connector. Use the free native dashboards; do not purchase or activate a paid plan without owner approval. No automatic monitoring schedule configured.
+
+### Current release checkpoint — 6 December 2026
+
+IPR-008 release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` independently passed live audit [47670709826](https://github.com/advabhijeet/akassociates/actions/runs/47670709826). Current denominator is 110 canonical sitemap URLs, 73 articles/RSS items and 75 Markdown representations. Owner supplied successful live URL test and accepted indexing request for /updates/trademark-renewal-restoration-india.html on 6 December. This is not proof of actual Google indexing. No fresh account-wide search/analytics numbers were pulled in this reconciliation. The 4 December scheduled review remains unverified; perform a fresh review rather than inventing figures. Preserve historical baseline denominators and compare complete equivalent windows.
+
+### Monitoring calendar and measurement
+- Weekly manual reviews: 4, 11, 18 and 25 December 2026 (first four weeks after 27 November). Use the latest fully available data and record reporting lag; do not compare partial days.
+- Formal reviews at approximately 30/60/90 days: 27 December 2026, 26 January 2027 and 25 February 2027. Compare equal-length complete periods with unchanged search type, property and filters. For the 90-day performance comparison use an equal 92-day window to match the recorded 25 Aug–24 Nov baseline, or explicitly label a different 90-day window and recalculate the baseline. Do not combine Google and Bing numbers or assume AI citations are visits.
+- Proposed objectives for the comparable roughly three-month Google Search window (not guarantees): 250+ clicks, 15k+ impressions, CTR >=2.5%, avg position <9, canonical indexing >=95%. Treat these as directional planning targets rather than independent pass/fail gates; impressions, clicks and CTR are related. Count indexed canonical URLs against the current sitemap denominator (87 at cutover), not the historical denominator of 86. Record coverage snapshot date and filter.
+- Investigate newly introduced noindex, wrong canonical, sitemap errors or widespread 404/5xx immediately. For historical discovered/crawled-not-indexed exclusions, assess URL Inspection evidence and content quality before requesting targeted recrawl. Avoid blanket removals or repeat submissions. Update priority pages based on genuine query gaps, not thin location pages or repetitive FAQs.
+
+### Free dashboard checklist
+- Google Search Console (https://search.google.com/search-console): Performance > Search results (clicks, impressions, CTR, position; compare pages and queries); Indexing > Pages (filter to submitted sitemap where available); Sitemaps; URL Inspection for priority changed routes; Manual actions and Security issues; Core Web Vitals. Record user-declared vs Google-selected canonical when inspection is available.
+- Bing Webmaster Tools (https://www.bing.com/webmasters/): Search Performance, Site Explorer/URL Inspection, Sitemaps, and AI Performance if available. Review the recorded Delhi MSEFC article warning and alt notice; avoid treating historical warnings as fresh findings without current evidence.
+- GA4 (https://analytics.google.com/) and GTM (https://tagmanager.google.com/): verify consent-gated sessions and acquisition, then the six allowlisted event names: phone_click, email_click, whatsapp_click, case_enquiry_click, contact_click, enquiry_submit. Distinguish contact clicks from successfully submitted enquiries. Confirm enquiry_submit is recorded after successful delivery, configured as a key event if approved, and has no private enquiry data or sensitive URL parameters. Test allow, decline and withdrawal in a real browser with network inspection; use synthetic data only. Do not send a live test without owner approval.
+- Cloudflare and EmailJS: review security events, error rates, DNS/TLS, quota and delivery failures. Field CWV may be unavailable at low traffic; label unavailable data rather than infer it from lab Lighthouse.
+
+### Review log (copy for each checkpoint)
+| Date / complete data window | Property / filter | Clicks | Impressions | CTR | Avg position | Indexed / canonical sitemap URLs | Successful enquiries | Issues / evidence / next action |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| Pending first post-cutover review | Record exact source | — | — | — | — | — / 87 at cutover | — | Attach dashboard evidence or record unavailable |
+
+IndexNow: only after approved substantive content change and successful live audit. Run the manifest diff in dry-run mode, review changed/removed URLs, and stop if shared layout changes produce a broader list than approved; implement explicit subset support before sending. Do not submit unchanged URLs. An HTTP acceptance is not confirmation of indexing.
+
+Outstanding: recrawl validation, actual live GA4 enquiry key-event configuration and URL redaction save not independently confirmed, live consent-withdrawal network inspection (mock browser test passed), legal-tools JSON-LD applicability, stricter CSP report-only evaluation, longer HSTS only after sustained HTTPS stability. Real-user performance field data not established; lab Lighthouse passes are not field CWV. Review DMARC reports if received. Do not enable paid services without approval.
+
+## 7. Platform, CMS and secure portal
+
+Reconciled 6 December 2026. The May static-to-dynamic migration proposal is superseded by the deployed Astro/Cloudflare public site. Do not migrate a stable public website merely to add backend functions.
+
+### Three independent layers
+
+| Layer | Status | Boundary |
+|---|---|---|
+| Public website | Live Astro static output via Cloudflare Worker, astro-migration | Public articles/resources only; exact release and stable canonical URLs |
+| Editorial Studio / CMS | Proposed, not implemented or approved for production | Authenticated owner/staff workflows; public-content storage only; explicit release authorization |
+| Secure chambers portal | Separate staging development on main, portal/ | Worker/D1, managed OIDC, private storage authorization; no real client data or production onboarding |
+
+Portal repository snapshot `a70a2639a5083438cd3d785ac2d01b721e98c35a` on main: P03C matter-management PR #119 merged. Portal documents record staging authentication and P03B client management, and P03C matter directory, creation/edit, lifecycle, add-only client association and private search/picker work. Latest live P03C acceptance, remote migration and deployment are not independently established by this reconciliation; check portal/MATTER-MANAGEMENT.md and exact staging evidence. P03D assignments/hearings/publication and P04 billing remain subsequent portal-specific milestones; private Drive authorization and production security gates remain separate. Do not infer staging or production release from merged code.
+
+### Editorial Studio proposal
+
+Start with a secure prototype: visual rich-text editing that round-trips to native Markdown; draft/revision management; references and statutory citations; artwork upload and 1200x675/640x360 optimisation; SEO and internal-link suggestions; preview; legal approval; exact candidate validation; explicit deployment authorization; live audit and search status. Preserve existing public URLs and author/date metadata. Evaluate Git-backed versus database-backed authoring before selecting architecture. Do not share secrets or private matter data with public content. Keep current manual publishing available as a fallback.
+
+Potential enhancements: scheduled publications (approved workflow only), content review reminders, source/citation management and publishing analytics. Server-side search only when justified; enforce data partitioning and authorization. Public comments deferred pending confidentiality, moderation, spam and professional-responsibility review.
+
+### Portal direction
+
+Continue separately from public website: staff, clients, matters, assignments/hearings, explicitly approved client-facing updates, billing/expenses, private document access, calendar, communication and reporting. Follow the portal-specific sequence in main; this document is not authority to modify or deploy the portal. Require server-side authorization by matter, least privilege, MFA, secure sessions, audit logs, revocation, no indexing, backup/restore, privacy/retention review and production acceptance before real data. No public static admin page or frontend-only passwords.
+
+### Release dependencies
+
+Public site: Astro build and existing operations. CMS: owner-approved architecture and security review, then isolated prototype, test content, staged approval workflow and integration tests. Portal: independent staging, synthetic tests and explicit migration/production approval. No automatic cross-branch deployment. No paid services or actual client onboarding without approval.
+
+Proposed planning horizon: CMS architecture March 2027 and implementation April–June only if approved and capacity permits. Not a deadline. Refer to docs/PROJECT_ROADMAP.md for prioritization.
+
+### Portal requirements reference (conceptual; not current implementation instructions)
+
+### Core Client Portal Features
+
+Future client-facing features may include:
+
+```text
+client login
+client dashboard
+matter/case list
+case status summary
+case progress timeline
+next date of hearing
+previous dates of hearing
+court/forum name
+case number / filing number / diary number where applicable
+stage of proceedings
+documents filed
+documents received from client
+draft documents for review
+orders/judgments uploaded
+hearing notes where appropriate
+fee/payment status if later approved
+secure messages / update notes
+notification preferences
+```
+
+### Admin-Side Features
+
+Admin/firm-side features may include:
+
+```text
+create client
+create matter
+assign matter to client
+update case status
+add next date of hearing
+upload filed documents
+upload orders
+add internal notes
+add client-visible notes
+mark document visibility as public-to-client or internal-only
+manage client access
+revoke access
+export matter summary
+activity log / audit trail
+```
+
+### Security Boundary
+
+A client portal must have real authentication and authorization.
+
+Do not build it as:
+
+```text
+plain HTML pages with hidden links
+front-end-only passwords
+client data stored directly in public repository files
+private documents inside public assets folders
+JavaScript-only access control
+```
+
+Required principles:
+
+```text
+server-side authentication
+role-based access control
+client can view only their own matters
+admin can manage assigned matters
+private documents are not publicly accessible by URL guesswork
+all sensitive actions are logged
+private keys and tokens are never exposed in browser-side code
+```
+
+### Suggested Roles
+
+Initial role model:
+
+```text
+Super Admin: full firm control.
+Lawyer/Admin: manage clients, matters, documents and updates.
+Staff: limited matter/document update access if needed.
+Client: view only assigned matters and uploaded client-visible documents.
+```
+
+Optional future role:
+
+```text
+External Counsel / Clerk / Intern with limited permissions.
+```
+
+### Data Model Draft
+
+#### Client
+
+```text
+client_id
+name
+email
+phone
+address optional
+identity/KYC reference optional
+status active/inactive
+created_at
+updated_at
+```
+
+#### Matter
+
+```text
+matter_id
+client_id
+matter_title
+case_number
+court_or_forum
+jurisdiction
+practice_area
+opposite_party optional
+current_stage
+next_date
+last_date
+status active/disposed/on_hold
+created_at
+updated_at
+```
+
+#### Case Event / Timeline Entry
+
+```text
+event_id
+matter_id
+event_date
+event_type
+summary
+client_visible true/false
+created_by
+created_at
+```
+
+#### Document
+
+```text
+document_id
+matter_id
+document_title
+document_type
+file_storage_path
+filed_on optional
+uploaded_on
+client_visible true/false
+uploaded_by
+checksum optional
+```
+
+#### Hearing Date
+
+```text
+hearing_id
+matter_id
+date
+purpose/stage
+courtroom optional
+result/remarks optional
+next_date optional
+client_visible true/false
+```
+
+The preceding roles/data fields are conceptual, not the deployed schema or authorization policy. The live source of truth for the secure portal is the separately reviewed `main/portal/` documentation and actual staging evidence. No real records, public client login or production onboarding authorised by this guidebook.
+
+## 8. Development handoff and documentation governance
+
+### Usage Rule
+
+Use this document only when a repository change cannot be completed directly through ChatGPT's GitHub connector, usually because:
+
+- a connector safety layer blocks a large replacement;
+- visual/mobile validation is required;
+- a task requires local validation or a browser check;
+- a full repository scan is needed.
+
+When Codex completes an item:
+
+1. Select the correct product branch: `astro-migration` for the public Astro site; `main` only for separately authorised portal/legacy work. Never cross-promote.
+2. Apply the change locally.
+3. Run the relevant checks.
+4. Commit with a clear message.
+5. Update this file by moving the item to the completed section or marking it done.
+6. Update `CHANGELOG.md` with date, time, changed files, validation and commit hash.
+7. Update `README.md`, `docs/planning/SEO_GROWTH_AGENDA.md` or relevant docs if the work affects structure, SEO, tracking, positioning or maintenance.
+
+### Live Check Boundary
+
+For any live/deployment validation handoff, read `docs/codex/CHATGPT_CODEX_LIVE_CHECK_BOUNDARY.md`.
+
+Rules:
+
+- ChatGPT repository inspection is not a live visual check.
+- If ChatGPT cannot open the live site, ask the user to manually check the listed URLs and report.
+- Codex/local automation may perform browser smoke tests or live route checks when it has a functioning browser/network environment.
+- Record source checks, local smoke tests, live visual checks and manual user checks separately.
+
+### Current handoff — 6 December 2026
+
+Public live release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`, 73 articles / 110 canonical URLs, IPR-008 live audit 47670709826 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: master roadmap and MONITORING.md. Priorities: documentation reconciliation, MSME procedural legal audit, proposed IPR-009, fresh search evidence. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
+
+### Status classes
+
+Production = verified live implementation; active operations = current maintenance; awaiting external evidence = not verified; conditional = approval or dependency required; deferred/planned = not authorised as a production feature; historical = retained evidence only. Update this guidebook and CHANGELOG when status, release gates, content priorities or deployment instructions change. Keep historical snapshots out of active planning. Before a documentation-only promotion run the documentation validator and compare exact production output against the verified baseline. Do not deploy or submit unchanged content solely because documentation changes.
+
+## 9. Specialist references and historical evidence
+
+The following supporting documents remain for their specific purpose; they do not compete with this guidebook. Historical, legacy and archive material must not override current Astro instructions.
+
+### Production theme and architecture
+
+| Document | Status |
+|---|---|
+| `docs/maintenance/theme/THEME_SYSTEM.md` | Production |
+| `docs/maintenance/theme/CITADEL_OF_KANG_THEME.md` | Production reference; standalone extraction deferred |
+| `docs/maintenance/theme/CITADEL_PRODUCTION_MODULE_INVENTORY.md` | Production |
+| `docs/maintenance/theme/CITADEL_V1_ROLLBACK.md` | Production rollback |
+| `docs/maintenance/theme/CITADEL_GLOBAL_SHELL.md` | Production |
+| `docs/maintenance/theme/CITADEL_MODULE_CONTRACTS.md` | Active standard |
+| `docs/maintenance/theme/CITADEL_PUBLIC_CONFIG_SCHEMA.md` | Production configuration |
+| `docs/maintenance/theme/CITADEL_LOCAL_VALIDATION.md` | Active validation |
+| `docs/maintenance/theme/CITADEL_PRODUCTION_FINALIZATION_CHECKLIST.md` | Completed Phase 1 record |
+
+### Production publishing and article standards
+
+| Document | Status |
+|---|---|
+| `docs/maintenance/publishing/ARTICLE_PUBLISHING_WORKFLOW.md` | Legacy HTML reference; not native Astro instructions |
+| `docs/maintenance/publishing/ARTICLE_HTML_TEMPLATE.md` | Legacy template |
+| `docs/maintenance/publishing/ARTICLE_REUSABLE_MODULES.md` | Production reference |
+| `docs/maintenance/publishing/CHAMBERS_ARTICLE_AND_SOCIAL_GUIDELINES.md` | Active standard |
+| `docs/maintenance/operations/LEGAL_DOCUMENTATION_MAINTENANCE.md` | Active operations |
+| `docs/maintenance/operations/SOCIAL_MEDIA_DISTRIBUTION_WORKFLOW.md` | Active operations |
+
+### Production page/module documentation
+
+| Document | Status |
+|---|---|
+| `docs/maintenance/modules/article-index.md` | Production |
+| `docs/maintenance/modules/article-footer.md` | Production |
+| `docs/maintenance/modules/navigation.md` | Production |
+| `docs/maintenance/modules/enquiry-form.md` | Production |
+| `docs/maintenance/templates/CITADEL_HOME_PAGE_TEMPLATE.md` | Production |
+| `docs/maintenance/templates/CITADEL_PRACTICE_PAGE_TEMPLATE.md` | Production |
+| `docs/maintenance/templates/CITADEL_CONTACT_PAGE_TEMPLATE.md` | Production |
+| `docs/maintenance/templates/CITADEL_ENQUIRY_PAGE_TEMPLATE.md` | Production |
+| `docs/maintenance/templates/CITADEL_GENERAL_CONTENT_PAGE_TEMPLATE.md` | Production |
+| `docs/maintenance/templates/CITADEL_BLOG_PAGE_MODULE.md` | Production |
+
+### Planned module/product documentation
+
+| Document | Status |
+|---|---|
+| `docs/maintenance/modules/reading-time.md` | Planned; not wired into production |
+| `docs/maintenance/modules/reading-progress.md` | Standalone extraction deferred; in-page behavior already present |
+| `docs/maintenance/modules/article-comments.md` | Planned; backend and moderation required |
+| `docs/maintenance/product/CITADEL_OF_KANG_THEME_MANAGER.md` | Deferred; no authenticated CMS |
+
+### Standards
+
+- `docs/maintenance/standards/CITADEL_ACCESSIBILITY_CHECKLIST.md`
+- `docs/maintenance/standards/CITADEL_MOBILE_COMPATIBILITY_RULE.md`
+- `docs/maintenance/standards/CITADEL_ZERO_TOLERANCE_CODE_STANDARD.md`
+- `docs/maintenance/standards/CHAMBERS_OF_AK_ZERO_TOLERANCE_WEBSITE_STANDARD.md`
+- `docs/maintenance/standards/ONE_COMMAND_MANUAL_PATCH_STANDARD.md`
+
+### Active SEO, content and platform operations
+
+| Document | Status |
+|---|---|
+| `docs/planning/LEGAL_MONITORING_AND_ORIGINAL_ARTICLE_WORKFLOW.md` | Active monitoring workflow |
+| `docs/planning/LEGAL_MONITORING_OUTPUT_TEMPLATE.md` | Active template |
+| `docs/planning/LEGAL_SOURCE_WATCHLIST.md` | Active source list |
+| `docs/planning/ADSENSE_APPROVAL_AND_ARTICLE_ADS_PLAN.md` | Conditional; approval unverified |
+| `docs/planning/TEAM_PAGE_AGENDA.md` | Waiting for approved team details |
+| `docs/google/GOOGLE_SETUP.md` | Active operations |
+| `docs/google/GOOGLE_BUSINESS_PROFILE_CHECKLIST.txt` | Active checklist |
+| `docs/wiki/WORKFLOW.md` | Supporting workflow mirror |
+
+### Historical milestones
+
+#### Phase 0 — Initial repository and documentation organization
 
 Completed in May 2026. Older maintenance plans were moved to the superseded archive and an active documentation index was created.
 
-### Phase 1 — Citadel Production Finalization v1
+#### Phase 1 — Citadel Production Finalization v1
 
 Completed. Production modules, responsive behavior, light and dark mode, Global Shell, article modules, Insights modules and enquiry modules were reconciled and smoke-tested.
 
-### Phase 2 — Thumbnail Frame Consistency v1
+#### Phase 2 — Thumbnail Frame Consistency v1
 
 Completed. Article and card frames use a consistent 16:9 treatment and approved artwork remains visible without destructive cropping.
 
-### Phase 3 — Article Structure Audit v1
+#### Phase 3 — Article Structure Audit v1
 
 Completed as a repeatable audit tool. Historic hardcoded batch labels inside the audit tool still require cleanup during a later tooling refinement.
 
-### Phase 4/4.5 — Article and SEO stabilization
+#### Phase 4/4.5 — Article and SEO stabilization
 
 Substantially completed:
 
@@ -99,7 +899,7 @@ Substantially completed:
 
 One known article-structure item remains: the promoter-reply RERA article needs a formal References / Sources section.
 
-### Repository Cleanup Batch 1 — Deployment Boundary and Validator Integrity
+#### Repository Cleanup Batch 1 — Deployment Boundary and Validator Integrity
 
 Completed on 13 July 2026.
 
@@ -109,7 +909,7 @@ Completed on 13 July 2026.
 - sitewide SEO validation added to CI;
 - two legacy `BlogPosting.image` mismatches corrected.
 
-### Repository Cleanup Batch 2 — Documentation Consolidation
+#### Repository Cleanup Batch 2 — Documentation Consolidation
 
 Completed on 13 July 2026.
 
@@ -119,7 +919,7 @@ Completed on 13 July 2026.
 - theme documentation separated into production and theme-lab status;
 - documentation validation added to CI.
 
-### Repository Cleanup Batch 3 — Asset and Performance Cleanup
+#### Repository Cleanup Batch 3 — Asset and Performance Cleanup
 
 Completed on 13 July 2026.
 
@@ -134,7 +934,7 @@ Completed on 13 July 2026.
 - Global Shell clock reduced from per-second to per-minute updates;
 - public-asset validation added to CI.
 
-### Repository Cleanup Batch 4 — Service-Page Consolidation
+#### Repository Cleanup Batch 4 — Service-Page Consolidation
 
 Completed on 13 July 2026.
 
@@ -146,7 +946,7 @@ Completed on 13 July 2026.
 - differentiated Noida/UP RERA and Gurugram/HRERA pages using authority-specific portal and record checks;
 - added service-page consolidation validation to CI.
 
-### Repository Cleanup Batch 5 — Citadel Theme Restart
+#### Repository Cleanup Batch 5 — Citadel Theme Restart
 
 Completed on 13 July 2026.
 
@@ -162,3 +962,19 @@ Completed on 13 July 2026.
 
 
 The October 48-article/83-URL snapshot and GitHub Pages operating instructions are historical. The former controlled Article 6–10 batch was not a publication ceiling. Current operations are in astro-site.
+
+### Original source versions (immutable history; not current paths)
+
+- [PROJECT_ROADMAP.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/PROJECT_ROADMAP.md)
+- [CONTENT_CALENDAR_AND_TOPIC_QUEUE.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md)
+- [SEO_ROADMAP.txt at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/seo/SEO_ROADMAP.txt)
+- [CHAMBERS_OF_AK_PLATFORM_V2_ROADMAP.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/planning/CHAMBERS_OF_AK_PLATFORM_V2_ROADMAP.md)
+- [ACTIVE_DOCUMENTATION_INDEX.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md)
+- [PUBLISHING.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/astro-site/migration/PUBLISHING.md)
+- [OPERATIONS.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/astro-site/deployment/OPERATIONS.md)
+- [MONITORING.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/astro-site/deployment/MONITORING.md)
+- [HANDOFF.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/codex/HANDOFF.md)
+- [SEARCH_APPEARANCE_MSME_TOPICAL_AUTHORITY_ROADMAP.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/planning/SEARCH_APPEARANCE_MSME_TOPICAL_AUTHORITY_ROADMAP.md)
+- [CLIENT_PORTAL_ROADMAP.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/maintenance/product/CLIENT_PORTAL_ROADMAP.md)
+
+The repository README is a short entry point and CHANGELOG preserves chronological records. Removed planning/operations source documents are preserved through Git history, not duplicate active copies. The separate portal branch and specialist records remain unchanged.
