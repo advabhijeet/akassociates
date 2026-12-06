@@ -58,9 +58,9 @@ Exact-release audit groups: release 1, canonical 87, redirects 6, HTTP-to-HTTPS 
 
 ## Active operating documents
 - [Astro entry point](../README.md)
-- [Operations](OPERATIONS.md)
-- [Article publishing](../migration/PUBLISHING.md)
-- [Monitoring](MONITORING.md)
+- [Guidebook — operations](../../docs/PROJECT_ROADMAP.md#5-production-operations)
+- [Guidebook — article publishing](../../docs/PROJECT_ROADMAP.md#4-article-publishing-handbook)
+- [Guidebook — monitoring](../../docs/PROJECT_ROADMAP.md#6-monitoring-and-measurement)
 - [Backup and recovery](RECOVERY.md)
 
 Historical checkpoints remain references, not instructions to repeat DNS cutover or security settings. For future work, preserve legal editorial accuracy and advocate publicity constraints, stable canonical URLs, consent-gated analytics, CAPTCHA and approved release checks. Never commit secrets or client data.

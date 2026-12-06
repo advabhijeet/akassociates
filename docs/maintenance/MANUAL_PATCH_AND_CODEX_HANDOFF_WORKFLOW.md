@@ -30,7 +30,7 @@ Reply:
 - Manual
 ```
 
-If the user chooses Codex, update `docs/codex/HANDOFF.md` with clear instructions.
+If the user chooses Codex, update Chapter 8 of `docs/PROJECT_ROADMAP.md` with clear instructions.
 
 If the user chooses Manual, prepare a downloadable ZIP package and a PowerShell guide.
 
@@ -41,7 +41,7 @@ Use this path when the user wants Codex to continue later.
 Update:
 
 ```text
-docs/codex/HANDOFF.md
+docs/PROJECT_ROADMAP.md
 ```
 
 The handoff should include:

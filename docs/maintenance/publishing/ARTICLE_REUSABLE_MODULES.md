@@ -9,7 +9,7 @@ It should be read with:
 ```text
 docs/maintenance/publishing/ARTICLE_PUBLISHING_WORKFLOW.md
 docs/maintenance/publishing/ARTICLE_HTML_TEMPLATE.md
-docs/planning/CHAMBERS_OF_AK_PLATFORM_V2_ROADMAP.md
+docs/PROJECT_ROADMAP.md
 ```
 
 ## Core Rule
