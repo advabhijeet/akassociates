@@ -7,7 +7,7 @@ Use this together with:
 ```text
 docs/planning/LEGAL_SOURCE_WATCHLIST.md
 docs/planning/LEGAL_MONITORING_AND_ORIGINAL_ARTICLE_WORKFLOW.md
-docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md
+docs/PROJECT_ROADMAP.md
 docs/maintenance/publishing/ARTICLE_PUBLISHING_WORKFLOW.md
 ```
 

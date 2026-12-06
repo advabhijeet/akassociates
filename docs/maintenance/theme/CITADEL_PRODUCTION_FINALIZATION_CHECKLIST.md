@@ -33,7 +33,7 @@ public legal copy
 - [x] Confirm active roadmap is `docs/PROJECT_ROADMAP.md`.
 - [x] Organize `docs/maintenance/` into purpose-based folders.
 - [x] Add `docs/maintenance/README.md` folder map.
-- [x] Update `docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md`.
+- [x] Update `docs/PROJECT_ROADMAP.md`.
 - [x] Add `docs/maintenance/theme/CITADEL_PRODUCTION_MODULE_INVENTORY.md`.
 - [x] Reconcile `docs/maintenance/theme/CITADEL_OF_KANG_THEME.md` with production reality.
 - [x] Reconcile `docs/maintenance/theme/CITADEL_LOCAL_VALIDATION.md` with current production files.
