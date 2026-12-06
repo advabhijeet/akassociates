@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'd960735edcad3dbeb13c5198de654400c1c6a51f'
+          ref: '7e68a5aaa485dd90e559a5861ffd5ce8fbf13003'
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
@@ -40,7 +40,7 @@ jobs:
           const base=JSON.parse(readFileSync(old+'/release-manifest.json','utf8'));
           const candidate=JSON.parse(readFileSync(now+'/release-manifest.json','utf8'));
           assert.equal(base.release,'f58be2e543ea3b46a3318020d728c757a4fb7fa5');
-          assert.equal(candidate.release,'d960735edcad3dbeb13c5198de654400c1c6a51f');
+          assert.equal(candidate.release,'7e68a5aaa485dd90e559a5861ffd5ce8fbf13003');
           assert.equal(Object.keys(base.urls).length,109);
           assert.equal(Object.keys(candidate.urls).length,110);
           assert.deepEqual(Object.keys(candidate.urls).sort(),[...Object.keys(base.urls),url].sort());
@@ -196,7 +196,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'd960735edcad3dbeb13c5198de654400c1c6a51f'
+          ref: '7e68a5aaa485dd90e559a5861ffd5ce8fbf13003'
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
