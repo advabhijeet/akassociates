@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: '7e68a5aaa485dd90e559a5861ffd5ce8fbf13003'
+      AK_EXPECTED_RELEASE: '5dd1ccf3a71b448a12527d39947f6241207e6c9f'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -529,6 +529,50 @@ jobs:
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'IPR-008 live audit failed');
           NODE
+      - name: MSME-M01 verify seven revised canonical pages and publication metadata (GET only)
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelector} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',root='dist-production';
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const pages=[
+            ['/updates/delhi-msefc-filing-procedure-msme-delayed-payment.html',['Annual Report 2025','Samadhaan remains relevant']],
+            ['/updates/prepare-msme-delayed-payment-claim.html',['Annual Report 2025','historical Samadhaan document guidance']],
+            ['/updates/msefc-jurisdiction-supplier-buyer-different-states.html',['5575(E)','15 December 2026','No later commencement instrument']],
+            ['/updates/msefc-notice-buyer-reply-defences-documents.html',['5575(E)','optional ODR negotiation']],
+            ['/updates/msme-delayed-payment.html',['5575(E)','15 December 2026']],
+            ['/updates/msme-odr-portal-filing-procedure.html',['Annual Report 2025','15 October 2025','every legacy case']],
+            ['/practice/msme-disputes.html',['5575(E)','15 December 2026']]
+          ];
+          const [sm,feed,marker]=await Promise.all([get('/sitemap.xml','application/xml'),get('/feed.xml','application/xml'),get('/release-manifest.json','application/json')]);
+          const [xml,rss,manifest]=await Promise.all([sm.text(),feed.text(),marker.json()]);
+          const checks=[
+            {name:'Release and canonical count',pass:marker.status===200&&manifest.release===expected.release&&Object.keys(manifest.urls).length===110&&Object.keys(expected.urls).every(u=>manifest.urls[u]===expected.urls[u])},
+            {name:'Exact sitemap and RSS',pass:sm.status===200&&feed.status===200&&xml===readFileSync(root+'/sitemap.xml','utf8')&&rss===readFileSync(root+'/feed.xml','utf8')&&(rss.match(/<item>/g)||[]).length===73}
+          ];
+          for(const [path,markers] of pages){
+            const url=origin+path,res=await get(path),html=await res.text(),doc=parse(html);
+            const attr=(s,k)=>querySelector(doc,s)?.attributes?.[k];
+            const detail={status:res.status,exact:hash(html)===expected.urls[url],canonical:attr('link[rel="canonical"]','href')===url,indexable:attr('meta[name="robots"]','content')==='index,follow'&&!/noindex|nofollow/i.test(res.headers.get('x-robots-tag')||''),markers:markers.every(t=>html.includes(t)),lastmod:xml.includes('<loc>'+url+'</loc><lastmod>2026-12-07</lastmod>')};
+            if(path.startsWith('/updates/')){
+              const m=await get(path,'text/markdown'),md=await m.text();
+              detail.markdown=m.status===200&&/^text\\/markdown\\b/i.test(m.headers.get('content-type')||'')&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8');
+              detail.modified=attr('meta[property="article:modified_time"]','content')?.startsWith('2026-12-07')===true;
+            }
+            checks.push({name:path,detail,pass:detail.status===200&&Object.entries(detail).filter(([k])=>k!=='status').every(([,v])=>v===true)});
+          }
+          const report={release:expected.release,workerVersionReportedByOwner:'2bbef1ae-90a1-4d7d-84c8-60db76344eb2',checks};
+          writeFileSync('../../msme-m01-live-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass),'MSME-M01 live audit failed');
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -548,3 +592,4 @@ jobs:
             ipr-007-live-audit.json
             ipr-008-live-audit.json
             live-release-manifest.json
+            msme-m01-live-audit.json
