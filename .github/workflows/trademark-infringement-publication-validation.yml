@@ -60,7 +60,7 @@ jobs:
           assert.equal(get('meta[property="og:image"]','content'),origin+'/assets/img/citadel/citadel-thumb-trademark-infringement-passing-off-india.jpg');
           const md=readFileSync(now+'/_ak-markdown'+path+'.md','utf8');
           assert.ok(md.startsWith('Source: '+url+'\n'));
-          assert.ok(md.includes('[Intellectual Property Rights practice guide]('+hub+')'));
+          assert.ok(md.includes('[intellectual property rights practice guide]('+hub+')'));
           assert.ok(md.includes('General information only; not legal advice or solicitation'));
           for(const f of ['/index.html','/legal-updates.html','/practice/intellectual-property.html'])assert.ok(readFileSync(now+f,'utf8').includes(path),f+' missing new article');
           const feed=readFileSync(now+'/feed.xml','utf8'),sitemap=readFileSync(now+'/sitemap.xml','utf8');
