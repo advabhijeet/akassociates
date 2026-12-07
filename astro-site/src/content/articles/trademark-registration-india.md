@@ -159,6 +159,8 @@ The registered symbol (®) should only be used in a manner consistent with a val
 - Treating a filing receipt as a registration certificate.
 - Assuming trademark registration eliminates all earlier rights or automatically extends outside India.
 
+For enforcement of registered rights and protection of unregistered goodwill, see [Trademark Infringement and Passing Off in India](/updates/trademark-infringement-passing-off-india.html).
+
 ## Conclusion
 
 Trademark registration is a statutory process, not a purchase of unrestricted ownership over a name. Review ownership, distinctiveness, prior rights, class specification, fee category and evidence before filing. Monitor the application until final disposal and maintain renewal and ownership records after registration.

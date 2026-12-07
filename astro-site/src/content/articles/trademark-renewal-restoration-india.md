@@ -201,6 +201,8 @@ Even a renewed registration can be challenged. Maintain genuine use records, rev
 - Treating judgments about defective removal as a general waiver of statutory deadlines.
 - Assuming renewal cures non-use, invalidity or a disputed chain of title.
 
+For enforcement options and the distinction between infringement and passing off, see [Trademark Infringement and Passing Off in India](/updates/trademark-infringement-passing-off-india.html).
+
 ## Conclusion
 
 Maintain a reliable renewal calendar for every registration and class, verify the register before filing, and preserve evidence of the request, payment and completed renewal. Where a mark has expired or been removed, determine its actual procedural position before selecting the surcharge, restoration or other legal route.

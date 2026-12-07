@@ -12,7 +12,7 @@ modified: "2026-12-07T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-infringement-passing-off-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-infringement-passing-off-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of trademark infringement and passing off, hypothetical product packaging, scales of justice and selected civil remedies"
-draft: true
+draft: false
 ---
 
 ## Answer in brief

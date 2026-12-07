@@ -1,3 +1,8 @@
+## 2026-12-07 IST — IPR-009 trademark infringement and passing off (candidate)
+- Native practical guide on Sections 27–35, 124–125, 134–135 and 142 of the Trade Marks Act, commercial suit procedure, interim relief, jurisdiction and evidence. Targeted legal audit and fifteen references; source-access and case-history limitations expressly disclosed.
+- Owner supplied approved illustration assets at 1200 × 675 and 640 × 360; explanatory note clarifies that the depicted designs are hypothetical and legal captions selective. Artwork JPEG dimensions subject to exact-candidate CI verification.
+- Four reciprocal article links and one IPR hub link; no change to existing substantive article text or publication dates. Expected 74 articles, 111 canonicals, 31 MSME articles and eight IPR articles. Candidate only until independent validation, production release and live audit.
+
 ## 2026-12-07 IST — MSME-M01 procedural and statutory content reconciliation (candidate)
 - Targeted ODR/Samadhaan and phased-commencement scan of 31 MSME article sources, the practice hub, four service routes (including legacy routes), FAQ, document checklist, process and case enquiry. This was a focused transition scan, not a fresh exhaustive verification of every legal proposition or citation.
 - Updated five legacy articles, the native ODR guide and the MSME practice hub; retained existing canonical URLs, original publication dates, article count, images, RSS identities and all 31 reciprocal hub links. Updated modified dates and legacy sitemap lastmod only for substantive revisions.

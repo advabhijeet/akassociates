@@ -202,6 +202,8 @@ For the renewal obligations that follow registration, including cases of delayed
 - Ignoring the effect of an opposition on other classes of a multi-class application.
 - Assuming negotiations suspend procedural deadlines.
 
+For the separate civil remedies available in an infringement or passing-off action, see [Trademark Infringement and Passing Off in India](/updates/trademark-infringement-passing-off-india.html).
+
 ## Conclusion
 
 Trademark opposition requires a carefully pleaded statutory case, accurate deadline management and evidence addressing adoption, priority, distinctiveness and the likelihood of confusion. The applicant and opponent should monitor the Registry record and comply with filing and service requirements independently of any settlement discussions.

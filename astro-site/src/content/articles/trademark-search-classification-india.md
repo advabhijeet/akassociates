@@ -138,6 +138,8 @@ For the effect of expiry and removal on earlier registered marks, see [Trademark
 - Preserve search results and select a justified specification.
 - Confirm class-based costs and eligibility before filing.
 
+For the relationship between classification, deceptive similarity and infringement, see [Trademark Infringement and Passing Off in India](/updates/trademark-infringement-passing-off-india.html).
+
 ## Conclusion
 
 Class selection and clearance searches should be completed together. Select classes that reflect the actual commercial activity and investigate potential conflicts beyond exact names and class numbers. Neither a clear database search nor the payment of a filing fee guarantees registration.
