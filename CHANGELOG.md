@@ -1,3 +1,9 @@
+## 2026-12-07 IST — MSME-M01 procedural and statutory content reconciliation (candidate)
+- Targeted ODR/Samadhaan and phased-commencement scan of 31 MSME article sources, the practice hub, four service routes (including legacy routes), FAQ, document checklist, process and case enquiry. This was a focused transition scan, not a fresh exhaustive verification of every legal proposition or citation.
+- Updated five legacy articles, the native ODR guide and the MSME practice hub; retained existing canonical URLs, original publication dates, article count, images, RSS identities and all 31 reciprocal hub links. Updated modified dates and legacy sitemap lastmod only for substantive revisions.
+- Ministry Annual Report 2025–26 section 1.7.1 independently corroborates new ODR filings from 15 October 2025 and describes integration; does not prove individual migration. S.O. 5575(E) effective-date matrix unchanged. No later relevant commencement instrument verified; official Central/Bihar Gazette PDF retrieval and Annual Report page-image verification unavailable. Authenticated ODR screens not independently tested. Section 12 scheduled for 15 December requires a subsequent check.
+- Candidate only; owner legal review, exact-source CI, controlled release and independent live audit required before publication. No new article, artwork, deployment or indexing request.
+
 ## 2026-12-06 IST — Consolidate public website guidebook (candidate)
 - Combined the active roadmap, editorial queue, SEO strategy, publishing, operations, monitoring, platform boundaries and handoff into nine chapters at `docs/PROJECT_ROADMAP.md`.
 - Removed ten redundant source documents from the candidate tree after consolidation; their original versions are retained in Git commit `9a5f1117de05e9df125d61d0c007ba73693d911c`. Retained short README entry points, chronological CHANGELOG, specialist standards, recovery, historical evidence and separate main portal documentation.

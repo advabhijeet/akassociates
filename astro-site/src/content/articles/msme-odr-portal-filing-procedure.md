@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "MSME ODR", "Samadhaan", "Delayed Payment", "Section 18", "Filing", "Documents", "Buyer Defence"]
 author: "Chambers of AK"
 published: "2026-11-27T00:00:00+05:30"
-modified: "2026-11-28T00:00:00+05:30"
+modified: "2026-12-07T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-odr-portal-filing-procedure.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-odr-portal-filing-procedure-640.jpg"
 imageAlt: "Watercolour illustration of a laptop with a generic filing form, invoices and legal books beside the MSME ODR Portal headline"
@@ -17,7 +17,7 @@ draft: false
 
 ## Answer in brief: where should a fresh MSME claim be filed?
 
-For new delayed-payment applications, use the Ministry of MSME's [MSME ODR portal](https://odr.msme.gov.in/). The Ministry confirmed the change from Samadhaan in its parliamentary replies of 9 and 12 February 2026: fresh filings moved to ODR on 15 October 2025.
+For new delayed-payment applications, use the Ministry of MSME's [MSME ODR portal](https://odr.msme.gov.in/). The Ministry confirmed the change from Samadhaan in its parliamentary replies of 9 and 12 February 2026: fresh filings moved to ODR on 15 October 2025. Its Annual Report 2025–26, section 1.7.1, also confirms this transition and describes integration with Samadhaan. That statement does not establish that every legacy case has already been migrated or is visible in an individual account.
 
 An online application is the beginning of a dispute-resolution process, not a finding that an invoice is payable. Before filing, identify the eligible supplier, the transaction, the correct Facilitation Council, the amount actually outstanding and the applicable statutory dates. Retain the original filing and subsequent notices.
 
@@ -150,6 +150,7 @@ For the full effective-date matrix and statutory changes, see our [MSMED Amendme
 
 ## References / Sources
 
+- [Ministry of MSME Annual Report 2025–26](https://www.msme.gov.in/static/uploads/2026/05/1bfda06b460e72543530b40817573495.pdf?v=1790320973#page=13), section 1.7.1, printed page 8 — new ODR filings from 15 October 2025 and integration with Samadhaan.
 - [Ministry of MSME: Lok Sabha Unstarred Question No. 2139, 12 February 2026](https://sansad.in/getFile/loksabhaquestions/annex/187/AU2139_aA64vJ.pdf?source=pqals), answer (a)–(b), page 1.
 - [Ministry of MSME: Rajya Sabha Starred Question No. 96, 9 February 2026](https://sansad.in/getFile/annex/270/AS96_I2swCc.pdf?source=pqars), answer (c)(iv).
 - [Ministry of MSME: MSE Scheme on ODR for Delayed Payments Guidelines](https://odr.msme.gov.in/assets/pdf/MSE_Scheme_on_ODR_for_Delayed_Payment_Guidelines.pdf), clauses 12.1–12.5; see also the [RAMP scheme overview](https://ramp.msme.gov.in/ramp/index.php/RAMP-initiative/mse-odr/mse-odr-scheme).
