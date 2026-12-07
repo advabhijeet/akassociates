@@ -1,3 +1,10 @@
+## 2026-12-07 IST — DEL-002 Delhi expansion strategy (documentation candidate)
+- Integrate DEL-001–011 into the authoritative guidebook; record the 50-topic candidate queue, first Delhi commercial suit filing guide, 100-query tracking design, existing-page optimisation and advanced MSME tool feasibility.
+- Reconcile IPR-009/MSME-M01 verified production release abaa4c0d89630ea62cb6559d0f743decd5b29e90 and independent live audit 47838706976 (111 canonical pages, 74 articles, 76 Markdown representations, 569 redirect tests passed).
+- Record dated owner-supplied Search Console and homepage Lighthouse baseline, 111 discovered sitemap pages and eight successful live tests/indexing requests. Actual indexing, field CWV, Delhi-local rankings, competitor volume and backlink metrics remain unverified.
+- Retain accurate Patna/Bihar particulars pending verified relocation, existing IPR commitments, canonical URLs, professional-conduct requirements and portal boundaries.
+- Documentation only; exact-output comparison and owner review required before promotion. No application, article, asset, portal, deployment or search-engine submission change authorised.
+
 ## 2026-12-07 IST — IPR-009 trademark infringement and passing off (candidate)
 - Native practical guide on Sections 27–35, 124–125, 134–135 and 142 of the Trade Marks Act, commercial suit procedure, interim relief, jurisdiction and evidence. Targeted legal audit and fifteen references; source-access and case-history limitations expressly disclosed.
 - Owner supplied approved illustration assets at 1200 × 675 and 640 × 360; explanatory note clarifies that the depicted designs are hypothetical and legal captions selective. Artwork JPEG dimensions subject to exact-candidate CI verification.
