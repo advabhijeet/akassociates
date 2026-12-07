@@ -1,15 +1,15 @@
 # Chambers of AK — Public Website and Development Guidebook
 
-Last reconciled: **6 December 2026** (IST).
+Last reconciled: **7 December 2026** (IST). DEL-002 documentation candidate; owner review and exact-output validation pending.
 
 **Authority:** This guidebook is the single current public-website planning, publishing, deployment, SEO and product-boundary document on `astro-migration`. It consolidates the 13-file December documentation reconciliation, retaining a short repository README and chronological CHANGELOG. It is not a replacement for executable validation, security policies, specialist recovery instructions, historical evidence or the separately developed portal documentation on main. Read the relevant chapter before acting. All source materials remain recoverable at the pre-consolidation commit `9a5f1117de05e9df125d61d0c007ba73693d911c`.
 
-**Live application vs repository:** the last verified public release remains `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` (IPR-008), not the documentation-only Git HEAD. No Cloudflare deployment or search-engine submission is required solely for merging this guidebook.
+**Live application vs repository:** the last verified public release is `abaa4c0d89630ea62cb6559d0f743decd5b29e90` (IPR-009 including MSME-M01), independently verified by live audit [47838706976](https://github.com/advabhijeet/akassociates/actions/runs/47838706976); a later documentation-only Git HEAD is not a new production release. No Cloudflare deployment or search-engine submission is required solely for merging this guidebook.
 
 ## Quick start
 
 - New public article: follow Chapters 2 and 4, then Chapter 5 release gates and Chapter 6 live indexing follow-up.
-- Website or SEO maintenance: begin with Chapters 1 and 3; validate and release under Chapter 5.
+- Website or SEO maintenance: begin with Chapters 1 and 3; validate and release under Chapter 5. Delhi expansion (DEL) is integrated into Chapters 2, 3 and 6.
 - Local development or connector handoff: use Chapter 8. Do not change the portal branch as part of a public-site task.
 - CMS and secure portal decisions: Chapter 7; separate operational authorization and staging gates apply.
 - Incident or rollback: Chapter 5 and the specialist recovery runbook. Do not substitute historical SHAs for the current verified release.
@@ -44,6 +44,10 @@ Never publish the Astro site from main or merge unrelated portal changes into th
 
 ### Verified public baseline
 
+**Current release, 7 December 2026:** IPR-009 `abaa4c0d89630ea62cb6559d0f743decd5b29e90`; 111 canonical sitemap URLs, 74 articles (51 legacy + 23 native), 31 MSME and 8 IPR articles, 76 negotiated Markdown representations, zero blocking SEO errors and 569/569 redirect tests passed. Production candidate [47747130492](https://github.com/advabhijeet/akassociates/actions/runs/47747130492) and independent live audit [47838706976](https://github.com/advabhijeet/akassociates/actions/runs/47838706976) succeeded. The live audit verifies the exact marker, 31 reciprocal MSME links and seven revised MSME-M01 pages. Current Worker version was not independently retrieved. The older counters below are retained as historical IPR-008 evidence, not current release totals.
+
+**Historical IPR-008 baseline — 6 December 2026:**
+
 | Metric | Value |
 |---|---:|
 | Static routes | 116 |
@@ -63,10 +67,10 @@ IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Wind
 
 ### Execution priorities
 
-1. Reconcile documentation before further editorial work. Maintain an exact release record, including the separate live SHA.
-2. Audit MSME ODR/Samadhaan and state-specific filing instructions; verify official transition dates and MSMED Amendment Act 2026 commencement, rules and judgments before edits. Preserve established canonical URLs; maintain 31-article cluster and expand only for distinct intent.
-3. Evaluate IPR-009 trademark infringement and passing off, then rectification, assignment/licensing, industrial designs and other IPR topics. Research and owner approval remain mandatory.
-4. Obtain fresh Search Console and Bing/GA4 evidence; address indexing, query gaps, low CTR and legal-content decay. Preserve Patna/Bihar positioning and accurate jurisdictional scope; MSME remains the primary visibility priority.
+1. Reconcile DEL-002 documentation, compare exact production output and maintain the separate live SHA. No deployment for documentation alone.
+2. Prioritise Delhi commercial court procedure, MSME procedural depth and arbitration/DIAC resources under DEL. MSME-M01 is live; monitor ODR/Samadhaan and phased statutory commencement, including the scheduled 15 December checkpoint, against primary sources. Maintain the 31-article cluster and expand only for distinct intent.
+3. IPR-009 is live; continue selective IPR rectification, assignment/licensing, industrial designs and other distinct topics in parallel. Research and owner approval remain mandatory.
+4. Use dated Search Console evidence (Chapter 6) for query/CTR optimisation; review indexing on 14 December and obtain fresh Bing/GA4 evidence separately. Preserve factual Patna/Bihar office particulars until relocation is verified; Delhi NCR is the intended primary expansion market, not a claim of a current Delhi office.
 5. Expand arbitration, NI Act, commercial recovery, property/RERA, consumer and SARFAESI coverage using the topic queue. Avoid redundant articles and thin location pages.
 6. Audit current calculators and resources before proposing new tools. Possible extensions: trademark renewal/fee estimator, limitation and interest tools, document checklists and official legal-resource directory. Require statutory assumptions, boundary tests and appropriate disclaimers.
 7. Evaluate authorised editorial CMS and controlled deployment automation without replacing the stable Astro public architecture. Preserve legal approval, preview, exact-commit validation, production authorization, live audit and rollback.
@@ -76,9 +80,9 @@ IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Wind
 
 | Period | Focus |
 |---|---|
-| December 2026 | MSME legal-content review, IPR enforcement, fresh search evidence |
-| January 2027 | Arbitration/NI Act and selective content refresh |
-| February 2027 | Legal tools, checklists, practice-page quality |
+| December 2026 | DEL integration; Delhi commercial filing flagship, MSME procedural research, existing-page optimisation, indexing follow-up, selective IPR |
+| January 2027 | Delhi commercial/arbitration and DIAC clusters, MSME pleadings, selective NI Act/IPR |
+| February 2027 | Advanced MSME calculator feasibility and validation, court resources, checklists, practice-page quality |
 | March 2027 | CMS/controlled automation architecture |
 | April–June 2027 | Approved CMS implementation and operational integrations, subject to security and capacity |
 
@@ -95,19 +99,19 @@ Directional article milestones: 100 then 200 total, selective MSME expansion tow
 
 ## 2. Editorial calendar and topic queue
 
-Reconciled **6 December 2026** against the live IPR-008 release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`: 73 articles, 110 canonicals, 31 MSME articles, 7 IPR articles. This is a selection aid, not an obligation to publish every topic. Search demand and actual index coverage require fresh dashboard evidence.
+Reconciled **7 December 2026** against IPR-009 `abaa4c0d89630ea62cb6559d0f743decd5b29e90`: 74 articles, 111 canonicals, 31 MSME articles, 8 IPR articles. This is a selection aid, not an obligation to publish every topic. Search demand and actual index coverage require fresh dashboard evidence.
 
 ### Immediate selection order
 
-1. Review published MSME ODR, Samadhaan, Bihar/Delhi MSEFC, amendment and related procedural articles against current primary sources. Update existing URLs where appropriate; do not assume a portal change or statutory commencement.
-2. Research IPR-009 trademark infringement and passing off; subsequent IPR topics below.
-3. Review Search Console, existing source inventory and legal developments; select the highest-value distinct topics in the other clusters.
+1. DEL first editorial batch: Delhi commercial suit filing (flagship first), MSEFC claim pleadings, Delhi commercial jurisdiction, buyer defence and arbitration enforcement. Check full overlap and official sources before drafting.
+2. Maintain published MSME ODR, Samadhaan, Bihar/Delhi MSEFC and amendment guidance after MSME-M01; retain canonical URLs. Continue selective IPR from IPR-010 onward.
+3. Use Search Console and the complete generated article inventory to select distinct search intents. The DEL queue is a selection aid, not a publishing quota.
 
 ### Proposed IPR queue
 
 | ID | Topic | Priority |
 |---|---|---|
-| IPR-009 | Trademark infringement and passing off: grounds, remedies, jurisdiction, procedure | High |
+| IPR-009 | Trademark infringement and passing off: grounds, remedies, jurisdiction, procedure | Live 7 December 2026 |
 | IPR-010 | Trademark rectification and cancellation | High |
 | IPR-011 | Trademark assignment and licensing | High |
 | IPR-012 | Industrial design registration | High |
@@ -135,6 +139,27 @@ Already published: trademark registration, search/classification, examination/ob
 
 Section 11 appointment, Section 33 correction, Section 9 interim relief, Section 34 challenge/limitation, RERA execution and homebuyer documents, property title search, commercial contract review, SARFAESI notice reply and Order XIII-A summary judgment are already covered by published topics. Check the full generated article inventory (native collection plus legacy registry), not just a slug match, before every draft.
 
+### DEL editorial queue — 50 candidate topics
+
+These identifiers are editorial planning references, not release authorisations. Check all 74 existing routes and full overlapping articles, current laws and official court directions before drafting. Consolidate/update instead of creating competing URLs. First ten proposed selections: C01, M01, C02, M02, A04, A13, C06, C07, M03, C04.
+
+| IDs | Candidate topics in ID order |
+|---|---|
+| M01–M05 | MSEFC statement of claim; statement of defence; rejoinder and counterclaim reply; evidence affidavit; written arguments |
+| M06–M10 | Conciliation/settlement; ex parte awards and remedies; multiple invoices/work orders; amendment of claims; electronic evidence |
+| M11–M15 | Debt acknowledgements and part payments; demand notice; settlement default; government department buyers; PSU buyers |
+| A01–A05 | Section 16 jurisdiction; Section 17 interim measures; Section 23 pleadings; Section 36 enforcement/stay; Section 37 appeals |
+| A06–A10 | Seat/venue; Section 12 independence/disclosure; Section 31 award form/reasons; Section 31(7) interest; Section 8 reference |
+| A11–A15 | Section 29A general mandate extension (check MSME guide overlap); Section 31A costs; DIAC procedure; Delhi arbitration petition filing; Delhi award execution |
+| C01–C05 | How to file a commercial suit in Delhi; Delhi territorial/pecuniary jurisdiction; Delhi High Court Original Side; Delhi e-filing; court fees/valuation |
+| C06–C10 | Statement of Truth; Order XI disclosure/discovery; written statement and 120-day limit; Order XXXVII summary suits; decree execution |
+| C11–C15 | Electronic evidence; commercial recovery interest; counterclaim/set-off; admission/denial of documents; case management hearings |
+| D01–D05 | Delhi pre-institution mediation (check Section 12A guide); official commercial courts directory; unpaid invoice recovery Delhi NCR; interstate Delhi/Haryana/UP disputes; forum selection in Delhi NCR (check existing comparison guide) |
+
+C01 acceptance criteria: distinguish Delhi High Court and district commercial court jurisdiction, territorial jurisdiction, valuation/court fee, Section 12A mediation and urgent interim relief, plaint, Statement of Truth, document disclosure and e-filing. Verify current primary sources, court directions and applicable effective dates; disclose unverified portal steps. Include a document checklist and contextual links to the existing commercial suit documents, Section 12A, Order XIII-A and arbitration guides. Follow Chapters 4–5 for legal review, artwork, owner approval and release.
+
+Directional planning: 100 total articles first, 140 by June 2027 only if quality and review capacity permit; retain the longer-term 200 aspiration. No mandatory quota. Preserve selective IPR work and Bihar coverage.
+
 ### Conditional service-page candidates
 
 Property title search Bihar, real-estate due diligence Bihar, DRT Patna, SARFAESI Bihar, commercial contracts Patna, trademark Patna, arbitration Patna and banking recovery Bihar. No new location pages without distinct jurisdictional utility, demand/overlap review and owner approval.
@@ -147,12 +172,12 @@ Use [Chapter 4](#4-article-publishing-handbook), not legacy static HTML publicat
 
 ## 3. Search visibility and topical authority
 
-Reconciled: 6 December 2026
-Production: astro-migration / Cloudflare Worker, release 7e68a5aaa485dd90e559a5861ffd5ce8fbf13003.
-110 canonical pages, 73 articles, 31 MSME articles, 7 IPR articles; these are verified release totals, not indexed counts. See Chapter 6 (Monitoring) for dated search evidence and measurement definitions.
+Reconciled: 7 December 2026
+Production: astro-migration / Cloudflare Worker, release abaa4c0d89630ea62cb6559d0f743decd5b29e90.
+111 canonical pages, 74 articles, 31 MSME articles, 8 IPR articles; these are verified release totals, not indexed counts. See Chapter 6 (Monitoring) for dated search evidence and measurement definitions.
 
 ### 1. Positioning
-Informational, document-first legal chambers website. MSME recovery remains the primary search priority; arbitration, commercial/consumer recovery, RERA/property and cheque bounce are core pillars. IPR is an active additional content/practice cluster. Patna High Court and Bihar courts/forums remain primary location signals; Delhi and Supreme Court secondary where accurate; Noida, Ghaziabad and Allahabad High Court only where contextually justified. Do not create doorway pages, claim rankings, guarantee results or solicit work.
+Informational, document-first legal chambers website. MSME recovery remains the primary search priority; arbitration, commercial/consumer recovery, RERA/property and cheque bounce are core pillars. IPR is an active additional content/practice cluster. Patna High Court and Bihar courts/forums remain factual primary practice signals until actual relocation. Delhi NCR is the intended growth market for commercial disputes, MSME and arbitration. Delhi and Supreme Court coverage must be accurate; distinguish NCR jurisdictions. Noida, Ghaziabad and Allahabad High Court only where contextually justified. Do not create doorway pages, claim rankings, guarantee results or solicit work.
 
 ### 2. Technical foundation (implemented; maintain)
 Canonical apex HTTPS and stable .html URLs; exact redirects; XML sitemap/RSS; indexable production and isolated noindex preview; metadata, appropriate schema and negotiated Markdown; consent-gated analytics; responsive and accessible design. Exact candidate build, SEO, cross-platform, browser, Lighthouse and live audit gates. Existing legal-tools JSON-LD warning requires applicability review, not fabricated schema. Lab performance is not field CWV.
@@ -173,6 +198,34 @@ Maintain neutral informational navigation, accurate contact details, privacy pol
 Weekly: search coverage, crawl/redirect errors, analytics and service health. Monthly: query/content-decay review, legal updates, CTR/title improvements where justified. Quarterly: practice clusters and field performance. Apply the formal 30/60/90-day monitoring plan. No paid subscriptions or ads without separate approval; no native public comments without security/moderation and professional-responsibility review.
 
 Current authority: this guidebook, Chapters 4–6. Former GitHub Pages procedures and October baseline are historical.
+
+### Delhi expansion workstream — DEL (7 December 2026)
+
+**Strategic intent:** Delhi-first commercial dispute practice after verified relocation; establish educational authority on MSME, arbitration and commercial litigation beforehand. Retain domain, Citadel/Astro design, canonical URLs, Bihar coverage and independent portal boundary. No misleading Delhi address, promotional superiority, paid solicitation or thin location pages; review Rule 36 and permitted professional particulars before changing public positioning. Distinguish Delhi, UP and Haryana jurisdictions. Buyer location alone does not determine MSEFC jurisdiction.
+
+| Milestone | Scope | Status |
+|---|---|---|
+| DEL-001 | Competitor research, route inventory and candidate content matrix | Preliminary complete; quantitative evidence outstanding |
+| DEL-002 | Guidebook and CHANGELOG integration; exact-output validation and owner review | Documentation candidate |
+| DEL-003 | Optimise existing high-impression pages on query/snippet evidence | Next parallel research |
+| DEL-004 | Delhi commercial litigation; C01 flagship first | Proposed |
+| DEL-005 | MSME procedural and evidence guides | Proposed |
+| DEL-006 | Delhi arbitration, DIAC and enforcement | Proposed |
+| DEL-007 | Advanced existing MSME interest tool | Proposed; legal/mathematical validation required |
+| DEL-008 | Delhi courts/statutory resources and checklists | Proposed |
+| DEL-009 | Legitimate editorial references and authority | Proposed |
+| DEL-010 | Verified office relocation and accurate public particulars | Conditional on actual move and compliance |
+| DEL-011 | 90-day comparable performance/competition assessment | Proposed |
+
+**Competitive evidence:** sampled NB Associates (nbassociates.net and home.nbassociates.net) for historical MSME content; B.K. Singh & Associates (msmefiling.com, msmeodrsamadhan.in, arbitrationlawyer.in, commercialcourtlawyer.com) for pleadings, ODR, evidence, interest and commercial court guides; Global Vision Law Firm and Manuja Law Partners for geographic and commercial/arbitration content. Qualitative public-search observations, not an exhaustive crawl, Delhi-local Google rank study or verified traffic/backlink analysis. Never copy competitors' content. Compete through distinct intent, primary-source depth, practical utility, freshness, internal links and tool quality.
+
+**Tracking universe:** build a deduplicated 100-query register: 30 MSME recovery/eligibility, 20 MSME procedure/pleadings, 25 arbitration, 20 commercial litigation, five related remedies. Record exact query, date, location/device where verifiable, source, competitor URLs, our canonical, observed impressions/clicks/CTR/position if available, overlap and action. Search Console does not establish Delhi-local rankings. No fabricated search volumes, difficulty scores or authority metrics.
+
+**Architecture:** reuse the existing MSME hub and its four reading groups/31 reciprocal links, arbitration and commercial hubs, legal-tools.html, checklists, sitemap/RSS and validators. Consider a Delhi informational resource directory only after distinct-utility review and owner approval; extend route/discovery/Markdown/build contracts if needed. No redesign or duplicate Delhi MSME canonical; retain the existing Delhi NCR page. Preserve performance and security controls.
+
+**Legal tools:** audit existing calculators and checklists rather than rebuild. Prioritise an auditable MSME interest statement with invoice-level inputs, date-effective official RBI Bank Rates, monthly rests, part payments and credits, transparent assumptions and rounding. Independently verify legal/mathematical treatment (allocation, disputed due dates and rate changes) and boundary cases before implementation. Preserve local processing, exclude personal/confidential data and consider downloads only after approval. Section 34 estimation and Delhi filing checklists are secondary. No guaranteed outcome or authoritative deadline determination from an estimator.
+
+**Editorial authority:** retain actual dates, primary sources, genuine author/reviewer, legal limitations and neutral copy. Earn independent references through useful resources; no paid links, exchanges, artificial reviews or solicitation. Every release follows Chapters 4–5.
 
 ### Historical search-intent research — verify before use
 
@@ -448,8 +501,8 @@ May 2026 competitor and search-intent observations are historical, not live rank
 
 ## 4. Article publishing handbook
 
-### Current release checkpoint (6 December 2026)
-IPR-008 is live at `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`: 73 articles, 110 canonical URLs, 75 Markdown representations. Independent validation 47660390954 and live audit 47670709826 passed; owner requested Google indexing after successful live test. Actual indexing remains unverified. Use the exact candidate and isolated validation branch; no promotional article enquiry CTAs, government emblems implying affiliation, or confidential material in artwork. Preserve legal verification limitations in the published text. Documentation-only work does not trigger IndexNow.
+### Release checkpoint (historical 6 December; current 7 December)
+Current IPR-009 and MSME-M01 are live at `abaa4c0d89630ea62cb6559d0f743decd5b29e90`, verified by [47838706976](https://github.com/advabhijeet/akassociates/actions/runs/47838706976). Apply the same exact-candidate approval and release procedure below. Historical IPR-008 was live at `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`: 73 articles, 110 canonical URLs, 75 Markdown representations. Independent validation 47660390954 and live audit 47670709826 passed; owner requested Google indexing after successful live test. Actual indexing remains unverified. Use the exact candidate and isolated validation branch; no promotional article enquiry CTAs, government emblems implying affiliation, or confidential material in artwork. Preserve legal verification limitations in the published text. Documentation-only work does not trigger IndexNow.
 
 ### Editorial requirements
 Maintain Chambers of AK's existing legal editorial style. Verify statutes, judgments, dates, applicability, court/forum jurisdiction and primary links. No fabricated citations, outcome promises or solicitation. Obtain owner approval of legal content, author/date and illustrations before publication. Use original artwork or lawfully licensed assets; article-specific alt text. No client or privileged data in source.
@@ -483,7 +536,7 @@ Google: sitemap is the canonical sitemap.xml. Use normal crawl and targeted URL 
 ## 5. Production operations
 
 ### Deployment configuration (account separation, 4 December 2026)
-Repository advabhijeet/akassociates, branch astro-migration. The main branch retains legacy website files and is also used for separate portal development; do not publish the Astro site from main. Last independently verified live release (6 December 2026): 7e68a5aaa485dd90e559a5861ffd5ce8fbf13003; Worker version 1c8fe042-f1e0-4580-a9bc-f2391b0a1ce4; independent live audit 47670709826. Public release marker remains this SHA until a new deployment is verified.
+Repository advabhijeet/akassociates, branch astro-migration. The main branch retains legacy website files and is also used for separate portal development; do not publish the Astro site from main. Last independently verified live release (7 December 2026): abaa4c0d89630ea62cb6559d0f743decd5b29e90; independent live audit 47838706976. Current Worker version not independently retrieved. Historical IPR-008 (6 December): 7e68a5aaa485dd90e559a5861ffd5ce8fbf13003; Worker version 1c8fe042-f1e0-4580-a9bc-f2391b0a1ce4; audit 47670709826. Public release marker remains this SHA until a new deployment is verified.
 
 | Setting | Production | Staging |
 |---|---|---|
@@ -537,9 +590,32 @@ Bing Web and Chat 22 Oct–24 Nov: 37 clicks, ~1.4k impressions, 2.66% CTR, avg 
 
 Weekly first month: compare same periods and property filters, indexed canonical sitemap URLs, coverage categories, priority pages, query impressions/CTR, traffic and actual enquiry events. Check GSC manual actions/security issues, sitemap errors, Bing crawl errors, AI citations separately from visits, Cloudflare security events and DNS status, EmailJS quota and failures. Track newly published articles by date. GSC Wizard access was rechecked on 27 November 2026 and refused with subscription_required (expired trial or no active subscription). No fresh GSC, Bing or GA4 metrics were retrieved through that connector. Use the free native dashboards; do not purchase or activate a paid plan without owner approval. No automatic monitoring schedule configured.
 
-### Current release checkpoint — 6 December 2026
+### Historical release checkpoint — 6 December 2026
 
 IPR-008 release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003` independently passed live audit [47670709826](https://github.com/advabhijeet/akassociates/actions/runs/47670709826). Current denominator is 110 canonical sitemap URLs, 73 articles/RSS items and 75 Markdown representations. Owner supplied successful live URL test and accepted indexing request for /updates/trademark-renewal-restoration-india.html on 6 December. This is not proof of actual Google indexing. No fresh account-wide search/analytics numbers were pulled in this reconciliation. The 4 December scheduled review remains unverified; perform a fresh review rather than inventing figures. Preserve historical baseline denominators and compare complete equivalent windows.
+
+### DEL baseline and indexing follow-up — evidence supplied 7 December 2026
+
+Owner-supplied Search Console exports, live URL inspection and sitemap screenshots, and homepage PageSpeed PDFs. These are dated observations, not a live account pull. Production evidence: [47838706976](https://github.com/advabhijeet/akassociates/actions/runs/47838706976).
+
+| Measure | Value / date |
+|---|---|
+| Google Search, 6 June–5 December | 185 clicks; 11,455 impressions; 1.62% CTR; weighted avg position 11.47 |
+| Google Search, 8 November–5 December (28 days) | 88 clicks; 6,329 impressions; 1.39% CTR; avg position 10.94 |
+| Prior comparable 28 days | 44 clicks; 2,463 impressions; 1.79% CTR; avg position 10.13 |
+| All-known-pages coverage, 4 December | 81 indexed; 190 excluded |
+| Submitted-sitemap coverage, 4 December | 79 indexed of 87 in report; 7 discovered-not-indexed and 1 noindex |
+| Sitemap read, 7 December | Success; 111 discovered, matching 111 current canonicals; actual index count pending |
+| External links export | 2 reported linking sites; 3 links; incomplete inventory |
+| Homepage PageSpeed, 7 December | Mobile/desktop 100 performance, accessibility, best practices, SEO; mobile LCP 1.2s, desktop 0.3s, TBT 0ms and CLS 0 both; no field data |
+
+All eight identified pages passed owner-supplied live inspection and indexing requests were accepted 7 December. This proves eligibility/request acceptance, not indexing. Review on 14 December (owner reminder configured separately, not an automated search crawler). No repeated requests or sitemap resubmissions absent substantive change or evidence.
+
+Affected canonical paths: /updates/msefc-notice-buyer-reply-defences-documents.html; /services/civil-litigation-lawyer-patna.html (historical noindex, live test passed); /services/cheque-bounce-lawyer-delhi-ncr.html; /services/arbitration-lawyer-bihar.html; /services/rera-lawyer-bihar-up-delhi-ncr.html; /services/rera-lawyer-gurugram.html; /updates/rera-execution-enforcement-after-order.html; /updates/rera-homebuyer-documents-before-complaint.html.
+
+DEL-003 candidate review (28-day page impressions / position): MSME 45-day rule 425/6.19; Section 16 interest 345/5.15; Delhi MSEFC 395/9.88; ODR 385/8.08; Section 19 pre-deposit 336/7.42; MSME limitation 235/9.06; commercial contract checklist 184/9.22 (zero clicks); commercial suit documents 204/7.86; arbitration notice 423/12.13. Recheck post-MSME-M01 performance and query/page snippets before editing titles or descriptions. Query exports are incomplete; do not infer search intent from impressions alone.
+
+DEL directional targets (rolling comparable 28-day windows, not guarantees or release gates): 90 days 15,000 impressions/300 clicks/2% CTR; six months 40,000/1,000/2.5%. Monitor relevant non-branded and Delhi-related queries, canonical indexing, actual enquiries and genuine editorial references; no guaranteed rankings. These separate 28-day targets do not replace the existing three-month-window objectives below. Record snapshot dates, report filters and query limitations.
 
 ### Monitoring calendar and measurement
 - Weekly manual reviews: 4, 11, 18 and 25 December 2026 (first four weeks after 27 November). Use the latest fully available data and record reporting lag; do not compare partial days.
@@ -793,9 +869,9 @@ Rules:
 - Codex/local automation may perform browser smoke tests or live route checks when it has a functioning browser/network environment.
 - Record source checks, local smoke tests, live visual checks and manual user checks separately.
 
-### Current handoff — 6 December 2026
+### Current handoff — 7 December 2026
 
-Public live release `7e68a5aaa485dd90e559a5861ffd5ce8fbf13003`, 73 articles / 110 canonical URLs, IPR-008 live audit 47670709826 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: Chapters 2 and 6 of this guidebook. Priorities: documentation reconciliation, MSME procedural legal audit, proposed IPR-009, fresh search evidence. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
+Public live release `abaa4c0d89630ea62cb6559d0f743decd5b29e90`, 74 articles / 111 canonical URLs, IPR-009/MSME-M01 live audit 47838706976 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: Chapters 2 and 6 of this guidebook. Priorities: DEL-002 validation and review, C01 Delhi commercial filing research, DEL-003 evidence-led existing-page review, MSME procedural expansion and selective IPR-010 onward. Indexing follow-up 14 December. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
 
 ### Status classes
 
