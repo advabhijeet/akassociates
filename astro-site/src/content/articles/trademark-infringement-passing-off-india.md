@@ -11,7 +11,7 @@ published: "2026-12-07T00:00:00+05:30"
 modified: "2026-12-07T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-infringement-passing-off-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-infringement-passing-off-india-640.jpg"
-imageAlt: "Watercolour editorial illustration of two contrasting fictional product packages, a magnifying glass, trademark records and legal documents"
+imageAlt: "Watercolour editorial illustration of trademark infringement and passing off, hypothetical product packaging, scales of justice and selected civil remedies"
 draft: true
 ---
 
@@ -22,6 +22,8 @@ A business confronted with a rival using a similar brand name, logo or packaging
 Registration is valuable evidence of a statutory right, but it does not confer an unrestricted monopoly over every use of a word, symbol or business name. The registration's validity, specification, territorial facts, the parties' history of use, the rival's actual conduct and available defences all matter.
 
 This guide concerns civil trademark disputes in India. Review the applicable law, court rules, evidence and current judicial position before taking action in a particular matter.
+
+The featured illustration uses hypothetical product designs and highlights selected examples only. The depicted marks do not identify a real dispute or imply that either design is unlawful. The full statutory tests, including Section 29(4) concerning dissimilar goods or services and the requirements of passing off, are explained below.
 
 ## Infringement versus passing off
 
