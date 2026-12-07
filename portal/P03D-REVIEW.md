@@ -233,3 +233,144 @@ reconciliation. Check provider logs, browser history and privacy.
 Keep PR draft until live acceptance, with production separately gated.
 No remote actions, dry-run execution, merge or real records performed
 by this documentation change.
+
+
+## G.11 — Consolidated synthetic staging acceptance (2026-12-07)
+
+### Evidence scope and disposition
+
+The tested application candidate is `59c81d32f2f40476d11a10ea53efa0bac2b6d9d8`, deployed only to
+the Chambers staging Worker, version
+`8e5a8eaf-5d3b-4733-b9ab-ea9e7787d76e` (2026-12-05 12:37 UTC,
+100% traffic confirmed 2026-12-07). The operator reported a clean detached
+worktree, no pending migrations, 27 tables including platform/system
+tables, and zero foreign-key violations. Wrangler 4.171.0 and Node
+22.23.4 were pinned. No production deployment or real client data.
+The prior gate headings marked "not started" are historical; this section
+records subsequent evidence. Raw screenshots, email addresses, provider
+subjects, tokens, secrets and backup contents are deliberately excluded.
+
+| Gate | Observed outcome |
+| --- | --- |
+| A | Exact candidate local rehearsal: 86/86 tests, dependency audit zero reported vulnerabilities, local migrations 0001–0013, dry run, deployment boundary. Protected staging export and recovery bookmark recorded by operator; local restore rehearsal succeeded; no live remote restore. Pending remote 0006–0013 applied; none pending; exact staging version deployed with reviewed flags. |
+| B | Owner client/matter operations, audit and restricted access tested. |
+| C | Synthetic associate request, separately verified identities, link/activation, assignment/revocation and restricted matter edits tested. |
+| D | Schedule/revise, shared versus confidential notes, adjournment, cancellation, separate next hearing and Owner correction tested. |
+| E | Draft and Owner approval, selected audience, negative cross-client visibility, revision invalidation, reapproval and manual withdrawal tested. |
+| F | Accounts onboarding, restricted directories/details and APIs, suspension/session removal and reactivation tested. 10/11 live checks; prohibited POST probes did not leave browser because of CSP. |
+| G.1–G.4 | Accounts cross-area denial; independent Associate B onboarding; unassigned isolation; concurrent assignment and revocation with A remaining assigned. |
+| G.5 | Scoped search and stale matter/hearing forms after revocation; client perimeter exclusion; supplemental local forbidden POST matrix 109/109 (39 Accounts, 39 Client, 30 Associate, 1 Owner), no changes across 11 checked tables. Browser CSP blocked live Accounts POST; no network request; not equivalent to a server-side live 403. Client Access exclusion reviewed; actual OTP non-delivery cause not independently established. Exact HTTP status of stale browser forms not captured. |
+| G.6 | Active/closed client publication visibility; archive hides; restore closed and reopen restore existing approved snapshot without republishing; associate closed workspace read-only; unassigned denial. |
+| G.7 | Historical heard outcome retained date, separate next-hearing form, terminal associate restriction; Owner correction preserved status/date and reason. |
+| G.8 | Client, Associate A and Owner portal logout, browser rejection and zero corresponding sessions; independent Associate B remained authenticated. Credential replay not independently exercised live. |
+| G.9 | Cloudflare logout redirected protected API to Access; fresh email OTP + authenticator challenge confirmed by operator; Auth0 password reauthentication and correct Associate dashboard. Reviewed application-specific MFA, exact protected destinations and allow policies, global settings and provider plans. |
+| G.10 | Read-only final identity, assignment, hearing, publication, audit, migration and Worker reconciliation. All expected counts and foreign keys matched. |
+| G.11 | This report and permanent test-only regression addition; exact new-head CI still required. |
+| H | Owner approval and merge pending; production independently gated. |
+
+### Final staging reconciliation
+
+Six active synthetic users: one Owner, two Associates, one Accounts,
+two Clients. Four staff Access mappings; one effective assignment to
+Associate A, zero to B or Accounts; two distinct active client memberships,
+one each. Three linked onboarding requests. All portal session counts
+zero at final inspection (elapsed time consistent with expiry/cleanup;
+cause of every removal not independently established). One active test
+matter with two linked clients; nine assignment history events (five
+assignments and four revocations). Four hearings: one scheduled, one
+completed/adjourned, one completed/heard, one cancelled. Twelve hearing
+lifecycle entries and twelve detailed revision entries, including two
+reasoned Owner terminal corrections; three approved publication snapshots,
+two withdrawals (one automatic invalidation, one manual), one still
+published and one approved client account only. Approved and unapproved
+client memberships are separate. Fifty-nine audit events across 29 action
+types: 46 Owner and 13 Associate A; zero Associate B, Accounts or Client
+mutations; 22 matter, 20 hearing, 6 client, 6 onboarding and 5 staff
+events. These are application mutation audit records, not proof of
+logging every rejected request. Database queries reported no writes;
+foreign-key check empty. Operator confirmed original deployed version,
+clean candidate and no migrations pending.
+
+### Provider and production observations
+
+Cloudflare Zero Trust Free, 4/50 seats used, USD 0/month; application
+session duration 8 hours, application-specific MFA enabled with
+authenticator, biometric and security-key options; exact custom MFA
+duration was not readable from browser inspection. Global MFA default
+off (application override verified), global identity-provider MFA override
+off. Auth0 team Free, USD 0/month, 25,000 external active users, 1,000 M2M
+tokens; dashboard comparison lists one tenant and zero enrolled MFA factors
+on Free. Trial banner reported 17 days remaining on 2026-12-07. Auth0
+tenant MFA policy Never; all factors disabled. Staff MFA is enforced
+at Cloudflare, not independently at Auth0; clients use Auth0 password
+authentication plus application authorization. No paid upgrade or
+provider setting change performed. Verify post-trial authentication and
+all required features, resolve separate production identity environment
+within entitlement, separate infrastructure administrators from client
+identities, assess stronger client authentication before sensitive
+document/financial access. Free-plan pricing and entitlement observations
+are point-in-time, not guarantees. No claim of free production hosting.
+
+### Open gates and limitations
+
+- Preserve security constraints and approved scope in R01–R20. R12
+  invalidates on every successful hearing revision, even notes-only/no-op,
+  not just material changes. Independent matter edits preserve the approved
+  snapshot; archived visibility and restoration behavior tested. Owner
+  decision on intentional differences and retention still required.
+- Local supplemental matrix uses synthetic authenticated sessions, valid
+  simulated Access identity and same-origin minimal form bodies; role
+  checks precede form parsing. It is not a live perimeter test or a
+  comprehensive valid-form authorization proof. Existing detailed tests
+  cover guarded mutations. Live Accounts POST gap and credential replay
+  remain; no weakening CSP or exporting real tokens to exercise them.
+- Client representative membership grant/revoke and live closed-hearing
+  forbidden POST not independently exercised as full live cases; local
+  coverage and live scope/lifecycle evidence are distinct.
+- No independent penetration test, exhaustive browser-history/privacy
+  inspection, live disaster recovery, definitive sub-second audit
+  ordering, or proof of immediate termination of already in-flight reads.
+  Provider session invalidation tested in selected browser profiles only.
+  Temporary provisioning tokens revoked via provider UI, not replayed.
+  Retention/recovery and post-trial checks remain production gates.
+- No production deployment, real-client onboarding, Drive enablement,
+  role widening or merge authorized by this record. Application source
+  remains the tested candidate; a subsequent docs/tests-only commit
+  does not constitute a new live deployment. CI must pass at its exact
+  head before Owner approval.
+
+### Deferred UI refinement register (19 items)
+
+All are pending; register preserves original identifiers, including
+overlapping proposals. Labels are consolidated descriptions, not new
+implementation approvals. UI-004/UI-014 overlap; UI-005/UI-001/UI-019
+and UI-008/UI-013/UI-019 also overlap. Deduplicate during design review,
+not by silently removing identifiers. Preserve privacy, non-enumeration,
+same-origin protections and authorization.
+
+| ID | Refinement |
+| --- | --- |
+| UI-001 | Styled error messages instead of raw JSON or unstyled errors. |
+| UI-002 | Improve conflict messages without exposing private records or authorization details. |
+| UI-003 | Correct return navigation, including onboarding-specific back destination. |
+| UI-004 | Handle extraneous tracking parameters safely. |
+| UI-005 | Branded access-denied pages without revealing restricted resources. |
+| UI-006 | Fixed viewport-height sidebar, independently scrollable/collapsible where appropriate. |
+| UI-007 | Indian date format and 12-hour AM/PM time display; retain canonical storage. |
+| UI-008 | Session expiry handling and safe recovery, no automatic replay of unsaved mutations. |
+| UI-009 | Branded portal root/login entry and logout/session recovery rather than raw JSON. |
+| UI-010 | Opt-in Remember me / trusted device; duration and revocation subject to security and entitlement review. |
+| UI-011 | Simplify authentication friction without bypassing either required layer. |
+| UI-012 | Session expiry warning and safe reauthentication. |
+| UI-013 | Remember authorized destination after login; prevent open redirects and stale action replay. |
+| UI-014 | Recognized tracking query parameter handling and clean-link copying; retain strict validation of security-sensitive fields. |
+| UI-015 | Verified authenticated name/email in My Account; Owner display name currently unset. |
+| UI-016 | Reduce excessive workspace scrolling; compact sections, tabs, collapsible history, responsive fixed navigation and server-side confidentiality. |
+| UI-017 | Proposed mandatory matter lifecycle reasons and confirmation, with audit actor/time/previous/resulting status; requires Owner decision. |
+| UI-018 | Branded responsive Client Portal dashboard, approved publication cards; future case/document/invoice/payment/account features separately authorized. |
+| UI-019 | Branded role-appropriate sign-out/login pages; avoid presenting staff-only Cloudflare logout instructions to clients. |
+
+Office usability preference: an eight-hour workday session and optional
+trusted-device convenience were proposed, not implemented; current portal
+session is one hour absolute. No UI change or session extension is included
+in the acceptance commit.

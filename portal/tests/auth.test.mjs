@@ -1343,3 +1343,60 @@ test("P03D.6 delegated edits protect owner fields and retain audit snapshots",as
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,1);
   }finally{f.sql.close();}
 });
+
+
+// G.5.7: authenticated negative role matrix. Explicit endpoint inventory
+// is intentionally maintained alongside the route dispatcher. Minimal
+// same-origin payloads exercise denial before private form parsing.
+test("P03D.9 G.5.7 forbidden office POST role matrix (109 probes)",async()=>{
+  const ownerOnly=[
+    ...["create","edit","archive","restore"].map(a=>"/office/clients/"+a),
+    ...["create","edit","add-clients","close","reopen","archive","restore","assign","revoke"].map(a=>"/office/matters/"+a),
+    "/office/hearings/workflow/correct",
+    ...["create","edit","complete","cancel","approve-draft","publish","withdraw"].map(a=>"/office/hearings/"+a),
+    ...["edit-profile","suspend","activate","change-role"].map(a=>"/office/staff/"+a),
+    ...["request","cancel","link"].map(a=>"/office/staff/onboarding/"+a),
+    "/office/staff/search","/office/matters/pick-clients"
+  ];
+  const shared=[
+    ...["schedule","revise","record-outcome","adjourn","cancel"].map(a=>"/office/hearings/workflow/"+a),
+    "/office/hearings/save-draft","/office/clients/search","/office/matters/search"
+  ];
+  const associateOnly=["/office/matters/associate-edit"];
+  const all=[...ownerOnly,...shared,...associateOnly];
+  assert.equal(ownerOnly.length,30);
+  assert.equal(all.length,39);
+  assert.equal(new Set(all).size,39);
+  const tables=["users","clients","matters","hearings","matter_assignments",
+    "matter_clients","client_memberships","staff_access_identities",
+    "staff_onboarding","audit_events","portal_sessions"];
+  let probes=0;
+  for(const [role,forbidden] of [
+    ["accounts",all],["client",all],["associate",ownerOnly],["owner",associateOnly]
+  ]){
+    const f=fixture();
+    try{
+      workspaceRecords(f);
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const area=role==="client"?"client":"office";
+      const login=await f.login(area,role==="client"?"client":"staff");
+      const headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",
+        Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+      const session=await f.req("/api/"+area+"/session",{headers});
+      assert.equal(session.status,200,role+" positive session");
+      assert.deepEqual(await session.json(),{status:"authenticated",area,role});
+      const snapshot=()=>Object.fromEntries(tables.map(table=>[
+        table,f.sql.prepare("SELECT * FROM "+table+" ORDER BY rowid").all()
+      ]));
+      const before=snapshot();
+      for(const path of forbidden){
+        const response=await f.req(path,{method:"POST",headers,
+          body:new URLSearchParams({probe:"synthetic"})});
+        assert.equal(response.status,403,role+" POST "+path);
+        assert.deepEqual(snapshot(),before,role+" POST "+path+" changed persisted data");
+        probes++;
+      }
+    }finally{f.sql.close();}
+  }
+  assert.equal(probes,109);
+});
