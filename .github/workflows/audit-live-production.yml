@@ -563,7 +563,7 @@ jobs:
             const detail={status:res.status,exact:hash(html)===expected.urls[url],canonical:attr('link[rel="canonical"]','href')===url,indexable:attr('meta[name="robots"]','content')==='index,follow'&&!/noindex|nofollow/i.test(res.headers.get('x-robots-tag')||''),markers:markers.every(t=>html.includes(t)),lastmod:xml.includes('<loc>'+url+'</loc><lastmod>2026-12-07</lastmod>')};
             if(path.startsWith('/updates/')){
               const m=await get(path,'text/markdown'),md=await m.text();
-              detail.markdown=m.status===200&&/^text\\/markdown\\b/i.test(m.headers.get('content-type')||'')&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8');
+              detail.markdown=m.status===200&&(m.headers.get('content-type')||'').toLowerCase().split(';')[0].trim()==='text/markdown'&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8');
               detail.modified=attr('meta[property="article:modified_time"]','content')?.startsWith('2026-12-07')===true;
             }
             checks.push({name:path,detail,pass:detail.status===200&&Object.entries(detail).filter(([k])=>k!=='status').every(([,v])=>v===true)});
