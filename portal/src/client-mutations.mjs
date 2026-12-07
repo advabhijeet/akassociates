@@ -88,9 +88,13 @@ export async function mutateClient(db,p,access,raw,request,origin,action){
   // The fresh revision marker is set only by this guarded write. The
   // unique audit ID blocks replay; both statements commit or roll back.
   const audit=stmt(db,"INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT ?,?,?, 'client',? FROM clients WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)",[nonce,p.userId,"client."+action,resource,resource,nonce,nonce]);
-  const results=await db.batch([write,audit]);
-  const changed=results?.[0]?.meta?.changes,logged=results?.[1]?.meta?.changes;
-  if(changed===1&&logged===1)return {status:303,id:resource};
-  if(changed===0&&logged===0)return outcome(409);
+  // A suppressed audit INSERT must also fail inside the transaction.
+  // Check via the resource table, not audit_events (whose INSERT may be ignored).
+  // The NOT NULL primary key forces rollback; the normal path touches no row.
+  const integrity=stmt(db,"UPDATE clients SET id=NULL WHERE id=? AND revision=? AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=? AND actor_id=? AND action=? AND resource_type='client' AND resource_id=?)",[resource,nonce,nonce,p.userId,"client."+action,resource]);
+  const results=await db.batch([write,audit,integrity]);
+  const changes=results?.map(r=>r?.meta?.changes);
+  if(changes?.length===3&&changes[0]===1&&changes[1]===1&&changes[2]===0)return {status:303,id:resource};
+  if(changes?.length===3&&changes.every(n=>n===0))return outcome(409);
   throw Error("Client mutation unavailable");
 }
