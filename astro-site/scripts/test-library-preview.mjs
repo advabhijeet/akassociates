@@ -4,6 +4,11 @@ import {publishedLibraryRecords} from '../src/data/library-registry.mjs';
 const root=new URL('../dist/',import.meta.url);
 const records=JSON.parse(await readFile(new URL('../src/data/library-records.json',import.meta.url),'utf8'));
 const published=publishedLibraryRecords(records);
+if(process.env.AK_BUILD_TARGET==='production'){
+ assert.ok(!(await readdir(root)).includes('legal-library.html'),'Preview route in production build');
+ assert.ok(!(await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
+ console.log('LIB-004B: production build excludes preview route and navigation.');
+}else{
 const page=await readFile(new URL('legal-library.html',root),'utf8');
 assert.match(page,/name="robots" content="noindex,nofollow"/);
 assert.match(page,/data-library-preview/);
@@ -25,3 +30,4 @@ assert.ok(!(await readFile(new URL('sitemap.xml',root),'utf8')).includes('/legal
 assert.ok(!(await readFile(new URL('feed.xml',root),'utf8')).includes('/legal-library.html'));
 assert.ok((await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
 console.log('LIB-004B: preview directory, '+published.length+' published records, category anchors, release visibility and preview navigation passed.');
+}
