@@ -3,7 +3,8 @@ import {readFile,readdir} from 'node:fs/promises';
 import {publishedLibraryRecords} from '../src/data/library-registry.mjs';
 const root=new URL('../dist/',import.meta.url);
 const records=JSON.parse(await readFile(new URL('../src/data/library-records.json',import.meta.url),'utf8'));
-const published=publishedLibraryRecords(records);
+const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
+const visible=reviewMode?records:publishedLibraryRecords(records);
 if(process.env.AK_BUILD_TARGET==='production'){
  assert.ok(!(await readdir(root)).some(x=>x==='legal-library.html'||x==='library'),'Preview route in production build');
  assert.ok(!(await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
@@ -12,25 +13,28 @@ if(process.env.AK_BUILD_TARGET==='production'){
 const page=await readFile(new URL('legal-library.html',root),'utf8');
 assert.match(page,/name="robots" content="noindex,nofollow"/);
 assert.match(page,/data-library-preview/);
+assert.ok(page.includes('data-library-mode="'+(reviewMode?'review':'published-only')+'"'));
 assert.match(page,/Development preview/);
 assert.match(page,/id="library-title"/);
-assert.ok(page.includes('data-library-count="'+published.length+'"'));
-assert.equal((page.match(/data-library-record="/g)||[]).length,published.length);
+assert.ok(page.includes('data-library-count="'+visible.length+'"'));
+assert.equal((page.match(/data-library-record="/g)||[]).length,visible.length);
 for(const r of records){
  const rendered=page.includes('data-library-record="'+r.id+'"');
- assert.equal(rendered,r.editorial.state==='published','Record visibility '+r.id);
+ assert.equal(rendered,visible.some(x=>x.id===r.id),'Record visibility '+r.id);
  if(rendered){
   assert.ok(page.includes('id="record-'+r.slug+'"'));
   assert.ok(page.includes('href="/library/'+r.slug+'.html"'));
   const detail=await readFile(new URL('library/'+r.slug+'.html',root),'utf8');
   assert.match(detail,/name="robots" content="noindex,nofollow"/);
   assert.ok(detail.includes('data-library-detail="'+r.id+'"'));
+  assert.ok(detail.includes('data-editorial-state="'+r.editorial.state+'"'));
+  if(r.editorial.state==='approved')assert.ok(detail.includes('Approved for editorial review'));
   for(const v of r.versions)assert.ok(detail.includes('id="version-'+v.number+'"'));
-  for(const other of published){
+  for(const other of visible){
    const linked=r.relations.some(rel=>rel.target===other.id)||other.relations.some(rel=>rel.target===r.id);
    if(linked)assert.ok(detail.includes('href="/library/'+other.slug+'.html"'));
   }
-  for(const other of records.filter(x=>x.editorial.state!=='published'))assert.ok(!detail.includes('/library/'+other.slug+'.html'));
+  for(const other of records.filter(x=>!visible.some(v=>v.id===x.id)))assert.ok(!detail.includes('/library/'+other.slug+'.html'));
  }else{
   await assert.rejects(readFile(new URL('library/'+r.slug+'.html',root)),{code:'ENOENT'});
  }
@@ -43,5 +47,5 @@ assert.ok(!page.includes('\uFFFD'));
 assert.doesNotMatch(await readFile(new URL('sitemap.xml',root),'utf8'),/\/legal-library\.html|\/library\//);
 assert.ok(!(await readFile(new URL('feed.xml',root),'utf8')).includes('/legal-library.html'));
 assert.ok((await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
-console.log('LIB-004B: preview directory, '+published.length+' published records, category anchors, release visibility and preview navigation passed.');
+console.log('LIB-004B: preview directory, '+visible.length+ ' visible records, category anchors, release visibility and preview navigation passed.');
 }
