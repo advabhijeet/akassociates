@@ -251,3 +251,18 @@ queries passed. P04.2A proposed business rules are documented in
 [P04.2-FEE-ARRANGEMENTS.md](P04.2-FEE-ARRANGEMENTS.md). This is documentation
 only; no new runtime changes, migrations, PR merge, production deployment
 or Drive activation. P04.2B requires review of proposed schema rules.
+
+## Owner billing operating specification (2026-12-08)
+
+The Owner specified firm-wide FY serial reset to 001, registered client
+name/UIN and case selection, multiple bill items/discounts/configurable
+tax, issuance delivery to registered email and client portal with
+optional messaging, payment instructions, client and firm dashboards,
+accountant records, and future GST/MSME readiness. See
+[BILLING-OPERATING-SPEC.md](BILLING-OPERATING-SPEC.md) for the detailed
+requirements and review gates. Fee arrangements and quotations are
+optional, not prerequisites for issuing bills. Existing P04.1 acceptance
+and P04.2B schema remain unchanged; 0015 exact 0b7874a passed all three
+workflows, 105/105 tests, zero reported vulnerabilities and local D1
+acceptance (portal run 48127300122). No remote migration or delivery
+activation. New implementation must respect the operating specification.
