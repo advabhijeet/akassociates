@@ -24,7 +24,7 @@ const evidence=(v:typeof latest,ids:string[])=>v.sources.filter(s=>ids.includes(
 const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdiction',[r.jurisdiction.country,r.jurisdiction.region,r.jurisdiction.forum].filter(Boolean).join(' · ')],['Issuing authority',r.authority],['Official citation / number',r.officialNumber??'Not established'],['Issue date',date(r.issuedOn)],['Gazette publication',date(r.publishedInGazetteOn)],['Verification date',date(latest.verifiedOn)],['Next scheduled review',date(latest.reviewOn)]];
 ---
 <BaseLayout title={r.title+(publicMode?' | Legal Library | Chambers of AK':' — Legal Library preview | Chambers of AK')} description={r.overview.slice(0,160)}>
- {publicMode&&<Fragment slot="head"><link rel="canonical" href={'https://chambersofak.in/library/'+r.slug+'.html'}/></Fragment>}
+ <Fragment slot="head">{publicMode&&<link rel="canonical" href={'https://chambersofak.in/library/'+r.slug+'.html'}/>}</Fragment>
  <DisclaimerNotice/>
  <header class="instrument-mast"><div class="wrap">
   <nav class="instrument-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-library.html">Legal Library</a><span aria-hidden="true">/</span><span aria-current="page">Document reference</span></nav>
