@@ -1,3 +1,9 @@
+## 2026-12-08 IST — LIB-004A public document registry foundation (candidate)
+- Add strict public-only metadata schema, official-link-only source validation, scoped legal status, provision-level commencement/evidence, typed relationships, and append-only version comparison.
+- Register an empty legalLibrary Astro collection. No real archive records, public routes, PDFs, search, sitemap, article, portal or deployment changes.
+- Add synthetic positive and negative tests and pre-build registry validation; require prior-commit history comparison for registry updates. Automated field checks do not establish legal currency, provenance, copyright or confidentiality.
+- Exact-candidate CI and owner review required before promotion; public pilot records require individual clearance. No new dependencies or paid services.
+
 ## 2026-12-08 IST — LIB-003 legal reference and drafting architecture (documentation candidate)
 - Integrate LIB-001–011 into the authoritative guidebook; distinguish private acquisition and drafting masters from a future public, approved metadata collection.
 - Define stable instrument IDs, version/source records, date and commencement evidence, typed amendment relationships, editorial and legal status, clearance decisions and dependency review.
