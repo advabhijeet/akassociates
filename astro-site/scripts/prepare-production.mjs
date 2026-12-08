@@ -4,16 +4,26 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {generateMarkdown} from './generate-markdown.mjs';
+import {loadLibraryRelease} from '../src/data/library-release.mjs';
 const src=resolve('dist'),out=resolve('dist-production'),origin='https://chambersofak.in';
 const release=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.match(release,/^[a-f0-9]{40}$/);
 const sitemap=await readFile(resolve(src,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);
-assert.ok(!(await readdir(src)).some(x=>x==='legal-library.html'||x==='library'),'Preview route must be absent before production packaging; use npm run build:production');
+const libraryRelease=loadLibraryRelease();
+const isLibraryPath=p=>p==='/legal-library.html'||p.startsWith('/library/');
+const libraryPaths=urls.map(u=>new URL(u).pathname).filter(isLibraryPath).sort();
+assert.deepEqual(libraryPaths,[...libraryRelease.paths].sort(),'Library sitemap must match exact approved release paths');
+const actualLibraryFiles=[];
+const entries=await readdir(src);
+if(entries.includes('legal-library.html'))actualLibraryFiles.push('/legal-library.html');
+if(entries.includes('library'))for(const file of await readdir(resolve(src,'library')))actualLibraryFiles.push('/library/'+file);
+assert.deepEqual(actualLibraryFiles.sort(),[...libraryRelease.paths].sort(),'Unexpected or missing library build files');
+for(const path of libraryPaths){const html=await readFile(resolve(src,'.'+path),'utf8');assert.match(html,/data-library-mode="public"/);assert.doesNotMatch(html,/data-editorial-state="approved"|Approved for editorial review|Approved for review — unpublished/);}
+
 await rm(out,{recursive:true,force:true});await cp(src,out,{recursive:true});await rm(resolve(out,'_redirects'),{force:true});
 await rm(resolve(out,'design-system.html'),{force:true});
-// LIB-004B is preview-only until record clearance and route release approval.
-assert.ok(!urls.some(u=>{const p=new URL(u).pathname;return p==='/legal-library.html'||p.startsWith('/library/')}),'Unapproved library sitemap route');
-assert.ok(!(await readdir(out)).some(x=>x==='legal-library.html'||x==='library'),'Unexpected preview asset');
+// Only exact approved public routes may survive production packaging.
+if(!libraryRelease.enabled)assert.ok(!(await readdir(out)).some(x=>x==='legal-library.html'||x==='library'),'Unexpected preview asset');
 // Preserve the published judgment URL from the legacy article source.
 const judgment='assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf';
 const judgmentBytes=await readFile(resolve('..',judgment));assert.equal(judgmentBytes.subarray(0,5).toString(),'%PDF-');
