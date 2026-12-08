@@ -1,6 +1,6 @@
 # Chambers of AK — Public Website and Development Guidebook
 
-Last reconciled: **7 December 2026** (IST). DEL-002 documentation candidate; owner review and exact-output validation pending.
+Last reconciled: **8 December 2026** (IST). DEL-002 promoted at ed00838 after independent validation 47890334841. LIB-003 documentation candidate; validation and promotion pending.
 
 **Authority:** This guidebook is the single current public-website planning, publishing, deployment, SEO and product-boundary document on `astro-migration`. It consolidates the 13-file December documentation reconciliation, retaining a short repository README and chronological CHANGELOG. It is not a replacement for executable validation, security policies, specialist recovery instructions, historical evidence or the separately developed portal documentation on main. Read the relevant chapter before acting. All source materials remain recoverable at the pre-consolidation commit `9a5f1117de05e9df125d61d0c007ba73693d911c`.
 
@@ -12,6 +12,7 @@ Last reconciled: **7 December 2026** (IST). DEL-002 documentation candidate; own
 - Website or SEO maintenance: begin with Chapters 1 and 3; validate and release under Chapter 5. Delhi expansion (DEL) is integrated into Chapters 2, 3 and 6.
 - Local development or connector handoff: use Chapter 8. Do not change the portal branch as part of a public-site task.
 - CMS and secure portal decisions: Chapter 7; separate operational authorization and staging gates apply.
+- Legal reference acquisition, public library, drafting precedents and version control: Chapter 7, LIB workstream. No public release of collected files without document-level clearance.
 - Incident or rollback: Chapter 5 and the specialist recovery runbook. Do not substitute historical SHAs for the current verified release.
 
 ## Contents
@@ -38,6 +39,7 @@ Last reconciled: **7 December 2026** (IST). DEL-002 documentation candidate; own
 | Search and analytics | Technical validation implemented; actual index coverage, field CWV and conversion reporting require fresh evidence | `Chapter 6 (Monitoring)` |
 | Authenticated editorial CMS | Proposed; no approved implementation | Separate protected management layer |
 | Secure chambers portal | Separate staging development, not a live client product | `main`, `portal/`; portal-specific documentation and gates |
+| Legal Reference Library (LIB) | Initial private reference archive and register established; public module proposed | Chapter 7, LIB workstream |
 | Standalone Citadel theme | Deferred | Historical theme-lab records |
 
 Never publish the Astro site from main or merge unrelated portal changes into the website. Public repository source and assets must not contain confidential client records, credentials or private documents. Keep Cloudflare accounts and environments separate.
@@ -67,7 +69,7 @@ IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Wind
 
 ### Execution priorities
 
-1. Reconcile DEL-002 documentation, compare exact production output and maintain the separate live SHA. No deployment for documentation alone.
+1. DEL-002 promoted after exact-output validation; reconcile LIB-003 documentation with the same validation gate. Maintain separate live SHA. No deployment for documentation alone.
 2. Prioritise Delhi commercial court procedure, MSME procedural depth and arbitration/DIAC resources under DEL. MSME-M01 is live; monitor ODR/Samadhaan and phased statutory commencement, including the scheduled 15 December checkpoint, against primary sources. Maintain the 31-article cluster and expand only for distinct intent.
 3. IPR-009 is live; continue selective IPR rectification, assignment/licensing, industrial designs and other distinct topics in parallel. Research and owner approval remain mandatory.
 4. Use dated Search Console evidence (Chapter 6) for query/CTR optimisation; review indexing on 14 December and obtain fresh Bing/GA4 evidence separately. Preserve factual Patna/Bihar office particulars until relocation is verified; Delhi NCR is the intended primary expansion market, not a claim of a current Delhi office.
@@ -75,6 +77,7 @@ IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Wind
 6. Audit current calculators and resources before proposing new tools. Possible extensions: trademark renewal/fee estimator, limitation and interest tools, document checklists and official legal-resource directory. Require statutory assumptions, boundary tests and appropriate disclaimers.
 7. Evaluate authorised editorial CMS and controlled deployment automation without replacing the stable Astro public architecture. Preserve legal approval, preview, exact-commit validation, production authorization, live audit and rollback.
 8. Continue secure portal work independently according to portal-specific milestones and explicit staging/production gates.
+9. Maintain the LIB reference archive alongside editorial research. Design a public legal library as a separate approved content module; prioritise metadata, verified official sources and version history before search or public file hosting.
 
 ### Proposed planning horizons (not deadlines or approved release commitments)
 
@@ -658,6 +661,71 @@ Start with a secure prototype: visual rich-text editing that round-trips to nati
 
 Potential enhancements: scheduled publications (approved workflow only), content review reminders, source/citation management and publishing analytics. Server-side search only when justified; enforce data partitioning and authorization. Public comments deferred pending confidentiality, moderation, spam and professional-responsibility review.
 
+### Legal Reference Library and drafting knowledge base — LIB (8 December 2026)
+
+**Purpose:** accumulate reusable legislation, amendments, Gazette notifications, commencement instruments, court rules, directions, official forms, judgments and approved drafting precedents alongside article research. The public Legal Library is an informational resource, not an enquiry or solicitation mechanism. The internal drafting collection is a professional working resource. Keep these distinct from client/matter records and the secure portal. No new CMS, paid storage, portal feature, publication or deployment is authorised by this documentation candidate.
+
+#### Milestones
+
+| ID | Scope | Status / gate |
+|---|---|---|
+| LIB-001 | Private reference archive | Initial collection complete: 16 source documents |
+| LIB-002 | Private master register and classification | Initial register complete; current-law and rights checks remain |
+| LIB-003 | Metadata, classification, lifecycle and publication architecture | Documentation candidate |
+| LIB-004 | Public library landing page and category navigation | Proposed; owner approval and implementation validation |
+| LIB-005 | Stable document records, source links and amendment relationships | Proposed; first individually cleared records |
+| LIB-006 | Search/filtering and accessible discovery | Proposed; no private data in index |
+| LIB-007 | Private drafting template register and editable masters | Proposed; separate access boundary |
+| LIB-008 | Selected independently prepared public specimens | Proposed; legal, confidentiality and rights clearance |
+| LIB-009 | Official notification and judgment monitoring | Proposed; separately authorised cadence and sources |
+| LIB-010 | Document-to-article/tool/template dependency review | Proposed |
+| LIB-011 | Periodic legal-currency and access audit | Proposed |
+
+#### Storage and access architecture
+
+Private intake and drafting masters stay in the owner-controlled Library or separately authorised private storage, not in public Git history, Astro public assets, static output, source maps, feeds, search indexes, build logs or release manifests. The existing owner Library contains 16 source files and a master register. It is not a production datastore or automatically synchronised with the website. No private identifiers, access links, bank details, contact directories, client records or copied commercial annotations belong in the public registry. Do not treat obscurity, robots.txt or noindex as security. Any future authenticated system requires server-side access control, separate storage, least privilege and explicit security approval; do not couple it to the portal without separate authorisation.
+
+Start with a small Git-backed, schema-validated Astro collection of **public-safe metadata and original editorial summaries only**, following the established static architecture. Use official source links as default. Only host independently cleared, unaltered official source PDFs or independently authored specimens when lawful and approved; record provenance, file hash and clearance, and use a separate approved asset location. Do not bulk copy the private archive into the repo. Consider dedicated public object storage only if actual size/operational needs justify it; no new costs or infrastructure without approval.
+
+#### Proposed metadata contract (implementation deferred)
+
+Maintain a logical instrument record and immutable version/source records. Use distinct public identifiers and stable slugs; internal CAK-LR IDs may map privately to public IDs, but the mapping and private storage locations must not be exported. A statute, amending Act and commencement notification each have their own identity; a consolidated text is a dated version of the parent instrument. Never silently replace historical evidence.
+
+| Field group | Required design |
+|---|---|
+| Identity | public ID (e.g. lib-000001), unique stable slug, exact title, instrument type, jurisdiction, issuing authority, official number/citation where available |
+| Classification | controlled document types (Act, amendment, rule, regulation, notification, circular, practice direction, judgment/order, form, fee schedule, report, specimen); jurisdiction (India/State/UT plus court/forum); controlled legal subjects, searchable tags |
+| Dates | distinguish enactment/issue, Gazette publication, effective date or effective-date schedule, version/as-of date, acquisition date, verification date, public publication and substantive modification; unknown dates explicitly null, never inferred |
+| Source | official URL, Gazette identifier or case citation, authority, language, edition, page count if established, source type, optional byte size and SHA-256 for a hosted copy; multiple source references allowed |
+| Lifecycle | legal status (verification pending, verified operative as of date, partially amended, awaiting commencement, superseded, repealed, historical, not applicable for reference-only forms); separate editorial status (private intake, review, approved, published, withdrawn); status evidence and scope |
+| Relationships | typed IDs and affected provisions: amends, amended by (derived inverse), commences, repeals, supersedes, consolidates, implements, interprets, related form; effective dates per provision and source evidence |
+| Editorial | original plain-language overview, scope/limitations, verified-by/approved-by internal records, review date, rights decision (link-only/cleared-hosting/withhold), public-safe attribution and correction history |
+| Dependencies | canonical article IDs/URLs, tool IDs, checklist IDs and privately mapped template IDs with affected provisions, review reason and status |
+
+Use ISO calendar dates for legal events and timezone-aware timestamps for editorial events. Never imply entire Acts are in force from partial commencement. Legal status must be scoped, sourced and dated; do not mark current merely because a PDF was recently acquired. Versions are immutable snapshots; a correction adds a version with reason and source. Do not generate legal text from an amendment unless separately verified as a consolidated edition. Deduplicate by authority/number/date and file hash; retain distinct scans/editions internally where useful. Public record URLs remain stable when a new version is added; withdrawn records require a deliberate correction/redirect decision. Preserve source historical URLs without promising their availability.
+
+#### Public module implementation proposal
+
+Proposed URLs: /legal-library.html and /library/{stable-slug}.html; no route is created by this candidate. Reuse Citadel, Astro content collections and shared accessible components. Landing page: categories, filters (type, jurisdiction, subject, authority, year, status), search across public metadata and original summaries, recent verified changes. Detail page: exact instrument, authoritative source, date distinctions, version history, legal status with as-of date, related instruments, original commentary and relevant existing insights/tools. Clearly distinguish official texts, third-party compilations and independent specimens. Link to official sources and show an explicit historic/unverified warning when warranted. No blank metadata-only mass pages, automatic AI-generated consolidations or raw PDF dumps.
+
+Before public implementation inspect current route inventory, redirects, sitemap, canonical metadata, negotiated Markdown, search index, navigation, asset/header policies, build/release manifest, live audit and recovery contracts. Explicitly extend them for approved route types; no implicit changes to articles/RSS. Include only approved public canonical pages in sitemap and search; internal filter states must not create indexable duplicate pages. Preserve existing legal-tools and court resources; check overlap before introducing directories. Test mobile/accessibility, escaping, unsafe URL rejection, slug uniqueness, references, date consistency, missing source links, invalid status transitions, private-field exclusion, approved file hashes and legacy route preservation. Public source PDFs, if approved, must have explicit MIME type and access/indexing policy. Keep original metadata/source URLs and dates; use lastmod only on substantive changes. Follow Chapters 4–5 for exact-candidate release and live audit.
+
+#### Intake, clearance and currency
+
+Acquire -> record original bytes and provenance privately -> classify and deduplicate -> verify source, date, amendment/commencement and jurisdiction -> assess copyright, restrictions, privacy and professional conduct -> prepare original editorial commentary and public-safe metadata -> owner legal approval -> publish selected records through normal release gates -> monitor dependencies. Official availability alone is not republication permission. Check Copyright Act 1957 section 52 and applicable publication restrictions before reproducing Acts, judgments or government materials; do not reproduce proprietary annotations, editorial headnotes or confidential documents. Default to link-only where rights or authority are uncertain. Official bank and staff contact data should be rechecked at source, not republished from stored copies by default. Preserve Rule 36 compliance and neutral informational presentation. No client precedents are public by default; independently prepare and approve anonymised specimen templates after rights and confidentiality review.
+
+Initial collection is for research, not cleared for public upload. For example: original e-filing rules and January 2026 amendment are linked versions/related instruments; older annotated Delhi High Court Act and Commercial Courts Act require current consolidated verification; PIMS Gazette and annotated scan overlap; the 2023 Mediation Act commencement notice is partial evidence, not proof of full commencement; the DSLSA 2025 advocate remuneration schedule is not litigant PIMS charges. Record those distinctions before publishing any record.
+
+#### Drafting library (private by default)
+
+Maintain one editable DOCX master per distinct proceeding/forum, with stable template ID, title, practice area, jurisdiction, statutory basis, applicable rules and linked source instruments, version number, verified-on date, review due date, owner/reviewer, change notes, required factual inputs, companion affidavit/index/checklist and explicit limitations. Use a general statutory master plus jurisdiction-specific variants where procedure differs (e.g. Delhi High Court, Delhi District Commercial Courts, Bihar courts). Keep blank master formats separate from completed client pleadings and privileged research. Never store identifiable client facts in reusable masters. Preserve past versions, label superseded ones and use copies for matters. Prioritise MSME pleadings, arbitration applications, commercial plaints/defences, Statement of Truth and disclosure, then other practice areas. Original editable drafts remain private; only separate approved specimens may be released publicly.
+
+#### Maintenance and acceptance criteria
+
+Proposed weekly official notification/judgment scan, monthly legal-change and dependency review, quarterly filing-rule/fee/template audit, annual inventory and permissions audit; always recheck before actual filing or publication. Monitor official gazettes, India Code, Supreme Court and High Court sites and relevant authorities; use dated primary evidence and record inaccessible sources. No claim that a recurring monitor is configured; authorise any automation separately. New or changed instruments create a review task for linked articles, tools, checklists and templates; do not automatically amend or publish legal advice. Keep status, reviewer, evidence and next review date. Track verified/overdue records, public clearance, unresolved changes and affected resources; no artificial accumulation quota.
+
+LIB-003 completion gate: owner-approved architecture and documentation-only exact-output validation. LIB-004–006 begin with a small cleared pilot (e.g. Delhi commercial procedure official instruments), not all 16 files. LIB-007 can proceed privately in parallel; public specimens require separate approval. DEL-C01 remains the next editorial task; no changes to current IPR/DEL release gates, office particulars or portal scope.
+
 ### Portal direction
 
 Continue separately from public website: staff, clients, matters, assignments/hearings, explicitly approved client-facing updates, billing/expenses, private document access, calendar, communication and reporting. Follow the portal-specific sequence in main; this document is not authority to modify or deploy the portal. Require server-side authorization by matter, least privilege, MFA, secure sessions, audit logs, revocation, no indexing, backup/restore, privacy/retention review and production acceptance before real data. No public static admin page or frontend-only passwords.
@@ -871,7 +939,7 @@ Rules:
 
 ### Current handoff — 7 December 2026
 
-Public live release `abaa4c0d89630ea62cb6559d0f743decd5b29e90`, 74 articles / 111 canonical URLs, IPR-009/MSME-M01 live audit 47838706976 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: Chapters 2 and 6 of this guidebook. Priorities: DEL-002 validation and review, C01 Delhi commercial filing research, DEL-003 evidence-led existing-page review, MSME procedural expansion and selective IPR-010 onward. Indexing follow-up 14 December. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
+Public live release `abaa4c0d89630ea62cb6559d0f743decd5b29e90`, 74 articles / 111 canonical URLs, IPR-009/MSME-M01 live audit 47838706976 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: Chapters 2 and 6 of this guidebook. Priorities: LIB-003 documentation validation, C01 Delhi commercial filing research, DEL-003 evidence-led existing-page review, MSME procedural expansion and selective IPR-010 onward. DEL-002 was promoted after validation; LIB implementation remains proposed. Indexing follow-up 14 December. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
 
 ### Status classes
 
