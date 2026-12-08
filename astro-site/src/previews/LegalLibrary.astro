@@ -117,8 +117,16 @@ const facets=[
   }
   form.addEventListener('submit',e=>{e.preventDefault();render();});
   form.addEventListener('input',render);
-  form.addEventListener('reset',()=>queueMicrotask(render));
-  for(const link of root.querySelectorAll('a[href^="#category-"]'))link.addEventListener('click',()=>{form.reset();render();});
+  // The native reset event runs before its default action; do not read stale form values.
+  form.addEventListener('reset',e=>{
+   e.preventDefault();
+   for(const control of Array.from(form.elements)){
+    if(control instanceof HTMLInputElement)control.value=control.defaultValue;
+    if(control instanceof HTMLSelectElement)control.selectedIndex=0;
+   }
+   render();
+  });
+  for(const link of root.querySelectorAll('a[href^="#category-"]'))link.addEventListener('click',()=>form.reset());
   form.hidden=false;
   render();
  }
