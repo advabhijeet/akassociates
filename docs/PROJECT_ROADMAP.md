@@ -1,6 +1,6 @@
 # Chambers of AK — Public Website and Development Guidebook
 
-Last reconciled: **8 December 2026** (IST). DEL-002 promoted at ed00838 after independent validation 47890334841. LIB-003 documentation candidate; validation and promotion pending.
+Last reconciled: **8 December 2026** (IST). DEL-002 promoted at ed00838 after independent validation 47890334841. LIB-003 promoted at 9471034 after independent validation 47980027762. LIB-004A registry implementation candidate; validation and review pending.
 
 **Authority:** This guidebook is the single current public-website planning, publishing, deployment, SEO and product-boundary document on `astro-migration`. It consolidates the 13-file December documentation reconciliation, retaining a short repository README and chronological CHANGELOG. It is not a replacement for executable validation, security policies, specialist recovery instructions, historical evidence or the separately developed portal documentation on main. Read the relevant chapter before acting. All source materials remain recoverable at the pre-consolidation commit `9a5f1117de05e9df125d61d0c007ba73693d911c`.
 
@@ -69,7 +69,7 @@ IPR-008 Trademark Renewal and Restoration: PR #133, exact independent Linux/Wind
 
 ### Execution priorities
 
-1. DEL-002 promoted after exact-output validation; reconcile LIB-003 documentation with the same validation gate. Maintain separate live SHA. No deployment for documentation alone.
+1. DEL-002 and LIB-003 promoted after exact-output validation; validate the LIB-004A foundation without public routes or deployment. Maintain separate live SHA.
 2. Prioritise Delhi commercial court procedure, MSME procedural depth and arbitration/DIAC resources under DEL. MSME-M01 is live; monitor ODR/Samadhaan and phased statutory commencement, including the scheduled 15 December checkpoint, against primary sources. Maintain the 31-article cluster and expand only for distinct intent.
 3. IPR-009 is live; continue selective IPR rectification, assignment/licensing, industrial designs and other distinct topics in parallel. Research and owner approval remain mandatory.
 4. Use dated Search Console evidence (Chapter 6) for query/CTR optimisation; review indexing on 14 December and obtain fresh Bing/GA4 evidence separately. Preserve factual Patna/Bihar office particulars until relocation is verified; Delhi NCR is the intended primary expansion market, not a claim of a current Delhi office.
@@ -671,8 +671,9 @@ Potential enhancements: scheduled publications (approved workflow only), content
 |---|---|---|
 | LIB-001 | Private reference archive | Initial collection complete: 16 source documents |
 | LIB-002 | Private master register and classification | Initial register complete; current-law and rights checks remain |
-| LIB-003 | Metadata, classification, lifecycle and publication architecture | Documentation candidate |
-| LIB-004 | Public library landing page and category navigation | Proposed; owner approval and implementation validation |
+| LIB-003 | Metadata, classification, lifecycle and publication architecture | Promoted 8 December 2026; validation 47980027762 |
+| LIB-004A | Strict public registry schema and evidence/history validation | Implementation candidate; zero cleared records |
+| LIB-004B | Public library landing page and category navigation | Proposed; owner approval and implementation validation |
 | LIB-005 | Stable document records, source links and amendment relationships | Proposed; first individually cleared records |
 | LIB-006 | Search/filtering and accessible discovery | Proposed; no private data in index |
 | LIB-007 | Private drafting template register and editable masters | Proposed; separate access boundary |
@@ -687,7 +688,7 @@ Private intake and drafting masters stay in the owner-controlled Library or sepa
 
 Start with a small Git-backed, schema-validated Astro collection of **public-safe metadata and original editorial summaries only**, following the established static architecture. Use official source links as default. Only host independently cleared, unaltered official source PDFs or independently authored specimens when lawful and approved; record provenance, file hash and clearance, and use a separate approved asset location. Do not bulk copy the private archive into the repo. Consider dedicated public object storage only if actual size/operational needs justify it; no new costs or infrastructure without approval.
 
-#### Proposed metadata contract (implementation deferred)
+#### Metadata contract and LIB-004A foundation
 
 Maintain a logical instrument record and immutable version/source records. Use distinct public identifiers and stable slugs; internal CAK-LR IDs may map privately to public IDs, but the mapping and private storage locations must not be exported. A statute, amending Act and commencement notification each have their own identity; a consolidated text is a dated version of the parent instrument. Never silently replace historical evidence.
 
@@ -703,6 +704,8 @@ Maintain a logical instrument record and immutable version/source records. Use d
 | Dependencies | canonical article IDs/URLs, tool IDs, checklist IDs and privately mapped template IDs with affected provisions, review reason and status |
 
 Use ISO calendar dates for legal events and timezone-aware timestamps for editorial events. Never imply entire Acts are in force from partial commencement. Legal status must be scoped, sourced and dated; do not mark current merely because a PDF was recently acquired. Versions are immutable snapshots; a correction adds a version with reason and source. Do not generate legal text from an amendment unless separately verified as a consolidated edition. Deduplicate by authority/number/date and file hash; retain distinct scans/editions internally where useful. Public record URLs remain stable when a new version is added; withdrawn records require a deliberate correction/redirect decision. Preserve source historical URLs without promising their availability.
+
+LIB-004A candidate: astro-site/src/data/library-registry.mjs is the strict runtime schema and cross-record validator; astro-site/src/data/library-records.json is the cleared public metadata registry, initially empty; the Astro legalLibrary collection validates it; npm run test:library runs synthetic negative and positive fixtures before every build. The standalone test also accepts an exact prior Git commit SHA to check append-only versions and stable identities. Use this baseline comparison for every registry-changing candidate. The first stage accepts official HTTPS links only (government and court domains plus explicitly allowed authorities); hosting, withdrawal workflows, full dependency existence checks, inverse relations and rendering are deferred. The narrow allowlist may need a separately reviewed extension for additional official institutions. Structural safety checks reject unknown fields and common private-reference markers, but do not replace human clearance for free text, source authenticity, legal currency, rights or confidentiality. No real records have been approved for publication. Fixtures are test-only and never copied to public output.
 
 #### Public module implementation proposal
 
@@ -939,7 +942,7 @@ Rules:
 
 ### Current handoff — 7 December 2026
 
-Public live release `abaa4c0d89630ea62cb6559d0f743decd5b29e90`, 74 articles / 111 canonical URLs, IPR-009/MSME-M01 live audit 47838706976 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: Chapters 2 and 6 of this guidebook. Priorities: LIB-003 documentation validation, C01 Delhi commercial filing research, DEL-003 evidence-led existing-page review, MSME procedural expansion and selective IPR-010 onward. DEL-002 was promoted after validation; LIB implementation remains proposed. Indexing follow-up 14 December. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
+Public live release `abaa4c0d89630ea62cb6559d0f743decd5b29e90`, 74 articles / 111 canonical URLs, IPR-009/MSME-M01 live audit 47838706976 passed. Current public workflow: `Chapter 4 (Article publishing)` and `Chapter 5 (Production operations)`; current queue and monitoring: Chapters 2 and 6 of this guidebook. Priorities: LIB-004A independent validation, C01 Delhi commercial filing research, DEL-003 evidence-led existing-page review, MSME procedural expansion and selective IPR-010 onward. DEL-002 and LIB-003 were promoted after validation; LIB public interface remains proposed. Indexing follow-up 14 December. No new article, production deployment, or portal change is implied by this update. Portal-specific work follows main/portal documentation and its own security gates. Use exact current branch heads, not historical SHAs.
 
 ### Status classes
 
