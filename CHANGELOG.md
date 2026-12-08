@@ -1,3 +1,8 @@
+## 2026-12-08 IST — LIB-005B initial source review (documentation candidate)
+- Reconcile LIB-005A successful independent and post-promotion checks. Record eight proposed instrument identities, official source links, verified commencement evidence and missing amendments.
+- Flag incomplete archived editions, Mediation Act section 64 commencement, Delhi e-filing Rule 4 and Rule 3.4 changes, and the Court Fees (Delhi Amendment) Act numbering and refund scope issues.
+- Link-only pre-clearance research; current-law and owner review pending. No real registry records, archived PDFs, application changes, deployment, article revisions or indexing submission.
+
 ## 2026-12-08 IST — LIB-005A instrument reference pages (preview candidate)
 - Add isolated dynamic preview routes for published legal instruments, including identity, scoped legal status, dated commencement evidence, source snapshots, forward/inverse relationships and public resource dependencies.
 - Link landing-page records to instrument pages; do not expose approved-only records. Reject the entire library route directory from production packaging.
