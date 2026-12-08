@@ -1,0 +1,159 @@
+name: LIB-006 search validation on supported Ubuntu 24.04
+on:
+  push:
+    branches: [ci/lib-006-ubuntu24-validation-20261208]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '18f1f2167d348fe30ead650f8e5131c85e76d8ab'
+          path: candidate
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 'abaa4c0d89630ea62cb6559d0f743decd5b29e90'
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Validate documentation and guidebook references
+        working-directory: candidate
+        run: |
+          node tools/validate-documentation.js
+          python - <<'PY'
+          import pathlib, subprocess
+          retired=["docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md","docs/seo/SEO_ROADMAP.txt","docs/planning/CHAMBERS_OF_AK_PLATFORM_V2_ROADMAP.md","docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md","astro-site/migration/PUBLISHING.md","astro-site/deployment/OPERATIONS.md","astro-site/deployment/MONITORING.md","docs/codex/HANDOFF.md","docs/planning/SEARCH_APPEARANCE_MSME_TOPICAL_AUTHORITY_ROADMAP.md","docs/maintenance/product/CLIENT_PORTAL_ROADMAP.md"]
+          for p in retired:
+              assert not pathlib.Path(p).exists(), p
+          names=[p.split('/')[-1] for p in retired]
+          stale=[]
+          for p in subprocess.check_output(['git','ls-files'],text=True).splitlines():
+              if p=='CHANGELOG.md' or p.startswith(('docs/archive/','docs/theme-lab/','portal/')):
+                  continue
+              if not (p.startswith(('docs/','astro-site/','tools/','.github/')) or p in ('README.md','SECURITY.md')):
+                  continue
+              if pathlib.Path(p).suffix.lower() not in ('.md','.txt','.js','.mjs','.yml','.yaml'):
+                  continue
+              for n,l in enumerate(pathlib.Path(p).read_text(encoding='utf-8',errors='replace').splitlines(),1):
+                  if '/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/' in l:
+                      continue
+                  if any(s in l for s in names):
+                      stale.append(f'{p}:{n}: {l[:250]}')
+          print('\n'.join(stale))
+          assert not stale, f'{len(stale)} possible stale references require review'
+          print('All ten redundant files removed; active reference scan passed.')
+          PY
+      - name: Build exact candidate and deployed baseline
+        run: |
+          set -e
+          for source in baseline candidate; do
+            (cd "$source/astro-site" && npm ci && npm run build:production && npm run test:seo)
+          done
+      - name: Validate registry history against accepted branch
+        working-directory: candidate/astro-site
+        run: npm run test:library -- daac366f2d3a6a5bfae53032cb79087c2855046b
+      - name: Validate five approved unpublished records
+        working-directory: candidate/astro-site
+        run: node scripts/test-library-pilot.mjs
+      - name: Validate local search semantics
+        working-directory: candidate/astro-site
+        run: node scripts/test-library-search.mjs
+      - name: Compare full generated production inventory
+        run: |
+          python - <<'PY'
+          import pathlib, hashlib, json
+          a=pathlib.Path('baseline/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def inventory(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          x,y=inventory(a),inventory(b)
+          assert set(x)==set(y), (set(x)-set(y),set(y)-set(x))
+          assert [k for k in x if x[k]!=y[k]]==['release-manifest.json'], [k for k in x if x[k]!=y[k]]
+          m=json.loads((a/'release-manifest.json').read_text())
+          n=json.loads((b/'release-manifest.json').read_text())
+          assert m['release']=='abaa4c0d89630ea62cb6559d0f743decd5b29e90' and n['release']=='18f1f2167d348fe30ead650f8e5131c85e76d8ab'
+          assert m['urls']==n['urls'] and len(m['urls'])==111
+          print(f'PASS: {len(x)} production files; all 111 canonical hashes unchanged; release ID only differs')
+          PY
+      - name: Production contract checks
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+      - name: Verify normal preview and local editorial review isolation
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          npm run build:worker-preview
+          python - <<'PY'
+          import pathlib
+          p=pathlib.Path('dist/legal-library.html').read_text()
+          assert 'data-library-mode="published-only"' in p
+          assert 'data-library-count="0"' in p
+          assert 'data-library-search-entry=' not in p
+          assert not pathlib.Path('dist/library').exists() or not list(pathlib.Path('dist/library').glob('*.html'))
+          print('PASS: normal worker preview does not expose approved-only instruments')
+          PY
+          npm run build:library-review
+          python - <<'PY'
+          import pathlib,json
+          r=json.loads(pathlib.Path('src/data/library-records.json').read_text())
+          p=pathlib.Path('dist/legal-library.html').read_text()
+          assert 'data-library-mode="review"' in p and 'data-library-count="5"' in p
+          for x in r:
+              assert x['editorial']['state']=='approved' and x['editorial']['publishedAt'] is None
+              detail=pathlib.Path('dist/library/'+x['slug']+'.html')
+              assert detail.exists()
+              s=detail.read_text()
+              assert 'Approved for editorial review' in s and 'name="robots" content="noindex,nofollow"' in s
+              assert x['id'] in s
+              for v in x['versions']:
+                  for source in v['sources']:
+                      assert source['id'] in s
+              for dep in x['dependencies']:
+                  href=dep['href'].split('#')[0].lstrip('/')
+                  assert pathlib.Path('dist',href).is_file(), href
+          print('PASS: all five real instrument pages, source identifiers and related resource paths verified')
+          PY
+          if node scripts/prepare-worker-preview.mjs; then echo 'Review output was incorrectly accepted'; exit 1; fi
+          echo 'PASS: worker packaging rejects review output'
+          npm run test:library -- 18f1f2167d348fe30ead650f8e5131c85e76d8ab
+          npm run build:production
+          python - <<'PY'
+          import pathlib,hashlib
+          assert not pathlib.Path('dist/library').exists()
+          assert not pathlib.Path('dist-production/library').exists()
+          a=pathlib.Path('../../baseline/astro-site/dist-production')
+          b=pathlib.Path('dist-production')
+          def inventory(root): return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          x,y=inventory(a),inventory(b)
+          assert set(x)==set(y)
+          assert [k for k in x if x[k]!=y[k]]==['release-manifest.json']
+          print('PASS: repeat production build after editorial review preserves full inventory')
+          PY
+      - name: Chromium search interaction and responsive checks
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          npm run build:library-review
+          npm install --prefix "$RUNNER_TEMP/library-browser" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/library-browser/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/library-screenshots"
+          python -m http.server 8765 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/library-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:8765/legal-library.html >/dev/null; then break; fi; sleep 1; done
+          LIBRARY_PLAYWRIGHT_DIR="$RUNNER_TEMP/library-browser" LIBRARY_SCREENSHOT_DIR="$RUNNER_TEMP/library-screenshots" node scripts/test-library-search-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-006-review-screenshots
+          path: ${{ runner.temp }}/library-screenshots
+          if-no-files-found: ignore
+          retention-days: 3
