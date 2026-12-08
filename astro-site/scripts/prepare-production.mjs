@@ -1,4 +1,4 @@
-import {readFile,writeFile,cp,rm,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,cp,rm,mkdir,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -8,11 +8,12 @@ const src=resolve('dist'),out=resolve('dist-production'),origin='https://chamber
 const release=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.match(release,/^[a-f0-9]{40}$/);
 const sitemap=await readFile(resolve(src,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);
+assert.ok(!(await readdir(src)).includes('legal-library.html'),'Preview route must be absent before production packaging; use npm run build:production');
 await rm(out,{recursive:true,force:true});await cp(src,out,{recursive:true});await rm(resolve(out,'_redirects'),{force:true});
 await rm(resolve(out,'design-system.html'),{force:true});
 // LIB-004B is preview-only until record clearance and route release approval.
 assert.ok(!urls.some(u=>{const p=new URL(u).pathname;return p==='/legal-library.html'||p.startsWith('/library/')}),'Unapproved library sitemap route');
-await rm(resolve(out,'legal-library.html'),{force:true});
+assert.ok(!(await readdir(out)).includes('legal-library.html'),'Unexpected preview asset');
 // Preserve the published judgment URL from the legacy article source.
 const judgment='assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf';
 const judgmentBytes=await readFile(resolve('..',judgment));assert.equal(judgmentBytes.subarray(0,5).toString(),'%PDF-');
