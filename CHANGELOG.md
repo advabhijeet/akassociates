@@ -1,3 +1,9 @@
+## 2026-12-08 IST — LIB-004B Legal Library interface (preview candidate)
+- Add responsive Citadel directory with six document categories, recent additions, amendment records, dated status, limitations, commencement and official-source links; render only published records.
+- Link from preview-only design system. Explicitly remove the library landing page from production output and prohibit library sitemap routes until public release approval.
+- Preserve empty real registry; test both empty and synthetic nonempty states in isolated CI, with no publication or new dependencies. Global navigation, search and individual document pages deferred.
+- Exact production-equivalence and preview validation required before promotion; no deployment or indexing authorised.
+
 ## 2026-12-08 IST — LIB-004A public document registry foundation (candidate)
 - Add strict public-only metadata schema, official-link-only source validation, scoped legal status, provision-level commencement/evidence, typed relationships, and append-only version comparison.
 - Register an empty legalLibrary Astro collection. No real archive records, public routes, PDFs, search, sitemap, article, portal or deployment changes.
