@@ -9,7 +9,8 @@ const baseline=process.argv[2];
 if(baseline){
  assert.match(baseline,/^[a-f0-9]{40}$/);
  const path='astro-site/src/data/library-records.json';
- const listed=execFileSync('git',['ls-tree','--name-only',baseline,'--',path],{encoding:'utf8'}).trim();
+ const listed=execFileSync('git',['ls-tree','--full-tree','--name-only',baseline,'--',path],{encoding:'utf8'}).trim();
+ assert.equal(listed,path,'Accepted registry path must resolve from repository root');
  const old=listed?JSON.parse(execFileSync('git',['show',baseline+':'+path],{encoding:'utf8'})):[];
  assertLibraryHistory(old,raw);
 }
