@@ -1,3 +1,8 @@
+## 2026-12-08 IST — LIB-005A instrument reference pages (preview candidate)
+- Add isolated dynamic preview routes for published legal instruments, including identity, scoped legal status, dated commencement evidence, source snapshots, forward/inverse relationships and public resource dependencies.
+- Link landing-page records to instrument pages; do not expose approved-only records. Reject the entire library route directory from production packaging.
+- Extend build tests to verify stable paths, versions and relationship links. Real registry remains empty; pilot legal-source verification and individual clearance are LIB-005B, with no deployment or indexing authorised.
+
 ## 2026-12-08 IST — LIB-004B Legal Library interface (preview candidate)
 - Add responsive Citadel directory with six document categories, recent additions, amendment records, dated status, limitations, commencement and official-source links; render only published records.
 - Link from preview-only design system. Exclude the preview route before production bundling and fail closed during packaging; initial HTML-only removal changed a shared CSS asset and failed equivalence (run 47989328130). Prohibit library sitemap routes until public release approval.
