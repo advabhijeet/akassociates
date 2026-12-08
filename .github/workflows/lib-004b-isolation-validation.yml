@@ -1,0 +1,127 @@
+name: LIB-004B isolated preview and production equivalence
+on:
+  push:
+    branches: [ci/lib-004b-isolation-validation-20261208]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '56a0865c87e491872a779bd6de72c33ccdd047cc'
+          path: candidate
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 'abaa4c0d89630ea62cb6559d0f743decd5b29e90'
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Validate documentation and guidebook references
+        working-directory: candidate
+        run: |
+          node tools/validate-documentation.js
+          python - <<'PY'
+          import pathlib, subprocess
+          retired=["docs/planning/CONTENT_CALENDAR_AND_TOPIC_QUEUE.md","docs/seo/SEO_ROADMAP.txt","docs/planning/CHAMBERS_OF_AK_PLATFORM_V2_ROADMAP.md","docs/maintenance/ACTIVE_DOCUMENTATION_INDEX.md","astro-site/migration/PUBLISHING.md","astro-site/deployment/OPERATIONS.md","astro-site/deployment/MONITORING.md","docs/codex/HANDOFF.md","docs/planning/SEARCH_APPEARANCE_MSME_TOPICAL_AUTHORITY_ROADMAP.md","docs/maintenance/product/CLIENT_PORTAL_ROADMAP.md"]
+          for p in retired:
+              assert not pathlib.Path(p).exists(), p
+          names=[p.split('/')[-1] for p in retired]
+          stale=[]
+          for p in subprocess.check_output(['git','ls-files'],text=True).splitlines():
+              if p=='CHANGELOG.md' or p.startswith(('docs/archive/','docs/theme-lab/','portal/')):
+                  continue
+              if not (p.startswith(('docs/','astro-site/','tools/','.github/')) or p in ('README.md','SECURITY.md')):
+                  continue
+              if pathlib.Path(p).suffix.lower() not in ('.md','.txt','.js','.mjs','.yml','.yaml'):
+                  continue
+              for n,l in enumerate(pathlib.Path(p).read_text(encoding='utf-8',errors='replace').splitlines(),1):
+                  if '/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/' in l:
+                      continue
+                  if any(s in l for s in names):
+                      stale.append(f'{p}:{n}: {l[:250]}')
+          print('\n'.join(stale))
+          assert not stale, f'{len(stale)} possible stale references require review'
+          print('All ten redundant files removed; active reference scan passed.')
+          PY
+      - name: Build exact candidate and deployed baseline
+        run: |
+          set -e
+          for source in baseline candidate; do
+            (cd "$source/astro-site" && npm ci && npm run build:production && npm run test:seo)
+          done
+      - name: Validate registry history against accepted branch
+        working-directory: candidate/astro-site
+        run: npm run test:library -- 9ffcda698f0268ed5daaf08928eceebfe8b6921e
+      - name: Compare full generated production inventory
+        run: |
+          python - <<'PY'
+          import pathlib, hashlib, json
+          a=pathlib.Path('baseline/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def inventory(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          x,y=inventory(a),inventory(b)
+          assert set(x)==set(y), (set(x)-set(y),set(y)-set(x))
+          assert [k for k in x if x[k]!=y[k]]==['release-manifest.json'], [k for k in x if x[k]!=y[k]]
+          m=json.loads((a/'release-manifest.json').read_text())
+          n=json.loads((b/'release-manifest.json').read_text())
+          assert m['release']=='abaa4c0d89630ea62cb6559d0f743decd5b29e90' and n['release']=='56a0865c87e491872a779bd6de72c33ccdd047cc'
+          assert m['urls']==n['urls'] and len(m['urls'])==111
+          print(f'PASS: {len(x)} production files; all 111 canonical hashes unchanged; release ID only differs')
+          PY
+      - name: Production contract checks
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+      - name: Validate empty preview separately
+        working-directory: candidate/astro-site
+        run: npm run build
+      - name: Exercise nonempty collection with isolated synthetic records
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          cp src/data/library-records.json /tmp/lib-004b-original.json
+          trap 'cp /tmp/lib-004b-original.json src/data/library-records.json' EXIT
+          python - <<'PY'
+          import json, pathlib, copy
+          p=pathlib.Path('src/data/library-records.json')
+          assert json.loads(p.read_text())==[]
+          def record(n,kind,state):
+              key=f'lib-{n:06d}'
+              return dict(id=key,slug='synthetic-preview-'+str(n),title='SYNTHETIC PREVIEW RECORD '+str(n),type=kind,jurisdiction=dict(country='India',region='Delhi',forum=None),authority='Synthetic authority',officialNumber='TEST-'+str(n),subjects=['court-filing'],tags=['Synthetic'],issuedOn='2025-01-01',publishedInGazetteOn='2025-01-02',overview='Synthetic <script>LIB004B_ESCAPE</script> test only.',limitations='Not a real instrument.',attribution='Synthetic fixture',clearance=dict(decision='link-only',approvedOn='2025-02-02'),editorial=dict(state=state,publishedAt='2025-02-02T12:00:00+05:30' if state=='published' else None,modifiedAt='2025-02-02T12:00:00+05:30' if state=='published' else None),versions=[dict(number=1,asOf='2025-01-02',acquiredOn='2025-02-01',verifiedOn='2025-02-02',reviewOn='2025-03-01',changeNote='Synthetic initial version',sources=[dict(id='source-1',url='https://example.gov.in/synthetic-preview-'+str(n),authority='Synthetic authority',citation=None,kind='official-text',language='en',edition=None,pages=None,accessedOn='2025-02-01')],status=dict(state='verification-pending',scope='Synthetic scope',asOf='2025-02-02',evidence=['source-1']),effectiveDates=[])],relations=[],dependencies=[])
+          rows=[record(1,'rule','published'),record(2,'amendment','published'),record(3,'notification','approved')]
+          rows[1]['relations']=[dict(type='amends',target=rows[0]['id'],provisions=['Rule 1'],effectiveOn='2025-01-02',sourceVersion=1,sourceIds=['source-1'])]
+          rows[1]['versions'][0]['effectiveDates']=[dict(provisions=['Rule 1'],effectiveOn='2025-01-02',sourceIds=['source-1'])]
+          p.write_text(json.dumps(rows))
+          PY
+          npm run build
+          python - <<'PY'
+          import pathlib,hashlib
+          html=pathlib.Path('dist/legal-library.html').read_text()
+          assert 'SYNTHETIC PREVIEW RECORD 1' in html and 'SYNTHETIC PREVIEW RECORD 2' in html
+          assert 'SYNTHETIC PREVIEW RECORD 3' not in html and 'synthetic-preview-3' not in html
+          assert 'https://example.gov.in/synthetic-preview-1' in html
+          assert 'Verification pending' in html and 'Recorded commencement' in html
+          assert '<script>LIB004B_ESCAPE</script>' not in html
+          assert '&lt;script' in html
+          PY
+          npm run build:production
+          python - <<'PY'
+          import pathlib,hashlib
+          assert not pathlib.Path('dist/legal-library.html').exists()
+          assert not pathlib.Path('dist-production/legal-library.html').exists()
+          a=pathlib.Path('../../baseline/astro-site/dist-production')
+          b=pathlib.Path('dist-production')
+          def inventory(root): return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          x,y=inventory(a),inventory(b)
+          assert set(x)==set(y)
+          assert [k for k in x if x[k]!=y[k]]==['release-manifest.json']
+          print('PASS: synthetic nonempty Astro collection renders two published records, excludes approved-only record, escapes text, and leaves production unchanged.')
+          PY
