@@ -1,3 +1,8 @@
+## 2026-12-08 IST — LIB-006 search and filtering (preview candidate)
+- Add local metadata keyword search, six combined facets, deterministic sorting, accessible count and empty state, category restoration and non-JavaScript browsing fallback.
+- Derive search metadata from visible records only; keep approved-only records out of ordinary preview and all library assets out of production. No external search service or new runtime dependencies.
+- Add pure search tests against the five reviewed instruments and an isolated Chromium interaction test. Public release, legal currency review and independent validation remain pending.
+
 ## 2026-12-08 IST — LIB-005B approved editorial review candidate
 - Promote validated five-record intake and admit its five link-only records to the actual registry as approved, unpublished, with existing source-specific limitations unchanged.
 - Add opt-in local editorial review build; ordinary preview remains published-only, worker preview rejects review output, and production contains no library routes. Use accurate amending-instrument terminology for rule amendments.
