@@ -234,9 +234,9 @@
       "approvedOn": "2026-12-08"
     },
     "editorial": {
-      "state": "approved",
-      "publishedAt": null,
-      "modifiedAt": null
+      "state": "published",
+      "publishedAt": "2026-12-08T23:25:45+05:30",
+      "modifiedAt": "2026-12-08T23:25:45+05:30"
     }
   },
   {
