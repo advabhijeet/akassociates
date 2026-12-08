@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql","0012_hearing_workflow.sql","0013_client_publication_drafts.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql","0012_hearing_workflow.sql","0013_client_publication_drafts.sql","0014_billing_profiles.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }
@@ -1399,4 +1399,94 @@ test("P03D.9 G.5.7 forbidden office POST role matrix (109 probes)",async()=>{
     }finally{f.sql.close();}
   }
   assert.equal(probes,109);
+});
+
+
+test("P04.1D Owner billing directory, private search, create/revise and archived history",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const s=await f.login("office","staff"),h={Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const base="/office/billing",detail=base+"/profiles/detail?id=c1";
+    const get=path=>f.req(path,{headers:h}),post=(path,fields,extra={})=>f.req(path,{method:"POST",headers:{...h,...extra},body:new URLSearchParams(fields)});
+    const fields=html=>Object.fromEntries([...html.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+    assert.match(await (await get("/office")).text(),/href="\/office\/billing"/);
+    const directory=await get(base);assert.equal(directory.status,200);assert.equal(directory.headers.get("cache-control"),"no-store");assert.match(directory.headers.get("content-security-policy"),/form-action 'self'/);
+    assert.match(await directory.text(),/Client billing profiles/);
+    const first=await get(detail);assert.equal(first.status,200);const html=await first.text();assert.match(html,/Create billing profile/);
+    const create={...fields(html),billing_name:"Synthetic <script>billing</script>",billing_address:"Private address"};
+    assert.equal((await post(base+"/profiles/create",create)).status,303);
+    assert.equal((await post(base+"/profiles/create",create)).status,409);
+    const revised=await get(detail),revisionHtml=await revised.text();
+    assert.match(revisionHtml,/Synthetic &lt;script&gt;billing&lt;\/script&gt;/);assert.doesNotMatch(revisionHtml,/<script/);
+    assert.match(revisionHtml,/Billing profile history/);
+    const revise={...fields(revisionHtml),billing_name:"Current billing name",billing_address:"New address",reason:"Owner private correction"};
+    assert.equal((await post(base+"/profiles/revise",revise)).status,303);
+    assert.equal((await post(base+"/profiles/revise",revise)).status,409);
+    assert.match(await (await get(detail)).text(),/Owner private correction/);
+    const found=await post(base+"/search",{q:"Current billing name",status:"all"});
+    assert.equal(found.status,200);assert.equal(found.headers.get("referrer-policy"),"same-origin");
+    assert.match(await found.text(),/Current billing name/);
+    assert.equal((await get(base+"?q=private")).status,400);
+    assert.equal((await get(detail+"&id=c2")).status,400);
+    assert.equal((await get(base+"/profiles/detail?id=missing")).status,404);
+    assert.equal((await get(base+"/profiles/create")).status,405);
+    assert.equal((await post(base+"/search",{q:"",status:"all"},{Origin:"null"})).status,403);
+    f.sql.exec("UPDATE clients SET status='archived' WHERE id='c1'");
+    const archived=await get(detail);assert.equal(archived.status,200);assert.match(archived.headers.get("content-security-policy"),/form-action 'none'/);
+    const archivedHtml=await archived.text();assert.match(archivedHtml,/Current billing name/);assert.doesNotMatch(archivedHtml,/action="\/office\/billing\/profiles\/revise"/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM billing_profile_versions").get().n,2);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,2);
+  }finally{f.sql.close();}
+});
+test("P04.1D Accounts billing projection excludes legal details, historical reasons and mutation controls",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const owner=await f.login("office","staff"),oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const base="/office/billing",detail=base+"/profiles/detail?id=c1";
+    const fields=html=>Object.fromEntries([...html.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+    const create={...fields(await (await f.req(detail,{headers:oh})).text()),billing_name:"Previous billing secret",billing_address:"Old private address"};
+    assert.equal((await f.req(base+"/profiles/create",{method:"POST",headers:oh,body:new URLSearchParams(create)})).status,303);
+    const revise={...fields(await (await f.req(detail,{headers:oh})).text()),billing_name:"Current permitted billing",billing_address:"Current address",reason:"Private owner reason"};
+    assert.equal((await f.req(base+"/profiles/revise",{method:"POST",headers:oh,body:new URLSearchParams(revise)})).status,303);
+    f.sql.exec("DELETE FROM portal_sessions WHERE user_id='staff'; UPDATE users SET role='accounts' WHERE id='staff'");
+    const accounts=await f.login("office","staff"),h={...oh,Cookie:accounts.cookie};
+    const get=path=>f.req(path,{headers:h});
+    assert.match(await (await get("/office")).text(),/href="\/office\/billing"/);
+    const list=await get(base);assert.equal(list.status,200);assert.match(await list.text(),/Current permitted billing/);
+    const r=await get(detail);assert.equal(r.status,200);assert.match(r.headers.get("content-security-policy"),/form-action 'none'/);
+    const body=await r.text();assert.match(body,/Current address/);
+    assert.doesNotMatch(body,/Private owner reason|Previous billing secret|Old private address|Billing profile history|PRIVATE INTERNAL NOTE|Unassigned private matter|name="csrf"|action="\/office\/billing\/profiles\//);
+    assert.equal((await get(detail+"&page=1")).status,400);
+    for(const path of ["/office/clients","/office/matters","/office/hearings","/office/staff"])assert.equal((await get(path)).status,403);
+    const found=await f.req(base+"/search",{method:"POST",headers:h,body:new URLSearchParams({q:"Current permitted",status:"all"})});
+    assert.equal(found.status,200);assert.match(await found.text(),/Current permitted billing/);
+    for(const action of ["create","revise"])assert.equal((await f.req(base+"/profiles/"+action,{method:"POST",headers:h,body:new URLSearchParams(revise)})).status,403);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,2);
+  }finally{f.sql.close();}
+});
+test("P04.1D financial endpoint role isolation and private paginated directory",async()=>{
+  const base="/office/billing",detail=base+"/profiles/detail?id=c1";
+  for(const role of ["associate","client"]){
+    const f=fixture();try{
+      if(role==="associate")f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
+      const h={Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+      assert.doesNotMatch(await (await f.req(role==="client"?"/client":"/office",{headers:h})).text(),/href="\/office\/billing"/);
+      for(const path of [base,detail])assert.equal((await f.req(path,{headers:h})).status,403);
+      for(const path of [base+"/search",base+"/profiles/create",base+"/profiles/revise"])assert.equal((await f.req(path,{method:"POST",headers:h,body:"probe=synthetic"})).status,403);
+      assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM billing_profiles").get().n,0);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    for(let i=0;i<27;i++){const n=String(i).padStart(2,"0");f.sql.prepare("INSERT INTO clients(id,client_code,display_name,client_type) VALUES(?,?,?,'individual')").run("bill-"+n,"BILL-"+n,"Billing page "+n);}
+    const s=await f.login("office","staff"),h={Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const search=page=>f.req(base+"/search",{method:"POST",headers:h,body:new URLSearchParams({q:"Billing page",status:"all",page:String(page)})});
+    const one=await search(1),two=await search(2);assert.equal(one.status,200);assert.equal(two.status,200);
+    const first=await one.text(),last=await two.text();assert.match(first,/Page 1 of 2/);assert.match(last,/Page 2 of 2/);assert.match(first,/BILL-00/);assert.doesNotMatch(first,/BILL-26/);assert.match(last,/BILL-26/);assert.doesNotMatch(last,/BILL-00/);
+    assert.equal((await f.req(base,{headers:{Cookie:s.cookie}})).status,403);
+    assert.equal((await f.req(base,{headers:{...h,"Cf-Access-Jwt-Assertion":"wrong-sub"}})).status,403);
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await f.req(base,{headers:h})).status,303);
+    assert.equal((await f.req(base+"/search",{method:"POST",headers:h,body:"q=&status=all"})).status,401);
+  }finally{f.sql.close();}
 });

@@ -212,3 +212,31 @@ tax fields remain deferred. No routes, UI, new migration or deployment
 in this increment; workspace read/form integration follows after CI.
 Privileged SQL tampering is outside application authorization; this is
 not an independent security audit. Exact new-head CI pending.
+
+
+## P04.1D — authenticated billing profile workspace
+
+Exact d141fce passed 98/98 tests, all three CI workflows, zero reported
+vulnerabilities, actual local D1 mutation/rollback and public boundary
+(portal run 47999300098). Introduce GET /office/billing and
+/office/billing/profiles/detail, private read POST /office/billing/search,
+and Owner-only POST /office/billing/profiles/create and /revise. All
+retain the existing staff session and Access mapping; billing operation
+checks precede queries and forms. Owner and Accounts may search billing
+identifiers and current billing names; active/archived/all filters and
+25-row pagination. Directory includes clients without billing profiles,
+which are never created automatically. Owner-only version history with
+25-row pagination and revision reasons; Accounts sees only current
+billing name/address and necessary client identifiers, no history,
+legal records, forms for mutation, tax fields or financial balances.
+Accounts search is a read-only POST; no expansion of legal permissions.
+Archived clients remain readable; edits require restoration. Confidential
+search uses body, not URL; opaque client IDs in details, no-store,
+escaped HTML, hash-only CSS, same-origin form policy only on form pages.
+Unknown/duplicate parameters rejected. Audit actor label is current
+display name, not historical identity snapshot; timestamp/ID sorting
+does not establish sub-second order. Existing P03D authorization matrix
+unchanged; new authenticated tests cover billing roles, search,
+pagination, profile lifecycle and privacy. No new migration, external
+provider or deployment. Exact-head CI pending, then local rehearsal and
+separately approved staging migration/deployment of 0014.
