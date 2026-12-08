@@ -1,0 +1,102 @@
+name: LIB-012B production gate validation
+on:
+  push:
+    branches: [ci/lib-012b-production-gate-20261208]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '750ff392976dd008acb1bb19d7bbaa8ff853ea50'
+          path: candidate
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 'e489d7525c7f957fa7b8f99994a8d7c6c004b46d'
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Validate documentation
+        working-directory: candidate
+        run: node tools/validate-documentation.js
+      - name: Build exact disabled candidate and accepted baseline
+        run: |
+          set -euo pipefail
+          for source in baseline candidate; do
+            (cd "$source/astro-site" && npm ci && npm run build:production && npm run test:seo)
+          done
+      - name: Validate release gate and unchanged registry
+        working-directory: candidate/astro-site
+        run: |
+          npm run test:library -- e489d7525c7f957fa7b8f99994a8d7c6c004b46d
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+      - name: Verify disabled release equivalence
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          a=pathlib.Path('baseline/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def inventory(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          x,y=inventory(a),inventory(b)
+          assert set(x)==set(y), (set(x)-set(y),set(y)-set(x))
+          assert [k for k in x if x[k]!=y[k]]==['release-manifest.json'], [k for k in x if x[k]!=y[k]]
+          m=json.loads((a/'release-manifest.json').read_text())
+          n=json.loads((b/'release-manifest.json').read_text())
+          assert m['release']=='e489d7525c7f957fa7b8f99994a8d7c6c004b46d' and n['release']=='750ff392976dd008acb1bb19d7bbaa8ff853ea50'
+          assert m['urls']==n['urls'] and len(m['urls'])==111
+          assert not (b/'library').exists() and not (b/'legal-library.html').exists()
+          print(f'PASS: disabled gate, {len(x)} production files, 111 canonical hashes unchanged')
+          PY
+      - name: Exercise temporary publication projection only
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          trap 'git restore src/data/library-records.json src/data/library-release.json; rm -rf dist dist-production' EXIT
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {recordDigest,resolveLibraryRelease} from './src/data/library-release.mjs';
+          import assert from 'node:assert/strict';
+          const file='src/data/library-records.json',manifest='src/data/library-release.json';
+          const rows=JSON.parse(readFileSync(file,'utf8')),ids=new Set(['lib-000005','lib-000008','lib-000009']);
+          for(const r of rows)if(ids.has(r.id))r.editorial={state:'published',publishedAt:'2027-01-08T10:00:00+05:30',modifiedAt:'2027-01-08T10:00:00+05:30'};
+          const approval={schemaVersion:1,enabled:true,approvedOn:'2027-01-08',records:rows.filter(r=>ids.has(r.id)).map(r=>({id:r.id,version:r.versions.at(-1).number,sha256:recordDigest(r)}))};
+          assert.equal(resolveLibraryRelease(rows,approval).paths.length,4);
+          writeFileSync(file,JSON.stringify(rows,null,2)+'\n');
+          writeFileSync(manifest,JSON.stringify(approval,null,2)+'\n');
+          JS
+          npm run build:production
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          python - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('dist-production')
+          m=json.loads((p/'release-manifest.json').read_text())
+          rows=json.loads(pathlib.Path('src/data/library-records.json').read_text())
+          expected={'/legal-library.html'}|{'/library/'+r['slug']+'.html' for r in rows if r['editorial']['state']=='published'}
+          actual={u.removeprefix('https://chambersofak.in') for u in m['urls'] if '/library/' in u or u.endswith('/legal-library.html')}
+          assert expected==actual and len(m['urls'])==115
+          assert '/legal-library.html' not in (p/'feed.xml').read_text()
+          for route in expected:
+              s=(p/route.lstrip('/')).read_text()
+              assert 'data-library-mode="public"' in s and 'name="robots" content="index,follow"' in s
+              assert 'Approved for review — unpublished' not in s and 'Approved for editorial review' not in s
+              assert (p/'_ak-markdown'/ (route.lstrip('/')+'.md')).exists()
+              for r in rows:
+                  if r['editorial']['state']!='published':
+                      assert '/library/'+r['slug']+'.html' not in s
+                      assert not (p/'library'/(r['slug']+'.html')).exists()
+          print('PASS: projection has 115 canonicals, four library pages, Markdown, no unpublished routes, no RSS additions')
+          PY
+          echo 'Temporary fixture is removed on exit; no publication, artifact upload or deployment.'
