@@ -1,3 +1,8 @@
+## 2026-12-08 IST — LIB-005B structured pilot review packet (candidate)
+- Prepare seven link-only instrument drafts outside application source; include original summaries, dates, scoped status, official evidence and relations. No approval or publication timestamps.
+- Record 2022/2024 commencement and 2025/2026 e-filing amendments and the 2023 Mediation Act commencement notice. Full consolidation and later notices still require review.
+- Production registry remains empty. No public routes, archived bytes, deployment or indexing changes.
+
 ## 2026-12-08 IST — LIB-005B initial source review (documentation candidate)
 - Reconcile LIB-005A successful independent and post-promotion checks. Record eight proposed instrument identities, official source links, verified commencement evidence and missing amendments.
 - Flag incomplete archived editions, Mediation Act section 64 commencement, Delhi e-filing Rule 4 and Rule 3.4 changes, and the Court Fees (Delhi Amendment) Act numbering and refund scope issues.
