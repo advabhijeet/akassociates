@@ -3,20 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DisclaimerNotice from '../components/DisclaimerNotice.astro';
 import {getCollection} from 'astro:content';
 
-const records=(await getCollection('legalLibrary',({data})=>data.editorial.state==='published')).map(e=>e.data);
+const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
+const records=(await getCollection('legalLibrary',({data})=>data.editorial.state==='published'||(reviewMode&&data.editorial.state==='approved'))).map(e=>e.data);
 const latest=(r:typeof records[number])=>r.versions[r.versions.length-1];
 const groups=[
- {id:'legislation',title:'Legislation',description:'Acts and amendment Acts.',types:['act','amendment']},
+ {id:'legislation',title:'Legislation',description:'Acts and amending instruments.',types:['act','amendment']},
  {id:'rules',title:'Rules & regulations',description:'Subordinate legislation and procedural rules.',types:['rule','regulation']},
  {id:'notifications',title:'Notifications & directions',description:'Gazettes, circulars and practice directions.',types:['notification','circular','practice-direction']},
  {id:'decisions',title:'Judgments & orders',description:'Selected judicial decisions and orders.',types:['judgment','order']},
  {id:'forms',title:'Forms & specimens',description:'Official forms and independently approved specimens.',types:['form','specimen']},
  {id:'reference',title:'Fees & reports',description:'Fee schedules and institutional reports.',types:['fee-schedule','report']}
 ];
-const typeNames:Record<string,string>={act:'Act',amendment:'Amendment Act',rule:'Rule',regulation:'Regulation',notification:'Notification',circular:'Circular','practice-direction':'Practice direction',judgment:'Judgment',order:'Order',form:'Official form','fee-schedule':'Fee schedule',report:'Report',specimen:'Specimen'};
+const typeNames:Record<string,string>={act:'Act',amendment:'Amending instrument',rule:'Rule',regulation:'Regulation',notification:'Notification',circular:'Circular','practice-direction':'Practice direction',judgment:'Judgment',order:'Order',form:'Official form','fee-schedule':'Fee schedule',report:'Report',specimen:'Specimen'};
 const statusNames:Record<string,string>={'verification-pending':'Verification pending','verified-operative':'Verified operative','partially-amended':'Partially amended','awaiting-commencement':'Awaiting commencement',superseded:'Superseded',repealed:'Repealed',historical:'Historical','not-applicable':'Reference only'};
 const formatDate=(d:string|null)=>d?new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'Not established';
-const newest=[...records].sort((a,b)=>Date.parse(b.editorial.publishedAt!)-Date.parse(a.editorial.publishedAt!)||a.id.localeCompare(b.id)).slice(0,4);
+const addedDate=(r:typeof records[number])=>r.editorial.publishedAt?.slice(0,10)??r.clearance.approvedOn;
+const newest=[...records].sort((a,b)=>addedDate(b).localeCompare(addedDate(a))||a.id.localeCompare(b.id)).slice(0,4);
 const amendments=records.filter(r=>r.type==='amendment').sort((a,b)=>(b.publishedInGazetteOn??b.issuedOn??'').localeCompare(a.publishedInGazetteOn??a.issuedOn??'')||a.id.localeCompare(b.id)).slice(0,4);
 const sections=groups.map(g=>({...g,records:records.filter(r=>g.types.includes(r.type)).sort((a,b)=>a.title.localeCompare(b.title,'en-IN')||a.id.localeCompare(b.id))}));
 ---
@@ -28,35 +30,35 @@ const sections=groups.map(g=>({...g,records:records.filter(r=>g.types.includes(r
  <h1 id="library-title">Legal <em>Library</em></h1>
  <p class="library-lead">Legislation, official notifications, court rules and procedural references, organised by instrument and jurisdiction.</p>
  <nav class="library-sections" aria-label="Library sections"><a href="#categories">Browse categories</a><a href="#recent">Recent additions</a><a href="#amendments">Amendments</a><a href="#directory">Document directory</a></nav>
- <div class="library-stats"><span data-library-count={records.length}>{records.length} published records</span><span>{sections.filter(s=>s.records.length>0).length} populated categories</span><span>Official-source links</span></div>
+ <div class="library-stats"><span data-library-count={records.length}>{records.length} {reviewMode?'review-visible':'published'} records</span><span>{sections.filter(s=>s.records.length>0).length} populated categories</span><span>Official-source links</span></div>
 </div></section>
-<div class="wrap library-body" data-library-preview>
- <aside class="library-notice" aria-label="Development status"><strong>Development preview.</strong> The directory is not publicly released. Only publication-approved records appear here. An entry or verification date does not certify that every provision is currently operative. Verify the official instrument and subsequent changes before relying on it.</aside>
+<div class="wrap library-body" data-library-preview data-library-mode={reviewMode?'review':'published-only'}>
+ <aside class="library-notice" aria-label="Development status"><strong>Development preview.</strong> The directory is not publicly released. {reviewMode?'Editorial review build: approved metadata is shown for inspection only. These records have not been publicly released.':'Only records marked published appear here.'} An entry or verification date does not certify that every provision is currently operative. Verify the official instrument and subsequent changes before relying on it.</aside>
  <section id="categories" aria-labelledby="categories-title">
   <p class="eyebrow">01 / Browse</p><h2 id="categories-title">Document categories</h2>
   <div class="library-category-grid">{sections.map((g,i)=><a class="library-category" href={'#category-'+g.id}><span class="library-index">{String(i+1).padStart(2,'0')} /</span><h3>{g.title}</h3><p>{g.description}</p><span class="library-category-footer"><span>{g.records.length} records</span><span aria-hidden="true">↗</span></span></a>)}</div>
  </section>
  <div class="library-recent-grid">
   <section id="recent" aria-labelledby="recent-title"><p class="eyebrow">02 / Added to library</p><h2 id="recent-title">Recent additions</h2>
-   {newest.length? <ul class="library-mini-list">{newest.map(r=><li><a href={'/library/'+r.slug+'.html'}>{r.title}</a><small>Added {formatDate(r.editorial.publishedAt!.slice(0,10))} · {typeNames[r.type]}</small></li>)}</ul>:<p class="library-empty">No records have been released to the directory yet.</p>}
+   {newest.length? <ul class="library-mini-list">{newest.map(r=><li><a href={'/library/'+r.slug+'.html'}>{r.title}</a><small>{r.editorial.state==='published'?'Published':'Approved for review'} {formatDate(addedDate(r))} · {typeNames[r.type]}</small></li>)}</ul>:<p class="library-empty">No records have been released to the directory yet.</p>}
   </section>
-  <section id="amendments" aria-labelledby="amendments-title"><p class="eyebrow">03 / Legislative changes</p><h2 id="amendments-title">Amendment Acts</h2><p class="muted library-note">Selected published records, ordered by Gazette or issue date; not an exhaustive list of recent changes.</p>
-   {amendments.length?<ul class="library-mini-list">{amendments.map(r=><li><a href={'/library/'+r.slug+'.html'}>{r.title}</a><small>{r.publishedInGazetteOn?'Gazette publication':'Issue date'}: {formatDate(r.publishedInGazetteOn??r.issuedOn)}</small></li>)}</ul>:<p class="library-empty">No amendment Acts have been released to the directory yet.</p>}
+  <section id="amendments" aria-labelledby="amendments-title"><p class="eyebrow">03 / Legislative changes</p><h2 id="amendments-title">Amending instruments</h2><p class="muted library-note">Selected visible records, ordered by Gazette or issue date; not an exhaustive list of recent changes.</p>
+   {amendments.length?<ul class="library-mini-list">{amendments.map(r=><li><a href={'/library/'+r.slug+'.html'}>{r.title}</a><small>{r.publishedInGazetteOn?'Gazette publication':'Issue date'}: {formatDate(r.publishedInGazetteOn??r.issuedOn)}</small></li>)}</ul>:<p class="library-empty">No amending instruments are visible in this directory yet.</p>}
   </section>
  </div>
  <section id="directory" aria-labelledby="directory-title"><p class="eyebrow">04 / Reference records</p><h2 id="directory-title">Document directory</h2>
   <p class="muted measure">Original summaries, dated status and links to official sources. Open an instrument for its source history and related instruments. Full search/filtering is planned for a later stage.</p>
   {sections.map(g=><section class="library-group" id={'category-'+g.id} aria-labelledby={'title-'+g.id}><div class="library-group-heading"><h3 id={'title-'+g.id}>{g.title}</h3><span>{g.records.length} records</span></div>
-  {g.records.length?<div class="library-record-grid">{g.records.map(r=><article class="library-record" id={'record-'+r.slug} data-library-record={r.id}>
+  {g.records.length?<div class="library-record-grid">{g.records.map(r=><article class="library-record" id={'record-'+r.slug} data-library-record={r.id} data-editorial-state={r.editorial.state}>
     <p class="eyebrow">{typeNames[r.type]} · {r.jurisdiction.region}{r.jurisdiction.forum?' · '+r.jurisdiction.forum:''}</p>
-    <h4><a href={'/library/'+r.slug+'.html'}>{r.title}</a></h4><p class="library-note muted">{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
+    <h4><a href={'/library/'+r.slug+'.html'}>{r.title}</a></h4>{r.editorial.state==='approved'&&<p class="library-note"><strong>Approved for review — unpublished</strong></p>}<p class="library-note muted">{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
     <p>{r.overview}</p>
     <dl><div><dt>Issue date</dt><dd>{formatDate(r.issuedOn)}</dd></div><div><dt>Gazette publication</dt><dd>{formatDate(r.publishedInGazetteOn)}</dd></div><div><dt>Legal status</dt><dd>{statusNames[latest(r).status.state]} · as of {formatDate(latest(r).status.asOf)}</dd></div><div><dt>Last checked</dt><dd>{formatDate(latest(r).verifiedOn)} · Version {latest(r).number}</dd></div></dl>
     <p class="library-note"><strong>Status scope:</strong> {latest(r).status.scope}</p>
     <p class="library-note"><strong>Limitations:</strong> {r.limitations}</p>
     {latest(r).effectiveDates.length>0&&<div class="library-effective"><strong>Recorded commencement</strong><ul>{latest(r).effectiveDates.map(d=><li>{d.provisions.join(', ')} — {formatDate(d.effectiveOn)}</li>)}</ul></div>}
     <div class="library-source-list"><strong>Official sources</strong><ul>{latest(r).sources.map(s=><li><a href={s.url} rel="external">{s.authority}{s.citation?' — '+s.citation:''} <span aria-hidden="true">↗</span></a><small>Accessed {formatDate(s.accessedOn)}</small></li>)}</ul></div>
-  </article>)}</div>:<p class="library-empty">No published records in this category.</p>}</section>)}
+  </article>)}</div>:<p class="library-empty">No visible records in this category.</p>}</section>)}
  </section>
  <section class="library-related" aria-labelledby="related-title"><p class="eyebrow">05 / Related resources</p><h2 id="related-title">Continue your research</h2><div class="library-related-links"><a href="/legal-updates.html">Legal insights <span aria-hidden="true">↗</span></a><a href="/legal-tools.html">Legal tools &amp; resources <span aria-hidden="true">↗</span></a><a href="/document-checklists.html">Document checklists <span aria-hidden="true">↗</span></a><a href="/courts.html">Courts &amp; forums <span aria-hidden="true">↗</span></a></div></section>
 </div>
