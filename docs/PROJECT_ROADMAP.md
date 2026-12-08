@@ -677,10 +677,10 @@ Potential enhancements: scheduled publications (approved workflow only), content
 | LIB-005A | Individual instrument pages, immutable source history and linked instruments | Promoted; preview only, validation 47998035935 |
 | LIB-005B | First individually verified and cleared legal records | Five link-only records approved for editorial review; promoted after validation 48019614136; public release pending |
 | LIB-006 | Search/filtering and accessible discovery | Search and filtering implemented in preview candidate; validation pending; no private data in index |
-| LIB-007 | Private drafting template register and editable masters | Proposed; separate access boundary |
-| LIB-008 | Selected independently prepared public specimens | Proposed; legal, confidentiality and rights clearance |
-| LIB-009 | Official notification and judgment monitoring | Proposed; separately authorised cadence and sources |
-| LIB-010 | Document-to-article/tool/template dependency review | Proposed |
+| LIB-007 | Private drafting template register and editable masters | Private mechanism established; individual masters deferred pending individual owner uploads |
+| LIB-008 | Selected independently prepared public specimens | Deferred with individual drafting masters; separate legal, confidentiality and rights clearance |
+| LIB-009 | Official notification and judgment monitoring | Private monitoring protocol and change register established; weekly digest configured, first run not yet observed |
+| LIB-010 | Document-to-article/tool/template dependency review | Offline impact-report candidate; exact-candidate validation required; private template mapping deferred |
 | LIB-011 | Periodic legal-currency and access audit | Proposed |
 
 #### Storage and access architecture
@@ -754,7 +754,15 @@ Maintain one editable DOCX master per distinct proceeding/forum, with stable tem
 
 #### Maintenance and acceptance criteria
 
-Proposed weekly official notification/judgment scan, monthly legal-change and dependency review, quarterly filing-rule/fee/template audit, annual inventory and permissions audit; always recheck before actual filing or publication. Monitor official gazettes, India Code, Supreme Court and High Court sites and relevant authorities; use dated primary evidence and record inaccessible sources. No claim that a recurring monitor is configured; authorise any automation separately. New or changed instruments create a review task for linked articles, tools, checklists and templates; do not automatically amend or publish legal advice. Keep status, reviewer, evidence and next review date. Track verified/overdue records, public clearance, unresolved changes and affected resources; no artificial accumulation quota.
+Weekly official notification/judgment digest configured separately on 8 December 2026; monthly legal-change and dependency review, quarterly filing-rule/fee/template audit and annual inventory and permissions audit remain proposed. Always recheck before actual filing or publication. Monitor official gazettes, India Code, Supreme Court and High Court sites and relevant authorities; use dated primary evidence and record inaccessible sources. The private monitoring protocol records the configured weekly digest; execution and coverage must be checked separately. No automatic changes or publication. New or changed instruments create a review task for linked articles, tools, checklists and templates; do not automatically amend or publish legal advice. Keep status, reviewer, evidence and next review date. Track verified/overdue records, public clearance, unresolved changes and affected resources; no artificial accumulation quota.
+
+#### LIB-010 dependency review (offline candidate)
+
+Use the accepted public-safe registry as the single source of instrument IDs, typed resource dependencies and evidence-backed relationships. From `astro-site`, run `node scripts/library-impact.mjs lib-000009 --check-build` after a successful production candidate build, or `node scripts/library-impact.mjs --all --check-build` for the whole registry. The JSON report is a review aid, not a publication artifact. The optional build check verifies resource paths against the production manifest and checks exact unique fragment IDs in rendered HTML. Run `node scripts/test-library-impact.mjs --check-build` for the pilot and synthetic negative tests.
+
+For a changed instrument, include direct resource dependencies and follow outgoing amends/commences/repeals/supersedes relationships to parent or affected instruments, with cycle termination, resource deduplication, and explicit trigger/instrument/version/review-reason provenance. Do not assume sibling instruments, incoming relations or other relation types automatically change: review these manually, and map changes absent from the registry manually in the private change register. Scope and transition require lawyer review; an empty report is not proof of no legal impact. The current pilot has five approved-for-review records and two distinct directly linked articles. Calculators and checklists are supported by the report, not claimed to have complete instrument mapping. Do not store private intake records, template IDs or client details in Git or build output. No automatic edit, publication, filing or deployment.
+
+For each verified change, record evidence, provision-level effect and transition, candidate resources, review owner, due date, decision (including a reason for no change), revision reference and closure verification in the private register. Existing individual drafting work remains deferred until owner uploads documents individually. Public specimens remain deferred. 
 
 LIB-003 completion gate: owner-approved architecture and documentation-only exact-output validation. LIB-004–006 begin with a small cleared pilot (e.g. Delhi commercial procedure official instruments), not all 16 files. LIB-007 can proceed privately in parallel; public specimens require separate approval. DEL-C01 remains the next editorial task; no changes to current IPR/DEL release gates, office particulars or portal scope.
 
