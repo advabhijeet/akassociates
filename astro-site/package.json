@@ -13,7 +13,8 @@
     "build:worker-preview": "npm run build && node scripts/prepare-worker-preview.mjs",
     "build:production": "node scripts/build-production.mjs && node scripts/prepare-production.mjs && node scripts/validate-seo-production.mjs",
     "test:seo": "node scripts/validate-seo-production.mjs --self-test",
-    "test:library": "node scripts/test-library-registry.mjs"
+    "test:library": "node scripts/test-library-registry.mjs",
+    "build:library-review": "node scripts/build-library-review.mjs"
   },
   "dependencies": {
     "astro": "7.4.11",
