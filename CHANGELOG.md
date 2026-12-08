@@ -1,3 +1,8 @@
+## 2026-12-08 IST — LIB-005B approved editorial review candidate
+- Promote validated five-record intake and admit its five link-only records to the actual registry as approved, unpublished, with existing source-specific limitations unchanged.
+- Add opt-in local editorial review build; ordinary preview remains published-only, worker preview rejects review output, and production contains no library routes. Use accurate amending-instrument terminology for rule amendments.
+- Test exact intake/registry equality, review-mode rendering, and fail-closed accepted-registry history lookup. Public release, source currency review, deployment and indexing remain pending.
+
 ## 2026-12-08 IST — LIB-005B structured pilot (pre-clearance candidate)
 - Prepare five public-safe, link-only instrument candidates in docs/library-pilot-records.json with scoped source findings, dates, sources, versions, relationships and dependencies. Preserve the proposed IDs and allocate lib-000009 to the 2025 Rule 4 amendment.
 - Record separate official Mediation Act source leads, the verified 2022 e-filing commencement notice, and remaining currency/edition limitations.
