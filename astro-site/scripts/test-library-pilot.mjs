@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {libraryRecordSchema,validateLibraryRegistry,publishedLibraryRecords} from '../src/data/library-registry.mjs';
+import {loadLibraryRelease} from '../src/data/library-release.mjs';
 
 const pilot=JSON.parse(readFileSync(new URL('../../docs/library-pilot-records.json',import.meta.url),'utf8'));
 const actual=JSON.parse(readFileSync(new URL('../src/data/library-records.json',import.meta.url),'utf8'));
@@ -14,8 +15,13 @@ assert.match(pilot.reviewedOn,/^\d{4}-\d{2}-\d{2}$/);
 const draftSchema=libraryRecordSchema.omit({clearance:true,editorial:true}).strict();
 const rows=pilot.records.map(r=>draftSchema.parse(r));
 assert.deepEqual(rows.map(r=>r.id),['lib-000004','lib-000005','lib-000007','lib-000008','lib-000009']);
-assert.deepEqual(validateLibraryRegistry(actual),validateLibraryRegistry(rows.map(r=>({...r,clearance:{decision:'link-only',approvedOn:'2026-12-08'},editorial:{state:'approved',publishedAt:null,modifiedAt:null}}))));
-assert.equal(publishedLibraryRecords(actual).length,0,'Preview approval is not public release');
+// The original five-record pilot is immutable evidence. Compare all substantive fields
+// with the approved baseline, while checking live editorial state against the exact release manifest.
+const original=validateLibraryRegistry(rows.map(r=>({...r,clearance:{decision:'link-only',approvedOn:'2026-12-08'},editorial:{state:'approved',publishedAt:null,modifiedAt:null}})));
+const accepted=validateLibraryRegistry(actual);
+assert.deepEqual(accepted.map(r=>({...r,editorial:{state:'approved',publishedAt:null,modifiedAt:null}})),original);
+const release=loadLibraryRelease();
+assert.deepEqual(publishedLibraryRecords(actual).map(r=>r.id).sort(),release.records.map(r=>r.id).sort());
 // Test-only in-memory projection exercises the existing registry constraints.
 // Neither real clearance nor publication is inferred, recorded or written.
 const projection=rows.map(r=>({...r,clearance:{decision:'link-only',approvedOn:pilot.reviewedOn},editorial:{state:'approved',publishedAt:null,modifiedAt:null}}));
@@ -30,4 +36,4 @@ for(const [from,target,type,effectiveOn] of [['lib-000005','lib-000004','amends'
 }
 assert.deepEqual(byId.get('lib-000008').relations[0].provisions,['Section 1','Section 3','Section 26','Sections 31–38','Sections 45–47','Sections 50–54','Sections 56–57']);
 assert.deepEqual(byId.get('lib-000007').versions[0].effectiveDates[0].provisions,byId.get('lib-000008').relations[0].provisions);
-console.log('LIB-005B: five pre-clearance candidates pass strict schema, evidence and relationship validation; all five approved for review, none published.');
+console.log('LIB-005B: five immutable pilot records preserved; actual published subset verified against the release gate.');
