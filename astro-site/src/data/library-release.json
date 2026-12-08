@@ -1,6 +1,12 @@
 {
   "schemaVersion": 1,
-  "enabled": false,
-  "approvedOn": null,
-  "records": []
+  "enabled": true,
+  "approvedOn": "2026-12-08",
+  "records": [
+    {
+      "id": "lib-000005",
+      "version": 1,
+      "sha256": "a247d0f4d1f920117d9a776171fb61ea61650bd27cfdf795cb3312c7ba843c01"
+    }
+  ]
 }
