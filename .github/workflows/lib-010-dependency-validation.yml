@@ -1,0 +1,64 @@
+name: LIB-010 dependency review validation
+on:
+  push:
+    branches: [ci/lib-010-dependency-validation-20261208]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'e489d7525c7f957fa7b8f99994a8d7c6c004b46d'
+          path: candidate
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 'a89e946225f497f4c96d96345d84cef0f76a303e'
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Validate documentation
+        working-directory: candidate
+        run: node tools/validate-documentation.js
+      - name: Build exact candidate and accepted baseline
+        run: |
+          set -euo pipefail
+          for source in baseline candidate; do
+            (cd "$source/astro-site" && npm ci && npm run build:production && npm run test:seo)
+          done
+      - name: Validate real registry and offline impact report
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          npm run test:library -- a89e946225f497f4c96d96345d84cef0f76a303e
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/library-impact.mjs --all --check-build > /tmp/lib010-all.json
+          node scripts/library-impact.mjs lib-000009 --check-build > /tmp/lib010-rule4.json
+          node --input-type=module -e 'import {readFileSync} from "node:fs";import assert from "node:assert/strict";const a=JSON.parse(readFileSync("/tmp/lib010-all.json"));const b=JSON.parse(readFileSync("/tmp/lib010-rule4.json"));assert.equal(a.resources.length,2);assert.equal(a.instruments.length,5);assert.equal(b.resources.length,1);assert.equal(b.buildRoutesChecked,true);assert.equal(a.status,"review-candidates-only");console.log("PASS: actual registry impact report and inherited dependency");'
+          if node scripts/library-impact.mjs lib-999999; then echo 'Unknown ID accepted'; exit 1; fi
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+      - name: Compare full production output and preserve release isolation
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          a=pathlib.Path('baseline/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def inventory(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          x,y=inventory(a),inventory(b)
+          assert set(x)==set(y)
+          assert [k for k in x if x[k]!=y[k]]==['release-manifest.json']
+          m=json.loads((a/'release-manifest.json').read_text())
+          n=json.loads((b/'release-manifest.json').read_text())
+          assert m['release']=='a89e946225f497f4c96d96345d84cef0f76a303e' and n['release']=='e489d7525c7f957fa7b8f99994a8d7c6c004b46d'
+          assert m['urls']==n['urls'] and len(m['urls'])==111
+          assert not (b/'library').exists() and not (b/'legal-library.html').exists()
+          print(f'PASS: {len(x)} production files, 111 canonical hashes identical; release ID only differs')
+          PY
