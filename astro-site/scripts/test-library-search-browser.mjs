@@ -16,6 +16,8 @@ try{
  const count=async(n)=>{await page.waitForFunction(n=>document.querySelector('[data-library-result-count]').textContent==='Showing '+n+' of 5 documents.',n);assert.equal((await visible()).length,n);};
  await count(5);
  assert.equal(await page.locator('[data-library-search-entry]').count(),5);
+ assert.deepEqual((await page.locator('#category-rules [data-library-record]').evaluateAll(nodes=>nodes.map(n=>n.dataset.libraryRecord))).sort(),['lib-000004','lib-000005','lib-000009']);
+ assert.deepEqual(await page.locator('#category-legislation [data-library-record]').evaluateAll(nodes=>nodes.map(n=>n.dataset.libraryRecord)),['lib-000007']);
  const query=page.getByLabel('Search documents');
  await query.fill('SO 4384 E');await count(2);
  assert.deepEqual((await visible()).sort(),['lib-000007','lib-000008']);
@@ -39,7 +41,31 @@ try{
  for(const width of [390,1280]){
   await page.setViewportSize({width,height:900});await page.locator('[data-library-search]').scrollIntoViewIfNeeded();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+width);
-  if(process.env.LIBRARY_SCREENSHOT_DIR)await page.screenshot({path:resolve(process.env.LIBRARY_SCREENSHOT_DIR,'library-'+width+'.png')});
+  const advanced=page.locator('[data-library-advanced]');
+  await page.waitForFunction(expected=>document.querySelector('[data-library-advanced]').open===expected,width===1280);
+  if(width===390){
+   await page.locator('[data-library-advanced-label]').focus();
+   await page.keyboard.press('Enter');
+   assert.equal(await advanced.evaluate(n=>n.open),true);
+   await page.getByLabel('Jurisdiction').selectOption('Delhi');await count(3);
+   await page.locator('[data-library-advanced-label]').click();
+   assert.equal(await advanced.evaluate(n=>n.open),false);
+   assert.match(await page.locator('[data-library-advanced-label]').textContent(),/1 active/);
+   await page.getByRole('button',{name:'Clear search and filters'}).click();await count(5);
+   assert.equal(await advanced.evaluate(n=>n.open),false);
+  }
+  if(process.env.LIBRARY_SCREENSHOT_DIR){
+   await page.locator('#directory-title').scrollIntoViewIfNeeded();
+   await page.screenshot({path:resolve(process.env.LIBRARY_SCREENSHOT_DIR,'library-'+width+'.png')});
+   await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:resolve(process.env.LIBRARY_SCREENSHOT_DIR,'landing-'+width+'.png'),fullPage:true});
+  }
+ }
+ for(const link of ['/library/delhi-e-filing-rule-3-4-amendment-2026.html','/library/mediation-act-commencement-so-4384-e-2023.html']){
+  await page.goto(origin+link);
+  for(const width of [390,1280]){
+   await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Detail horizontal overflow '+width+' '+link);
+   if(process.env.LIBRARY_SCREENSHOT_DIR)await page.screenshot({path:resolve(process.env.LIBRARY_SCREENSHOT_DIR,link.split('/').at(-1).replace('.html','-'+width+'.png')),fullPage:true});
+  }
  }
  assert.deepEqual(errors,[],'Browser script errors');
  const fallback=await browser.newPage({javaScriptEnabled:false});
