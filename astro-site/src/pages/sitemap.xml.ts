@@ -1,4 +1,5 @@
 import {getPublishedArticles} from '../data/publishing';
+import {loadLibraryRelease} from '../data/library-release.mjs';
 import inventory from '../../migration/legacy-inventory.json';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -12,6 +13,13 @@ export async function GET(){
  routes.set(origin+'/legal-tools.html',undefined);
  routes.set(origin+'/practice/intellectual-property.html',undefined);
  for(const a of articles)routes.set(a.canonical,a.nativeId?a.modified.slice(0,10):dates.get(a.canonical)||a.modified.slice(0,10));
+ if(process.env.AK_BUILD_TARGET==='production'){
+  const release=loadLibraryRelease();
+  if(release.enabled){
+   routes.set(origin+'/legal-library.html',release.records.map(r=>r.editorial.modifiedAt.slice(0,10)).sort().at(-1));
+   for(const r of release.records)routes.set(origin+'/library/'+r.slug+'.html',r.editorial.modifiedAt.slice(0,10));
+  }
+ }
  const xml=[...routes].map(([url,date])=>'<url><loc>'+url+'</loc>'+(date&&/^\d{4}-\d{2}-\d{2}$/.test(date)?'<lastmod>'+date+'</lastmod>':'')+'</url>').join('\n');
  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+xml+'</urlset>\n',{headers:{'Content-Type':'application/xml; charset=utf-8'}});
 }

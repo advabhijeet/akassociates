@@ -4,7 +4,8 @@ import DisclaimerNotice from '../components/DisclaimerNotice.astro';
 import {getCollection} from 'astro:content';
 import {librarySearchEntry} from '../data/library-search.mjs';
 
-const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
+const publicMode=process.env.AK_BUILD_TARGET==='production';
+const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&!publicMode;
 const allRecords=(await getCollection('legalLibrary')).map(e=>e.data);
 const records=allRecords.filter(r=>r.editorial.state==='published'||(reviewMode&&r.editorial.state==='approved'));
 const instrumentTypes=new Map(allRecords.map(r=>[r.id,r.type]));
@@ -44,7 +45,8 @@ const facets=[
  {key:'status',label:'Legal status',options:distinct(searchEntries.map(r=>r.status)).map(v=>({value:v,label:statusNames[v]??v}))}
 ];
 ---
-<BaseLayout title="Legal Library — Development preview | Chambers of AK" description="Preview of the Chambers of AK legal reference directory.">
+<BaseLayout title={publicMode?"Legal Library | Chambers of AK":"Legal Library — Development preview | Chambers of AK"} description={publicMode?"Browse dated legal references, legislation, official notifications and court rules by instrument, jurisdiction and subject.":"Preview of the Chambers of AK legal reference directory."}>
+<Fragment slot="head">{publicMode&&<link rel="canonical" href="https://chambersofak.in/legal-library.html"/>}</Fragment>
 <DisclaimerNotice/>
 <section class="library-mast" aria-labelledby="library-title"><div class="wrap">
  <nav class="library-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Legal Library</span></nav>
@@ -54,8 +56,8 @@ const facets=[
  <nav class="library-sections" aria-label="Library sections"><a href="#categories">Browse categories</a><a href="#recent">Recent additions</a><a href="#amendments">Amendments</a><a href="#directory">Document directory</a></nav>
  <div class="library-stats"><span data-library-count={records.length}>{records.length} {reviewMode?'review-visible':'published'} records</span><span>{sections.filter(s=>s.records.length>0).length} populated categories</span><span>Official-source links</span></div>
 </div></section>
-<div class="wrap library-body" data-library-preview data-library-mode={reviewMode?'review':'published-only'}>
- <aside class="library-notice" aria-label="Development status"><strong>Development preview.</strong> The directory is not publicly released. {reviewMode?'Editorial review build: approved metadata is shown for inspection only. These records have not been publicly released.':'Only records marked published appear here.'} An entry or verification date does not certify that every provision is currently operative. Verify the official instrument and subsequent changes before relying on it.</aside>
+<div class="wrap library-body" data-library-preview data-library-mode={publicMode?'public':reviewMode?'review':'published-only'}>
+ <aside class="library-notice" aria-label={publicMode?"Reference limitations":"Development status"}>{publicMode?<strong>Selected legal references.</strong>:<><strong>Development preview.</strong> The directory is not publicly released. {reviewMode?'Editorial review build: approved metadata is shown for inspection only. These records have not been publicly released.':'Only records marked published appear here.'}</>} An entry or verification date does not certify that every provision is currently operative. Verify the official instrument and subsequent changes before relying on it.</aside>
  <section id="categories" aria-labelledby="categories-title">
   <p class="eyebrow">01 / Browse</p><h2 id="categories-title">Document categories</h2>
   <div class="library-category-grid">{sections.map((g,i)=><a class="library-category" href={'#category-'+g.id}><span class="library-index">{String(i+1).padStart(2,'0')} /</span><h3>{g.title}</h3><p>{g.description}</p><span class="library-category-footer"><span>{g.records.length} records</span><span aria-hidden="true">↗</span></span></a>)}</div>
