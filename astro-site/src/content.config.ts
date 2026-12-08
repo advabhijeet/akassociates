@@ -2,6 +2,8 @@ import {defineCollection} from 'astro:content';
 import {glob} from 'astro/loaders';
 import {z} from 'astro/zod';
 import {loadArticlePages} from './data/article-source';
+import {libraryRecordSchema,validateLibraryRegistry} from './data/library-registry.mjs';
+import libraryRecords from './data/library-records.json';
 const meta=z.object({key:z.string(),property:z.boolean(),content:z.string()});
 const toc=z.object({id:z.string(),label:z.string(),level:z.number()});
 const legacyArticles=defineCollection({
@@ -14,4 +16,8 @@ const articles=defineCollection({
  loader:glob({pattern:'**/*.md',base:'./src/content/articles'}),
  schema:z.object({slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),title:z.string().min(1),seoTitle:z.string().min(1),description:z.string().min(1),excerpt:z.string().min(1),category:z.string().min(1),tags:z.array(z.string().min(1)).min(1),author:z.string().min(1),published:date,modified:date,thumbnail:imagePath,cardThumbnail:imagePath,imageAlt:z.string().min(1),draft:z.boolean().default(true)}).refine(d=>Date.parse(d.modified)>=Date.parse(d.published),'Modified date cannot precede publication')
 });
-export const collections={legacyArticles,articles};
+const legalLibrary=defineCollection({
+ loader:async()=>validateLibraryRegistry(libraryRecords),
+ schema:libraryRecordSchema
+});
+export const collections={legacyArticles,articles,legalLibrary};
