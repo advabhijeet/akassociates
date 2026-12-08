@@ -165,3 +165,29 @@ remains unchanged for compatibility; never use it alone for writes.
 - P03D refinement register and all security limitations remain open.
   No real client data, production activation, paid provider upgrade,
   Google Drive enablement or merge merely by approving this plan.
+
+
+## P04.1B — additive billing profile storage
+
+P04.1A exact 50f049e passed all three CI workflows, 91/91 tests, zero
+reported vulnerabilities, existing local D1 smoke and public boundary
+(run 47975148207). Migration 0014 adds billing_profiles (current version
+pointer) and billing_profile_versions (one root and linear prior-version
+links per client), plus an index enabling a composite FK to the matching
+audit event ID, action, resource type and client ID. Historical snapshots
+contain bounded billing name, optional address and mandatory revision
+reason; no tax identifiers or inferred tax settings yet. Client profile
+data is not auto-populated from existing clients; current pointers and
+version links cannot cross accounts. Client archive preserves profiles.
+Schema preserves prior data and does not by itself enforce immutable
+history against arbitrary privileged SQL, current-pointer advancement,
+or completeness of a successful application mutation. Future mutation
+engine must atomically recheck live identity, active client eligibility
+for creation, expected current revision, matched actor, affected rows
+and audit/version/pointer completeness; do not rely on FK alone.
+Additive upgrade, matching audit, field constraints, cross-client
+reference rejection, root/fork rejection, historical retention and
+failed-batch rollback are exercised in synthetic SQLite and actual
+local D1 tests. No billing endpoints, tax functionality, number
+allocation or external documents. Migration is committed only; do not
+apply remotely until reviewed staging gate. Exact-head CI pending.

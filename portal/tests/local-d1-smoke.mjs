@@ -429,6 +429,39 @@ try{
   assert.equal((await approveWorkflow(draftRevision((await workflowRow()).revision,(await currentMatter()).revision,(await draftRecord()).version_id))).status,303);
   assert.equal((await readApprovedWorkflow()).summary,"Fresh corrected summary");assert.equal(await count(),39);
   console.log("P03D publication invalidation D1 acceptance passed: closed/archived scope, atomic withdrawal, historical retention and fresh approval.");
+  // P04.1B additive schema on the same populated local D1 fixture.
+  const billingLegacySnapshot=async()=>Object.fromEntries(await Promise.all(
+    ["users","clients","matters","matter_clients","hearings","audit_events"].map(async t=>
+      [t,(await db.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()).results])));
+  const billingBefore=await billingLegacySnapshot();
+  await migration("0014_billing_profiles.sql");
+  assert.deepEqual(await billingLegacySnapshot(),billingBefore);
+  assert.equal((await first("SELECT COUNT(*) n FROM billing_profiles")).n,0);
+  assert.equal((await first("SELECT COUNT(*) n FROM billing_profile_versions")).n,0);
+  const billingAudit=(event,client,action)=>db.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,?,'billing-profile',?)").bind(event,p.userId,action,client);
+  const billingVersion=(event,client,previous,action,name,reason)=>db.prepare("INSERT INTO billing_profile_versions(audit_id,client_id,previous_version_id,audit_action,billing_name,reason) VALUES(?,?,?,?,?,?)").bind(event,client,previous,action,name,reason);
+  const profileCreate="billing.profile.create",profileRevise="billing.profile.revise";
+  await db.batch([billingAudit("synthetic-bill-v1","existing",profileCreate),
+    billingVersion("synthetic-bill-v1","existing",null,profileCreate,"Synthetic billing",null),
+    db.prepare("INSERT INTO billing_profiles VALUES(?,?)").bind("existing","synthetic-bill-v1")]);
+  const billingCounts=async()=>[(await first("SELECT COUNT(*) n FROM billing_profiles")).n,
+    (await first("SELECT COUNT(*) n FROM billing_profile_versions")).n,await count()];
+  assert.deepEqual(await billingCounts(),[1,1,40]);
+  await assert.rejects(db.batch([billingAudit("synthetic-bill-bad","existing",profileRevise),
+    billingVersion("synthetic-bill-bad","existing","synthetic-bill-v1",profileRevise,"Synthetic failed","Test rollback"),
+    db.prepare("UPDATE billing_profiles SET version_id=? WHERE client_id=?").bind("missing","existing")]));
+  assert.deepEqual(await billingCounts(),[1,1,40]);
+  assert.equal((await first("SELECT version_id FROM billing_profiles WHERE client_id='existing'")).version_id,"synthetic-bill-v1");
+  await assert.rejects(db.batch([billingAudit("synthetic-bill-wrong",id,profileRevise),
+    billingVersion("synthetic-bill-wrong","existing","synthetic-bill-v1",profileRevise,"Wrong audit client","Test mismatch")]));
+  assert.deepEqual(await billingCounts(),[1,1,40]);
+  await db.batch([billingAudit("synthetic-bill-v2","existing",profileRevise),
+    billingVersion("synthetic-bill-v2","existing","synthetic-bill-v1",profileRevise,"Synthetic revised","Correct billing name"),
+    db.prepare("UPDATE billing_profiles SET version_id=? WHERE client_id=? AND version_id=?").bind("synthetic-bill-v2","existing","synthetic-bill-v1")]);
+  assert.deepEqual(await billingCounts(),[1,2,41]);
+  assert.equal((await first("SELECT billing_name FROM billing_profile_versions WHERE audit_id='synthetic-bill-v1'")).billing_name,"Synthetic billing");
+  assert.equal((await first("SELECT version_id FROM billing_profiles WHERE client_id='existing'")).version_id,"synthetic-bill-v2");
+  console.log("P04.1B local D1 acceptance passed: additive billing profile schema, matched audit references, revision preservation and transaction rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
