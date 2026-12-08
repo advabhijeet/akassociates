@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DisclaimerNotice from '../components/DisclaimerNotice.astro';
 import {getCollection} from 'astro:content';
+import {librarySearchEntry} from '../data/library-search.mjs';
 
 const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
 const records=(await getCollection('legalLibrary',({data})=>data.editorial.state==='published'||(reviewMode&&data.editorial.state==='approved'))).map(e=>e.data);
@@ -21,6 +22,18 @@ const addedDate=(r:typeof records[number])=>r.editorial.publishedAt?.slice(0,10)
 const newest=[...records].sort((a,b)=>addedDate(b).localeCompare(addedDate(a))||a.id.localeCompare(b.id)).slice(0,4);
 const amendments=records.filter(r=>r.type==='amendment').sort((a,b)=>(b.publishedInGazetteOn??b.issuedOn??'').localeCompare(a.publishedInGazetteOn??a.issuedOn??'')||a.id.localeCompare(b.id)).slice(0,4);
 const sections=groups.map(g=>({...g,records:records.filter(r=>g.types.includes(r.type)).sort((a,b)=>a.title.localeCompare(b.title,'en-IN')||a.id.localeCompare(b.id))}));
+const searchEntries=records.map(librarySearchEntry);
+const searchById=new Map(searchEntries.map(r=>[r.id,r]));
+const distinct=(values:string[])=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en-IN'));
+const subjectLabel=(s:string)=>s==='msme'?'MSME':s==='intellectual-property'?'Intellectual property':s.replaceAll('-',' ').replace(/^./,x=>x.toUpperCase());
+const facets=[
+ {key:'type',label:'Instrument type',options:distinct(searchEntries.map(r=>r.type)).map(v=>({value:v,label:typeNames[v]??v}))},
+ {key:'region',label:'Jurisdiction',options:distinct(searchEntries.map(r=>r.region)).map(v=>({value:v,label:v}))},
+ {key:'subject',label:'Legal subject',options:distinct(searchEntries.flatMap(r=>r.subjects)).map(v=>({value:v,label:subjectLabel(v)}))},
+ {key:'authority',label:'Issuing authority',options:distinct(searchEntries.map(r=>r.authority)).map(v=>({value:v,label:v}))},
+ {key:'year',label:'Gazette / issue year',options:distinct(searchEntries.map(r=>r.year)).reverse().map(v=>({value:v,label:v}))},
+ {key:'status',label:'Legal status',options:distinct(searchEntries.map(r=>r.status)).map(v=>({value:v,label:statusNames[v]??v}))}
+];
 ---
 <BaseLayout title="Legal Library — Development preview | Chambers of AK" description="Preview of the Chambers of AK legal reference directory.">
 <DisclaimerNotice/>
@@ -47,9 +60,18 @@ const sections=groups.map(g=>({...g,records:records.filter(r=>g.types.includes(r
   </section>
  </div>
  <section id="directory" aria-labelledby="directory-title"><p class="eyebrow">04 / Reference records</p><h2 id="directory-title">Document directory</h2>
-  <p class="muted measure">Original summaries, dated status and links to official sources. Open an instrument for its source history and related instruments. Full search/filtering is planned for a later stage.</p>
-  {sections.map(g=><section class="library-group" id={'category-'+g.id} aria-labelledby={'title-'+g.id}><div class="library-group-heading"><h3 id={'title-'+g.id}>{g.title}</h3><span>{g.records.length} records</span></div>
-  {g.records.length?<div class="library-record-grid">{g.records.map(r=><article class="library-record" id={'record-'+r.slug} data-library-record={r.id} data-editorial-state={r.editorial.state}>
+  <p class="muted measure">Original summaries, dated status and links to official sources. Open an instrument for its source history and related instruments.</p>
+  <form data-library-search hidden role="search" aria-label="Search the Legal Library" class="library-search">
+   <div class="library-search-top"><label for="library-query"><strong>Search documents</strong></label><input id="library-query" name="query" type="search" maxlength="240" autocomplete="off" placeholder="Title, notification number, provision or keyword" aria-describedby="library-search-help"/><p id="library-search-help">Search across visible reference metadata and combine filters. Year uses Gazette publication, or issue date when Gazette date is unavailable.</p></div>
+   <div class="library-facets">{facets.map(f=><div class="library-filter"><label for={'library-filter-'+f.key}>{f.label}</label><select id={'library-filter-'+f.key} name={f.key}><option value="">All</option>{f.options.map(o=><option value={o.value}>{o.label}</option>)}</select></div>)}
+   <div class="library-filter"><label for="library-sort">Sort by</label><select id="library-sort" name="sort"><option value="grouped">Categories / title (default)</option><option value="title">Title (A–Z)</option><option value="gazette">Gazette date (newest first)</option><option value="issue">Issue date (newest first)</option><option value="verified">Last checked (newest first)</option><option value="added">Added to library (newest first)</option></select></div>
+   <div class="library-filter library-reset"><button type="reset">Clear search and filters</button></div></div>
+   <p class="library-result-count" data-library-result-count role="status" aria-live="polite" aria-atomic="true">Showing {records.length} of {records.length} documents.</p>
+  </form>
+  <noscript><p class="library-note muted">Search and filters require JavaScript. All visible records remain available by category below.</p></noscript>
+  <div class="library-filtered" data-library-filtered hidden><h3>Search results</h3><p class="library-empty" data-library-no-results hidden>No matching documents. Clear or adjust the search and filters.</p><div class="library-record-grid" data-library-results></div></div>
+  {sections.map(g=><section class="library-group" data-library-group id={'category-'+g.id} aria-labelledby={'title-'+g.id}><div class="library-group-heading"><h3 id={'title-'+g.id}>{g.title}</h3><span>{g.records.length} records</span></div>
+  {g.records.length?<div class="library-record-grid">{g.records.map(r=><article class="library-record" id={'record-'+r.slug} data-library-record={r.id} data-editorial-state={r.editorial.state} data-library-search-entry={JSON.stringify(searchById.get(r.id))}>
     <p class="eyebrow">{typeNames[r.type]} · {r.jurisdiction.region}{r.jurisdiction.forum?' · '+r.jurisdiction.forum:''}</p>
     <h4><a href={'/library/'+r.slug+'.html'}>{r.title}</a></h4>{r.editorial.state==='approved'&&<p class="library-note"><strong>Approved for review — unpublished</strong></p>}<p class="library-note muted">{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
     <p>{r.overview}</p>
@@ -63,7 +85,59 @@ const sections=groups.map(g=>({...g,records:records.filter(r=>g.types.includes(r
  <section class="library-related" aria-labelledby="related-title"><p class="eyebrow">05 / Related resources</p><h2 id="related-title">Continue your research</h2><div class="library-related-links"><a href="/legal-updates.html">Legal insights <span aria-hidden="true">↗</span></a><a href="/legal-tools.html">Legal tools &amp; resources <span aria-hidden="true">↗</span></a><a href="/document-checklists.html">Document checklists <span aria-hidden="true">↗</span></a><a href="/courts.html">Courts &amp; forums <span aria-hidden="true">↗</span></a></div></section>
 </div>
 </BaseLayout>
+<script>
+ import {filterLibrary,normalizeLibraryText} from '../data/library-search.mjs';
+ const root=document.querySelector('[data-library-preview]');
+ if(root){
+  const form=root.querySelector<HTMLFormElement>('[data-library-search]')!;
+  const count=root.querySelector<HTMLElement>('[data-library-result-count]')!;
+  const filtered=root.querySelector<HTMLElement>('[data-library-filtered]')!;
+  const results=root.querySelector<HTMLElement>('[data-library-results]')!;
+  const empty=root.querySelector<HTMLElement>('[data-library-no-results]')!;
+  const groups=Array.from(root.querySelectorAll<HTMLElement>('[data-library-group]'));
+  const cards=Array.from(root.querySelectorAll<HTMLElement>('[data-library-record]')).map(node=>({node,parent:node.parentElement!,entry:JSON.parse(node.dataset.librarySearchEntry!)}));
+  const entries=cards.map(c=>c.entry);
+  const byId=new Map(cards.map(c=>[c.entry.id,c.node]));
+  function render(){
+   const data=new FormData(form);
+   const criteria=Object.fromEntries(Array.from(data.entries(),([k,v])=>[k,String(v)]));
+   const active=Boolean(normalizeLibraryText(criteria.query))||['type','region','subject','authority','year','status'].some(k=>Boolean(criteria[k]))||criteria.sort!=='grouped';
+   const matched=filterLibrary(entries,criteria);
+   if(active){
+    groups.forEach(g=>g.hidden=true);
+    for(const c of cards)c.node.hidden=true;
+    for(const item of matched){const card=byId.get(item.id)!;results.append(card);card.hidden=false;}
+    filtered.hidden=false;empty.hidden=matched.length!==0;
+   }else{
+    filtered.hidden=true;empty.hidden=true;
+    for(const c of cards){c.parent.append(c.node);c.node.hidden=false;}
+    groups.forEach(g=>g.hidden=false);
+   }
+   count.textContent='Showing '+matched.length+' of '+entries.length+' documents.';
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();render();});
+  form.addEventListener('input',render);
+  form.addEventListener('reset',()=>queueMicrotask(render));
+  for(const link of root.querySelectorAll('a[href^="#category-"]'))link.addEventListener('click',()=>{form.reset();render();});
+  form.hidden=false;
+  render();
+ }
+</script>
 <style is:inline>
+.library-body [hidden]{display:none!important}
+.library-search{border:1px solid var(--line);background:var(--surface);padding:clamp(1rem,2.5vw,1.6rem);margin:1.5rem 0 2rem;min-width:0}
+.library-search-top{display:grid;gap:.45rem}.library-search-top p{margin:0;font-size:.82rem;color:var(--muted)}
+.library-facets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin-top:1rem}
+.library-filter{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.library-filter label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.library-search input,.library-search select,.library-search button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);min-height:44px;width:100%;min-width:0;padding:.55rem .7rem;border-radius:0;box-sizing:border-box}
+.library-search button{cursor:pointer;color:var(--gold);font-weight:600;border-color:var(--gold-line)}
+.library-search :is(input,select,button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.library-reset{justify-content:flex-end}.library-result-count{font-size:.86rem;color:var(--muted);margin:1rem 0 0;padding-top:.85rem;border-top:1px solid var(--line)}
+.library-filtered{margin-top:1.5rem}.library-filtered h3{margin-bottom:1rem}
+@media(max-width:900px){.library-facets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.library-facets{grid-template-columns:1fr}}
+
 .library-mast{background:#090909;color:#f4f0e7;border-bottom:1px solid #987744;padding-block:clamp(2rem,5vw,4rem)}
 .library-breadcrumb{display:flex;flex-wrap:wrap;gap:.6rem;color:#c5b9a4;font-size:.8rem;margin-bottom:1.6rem}.library-breadcrumb a,.library-mast .eyebrow{color:#dfbd7e}
 .library-mast h1{font-size:clamp(3rem,7vw,6rem)}.library-mast h1 em{font-style:normal;color:#dfbd7e}.library-lead{max-width:68ch;color:#ddd5c7;font-size:1.08rem}
