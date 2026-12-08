@@ -1,6 +1,7 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
+import {quotationToken,mutateQuotation} from "../src/quotation-mutations.mjs";
 import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
 import {billingProfileToken,mutateBillingProfile} from "../src/billing-profile-mutations.mjs";
 import {readFileSync} from "node:fs";
@@ -599,6 +600,64 @@ try{
   assert.equal((await first("SELECT scope FROM fee_quotation_versions WHERE audit_id='quote-v2'")).scope,"Synthetic proposal");
   assert.deepEqual(await quoteCounts(),[1,5,1,5,5]);assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),54);
   console.log("P04.2E.1 local D1 quotation schema passed: populated upgrade, independent approval pointer, historical snapshots and batch rollback.");
+  // P04.2E.2 actual local D1 engine: use the synthetic profile fixture.
+  await run("UPDATE clients SET status='active' WHERE id=?",engineClient);
+  const liveQuoteProfile=await enginePointer();
+  const qform=async(action,target,revision="",overrides={})=>{
+    const profile=["reopen","withdraw"].includes(action)?"":liveQuoteProfile;
+    const editing=["create","revise"].includes(action);
+    const f=new URLSearchParams({csrf:await quotationToken(raw,action,target,revision,profile,""),target_id:target,revision,profile_revision:profile,matter_id:"",...(editing?{proposed_on:"2024-01-01",valid_until:"",scope:"Synthetic engine quotation",payment_terms:"Synthetic payment terms",...(action==="revise"?{reason:"Replacement terms"}:{})}:action==="approve"?{}:{reason:"Synthetic decision"}),...overrides});
+    if(editing){
+      for(const [basis,label,amount] of [["fixed","Drafting","100"],["stage","Filing","50"]]){f.append("component_basis",basis);f.append("component_label",label);f.append("component_amount",amount);}
+      for(const [due,amount] of [["2024-01-01","75"],["2024-02-01","75"]]){f.append("instalment_due",due);f.append("instalment_amount",amount);}
+    }
+    return f;
+  };
+  const qpost=(action,fields,principal=p,identity=access)=>mutateQuotation(db,principal,identity,raw,new Request(origin+"/office/billing/quotations/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:fields}),origin,action);
+  const qcreate=await qform("create",engineClient),qbase=await quoteCounts(),qbefore=await quoteLegacy();
+  for(const table of ["audit_events","fee_quotations","fee_quotation_versions","fee_quotation_components","fee_quotation_instalments","fee_quotation_current"]){
+    const when=table==="fee_quotation_components"?" WHEN NEW.ordinal=2":"";
+    await run("CREATE TRIGGER synthetic_quote_fail BEFORE INSERT ON "+table+when+" BEGIN SELECT RAISE(IGNORE); END");
+    if(table==="audit_events")assert.equal((await qpost("create",qcreate)).status,409);
+    else await assert.rejects(qpost("create",qcreate));
+    assert.deepEqual(await quoteCounts(),qbase);assert.deepEqual(await quoteLegacy(),qbefore);
+    await run("DROP TRIGGER synthetic_quote_fail");
+  }
+  // Same synthetic account with a deliberately changed live role/session,
+  // then restored; this is an isolated local test, never a remote change.
+  await run("UPDATE users SET role='accounts' WHERE id=?",p.userId);
+  await run("UPDATE portal_sessions SET role='accounts' WHERE user_id=?",p.userId);
+  const qp={...p,role:"accounts"};
+  const qc=await qpost("create",qcreate,qp);assert.equal(qc.status,303);
+  const qid=qc.id,qptr=()=>first("SELECT * FROM fee_quotation_current WHERE quotation_id=?",qid),qfirst=(await qptr()).version_id;
+  assert.equal((await qpost("create",qcreate,qp)).status,409);
+  const qa=await qform("approve",qid,qfirst);
+  assert.equal((await qpost("approve",qa,qp)).status,403);
+  assert.equal((await qpost("approve",qa)).status,409);
+  await run("UPDATE users SET role='owner' WHERE id=?",p.userId);
+  await run("UPDATE portal_sessions SET role='owner' WHERE user_id=?",p.userId);
+  await run("CREATE TRIGGER synthetic_quote_fail BEFORE UPDATE ON fee_quotation_current BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(qpost("approve",qa));assert.equal((await qptr()).version_id,qfirst);assert.equal(await count(),55);
+  await run("DROP TRIGGER synthetic_quote_fail");
+  assert.equal((await qpost("approve",qa)).status,303);
+  const qapproved=(await qptr()).approved_version_id;
+  assert.equal((await qpost("reopen",await qform("reopen",qid,qapproved))).status,303);
+  const qreplacement=(await qptr()).version_id;assert.equal((await qptr()).approved_version_id,qapproved);
+  const qrevA=await qform("revise",qid,qreplacement,{scope:"Replacement A"}),qrevB=await qform("revise",qid,qreplacement,{scope:"Replacement B"});
+  assert.deepEqual((await Promise.all([qpost("revise",qrevA),qpost("revise",qrevB)])).map(x=>x.status).sort(),[303,409]);
+  const qnewDraft=(await qptr()).version_id;
+  assert.equal((await qptr()).approved_version_id,qapproved);
+  assert.equal((await qpost("approve",await qform("approve",qid,qnewDraft))).status,303);
+  const qnewApproval=(await qptr()).approved_version_id;
+  assert.notEqual(qnewApproval,qapproved);
+  assert.equal((await first("SELECT scope FROM fee_quotation_versions WHERE audit_id=?",qapproved)).scope,"Synthetic engine quotation");
+  await run("UPDATE clients SET status='archived' WHERE id=?",engineClient);
+  const qw=await qform("withdraw",qid,qnewApproval);
+  assert.equal((await qpost("withdraw",qw)).status,303);
+  assert.equal((await qpost("withdraw",qw)).status,409);
+  assert.equal((await qptr()).status,"withdrawn");assert.equal((await qptr()).approved_version_id,null);
+  assert.deepEqual(await quoteCounts(),[2,11,2,17,17]);assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),60);
+  console.log("P04.2E.2 local D1 quotation engine passed: Accounts draft, Owner approval, replacement history, concurrency and rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
