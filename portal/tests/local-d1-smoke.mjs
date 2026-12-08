@@ -491,6 +491,37 @@ try{
   assert.equal((await profilePost("create",engineCreate)).status,409);
   assert.deepEqual(await billingCounts(),[2,4,43]);
   console.log("P04.1C local D1 billing profile engine passed: Owner-only, replay, concurrent revision and suppressed-write rollback.");
+  // P04.2B: upgrade the populated billing fixture; no runtime fee routes.
+  const feeLegacy=async()=>Object.fromEntries(await Promise.all(
+    ["users","clients","matters","matter_clients","hearings","audit_events","billing_profiles","billing_profile_versions"].map(async t=>
+      [t,(await db.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()).results])));
+  const feeBefore=await feeLegacy();
+  await migration("0015_fee_arrangements.sql");
+  assert.deepEqual(await feeLegacy(),feeBefore);
+  const feeTables=["fee_arrangements","fee_arrangement_versions","fee_arrangement_current","fee_arrangement_components","fee_arrangement_instalments"];
+  const feeCounts=async()=>Promise.all(feeTables.map(async t=>(await first("SELECT COUNT(*) n FROM "+t)).n));
+  assert.deepEqual(await feeCounts(),[0,0,0,0,0]);
+  const feeAudit=(event,action)=>db.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,?,'fee-arrangement','synthetic-fee')").bind(event,p.userId,action);
+  const feeVersion=(event,previous,action,status,reason,end=null)=>db.prepare("INSERT INTO fee_arrangement_versions(audit_id,arrangement_id,client_id,billing_profile_version_id,previous_version_id,audit_action,status,agreed_on,effective_start_on,effective_end_on,scope,agreement_basis,reason,schedule_principal_paise) VALUES(?,'synthetic-fee','existing','synthetic-bill-v2',?,?,?,'2026-12-08','2026-12-08',?,'Synthetic scope','Synthetic agreement',?,300)").bind(event,previous,action,status,end,reason);
+  const feeComponent=(event,amount)=>db.prepare("INSERT INTO fee_arrangement_components VALUES(?,1,'fixed','Synthetic fixed fee',?)").bind(event,amount);
+  const feeInst=(event,amount)=>db.prepare("INSERT INTO fee_arrangement_instalments VALUES(?,1,'2026-12-09',?)").bind(event,amount);
+  const feeCreateBatch=amount=>[db.prepare("INSERT INTO fee_arrangements VALUES('synthetic-fee','existing',NULL)"),feeAudit("fee-v1","billing.fee.create"),feeVersion("fee-v1",null,"billing.fee.create","active",null),feeComponent("fee-v1",300),feeInst("fee-v1",amount),db.prepare("INSERT INTO fee_arrangement_current VALUES('synthetic-fee','fee-v1')")];
+  await assert.rejects(db.batch(feeCreateBatch(0)));
+  assert.deepEqual(await feeCounts(),[0,0,0,0,0]);assert.deepEqual(await feeLegacy(),feeBefore);
+  await db.batch(feeCreateBatch(300));
+  assert.deepEqual(await feeCounts(),[1,1,1,1,1]);assert.equal(await count(),44);
+  const feeReviseBatch=amount=>[feeAudit("fee-v2","billing.fee.revise"),feeVersion("fee-v2","fee-v1","billing.fee.revise","active","Synthetic correction"),feeComponent("fee-v2",amount),feeInst("fee-v2",300),db.prepare("UPDATE fee_arrangement_current SET version_id='fee-v2' WHERE arrangement_id='synthetic-fee'")];
+  await assert.rejects(db.batch(feeReviseBatch(0)));
+  assert.deepEqual(await feeCounts(),[1,1,1,1,1]);assert.equal(await count(),44);
+  await db.batch(feeReviseBatch(300));
+  assert.deepEqual(await feeCounts(),[1,2,1,2,2]);assert.equal(await count(),45);
+  await db.batch([feeAudit("fee-v3","billing.fee.end"),feeVersion("fee-v3","fee-v2","billing.fee.end","ended","Synthetic end","2026-12-31"),feeComponent("fee-v3",300),feeInst("fee-v3",300),db.prepare("UPDATE fee_arrangement_current SET version_id='fee-v3' WHERE arrangement_id='synthetic-fee'")]);
+  await assert.rejects(db.batch([feeAudit("fee-v4","billing.fee.revise"),feeVersion("fee-v4","fee-v3","billing.fee.revise","active","Forbidden restart")]));
+  assert.deepEqual(await feeCounts(),[1,3,1,3,3]);assert.equal(await count(),46);
+  assert.equal((await first("SELECT version_id FROM fee_arrangement_current WHERE arrangement_id='synthetic-fee'")).version_id,"fee-v3");
+  assert.equal((await first("SELECT previous_version_id FROM fee_arrangement_versions WHERE audit_id='fee-v3'")).previous_version_id,"fee-v2");
+  assert.deepEqual(await billingCounts(),[2,4,46]);
+  console.log("P04.2B local D1 acceptance passed: populated upgrade, version linkage, terminal state, child-write rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
