@@ -10,6 +10,9 @@ const sitemap=await readFile(resolve(src,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);
 await rm(out,{recursive:true,force:true});await cp(src,out,{recursive:true});await rm(resolve(out,'_redirects'),{force:true});
 await rm(resolve(out,'design-system.html'),{force:true});
+// LIB-004B is preview-only until record clearance and route release approval.
+assert.ok(!urls.some(u=>{const p=new URL(u).pathname;return p==='/legal-library.html'||p.startsWith('/library/')}),'Unapproved library sitemap route');
+await rm(resolve(out,'legal-library.html'),{force:true});
 // Preserve the published judgment URL from the legacy article source.
 const judgment='assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf';
 const judgmentBytes=await readFile(resolve('..',judgment));assert.equal(judgmentBytes.subarray(0,5).toString(),'%PDF-');
