@@ -14,7 +14,8 @@ assert.match(pilot.reviewedOn,/^\d{4}-\d{2}-\d{2}$/);
 const draftSchema=libraryRecordSchema.omit({clearance:true,editorial:true}).strict();
 const rows=pilot.records.map(r=>draftSchema.parse(r));
 assert.deepEqual(rows.map(r=>r.id),['lib-000004','lib-000005','lib-000007','lib-000008','lib-000009']);
-assert.ok(rows.every(r=>!actual.some(a=>a.id===r.id)),'Uncleared pilot record must not appear in the actual registry');
+assert.deepEqual(validateLibraryRegistry(actual),validateLibraryRegistry(rows.map(r=>({...r,clearance:{decision:'link-only',approvedOn:'2026-12-08'},editorial:{state:'approved',publishedAt:null,modifiedAt:null}}))));
+assert.equal(publishedLibraryRecords(actual).length,0,'Preview approval is not public release');
 // Test-only in-memory projection exercises the existing registry constraints.
 // Neither real clearance nor publication is inferred, recorded or written.
 const projection=rows.map(r=>({...r,clearance:{decision:'link-only',approvedOn:pilot.reviewedOn},editorial:{state:'approved',publishedAt:null,modifiedAt:null}}));
@@ -29,4 +30,4 @@ for(const [from,target,type,effectiveOn] of [['lib-000005','lib-000004','amends'
 }
 assert.deepEqual(byId.get('lib-000008').relations[0].provisions,['Section 1','Section 3','Section 26','Sections 31–38','Sections 45–47','Sections 50–54','Sections 56–57']);
 assert.deepEqual(byId.get('lib-000007').versions[0].effectiveDates[0].provisions,byId.get('lib-000008').relations[0].provisions);
-console.log('LIB-005B: five pre-clearance candidates pass strict schema, evidence and relationship validation; none present in the actual registry.');
+console.log('LIB-005B: five pre-clearance candidates pass strict schema, evidence and relationship validation; all five approved for review, none published.');
