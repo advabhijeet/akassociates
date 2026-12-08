@@ -4,14 +4,15 @@ import DisclaimerNotice from '../components/DisclaimerNotice.astro';
 import {getCollection} from 'astro:content';
 
 export async function getStaticPaths(){
- const records=(await getCollection('legalLibrary',({data})=>data.editorial.state==='published')).map(e=>e.data);
+ const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
+ const records=(await getCollection('legalLibrary',({data})=>data.editorial.state==='published'||(reviewMode&&data.editorial.state==='approved'))).map(e=>e.data);
  return records.map(record=>({params:{slug:record.slug},props:{record,records}}));
 }
 const {record:r,records}=Astro.props;
 const latest=r.versions[r.versions.length-1];
 const byId=new Map(records.map(x=>[x.id,x]));
 const date=(d:string|null)=>d?new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'Not established';
-const types:Record<string,string>={act:'Act',amendment:'Amendment Act',rule:'Rule',regulation:'Regulation',notification:'Notification',circular:'Circular','practice-direction':'Practice direction',judgment:'Judgment',order:'Order',form:'Official form','fee-schedule':'Fee schedule',report:'Report',specimen:'Specimen'};
+const types:Record<string,string>={act:'Act',amendment:'Amending instrument',rule:'Rule',regulation:'Regulation',notification:'Notification',circular:'Circular','practice-direction':'Practice direction',judgment:'Judgment',order:'Order',form:'Official form','fee-schedule':'Fee schedule',report:'Report',specimen:'Specimen'};
 const statuses:Record<string,string>={'verification-pending':'Verification pending','verified-operative':'Verified operative','partially-amended':'Partially amended','awaiting-commencement':'Awaiting commencement',superseded:'Superseded',repealed:'Repealed',historical:'Historical','not-applicable':'Reference only'};
 const verbs:Record<string,string>={amends:'Amends',commences:'Commences',repeals:'Repeals',supersedes:'Supersedes',consolidates:'Consolidates',implements:'Implements',interprets:'Interprets','related-form':'Related form'};
 const inverse:Record<string,string>={amends:'Amended by',commences:'Commenced by',repeals:'Repealed by',supersedes:'Superseded by',consolidates:'Consolidated by',implements:'Implemented by',interprets:'Interpreted by','related-form':'Related form'};
@@ -29,8 +30,8 @@ const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdict
   <h1>{r.title}</h1><p>{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
   <div class="instrument-status">{statuses[latest.status.state]} · as of {date(latest.status.asOf)} · Version {latest.number}</div>
  </div></header>
- <div class="wrap instrument-body" data-library-detail={r.id}>
-  <aside class="instrument-notice"><strong>Development preview.</strong> This reference is not a certified consolidation or legal advice. Dates and status are scoped to the evidence recorded. Consult official sources and subsequent instruments before relying on the law.</aside>
+ <div class="wrap instrument-body" data-library-detail={r.id} data-editorial-state={r.editorial.state}>
+  <aside class="instrument-notice"><strong>Development preview.</strong> {r.editorial.state==='approved'&&'Approved for editorial review — unpublished. '}This reference is not a certified consolidation or legal advice. Dates and status are scoped to the evidence recorded. Consult official sources and subsequent instruments before relying on the law.</aside>
   <div class="instrument-layout">
    <aside class="instrument-side"><nav aria-label="Document contents"><a href="#overview">Overview</a><a href="#identity">Instrument details</a><a href="#status">Legal status</a><a href="#versions">Versions &amp; official sources</a><a href="#relationships">Related instruments</a><a href="#resources">Related resources</a></nav></aside>
    <div class="instrument-main">
@@ -43,7 +44,7 @@ const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdict
     {[...r.versions].reverse().map(v=><article class="instrument-version" id={'version-'+v.number}><h3>Version {v.number}{v.number===latest.number?' — latest reference':''}</h3><p class="muted">Source as of {date(v.asOf)} · Verified {date(v.verifiedOn)} · {statuses[v.status.state]} as of {date(v.status.asOf)}</p><p>{v.changeNote}</p><p><strong>Status scope:</strong> {v.status.scope}</p><ul class="instrument-sources">{v.sources.map(s=><li id={'source-'+v.number+'-'+s.id}><a href={s.url} rel="external">{s.citation??s.authority} <span aria-hidden="true">↗</span></a><small>{s.authority} · {s.language}{s.edition?' · '+s.edition:''}{s.pages?' · '+s.pages+' pages':''} · Accessed {date(s.accessedOn)}</small></li>)}</ul></article>)}
     </section>
     <section id="relationships"><p class="eyebrow">05 / Linked instruments</p><h2>Related instruments</h2>
-    {links.length?<ul class="instrument-links">{links.map(({rel,other,label,owner})=><li><p class="eyebrow">{label}</p><a href={'/library/'+other.slug+'.html'}>{other.title}</a><p>{rel.provisions.join(', ')} · Effective date: {date(rel.effectiveOn)}</p><small>Relationship evidence: {evidence(owner.versions[rel.sourceVersion-1],rel.sourceIds).map(s=><a href={s.url} rel="external">{s.citation??s.authority} </a>)}</small></li>)}</ul>:<p class="muted">No published related instruments recorded. This is not a statement that no amendments or other related instruments exist.</p>}
+    {links.length?<ul class="instrument-links">{links.map(({rel,other,label,owner})=><li><p class="eyebrow">{label}</p><a href={'/library/'+other.slug+'.html'}>{other.title}</a><p>{rel.provisions.join(', ')} · Effective date: {date(rel.effectiveOn)}</p><small>Relationship evidence: {evidence(owner.versions[rel.sourceVersion-1],rel.sourceIds).map(s=><a href={s.url} rel="external">{s.citation??s.authority} </a>)}</small></li>)}</ul>:<p class="muted">No visible related instruments recorded. This is not a statement that no amendments or other related instruments exist.</p>}
     </section>
     <section id="resources"><p class="eyebrow">06 / Further research</p><h2>Related resources</h2>{r.dependencies.length?<ul class="instrument-links">{r.dependencies.map(d=><li><a href={d.href}>{d.reviewReason}</a><small>{d.type} · {d.provisions.join(', ')}</small></li>)}</ul>:<p class="muted">No specific related resources recorded.</p>}<a href="/legal-library.html">Return to Legal Library</a></section>
    </div>
