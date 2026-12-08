@@ -9,6 +9,7 @@ export async function getStaticPaths(){
  return records.map(record=>({params:{slug:record.slug},props:{record,records}}));
 }
 const {record:r,records}=Astro.props;
+const publicMode=process.env.AK_BUILD_TARGET==='production';
 const latest=r.versions[r.versions.length-1];
 const byId=new Map(records.map(x=>[x.id,x]));
 const date=(d:string|null)=>d?new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'Not established';
@@ -22,7 +23,8 @@ const links=[...outgoing,...incoming];
 const evidence=(v:typeof latest,ids:string[])=>v.sources.filter(s=>ids.includes(s.id));
 const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdiction',[r.jurisdiction.country,r.jurisdiction.region,r.jurisdiction.forum].filter(Boolean).join(' · ')],['Issuing authority',r.authority],['Official citation / number',r.officialNumber??'Not established'],['Issue date',date(r.issuedOn)],['Gazette publication',date(r.publishedInGazetteOn)],['Verification date',date(latest.verifiedOn)],['Next scheduled review',date(latest.reviewOn)]];
 ---
-<BaseLayout title={r.title+' — Legal Library preview | Chambers of AK'} description={r.overview.slice(0,160)}>
+<BaseLayout title={r.title+(publicMode?' | Legal Library | Chambers of AK':' — Legal Library preview | Chambers of AK')} description={r.overview.slice(0,160)}>
+ {publicMode&&<Fragment slot="head"><link rel="canonical" href={'https://chambersofak.in/library/'+r.slug+'.html'}/></Fragment>}
  <DisclaimerNotice/>
  <header class="instrument-mast"><div class="wrap">
   <nav class="instrument-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-library.html">Legal Library</a><span aria-hidden="true">/</span><span aria-current="page">Document reference</span></nav>
@@ -30,8 +32,8 @@ const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdict
   <h1>{r.title}</h1><p>{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
   <div class="instrument-status">{statuses[latest.status.state]} · as of {date(latest.status.asOf)} · Version {latest.number}</div>
  </div></header>
- <div class="wrap instrument-body" data-library-detail={r.id} data-editorial-state={r.editorial.state}>
-  <aside class="instrument-notice"><strong>Development preview.</strong> {r.editorial.state==='approved'&&'Approved for editorial review — unpublished. '}This reference is not a certified consolidation or legal advice. Dates and status are scoped to the evidence recorded. Consult official sources and subsequent instruments before relying on the law.</aside>
+ <div class="wrap instrument-body" data-library-detail={r.id} data-editorial-state={r.editorial.state} data-library-mode={publicMode?'public':undefined}>
+  <aside class="instrument-notice">{publicMode?<strong>Selected legal reference.</strong>:<><strong>Development preview.</strong> {r.editorial.state==='approved'&&'Approved for editorial review — unpublished. '}</>}This reference is not a certified consolidation or legal advice. Dates and status are scoped to the evidence recorded. Consult official sources and subsequent instruments before relying on the law.</aside>
   <div class="instrument-layout">
    <aside class="instrument-side"><nav aria-label="Document contents"><a href="#overview">Overview</a><a href="#identity">Instrument details</a><a href="#status">Legal status</a><a href="#versions">Versions &amp; official sources</a><a href="#relationships">Related instruments</a><a href="#resources">Related resources</a></nav></aside>
    <div class="instrument-main">
