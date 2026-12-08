@@ -11,7 +11,7 @@
     "build": "npm run test:library && astro build && node scripts/verify-build.mjs",
     "preview": "astro preview",
     "build:worker-preview": "npm run build && node scripts/prepare-worker-preview.mjs",
-    "build:production": "npm run build && node scripts/prepare-production.mjs && node scripts/validate-seo-production.mjs",
+    "build:production": "node scripts/build-production.mjs && node scripts/prepare-production.mjs && node scripts/validate-seo-production.mjs",
     "test:seo": "node scripts/validate-seo-production.mjs --self-test",
     "test:library": "node scripts/test-library-registry.mjs"
   },
