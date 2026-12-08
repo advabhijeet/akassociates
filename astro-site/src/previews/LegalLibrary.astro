@@ -46,7 +46,7 @@ const facets=[
 ];
 ---
 <BaseLayout title={publicMode?"Legal Library | Chambers of AK":"Legal Library — Development preview | Chambers of AK"} description={publicMode?"Browse dated legal references, legislation, official notifications and court rules by instrument, jurisdiction and subject.":"Preview of the Chambers of AK legal reference directory."}>
-{publicMode&&<Fragment slot="head"><link rel="canonical" href="https://chambersofak.in/legal-library.html"/></Fragment>}
+<Fragment slot="head">{publicMode&&<link rel="canonical" href="https://chambersofak.in/legal-library.html"/>}</Fragment>
 <DisclaimerNotice/>
 <section class="library-mast" aria-labelledby="library-title"><div class="wrap">
  <nav class="library-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Legal Library</span></nav>
