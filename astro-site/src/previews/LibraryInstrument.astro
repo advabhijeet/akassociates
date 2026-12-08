@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerNotice from '../components/DisclaimerNotice.astro';
+import {getCollection} from 'astro:content';
+
+export async function getStaticPaths(){
+ const records=(await getCollection('legalLibrary',({data})=>data.editorial.state==='published')).map(e=>e.data);
+ return records.map(record=>({params:{slug:record.slug},props:{record,records}}));
+}
+const {record:r,records}=Astro.props;
+const latest=r.versions[r.versions.length-1];
+const byId=new Map(records.map(x=>[x.id,x]));
+const date=(d:string|null)=>d?new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'Not established';
+const types:Record<string,string>={act:'Act',amendment:'Amendment Act',rule:'Rule',regulation:'Regulation',notification:'Notification',circular:'Circular','practice-direction':'Practice direction',judgment:'Judgment',order:'Order',form:'Official form','fee-schedule':'Fee schedule',report:'Report',specimen:'Specimen'};
+const statuses:Record<string,string>={'verification-pending':'Verification pending','verified-operative':'Verified operative','partially-amended':'Partially amended','awaiting-commencement':'Awaiting commencement',superseded:'Superseded',repealed:'Repealed',historical:'Historical','not-applicable':'Reference only'};
+const verbs:Record<string,string>={amends:'Amends',commences:'Commences',repeals:'Repeals',supersedes:'Supersedes',consolidates:'Consolidates',implements:'Implements',interprets:'Interprets','related-form':'Related form'};
+const inverse:Record<string,string>={amends:'Amended by',commences:'Commenced by',repeals:'Repealed by',supersedes:'Superseded by',consolidates:'Consolidated by',implements:'Implemented by',interprets:'Interpreted by','related-form':'Related form'};
+const outgoing=r.relations.flatMap(rel=>{const target=byId.get(rel.target);return target?[{rel,other:target,label:verbs[rel.type],owner:r}]:[]});
+const incoming=records.flatMap(other=>other.relations.filter(rel=>rel.target===r.id).map(rel=>({rel,other,label:inverse[rel.type],owner:other})));
+const links=[...outgoing,...incoming];
+const evidence=(v:typeof latest,ids:string[])=>v.sources.filter(s=>ids.includes(s.id));
+const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdiction',[r.jurisdiction.country,r.jurisdiction.region,r.jurisdiction.forum].filter(Boolean).join(' · ')],['Issuing authority',r.authority],['Official citation / number',r.officialNumber??'Not established'],['Issue date',date(r.issuedOn)],['Gazette publication',date(r.publishedInGazetteOn)],['Verification date',date(latest.verifiedOn)],['Next scheduled review',date(latest.reviewOn)]];
+---
+<BaseLayout title={r.title+' — Legal Library preview | Chambers of AK'} description={r.overview.slice(0,160)}>
+ <DisclaimerNotice/>
+ <header class="instrument-mast"><div class="wrap">
+  <nav class="instrument-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-library.html">Legal Library</a><span aria-hidden="true">/</span><span aria-current="page">Document reference</span></nav>
+  <p class="eyebrow">{types[r.type]} · {r.jurisdiction.region}</p>
+  <h1>{r.title}</h1><p>{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
+  <div class="instrument-status">{statuses[latest.status.state]} · as of {date(latest.status.asOf)} · Version {latest.number}</div>
+ </div></header>
+ <div class="wrap instrument-body" data-library-detail={r.id}>
+  <aside class="instrument-notice"><strong>Development preview.</strong> This reference is not a certified consolidation or legal advice. Dates and status are scoped to the evidence recorded. Consult official sources and subsequent instruments before relying on the law.</aside>
+  <div class="instrument-layout">
+   <aside class="instrument-side"><nav aria-label="Document contents"><a href="#overview">Overview</a><a href="#identity">Instrument details</a><a href="#status">Legal status</a><a href="#versions">Versions &amp; official sources</a><a href="#relationships">Related instruments</a><a href="#resources">Related resources</a></nav></aside>
+   <div class="instrument-main">
+    <section id="overview"><p class="eyebrow">01 / Editorial reference</p><h2>Overview</h2><p>{r.overview}</p><p class="muted"><strong>Limitations:</strong> {r.limitations}</p><p class="muted"><strong>Attribution:</strong> {r.attribution}</p></section>
+    <section id="identity"><p class="eyebrow">02 / Identification</p><h2>Instrument details</h2><dl class="instrument-facts">{facts.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p class="instrument-tags">{r.tags.join(' · ')}</p></section>
+    <section id="status"><p class="eyebrow">03 / Scope &amp; operation</p><h2>Legal status</h2><p><strong>{statuses[latest.status.state]}</strong> — as of {date(latest.status.asOf)}</p><p>{latest.status.scope}</p><p class="muted">Status evidence:</p><ul>{evidence(latest,latest.status.evidence).map(s=><li><a href={s.url} rel="external">{s.citation??s.authority}</a></li>)}</ul>
+     <h3>Recorded commencement</h3>{latest.effectiveDates.length?<ul>{latest.effectiveDates.map(d=><li><strong>{d.provisions.join(', ')}</strong> — {date(d.effectiveOn)}<ul>{evidence(latest,d.sourceIds).map(s=><li><a href={s.url} rel="external">{s.citation??s.authority}</a></li>)}</ul></li>)}</ul>:<p class="muted">No provision-specific commencement dates recorded. This does not establish that the instrument is wholly in force.</p>}
+    </section>
+    <section id="versions"><p class="eyebrow">04 / Source history</p><h2>Versions &amp; official sources</h2><p class="muted">Version numbers refer to library reference snapshots, not official consolidated editions.</p>
+    {[...r.versions].reverse().map(v=><article class="instrument-version" id={'version-'+v.number}><h3>Version {v.number}{v.number===latest.number?' — latest reference':''}</h3><p class="muted">Source as of {date(v.asOf)} · Verified {date(v.verifiedOn)} · {statuses[v.status.state]} as of {date(v.status.asOf)}</p><p>{v.changeNote}</p><p><strong>Status scope:</strong> {v.status.scope}</p><ul class="instrument-sources">{v.sources.map(s=><li id={'source-'+v.number+'-'+s.id}><a href={s.url} rel="external">{s.citation??s.authority} <span aria-hidden="true">↗</span></a><small>{s.authority} · {s.language}{s.edition?' · '+s.edition:''}{s.pages?' · '+s.pages+' pages':''} · Accessed {date(s.accessedOn)}</small></li>)}</ul></article>)}
+    </section>
+    <section id="relationships"><p class="eyebrow">05 / Linked instruments</p><h2>Related instruments</h2>
+    {links.length?<ul class="instrument-links">{links.map(({rel,other,label,owner})=><li><p class="eyebrow">{label}</p><a href={'/library/'+other.slug+'.html'}>{other.title}</a><p>{rel.provisions.join(', ')} · Effective date: {date(rel.effectiveOn)}</p><small>Relationship evidence: {evidence(owner.versions[rel.sourceVersion-1],rel.sourceIds).map(s=><a href={s.url} rel="external">{s.citation??s.authority} </a>)}</small></li>)}</ul>:<p class="muted">No published related instruments recorded. This is not a statement that no amendments or other related instruments exist.</p>}
+    </section>
+    <section id="resources"><p class="eyebrow">06 / Further research</p><h2>Related resources</h2>{r.dependencies.length?<ul class="instrument-links">{r.dependencies.map(d=><li><a href={d.href}>{d.reviewReason}</a><small>{d.type} · {d.provisions.join(', ')}</small></li>)}</ul>:<p class="muted">No specific related resources recorded.</p>}<a href="/legal-library.html">Return to Legal Library</a></section>
+   </div>
+  </div>
+ </div>
+</BaseLayout>
+<style is:inline>
+.instrument-mast{background:#090909;color:#f4f0e7;border-bottom:1px solid #987744;padding:clamp(2rem,5vw,4rem) 0}.instrument-mast h1{font-size:clamp(2.2rem,5vw,4.2rem);max-width:25ch;overflow-wrap:anywhere}.instrument-mast .eyebrow,.instrument-breadcrumb a,.instrument-status{color:#dfbd7e}.instrument-breadcrumb{display:flex;flex-wrap:wrap;gap:.55rem;color:#c5b9a4;font-size:.8rem;margin-bottom:1.5rem}.instrument-mast p{color:#ddd5c7}.instrument-status{font-size:.85rem;border-top:1px solid #4b3b26;padding-top:1rem;margin-top:1rem}.instrument-body{padding-block:2rem 4rem}.instrument-notice{padding:1rem;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold-line);margin-bottom:2rem;font-size:.9rem}.instrument-layout{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:2rem}.instrument-side nav{position:sticky;top:6rem;display:grid;gap:.3rem;border:1px solid var(--line);background:var(--surface);padding:1rem}.instrument-side a{font-size:.86rem;min-height:36px;display:flex;align-items:center;color:var(--gold)}.instrument-main{min-width:0;overflow-wrap:anywhere}.instrument-main section{scroll-margin-top:7rem;border-top:1px solid var(--line);padding:1.5rem 0}.instrument-main section:first-child{border-top:0;padding-top:0}.instrument-main h2{font-size:clamp(1.7rem,3vw,2.5rem)}.instrument-main h3{font-size:1.25rem;margin:1rem 0 .6rem}.instrument-main a{color:var(--gold)}.instrument-main li{margin:.4rem 0}.instrument-facts{margin:0;background:var(--surface);border:1px solid var(--line)}.instrument-facts div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.8rem;padding:.65rem 1rem;border-bottom:1px solid var(--line)}.instrument-facts div:last-child{border-bottom:0}.instrument-facts dt{color:var(--muted);font-size:.85rem}.instrument-facts dd{margin:0;font-size:.9rem}.instrument-tags{font-size:.8rem;color:var(--muted);padding-top:1rem}.instrument-version{border:1px solid var(--line);border-top:2px solid var(--gold-line);padding:1rem;margin:1rem 0;background:var(--surface)}.instrument-version h3{margin-top:0}.instrument-sources,.instrument-links{padding:0;list-style:none}.instrument-sources li,.instrument-links li{padding:.65rem 0;border-top:1px solid var(--line)}.instrument-sources small,.instrument-links small{display:block;color:var(--muted)}.instrument-links p{margin:.3rem 0}.instrument-links .eyebrow{font-size:.72rem}
+@media(max-width:800px){.instrument-layout{grid-template-columns:1fr;gap:1rem}.instrument-side nav{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.instrument-facts div,.instrument-side nav{grid-template-columns:1fr}.instrument-facts div{gap:.15rem}}
+</style>
