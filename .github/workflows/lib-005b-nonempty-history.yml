@@ -1,0 +1,83 @@
+name: LIB-005B nonempty history and review isolation
+on:
+  push:
+    branches: [ci/lib-005b-nonempty-history-20261208]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'daac366f2d3a6a5bfae53032cb79087c2855046b'
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Install exact candidate
+        working-directory: astro-site
+        run: npm ci
+      - name: Prove nonempty accepted registry history is read from astro-site
+        working-directory: astro-site
+        run: |
+          set -euo pipefail
+          git show daac366f2d3a6a5bfae53032cb79087c2855046b:astro-site/src/data/library-records.json > /tmp/lib-history-original.json
+          cmp /tmp/lib-history-original.json src/data/library-records.json
+          trap 'cp /tmp/lib-history-original.json src/data/library-records.json' EXIT
+          node -e 'const r=require("/tmp/lib-history-original.json");if(r.length!==5||r.some(x=>x.editorial.state!=="approved"))process.exit(1)'
+          npm run test:library -- daac366f2d3a6a5bfae53032cb79087c2855046b
+          node -e 'const fs=require("fs"),p="src/data/library-records.json",r=JSON.parse(fs.readFileSync(p));r[0].versions[0].changeNote="Synthetic mutation for rejection";fs.writeFileSync(p,JSON.stringify(r))'
+          if npm run test:library -- daac366f2d3a6a5bfae53032cb79087c2855046b >/tmp/history-rejection.log 2>&1; then
+            echo "FAIL: history mutation accepted"; exit 1
+          fi
+          grep -F 'historical version changed or removed' /tmp/history-rejection.log
+          cp /tmp/lib-history-original.json src/data/library-records.json
+          node -e 'const fs=require("fs"),p="src/data/library-records.json",r=JSON.parse(fs.readFileSync(p));r[0].versions.push({...structuredClone(r[0].versions[0]),number:2,changeNote:"Synthetic append for history validation"});fs.writeFileSync(p,JSON.stringify(r))'
+          npm run test:library -- daac366f2d3a6a5bfae53032cb79087c2855046b
+          cp /tmp/lib-history-original.json src/data/library-records.json
+          echo "PASS: actual five-record Git baseline read; historical mutation rejected; append-only version accepted"
+      - name: Review build and deployment guard
+        working-directory: astro-site
+        run: |
+          set -euo pipefail
+          node scripts/test-library-pilot.mjs
+          npm run build:library-review
+          python - <<'PY'
+          import json,pathlib
+          rows=json.loads(pathlib.Path('src/data/library-records.json').read_text())
+          assert len(rows)==5
+          landing=pathlib.Path('dist/legal-library.html').read_text()
+          assert 'data-library-mode="review"' in landing
+          assert 'data-library-count="5"' in landing
+          expected={r['slug']+'.html' for r in rows}
+          assert {p.name for p in pathlib.Path('dist/library').iterdir()}==expected
+          for r in rows:
+              p=pathlib.Path('dist/library')/(r['slug']+'.html')
+              html=p.read_text()
+              assert 'data-editorial-state="approved"' in html
+              assert 'name="robots" content="noindex,nofollow"' in html
+              assert 'Approved for editorial review' in html
+          print('PASS: five approved-only pages in explicitly selected review build')
+          PY
+          if node scripts/prepare-worker-preview.mjs >/tmp/review-rejection.log 2>&1; then
+            echo "FAIL: review output accepted for worker packaging"; exit 1
+          fi
+          grep -F 'Editorial review output must not be packaged as worker preview' /tmp/review-rejection.log
+          npm run build
+          python - <<'PY'
+          import pathlib
+          assert 'data-library-count="0"' in pathlib.Path('dist/legal-library.html').read_text()
+          assert not pathlib.Path('dist/library').exists()
+          PY
+          npm run build:production
+          npm run test:seo
+          python - <<'PY'
+          import pathlib
+          for root in ['dist','dist-production']:
+              p=pathlib.Path(root)
+              assert not (p/'legal-library.html').exists()
+              assert not (p/'library').exists()
+          print('PASS: review packaging blocked; normal preview hides five records; production excludes all library pages')
+          PY
