@@ -1,3 +1,8 @@
+## 2026-12-08 IST — LIB-005B structured pilot (pre-clearance candidate)
+- Prepare five public-safe, link-only instrument candidates in docs/library-pilot-records.json with scoped source findings, dates, sources, versions, relationships and dependencies. Preserve the proposed IDs and allocate lib-000009 to the 2025 Rule 4 amendment.
+- Record separate official Mediation Act source leads, the verified 2022 e-filing commencement notice, and remaining currency/edition limitations.
+- Add a standalone candidate-schema test; no approval or publication timestamps are fabricated, no private materials copied, and the actual registry remains empty. Independent validation and owner review required; no public routes or deployment.
+
 ## 2026-12-08 IST — LIB-005B initial source review (documentation candidate)
 - Reconcile LIB-005A successful independent and post-promotion checks. Record eight proposed instrument identities, official source links, verified commencement evidence and missing amendments.
 - Flag incomplete archived editions, Mediation Act section 64 commencement, Delhi e-filing Rule 4 and Rule 3.4 changes, and the Court Fees (Delhi Amendment) Act numbering and refund scope issues.
