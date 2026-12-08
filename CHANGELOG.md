@@ -1,3 +1,10 @@
+## 2026-12-08 IST — LIB-003 legal reference and drafting architecture (documentation candidate)
+- Integrate LIB-001–011 into the authoritative guidebook; distinguish private acquisition and drafting masters from a future public, approved metadata collection.
+- Define stable instrument IDs, version/source records, date and commencement evidence, typed amendment relationships, editorial and legal status, clearance decisions and dependency review.
+- Propose static Astro library routes, public-only search, official-link-first publication, optional cleared hosting, and explicit build/security/SEO acceptance gates.
+- Record the initial 16-document private collection and register without exporting private files or access details; preserve DEL-C01, existing IPR/DEL work and portal boundaries.
+- Documentation only; owner review and independent exact-output comparison required. No public assets, application changes, deployment, scheduled monitor or indexing submission authorised.
+
 ## 2026-12-07 IST — DEL-002 Delhi expansion strategy (documentation candidate)
 - Integrate DEL-001–011 into the authoritative guidebook; record the 50-topic candidate queue, first Delhi commercial suit filing guide, 100-query tracking design, existing-page optimisation and advanced MSME tool feasibility.
 - Reconcile IPR-009/MSME-M01 verified production release abaa4c0d89630ea62cb6559d0f743decd5b29e90 and independent live audit 47838706976 (111 canonical pages, 74 articles, 76 Markdown representations, 569 redirect tests passed).
