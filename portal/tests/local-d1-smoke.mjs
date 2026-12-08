@@ -1,6 +1,7 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
+import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
 import {billingProfileToken,mutateBillingProfile} from "../src/billing-profile-mutations.mjs";
 import {readFileSync} from "node:fs";
 import {createRequire} from "node:module";
@@ -522,6 +523,55 @@ try{
   assert.equal((await first("SELECT previous_version_id FROM fee_arrangement_versions WHERE audit_id='fee-v3'")).previous_version_id,"fee-v2");
   assert.deepEqual(await billingCounts(),[2,4,46]);
   console.log("P04.2B local D1 acceptance passed: populated upgrade, version linkage, terminal state, child-write rollback.");
+  // P04.2C exercise the isolated engine against actual local D1.
+  // Fresh profile client from P04.1C, not the raw schema fixture.
+  const currentFeeProfile=await enginePointer();
+  const feeForm=async(action,target,revision="",overrides={})=>{
+    const profile=action==="end"?"":currentFeeProfile;
+    const f=new URLSearchParams({csrf:await feeArrangementToken(raw,action,target,revision,profile,""),target_id:target,revision,profile_revision:profile,matter_id:"",...(action==="end"?{effective_end_on:"2024-03-01",reason:"Synthetic closure"}:{agreed_on:"2024-01-01",effective_start_on:"2024-01-01",effective_end_on:"",scope:"Synthetic engine fee",agreement_basis:"Synthetic agreement",...(action==="revise"?{reason:"Synthetic correction"}:{})}),...overrides});
+    if(action!=="end"){
+      for(const [basis,label,amount] of [["fixed","Drafting","100"],["stage","Filing","50"]]){f.append("component_basis",basis);f.append("component_label",label);f.append("component_amount",amount);}
+      for(const [due,amount] of [["2024-01-01","75"],["2024-02-01","75"]]){f.append("instalment_due",due);f.append("instalment_amount",amount);}
+    }
+    return f;
+  };
+  const engineFeePost=(action,fields,principal=p,identity=access)=>mutateFeeArrangement(db,principal,identity,raw,new Request(origin+"/office/billing/fees/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:fields}),origin,action);
+  const engineFeeCreate=await feeForm("create",engineClient),feeBase=await feeCounts();
+  const feeBaseline=await feeLegacy();
+  for(const table of ["audit_events","fee_arrangements","fee_arrangement_versions","fee_arrangement_components","fee_arrangement_instalments","fee_arrangement_current"]){
+    const when=table==="fee_arrangement_components"?" WHEN NEW.ordinal=2":"";
+    await run("CREATE TRIGGER synthetic_fee_fail BEFORE INSERT ON "+table+when+" BEGIN SELECT RAISE(IGNORE); END");
+    if(table==="audit_events")assert.equal((await engineFeePost("create",engineFeeCreate)).status,409);
+    else await assert.rejects(engineFeePost("create",engineFeeCreate));
+    assert.deepEqual(await feeCounts(),feeBase);assert.deepEqual(await feeLegacy(),feeBaseline);
+    await run("DROP TRIGGER synthetic_fee_fail");
+  }
+  assert.equal((await engineFeePost("create",engineFeeCreate,{...p,role:"accounts"})).status,403);
+  assert.equal((await engineFeePost("create",engineFeeCreate,p,{...access,subject:"wrong"})).status,409);
+  const feeCreated=await engineFeePost("create",engineFeeCreate);assert.equal(feeCreated.status,303);
+  const engineFeeId=feeCreated.id,feePointer=async()=>(await first("SELECT version_id FROM fee_arrangement_current WHERE arrangement_id=?",engineFeeId)).version_id;
+  const firstFeeVersion=await feePointer();
+  assert.deepEqual(await feeCounts(),[2,4,2,5,5]);assert.equal(await count(),47);
+  assert.equal((await engineFeePost("create",engineFeeCreate)).status,409);
+  const revA=await feeForm("revise",engineFeeId,firstFeeVersion,{scope:"Revised A"}),revB=await feeForm("revise",engineFeeId,firstFeeVersion,{scope:"Revised B"});
+  await run("CREATE TRIGGER synthetic_fee_fail BEFORE UPDATE ON fee_arrangement_current BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(engineFeePost("revise",revA));assert.equal(await feePointer(),firstFeeVersion);assert.equal(await count(),47);
+  await run("DROP TRIGGER synthetic_fee_fail");
+  const engineFeeResults=await Promise.all([engineFeePost("revise",revA),engineFeePost("revise",revB)]);
+  assert.deepEqual(engineFeeResults.map(r=>r.status).sort(),[303,409]);
+  const secondFeeVersion=await feePointer(),engineFeeEnd=await feeForm("end",engineFeeId,secondFeeVersion);
+  await run("CREATE TRIGGER synthetic_fee_fail BEFORE INSERT ON fee_arrangement_instalments WHEN NEW.ordinal=2 BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(engineFeePost("end",engineFeeEnd));assert.equal(await feePointer(),secondFeeVersion);assert.equal(await count(),48);
+  await run("DROP TRIGGER synthetic_fee_fail");
+  await run("UPDATE clients SET status='archived' WHERE id=?",engineClient);
+  assert.equal((await engineFeePost("end",engineFeeEnd)).status,303);
+  assert.equal((await engineFeePost("end",engineFeeEnd)).status,409);
+  const endedFeeVersion=await feePointer();
+  assert.equal((await first("SELECT status FROM fee_arrangement_versions WHERE audit_id=?",endedFeeVersion)).status,"ended");
+  assert.equal((await first("SELECT SUM(amount_paise) n FROM fee_arrangement_instalments WHERE version_id=?",endedFeeVersion)).n,15000);
+  assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),49);
+  assert.equal((await first("SELECT scope FROM fee_arrangement_versions WHERE audit_id=?",firstFeeVersion)).scope,"Synthetic engine fee");
+  console.log("P04.2C local D1 engine passed: guarded create/revise/end, exact schedules, replay/concurrency and suppressed-write rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
