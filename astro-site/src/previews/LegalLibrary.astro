@@ -54,13 +54,13 @@ const facets=[
  <h1 id="library-title">Legal <em>Library</em></h1>
  <p class="library-lead">Legislation, official notifications, court rules and procedural references, organised by instrument and jurisdiction.</p>
  <nav class="library-sections" aria-label="Library sections"><a href="#categories">Browse categories</a><a href="#recent">Recent additions</a><a href="#amendments">Amendments</a><a href="#directory">Document directory</a></nav>
- <div class="library-stats"><span data-library-count={records.length}>{records.length} {reviewMode?'review-visible':'published'} records</span><span>{sections.filter(s=>s.records.length>0).length} populated categories</span><span>Official-source links</span></div>
+ <div class="library-stats"><span data-library-count={records.length}>{records.length} {reviewMode?'review-visible':'published'} {records.length===1?'record':'records'}</span><span>{sections.filter(s=>s.records.length>0).length} populated {sections.filter(s=>s.records.length>0).length===1?'category':'categories'}</span><span>Official-source links</span></div>
 </div></section>
 <div class="wrap library-body" data-library-preview data-library-mode={publicMode?'public':reviewMode?'review':'published-only'}>
  <aside class="library-notice" aria-label={publicMode?"Reference limitations":"Development status"}>{publicMode?<strong>Selected legal references.</strong>:<><strong>Development preview.</strong> The directory is not publicly released. {reviewMode?'Editorial review build: approved metadata is shown for inspection only. These records have not been publicly released.':'Only records marked published appear here.'}</>} An entry or verification date does not certify that every provision is currently operative. Verify the official instrument and subsequent changes before relying on it.</aside>
  <section id="categories" aria-labelledby="categories-title">
   <p class="eyebrow">01 / Browse</p><h2 id="categories-title">Document categories</h2>
-  <div class="library-category-grid">{sections.map((g,i)=><a class="library-category" href={'#category-'+g.id}><span class="library-index">{String(i+1).padStart(2,'0')} /</span><h3>{g.title}</h3><p>{g.description}</p><span class="library-category-footer"><span>{g.records.length} records</span><span aria-hidden="true">↗</span></span></a>)}</div>
+  <div class="library-category-grid">{sections.map((g,i)=><a class="library-category" href={'#category-'+g.id}><span class="library-index">{String(i+1).padStart(2,'0')} /</span><h3>{g.title}</h3><p>{g.description}</p><span class="library-category-footer"><span>{g.records.length} {g.records.length===1?'record':'records'}</span><span aria-hidden="true">↗</span></span></a>)}</div>
  </section>
  <div class="library-recent-grid">
   <section id="recent" aria-labelledby="recent-title"><p class="eyebrow">02 / Added to library</p><h2 id="recent-title">Recent additions</h2>
@@ -77,11 +77,11 @@ const facets=[
    <details class="library-advanced" data-library-advanced open><summary data-library-advanced-label>Filters and sorting</summary><div class="library-facets">{facets.map(f=><div class="library-filter"><label for={'library-filter-'+f.key}>{f.label}</label><select id={'library-filter-'+f.key} name={f.key}><option value="">All</option>{f.options.map(o=><option value={o.value}>{o.label}</option>)}</select></div>)}
    <div class="library-filter"><label for="library-sort">Sort by</label><select id="library-sort" name="sort"><option value="grouped">Categories / title (default)</option><option value="title">Title (A–Z)</option><option value="gazette">Gazette date (newest first)</option><option value="issue">Issue date (newest first)</option><option value="verified">Last checked (newest first)</option><option value="added">Added to library (newest first)</option></select></div>
    </div></details>
-   <div class="library-search-actions"><p class="library-result-count" data-library-result-count role="status" aria-live="polite" aria-atomic="true">Showing {records.length} of {records.length} documents.</p><button type="reset">Clear search and filters</button></div>
+   <div class="library-search-actions"><p class="library-result-count" data-library-result-count role="status" aria-live="polite" aria-atomic="true">Showing {records.length} of {records.length} {records.length===1?'document':'documents'}.</p><button type="reset">Clear search and filters</button></div>
   </form>
   <noscript><p class="library-note muted">Search and filters require JavaScript. All visible records remain available by category below.</p></noscript>
   <div class="library-filtered" data-library-filtered hidden><h3>Search results</h3><p class="library-empty" data-library-no-results hidden>No matching documents. Clear or adjust the search and filters.</p><div class="library-record-grid" data-library-results></div></div>
-  {sections.map(g=><section class="library-group" data-library-group id={'category-'+g.id} aria-labelledby={'title-'+g.id}><div class="library-group-heading"><h3 id={'title-'+g.id}>{g.title}</h3><span>{g.records.length} records</span></div>
+  {sections.map(g=><section class="library-group" data-library-group id={'category-'+g.id} aria-labelledby={'title-'+g.id}><div class="library-group-heading"><h3 id={'title-'+g.id}>{g.title}</h3><span>{g.records.length} {g.records.length===1?'record':'records'}</span></div>
   {g.records.length?<div class="library-record-grid">{g.records.map(r=><article class="library-record" id={'record-'+r.slug} data-library-record={r.id} data-editorial-state={r.editorial.state} data-library-search-entry={JSON.stringify(searchById.get(r.id))}>
     <p class="eyebrow">{typeNames[r.type]} · {r.jurisdiction.region}{r.jurisdiction.forum?' · '+r.jurisdiction.forum:''}</p>
     <h4><a href={'/library/'+r.slug+'.html'}>{r.title}</a></h4>{r.editorial.state==='approved'&&<p class="library-note"><strong>Approved for review — unpublished</strong></p>}<p class="library-note muted">{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
@@ -131,7 +131,7 @@ const facets=[
     for(const c of cards){c.parent.append(c.node);c.node.hidden=false;}
     groups.forEach(g=>g.hidden=false);
    }
-   count.textContent='Showing '+matched.length+' of '+entries.length+' documents.';
+   count.textContent='Showing '+matched.length+' of '+entries.length+(entries.length===1?' document.':' documents.');
   }
   form.addEventListener('submit',e=>{e.preventDefault();render();});
   form.addEventListener('input',render);
