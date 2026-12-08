@@ -240,3 +240,14 @@ unchanged; new authenticated tests cover billing roles, search,
 pagination, profile lifecycle and privacy. No new migration, external
 provider or deployment. Exact-head CI pending, then local rehearsal and
 separately approved staging migration/deployment of 0014.
+
+## P04.1E — qualified staging acceptance and P04.2A
+
+Owner accepted P04.1 on 2026-12-08 subject to the limitations recorded in
+[P04.1-ACCEPTANCE.md](P04.1-ACCEPTANCE.md). Accepted deployed runtime is
+d61a58b509c2a81a9ddc2b06375694d2228021fa; 101/101 tests, three CI workflows,
+0014 staging migration, role acceptance (qualified) and 30 final read
+queries passed. P04.2A proposed business rules are documented in
+[P04.2-FEE-ARRANGEMENTS.md](P04.2-FEE-ARRANGEMENTS.md). This is documentation
+only; no new runtime changes, migrations, PR merge, production deployment
+or Drive activation. P04.2B requires review of proposed schema rules.
