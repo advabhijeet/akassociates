@@ -2,7 +2,7 @@
 
 Owner requirements received 2026-12-08. This is the controlling product
 specification for P04 billing, read with the Stable v1 Accounts Contract
-in REQUIREMENTS.md. These nine requirements extend earlier architecture;
+in REQUIREMENTS.md. These requirements (including the Owner's 2026-12-09 additions) extend earlier architecture;
 they do not authorize a deployment, PR merge, real data migration,
 provider activation or tax registration. Implementation details labelled
 proposed require review at their respective gates.
@@ -158,6 +158,72 @@ verified registration information only when applicable; no assumption
 that registration creates legal entitlement to any particular remedy
 or tax benefit. No retroactive GST charge or new registration number
 on already issued snapshots. No tax/GST/MSME activation now.
+
+## 10. Raised-by identity on billing documents (Owner addition 2026-12-09)
+
+Every issued bill displays the actual authorized issuer's name and
+designation, sourced from the verified active staff profile at issuance.
+Snapshot both fields and internal actor ID atomically with the issued
+invoice and audit; do not accept an arbitrary submitted issuer name or
+infer professional designation from role. Require a verified nonblank
+name/designation before issuance; guide Owner to complete own profile if
+missing. Distinguish preparer from issuer when Accounts drafts and Owner
+issues: retain preparer identity internally, display authorized issuer as
+"Raised by" or approved legacy label. Optional public preparer label
+requires review. Staff changes, suspension and later profile edits must
+not alter issued historical identity snapshots. Existing Owner-only
+issuance authority unchanged. No signature image or claim of digital
+signature unless separately configured and verified.
+
+## 11. Downloadable payment receipts and paid confirmation (Owner addition 2026-12-09)
+
+When Chambers verifies actual payment, records it and clears the bill,
+automatically prepare and deliver a downloadable payment receipt or
+existing receipts with paid confirmation to the authorized registered
+client email and secure client portal, once external delivery/release
+is approved. Proposed default: one receipt for each actual verified
+payment, including partial/advance payments, independent of how many
+invoices it is allocated to. A final clearing payment produces its own
+receipt and triggers a paid confirmation referencing the invoice and
+relevant receipts; do not issue a second cash receipt for the entire
+invoice if earlier partial receipts already exist. For a bill cleared
+solely by advance allocation, credit, approved TDS or adjustment, send
+paid/settled confirmation and applicable existing receipts, not a
+fictitious new payment receipt. Distinguish paid from settled without
+full cash collection. Client-facing disclosure limited to own invoice,
+payments and released receipt references, not internal allocation notes.
+
+Receipt snapshot includes unique receipt reference (separate numbering
+policy to verify from legacy format before coding), Chambers identity,
+client name/internal UIN, actual verified payment date and amount, mode,
+safe transaction reference where appropriate, linked bill references
+where known, recorded-by name/designation and authorized verification
+actor where different. Actual payment date distinct from UTC posting
+time. Record verification and receipt preparation intent atomically
+with payment posting; final bill status derived from valid allocations,
+approved adjustments and collectible residual, never an arbitrary
+toggle or QR scan. Existing payment.record grant Owner/Accounts remains;
+no new grants to issue invoices or approve refunds/reversals. Receipt
+release authority and handling of different recorder/verifier identities
+to be reviewed; no automatic production sending in P04.
+
+Generate a private, versioned downloadable PDF; preserve prior receipt
+and any refund/reversal/correction evidence. Durable receipt artifact
+and delivery intent keyed by actual payment identity/version, channel
+and authorized recipient; safe retries must not duplicate receipts,
+cash entries, invoice serials or ledger movements. Paid-confirmation
+delivery keyed by bill/version and settlement event; if later reopened
+or reversed, do not silently overwrite prior documents or repeatedly
+send without a new audited transition. Email attachment versus secure
+authenticated link to review with confidentiality and recipient policy;
+no public PDF URL. Portal shows own released receipts with download
+control. Failed PDF generation/delivery remains retryable and separately
+visible; cannot roll back a legitimate verified payment. P04.4 payment
+identity and receipt intent, P04.5 clearance calculation, P04.7 receipt
+PDF/outbox, P06 authorized delivery and client download. Confirm legacy
+receipt format, numbering, signature and correction rules before
+implementation. Test full, partial, advance, multi-invoice, TDS/credit
+settlement, reversal, duplicate/retry and cross-client denial cases.
 
 ## Delivery sequence and gates
 

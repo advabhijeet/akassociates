@@ -266,3 +266,13 @@ and P04.2B schema remain unchanged; 0015 exact 0b7874a passed all three
 workflows, 105/105 tests, zero reported vulnerabilities and local D1
 acceptance (portal run 48127300122). No remote migration or delivery
 activation. New implementation must respect the operating specification.
+
+## Owner additions — issuer attribution and payment receipt (2026-12-09)
+
+Each issued bill snapshots the authorized issuer's verified staff name
+and designation, separate from draft preparer and immutable audit ID.
+On verified payment record a unique actual receipt; when a bill clears,
+prepare downloadable receipt delivery/paid confirmation without
+recognizing cash twice for partial payments, advances or adjustments.
+See BILLING-OPERATING-SPEC.md sections 10–11 for lifecycle, privacy,
+receipt numbering and P04/P06 delivery gates. No runtime changes.

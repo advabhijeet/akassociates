@@ -41,3 +41,11 @@ registration readiness without enabling unreviewed tax treatment.
 Fee arrangement/quotation optional. Detailed scope and unresolved rules:
 [BILLING-OPERATING-SPEC.md](BILLING-OPERATING-SPEC.md). Existing security,
 financial, staging and P06 publication gates remain in force.
+
+Owner additions (2026-12-09): issued bills show the authorized issuer's
+verified name and designation, preserved in historical snapshots. On
+verified payment and bill clearance, deliver downloadable receipt(s)
+and paid confirmation to authorized client contacts and portal, subject
+to existing delivery/release gates. One actual payment recorded once;
+no duplicate receipt or fictitious cash movement on allocation or
+non-cash settlement. See operating specification sections 10–11.
