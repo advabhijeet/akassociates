@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {publishedLibraryRecords} from '../src/data/library-registry.mjs';
+import {loadLibraryRelease} from '../src/data/library-release.mjs';
 const root=new URL('../dist/',import.meta.url);
 const records=JSON.parse(await readFile(new URL('../src/data/library-records.json',import.meta.url),'utf8'));
 const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
 const visible=reviewMode?records:publishedLibraryRecords(records);
-if(process.env.AK_BUILD_TARGET==='production'){
+const production=process.env.AK_BUILD_TARGET==='production';
+const release=loadLibraryRelease();
+if(production&&!release.enabled){
  assert.ok(!(await readdir(root)).some(x=>x==='legal-library.html'||x==='library'),'Preview route in production build');
  assert.ok(!(await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
  console.log('LIB-004B: production build excludes preview route and navigation.');
@@ -13,8 +16,8 @@ if(process.env.AK_BUILD_TARGET==='production'){
 const page=await readFile(new URL('legal-library.html',root),'utf8');
 assert.match(page,/name="robots" content="noindex,nofollow"/);
 assert.match(page,/data-library-preview/);
-assert.ok(page.includes('data-library-mode="'+(reviewMode?'review':'published-only')+'"'));
-assert.match(page,/Development preview/);
+assert.ok(page.includes('data-library-mode="'+(production?'public':reviewMode?'review':'published-only')+'"'));
+if(production){assert.match(page,/rel="canonical" href="https:\/\/chambersofak\.in\/legal-library\.html"/);assert.match(page,/Selected legal references/);}else assert.match(page,/Development preview/);
 assert.match(page,/id="library-title"/);
 assert.ok(page.includes('data-library-count="'+visible.length+'"'));
 assert.equal((page.match(/data-library-record="/g)||[]).length,visible.length);
@@ -29,6 +32,7 @@ for(const r of records){
   assert.ok(detail.includes('data-library-detail="'+r.id+'"'));
   assert.ok(detail.includes('data-editorial-state="'+r.editorial.state+'"'));
   if(r.editorial.state==='approved')assert.ok(detail.includes('Approved for editorial review'));
+  if(production){assert.match(detail,/data-library-mode="public"/);assert.ok(detail.includes('href="https://chambersofak.in/library/'+r.slug+'.html"'));}
   for(const v of r.versions)assert.ok(detail.includes('id="version-'+v.number+'"'));
   for(const other of visible){
    const linked=r.relations.some(rel=>rel.target===other.id)||other.relations.some(rel=>rel.target===r.id);
@@ -44,8 +48,10 @@ assert.equal(new Set(ids).size,ids.length,'Duplicate HTML IDs');
 for(const m of page.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'Broken preview anchor '+m[1]);
 for(const id of ['legislation','rules','notifications','decisions','forms','reference'])assert.ok(ids.includes('category-'+id));
 assert.ok(!page.includes('\uFFFD'));
-assert.doesNotMatch(await readFile(new URL('sitemap.xml',root),'utf8'),/\/legal-library\.html|\/library\//);
+const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
+if(production){const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>p==='/legal-library.html'||p.startsWith('/library/')).sort();assert.deepEqual(paths,[...release.paths].sort());}else assert.doesNotMatch(sitemap,/\/legal-library\.html|\/library\//);
 assert.ok(!(await readFile(new URL('feed.xml',root),'utf8')).includes('/legal-library.html'));
-assert.ok((await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
+if(!production)assert.ok((await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
+if(production){const tools=await readFile(new URL('legal-tools.html',root),'utf8');assert.ok(tools.includes('href="/legal-library.html"'));}
 console.log('LIB-004B: preview directory, '+visible.length+ ' visible records, category anchors, release visibility and preview navigation passed.');
 }
