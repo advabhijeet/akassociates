@@ -1,6 +1,7 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
+import {billingProfileToken,mutateBillingProfile} from "../src/billing-profile-mutations.mjs";
 import {readFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import {resolve} from "node:path";
@@ -462,6 +463,34 @@ try{
   assert.equal((await first("SELECT billing_name FROM billing_profile_versions WHERE audit_id='synthetic-bill-v1'")).billing_name,"Synthetic billing");
   assert.equal((await first("SELECT version_id FROM billing_profiles WHERE client_id='existing'")).version_id,"synthetic-bill-v2");
   console.log("P04.1B local D1 acceptance passed: additive billing profile schema, matched audit references, revision preservation and transaction rollback.");
+  // P04.1C exercise the actual engine, not just individual SQL statements.
+  const profileForm=async(action,clientId,revision="",extra={})=>({csrf:await billingProfileToken(raw,action,clientId,revision),client_id:clientId,revision,billing_name:"Synthetic engine profile",billing_address:"Synthetic address",...(action==="revise"?{reason:"Synthetic revision"}:{}),...extra});
+  const profilePost=(action,fields,principal=p,identity=access)=>mutateBillingProfile(db,principal,identity,raw,new Request(origin+"/office/billing/profiles/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fields)}),origin,action);
+  // Separate active synthetic client, with no previously seeded profile.
+  await run("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('synthetic-profile-client','SYN-BILL','Synthetic billing engine','individual')");
+  const engineClient="synthetic-profile-client",engineCreate=await profileForm("create",engineClient);
+  const enginePointer=async()=>(await first("SELECT version_id FROM billing_profiles WHERE client_id=?",engineClient))?.version_id;
+  for(const table of ["billing_profile_versions","billing_profiles"]){
+    await run("CREATE TRIGGER synthetic_profile_fail BEFORE INSERT ON "+table+" BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(profilePost("create",engineCreate));assert.deepEqual(await billingCounts(),[1,2,41]);
+    await run("DROP TRIGGER synthetic_profile_fail");
+  }
+  await run("CREATE TRIGGER synthetic_profile_fail BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END");
+  assert.equal((await profilePost("create",engineCreate)).status,409);assert.deepEqual(await billingCounts(),[1,2,41]);
+  await run("DROP TRIGGER synthetic_profile_fail");
+  assert.equal((await profilePost("create",engineCreate,{...p,role:"accounts"})).status,403);
+  assert.equal((await profilePost("create",engineCreate)).status,303);
+  assert.equal((await profilePost("create",engineCreate)).status,409);
+  const engineFirst=await enginePointer(),engineRevise=await profileForm("revise",engineClient,engineFirst);
+  const competingProfile=await profileForm("revise",engineClient,engineFirst,{billing_name:"Competing revision"});
+  await run("CREATE TRIGGER synthetic_profile_fail BEFORE UPDATE ON billing_profiles BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(profilePost("revise",engineRevise));assert.equal(await enginePointer(),engineFirst);assert.deepEqual(await billingCounts(),[2,3,42]);
+  await run("DROP TRIGGER synthetic_profile_fail");
+  const profileResults=await Promise.all([profilePost("revise",engineRevise),profilePost("revise",competingProfile)]);
+  assert.deepEqual(profileResults.map(x=>x.status).sort(),[303,409]);
+  assert.equal((await profilePost("create",engineCreate)).status,409);
+  assert.deepEqual(await billingCounts(),[2,4,43]);
+  console.log("P04.1C local D1 billing profile engine passed: Owner-only, replay, concurrent revision and suppressed-write rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");

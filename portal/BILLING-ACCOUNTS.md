@@ -191,3 +191,24 @@ failed-batch rollback are exercised in synthetic SQLite and actual
 local D1 tests. No billing endpoints, tax functionality, number
 allocation or external documents. Migration is committed only; do not
 apply remotely until reviewed staging gate. Exact-head CI pending.
+
+
+## P04.1C — billing profile mutation engine (backend first)
+
+Exact 5c47b37 passed all three workflows, 94/94 tests, zero reported
+vulnerabilities and actual local D1 0014 upgrade/rollback (portal run
+47976600524). New isolated engine accepts only create/revise operations
+from a verified active Owner, with exact path, Origin, bounded UTF-8
+form, explicit field whitelist, session/action/client/revision-bound
+15-minute HMAC token and operation UUID. It rechecks active client,
+session, role, immutable Access mapping and prior version inside D1
+batch. Audit, version and current pointer commit together; independent
+client-table integrity sentinel aborts suppressed version/pointer writes;
+suppressed audit produces no writes. Replay, concurrent stale revision,
+cross-client token, archive, revocation, malformed input and forced
+rollback are tested. Archived clients keep existing profiles; restore
+before new profile/revision. Name/address snapshots and reason only;
+tax fields remain deferred. No routes, UI, new migration or deployment
+in this increment; workspace read/form integration follows after CI.
+Privileged SQL tampering is outside application authorization; this is
+not an independent security audit. Exact new-head CI pending.
