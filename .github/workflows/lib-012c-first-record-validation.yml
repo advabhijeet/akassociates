@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e69b08eb9b32cae83e58fbabec7058fdd2d6b25a
+          ref: ccb838d0d574d3549aaf10b4a4d014d658932293
           path: candidate
           fetch-depth: 0
       - uses: actions/checkout@v4
@@ -62,7 +62,7 @@ jobs:
           m=json.loads((a/'release-manifest.json').read_text())
           n=json.loads((b/'release-manifest.json').read_text())
           assert m['release']=='b9d224e9cbb7efe847ae395b00480d29a48dfde1'
-          assert n['release']=='e69b08eb9b32cae83e58fbabec7058fdd2d6b25a'
+          assert n['release']=='ccb838d0d574d3549aaf10b4a4d014d658932293'
           expected={'/legal-library.html'}|{'/library/'+r['slug']+'.html' for r in rows if r['editorial']['state']=='published'}
           assert len(m['urls'])==111 and len(n['urls'])==113
           assert set(m['urls']) <= set(n['urls'])
