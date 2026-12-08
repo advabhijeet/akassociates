@@ -1,5 +1,6 @@
 import {BILLING_BASE,BILLING_DETAIL,isBillingPage,billingView} from "./billing-directory.mjs";
 import {canPerformBillingAction} from "./billing-policy.mjs";
+import {FEE_BASE,FEE_DETAIL,FEE_NEW,FEE_EDIT,isFeePage,isFeeEditor,feeView} from "./fee-directory.mjs";
 import {associateDirectory} from "./associate-directory.mjs";
 import {associateLinkScope} from "./associate-scope.mjs";
 import {ONBOARDING_DETAIL,isOnboardingPage,onboardingView} from "./onboarding-directory.mjs";
@@ -12,12 +13,12 @@ import {OWNER_MATTER_DETAIL,OWNER_MATTER_NEW,ownerMatterView,associateMatterView
 const pages=new Map([
   ["/office","Dashboard"],["/office/clients","Clients"],[OWNER_CLIENT_DETAIL,"Client details"],[OWNER_CLIENT_NEW,"Register client"],
   ["/office/matters","Cases & matters"],[OWNER_MATTER_DETAIL,"Matter details"],[OWNER_MATTER_NEW,"Register matter"],["/office/hearings","Hearings"],[HEARING_DETAIL,"Hearing details"],[HEARING_NEW,"Schedule hearing"],
-  ["/office/staff","Staff"],[STAFF_DETAIL,"Staff profile"],["/office/staff/onboarding","Staff onboarding"],[ONBOARDING_DETAIL,"Onboarding details"],[BILLING_BASE,"Billing"],[BILLING_DETAIL,"Billing profile"],["/office/account","My account"]
+  ["/office/staff","Staff"],[STAFF_DETAIL,"Staff profile"],["/office/staff/onboarding","Staff onboarding"],[ONBOARDING_DETAIL,"Onboarding details"],[BILLING_BASE,"Billing"],[BILLING_DETAIL,"Billing profile"],[FEE_BASE,"Fee arrangements"],[FEE_DETAIL,"Fee arrangement"],[FEE_NEW,"Record agreed fees"],[FEE_EDIT,"Revise agreed fees"],["/office/account","My account"]
 ]);
 export const isOfficePage=path=>pages.has(path);
 const legalRole=p=>p.role==="owner"||p.role==="associate";
 export const canViewOfficePage=(p,path)=>canAccessOffice(p)&&pages.has(path)&&
-  (isBillingPage(path)?canPerformBillingAction(p,"profile.read"):(path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_NEW||isStaffPage(path)||isOnboardingPage(path))?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
+  (isFeePage(path)?canPerformBillingAction(p,isFeeEditor(path)?"fee.write":"fee.read"):isBillingPage(path)?canPerformBillingAction(p,"profile.read"):(path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW||path===OWNER_MATTER_NEW||isStaffPage(path)||isOnboardingPage(path))?p.role==="owner":path==="/office"||path==="/office/account"||legalRole(p));
 const escape=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const formatNumber=n=>new Intl.NumberFormat("en-IN").format(n);
 const roleLabel=p=>({owner:"Owner",associate:"Associate",accounts:"Accounts"})[p.role];
@@ -114,8 +115,8 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const associateList=p.role==="associate"&&(path==="/office/matters"||path==="/office/clients");
   const hearingPage=path==="/office/hearings"||path===HEARING_DETAIL||path===HEARING_NEW;
   const onboardingPage=isOnboardingPage(path),staffPage=isStaffPage(path)||onboardingPage;
-  const billingPage=isBillingPage(path);
-  const view=billingPage?await billingView(db,p,url,raw,privateQuery):onboardingPage?await onboardingView(db,p,url,raw,cfg):staffPage?await staffView(db,p,url,raw,privateQuery):hearingPage?await hearingView(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url,raw):associateList?await associateDirectory(db,p,url,privateQuery):null;
+  const billingPage=isBillingPage(path)||isFeePage(path);
+  const view=isFeePage(path)?await feeView(db,p,url,raw,privateQuery):billingPage?await billingView(db,p,url,raw,privateQuery):onboardingPage?await onboardingView(db,p,url,raw,cfg):staffPage?await staffView(db,p,url,raw,privateQuery):hearingPage?await hearingView(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url,raw):associateList?await associateDirectory(db,p,url,privateQuery):null;
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=billingPage?"Manage billing details within your authorised financial scope.":path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";

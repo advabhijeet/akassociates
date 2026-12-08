@@ -1490,3 +1490,70 @@ test("P04.1D financial endpoint role isolation and private paginated directory",
     assert.equal((await f.req(base+"/search",{method:"POST",headers:h,body:"q=&status=all"})).status,401);
   }finally{f.sql.close();}
 });
+
+test("P04.2D Owner fee workspace: eligible picker, multi-row create/revise/end, history and escaped terms",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const s=await f.login("office","staff"),h={Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const base="/office/billing/fees",get=path=>f.req(path,{headers:h}),post=(path,body)=>f.req(path,{method:"POST",headers:h,body});
+    const hidden=html=>Object.fromEntries([...html.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+    const fields=(html)=>hidden(html.match(/<form class="client-edit" method="post"[\s\S]*?<\/form>/)[0]);
+    const billing=await get("/office/billing/profiles/detail?id=c1");
+    assert.equal((await post("/office/billing/profiles/create",new URLSearchParams({...hidden(await billing.text()),billing_name:"Synthetic bill",billing_address:"Address"}))).status,303);
+    const picker=await get(base+"/new?client=c1");assert.equal(picker.status,200);const pick=await picker.text();assert.match(pick,/MAT-1/);assert.doesNotMatch(pick,/MAT-2|Unassigned private matter|PRIVATE INTERNAL NOTE|<script/);
+    assert.equal((await get(base+"/new?client=c1&matter=m2")).status,404);
+    assert.equal((await get(base+"/new?client=c1&matter=m1&components=51")).status,400);
+    const form=await get(base+"/new?client=c1&matter=m1&components=2&instalments=2");assert.equal(form.status,200);assert.match(form.headers.get("content-security-policy"),/form-action 'self'/);
+    const formHtml=await form.text();assert.match(formHtml,/Fee component 2/);assert.match(formHtml,/Instalment 2/);
+    const terms=(html,scope,reason)=>{const b=new URLSearchParams({...fields(html),agreed_on:"2024-01-01",effective_start_on:"2024-01-01",effective_end_on:"",scope,agreement_basis:"PRIVATE AGREEMENT BASIS",...(reason?{reason}:{})});for(const [basis,label,amount] of [["fixed","Drafting <script>","100"],["stage","Filing","50"]]){b.append("component_basis",basis);b.append("component_label",label);b.append("component_amount",amount);}for(const [due,amount] of [["2024-01-01","75"],["2024-02-01","75"]]){b.append("instalment_due",due);b.append("instalment_amount",amount);}return b;};
+    const created=await post(base+"/create",terms(formHtml,"Old private scope"));assert.equal(created.status,303);
+    const url=new URL(created.headers.get("location")),id=url.searchParams.get("id"),detail=url.pathname+url.search;
+    assert.equal((await get(base+"?client=c1")).status,200);
+    const initial=await get(detail);assert.equal(initial.status,200);const html=await initial.text();assert.match(html,/Drafting &lt;script&gt;/);assert.doesNotMatch(html,/<script/);assert.match(html,/PRIVATE AGREEMENT BASIS/);
+    const editor=await get(base+"/edit?id="+id);assert.equal(editor.status,200);const revision=terms(await editor.text(),"New private scope","PRIVATE REVISION REASON");
+    assert.equal((await post(base+"/revise",revision)).status,303);assert.equal((await post(base+"/revise",revision)).status,409);
+    assert.match(await (await get(detail+"&version="+id)).text(),/Old private scope/);
+    assert.equal((await get(detail+"&version=unrelated")).status,404);
+    assert.equal((await get(base+"/edit?id="+id+"&components=1")).status,400);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    assert.equal((await get(base+"/edit?id="+id)).status,404);
+    const endedForm=fields(await (await get(detail)).text());
+    assert.equal((await post(base+"/end",new URLSearchParams({...endedForm,effective_end_on:"2024-03-01",reason:"End agreed terms"}))).status,303);
+    const ended=await get(detail);assert.equal(ended.status,200);assert.match(ended.headers.get("content-security-policy"),/form-action 'none'/);
+    assert.doesNotMatch(await ended.text(),/action="\/office\/billing\/fees\/end"/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_arrangement_versions").get().n,3);
+    assert.deepEqual(f.sql.prepare("PRAGMA foreign_key_check").all(),[]);
+  }finally{f.sql.close();}
+});
+test("P04.2D Accounts current projection only; fee routes deny unauthorized roles and stale sessions",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const owner=await f.login("office","staff"),h={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},base="/office/billing/fees";
+    const initial=await f.req("/office/billing/profiles/detail?id=c1",{headers:h});
+    const form=html=>Object.fromEntries([...html.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+    const post=(path,body,headers=h)=>f.req(path,{method:"POST",headers,body});
+    assert.equal((await post("/office/billing/profiles/create",new URLSearchParams({...form(await initial.text()),billing_name:"Permitted billing",billing_address:"Address"}))).status,303);
+    const editor=await f.req(base+"/new?client=c1&matter=m1",{headers:h});
+    const values=form((await editor.text()).match(/<form class="client-edit" method="post"[\s\S]*?<\/form>/)[0]);
+    const body=new URLSearchParams({...values,agreed_on:"2024-01-01",effective_start_on:"2024-01-01",effective_end_on:"",scope:"PRIVATE SCOPE",agreement_basis:"PRIVATE EVIDENCE",component_basis:"fixed",component_label:"Permitted financial component",component_amount:"50"});
+    const result=await post(base+"/create",body);assert.equal(result.status,303);
+    const u=new URL(result.headers.get("location")),detail=u.pathname+u.search,id=u.searchParams.get("id");
+    f.sql.exec("DELETE FROM portal_sessions WHERE user_id='staff'; UPDATE users SET role='accounts' WHERE id='staff'");
+    const accounts=await f.login("office","staff"),ah={...h,Cookie:accounts.cookie};
+    const read=await f.req(detail,{headers:ah});assert.equal(read.status,200);assert.match(read.headers.get("content-security-policy"),/form-action 'none'/);
+    const text=await read.text();assert.match(text,/Permitted financial component/);assert.match(text,/MAT-1/);assert.doesNotMatch(text,/PRIVATE SCOPE|PRIVATE EVIDENCE|Fee arrangement history|name="csrf"|Assigned &lt;script|PRIVATE INTERNAL NOTE/);
+    assert.equal((await f.req(detail+"&version="+id,{headers:ah})).status,400);
+    for(const path of [base+"/new?client=c1",base+"/edit?id="+id])assert.equal((await f.req(path,{headers:ah})).status,403);
+    for(const a of ["create","revise","end"])assert.equal((await post(base+"/"+a,body,ah)).status,403);
+    assert.equal((await f.req(base,{headers:{Cookie:accounts.cookie}})).status,403);
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await f.req(detail,{headers:ah})).status,303);
+    for(const role of ["associate","client"]){
+      if(role==="associate")f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+      const session=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff"),rh={...h,Cookie:session.cookie};
+      for(const path of [base,detail,base+"/new?client=c1",base+"/edit?id="+id])assert.equal((await f.req(path,{headers:rh})).status,403);
+      for(const a of ["create","revise","end"])assert.equal((await post(base+"/"+a,body,rh)).status,403);
+    }
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_arrangement_versions").get().n,1);
+  }finally{f.sql.close();}
+});

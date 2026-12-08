@@ -1,6 +1,8 @@
 import {BILLING_BASE,billingDetailHref} from "./billing-directory.mjs";
 import {canPerformBillingAction} from "./billing-policy.mjs";
 import {mutateBillingProfile} from "./billing-profile-mutations.mjs";
+import {mutateFeeArrangement} from "./fee-arrangement-mutations.mjs";
+import {feeDetailHref} from "./fee-directory.mjs";
 import {ATTEMPT_CAP, checkAuthLimit, expiredAttempts, expiredSessions} from "./auth-safeguards.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
 import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs";
@@ -269,7 +271,8 @@ export function createAuthHandler(deps = {}) {
         const picker=path==="/office/matters/pick-clients";
         const billingAction=path.match(/^\/office\/billing\/profiles\/(create|revise)$/)?.[1];
         const billingSearch=path===BILLING_BASE+"/search";
-        const allowed=billingAction||billingSearch||action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
+        const feeAction=path.match(/^\/office\/billing\/fees\/(create|revise|end)$/)?.[1];
+        const allowed=feeAction||billingAction||billingSearch||action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -284,6 +287,14 @@ export function createAuthHandler(deps = {}) {
           if(parsed.status===403)return denied();
           if(parsed.status!==200)return clientFormError(headers,400,"billing");
           return await officePage(db,p,BILLING_BASE,headers,new URL(BILLING_BASE,cfg.origin),readCookie(request,SESSION),parsed.fields);
+        }
+        if(feeAction){
+          if(!canPerformBillingAction(p,"fee.write"))return denied();
+          const result=await mutateFeeArrangement(db,p,access,readCookie(request,SESSION),request,cfg.origin,feeAction);
+          if(result.status===303)return redirect(cfg.origin+feeDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"billing");
+          if(result.status===403)return denied();
+          return unavailable();
         }
         if(billingAction){
           if(!canPerformBillingAction(p,"profile.write"))return denied();
