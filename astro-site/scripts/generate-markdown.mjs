@@ -41,7 +41,7 @@ function markdown(n,url){
  return inside();
 }
 export const markdownPath=pathname=>'/_ak-markdown'+(pathname==='/'?'/index.html':pathname)+'.md';
-export const eligible=pathname=>pathname==='/'||pathname==='/legal-updates.html'||/^\/updates\/[a-z0-9-]+\.html$/.test(pathname);
+export const eligible=pathname=>pathname==='/'||pathname==='/legal-updates.html'||/^\/(?:updates|library)\/[a-z0-9-]+\.html$/.test(pathname)||pathname==='/legal-library.html';
 export async function generateMarkdown(out,urls){
  let count=0;
  for(const url of urls){
