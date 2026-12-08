@@ -1,6 +1,6 @@
 ## 2026-12-08 IST — LIB-004B Legal Library interface (preview candidate)
 - Add responsive Citadel directory with six document categories, recent additions, amendment records, dated status, limitations, commencement and official-source links; render only published records.
-- Link from preview-only design system. Explicitly remove the library landing page from production output and prohibit library sitemap routes until public release approval.
+- Link from preview-only design system. Exclude the preview route before production bundling and fail closed during packaging; initial HTML-only removal changed a shared CSS asset and failed equivalence (run 47989328130). Prohibit library sitemap routes until public release approval.
 - Preserve empty real registry; test both empty and synthetic nonempty states in isolated CI, with no publication or new dependencies. Global navigation, search and individual document pages deferred.
 - Exact production-equivalence and preview validation required before promotion; no deployment or indexing authorised.
 
