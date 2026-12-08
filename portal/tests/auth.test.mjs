@@ -12,7 +12,7 @@ const headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer"};
 const json=(body,status,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 function fixture(overrides={}){
   const sql=new DatabaseSync(":memory:");
-  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql","0012_hearing_workflow.sql","0013_client_publication_drafts.sql","0014_billing_profiles.sql","0015_fee_arrangements.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
+  for(const name of ["0001_foundation.sql","0002_authentication.sql","0003_auth_rate_windows.sql","0004_client_revision.sql","0005_matter_revision.sql","0006_assignment_history.sql","0007_hearing_lifecycle.sql","0008_hearing_publication.sql","0009_staff_profiles.sql","0010_staff_onboarding.sql","0011_associate_matter_edits.sql","0012_hearing_workflow.sql","0013_client_publication_drafts.sql","0014_billing_profiles.sql","0015_fee_arrangements.sql","0016_fee_quotations.sql"]) sql.exec(readFileSync(new URL("../database/migrations/"+name,import.meta.url),"utf8"));
   for(const [id,role] of [["staff","owner"],["client","client"],["suspended","client"]]){
     sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)").run(id,issuer,id,id+"@example.test",role,id==="suspended"?"suspended":"active");
   }

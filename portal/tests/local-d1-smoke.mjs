@@ -572,6 +572,33 @@ try{
   assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),49);
   assert.equal((await first("SELECT scope FROM fee_arrangement_versions WHERE audit_id=?",firstFeeVersion)).scope,"Synthetic engine fee");
   console.log("P04.2C local D1 engine passed: guarded create/revise/end, exact schedules, replay/concurrency and suppressed-write rollback.");
+  // P04.2E.1: additive quotation schema on populated fee/billing fixture.
+  const quoteLegacy=async()=>Object.fromEntries(await Promise.all(
+    ["users","clients","matters","matter_clients","hearings","audit_events","billing_profiles","billing_profile_versions",...feeTables].map(async t=>[t,(await db.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()).results])));
+  const quoteBefore=await quoteLegacy();
+  await migration("0016_fee_quotations.sql");
+  assert.deepEqual(await quoteLegacy(),quoteBefore);
+  const quoteTables=["fee_quotations","fee_quotation_versions","fee_quotation_current","fee_quotation_components","fee_quotation_instalments"];
+  const quoteCounts=async()=>Promise.all(quoteTables.map(async t=>(await first("SELECT COUNT(*) n FROM "+t)).n));
+  assert.deepEqual(await quoteCounts(),[0,0,0,0,0]);
+  const quoteAudit=(event,action)=>db.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,?,'fee-quotation','synthetic-quote')").bind(event,p.userId,"billing.quote."+action);
+  const quoteVersion=(event,previous,priorStatus,action,status,reason,scope="Synthetic proposal")=>db.prepare("INSERT INTO fee_quotation_versions(audit_id,quotation_id,client_id,billing_profile_version_id,previous_version_id,previous_status,audit_action,status,proposed_on,scope,reason,schedule_principal_paise) VALUES(?,'synthetic-quote','existing','synthetic-bill-v2',?,?,?,?,'2024-01-01',?,?,300)").bind(event,previous,priorStatus,"billing.quote."+action,status,scope,reason);
+  const quoteChildren=(event,amount)=>[db.prepare("INSERT INTO fee_quotation_components VALUES(?,1,'fixed','Synthetic fee',300)").bind(event),db.prepare("INSERT INTO fee_quotation_instalments VALUES(?,1,'2024-01-02',?)").bind(event,amount)];
+  const quoteCreate=amount=>[db.prepare("INSERT INTO fee_quotations VALUES('synthetic-quote','existing',NULL)"),quoteAudit("quote-v1","create"),quoteVersion("quote-v1",null,null,"create","draft",null),...quoteChildren("quote-v1",amount),db.prepare("INSERT INTO fee_quotation_current(quotation_id,version_id,status) VALUES('synthetic-quote','quote-v1','draft')")];
+  await assert.rejects(db.batch(quoteCreate(0)));assert.deepEqual(await quoteCounts(),[0,0,0,0,0]);assert.deepEqual(await quoteLegacy(),quoteBefore);
+  await db.batch(quoteCreate(300));
+  const quoteTransition=(event,previous,priorStatus,action,status,reason,approved,scope)=>[quoteAudit(event,action),quoteVersion(event,previous,priorStatus,action,status,reason,scope),...quoteChildren(event,300),db.prepare("UPDATE fee_quotation_current SET version_id=?,status=?,approved_version_id=? WHERE quotation_id='synthetic-quote'").bind(event,status,approved)];
+  await db.batch(quoteTransition("quote-v2","quote-v1","draft","approve","approved",null,"quote-v2"));
+  await db.batch(quoteTransition("quote-v3","quote-v2","approved","reopen","draft","Replacement draft","quote-v2","Revised proposal"));
+  assert.equal((await first("SELECT approved_version_id FROM fee_quotation_current WHERE quotation_id='synthetic-quote'")).approved_version_id,"quote-v2");
+  await assert.rejects(db.batch(quoteTransition("quote-v4","quote-v3","draft","approve","approved",null,"quote-v2","Revised proposal")));
+  assert.deepEqual(await quoteCounts(),[1,3,1,3,3]);assert.equal(await count(),52);
+  await db.batch(quoteTransition("quote-v4","quote-v3","draft","approve","approved",null,"quote-v4","Revised proposal"));
+  await db.batch(quoteTransition("quote-v5","quote-v4","approved","withdraw","withdrawn","Withdraw proposal",null,"Revised proposal"));
+  assert.equal((await first("SELECT approved_version_id FROM fee_quotation_current WHERE quotation_id='synthetic-quote'")).approved_version_id,null);
+  assert.equal((await first("SELECT scope FROM fee_quotation_versions WHERE audit_id='quote-v2'")).scope,"Synthetic proposal");
+  assert.deepEqual(await quoteCounts(),[1,5,1,5,5]);assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),54);
+  console.log("P04.2E.1 local D1 quotation schema passed: populated upgrade, independent approval pointer, historical snapshots and batch rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
