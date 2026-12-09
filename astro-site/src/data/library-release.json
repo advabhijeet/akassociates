@@ -1,12 +1,24 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "enabled": true,
-  "approvedOn": "2026-12-08",
   "records": [
+    {
+      "id": "lib-000004",
+      "version": 2,
+      "sha256": "2ebaf3392c22bfb3a645dccf6d62b4c8671f444d08c8ef48932d4ed22864c734",
+      "approvedOn": "2026-12-09"
+    },
     {
       "id": "lib-000005",
       "version": 1,
-      "sha256": "70c7e34d9c03e3c1defdfabefda9079cdb74f02b6cd6e1ebfb814f0d93506ccc"
+      "sha256": "70c7e34d9c03e3c1defdfabefda9079cdb74f02b6cd6e1ebfb814f0d93506ccc",
+      "approvedOn": "2026-12-08"
+    },
+    {
+      "id": "lib-000008",
+      "version": 2,
+      "sha256": "9584dbb4ef65c4e9e1a822f999885d45d05848ff8a0fcf6312583c28b9e3d234",
+      "approvedOn": "2026-12-09"
     }
   ]
 }
