@@ -1,0 +1,66 @@
+name: LIB-014D prepare individually approved PDF candidate
+on:
+  push:
+    branches: [ci/lib-014d-prepare-approved-file]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Refuse duplicate candidate creation
+        run: test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@v4
+        with:
+          ref: release/lib-014d-gazette-pdf
+          fetch-depth: 0
+      - name: Verify exact candidate parent
+        run: |
+          test "$(git rev-parse HEAD)" = "2604ba69e6170f80049dee09e39169a6898aefe2"
+          test -z "$(git status --porcelain)"
+      - uses: actions/download-artifact@v4
+        with:
+          name: lib-014d-acquisition-evidence
+          run-id: 48374270748
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/lib-014d-evidence
+      - name: Stage only exact approved original bytes and file manifest
+        env:
+          EVIDENCE: ${{ runner.temp }}/lib-014d-evidence
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          root=pathlib.Path(os.environ['EVIDENCE'])
+          data=(root/'commencement-2023.pdf').read_bytes()
+          assert len(data)==908739
+          assert hashlib.sha256(data).hexdigest()=='e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e'
+          assert data.startswith(b'%PDF-')
+          manifest=pathlib.Path('astro-site/src/data/library-pdf-release.json')
+          assert json.loads(manifest.read_text())=={'schemaVersion':1,'files':[]}
+          target=pathlib.Path('astro-site/library-pdf-source/lib-000008/v2/commencement-2023-e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e.pdf')
+          assert not target.exists()
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(data)
+          manifest.write_text(json.dumps({"schemaVersion":1,"files":[{"instrumentId":"lib-000008","version":2,"sourceId":"commencement-2023","sha256":"e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e","byteLength":908739,"pageCount":2,"acquiredOn":"2026-12-09","verifiedOn":"2026-12-10","hostingApprovedOn":"2026-12-10","rightsBasis":"gazette-non-act","rightsEvidenceUrl":"https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html","rightsScope":"Section 52(1)(q)(i): unchanged two-page historical Gazette notification only; Government attribution retained; no claim of certified copy, current consolidation, or Ministry-wide permission.","originalFilename":"mediation-act-commencement-so-4384-e-2023.pdf"}]},indent=2)+'\n',encoding='utf-8')
+          doc=pathlib.Path('docs/planning/LIB-014D-GAZETTE-FILE-CLEARANCE.md')
+          with doc.open('a',encoding='utf-8') as f:
+              f.write('\n## Owner clearance — 10 December 2026 (IST)\nAfter the exact file, SHA-256, linearization warnings, expired signing certificate and unresolved source-terms limitation were presented, the owner explicitly instructed: "Very well, host it, if needed we can use R2 or Google Drive for hosting." Interpret approval narrowly for this exact Ministry copy, with the disclosed qualifications, not other PDFs or a new paid storage service. Static assets selected for this 908739-byte pilot. Owner file approval date 2026-12-10. Source bytes recovered from exact acquisition artifact and rechecked by size and SHA-256. Metadata approval and historical record snapshots unchanged. This candidate is not deployed; independent exact-commit cross-platform validation and separate production release procedure remain required. Copyright Office section 52(1)(q)(i) source rechecked; Ministry website policies URL returned no readable text. No blanket source permission claimed.\n')
+          print('Verified exact approved source bytes and staged manifest; no production deployment.')
+          PY
+      - name: Confirm exact changes and commit only to isolated candidate branch
+        run: |
+          set -e
+          git add -- 'astro-site/library-pdf-source/lib-000008/v2/commencement-2023-e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e.pdf' astro-site/src/data/library-pdf-release.json 'docs/planning/LIB-014D-GAZETTE-FILE-CLEARANCE.md'
+          python - <<'PY'
+          import subprocess
+          expected={'astro-site/library-pdf-source/lib-000008/v2/commencement-2023-e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e.pdf','astro-site/src/data/library-pdf-release.json','docs/planning/LIB-014D-GAZETTE-FILE-CLEARANCE.md'}
+          actual=set(subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines())
+          assert actual==expected,(actual,expected)
+          PY
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "release: stage exact owner-approved historical Gazette PDF"
+          test "$(git rev-parse HEAD^)" = "2604ba69e6170f80049dee09e39169a6898aefe2"
+          git push origin HEAD:refs/heads/release/lib-014d-gazette-pdf
+          git rev-parse HEAD
+      - run: echo 'Only the isolated release candidate branch changed. No promotion, deployment, public indexing or paid storage provisioning.'
