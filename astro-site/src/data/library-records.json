@@ -23,8 +23,8 @@
     ],
     "issuedOn": "2022-02-22",
     "publishedInGazetteOn": "2022-02-25",
-    "overview": "The rules establish the electronic filing framework for proceedings before the Delhi High Court and notified categories of proceedings before subordinate courts and tribunals. Commencement is governed by separate court notifications rather than the year in the short title.",
-    "limitations": "The corrected 2022 edition is listed by the Court but its PDF could not be fetched during this review. This is a source-specific reference, not a certified consolidated text. The 2024 extension notice, corrigendum text, subsequent amendments, tribunal-specific coverage and portal practice require further checking before filing.",
+    "overview": "The rules establish the electronic filing framework for the Delhi High Court and notified categories of subordinate court and tribunal proceedings. The corrected 2022 base edition and phased commencement notices are distinct from the later amendments and extensions. From 1 April 2024 the notified district-court coverage extends to civil cases including Family Court cases, and criminal complaint cases; this does not establish universal criminal or tribunal coverage.",
+    "limitations": "This is a link-only reference to the corrected 2022 base edition and selected later notices, not a certified current consolidation. The original Rule 3.4 file-size wording in that edition was superseded by the 2026 amendment. Check all applicable later rules, tribunal-specific notifications and actual portal requirements before filing. The 2024 extension was corroborated in official extracted text; fresh rendered-page verification of that extension remains unavailable.",
     "attribution": "High Court of Delhi; original editorial summary by Chambers of AK.",
     "versions": [
       {
@@ -114,6 +114,141 @@
             ]
           }
         ]
+      },
+      {
+        "number": 2,
+        "asOf": null,
+        "acquiredOn": "2026-12-09",
+        "verifiedOn": "2026-12-09",
+        "reviewOn": "2027-01-08",
+        "changeNote": "Recovered official corrected 2022 edition and 2024 extension. Selected corrected-edition pages visually checked; extension extracted text corroborated by official cause-list reproduction, fresh screenshot unavailable. Prior version retained. Historical source scope only.",
+        "sources": [
+          {
+            "id": "rules-listing",
+            "url": "https://delhihighcourt.nic.in/web/node/1828",
+            "authority": "High Court of Delhi",
+            "citation": "No. 11/Rules/DHC, 22 February 2022; corrected per No. 48/Rules/DHC, 4 April 2022",
+            "kind": "official-guidance",
+            "language": "English",
+            "edition": "Official corrected-edition listing; corrected PDF linked separately",
+            "pages": null,
+            "accessedOn": "2026-12-08"
+          },
+          {
+            "id": "commencement-2022",
+            "url": "https://delhihighcourt.nic.in/files/Notifications%20and%20Practice%20Directions/notificationfile_v8cmqq37vqx.pdf",
+            "authority": "High Court of Delhi",
+            "citation": "No. 12/Rules/DHC, 22 February 2022; Delhi Gazette Part II, Section I, No. 3 (NCTD 470), 23 February 2022",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Official notification with Gazette publication endorsement",
+            "pages": 1,
+            "accessedOn": "2026-12-08"
+          },
+          {
+            "id": "amendment-2025",
+            "url": "https://delhihighcourt.nic.in/files/2025-11/notifications-and-practice-directions/notification_no._96_dated_18.11.2025.pdf",
+            "authority": "High Court of Delhi",
+            "citation": "No. 96/Rules/DHC, 18 November 2025; Delhi Gazette Part II, Section I, No. 54 (NCTD 335)",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Official amendment; extracted text corroborated, fresh screenshot unavailable",
+            "pages": 1,
+            "accessedOn": "2026-12-08"
+          },
+          {
+            "id": "amendment-2026",
+            "url": "https://delhihighcourt.nic.in/files/2026-02/notifications-and-practice-directions/12_0.pdf",
+            "authority": "High Court of Delhi",
+            "citation": "No. 6/Rules/DHC, 24 January 2026; Delhi Gazette Part II, Section I, No. 05 (NCTD 432), 27 January 2026",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Official notification with Gazette publication endorsement",
+            "pages": 1,
+            "accessedOn": "2026-12-08"
+          },
+          {
+            "id": "corrected-edition",
+            "url": "https://delhihighcourt.nic.in/files/2025-03/notificationfile_x74gtj7yaky.pdf",
+            "authority": "High Court of Delhi",
+            "citation": "No. 11/Rules/DHC, 22 February 2022; corrected per No. 48/Rules/DHC, 4 April 2022",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Corrected 2022 edition including appendices; selected pages visually inspected",
+            "pages": 106,
+            "accessedOn": "2026-12-09"
+          },
+          {
+            "id": "extension-2024",
+            "url": "https://delhihighcourt.nic.in/web/sites/default/files/Notifications%20and%20Practice%20Directions/81832574365fbf1c572a83.pdf",
+            "authority": "High Court of Delhi",
+            "citation": "No. 19/Rules/DHC, 14 March 2024; Delhi Gazette Part II, Section I, No. 11 (NCTD 476)",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Official extension notification; extracted text corroborated, screenshot unavailable",
+            "pages": null,
+            "accessedOn": "2026-12-09"
+          },
+          {
+            "id": "extension-corroboration",
+            "url": "https://delhihighcourt.nic.in/files/2024-04/249737615660be64aab9ce.pdf#page=3",
+            "authority": "High Court of Delhi",
+            "citation": "Official court cause list reproducing No. 19/Rules/DHC dated 14 March 2024",
+            "kind": "official-guidance",
+            "language": "English",
+            "edition": "Official corroborating reproduction; extracted text",
+            "pages": null,
+            "accessedOn": "2026-12-09"
+          }
+        ],
+        "status": {
+          "state": "partially-amended",
+          "scope": "Corrected base edition and selected phased commencement, 2024 extension, Rule 4.1(iii) insertion and Rule 3.4 substitution identified. This is not an exhaustive amendment history or guarantee of current portal practice.",
+          "asOf": "2026-12-09",
+          "evidence": [
+            "rules-listing",
+            "commencement-2022",
+            "amendment-2025",
+            "amendment-2026",
+            "corrected-edition",
+            "extension-2024",
+            "extension-corroboration"
+          ]
+        },
+        "effectiveDates": [
+          {
+            "provisions": [
+              "All High Court case categories",
+              "District Court petitions, appeals and revisions filed by specified governments, local bodies, state instrumentalities and public sector undertakings"
+            ],
+            "effectiveOn": "2022-03-01",
+            "sourceIds": [
+              "commencement-2022"
+            ]
+          },
+          {
+            "provisions": [
+              "District Court commercial suits and applications",
+              "District Court complaints under Section 138, Negotiable Instruments Act, 1881",
+              "District Court appeals and revisions"
+            ],
+            "effectiveOn": "2022-04-01",
+            "sourceIds": [
+              "commencement-2022"
+            ]
+          },
+          {
+            "provisions": [
+              "Delhi District Court civil cases including Family Court cases",
+              "Delhi District Court criminal complaint cases"
+            ],
+            "effectiveOn": "2024-04-01",
+            "sourceIds": [
+              "extension-2024",
+              "extension-corroboration"
+            ]
+          }
+        ]
       }
     ],
     "relations": [],
@@ -125,11 +260,21 @@
           "Electronic filing"
         ],
         "reviewReason": "Check filing instructions and current technical requirements before relying on the checklist."
+      },
+      {
+        "type": "article",
+        "href": "/updates/commercial-suit-filing-procedure-delhi.html",
+        "provisions": [
+          "E-filing Rules",
+          "Rule 3.4",
+          "Commencement and extension"
+        ],
+        "reviewReason": "Review applicable filing categories, later size limits and current court/portal requirements before relying on the Delhi guide."
       }
     ],
     "clearance": {
       "decision": "link-only",
-      "approvedOn": "2026-12-08"
+      "approvedOn": "2026-12-09"
     },
     "editorial": {
       "state": "approved",
@@ -384,7 +529,7 @@
     "issuedOn": "2023-10-09",
     "publishedInGazetteOn": "2023-10-09",
     "overview": "Issued under Section 1(3) of the Mediation Act, 2023, this notification appoints 9 October 2023 as the commencement date for the specified provisions listed in the record.",
-    "limitations": "The notice covers only the listed provisions. It does not commence Sections 61 or 64, and does not establish whether later notifications commence additional provisions or affect the present legal position.",
+    "limitations": "This historical notice commences only the listed provisions. It does not commence Sections 61 or 64. It neither proves nor disproves later commencement of additional provisions; verify subsequent notifications before relying on present legal operation.",
     "attribution": "Government of India, Department of Legal Affairs; original editorial summary by Chambers of AK.",
     "versions": [
       {
@@ -432,6 +577,65 @@
             ]
           }
         ]
+      },
+      {
+        "number": 2,
+        "asOf": "2023-10-09",
+        "acquiredOn": "2026-12-09",
+        "verifiedOn": "2026-12-09",
+        "reviewOn": "2027-01-08",
+        "changeNote": "Original Gazette English page 2 visually inspected in recovered e-Gazette copy; Department of Legal Affairs extracted copy corroborates provision list. No change to historical commencement date or provisions. Prior version retained.",
+        "sources": [
+          {
+            "id": "commencement-2023",
+            "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+            "authority": "Ministry of Law and Justice, Department of Legal Affairs",
+            "citation": "S.O. 4384(E), 9 October 2023; Gazette of India Extraordinary, Part II, Section 3(ii), No. 4213",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Department of Legal Affairs copy; extracted text corroborated",
+            "pages": 2,
+            "accessedOn": "2026-12-09"
+          },
+          {
+            "id": "original-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2023/249277.pdf#page=2",
+            "authority": "Ministry of Law and Justice, Department of Legal Affairs",
+            "citation": "S.O. 4384(E), 9 October 2023; Gazette of India Extraordinary, Part II, Section 3(ii), No. 4213; CG-DL-E-09102023-249277",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Original Gazette; English page 2 visually inspected",
+            "pages": 2,
+            "accessedOn": "2026-12-09"
+          }
+        ],
+        "status": {
+          "state": "historical",
+          "scope": "The specified commencement event on 9 October 2023 is established by the original Gazette. This historical notice does not certify the completeness of later commencement history or operation of the entire Act.",
+          "asOf": "2026-12-09",
+          "evidence": [
+            "original-gazette",
+            "commencement-2023"
+          ]
+        },
+        "effectiveDates": [
+          {
+            "provisions": [
+              "Section 1",
+              "Section 3",
+              "Section 26",
+              "Sections 31–38",
+              "Sections 45–47",
+              "Sections 50–54",
+              "Sections 56–57"
+            ],
+            "effectiveOn": "2023-10-09",
+            "sourceIds": [
+              "original-gazette",
+              "commencement-2023"
+            ]
+          }
+        ]
       }
     ],
     "relations": [
@@ -463,11 +667,20 @@
           "Section 12A, Commercial Courts Act"
         ],
         "reviewReason": "Check whether subsequent commencement alters the applicable commercial pre-institution mediation procedure."
+      },
+      {
+        "type": "article",
+        "href": "/updates/commercial-suit-filing-procedure-delhi.html",
+        "provisions": [
+          "Section 64 and Ninth Schedule",
+          "Section 12A, Commercial Courts Act"
+        ],
+        "reviewReason": "Recheck any later commencement affecting the applicable pre-institution mediation regime in the Delhi filing guide."
       }
     ],
     "clearance": {
       "decision": "link-only",
-      "approvedOn": "2026-12-08"
+      "approvedOn": "2026-12-09"
     },
     "editorial": {
       "state": "approved",
