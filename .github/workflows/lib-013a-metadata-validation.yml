@@ -1,0 +1,158 @@
+name: LIB-013A unpublished metadata validation
+on:
+  push:
+    branches: [ci/lib-013a-metadata-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b6e2cb26bca1fcf8861c0e11245aada28d151f3c
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 22b1d70245ea95d75bfad8ccb41c6bd91aae6a7a
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently build accepted and revised sources
+        run: |
+          set -e
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Registry, immutable history, release gate, dependency and production regressions
+        working-directory: candidate/astro-site
+        run: |
+          set -e
+          node scripts/test-library-registry.mjs b6e2cb26bca1fcf8861c0e11245aada28d151f3c
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/test-library-search.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+      - name: Confirm exact unpublished revisions and production equivalence
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('baseline/astro-site')
+          b=pathlib.Path('candidate/astro-site')
+          def j(p): return json.loads(p.read_text())
+          old={r['id']:r for r in j(a/'src/data/library-records.json')}
+          new={r['id']:r for r in j(b/'src/data/library-records.json')}
+          assert set(old)==set(new)
+          revised={'lib-000004','lib-000008'}
+          for k,r in new.items():
+              if k not in revised: assert r==old[k]
+              else:
+                  assert r['versions'][:-1]==old[k]['versions']
+                  assert r['versions'][-1]['number']==2
+                  assert r['editorial']=={'state':'approved','publishedAt':None,'modifiedAt':None}
+                  assert r['relations']==old[k]['relations']
+                  assert r['clearance']['decision']=='link-only'
+          assert (a/'src/data/library-release.json').read_bytes()==(b/'src/data/library-release.json').read_bytes()
+          def files(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          assert files(a/'dist-production')==files(b/'dist-production'),'Unpublished revision altered production assets'
+          x=j(a/'dist-production/release-manifest.json');y=j(b/'dist-production/release-manifest.json')
+          assert x.pop('release')=='b6e2cb26bca1fcf8861c0e11245aada28d151f3c'
+          assert y.pop('release')=='22b1d70245ea95d75bfad8ccb41c6bd91aae6a7a'
+          assert x==y and len(x['urls'])==114
+          assert len(list((b/'dist-production/_ak-markdown').rglob('*.md')))==79
+          assert (b/'dist-production/feed.xml').read_text().count('<item>')==75
+          print('PASS: two append-only revisions, three unchanged records, unchanged exact approval manifest, byte-identical production output except release marker')
+          PY
+      - name: Review-only build and packaging refusal
+        working-directory: candidate/astro-site
+        run: |
+          npm run build:library-review
+          if node scripts/prepare-worker-preview.mjs; then
+            echo 'Review output unexpectedly packageable'; exit 1
+          fi
+      - name: Install independent Chromium tooling
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Review-only browser search and revised detail checks
+        working-directory: candidate/astro-site
+        run: |
+          set -e
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist >/tmp/lib-013a-review.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl --silent --fail http://127.0.0.1:8765/legal-library.html >/dev/null && break; sleep 1; done
+          LIBRARY_PLAYWRIGHT_DIR="$PWD" node scripts/test-library-search-browser.mjs
+          node --input-type=module - <<'NODE'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch();
+          try{
+            for(const width of [390,1280]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              for(const slug of ['delhi-high-court-e-filing-rules-2021','mediation-act-commencement-so-4384-e-2023']){
+                await page.goto('http://127.0.0.1:8765/library/'+slug+'.html');
+                assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex,nofollow');
+                assert.equal(await page.locator('[data-library-detail]').getAttribute('data-editorial-state'),'approved');
+                assert.ok(await page.locator('#version-1').isVisible());
+                assert.ok(await page.locator('#version-2').isVisible());
+                assert.ok(await page.locator('a[href="/updates/commercial-suit-filing-procedure-delhi.html"]').isVisible());
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              }
+              assert.deepEqual(errors,[]);await page.close();
+            }
+          }finally{await browser.close();}
+          console.log('PASS: revised detail pages, retained v1 history, canonical resource links, desktop/mobile rendering and noindex');
+          NODE
+      - name: Disposable exact release projection (not an approval)
+        working-directory: candidate/astro-site
+        run: |
+          set -e
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {resolveLibraryRelease,recordDigest} from './src/data/library-release.mjs';
+          const records='src/data/library-records.json',gate='src/data/library-release.json';
+          const rows=JSON.parse(readFileSync(records,'utf8')),manifest=JSON.parse(readFileSync(gate,'utf8'));
+          const timestamp='2027-01-08T10:00:00+05:30';
+          for(const r of rows.filter(x=>['lib-000004','lib-000008'].includes(x.id))){
+            r.editorial={state:'published',publishedAt:timestamp,modifiedAt:timestamp};
+            manifest.records.push({id:r.id,version:2,sha256:recordDigest(r)});
+          }
+          manifest.approvedOn='2027-01-08';
+          assert.deepEqual(resolveLibraryRelease(rows,manifest).records.map(r=>r.id),['lib-000004','lib-000005','lib-000008']);
+          writeFileSync(records,JSON.stringify(rows));writeFileSync(gate,JSON.stringify(manifest));
+          NODE
+          npm run build:production
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync,existsSync} from 'node:fs';
+          const root='dist-production',old=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json')),next=JSON.parse(readFileSync(root+'/release-manifest.json'));
+          const origin='https://chambersofak.in';
+          const added=['/library/delhi-high-court-e-filing-rules-2021.html','/library/mediation-act-commencement-so-4384-e-2023.html'];
+          assert.equal(Object.keys(next.urls).length,116);
+          assert.deepEqual(Object.keys(next.urls).filter(u=>!(u in old.urls)).sort(),added.map(p=>origin+p).sort());
+          assert.ok(Object.keys(old.urls).every(u=>u in next.urls));
+          assert.equal(readdirSync(root+'/_ak-markdown',{recursive:true}).filter(p=>p.endsWith('.md')).length,81);
+          assert.equal(readFileSync(root+'/feed.xml','utf8'),readFileSync('../../baseline/astro-site/dist-production/feed.xml','utf8'));
+          for(const slug of ['mediation-act-2023','delhi-e-filing-rule-4-amendment-2025']){
+            assert.ok(!existsSync(root+'/library/'+slug+'.html'));
+            assert.ok(!existsSync(root+'/_ak-markdown/library/'+slug+'.html.md'));
+          }
+          console.log('PASS: disposable three-instrument projection; 116 canonicals, 81 Markdown representations, unchanged 75-item RSS, two withheld records absent');
+          NODE
+          git restore src/data/library-records.json src/data/library-release.json
+          rm -rf dist dist-production .astro
+      - run: echo 'Validation only. No deployment, review output upload, permanent publication or search submission.'
