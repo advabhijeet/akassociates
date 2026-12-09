@@ -6,6 +6,12 @@ Status: staging authentication deployed and exercised with synthetic client data
 
 One repository; independently deployed Cloudflare Worker; D1 for relational records; private Google Drive for authorised documents; R2 deferred. Staging host: portal-staging.chambersofak.in, with /office and /client namespaces. Production host is not deployed. The staging custom domain is declared in Wrangler; workers.dev and preview URLs remain disabled. No route provides private records. The health endpoint returns only a generic service status. No hardcoded user, password, token, real case data or secret.
 
+## Local workspace layout (9 December 2026)
+
+The owner consolidated the shared Git repository and linked worktrees under `D:\Codex\Chambers-of-AK`. The primary repository is `portal`, the application subdirectory is `portal\portal`, and the separate public Astro worktree is `website\astro-site`. Database exports and recovery evidence are kept under `backups` and `archive`; they are not application assets and must not be committed, deployed or deleted without separate clearance. Existing untracked Wrangler configuration and state were preserved. Git worktree repair and the original commit checks passed after relocation.
+
+The primary portal checkout was verified on the historical `feature/ak-portal-office-workspace` at `9247c3a`; this is a local-path record, not confirmation that it contains the latest portal release candidate. Before any portal development, staging or migration operation, verify the exact branch, commit, working-tree status, dedicated rehearsal worktree and independent Cloudflare account against the current portal milestone documents. Use a dedicated worktree for each separately authorised rehearsal under the consolidated project root when practical. Do not switch or overwrite a dirty checkout or infer deployment readiness from this note. Public website publication remains exclusively on `astro-migration`. This path-only reconciliation does not authorise portal code changes, database migrations, deployment or real-client data.
+
 ## Local verification
 
 From the repository root, run:
