@@ -1,0 +1,104 @@
+name: DEL-C01 closeout validation (no deployment or submission)
+on:
+  push:
+    branches: [ci/del-c01-closeout]
+permissions:
+  contents: read
+jobs:
+  closeout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ccb838d0d574d3549aaf10b4a4d014d658932293
+          path: previous
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 001a64b8c5615a96fb10d9a151b6f80e282470fd
+          path: deployed
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build exact prior and deployed release
+        run: |
+          set -e
+          for dir in previous deployed; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Validate live release and review scoped IndexNow dry run
+        working-directory: deployed/astro-site
+        run: |
+          curl --fail --silent --show-error --max-time 30 https://chambersofak.in/release-manifest.json -o ../../live-release-manifest.json
+          printf '%s\n' '["https://chambersofak.in/updates/commercial-suit-filing-procedure-delhi.html"]' > ../../scope.json
+          node scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json > ../../indexnow-scope-report.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const j=p=>JSON.parse(readFileSync(p,'utf8'));
+          const before=j('../../previous/astro-site/dist-production/release-manifest.json'),after=j('dist-production/release-manifest.json'),live=j('../../live-release-manifest.json'),report=j('../../indexnow-scope-report.json'),scope=j('../../scope.json');
+          assert.equal(before.release,'ccb838d0d574d3549aaf10b4a4d014d658932293');
+          assert.equal(after.release,'001a64b8c5615a96fb10d9a151b6f80e282470fd');
+          assert.deepEqual(live,after);
+          assert.equal(Object.keys(before.urls).length,113);
+          assert.equal(Object.keys(after.urls).length,114);
+          assert.deepEqual(Object.keys(after.urls).filter(u=>!(u in before.urls)),scope);
+          assert.deepEqual(report.changed,scope);
+          assert.deepEqual(report.allRemoved,[]);
+          assert.deepEqual(report.removed,[]);
+          assert.equal(report.scoped,true);assert.equal(report.mode,'dry run');
+          console.log(JSON.stringify({selected:report.changed,excluded:report.excluded,allChanged:report.allChanged,removed:report.allRemoved},null,2));
+          NODE
+      - name: Install browser tools
+        working-directory: deployed/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Live article rendering and screenshot evidence
+        working-directory: deployed/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import {mkdirSync,writeFileSync} from 'node:fs';
+          const origin='https://chambersofak.in',path='/updates/commercial-suit-filing-procedure-delhi.html';
+          const browser=await chromium.launch({headless:true});
+          mkdirSync('../../screenshots',{recursive:true});
+          const report=[];
+          try{
+            for(const width of [1280,390]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
+              assert.equal(res.status(),200);
+              await page.locator('h1').waitFor({state:'visible'});
+              const img=page.locator('img[src*="citadel-thumb-commercial-suit-filing-procedure-delhi.jpg"]').first();
+              await img.scrollIntoViewIfNeeded();await img.evaluate(i=>i.decode());
+              const metrics=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelector('h1')?.textContent?.trim(),canonical:document.querySelector('link[rel="canonical"]')?.href,images:[...document.querySelectorAll('img[src*="citadel-thumb-commercial-suit-filing-procedure-delhi.jpg"]')].map(i=>({width:i.naturalWidth,height:i.naturalHeight,alt:i.alt})),headings:document.querySelectorAll('[data-reading-body] h2').length}));
+              assert.ok(metrics.scrollWidth<=width+1,JSON.stringify(metrics));
+              assert.equal(metrics.canonical,origin+path);
+              assert.ok(metrics.images.some(i=>i.width===1200&&i.height===675&&i.alt.length));
+              assert.ok(metrics.headings>=8);
+              await page.evaluate(()=>scrollTo(0,0));
+              await page.screenshot({path:'../../screenshots/article-'+width+'.png',timeout:30000});
+              await page.screenshot({path:'../../screenshots/article-full-'+width+'.png',fullPage:true,timeout:30000});
+              assert.deepEqual(errors,[]);
+              report.push({width,...metrics,errors});
+              await page.close();
+            }
+          }finally{await browser.close();}
+          writeFileSync('../../browser-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del-c01-closeout-evidence
+          path: |
+            indexnow-scope-report.json
+            scope.json
+            live-release-manifest.json
+            browser-report.json
+            screenshots/
+      - run: echo 'Read-only checks and dry run; no deployment or submission.'
