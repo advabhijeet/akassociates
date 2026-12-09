@@ -102,6 +102,6 @@ for(const f of ['google3164979181871a1d.html','5c688070aeba92b5256f3a4590fd4c6e.
 await import('./test-library-preview.mjs');
 
 // LIB-014B: reject unapproved static PDFs in all preview and production builds.
-const {assertPdfHostingDisabled}=await import('../src/data/library-pdf-release.mjs');
-assertPdfHostingDisabled();
+const {validatePdfBuildInputs}=await import('../src/data/library-pdf-release.mjs');
+validatePdfBuildInputs();
 await import('./test-library-pdf-release.mjs');

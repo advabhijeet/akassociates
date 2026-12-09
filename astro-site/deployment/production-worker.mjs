@@ -1,4 +1,5 @@
 import preview from './worker.mjs';
+import {isPdfReserved,serveLibraryPdf} from './library-pdf-serving.mjs';
 import {eligible,markdownPath,wantsMarkdown} from './markdown-negotiation.mjs';
 import {secureResponse} from './security-headers.mjs';
 const origin='https://chambersofak.in';
@@ -8,6 +9,7 @@ async function serve(request,env){
   if(u.origin==='https://www.chambersofak.in'&&['GET','HEAD'].includes(request.method)){u.hostname='chambersofak.in';return new Response(null,{status:301,headers:{Location:u.href}});}
   return new Response('Not found',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow'}});
  }
+ if(isPdfReserved(u.pathname))return serveLibraryPdf(request,env);
  if(u.pathname==='/_ak-markdown'||u.pathname.startsWith('/_ak-markdown/'))return new Response('Not found',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
  if(u.pathname==='/design-system.html'||u.pathname==='/design-system')return new Response('Not found',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow'}});
  const r=await preview.fetch(request,env);const headers=new Headers(r.headers);

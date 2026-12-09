@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DisclaimerNotice from '../components/DisclaimerNotice.astro';
 import {getCollection} from 'astro:content';
+import {loadLibraryPdfRelease} from '../data/library-pdf-release.mjs';
 
 export async function getStaticPaths(){
  const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
@@ -11,6 +12,7 @@ export async function getStaticPaths(){
 const {record:r,records}=Astro.props;
 const publicMode=process.env.AK_BUILD_TARGET==='production';
 const latest=r.versions[r.versions.length-1];
+const hosted=publicMode?loadLibraryPdfRelease().filter(f=>f.instrumentId===r.id):[];
 const byId=new Map(records.map(x=>[x.id,x]));
 const date=(d:string|null)=>d?new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'Not established';
 const types:Record<string,string>={act:'Act',amendment:'Amending instrument',rule:'Rule',regulation:'Regulation',notification:'Notification',circular:'Circular','practice-direction':'Practice direction',judgment:'Judgment',order:'Order',form:'Official form','fee-schedule':'Fee schedule',report:'Report',specimen:'Specimen'};
@@ -43,7 +45,7 @@ const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdict
      <h3>Recorded commencement</h3>{latest.effectiveDates.length?<ul>{latest.effectiveDates.map(d=><li><strong>{d.provisions.join(', ')}</strong> — {date(d.effectiveOn)}<ul>{evidence(latest,d.sourceIds).map(s=><li><a href={s.url} rel="external">{s.citation??s.authority}</a></li>)}</ul></li>)}</ul>:<p class="muted">No provision-specific commencement dates recorded. This does not establish that the instrument is wholly in force.</p>}
     </section>
     <section id="versions"><p class="eyebrow">04 / Source history</p><h2>Versions &amp; official sources</h2><p class="muted">Version numbers refer to library reference snapshots, not official consolidated editions.</p>
-    {[...r.versions].reverse().map(v=><article class="instrument-version" id={'version-'+v.number}><h3>Version {v.number}{v.number===latest.number?' — latest reference':''}</h3><p class="muted">Source as of {date(v.asOf)} · Verified {date(v.verifiedOn)} · {statuses[v.status.state]} as of {date(v.status.asOf)}</p><p>{v.changeNote}</p><p><strong>Status scope:</strong> {v.status.scope}</p><ul class="instrument-sources">{v.sources.map(s=><li id={'source-'+v.number+'-'+s.id}><a href={s.url} rel="external">{s.citation??s.authority} <span aria-hidden="true">↗</span></a><small>{s.authority} · {s.language}{s.edition?' · '+s.edition:''}{s.pages?' · '+s.pages+' pages':''} · Accessed {date(s.accessedOn)}</small></li>)}</ul></article>)}
+    {[...r.versions].reverse().map(v=><article class="instrument-version" id={'version-'+v.number}><h3>Version {v.number}{v.number===latest.number?' — latest reference':''}</h3><p class="muted">Source as of {date(v.asOf)} · Verified {date(v.verifiedOn)} · {statuses[v.status.state]} as of {date(v.status.asOf)}</p><p>{v.changeNote}</p><p><strong>Status scope:</strong> {v.status.scope}</p><ul class="instrument-sources">{v.sources.map(s=><li id={'source-'+v.number+'-'+s.id}><a href={s.url} rel="external">{s.citation??s.authority} <span aria-hidden="true">↗</span></a><small>{s.authority} · {s.language}{s.edition?' · '+s.edition:''}{s.pages?' · '+s.pages+' pages':''} · Accessed {date(s.accessedOn)}</small>{hosted.filter(f=>f.version===v.number&&f.sourceId===s.id).map(f=><div data-library-pdf={f.sha256}><p><strong>Archived PDF copy</strong> · {f.pageCount} {f.pageCount===1?'page':'pages'} · {(f.byteLength/1024/1024).toFixed(2)} MiB</p><small>Acquired {date(f.acquiredOn)} · Verified {date(f.verifiedOn)} · Original bytes, not a certified copy or current consolidation.</small><p><a href={f.path} target="_blank" rel="noopener noreferrer" aria-label={'View PDF (opens in a new tab): '+(s.citation??s.authority)}>View PDF</a> · <a href={f.path} download={f.originalFilename} aria-label={'Download PDF: '+(s.citation??s.authority)}>Download PDF</a></p><details><summary>File integrity</summary><small>SHA-256: {f.sha256}</small></details></div>)}</li>)}</ul></article>)}
     </section>
     <section id="relationships"><p class="eyebrow">05 / Linked instruments</p><h2>Related instruments</h2>
     {links.length?<ul class="instrument-links">{links.map(({rel,other,label,owner})=><li><p class="eyebrow">{label}</p><a href={'/library/'+other.slug+'.html'}>{other.title}</a><p>{rel.provisions.join(', ')} · Effective date: {date(rel.effectiveOn)}</p><small>Relationship evidence: {evidence(owner.versions[rel.sourceVersion-1],rel.sourceIds).map(s=><a href={s.url} rel="external">{s.citation??s.authority} </a>)}</small></li>)}</ul>:<p class="muted">No visible related instruments recorded. This is not a statement that no amendments or other related instruments exist.</p>}

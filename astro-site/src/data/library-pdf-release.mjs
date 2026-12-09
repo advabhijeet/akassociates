@@ -1,11 +1,12 @@
-import {readFileSync,lstatSync,readdirSync} from 'node:fs';
-import {resolve,join} from 'node:path';
+import {readFileSync,lstatSync,readdirSync,mkdirSync,writeFileSync} from 'node:fs';
+import {resolve,join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {resolveLibraryRelease} from './library-release.mjs';
 
 // Separate exact file approvals. Metadata clearance is not file clearance.
 export const PDF_LIMITS=Object.freeze({files:10,perFile:10*1024*1024,total:50*1024*1024});
 export const PDF_PREFIX='/assets/docs/library/';
+export const PDF_INDEX='/_ak-library-pdf-index.json';
 const fail=m=>{throw Error('Library PDF gate: '+m);};
 const keys=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===k.slice().sort().join('|');
 const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
@@ -94,12 +95,18 @@ const legacyPublic=[
  'assets/judgments/2026-insc-303-sarfaesi-auction-sale.pdf'
 ];
 const legacyProduction=[...legacyPublic,'assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf'];
-export function assertNoUnapprovedPdfAssets(root,{production=false}={}){
- const allowed=new Set(production?legacyProduction:legacyPublic);
+export function assertNoUnapprovedPdfAssets(root,{production=false,files=[]}={}){
+ const allowed=new Set(production?[...legacyProduction,...files.map(f=>f.path.slice(1))]:legacyPublic);
+ const expected=new Set(production&&files.length?[PDF_INDEX.slice(1),...files.map(f=>f.path.slice(1))]:[]);
+ const found=new Set();
  for(const p of tree(root)){
-  if(p.toLowerCase().startsWith('assets/docs/library/')||p.toLowerCase()==='assets/docs/library'||p.toLowerCase().startsWith('library-pdf-source/'))fail('reserved library PDF namespace in static assets: '+p);
+  if(p.toLowerCase().startsWith('assets/docs/library/')||p.toLowerCase()==='assets/docs/library'||p.toLowerCase().startsWith('library-pdf-source/')||p.toLowerCase()===PDF_INDEX.slice(1)){
+   if(!expected.has(p))fail('reserved library PDF namespace in static assets: '+p);
+   found.add(p);
+  }
   if(/\.pdf$/i.test(p)&&!allowed.has(p))fail('unapproved static PDF: '+p);
  }
+ if(found.size!==expected.size)fail('missing approved packaged PDF or serving index');
 }
 export function loadLibraryPdfRelease(root=process.cwd()){
  const data=n=>JSON.parse(readFileSync(resolve(root,'src/data',n),'utf8'));
@@ -107,11 +114,24 @@ export function loadLibraryPdfRelease(root=process.cwd()){
  validatePdfSourceTree(resolve(root,'library-pdf-source'),files);
  return files;
 }
-// LIB-014B intentionally cannot package ANY new PDF. LIB-014C must implement
-// exact conditional UI, packaging and Worker allowlist before lifting this barrier.
-export function assertPdfHostingDisabled(root=process.cwd()){
+// No raw PDF or serving index is ever emitted by the Astro preview build.
+export function validatePdfBuildInputs(root=process.cwd()){
  const files=loadLibraryPdfRelease(root);
- if(files.length)fail('nonempty manifest cannot be deployed before hosting integration');
  assertNoUnapprovedPdfAssets(resolve(root,'public'));
  assertNoUnapprovedPdfAssets(resolve(root,'dist'));
+ return files;
+}
+export function packageLibraryPdfs(out,root=process.cwd()){
+ const files=validatePdfBuildInputs(root);
+ // Called after clean copy; refuse any pre-existing reserved asset.
+ assertNoUnapprovedPdfAssets(out,{production:true});
+ for(const f of files){
+  const b=readFileSync(join(root,'library-pdf-source',...f.relative.split('/')));
+  if(b.length!==f.byteLength||sha(b)!==f.sha256)fail('PDF changed after validation');
+  const target=join(out,...f.path.slice(1).split('/'));
+  mkdirSync(dirname(target),{recursive:true});writeFileSync(target,b,{flag:'wx'});
+ }
+ if(files.length)writeFileSync(join(out,PDF_INDEX.slice(1)),JSON.stringify({schemaVersion:1,files:files.map(({path,canonical,byteLength,originalFilename})=>({path,canonical,byteLength,originalFilename}))})+'\n',{flag:'wx'});
+ assertNoUnapprovedPdfAssets(out,{production:true,files});
+ return files;
 }

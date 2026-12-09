@@ -3,10 +3,10 @@ import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync,symlinkSync} fro
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
-import {PDF_LIMITS,resolveLibraryPdfRelease,validatePdfSourceTree,assertPdfEnvelope,assertNoUnapprovedPdfAssets,loadLibraryPdfRelease,assertPdfHostingDisabled} from '../src/data/library-pdf-release.mjs';
+import {PDF_LIMITS,resolveLibraryPdfRelease,validatePdfSourceTree,assertPdfEnvelope,assertNoUnapprovedPdfAssets,loadLibraryPdfRelease,validatePdfBuildInputs,packageLibraryPdfs} from '../src/data/library-pdf-release.mjs';
 const get=n=>JSON.parse(readFileSync(new URL('../src/data/'+n,import.meta.url),'utf8'));
-const rows=get('library-records.json'),release=get('library-release.json'),empty=get('library-pdf-release.json');
-assert.deepEqual(empty,{schemaVersion:1,files:[]});assert.deepEqual(loadLibraryPdfRelease(),[]);
+const rows=get('library-records.json'),release=get('library-release.json'),empty={schemaVersion:1,files:[]};
+assert.deepEqual(loadLibraryPdfRelease(),resolveLibraryPdfRelease(rows,release,get('library-pdf-release.json')));
 assert.deepEqual(resolveLibraryPdfRelease(rows,release,empty),[]);
 const sha=b=>createHash('sha256').update(b).digest('hex');
 // Minimal classic-xref PDF generated in memory; synthetic only, never in Git assets.
@@ -70,7 +70,13 @@ try{
  rmSync(pub,{recursive:true,force:true});
  mkdirSync(join(root,'src','data'),{recursive:true});
  for(const [n,v] of [['library-records.json',rows],['library-release.json',release],['library-pdf-release.json',m]])writeFileSync(join(root,'src','data',n),JSON.stringify(v));
- reject(()=>assertPdfHostingDisabled(root));
- rmSync(source,{recursive:true,force:true});writeFileSync(join(root,'src','data','library-pdf-release.json'),JSON.stringify(empty));assertPdfHostingDisabled(root);
+ assert.equal(validatePdfBuildInputs(root).length,1);
+ const output=join(root,'dist-production');mkdirSync(output);
+ assert.equal(packageLibraryPdfs(output,root).length,1);
+ assert.deepEqual(readFileSync(join(output,...plan[0].path.slice(1).split('/'))),bytes);
+ assert.equal(JSON.parse(readFileSync(join(output,'_ak-library-pdf-index.json'),'utf8')).files[0].path,plan[0].path);
+ reject(()=>packageLibraryPdfs(output,root));
+ rmSync(output,{recursive:true,force:true});mkdirSync(output);
+ rmSync(source,{recursive:true,force:true});writeFileSync(join(root,'src','data','library-pdf-release.json'),JSON.stringify(empty));assert.deepEqual(packageLibraryPdfs(output,root),[]);
 }finally{rmSync(root,{recursive:true,force:true});}
-console.log('LIB-014B: empty manifest, exact synthetic approval, source integrity, asset isolation, deployment refusal and '+rejected+' negative cases passed.');
+console.log('LIB-014B: empty manifest, exact synthetic approval, source integrity, asset isolation, exact packaging and re-packaging refusal and '+rejected+' negative cases passed.');
