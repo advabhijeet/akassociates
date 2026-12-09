@@ -5,6 +5,8 @@ import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {generateMarkdown} from './generate-markdown.mjs';
 import {loadLibraryRelease} from '../src/data/library-release.mjs';
+import {assertPdfHostingDisabled,assertNoUnapprovedPdfAssets} from '../src/data/library-pdf-release.mjs';
+assertPdfHostingDisabled();
 const src=resolve('dist'),out=resolve('dist-production'),origin='https://chambersofak.in';
 const release=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.match(release,/^[a-f0-9]{40}$/);
 const sitemap=await readFile(resolve(src,'sitemap.xml'),'utf8');
@@ -28,6 +30,7 @@ if(!libraryRelease.enabled)assert.ok(!(await readdir(out)).some(x=>x==='legal-li
 const judgment='assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf';
 const judgmentBytes=await readFile(resolve('..',judgment));assert.equal(judgmentBytes.subarray(0,5).toString(),'%PDF-');
 await mkdir(resolve(out,'assets/docs/judgments'),{recursive:true});await writeFile(resolve(out,judgment),judgmentBytes);
+assertNoUnapprovedPdfAssets(out,{production:true});
 const hashes={};
 for(const url of urls){const u=new URL(url);assert.equal(u.origin,origin);assert.ok(!u.search&&!u.hash);const f=resolve(out,'.'+(u.pathname==='/'?'/index.html':u.pathname));assert.ok(f.startsWith(out+'/')||f.startsWith(out+'\\'));let html=await readFile(f,'utf8');assert.ok(html.includes('href="'+url+'"'));assert.ok(html.includes('name="robots" content="noindex,nofollow"'));
  html=html.replace('name="robots" content="noindex,nofollow"','name="robots" content="index,follow"').replace(/<html\b/i,'<html data-ak-release="production"');
