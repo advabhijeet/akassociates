@@ -1,0 +1,94 @@
+name: LIB-014D official Gazette acquisition and inspection (no publication)
+on:
+  push:
+    branches: [ci/lib-014d-gazette-acquisition]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install isolated PDF inspection tools
+        run: |
+          python -m pip install --disable-pip-version-check pikepdf pymupdf
+          mkdir -p evidence
+      - name: Acquire original bytes from exact registered official sources
+        run: |
+          python - <<'PY'
+          import subprocess,pathlib,json,hashlib,datetime,urllib.parse
+          root=pathlib.Path('evidence')
+          sources={
+            'original-gazette':'https://egazette.gov.in/WriteReadData/2023/249277.pdf',
+            'commencement-2023':'https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf'
+          }
+          results=[]
+          for source,url in sources.items():
+              p=root/(source+'.pdf')
+              r=subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-redirs','3','--proto','=https','--proto-redir','=https','--connect-timeout','15','--max-time','45','--max-filesize','10485760','--output',str(p),'--write-out','%{http_code}\n%{url_effective}\n%{content_type}',url],capture_output=True,text=True)
+              info=r.stdout.splitlines()
+              result={'sourceId':source,'requestedUrl':url,'retrievedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'curlExit':r.returncode,'http':info,'error':r.stderr[:1000]}
+              if r.returncode==0 and len(info)==3 and info[0]=='200' and urllib.parse.urlsplit(info[1]).hostname in {'egazette.gov.in','www.egazette.gov.in','legalaffairs.gov.in','www.legalaffairs.gov.in'} and p.exists():
+                  b=p.read_bytes()
+                  if 100<len(b)<=10485760 and b.startswith(b'%PDF-'):
+                      result.update({'file':p.name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+              if 'file' not in result: p.unlink(missing_ok=True)
+              results.append(result)
+          (root/'acquisition.json').write_text(json.dumps(results,indent=2))
+          print(json.dumps(results,indent=2))
+          assert any('file' in r for r in results),'No original bytes acquired from registered official sources'
+          PY
+      - name: Inspect structure, page text and rendered images
+        run: |
+          python - <<'PY'
+          import pathlib,json,pikepdf,fitz,hashlib
+          root=pathlib.Path('evidence')
+          reports=[]
+          for p in sorted(root.glob('*.pdf')):
+              report={'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'pikepdf':pikepdf.__version__,'pymupdf':fitz.VersionBind}
+              try:
+                  with pikepdf.open(p,attempt_recovery=False) as pdf:
+                      report['pages']=len(pdf.pages)
+                      report['encrypted']=pdf.is_encrypted
+                      report['syntaxWarnings']=pdf.check_pdf_syntax()
+                      findings=[]
+                      badkeys={'/JS','/JavaScript','/AA','/OpenAction','/EmbeddedFiles','/EF','/RichMedia','/XFA'}
+                      badactions={'/JavaScript','/Launch','/SubmitForm','/ImportData','/GoToR','/GoToE','/Rendition','/Movie','/Sound','/RichMediaExecute'}
+                      def inspect(obj,where,depth=0):
+                          if depth>25: findings.append({'where':where,'finding':'direct object depth limit'});return
+                          if isinstance(obj,(pikepdf.Dictionary,pikepdf.Stream)):
+                              for k in obj.keys():
+                                  val=obj[k]
+                                  if str(k) in badkeys: findings.append({'where':where,'finding':str(k)})
+                                  if str(k)=='/S' and isinstance(val,pikepdf.Name) and str(val) in badactions: findings.append({'where':where,'finding':str(val)})
+                                  if not getattr(val,'is_indirect',False): inspect(val,where+'/'+str(k),depth+1)
+                          elif isinstance(obj,pikepdf.Array):
+                              for i,val in enumerate(obj):
+                                  if not getattr(val,'is_indirect',False): inspect(val,where+'/'+str(i),depth+1)
+                      for obj in pdf.objects: inspect(obj,str(obj.objgen))
+                      report['activeContentFindings']=findings
+                  with fitz.open(p) as doc:
+                      report['renderedPages']=len(doc)
+                      report['attachments']=doc.embfile_count()
+                      report['annotations']=[{'page':i+1,'types':[a.type[1] for a in (pg.annots() or [])],'widgets':[w.field_type_string for w in (pg.widgets() or [])],'links':len(pg.get_links())} for i,pg in enumerate(doc)]
+                      assert len(doc)<=10,'Unexpected page count; do not render unbounded document'
+                      text=[]
+                      for i,pg in enumerate(doc):
+                          text.append(pg.get_text())
+                          pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(root/(p.stem+'-page-'+str(i+1)+'.png'))
+                      (root/(p.stem+'-text.txt')).write_text('\n\n'.join(text),encoding='utf-8')
+                  report['preliminaryPass']=report['pages']==2 and report['renderedPages']==2 and not report['encrypted'] and not report['syntaxWarnings'] and not report['activeContentFindings'] and not report['attachments']
+              except Exception as e:
+                  report['error']=str(e);report['preliminaryPass']=False
+              reports.append(report)
+          (root/'inspection.json').write_text(json.dumps(reports,indent=2))
+          print(json.dumps(reports,indent=2))
+          assert any(r['preliminaryPass'] for r in reports),'No candidate passed preliminary structural screening'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-014d-acquisition-evidence
+          path: evidence/
+          retention-days: 3
+      - run: echo 'Acquisition evidence only; no registry changes, publication, deployment or search submission. Manual page, rights and signature review still required.'
