@@ -1,6 +1,9 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
+import {quotationToken,mutateQuotation} from "../src/quotation-mutations.mjs";
+import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
+import {billingProfileToken,mutateBillingProfile} from "../src/billing-profile-mutations.mjs";
 import {readFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import {resolve} from "node:path";
@@ -429,6 +432,232 @@ try{
   assert.equal((await approveWorkflow(draftRevision((await workflowRow()).revision,(await currentMatter()).revision,(await draftRecord()).version_id))).status,303);
   assert.equal((await readApprovedWorkflow()).summary,"Fresh corrected summary");assert.equal(await count(),39);
   console.log("P03D publication invalidation D1 acceptance passed: closed/archived scope, atomic withdrawal, historical retention and fresh approval.");
+  // P04.1B additive schema on the same populated local D1 fixture.
+  const billingLegacySnapshot=async()=>Object.fromEntries(await Promise.all(
+    ["users","clients","matters","matter_clients","hearings","audit_events"].map(async t=>
+      [t,(await db.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()).results])));
+  const billingBefore=await billingLegacySnapshot();
+  await migration("0014_billing_profiles.sql");
+  assert.deepEqual(await billingLegacySnapshot(),billingBefore);
+  assert.equal((await first("SELECT COUNT(*) n FROM billing_profiles")).n,0);
+  assert.equal((await first("SELECT COUNT(*) n FROM billing_profile_versions")).n,0);
+  const billingAudit=(event,client,action)=>db.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,?,'billing-profile',?)").bind(event,p.userId,action,client);
+  const billingVersion=(event,client,previous,action,name,reason)=>db.prepare("INSERT INTO billing_profile_versions(audit_id,client_id,previous_version_id,audit_action,billing_name,reason) VALUES(?,?,?,?,?,?)").bind(event,client,previous,action,name,reason);
+  const profileCreate="billing.profile.create",profileRevise="billing.profile.revise";
+  await db.batch([billingAudit("synthetic-bill-v1","existing",profileCreate),
+    billingVersion("synthetic-bill-v1","existing",null,profileCreate,"Synthetic billing",null),
+    db.prepare("INSERT INTO billing_profiles VALUES(?,?)").bind("existing","synthetic-bill-v1")]);
+  const billingCounts=async()=>[(await first("SELECT COUNT(*) n FROM billing_profiles")).n,
+    (await first("SELECT COUNT(*) n FROM billing_profile_versions")).n,await count()];
+  assert.deepEqual(await billingCounts(),[1,1,40]);
+  await assert.rejects(db.batch([billingAudit("synthetic-bill-bad","existing",profileRevise),
+    billingVersion("synthetic-bill-bad","existing","synthetic-bill-v1",profileRevise,"Synthetic failed","Test rollback"),
+    db.prepare("UPDATE billing_profiles SET version_id=? WHERE client_id=?").bind("missing","existing")]));
+  assert.deepEqual(await billingCounts(),[1,1,40]);
+  assert.equal((await first("SELECT version_id FROM billing_profiles WHERE client_id='existing'")).version_id,"synthetic-bill-v1");
+  await assert.rejects(db.batch([billingAudit("synthetic-bill-wrong",id,profileRevise),
+    billingVersion("synthetic-bill-wrong","existing","synthetic-bill-v1",profileRevise,"Wrong audit client","Test mismatch")]));
+  assert.deepEqual(await billingCounts(),[1,1,40]);
+  await db.batch([billingAudit("synthetic-bill-v2","existing",profileRevise),
+    billingVersion("synthetic-bill-v2","existing","synthetic-bill-v1",profileRevise,"Synthetic revised","Correct billing name"),
+    db.prepare("UPDATE billing_profiles SET version_id=? WHERE client_id=? AND version_id=?").bind("synthetic-bill-v2","existing","synthetic-bill-v1")]);
+  assert.deepEqual(await billingCounts(),[1,2,41]);
+  assert.equal((await first("SELECT billing_name FROM billing_profile_versions WHERE audit_id='synthetic-bill-v1'")).billing_name,"Synthetic billing");
+  assert.equal((await first("SELECT version_id FROM billing_profiles WHERE client_id='existing'")).version_id,"synthetic-bill-v2");
+  console.log("P04.1B local D1 acceptance passed: additive billing profile schema, matched audit references, revision preservation and transaction rollback.");
+  // P04.1C exercise the actual engine, not just individual SQL statements.
+  const profileForm=async(action,clientId,revision="",extra={})=>({csrf:await billingProfileToken(raw,action,clientId,revision),client_id:clientId,revision,billing_name:"Synthetic engine profile",billing_address:"Synthetic address",...(action==="revise"?{reason:"Synthetic revision"}:{}),...extra});
+  const profilePost=(action,fields,principal=p,identity=access)=>mutateBillingProfile(db,principal,identity,raw,new Request(origin+"/office/billing/profiles/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fields)}),origin,action);
+  // Separate active synthetic client, with no previously seeded profile.
+  await run("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('synthetic-profile-client','SYN-BILL','Synthetic billing engine','individual')");
+  const engineClient="synthetic-profile-client",engineCreate=await profileForm("create",engineClient);
+  const enginePointer=async()=>(await first("SELECT version_id FROM billing_profiles WHERE client_id=?",engineClient))?.version_id;
+  for(const table of ["billing_profile_versions","billing_profiles"]){
+    await run("CREATE TRIGGER synthetic_profile_fail BEFORE INSERT ON "+table+" BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(profilePost("create",engineCreate));assert.deepEqual(await billingCounts(),[1,2,41]);
+    await run("DROP TRIGGER synthetic_profile_fail");
+  }
+  await run("CREATE TRIGGER synthetic_profile_fail BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END");
+  assert.equal((await profilePost("create",engineCreate)).status,409);assert.deepEqual(await billingCounts(),[1,2,41]);
+  await run("DROP TRIGGER synthetic_profile_fail");
+  assert.equal((await profilePost("create",engineCreate,{...p,role:"accounts"})).status,403);
+  assert.equal((await profilePost("create",engineCreate)).status,303);
+  assert.equal((await profilePost("create",engineCreate)).status,409);
+  const engineFirst=await enginePointer(),engineRevise=await profileForm("revise",engineClient,engineFirst);
+  const competingProfile=await profileForm("revise",engineClient,engineFirst,{billing_name:"Competing revision"});
+  await run("CREATE TRIGGER synthetic_profile_fail BEFORE UPDATE ON billing_profiles BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(profilePost("revise",engineRevise));assert.equal(await enginePointer(),engineFirst);assert.deepEqual(await billingCounts(),[2,3,42]);
+  await run("DROP TRIGGER synthetic_profile_fail");
+  const profileResults=await Promise.all([profilePost("revise",engineRevise),profilePost("revise",competingProfile)]);
+  assert.deepEqual(profileResults.map(x=>x.status).sort(),[303,409]);
+  assert.equal((await profilePost("create",engineCreate)).status,409);
+  assert.deepEqual(await billingCounts(),[2,4,43]);
+  console.log("P04.1C local D1 billing profile engine passed: Owner-only, replay, concurrent revision and suppressed-write rollback.");
+  // P04.2B: upgrade the populated billing fixture; no runtime fee routes.
+  const feeLegacy=async()=>Object.fromEntries(await Promise.all(
+    ["users","clients","matters","matter_clients","hearings","audit_events","billing_profiles","billing_profile_versions"].map(async t=>
+      [t,(await db.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()).results])));
+  const feeBefore=await feeLegacy();
+  await migration("0015_fee_arrangements.sql");
+  assert.deepEqual(await feeLegacy(),feeBefore);
+  const feeTables=["fee_arrangements","fee_arrangement_versions","fee_arrangement_current","fee_arrangement_components","fee_arrangement_instalments"];
+  const feeCounts=async()=>Promise.all(feeTables.map(async t=>(await first("SELECT COUNT(*) n FROM "+t)).n));
+  assert.deepEqual(await feeCounts(),[0,0,0,0,0]);
+  const feeAudit=(event,action)=>db.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,?,'fee-arrangement','synthetic-fee')").bind(event,p.userId,action);
+  const feeVersion=(event,previous,action,status,reason,end=null)=>db.prepare("INSERT INTO fee_arrangement_versions(audit_id,arrangement_id,client_id,billing_profile_version_id,previous_version_id,audit_action,status,agreed_on,effective_start_on,effective_end_on,scope,agreement_basis,reason,schedule_principal_paise) VALUES(?,'synthetic-fee','existing','synthetic-bill-v2',?,?,?,'2026-12-08','2026-12-08',?,'Synthetic scope','Synthetic agreement',?,300)").bind(event,previous,action,status,end,reason);
+  const feeComponent=(event,amount)=>db.prepare("INSERT INTO fee_arrangement_components VALUES(?,1,'fixed','Synthetic fixed fee',?)").bind(event,amount);
+  const feeInst=(event,amount)=>db.prepare("INSERT INTO fee_arrangement_instalments VALUES(?,1,'2026-12-09',?)").bind(event,amount);
+  const feeCreateBatch=amount=>[db.prepare("INSERT INTO fee_arrangements VALUES('synthetic-fee','existing',NULL)"),feeAudit("fee-v1","billing.fee.create"),feeVersion("fee-v1",null,"billing.fee.create","active",null),feeComponent("fee-v1",300),feeInst("fee-v1",amount),db.prepare("INSERT INTO fee_arrangement_current VALUES('synthetic-fee','fee-v1')")];
+  await assert.rejects(db.batch(feeCreateBatch(0)));
+  assert.deepEqual(await feeCounts(),[0,0,0,0,0]);assert.deepEqual(await feeLegacy(),feeBefore);
+  await db.batch(feeCreateBatch(300));
+  assert.deepEqual(await feeCounts(),[1,1,1,1,1]);assert.equal(await count(),44);
+  const feeReviseBatch=amount=>[feeAudit("fee-v2","billing.fee.revise"),feeVersion("fee-v2","fee-v1","billing.fee.revise","active","Synthetic correction"),feeComponent("fee-v2",amount),feeInst("fee-v2",300),db.prepare("UPDATE fee_arrangement_current SET version_id='fee-v2' WHERE arrangement_id='synthetic-fee'")];
+  await assert.rejects(db.batch(feeReviseBatch(0)));
+  assert.deepEqual(await feeCounts(),[1,1,1,1,1]);assert.equal(await count(),44);
+  await db.batch(feeReviseBatch(300));
+  assert.deepEqual(await feeCounts(),[1,2,1,2,2]);assert.equal(await count(),45);
+  await db.batch([feeAudit("fee-v3","billing.fee.end"),feeVersion("fee-v3","fee-v2","billing.fee.end","ended","Synthetic end","2026-12-31"),feeComponent("fee-v3",300),feeInst("fee-v3",300),db.prepare("UPDATE fee_arrangement_current SET version_id='fee-v3' WHERE arrangement_id='synthetic-fee'")]);
+  await assert.rejects(db.batch([feeAudit("fee-v4","billing.fee.revise"),feeVersion("fee-v4","fee-v3","billing.fee.revise","active","Forbidden restart")]));
+  assert.deepEqual(await feeCounts(),[1,3,1,3,3]);assert.equal(await count(),46);
+  assert.equal((await first("SELECT version_id FROM fee_arrangement_current WHERE arrangement_id='synthetic-fee'")).version_id,"fee-v3");
+  assert.equal((await first("SELECT previous_version_id FROM fee_arrangement_versions WHERE audit_id='fee-v3'")).previous_version_id,"fee-v2");
+  assert.deepEqual(await billingCounts(),[2,4,46]);
+  console.log("P04.2B local D1 acceptance passed: populated upgrade, version linkage, terminal state, child-write rollback.");
+  // P04.2C exercise the isolated engine against actual local D1.
+  // Fresh profile client from P04.1C, not the raw schema fixture.
+  const currentFeeProfile=await enginePointer();
+  const feeForm=async(action,target,revision="",overrides={})=>{
+    const profile=action==="end"?"":currentFeeProfile;
+    const f=new URLSearchParams({csrf:await feeArrangementToken(raw,action,target,revision,profile,""),target_id:target,revision,profile_revision:profile,matter_id:"",...(action==="end"?{effective_end_on:"2024-03-01",reason:"Synthetic closure"}:{agreed_on:"2024-01-01",effective_start_on:"2024-01-01",effective_end_on:"",scope:"Synthetic engine fee",agreement_basis:"Synthetic agreement",...(action==="revise"?{reason:"Synthetic correction"}:{})}),...overrides});
+    if(action!=="end"){
+      for(const [basis,label,amount] of [["fixed","Drafting","100"],["stage","Filing","50"]]){f.append("component_basis",basis);f.append("component_label",label);f.append("component_amount",amount);}
+      for(const [due,amount] of [["2024-01-01","75"],["2024-02-01","75"]]){f.append("instalment_due",due);f.append("instalment_amount",amount);}
+    }
+    return f;
+  };
+  const engineFeePost=(action,fields,principal=p,identity=access)=>mutateFeeArrangement(db,principal,identity,raw,new Request(origin+"/office/billing/fees/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:fields}),origin,action);
+  const engineFeeCreate=await feeForm("create",engineClient),feeBase=await feeCounts();
+  const feeBaseline=await feeLegacy();
+  for(const table of ["audit_events","fee_arrangements","fee_arrangement_versions","fee_arrangement_components","fee_arrangement_instalments","fee_arrangement_current"]){
+    const when=table==="fee_arrangement_components"?" WHEN NEW.ordinal=2":"";
+    await run("CREATE TRIGGER synthetic_fee_fail BEFORE INSERT ON "+table+when+" BEGIN SELECT RAISE(IGNORE); END");
+    if(table==="audit_events")assert.equal((await engineFeePost("create",engineFeeCreate)).status,409);
+    else await assert.rejects(engineFeePost("create",engineFeeCreate));
+    assert.deepEqual(await feeCounts(),feeBase);assert.deepEqual(await feeLegacy(),feeBaseline);
+    await run("DROP TRIGGER synthetic_fee_fail");
+  }
+  assert.equal((await engineFeePost("create",engineFeeCreate,{...p,role:"accounts"})).status,403);
+  assert.equal((await engineFeePost("create",engineFeeCreate,p,{...access,subject:"wrong"})).status,409);
+  const feeCreated=await engineFeePost("create",engineFeeCreate);assert.equal(feeCreated.status,303);
+  const engineFeeId=feeCreated.id,feePointer=async()=>(await first("SELECT version_id FROM fee_arrangement_current WHERE arrangement_id=?",engineFeeId)).version_id;
+  const firstFeeVersion=await feePointer();
+  assert.deepEqual(await feeCounts(),[2,4,2,5,5]);assert.equal(await count(),47);
+  assert.equal((await engineFeePost("create",engineFeeCreate)).status,409);
+  const revA=await feeForm("revise",engineFeeId,firstFeeVersion,{scope:"Revised A"}),revB=await feeForm("revise",engineFeeId,firstFeeVersion,{scope:"Revised B"});
+  await run("CREATE TRIGGER synthetic_fee_fail BEFORE UPDATE ON fee_arrangement_current BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(engineFeePost("revise",revA));assert.equal(await feePointer(),firstFeeVersion);assert.equal(await count(),47);
+  await run("DROP TRIGGER synthetic_fee_fail");
+  const engineFeeResults=await Promise.all([engineFeePost("revise",revA),engineFeePost("revise",revB)]);
+  assert.deepEqual(engineFeeResults.map(r=>r.status).sort(),[303,409]);
+  const secondFeeVersion=await feePointer(),engineFeeEnd=await feeForm("end",engineFeeId,secondFeeVersion);
+  await run("CREATE TRIGGER synthetic_fee_fail BEFORE INSERT ON fee_arrangement_instalments WHEN NEW.ordinal=2 BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(engineFeePost("end",engineFeeEnd));assert.equal(await feePointer(),secondFeeVersion);assert.equal(await count(),48);
+  await run("DROP TRIGGER synthetic_fee_fail");
+  await run("UPDATE clients SET status='archived' WHERE id=?",engineClient);
+  assert.equal((await engineFeePost("end",engineFeeEnd)).status,303);
+  assert.equal((await engineFeePost("end",engineFeeEnd)).status,409);
+  const endedFeeVersion=await feePointer();
+  assert.equal((await first("SELECT status FROM fee_arrangement_versions WHERE audit_id=?",endedFeeVersion)).status,"ended");
+  assert.equal((await first("SELECT SUM(amount_paise) n FROM fee_arrangement_instalments WHERE version_id=?",endedFeeVersion)).n,15000);
+  assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),49);
+  assert.equal((await first("SELECT scope FROM fee_arrangement_versions WHERE audit_id=?",firstFeeVersion)).scope,"Synthetic engine fee");
+  console.log("P04.2C local D1 engine passed: guarded create/revise/end, exact schedules, replay/concurrency and suppressed-write rollback.");
+  // P04.2E.1: additive quotation schema on populated fee/billing fixture.
+  const quoteLegacy=async()=>Object.fromEntries(await Promise.all(
+    ["users","clients","matters","matter_clients","hearings","audit_events","billing_profiles","billing_profile_versions",...feeTables].map(async t=>[t,(await db.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()).results])));
+  const quoteBefore=await quoteLegacy();
+  await migration("0016_fee_quotations.sql");
+  assert.deepEqual(await quoteLegacy(),quoteBefore);
+  const quoteTables=["fee_quotations","fee_quotation_versions","fee_quotation_current","fee_quotation_components","fee_quotation_instalments"];
+  const quoteCounts=async()=>Promise.all(quoteTables.map(async t=>(await first("SELECT COUNT(*) n FROM "+t)).n));
+  assert.deepEqual(await quoteCounts(),[0,0,0,0,0]);
+  const quoteAudit=(event,action)=>db.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,?,'fee-quotation','synthetic-quote')").bind(event,p.userId,"billing.quote."+action);
+  const quoteVersion=(event,previous,priorStatus,action,status,reason,scope="Synthetic proposal")=>db.prepare("INSERT INTO fee_quotation_versions(audit_id,quotation_id,client_id,billing_profile_version_id,previous_version_id,previous_status,audit_action,status,proposed_on,scope,reason,schedule_principal_paise) VALUES(?,'synthetic-quote','existing','synthetic-bill-v2',?,?,?,?,'2024-01-01',?,?,300)").bind(event,previous,priorStatus,"billing.quote."+action,status,scope,reason);
+  const quoteChildren=(event,amount)=>[db.prepare("INSERT INTO fee_quotation_components VALUES(?,1,'fixed','Synthetic fee',300)").bind(event),db.prepare("INSERT INTO fee_quotation_instalments VALUES(?,1,'2024-01-02',?)").bind(event,amount)];
+  const quoteCreate=amount=>[db.prepare("INSERT INTO fee_quotations VALUES('synthetic-quote','existing',NULL)"),quoteAudit("quote-v1","create"),quoteVersion("quote-v1",null,null,"create","draft",null),...quoteChildren("quote-v1",amount),db.prepare("INSERT INTO fee_quotation_current(quotation_id,version_id,status) VALUES('synthetic-quote','quote-v1','draft')")];
+  await assert.rejects(db.batch(quoteCreate(0)));assert.deepEqual(await quoteCounts(),[0,0,0,0,0]);assert.deepEqual(await quoteLegacy(),quoteBefore);
+  await db.batch(quoteCreate(300));
+  const quoteTransition=(event,previous,priorStatus,action,status,reason,approved,scope)=>[quoteAudit(event,action),quoteVersion(event,previous,priorStatus,action,status,reason,scope),...quoteChildren(event,300),db.prepare("UPDATE fee_quotation_current SET version_id=?,status=?,approved_version_id=? WHERE quotation_id='synthetic-quote'").bind(event,status,approved)];
+  await db.batch(quoteTransition("quote-v2","quote-v1","draft","approve","approved",null,"quote-v2"));
+  await db.batch(quoteTransition("quote-v3","quote-v2","approved","reopen","draft","Replacement draft","quote-v2","Revised proposal"));
+  assert.equal((await first("SELECT approved_version_id FROM fee_quotation_current WHERE quotation_id='synthetic-quote'")).approved_version_id,"quote-v2");
+  await assert.rejects(db.batch(quoteTransition("quote-v4","quote-v3","draft","approve","approved",null,"quote-v2","Revised proposal")));
+  assert.deepEqual(await quoteCounts(),[1,3,1,3,3]);assert.equal(await count(),52);
+  await db.batch(quoteTransition("quote-v4","quote-v3","draft","approve","approved",null,"quote-v4","Revised proposal"));
+  await db.batch(quoteTransition("quote-v5","quote-v4","approved","withdraw","withdrawn","Withdraw proposal",null,"Revised proposal"));
+  assert.equal((await first("SELECT approved_version_id FROM fee_quotation_current WHERE quotation_id='synthetic-quote'")).approved_version_id,null);
+  assert.equal((await first("SELECT scope FROM fee_quotation_versions WHERE audit_id='quote-v2'")).scope,"Synthetic proposal");
+  assert.deepEqual(await quoteCounts(),[1,5,1,5,5]);assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),54);
+  console.log("P04.2E.1 local D1 quotation schema passed: populated upgrade, independent approval pointer, historical snapshots and batch rollback.");
+  // P04.2E.2 actual local D1 engine: use the synthetic profile fixture.
+  await run("UPDATE clients SET status='active' WHERE id=?",engineClient);
+  const liveQuoteProfile=await enginePointer();
+  const qform=async(action,target,revision="",overrides={})=>{
+    const profile=["reopen","withdraw"].includes(action)?"":liveQuoteProfile;
+    const editing=["create","revise"].includes(action);
+    const f=new URLSearchParams({csrf:await quotationToken(raw,action,target,revision,profile,""),target_id:target,revision,profile_revision:profile,matter_id:"",...(editing?{proposed_on:"2024-01-01",valid_until:"",scope:"Synthetic engine quotation",payment_terms:"Synthetic payment terms",...(action==="revise"?{reason:"Replacement terms"}:{})}:action==="approve"?{}:{reason:"Synthetic decision"}),...overrides});
+    if(editing){
+      for(const [basis,label,amount] of [["fixed","Drafting","100"],["stage","Filing","50"]]){f.append("component_basis",basis);f.append("component_label",label);f.append("component_amount",amount);}
+      for(const [due,amount] of [["2024-01-01","75"],["2024-02-01","75"]]){f.append("instalment_due",due);f.append("instalment_amount",amount);}
+    }
+    return f;
+  };
+  const qpost=(action,fields,principal=p,identity=access)=>mutateQuotation(db,principal,identity,raw,new Request(origin+"/office/billing/quotations/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:fields}),origin,action);
+  const qcreate=await qform("create",engineClient),qbase=await quoteCounts(),qbefore=await quoteLegacy();
+  for(const table of ["audit_events","fee_quotations","fee_quotation_versions","fee_quotation_components","fee_quotation_instalments","fee_quotation_current"]){
+    const when=table==="fee_quotation_components"?" WHEN NEW.ordinal=2":"";
+    await run("CREATE TRIGGER synthetic_quote_fail BEFORE INSERT ON "+table+when+" BEGIN SELECT RAISE(IGNORE); END");
+    if(table==="audit_events")assert.equal((await qpost("create",qcreate)).status,409);
+    else await assert.rejects(qpost("create",qcreate));
+    assert.deepEqual(await quoteCounts(),qbase);assert.deepEqual(await quoteLegacy(),qbefore);
+    await run("DROP TRIGGER synthetic_quote_fail");
+  }
+  // Same synthetic account with a deliberately changed live role/session,
+  // then restored; this is an isolated local test, never a remote change.
+  await run("UPDATE users SET role='accounts' WHERE id=?",p.userId);
+  await run("UPDATE portal_sessions SET role='accounts' WHERE user_id=?",p.userId);
+  const qp={...p,role:"accounts"};
+  const qc=await qpost("create",qcreate,qp);assert.equal(qc.status,303);
+  const qid=qc.id,qptr=()=>first("SELECT * FROM fee_quotation_current WHERE quotation_id=?",qid),qfirst=(await qptr()).version_id;
+  assert.equal((await qpost("create",qcreate,qp)).status,409);
+  const qa=await qform("approve",qid,qfirst);
+  assert.equal((await qpost("approve",qa,qp)).status,403);
+  assert.equal((await qpost("approve",qa)).status,409);
+  await run("UPDATE users SET role='owner' WHERE id=?",p.userId);
+  await run("UPDATE portal_sessions SET role='owner' WHERE user_id=?",p.userId);
+  await run("CREATE TRIGGER synthetic_quote_fail BEFORE UPDATE ON fee_quotation_current BEGIN SELECT RAISE(IGNORE); END");
+  await assert.rejects(qpost("approve",qa));assert.equal((await qptr()).version_id,qfirst);assert.equal(await count(),55);
+  await run("DROP TRIGGER synthetic_quote_fail");
+  assert.equal((await qpost("approve",qa)).status,303);
+  const qapproved=(await qptr()).approved_version_id;
+  assert.equal((await qpost("reopen",await qform("reopen",qid,qapproved))).status,303);
+  const qreplacement=(await qptr()).version_id;assert.equal((await qptr()).approved_version_id,qapproved);
+  const qrevA=await qform("revise",qid,qreplacement,{scope:"Replacement A"}),qrevB=await qform("revise",qid,qreplacement,{scope:"Replacement B"});
+  assert.deepEqual((await Promise.all([qpost("revise",qrevA),qpost("revise",qrevB)])).map(x=>x.status).sort(),[303,409]);
+  const qnewDraft=(await qptr()).version_id;
+  assert.equal((await qptr()).approved_version_id,qapproved);
+  assert.equal((await qpost("approve",await qform("approve",qid,qnewDraft))).status,303);
+  const qnewApproval=(await qptr()).approved_version_id;
+  assert.notEqual(qnewApproval,qapproved);
+  assert.equal((await first("SELECT scope FROM fee_quotation_versions WHERE audit_id=?",qapproved)).scope,"Synthetic engine quotation");
+  await run("UPDATE clients SET status='archived' WHERE id=?",engineClient);
+  const qw=await qform("withdraw",qid,qnewApproval);
+  assert.equal((await qpost("withdraw",qw)).status,303);
+  assert.equal((await qpost("withdraw",qw)).status,409);
+  assert.equal((await qptr()).status,"withdrawn");assert.equal((await qptr()).approved_version_id,null);
+  assert.deepEqual(await quoteCounts(),[2,11,2,17,17]);assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),60);
+  console.log("P04.2E.2 local D1 quotation engine passed: Accounts draft, Owner approval, replacement history, concurrency and rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");

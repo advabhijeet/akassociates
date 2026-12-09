@@ -1,3 +1,10 @@
+import {BILLING_BASE,billingDetailHref} from "./billing-directory.mjs";
+import {canPerformBillingAction} from "./billing-policy.mjs";
+import {mutateBillingProfile} from "./billing-profile-mutations.mjs";
+import {mutateFeeArrangement} from "./fee-arrangement-mutations.mjs";
+import {feeDetailHref} from "./fee-directory.mjs";
+import {mutateQuotation} from "./quotation-mutations.mjs";
+import {quotationDetailHref} from "./quotation-directory.mjs";
 import {ATTEMPT_CAP, checkAuthLimit, expiredAttempts, expiredSessions} from "./auth-safeguards.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
 import {isOfficePage,canViewOfficePage,officePage} from "./office-workspace.mjs";
@@ -137,7 +144,7 @@ function clientFormError(headers,status,resource="client"){
   h.set("Referrer-Policy","no-referrer");
   h.set("Content-Security-Policy","default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const message=status===409?"The record could not be changed. It may have changed since you opened it, already been submitted, or have active dependencies. Reopen the record before trying again.":"The submitted form was invalid. Reopen the form and check its fields.";
-  const matter=resource==="matter",hearing=resource==="hearing",staff=resource==="staff",title=staff?"Staff update not completed":hearing?"Hearing update not completed":matter?"Matter update not completed":"Client update not completed",back=staff?"/office/staff":hearing?"/office/hearings":matter?"/office/matters":"/office/clients",label=staff?"Return to Staff":hearing?"Return to Hearings":matter?"Return to Cases &amp; matters":"Return to Clients";
+  const billing=resource==="billing",matter=resource==="matter",hearing=resource==="hearing",staff=resource==="staff",title=billing?"Billing update not completed":staff?"Staff update not completed":hearing?"Hearing update not completed":matter?"Matter update not completed":"Client update not completed",back=billing?BILLING_BASE:staff?"/office/staff":hearing?"/office/hearings":matter?"/office/matters":"/office/clients",label=billing?"Return to Billing":staff?"Return to Staff":hearing?"Return to Hearings":matter?"Return to Cases &amp; matters":"Return to Clients";
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title></head><body><main><h1>'+title+'</h1><p>'+message+'</p><p><a href="'+back+'">'+label+'</a></p></main></body></html>',{status,headers:h});
 }
 
@@ -264,7 +271,11 @@ export function createAuthHandler(deps = {}) {
         const onboardingAction=path.match(/^\/office\/staff\/onboarding\/(request|cancel|link)$/)?.[1];
         const privateRead=path.match(/^\/office\/(clients|matters|staff)\/search$/)?.[1];
         const picker=path==="/office/matters/pick-clients";
-        const allowed=action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
+        const billingAction=path.match(/^\/office\/billing\/profiles\/(create|revise)$/)?.[1];
+        const billingSearch=path===BILLING_BASE+"/search";
+        const feeAction=path.match(/^\/office\/billing\/fees\/(create|revise|end)$/)?.[1];
+        const quoteAction=path.match(/^\/office\/billing\/quotations\/(create|revise|reopen|approve|withdraw)$/)?.[1];
+        const allowed=quoteAction||feeAction||billingAction||billingSearch||action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -273,6 +284,37 @@ export function createAuthHandler(deps = {}) {
         const p=await currentSession(request,db);
         if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
+        if(billingSearch){
+          if(!canPerformBillingAction(p,"profile.read"))return denied();
+          const parsed=await privateFields(request,cfg.origin);
+          if(parsed.status===403)return denied();
+          if(parsed.status!==200)return clientFormError(headers,400,"billing");
+          return await officePage(db,p,BILLING_BASE,headers,new URL(BILLING_BASE,cfg.origin),readCookie(request,SESSION),parsed.fields);
+        }
+        if(quoteAction){
+          if(!canPerformBillingAction(p,["create","revise"].includes(quoteAction)?"quotation.draft":"quotation.approve"))return denied();
+          const result=await mutateQuotation(db,p,access,readCookie(request,SESSION),request,cfg.origin,quoteAction);
+          if(result.status===303)return redirect(cfg.origin+quotationDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"billing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if(feeAction){
+          if(!canPerformBillingAction(p,"fee.write"))return denied();
+          const result=await mutateFeeArrangement(db,p,access,readCookie(request,SESSION),request,cfg.origin,feeAction);
+          if(result.status===303)return redirect(cfg.origin+feeDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"billing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
+        if(billingAction){
+          if(!canPerformBillingAction(p,"profile.write"))return denied();
+          const result=await mutateBillingProfile(db,p,access,readCookie(request,SESSION),request,cfg.origin,billingAction);
+          if(result.status===303)return redirect(cfg.origin+billingDetailHref(result.id),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"billing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
         if(privateRead||picker){
           if(p.role!=="owner"&&!(p.role==="associate"&&!picker&&["clients","matters"].includes(privateRead)))return denied();
           const parsed=await privateFields(request,cfg.origin);

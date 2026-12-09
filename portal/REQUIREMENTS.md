@@ -25,3 +25,27 @@ Identity: anonymous/expired/revoked sessions denied; cross-client and cross-role
 Billing: revision/cancellation retained, concurrent invoice numbering safe, receipt retries idempotent, allocations deterministic, ledger reconciles with historical samples; one actual receipt shown once.
 Documents: private uploads/downloads, approval before client release, no cross-client access.
 Production: independent staging verification, backup/restore demonstrated, no actual client data in public or test systems.
+
+## Owner billing requirements — 2026-12-08
+
+One firm-wide financial-year invoice serial sequence starting at 001
+on April 1; continue reconciled legacy sequence in current FY. Select
+registered client name/internal UIN and eligible case type/matter;
+multiple line items with exact totals and configurable discounts/tax.
+Issue as Chambers of AK with verified payment instructions (bank, UPI,
+QR). Support delivery to authorized registered email and own client
+portal, optional messaging subject to provider/release approval. Per-client
+and firm-wide dashboards, ledger and FY accountant exports; preserve
+all issued and actual receipt history. Future GST and MSME/Udyam
+registration readiness without enabling unreviewed tax treatment.
+Fee arrangement/quotation optional. Detailed scope and unresolved rules:
+[BILLING-OPERATING-SPEC.md](BILLING-OPERATING-SPEC.md). Existing security,
+financial, staging and P06 publication gates remain in force.
+
+Owner additions (2026-12-09): issued bills show the authorized issuer's
+verified name and designation, preserved in historical snapshots. On
+verified payment and bill clearance, deliver downloadable receipt(s)
+and paid confirmation to authorized client contacts and portal, subject
+to existing delivery/release gates. One actual payment recorded once;
+no duplicate receipt or fictitious cash movement on allocation or
+non-cash settlement. See operating specification sections 10–11.
