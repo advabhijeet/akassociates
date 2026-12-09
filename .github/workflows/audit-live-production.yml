@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'ccb838d0d574d3549aaf10b4a4d014d658932293'
+      AK_EXPECTED_RELEASE: '001a64b8c5615a96fb10d9a151b6f80e282470fd'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -600,8 +600,8 @@ jobs:
           const [sm,feed,marker]=await Promise.all([get('/sitemap.xml','application/xml'),get('/feed.xml','application/xml'),get('/release-manifest.json','application/json')]);
           const [xml,rss,manifest]=await Promise.all([sm.text(),feed.text(),marker.json()]);
           const checks=[
-            {name:'Release and canonical count',pass:marker.status===200&&manifest.release===expected.release&&Object.keys(manifest.urls).length===113&&Object.keys(expected.urls).every(u=>manifest.urls[u]===expected.urls[u])},
-            {name:'Exact sitemap and RSS',pass:sm.status===200&&feed.status===200&&xml===readFileSync(root+'/sitemap.xml','utf8')&&rss===readFileSync(root+'/feed.xml','utf8')&&(rss.match(/<item>/g)||[]).length===74}
+            {name:'Release and canonical count',pass:marker.status===200&&manifest.release===expected.release&&Object.keys(manifest.urls).length===114&&Object.keys(expected.urls).every(u=>manifest.urls[u]===expected.urls[u])},
+            {name:'Exact sitemap and RSS',pass:sm.status===200&&feed.status===200&&xml===readFileSync(root+'/sitemap.xml','utf8')&&rss===readFileSync(root+'/feed.xml','utf8')&&(rss.match(/<item>/g)||[]).length===75}
           ];
           for(const [path,markers] of pages){
             const url=origin+path,res=await get(path),html=await res.text(),doc=parse(html);
@@ -614,7 +614,7 @@ jobs:
             }
             checks.push({name:path,detail,pass:detail.status===200&&Object.entries(detail).filter(([k])=>k!=='status').every(([,v])=>v===true)});
           }
-          const report={release:expected.release,workerVersionReportedByOwner:'ab40f549-f428-401b-9d80-7340e51c982a',checks};
+          const report={release:expected.release,workerVersionReportedByOwner:'bffac9ef-cc67-4f95-89e8-f921edb0e0c2',checks};
           writeFileSync('../../msme-m01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'MSME-M01 live audit failed');
@@ -640,9 +640,9 @@ jobs:
           const checks=[];
           const [sm,feed,home,marker]=await Promise.all([get('/sitemap.xml','application/xml'),get('/feed.xml','application/xml'),get('/'),get('/release-manifest.json','application/json')]);
           const [xml,rss,homeHtml,live]=await Promise.all([sm.text(),feed.text(),home.text(),marker.json()]);
-          checks.push({name:'Exact live release and 113 canonicals',pass:marker.status===200&&JSON.stringify(live)===JSON.stringify(manifest)&&Object.keys(live.urls).length===113});
+          checks.push({name:'Exact live release and 114 canonicals',pass:marker.status===200&&JSON.stringify(live)===JSON.stringify(manifest)&&Object.keys(live.urls).length===114});
           checks.push({name:'Sitemap contains both new routes and excludes withheld routes',pass:sm.status===200&&paths.every(p=>xml.includes('<loc>'+origin+p+'</loc>'))&&withheld.every(p=>!xml.includes(origin+p))});
-          checks.push({name:'RSS remains 74 articles with no library additions',pass:feed.status===200&&rss===readFileSync(root+'/feed.xml','utf8')&&(rss.match(/<item>/g)||[]).length===74&&paths.every(p=>!rss.includes('<link>'+origin+p+'</link>'))});
+          checks.push({name:'RSS contains 75 articles with no library additions',pass:feed.status===200&&rss===readFileSync(root+'/feed.xml','utf8')&&(rss.match(/<item>/g)||[]).length===75&&paths.every(p=>!rss.includes('<link>'+origin+p+'</link>'))});
           checks.push({name:'Homepage discovery link',pass:home.status===200&&!!querySelector(parse(homeHtml),'a[href="/legal-library.html"]')});
           for(const path of paths){
             const url=origin+path,[h,m]=await Promise.all([get(path),get(path,'text/markdown')]);
@@ -657,10 +657,49 @@ jobs:
             const [h,m,raw]=await Promise.all([get(path),get(path,'text/markdown'),get('/_ak-markdown'+path+'.md')]);
             checks.push({name:'Withheld route inaccessible: '+path,pass:h.status===404&&m.status===404&&raw.status===404&&/noindex/i.test(h.headers.get('x-robots-tag')||'')});
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'ab40f549-f428-401b-9d80-7340e51c982a',checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'bffac9ef-cc67-4f95-89e8-f921edb0e0c2',checks};
           writeFileSync('../../lib-012c-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'LIB-012C live audit failed');
+          NODE
+      - name: DEL-C01 verify live article, approved JPEGs and reciprocal links (GET only)
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',root='dist-production',slug='commercial-suit-filing-procedure-delhi',path='/updates/'+slug+'.html',url=origin+path;
+          const manifest=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const hero='/assets/img/citadel/citadel-thumb-'+slug+'.jpg',card='/assets/img/citadel/cards/citadel-thumb-'+slug+'-640.jpg';
+          const [h,m,im,ic,home,archive,feed,sm]=await Promise.all([get(path),get(path,'text/markdown'),get(hero,'image/jpeg'),get(card,'image/jpeg'),get('/'),get('/legal-updates.html'),get('/feed.xml','application/xml'),get('/sitemap.xml','application/xml')]);
+          const [html,md,hb,cb,homeHtml,archiveHtml,rss,xml]=await Promise.all([h.text(),m.text(),im.arrayBuffer(),ic.arrayBuffer(),home.text(),archive.text(),feed.text(),sm.text()]);
+          const doc=parse(html),attr=(sel,k)=>querySelector(doc,sel)?.attributes?.[k];
+          function link(content,from,to){return querySelectorAll(parse(content),'a[href]').some(a=>{try{return new URL(a.attributes.href,origin+from).href===origin+to}catch{return false}})}
+          const checks=[
+            {name:'Exact HTML and indexability',pass:h.status===200&&hash(html)===manifest.urls[url]&&attr('link[rel="canonical"]','href')===url&&attr('meta[name="robots"]','content')==='index,follow'&&!/noindex|nofollow/i.test(h.headers.get('x-robots-tag')||'')},
+            {name:'Reviewed legal qualifications and heading',pass:querySelectorAll(doc,'h1').length===1&&['Ninth Schedule','2025 INSC 696','2025 INSC 1256','10478','not been independently established','not a verified authenticated portal walkthrough','General information only; not legal advice or solicitation'].every(x=>html.includes(x))},
+            {name:'Exact Markdown',pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8')},
+            {name:'Approved JPEGs exact bytes and OG image',pass:im.status===200&&ic.status===200&&/^image\/jpeg\b/i.test(im.headers.get('content-type')||'')&&/^image\/jpeg\b/i.test(ic.headers.get('content-type')||'')&&hash(Buffer.from(hb))===hash(readFileSync(root+hero))&&hash(Buffer.from(cb))===hash(readFileSync(root+card))&&attr('meta[property="og:image"]','content')===origin+hero},
+            {name:'Homepage and archive discovery',pass:home.status===200&&archive.status===200&&link(homeHtml,'/',path)&&link(archiveHtml,'/legal-updates.html',path)},
+            {name:'Exact RSS and sitemap',pass:feed.status===200&&sm.status===200&&rss===readFileSync(root+'/feed.xml','utf8')&&xml===readFileSync(root+'/sitemap.xml','utf8')&&(rss.match(/<item>/g)||[]).length===75&&xml.includes('<loc>'+url+'</loc>')},
+            {name:'Library instrument link',pass:link(html,path,'/library/delhi-e-filing-rule-3-4-amendment-2026.html')}
+          ];
+          for(const p of ['/updates/commercial-suit-documents-checklist.html','/updates/section-12a-commercial-courts-pre-institution-mediation.html','/updates/commercial-recovery-before-suit.html','/updates/summary-judgment-commercial-suits-order-xiii-a.html','/updates/arbitration-clause-checklist.html','/practice/commercial-recovery.html']){
+            const r=await get(p),body=await r.text();
+            checks.push({name:'Exact reciprocal HTML '+p,pass:r.status===200&&hash(body)===manifest.urls[origin+p]&&link(html,path,p)&&link(body,p,path)});
+            if(p.startsWith('/updates/')){
+              const m=await get(p,'text/markdown'),txt=await m.text();
+              checks.push({name:'Exact reciprocal Markdown '+p,pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&txt===readFileSync(root+'/_ak-markdown'+p+'.md','utf8')&&txt.includes(url)&&md.includes(origin+p)});
+            }
+          }
+          const report={release:manifest.release,workerVersionReportedByOwner:'bffac9ef-cc67-4f95-89e8-f921edb0e0c2',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          writeFileSync('../../del-c01-live-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'DEL-C01 live audit failed');
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
@@ -684,3 +723,4 @@ jobs:
             live-release-manifest.json
             msme-m01-live-audit.json
             lib-012c-live-audit.json
+            del-c01-live-audit.json

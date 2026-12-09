@@ -12,7 +12,7 @@ const baseline=[...inv.sitemap.map(u=>new URL(u,origin).href),origin+'/legal-too
 assert.equal(new Set(baseline).size,87,'Migration baseline changed');
 const urls=Object.keys(expectedManifest.urls);
 const libraryPaths=['/legal-library.html','/library/delhi-e-filing-rule-3-4-amendment-2026.html'];
-assert.equal(urls.length,113,'LIB-012C exact canonical count');
+assert.equal(urls.length,114,'DEL-C01 exact canonical count');
 assert.deepEqual(urls.filter(u=>new URL(u).pathname==='/legal-library.html'||new URL(u).pathname.startsWith('/library/')).map(u=>new URL(u).pathname).sort(),[...libraryPaths].sort(),'LIB-012C explicitly approved public routes');
 for(const u of baseline)assert.ok(urls.includes(u),'Missing baseline canonical: '+u);
 for(const [u,hash] of Object.entries(expectedManifest.urls)){const p=new URL(u);assert.equal(p.origin,origin);assert.ok(!p.search&&!p.hash);assert.match(hash,/^[a-f0-9]{64}$/);if(!baseline.includes(u)&&p.pathname!=='/practice/intellectual-property.html'&&!libraryPaths.includes(p.pathname))assert.match(p.pathname,/^\/updates\/[a-z0-9-]+\.html$/,'New route needs explicit scope review');}
@@ -72,7 +72,7 @@ for(let i=0;i<checks.length;i+=6)await Promise.all(checks.slice(i,i+6).map(run))
 
 const mdEligible=p=>libraryPaths.includes(p)||p==='/'||p==='/legal-updates.html'||/^\/updates\/[a-z0-9-]+\.html$/.test(p);
 const mdUrls=urls.filter(u=>mdEligible(new URL(u).pathname));
-assert.equal(mdUrls.length,78,'LIB-012C exact Markdown route count');
+assert.equal(mdUrls.length,79,'DEL-C01 exact Markdown route count');
 const mdGet=(u,accept='text/markdown',method='GET')=>fetch(u,{method,redirect:'manual',signal:AbortSignal.timeout(25000),headers:{'User-Agent':'Chambers-of-AK-post-launch-audit/1.0',Accept:accept}});
 for(let i=0;i<mdUrls.length;i+=6)await Promise.all(mdUrls.slice(i,i+6).map(async url=>{
  try{
