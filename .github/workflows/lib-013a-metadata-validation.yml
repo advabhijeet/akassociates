@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 22b1d70245ea95d75bfad8ccb41c6bd91aae6a7a
+          ref: 175a3fdfc02701eae0da6f5b50ca0eb79e39b596
           path: candidate
           fetch-depth: 0
           persist-credentials: false
@@ -65,7 +65,7 @@ jobs:
           assert files(a/'dist-production')==files(b/'dist-production'),'Unpublished revision altered production assets'
           x=j(a/'dist-production/release-manifest.json');y=j(b/'dist-production/release-manifest.json')
           assert x.pop('release')=='b6e2cb26bca1fcf8861c0e11245aada28d151f3c'
-          assert y.pop('release')=='22b1d70245ea95d75bfad8ccb41c6bd91aae6a7a'
+          assert y.pop('release')=='175a3fdfc02701eae0da6f5b50ca0eb79e39b596'
           assert x==y and len(x['urls'])==114
           assert len(list((b/'dist-production/_ak-markdown').rglob('*.md')))==79
           assert (b/'dist-production/feed.xml').read_text().count('<item>')==75
@@ -118,18 +118,20 @@ jobs:
         working-directory: candidate/astro-site
         run: |
           set -e
+          trap 'git restore src/data/library-records.json src/data/library-release.json; rm -rf dist dist-production .astro' EXIT
           node --input-type=module - <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync,writeFileSync} from 'node:fs';
           import {resolveLibraryRelease,recordDigest} from './src/data/library-release.mjs';
           const records='src/data/library-records.json',gate='src/data/library-release.json';
-          const rows=JSON.parse(readFileSync(records,'utf8')),manifest=JSON.parse(readFileSync(gate,'utf8'));
+          const rows=JSON.parse(readFileSync(records,'utf8')),prior=JSON.parse(readFileSync(gate,'utf8'));
+          const manifest={schemaVersion:2,enabled:true,records:prior.records.map(r=>({...r,approvedOn:prior.approvedOn}))};
           const timestamp='2027-01-08T10:00:00+05:30';
           for(const r of rows.filter(x=>['lib-000004','lib-000008'].includes(x.id))){
             r.editorial={state:'published',publishedAt:timestamp,modifiedAt:timestamp};
-            manifest.records.push({id:r.id,version:2,sha256:recordDigest(r)});
+            manifest.records.push({id:r.id,version:2,sha256:recordDigest(r),approvedOn:'2027-01-08'});
           }
-          manifest.approvedOn='2027-01-08';
+          assert.deepEqual(manifest.records[0],{...prior.records[0],approvedOn:prior.approvedOn});
           assert.deepEqual(resolveLibraryRelease(rows,manifest).records.map(r=>r.id),['lib-000004','lib-000005','lib-000008']);
           writeFileSync(records,JSON.stringify(rows));writeFileSync(gate,JSON.stringify(manifest));
           NODE
