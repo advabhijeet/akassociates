@@ -1,0 +1,72 @@
+name: LIB-013B scoped IndexNow notification
+on:
+  push:
+    branches: [ci/lib-013b-scoped-indexnow]
+permissions:
+  contents: read
+concurrency:
+  group: lib-013b-indexnow-one-shot
+  cancel-in-progress: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Refuse retries to avoid duplicate submissions
+        run: test "${GITHUB_RUN_ATTEMPT}" = 1
+      - uses: actions/checkout@v4
+        with:
+          ref: 001a64b8c5615a96fb10d9a151b6f80e282470fd
+          path: previous
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 662f06dd585b1c9d3040f6b9f51e60650a019539
+          path: deployed
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build exact prior and deployed sources
+        run: |
+          set -e
+          for dir in previous deployed; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Revalidate exact release and two-URL scope
+        working-directory: deployed/astro-site
+        run: |
+          curl --fail --silent --show-error --max-time 30 https://chambersofak.in/release-manifest.json -o ../../live.json
+          printf '%s\n' '["https://chambersofak.in/library/delhi-high-court-e-filing-rules-2021.html","https://chambersofak.in/library/mediation-act-commencement-so-4384-e-2023.html"]' > ../../scope.json
+          node scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json > ../../scope-report.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const j=p=>JSON.parse(readFileSync(p,'utf8'));
+          const old=j('../../previous/astro-site/dist-production/release-manifest.json'),current=j('dist-production/release-manifest.json'),r=j('../../scope-report.json'),scope=j('../../scope.json');
+          assert.equal(current.release,'662f06dd585b1c9d3040f6b9f51e60650a019539');
+          assert.deepEqual(j('../../live.json'),current);
+          assert.equal(Object.keys(old.urls).length,114);
+          assert.equal(Object.keys(current.urls).length,116);
+          assert.deepEqual(Object.keys(current.urls).filter(u=>!(u in old.urls)),scope);
+          assert.deepEqual(r.changed,scope);
+          assert.deepEqual(r.removed,[]);assert.deepEqual(r.allRemoved,[]);
+          assert.equal(r.excluded.length,2);assert.equal(r.allChanged.length,4);
+          assert.equal(r.scoped,true);assert.equal(r.mode,'dry run');
+          console.log(JSON.stringify({selected:r.changed,excluded:r.excluded.length,removed:r.allRemoved},null,2));
+          NODE
+      - name: Submit only two newly published LIB-013B instruments
+        working-directory: deployed/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: |
+          set -o pipefail
+          node scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json --send | tee ../../indexnow-submission.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-013b-indexnow-evidence
+          path: |
+            scope.json
+            scope-report.json
+            indexnow-submission.log
