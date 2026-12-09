@@ -1,0 +1,87 @@
+name: LIB-012C scoped IndexNow notification
+on:
+  push:
+    branches: [ci/lib-012c-scoped-indexnow]
+permissions:
+  contents: read
+concurrency:
+  group: lib-012c-indexnow-one-shot
+  cancel-in-progress: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Refuse workflow retries to avoid duplicate submissions
+        run: test "${GITHUB_RUN_ATTEMPT}" = 1
+      - uses: actions/checkout@v4
+        with:
+          ref: abaa4c0d89630ea62cb6559d0f743decd5b29e90
+          path: previous
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ccb838d0d574d3549aaf10b4a4d014d658932293
+          path: deployed
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f24073332cdc7de39e423162016c5514f469acce
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build exact previous, live and updated reconciliation sources
+        run: |
+          for dir in previous deployed candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Verify reconciliation output and approved scope against manifest diff
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('deployed/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def files(root):
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          assert files(a)==files(b)
+          x=json.loads((a/'release-manifest.json').read_text())
+          y=json.loads((b/'release-manifest.json').read_text())
+          assert x.pop('release')=='ccb838d0d574d3549aaf10b4a4d014d658932293'
+          assert y.pop('release')=='f24073332cdc7de39e423162016c5514f469acce'
+          assert x==y
+          old=json.loads(pathlib.Path('previous/astro-site/dist-production/release-manifest.json').read_text())['urls']
+          scope=['https://chambersofak.in/legal-library.html','https://chambersofak.in/library/delhi-e-filing-rule-3-4-amendment-2026.html']
+          assert len(old)==111 and len(x['urls'])==113
+          assert set(x['urls'])-set(old)==set(scope) and not (set(old)-set(x['urls']))
+          pathlib.Path('scope.json').write_text(json.dumps(scope))
+          print('PASS: exact output equivalence and two newly published canonical URLs only')
+          PY
+      - name: Scoped IndexNow dry run
+        working-directory: deployed/astro-site
+        run: |
+          node ../../candidate/astro-site/scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json > ../../scope-report.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const r=JSON.parse(readFileSync('../../scope-report.json','utf8'));
+          const s=JSON.parse(readFileSync('../../scope.json','utf8'));
+          assert.deepEqual(r.changed.sort(),s.sort());assert.deepEqual(r.removed,[]);assert.equal(r.scoped,true);assert.equal(r.mode,'dry run');
+          console.log(JSON.stringify({selected:r.changed,excluded:r.excluded.length},null,2));
+          NODE
+      - name: Submit only the two newly published canonical URLs
+        working-directory: deployed/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: |
+          set -o pipefail
+          node ../../candidate/astro-site/scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json --send | tee ../../indexnow-submission.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-012c-indexnow-evidence
+          path: |
+            scope.json
+            scope-report.json
+            indexnow-submission.log
