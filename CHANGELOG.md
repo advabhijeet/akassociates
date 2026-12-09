@@ -1,3 +1,9 @@
+## 2026-12-09 IST — LIB-012C first public Legal Reference Library release
+- Exact enabled candidate ccb838d0d574d3549aaf10b4a4d014d658932293 validated in 48131548322, promoted, and manually deployed by owner to chambers-of-ak-production (reported Worker version ab40f549-f428-401b-9d80-7340e51c982a). Live marker and independent audit 48142928950 attempt 2 passed; 973 automated checks, including 579 redirects and 10 library-specific checks. First attempt had two network errors resolved on retry without production changes.
+- One link-only historical notification (lib-000005 v1) is published; four approved-only records remain excluded. 113 canonical URLs, 78 Markdown representations, 74 unchanged RSS articles, and all 111 prior routes retained. No hosted official PDFs, private archive exports or portal changes.
+- Owner consolidated local Git worktrees under D:\Codex\Chambers-of-AK; repaired links and verified original commits and key untracked/backup files. Standardised paths recorded in guidebook. Default Wrangler OAuth account verified against the independent Chambers account; Node 22.23.4 remains CI standard.
+- Three non-blocking JSON-LD applicability warnings. Manual visual inspection and search submission evidence outstanding. No actual indexing claim or additional deployment from this documentation reconciliation.
+
 ## 2026-12-08 IST — LIB-006 search and filtering (preview candidate)
 - Add local metadata keyword search, six combined facets, deterministic sorting, accessible count and empty state, category restoration and non-JavaScript browsing fallback.
 - Derive search metadata from visible records only; keep approved-only records out of ordinary preview and all library assets out of production. No external search service or new runtime dependencies.
