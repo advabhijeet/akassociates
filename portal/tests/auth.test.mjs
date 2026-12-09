@@ -1672,7 +1672,12 @@ test("UI-01 office navigation follows route permissions and highlights the curre
       }
       const r=await f.req("/office",{headers:h});assert.equal(r.status,200);
       const html=await r.text(),nav=html.match(/<aside class="sidebar">[\s\S]*?<\/aside>/)?.[0];
-      assert.ok(nav);assert.match(nav,/<details class="sidebar-menu" open><summary>Menu<\/summary>/);
+      assert.ok(nav);assert.match(nav,/<details class="sidebar-menu" open><summary aria-label="Toggle sidebar" title="Toggle sidebar">/);
+      assert.match(nav,/<span class="sidebar-toggle"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/);
+      assert.match(nav,/<div class="sidebar-scroll">/);
+      assert.match(nav,/<div class="sidebar-account">/);
+      assert.ok(nav.indexOf('class="sidebar-scroll"')<nav.indexOf('class="sidebar-account"'));
+      assert.doesNotMatch(nav,/<script|\son(?:click|keydown|toggle)=/i);
       assert.match(nav,/href="\/office" aria-current="page"/);
       assert.equal((nav.match(/aria-current="page"/g)||[]).length,1);
       for(const route of ["/office/clients","/office/matters","/office/hearings","/office/staff","/office/billing","/office/billing/fees","/office/billing/quotations"]){
