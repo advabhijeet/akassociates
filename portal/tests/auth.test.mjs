@@ -1667,13 +1667,19 @@ test("UI-01 office navigation follows route permissions and highlights the curre
       const h={Cookie:session.cookie,"Cf-Access-Jwt-Assertion":"valid"};
       if(role==="client"){
         const r=await f.req("/client",{headers:h});assert.equal(r.status,200);
-        assert.doesNotMatch(await r.text(),/class="sidebar-menu"|href="\/office\/billing/);
+        assert.doesNotMatch(await r.text(),/id="sidebar-collapsed"|href="\/office\/billing/);
         continue;
       }
       const r=await f.req("/office",{headers:h});assert.equal(r.status,200);
       const html=await r.text(),nav=html.match(/<aside class="sidebar">[\s\S]*?<\/aside>/)?.[0];
-      assert.ok(nav);assert.match(nav,/<details class="sidebar-menu" open><summary aria-label="Toggle sidebar" title="Toggle sidebar">/);
-      assert.match(nav,/<span class="sidebar-toggle"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/);
+      assert.ok(nav);assert.match(nav,/<input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar">/);
+      assert.match(nav,/<label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/);
+      assert.match(nav,/<input type="checkbox" class="sidebar-control nav-group-control" id="nav-group-overview" checked/);
+      assert.match(nav,/<a href="\/office" aria-current="page" title="Dashboard"><svg/);
+      assert.match(html,/#sidebar-collapsed:checked~\.sidebar-content \.nav a>span/);
+      assert.equal((html.match(/href="\/logout"/g)||[]).length,1);
+      assert.equal((nav.match(/class="account-role"/g)||[]).length,1);
+      assert.doesNotMatch(html.match(/<header class="topbar">[\s\S]*?<\/header>/)[0],/Sign out|Owner|Associate|Accounts/);
       assert.match(nav,/<div class="sidebar-scroll">/);
       assert.match(nav,/<div class="sidebar-account">/);
       assert.ok(nav.indexOf('class="sidebar-scroll"')<nav.indexOf('class="sidebar-account"'));
