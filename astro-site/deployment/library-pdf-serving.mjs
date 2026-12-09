@@ -10,6 +10,8 @@ export function isPdfReserved(path){
  let p=path;
  for(let i=0;i<4;i++){try{const next=decodeURIComponent(p);if(next===p)break;p=next;}catch{break;}}
  p=p.replace(/\\/g,'/').replace(/\/+/g,'/').toLowerCase();
+ const segments=[];for(const part of p.split('/')){if(part==='..')segments.pop();else if(part&&part!=='.')segments.push(part);}
+ p='/'+segments.join('/');
  return p===prefix.slice(0,-1)||p.startsWith(prefix)||p===index||p.startsWith(index+'/')||p.startsWith('/library-pdf-source/')||p==='/library-pdf-source';
 }
 export async function serveLibraryPdf(request,env){
