@@ -11,9 +11,9 @@ const inv=JSON.parse(await readFile(new URL('../migration/legacy-inventory.json'
 const baseline=[...inv.sitemap.map(u=>new URL(u,origin).href),origin+'/legal-tools.html'];
 assert.equal(new Set(baseline).size,87,'Migration baseline changed');
 const urls=Object.keys(expectedManifest.urls);
-const libraryPaths=['/legal-library.html','/library/delhi-e-filing-rule-3-4-amendment-2026.html'];
+const libraryPaths=['/legal-library.html','/library/delhi-e-filing-rule-3-4-amendment-2026.html','/library/delhi-high-court-e-filing-rules-2021.html','/library/mediation-act-commencement-so-4384-e-2023.html'];
 assert.equal(urls.length,116,'LIB-013B exact canonical count');
-assert.deepEqual(urls.filter(u=>new URL(u).pathname==='/legal-library.html'||new URL(u).pathname.startsWith('/library/')).map(u=>new URL(u).pathname).sort(),[...libraryPaths].sort(),'LIB-012C explicitly approved public routes');
+assert.deepEqual(urls.filter(u=>new URL(u).pathname==='/legal-library.html'||new URL(u).pathname.startsWith('/library/')).map(u=>new URL(u).pathname).sort(),[...libraryPaths].sort(),'LIB-013B explicitly approved public routes');
 for(const u of baseline)assert.ok(urls.includes(u),'Missing baseline canonical: '+u);
 for(const [u,hash] of Object.entries(expectedManifest.urls)){const p=new URL(u);assert.equal(p.origin,origin);assert.ok(!p.search&&!p.hash);assert.match(hash,/^[a-f0-9]{64}$/);if(!baseline.includes(u)&&p.pathname!=='/practice/intellectual-property.html'&&!libraryPaths.includes(p.pathname))assert.match(p.pathname,/^\/updates\/[a-z0-9-]+\.html$/,'New route needs explicit scope review');}
 
