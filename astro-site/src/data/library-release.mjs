@@ -10,23 +10,27 @@ export const recordDigest=r=>createHash('sha256').update(JSON.stringify(canonica
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 export function resolveLibraryRelease(input,approval){
  const rows=validateLibraryRegistry(input);
- if(!keys(approval,['schemaVersion','enabled','approvedOn','records'])||approval.schemaVersion!==1||typeof approval.enabled!=='boolean'||!Array.isArray(approval.records))fail('invalid release manifest');
+ // Schema 1 retains the original single-batch format. Schema 2 dates each
+ // exact record approval independently; older approvals need not be redated.
+ const legacy=approval?.schemaVersion===1;
+ if((!legacy&&approval?.schemaVersion!==2)||!keys(approval,legacy?['schemaVersion','enabled','approvedOn','records']:['schemaVersion','enabled','records'])||typeof approval.enabled!=='boolean'||!Array.isArray(approval.records))fail('invalid release manifest');
  const published=rows.filter(r=>r.editorial.state==='published');
  if(!approval.enabled){
-  if(approval.approvedOn!==null||approval.records.length||published.length)fail('disabled release must contain no public approvals or published records');
+  if((legacy&&approval.approvedOn!==null)||approval.records.length||published.length)fail('disabled release must contain no public approvals or published records');
   return {enabled:false,records:[],paths:[]};
  }
- if(!validDate(approval.approvedOn)||!approval.records.length)fail('enabled release needs a dated nonempty approval list');
+ if((legacy&&!validDate(approval.approvedOn))||!approval.records.length)fail('enabled release needs a dated nonempty approval list');
  const approved=new Map();
  for(const a of approval.records){
-  if(!keys(a,['id','version','sha256'])||!/^lib-[0-9]{6}$/.test(a.id)||!Number.isInteger(a.version)||a.version<1||!/^[a-f0-9]{64}$/.test(a.sha256)||approved.has(a.id))fail('invalid or duplicate approval entry');
+  if(!keys(a,legacy?['id','version','sha256']:['id','version','sha256','approvedOn'])||(!legacy&&!validDate(a.approvedOn))||!/^lib-[0-9]{6}$/.test(a.id)||!Number.isInteger(a.version)||a.version<1||!/^[a-f0-9]{64}$/.test(a.sha256)||approved.has(a.id))fail('invalid or duplicate approval entry');
   approved.set(a.id,a);
  }
  if(approved.size!==published.length)fail('approval list must match the exact published set');
  for(const r of published){
   const a=approved.get(r.id);
   if(!a||a.version!==r.versions.at(-1).number||a.sha256!==recordDigest(r))fail('unapproved or changed record '+r.id);
-  if(approval.approvedOn<r.clearance.approvedOn||approval.approvedOn>r.editorial.publishedAt.slice(0,10))fail('approval chronology '+r.id);
+  const approvedOn=legacy?approval.approvedOn:a.approvedOn;
+  if(approvedOn<r.clearance.approvedOn||approvedOn>r.editorial.publishedAt.slice(0,10))fail('approval chronology '+r.id);
  }
  const records=published.slice().sort((a,b)=>a.id.localeCompare(b.id));
  return {enabled:true,records,paths:['/legal-library.html',...records.map(r=>'/library/'+r.slug+'.html')]};

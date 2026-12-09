@@ -24,3 +24,23 @@ const changed=structuredClone(rows);changed.find(r=>r.id==='lib-000005').overvie
 assert.throws(()=>resolveLibraryRelease(changed,approval),/changed record/);
 assert.equal(recordDigest({a:1,b:2}),recordDigest({b:2,a:1}));
 console.log('LIB-012B: actual manifest, disabled fixture, exact published set, snapshot integrity, version and chronology checks passed (test-only projection).');
+
+ // LIB-013A: staggered approvals with the existing published snapshot preserved.
+ const stored=JSON.parse(readFileSync(new URL('../src/data/library-release.json',import.meta.url),'utf8'));
+ const staggered=structuredClone(actual);
+ const original=staggered.find(r=>r.id==='lib-000005');
+ const existing=stored.records.find(r=>r.id===original.id);
+ const oldApproval=stored.schemaVersion===1?stored.approvedOn:existing.approvedOn;
+ const batch={schemaVersion:2,enabled:true,records:[{...existing,approvedOn:oldApproval}]};
+ assert.equal(recordDigest(original),existing.sha256);
+ for(const r of staggered.filter(r=>['lib-000004','lib-000008'].includes(r.id))){
+  r.editorial={state:'published',publishedAt:'2027-01-08T10:00:00+05:30',modifiedAt:'2027-01-08T10:00:00+05:30'};
+  batch.records.push({id:r.id,version:r.versions.at(-1).number,sha256:recordDigest(r),approvedOn:'2027-01-08'});
+ }
+ assert.deepEqual(resolveLibraryRelease(staggered,batch).records.map(r=>r.id),['lib-000004','lib-000005','lib-000008']);
+ assert.deepEqual(resolveLibraryRelease(unpublished,{schemaVersion:2,enabled:false,records:[]}),{enabled:false,records:[],paths:[]});
+ for(const mutate of [x=>delete x.records[1].approvedOn,x=>x.records[1].approvedOn='2027-02-30',x=>x.records[1].approvedOn='2026-12-08',x=>x.records[0].approvedOn='2027-01-08',x=>x.records[1].approvedOn='2027-01-09',x=>x.records[1].sha256='0'.repeat(64),x=>x.records[1].version++,x=>x.records.push(x.records[1]),x=>x.records.pop(),x=>x.approvedOn='2027-01-08',x=>x.schemaVersion=3]){
+  const bad=structuredClone(batch);mutate(bad);assert.throws(()=>resolveLibraryRelease(staggered,bad),/Library release gate:/);
+ }
+ assert.throws(()=>resolveLibraryRelease(staggered,{schemaVersion:1,enabled:true,approvedOn:'2027-01-08',records:batch.records.map(({approvedOn,...r})=>r)}),/approval chronology/);
+ console.log('LIB-013A: staggered exact approvals, original snapshot preservation and invalid approval rejection passed.');
