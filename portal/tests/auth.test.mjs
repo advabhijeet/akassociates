@@ -1557,3 +1557,87 @@ test("P04.2D Accounts current projection only; fee routes deny unauthorized role
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_arrangement_versions").get().n,1);
   }finally{f.sql.close();}
 });
+
+test("P04.2E.3 Accounts quotation draft and Owner approval, replacement and withdrawal via authenticated workspace",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const base="/office/billing/quotations";
+    const login=async(role)=>{f.sql.exec("DELETE FROM portal_sessions WHERE user_id='staff'; UPDATE users SET role='"+role+"' WHERE id='staff'");const s=await f.login("office","staff");return {Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};};
+    let h=await login("owner");
+    const get=path=>f.req(path,{headers:h}),post=(path,body)=>f.req(path,{method:"POST",headers:h,body});
+    const hidden=html=>Object.fromEntries([...html.matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+    const form=(html,action)=>{const s=html.split('action="'+action+'">')[1];assert.ok(s,action+" form missing");return hidden(s.split("</form>")[0]);};
+    const profile=await get("/office/billing/profiles/detail?id=c1");
+    assert.equal((await post("/office/billing/profiles/create",new URLSearchParams({...hidden(await profile.text()),billing_name:"Synthetic quotation client",billing_address:"Address"}))).status,303);
+    h=await login("accounts");
+    assert.match(await (await get("/office/billing/profiles/detail?id=c1")).text(),/Prepare quotation/);
+    const picker=await get(base+"/new?client=c1");assert.equal(picker.status,200);const pick=await picker.text();assert.match(pick,/MAT-1/);assert.doesNotMatch(pick,/Assigned &lt;script|MAT-2|Unassigned private matter|PRIVATE INTERNAL NOTE/);
+    assert.equal((await get(base+"/new?client=c1&matter=m2")).status,404);
+    const editor=await get(base+"/new?client=c1&matter=m1&components=2&instalments=2");assert.equal(editor.status,200);assert.equal(editor.headers.get("cache-control"),"no-store");assert.match(editor.headers.get("content-security-policy"),/form-action 'self'/);
+    const terms=(html,action,scope,reason)=>{const b=new URLSearchParams({...form(html,base+"/"+action),proposed_on:"2024-01-01",valid_until:"",scope,payment_terms:"Terms <script>",...(reason?{reason}:{})});for(const [basis,label,amount] of [["fixed","Drafting","100"],["stage","Filing","50"]]){b.append("component_basis",basis);b.append("component_label",label);b.append("component_amount",amount);}for(const [due,amount] of [["2024-01-01","75"],["2024-02-01","75"]]){b.append("instalment_due",due);b.append("instalment_amount",amount);}return b;};
+    const created=await post(base+"/create",terms(await editor.text(),"create","Original proposal"));assert.equal(created.status,303);
+    const u=new URL(created.headers.get("location")),id=u.searchParams.get("id"),detail=u.pathname+u.search;
+    const draft=await get(detail);assert.equal(draft.status,200);assert.match(draft.headers.get("content-security-policy"),/form-action 'none'/);
+    const draftHtml=await draft.text();assert.match(draftHtml,/Current draft/);assert.match(draftHtml,/Terms &lt;script&gt;/);assert.doesNotMatch(draftHtml,/<script|Quotation history|name="csrf"|PRIVATE INTERNAL NOTE/);
+    assert.equal((await post(base+"/approve","probe=x")).status,403);
+    h=await login("owner");
+    const approval=new URLSearchParams(form(await (await get(detail)).text(),base+"/approve"));
+    assert.equal((await post(base+"/approve",approval)).status,303);assert.equal((await post(base+"/approve",approval)).status,409);
+    const approved=f.sql.prepare("SELECT approved_version_id FROM fee_quotation_current WHERE quotation_id=?").get(id).approved_version_id;
+    assert.match(await (await get(detail)).text(),/Current approved quotation/);
+    const reopen=form(await (await get(detail)).text(),base+"/reopen");
+    assert.equal((await post(base+"/reopen",new URLSearchParams({...reopen,reason:"PRIVATE REOPEN REASON"}))).status,303);
+    h=await login("accounts");
+    const replacement=await get(base+"/edit?id="+id);assert.equal(replacement.status,200);
+    const editHtml=await replacement.text();assert.doesNotMatch(editHtml,/PRIVATE REOPEN REASON/);
+    const revision=terms(editHtml,"revise","Replacement proposal","PRIVATE REVISION REASON");
+    assert.equal((await post(base+"/revise",revision)).status,303);
+    const pending=await (await get(detail)).text();
+    assert.match(pending,/Retained approved quotation/);assert.match(pending,/Original proposal/);assert.match(pending,/Replacement proposal/);
+    assert.doesNotMatch(pending,/PRIVATE REOPEN REASON|PRIVATE REVISION REASON|Quotation history|name="csrf"/);
+    assert.equal((await get(detail+"&version="+approved)).status,400);
+    assert.equal((await get(base+"/edit?id="+id+"&components=1&instalments=0")).status,200);
+    h=await login("owner");
+    assert.match(await (await get(detail+"&version="+approved)).text(),/Original proposal/);
+    assert.equal((await get(detail+"&version=unrelated")).status,404);
+    const approve2=form(await (await get(detail)).text(),base+"/approve");
+    assert.equal((await post(base+"/approve",new URLSearchParams(approve2))).status,303);
+    assert.notEqual(f.sql.prepare("SELECT approved_version_id FROM fee_quotation_current WHERE quotation_id=?").get(id).approved_version_id,approved);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    const wd=form(await (await get(detail)).text(),base+"/withdraw");
+    assert.equal((await post(base+"/withdraw",new URLSearchParams({...wd,reason:"Withdraw proposal"}))).status,303);
+    assert.equal((await get(base+"/edit?id="+id)).status,404);
+    const withdrawn=await get(detail);assert.match(withdrawn.headers.get("content-security-policy"),/form-action 'none'/);assert.match(await withdrawn.text(),/Withdrawn quotation/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_quotation_versions").get().n,6);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_arrangements").get().n,0);
+    assert.deepEqual(f.sql.prepare("PRAGMA foreign_key_check").all(),[]);
+  }finally{f.sql.close();}
+});
+test("P04.2E.3 quotation routes enforce staff scope, session and strict request boundaries",async()=>{
+  const base="/office/billing/quotations";
+  for(const role of ["associate","client"]){
+    const f=fixture();try{
+      if(role==="associate")f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+      const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff"),h={Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+      for(const path of [base,base+"/detail?id=missing",base+"/new?client=c1",base+"/edit?id=missing"])assert.equal((await f.req(path,{headers:h})).status,403);
+      for(const a of ["create","revise","reopen","approve","withdraw"])assert.equal((await f.req(base+"/"+a,{method:"POST",headers:h,body:"probe=x"})).status,403);
+      assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_quotations").get().n,0);
+    }finally{f.sql.close();}
+  }
+  const f=fixture();try{
+    f.sql.exec("UPDATE users SET role='accounts' WHERE id='staff'");
+    const s=await f.login("office","staff"),h={Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    for(const a of ["reopen","approve","withdraw"])assert.equal((await f.req(base+"/"+a,{method:"POST",headers:h,body:"probe=x"})).status,403);
+    assert.equal((await f.req(base,{headers:h})).status,200);
+    assert.equal((await f.req(base+"?status=draft&status=approved",{headers:h})).status,400);
+    assert.equal((await f.req(base+"/new?client=c1",{headers:h})).status,404);
+    assert.equal((await f.req(base+"/create",{headers:h})).status,405);
+    assert.equal((await f.req(base,{headers:{Cookie:s.cookie}})).status,403);
+    assert.equal((await f.req(base,{headers:{...h,"Cf-Access-Jwt-Assertion":"wrong-sub"}})).status,403);
+    assert.equal((await f.req(base+"/create",{method:"POST",headers:{...h,Origin:"null"},body:"probe=x"})).status,403);
+    f.sql.exec("UPDATE portal_sessions SET expires_at=0");
+    assert.equal((await f.req(base,{headers:h})).status,303);
+    assert.equal((await f.req(base+"/create",{method:"POST",headers:h,body:"probe=x"})).status,401);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_quotations").get().n,0);
+  }finally{f.sql.close();}
+});

@@ -17,7 +17,7 @@ const area=(name,v,max)=>'<textarea name="'+name+'" maxlength="'+max+'" rows="3"
 const dl=items=>'<dl class="detail">'+items.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd class="hearing-text">'+esc(v)+'</dd>').join("")+'</dl>';
 const table=(head,body)=>body.length?'<div class="table-wrap"><table><thead><tr>'+head.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<p class="empty">No records.</p>';
 const panel=(title,html)=>'<section class="panel"><div class="panel-head"><h2>'+esc(title)+'</h2></div>'+html+'</section>';
-const nav=()=>panel("Billing workspace",link("/office/billing","Billing profiles")+' · '+link(FEE_BASE,"Fee arrangements"));
+const nav=()=>panel("Billing workspace",link("/office/billing","Billing profiles")+' · '+link(FEE_BASE,"Fee arrangements")+' · '+link("/office/billing/quotations","Quotations"));
 const response=(html,postForms=false,status=200)=>({html:nav()+html,postForms,status});
 const invalid=()=>response(panel("Invalid fee arrangement request",link(FEE_BASE,"Return to fee arrangements")),false,400);
 const missing=()=>response(panel("Fee arrangement or eligible record not found",link(FEE_BASE,"Return to fee arrangements")),false,404);
