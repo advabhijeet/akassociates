@@ -1,4 +1,20 @@
 {
   "schemaVersion": 1,
-  "files": []
+  "files": [
+    {
+      "instrumentId": "lib-000008",
+      "version": 2,
+      "sourceId": "commencement-2023",
+      "sha256": "e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e",
+      "byteLength": 908739,
+      "pageCount": 2,
+      "acquiredOn": "2026-12-09",
+      "verifiedOn": "2026-12-10",
+      "hostingApprovedOn": "2026-12-10",
+      "rightsBasis": "gazette-non-act",
+      "rightsEvidenceUrl": "https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html",
+      "rightsScope": "Section 52(1)(q)(i): unchanged two-page historical Gazette notification only; Government attribution retained; no claim of certified copy, current consolidation, or Ministry-wide permission.",
+      "originalFilename": "mediation-act-commencement-so-4384-e-2023.pdf"
+    }
+  ]
 }
