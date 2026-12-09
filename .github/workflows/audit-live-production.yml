@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: '662f06dd585b1c9d3040f6b9f51e60650a019539'
+      AK_EXPECTED_RELEASE: '53df8ab57b12f5cbf38b2d9871443704893ef60b'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -614,7 +614,7 @@ jobs:
             }
             checks.push({name:path,detail,pass:detail.status===200&&Object.entries(detail).filter(([k])=>k!=='status').every(([,v])=>v===true)});
           }
-          const report={release:expected.release,workerVersionReportedByOwner:'28f6be42-cf6e-4570-b08e-d38fb6cc510b',checks};
+          const report={release:expected.release,workerVersionReportedByOwner:'98fc4548-cb95-44b9-b170-03daccb3573b',checks};
           writeFileSync('../../msme-m01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'MSME-M01 live audit failed');
@@ -664,7 +664,7 @@ jobs:
             const [h,m,raw]=await Promise.all([get(path),get(path,'text/markdown'),get('/_ak-markdown'+path+'.md')]);
             checks.push({name:'Withheld route inaccessible: '+path,pass:h.status===404&&m.status===404&&raw.status===404&&/noindex/i.test(h.headers.get('x-robots-tag')||'')});
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'28f6be42-cf6e-4570-b08e-d38fb6cc510b',checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'98fc4548-cb95-44b9-b170-03daccb3573b',checks};
           writeFileSync('../../lib-013b-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'LIB-013B live audit failed');
@@ -704,9 +704,68 @@ jobs:
               checks.push({name:'Exact reciprocal Markdown '+p,pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&txt===readFileSync(root+'/_ak-markdown'+p+'.md','utf8')&&txt.includes(url)&&md.includes(origin+p)});
             }
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'28f6be42-cf6e-4570-b08e-d38fb6cc510b',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'98fc4548-cb95-44b9-b170-03daccb3573b',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../del-c01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'DEL-C01 live audit failed');
+          NODE
+      - name: LIB-014E verify live official PDF, exact bytes, headers and access guards
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',root='dist-production',digest='e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e';
+          const detail='/library/mediation-act-commencement-so-4384-e-2023.html';
+          const path='/assets/docs/library/lib-000008/v2/commencement-2023-'+digest+'.pdf';
+          const index='/_ak-library-pdf-index.json';
+          const filename='mediation-act-commencement-so-4384-e-2023.pdf';
+          const bytes=readFileSync(root+path),sha=b=>createHash('sha256').update(b).digest('hex');
+          assert.equal(bytes.length,908739);assert.equal(sha(bytes),digest);
+          const checks=[];
+          const get=(p,opts={})=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),...opts,headers:{'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0',...opts.headers}});
+          async function test(name,fn){try{const detail=await fn();checks.push({name,pass:true,detail});}catch(e){checks.push({name,pass:false,error:String(e.message||e)});}}
+          function pdfHeaders(r){
+            assert.equal(r.status,200);
+            assert.match(r.headers.get('content-type')||'',/^application\/pdf\b/i);
+            assert.equal(r.headers.get('content-disposition'),'inline; filename="'+filename+'"');
+            assert.equal(r.headers.get('content-length'),'908739');
+            assert.equal(r.headers.get('link'),'<'+origin+detail+'>; rel="canonical"');
+            assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);
+            assert.equal(r.headers.get('cache-control'),'no-store');
+            assert.equal(r.headers.get('accept-ranges'),'none');
+            assert.equal(r.headers.get('x-content-type-options'),'nosniff');
+            assert.equal(r.headers.get('x-frame-options'),'DENY');
+            assert.equal(r.headers.get('content-security-policy'),"frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
+          }
+          for(const [label,headers] of [['normal GET',{}],['Markdown Accept',{Accept:'text/markdown'}],['Range fallback',{Range:'bytes=0-99'}]]){
+            await test(label,async()=>{const r=await get(path,{headers});pdfHeaders(r);const b=Buffer.from(await r.arrayBuffer());assert.deepEqual(b,bytes);return {status:r.status,sha256:sha(b),bytes:b.length,headers:Object.fromEntries(r.headers)};});
+          }
+          await test('HEAD exact headers and empty body',async()=>{const r=await get(path,{method:'HEAD'});pdfHeaders(r);assert.equal((await r.arrayBuffer()).byteLength,0);});
+          for(const p of [index,index+'?q=1','/%5fak-library-pdf-index.json','/_AK-LIBRARY-PDF-INDEX.JSON','/assets/docs/library','/assets/docs/library/unknown.pdf',path.replace(digest,'0'.repeat(64)),path+'?download=1',path.replace('/library/','/%6cibrary/'),path.replace('/library/','/LIBRARY/'),path.replace('/library/','//library/'),path.replace('/library/','/foo%2f..%2flibrary/'),'/library-pdf-source/private.pdf']){
+            await test('Blocked '+p,async()=>{const r=await get(p);assert.equal(r.status,404);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.match(r.headers.get('cache-control')||'',/no-store/i);if(r.body)await r.body.cancel();});
+          }
+          await test('POST not allowed',async()=>{const r=await get(path,{method:'POST'});assert.equal(r.status,405);assert.match(r.headers.get('allow')||'',/GET, HEAD/);});
+          await test('Canonical www redirect',async()=>{const r=await fetch('https://www.chambersofak.in'+path,{redirect:'manual',signal:AbortSignal.timeout(30000)});assert.equal(r.status,301);assert.equal(r.headers.get('location'),origin+path);if(r.body)await r.body.cancel();});
+          await test('Exact HTML and Markdown controls only on approved source',async()=>{
+            const h=await get(detail),m=await get(detail,{headers:{Accept:'text/markdown'}});
+            const html=await h.text(),md=await m.text(),doc=parse(html);
+            assert.equal(h.status,200);assert.equal(m.status,200);assert.equal(html,readFileSync(root+detail,'utf8'));assert.equal(md,readFileSync(root+'/_ak-markdown'+detail+'.md','utf8'));
+            const panels=querySelectorAll(doc,'[data-library-pdf]');assert.equal(panels.length,1);assert.equal(panels[0].attributes['data-library-pdf'],digest);
+            const links=querySelectorAll(panels[0],'a[href]');assert.equal(links.length,2);assert.ok(links.every(a=>a.attributes.href===path));assert.equal(links[0].attributes.target,'_blank');assert.equal(links[1].attributes.download,filename);
+            assert.ok(md.includes(origin+path));assert.ok(html.includes('https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf'));
+            assert.doesNotMatch(h.headers.get('x-robots-tag')||'',/noindex|nofollow/i);
+          });
+          await test('No PDF controls on other library records',async()=>{for(const p of ['/legal-library.html','/library/delhi-high-court-e-filing-rules-2021.html','/library/delhi-e-filing-rule-3-4-amendment-2026.html']){const r=await get(p);assert.equal(r.status,200);assert.doesNotMatch(await r.text(),/data-library-pdf=/);}});
+          await test('Sitemap, RSS, robots and release unchanged in scope',async()=>{
+            for(const p of ['/sitemap.xml','/feed.xml','/robots.txt','/release-manifest.json']){const r=await get(p);assert.equal(r.status,200);const body=await r.text();assert.equal(body,readFileSync(root+p,'utf8'));assert.ok(!body.includes(path));}
+          });
+          await test('Existing judgment PDFs remain byte-identical',async()=>{for(const p of ['/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf','/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf','/assets/judgments/2026-insc-303-sarfaesi-auction-sale.pdf']){const r=await get(p);assert.equal(r.status,200);assert.match(r.headers.get('content-type')||'',/^application\/pdf\b/i);assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(readFileSync(root+p)));}});
+          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'98fc4548-cb95-44b9-b170-03daccb3573b',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          writeFileSync('../../lib-014e-live-pdf-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'LIB-014E live PDF audit failed');
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
@@ -731,3 +790,4 @@ jobs:
             msme-m01-live-audit.json
             lib-013b-live-audit.json
             del-c01-live-audit.json
+            lib-014e-live-pdf-audit.json
