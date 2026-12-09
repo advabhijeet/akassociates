@@ -1,0 +1,91 @@
+name: LIB-013B exact approved candidate validation
+on:
+  push:
+    branches: [ci/lib-013b-release-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 175a3fdfc02701eae0da6f5b50ca0eb79e39b596
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 662f06dd585b1c9d3040f6b9f51e60650a019539
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently build accepted and exact release sources
+        run: |
+          set -e
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Full registry, release, impact, search and production checks
+        working-directory: candidate/astro-site
+        run: |
+          set -e
+          node scripts/test-library-registry.mjs 175a3fdfc02701eae0da6f5b50ca0eb79e39b596
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/test-library-search.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+      - name: Verify exact scope, preserved old record and approvals, and no withheld routes
+        working-directory: candidate/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync,existsSync} from 'node:fs';
+          import {resolveLibraryRelease,recordDigest} from './src/data/library-release.mjs';
+          const j=p=>JSON.parse(readFileSync(p,'utf8'));
+          const before='../../baseline/astro-site/',root='dist-production/';
+          const a=j(before+'src/data/library-records.json'),b=j('src/data/library-records.json');
+          const old=j(before+'src/data/library-release.json'),gate=j('src/data/library-release.json');
+          assert.deepEqual(resolveLibraryRelease(b,gate).records.map(r=>r.id),['lib-000004','lib-000005','lib-000008']);
+          assert.equal(gate.schemaVersion,2);
+          assert.deepEqual(gate.records.find(r=>r.id==='lib-000005'),{...old.records[0],approvedOn:old.approvedOn});
+          for(const r of b){
+            const prev=a.find(x=>x.id===r.id);
+            if(['lib-000004','lib-000008'].includes(r.id)){
+              assert.equal(r.editorial.state,'published');
+              assert.equal(r.versions.at(-1).number,2);
+              assert.deepEqual({...r,editorial:prev.editorial},prev);
+              const entry=gate.records.find(x=>x.id===r.id);
+              assert.equal(entry.sha256,recordDigest(r));assert.equal(entry.approvedOn,'2026-12-09');
+            }else assert.deepEqual(r,prev);
+          }
+          const prev=j(before+root+'release-manifest.json'),next=j(root+'release-manifest.json');
+          const origin='https://chambersofak.in';
+          const added=['/library/delhi-high-court-e-filing-rules-2021.html','/library/mediation-act-commencement-so-4384-e-2023.html'];
+          assert.equal(next.release,'662f06dd585b1c9d3040f6b9f51e60650a019539');assert.equal(Object.keys(next.urls).length,116);
+          assert.deepEqual(Object.keys(next.urls).filter(u=>!(u in prev.urls)).sort(),added.map(p=>origin+p).sort());
+          assert.ok(Object.keys(prev.urls).every(u=>u in next.urls));
+          assert.equal(readdirSync(root+'_ak-markdown',{recursive:true}).filter(p=>p.endsWith('.md')).length,81);
+          assert.equal(readFileSync(root+'feed.xml','utf8'),readFileSync(before+root+'feed.xml','utf8'));
+          const sitemap=readFileSync(root+'sitemap.xml','utf8');
+          for(const p of added){assert.ok(sitemap.includes('<loc>'+origin+p+'</loc>'));const html=readFileSync(root+p.slice(1),'utf8');assert.ok(html.includes('id="version-1"')&&html.includes('id="version-2"'));assert.ok(html.includes('data-editorial-state="published"'));}
+          for(const slug of ['mediation-act-2023','delhi-e-filing-rule-4-amendment-2025']){
+            assert.ok(!existsSync(root+'library/'+slug+'.html'));assert.ok(!existsSync(root+'_ak-markdown/library/'+slug+'.html.md'));
+            assert.ok(!sitemap.includes('/library/'+slug+'.html'));
+          }
+          console.log('PASS: 116 canonical URLs, 81 Markdown representations, unchanged 75-item RSS, exact three-record release, immutable existing record and dates, two withheld instruments');
+          NODE
+      - run: echo 'Exact candidate validation only. No deployment or search submission.'
