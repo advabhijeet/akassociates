@@ -1,0 +1,102 @@
+name: LIB-013B read-only closeout and browser evidence
+on:
+  push:
+    branches: [ci/lib-013b-closeout]
+permissions:
+  contents: read
+jobs:
+  closeout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 001a64b8c5615a96fb10d9a151b6f80e282470fd
+          path: previous
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 662f06dd585b1c9d3040f6b9f51e60650a019539
+          path: deployed
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently build prior and deployed releases
+        run: |
+          set -e
+          for dir in previous deployed; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Validate live manifest and exact new URL submission scope (dry run)
+        working-directory: deployed/astro-site
+        run: |
+          curl --fail --silent --show-error --max-time 30 https://chambersofak.in/release-manifest.json -o ../../live.json
+          printf '%s\n' '["https://chambersofak.in/library/delhi-high-court-e-filing-rules-2021.html","https://chambersofak.in/library/mediation-act-commencement-so-4384-e-2023.html"]' > ../../scope.json
+          node scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json > ../../scope-report.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const j=p=>JSON.parse(readFileSync(p,'utf8'));
+          const before=j('../../previous/astro-site/dist-production/release-manifest.json'),after=j('dist-production/release-manifest.json'),live=j('../../live.json'),report=j('../../scope-report.json'),scope=j('../../scope.json');
+          assert.equal(before.release,'001a64b8c5615a96fb10d9a151b6f80e282470fd');assert.equal(after.release,'662f06dd585b1c9d3040f6b9f51e60650a019539');
+          assert.deepEqual(live,after);assert.equal(Object.keys(before.urls).length,114);assert.equal(Object.keys(after.urls).length,116);
+          assert.deepEqual(Object.keys(after.urls).filter(u=>!(u in before.urls)).sort(),scope.slice().sort());
+          assert.deepEqual(report.changed.slice().sort(),scope.slice().sort());assert.deepEqual(report.allRemoved,[]);assert.deepEqual(report.removed,[]);
+          assert.equal(report.scoped,true);assert.equal(report.mode,'dry run');
+          console.log(JSON.stringify({selected:report.changed,excluded:report.excluded,allChanged:report.allChanged,removed:report.allRemoved},null,2));
+          NODE
+      - name: Install Chromium
+        working-directory: deployed/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Live library directory, details, mobile layout and search
+        working-directory: deployed/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+          const origin='https://chambersofak.in',rows=JSON.parse(readFileSync('src/data/library-records.json','utf8')).filter(r=>r.editorial.state==='published');
+          const paths=['/legal-library.html',...rows.map(r=>'/library/'+r.slug+'.html')];
+          const report=[];mkdirSync('../../screenshots',{recursive:true});
+          const browser=await chromium.launch({headless:true});
+          try{
+            for(const width of [1280,390]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              for(const path of paths){
+                const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
+                assert.equal(res.status(),200);await page.locator('h1').waitFor({state:'visible'});
+                const m=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelector('h1')?.textContent?.trim(),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content}));
+                assert.ok(m.scrollWidth<=width+1,JSON.stringify(m));assert.equal(m.canonical,origin+path);assert.equal(m.robots,'index,follow');
+                if(path===paths[0]){
+                  assert.equal(await page.locator('[data-library-record]:visible').count(),3);
+                  await page.getByLabel('Search documents').fill('SO 4384 E');await page.waitForFunction(()=>document.querySelector('[data-library-result-count]').textContent==='Showing 1 of 3 documents.');
+                  assert.equal(await page.locator('[data-library-record]:visible').getAttribute('data-library-record'),'lib-000008');
+                  await page.getByRole('button',{name:'Clear search and filters'}).click();await page.waitForFunction(()=>document.querySelector('[data-library-result-count]').textContent==='Showing 3 of 3 documents.');
+                }else{
+                  const r=rows.find(r=>path==='/library/'+r.slug+'.html');
+                  for(const v of r.versions)assert.ok(await page.locator('#version-'+v.number).isVisible());
+                  assert.equal(await page.locator('[data-library-detail]').getAttribute('data-editorial-state'),'published');
+                }
+                await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'../../screenshots/'+path.split('/').at(-1).replace('.html','-'+width+'.png'),timeout:30000});
+                report.push({path,...m});
+              }
+              assert.deepEqual(errors,[]);await page.close();
+            }
+          }finally{await browser.close();}
+          writeFileSync('../../browser-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-013b-closeout-evidence
+          path: |
+            live.json
+            scope.json
+            scope-report.json
+            browser-report.json
+            screenshots/
+      - run: echo 'Read-only validation; no deployment or indexing submission.'
