@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: eeff5bc4c898cfbb8895c94b1eb9bf2c7a543bca
+          ref: 001a64b8c5615a96fb10d9a151b6f80e282470fd
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -57,7 +57,7 @@ jobs:
           const read=(p)=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
           const previous=json(base+'/release-manifest.json'),current=json(dir+'/release-manifest.json');
           assert.equal(previous.release,'7192640f65f524bb5feb3480506d2133762fb46f');
-          assert.equal(current.release,'eeff5bc4c898cfbb8895c94b1eb9bf2c7a543bca');
+          assert.equal(current.release,'001a64b8c5615a96fb10d9a151b6f80e282470fd');
           assert.equal(Object.keys(previous.urls).length,113);
           assert.equal(Object.keys(current.urls).length,114);
           assert.deepEqual(Object.keys(current.urls).filter(u=>!(u in previous.urls)),[url]);
