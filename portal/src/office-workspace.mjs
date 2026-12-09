@@ -91,27 +91,46 @@ const css=`
 .hearing-text{white-space:pre-wrap;overflow-wrap:anywhere}.client-edit textarea{resize:vertical}.matter-picker{min-width:0;border:1px solid var(--line);border-radius:5px;margin:0;padding:12px}.matter-picker legend{font-size:14px;font-weight:600}.matter-options{max-height:320px;overflow:auto;margin-top:10px;display:grid;gap:4px}.client-edit .matter-option{display:flex;align-items:flex-start;gap:9px;padding:7px 5px;color:var(--ink)}.client-edit .matter-option input[type=checkbox]{width:auto;flex:0 0 auto;margin:4px 0 0;accent-color:var(--side)}.matter-option span{overflow-wrap:anywhere}
 @media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:20px 11px}.main{padding:22px}.topbar{padding:12px 22px}.cards{grid-template-columns:1fr}.card{min-height:auto}.intro{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.layout{display:block}.sidebar{padding:17px;gap:15px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side-note{display:none}.topbar{padding:12px 16px}.main{padding:20px 15px}.panel{padding:16px}.detail{grid-template-columns:1fr}.detail dd{margin-bottom:9px}}
-/* Compact, full-height sidebar. Native disclosure keeps the existing script-free CSP. */
+/* Compact office shell. Native checkbox controls remain usable without JavaScript. */
 .layout{grid-template-columns:248px minmax(0,1fr)}
-.sidebar{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:hidden;display:block;min-width:0;padding:8px;background:var(--side);border-right:1px solid #41443e}
-.sidebar-menu{min-width:0}.sidebar-menu>summary{height:44px;padding:0 5px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;border-radius:7px;color:#f5f4ef}
-.sidebar-menu>summary::-webkit-details-marker,.nav-group>summary::-webkit-details-marker{display:none}
+.sidebar{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;padding:8px;background:var(--side);border-right:1px solid #41443e}
+.sidebar-control{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.sidebar-header{height:44px;flex:none;padding:0 3px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f5f4ef}
 .sidebar-wordmark{font-family:Georgia,"Times New Roman",serif;font-size:18px;letter-spacing:-.025em;white-space:nowrap}.sidebar-wordmark b{font-weight:400;color:var(--gold)}
-.sidebar-toggle{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;flex:none;color:#c8c9c3}
-.sidebar-menu>summary:hover .sidebar-toggle{background:#353832;color:white}
-.sidebar svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.sidebar-menu:not([open]) .sidebar-wordmark{display:none}.sidebar-menu:not([open])>summary{padding:0;justify-content:center}
-.sidebar-content{display:flex;flex-direction:column;height:calc(100vh - 60px);height:calc(100dvh - 60px);min-height:0;min-width:0}
-.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#50534c transparent;padding:12px 3px 8px}
-.nav-group{margin:0 0 16px}.nav-group>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;color:#b6b9b0;font-size:11px;font-weight:600;cursor:pointer;list-style:none;border-radius:6px}
-.nav-group>summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);flex:none;margin-right:5px}.nav-group[open]>summary::after{transform:rotate(45deg)}
-.nav-group .nav{gap:2px;margin-top:3px;grid-template-columns:minmax(0,1fr)}.nav-group .nav a,.sidebar-account .nav a{justify-content:flex-start;gap:10px;padding:8px;border:0;border-radius:7px;min-height:36px;font-size:13px;color:#e1e3dc;overflow-wrap:anywhere}.nav a:hover,.nav-group>summary:hover{background:#30332e}.nav a[aria-current=page]{background:#393c34;color:white;box-shadow:inset 2px 0 var(--gold)}.nav a svg{color:#bfc2b9}.nav a[aria-current=page] svg{color:var(--gold)}
-.sidebar summary:focus-visible,.sidebar a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.sidebar-account{flex:none;border-top:1px solid #41443e;padding:10px 3px 4px}.sidebar-account .nav{grid-template-columns:minmax(0,1fr);gap:2px}.sidebar-role{font-size:11px;color:#bfc2b9;padding:0 8px 5px}.side-note{font-size:10px;border:0;margin:6px 0 0;padding:0 8px;color:#b8bab2}
-.main{min-width:0}.topbar{flex-wrap:wrap}
-@media(min-width:601px){.layout:has(.sidebar-menu:not([open])){grid-template-columns:56px minmax(0,1fr)}}
-@media(min-width:601px) and (max-width:850px){.layout:not(:has(.sidebar-menu:not([open]))){grid-template-columns:216px minmax(0,1fr)}.sidebar-wordmark{font-size:16px}}
-@media(max-width:600px){.layout{display:block}.sidebar{position:static;height:auto;overflow:visible;padding:6px 10px;border-right:0;border-bottom:1px solid #41443e}.sidebar-content{height:auto;max-height:65vh;max-height:65dvh}.sidebar-scroll{max-height:48vh;max-height:48dvh;padding-top:8px}.sidebar-menu:not([open])>summary{justify-content:flex-start}.sidebar-wordmark{font-size:17px}.sidebar-menu:not([open]) .sidebar-wordmark{display:block;order:2}.sidebar-account{padding-top:8px}.side-note{display:block}.topbar{gap:8px}.topbar>div{gap:9px}}
+.sidebar-toggle{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;flex:none;color:#c8c9c3;cursor:pointer}
+.sidebar-toggle:hover{background:#353832;color:white}
+.sidebar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-content{display:flex;flex:1;flex-direction:column;min-height:0;min-width:0}
+.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#50534c transparent;padding:8px 2px}
+.nav-group{margin:0 0 12px}.nav-group-label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;color:#b6b9b0;font-size:11px;font-weight:600;cursor:pointer;border-radius:6px}
+.nav-group-label::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);flex:none;margin-right:5px}.nav-group-control:checked+.nav-group-label::after{transform:rotate(45deg)}
+#sidebar-collapsed:not(:checked)~.sidebar-content .nav-group-control:not(:checked)~.nav{display:none}
+.nav-group .nav,.sidebar-account .nav{gap:2px;margin-top:3px;grid-template-columns:minmax(0,1fr)}.nav-group .nav a,.sidebar-account .nav a{justify-content:flex-start;gap:10px;padding:8px;border:0;border-radius:7px;min-height:36px;font-size:13px;color:#e1e3dc;overflow-wrap:anywhere}.nav a:hover,.nav-group-label:hover{background:#30332e}.nav a[aria-current=page]{background:#393c34;color:white;box-shadow:inset 2px 0 var(--gold)}.nav a svg{color:#bfc2b9}.nav a[aria-current=page] svg{color:var(--gold)}
+.sidebar a:focus-visible,#sidebar-collapsed:focus-visible+.sidebar-header .sidebar-toggle,.nav-group-control:focus-visible+.nav-group-label{outline:2px solid var(--gold);outline-offset:-2px}
+.sidebar-account{flex:none;border-top:1px solid #41443e;padding:8px 2px 4px}.sidebar-account .nav{gap:2px;margin:0}.sidebar-account .nav a span{min-width:0}.account-role{display:block;font-size:10px;color:#bfc2b9;font-weight:400}
+#sidebar-collapsed:checked~.sidebar-content .nav-group-control,#sidebar-collapsed:checked~.sidebar-content .nav-group-label{display:none}
+#sidebar-collapsed:checked~.sidebar-content .nav a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+#sidebar-collapsed:checked~.sidebar-content .nav a{justify-content:center;gap:0;padding:7px;min-height:36px}
+#sidebar-collapsed:checked~.sidebar-content .nav-group{margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #41443e}
+#sidebar-collapsed:checked~.sidebar-content .nav-group:last-child{border-bottom:0}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-scroll{padding:6px 0;scrollbar-width:none}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-scroll::-webkit-scrollbar{display:none}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-account{padding:6px 0 3px}
+#sidebar-collapsed:checked+.sidebar-header{padding:0;justify-content:center}
+#sidebar-collapsed:checked+.sidebar-header .sidebar-wordmark{display:none}
+.main{min-width:0;padding:26px 30px}.topbar{min-height:52px;padding:8px 30px;flex-wrap:wrap;font-size:13px}.intro{margin-bottom:20px}.intro p{margin-top:6px}h1{font-size:clamp(27px,3vw,34px)}h2{font-size:21px}.cards{gap:14px;margin-bottom:16px}.card{min-height:100px;padding:16px 19px}.number{font-size:28px;margin-top:5px}.panel{margin-bottom:16px;padding:19px}.panel-head{margin-bottom:12px}td,th{padding-top:10px;padding-bottom:10px}
+@media(min-width:601px){.layout:has(#sidebar-collapsed:checked){grid-template-columns:56px minmax(0,1fr)}}
+@media(min-width:601px) and (max-width:850px){.layout:not(:has(#sidebar-collapsed:checked)){grid-template-columns:216px minmax(0,1fr)}.sidebar-wordmark{font-size:16px}.main{padding:20px}.topbar{padding:8px 20px}}
+@media(max-width:600px){.layout{display:block}.sidebar{position:static;height:auto;overflow:visible;padding:6px 10px;border-right:0;border-bottom:1px solid #41443e}.sidebar-content{flex:none;max-height:65vh;max-height:65dvh}.sidebar-scroll{max-height:48vh;max-height:48dvh;padding-top:8px}.sidebar-wordmark{font-size:17px}.main{padding:18px 15px}.topbar{padding:8px 15px}.panel{padding:15px}
+#sidebar-collapsed:checked+.sidebar-header{justify-content:space-between;padding:0 3px 0 10px}
+#sidebar-collapsed:checked+.sidebar-header .sidebar-wordmark{display:block}
+#sidebar-collapsed:checked~.sidebar-content{flex-direction:row;overflow-x:auto;align-items:center;max-height:none}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-scroll{flex:1 0 auto;display:flex;overflow:visible;max-height:none}
+#sidebar-collapsed:checked~.sidebar-content .nav-group{margin:0 4px 0 0;padding:0 4px 0 0;border-bottom:0;border-right:1px solid #41443e}
+#sidebar-collapsed:checked~.sidebar-content .nav-group:last-child{border-right:0}
+#sidebar-collapsed:checked~.sidebar-content .nav{display:flex;margin:0}
+#sidebar-collapsed:checked~.sidebar-content .nav a{min-width:38px}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-account{border:0;border-left:1px solid #41443e;padding:0 0 0 4px}}
 @media print{.sidebar,.topbar,.skip,.foot{display:none!important}.layout{display:block}.main{max-width:none;padding:0}.panel,.card{break-inside:avoid}}
 `;
 // Fixed local SVG paths; no external icons, client data or inline handlers.
@@ -129,7 +148,7 @@ const icons={
   logout:'<path d="M10 17l5-5-5-5m5 5H3m11-8h6v16h-6"/>'
 };
 const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+icons[name]+'</svg>';
-const navLink=(path,label,current,name)=>'<a href="'+path+'"'+(current===path?' aria-current="page"':'')+'>'+icon(name)+'<span>'+label+'</span></a>';
+const navLink=(path,label,current,name,subtitle="")=>'<a href="'+path+'"'+(current===path?' aria-current="page"':'')+' title="'+escape(label)+'">'+icon(name)+'<span>'+escape(label)+(subtitle?'<small class="account-role">'+escape(subtitle)+'</small>':"")+'</span></a>';
 // Navigation is a presentation of existing route policy, never an authorization grant.
 function navigation(p,path){
   const active=isQuotePage(path)?QUOTE_BASE:isFeePage(path)?FEE_BASE:isBillingPage(path)?BILLING_BASE:
@@ -144,9 +163,10 @@ function navigation(p,path){
   ];
   const menu=groups.map(([label,items])=>{
     const links=items.filter(([href])=>canViewOfficePage(p,href)).map(([href,name,glyph])=>navLink(href,name,active,glyph)).join("");
-    return links?'<details class="nav-group" open><summary>'+label+'</summary><nav class="nav" aria-label="'+label+'">'+links+'</nav></details>':"";
+    const id="nav-group-"+label.toLowerCase();
+    return links?'<section class="nav-group"><input type="checkbox" class="sidebar-control nav-group-control" id="'+id+'" checked aria-label="Show '+label+' navigation"><label class="nav-group-label" for="'+id+'">'+label+'</label><nav class="nav" aria-label="'+label+'">'+links+'</nav></section>':"";
   }).join("");
-  return '<div class="sidebar-scroll">'+menu+'</div><div class="sidebar-account"><p class="sidebar-role">'+roleLabel(p)+' workspace</p><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",active,"account")+navLink("/logout","Sign out",active,"logout")+'</nav><div class="side-note">Private staging · Synthetic data only</div></div>';
+  return '<div class="sidebar-scroll">'+menu+'</div><div class="sidebar-account"><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",active,"account",roleLabel(p))+navLink("/logout","Sign out",active,"logout")+'</nav></div>';
 }
 const table=(records,columns,empty)=>records.length?
   '<div class="table-wrap"><table><thead><tr>'+columns.map(([label])=>'<th scope="col">'+label+'</th>').join("")+
@@ -175,7 +195,7 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=billingPage?"Manage billing details within your authorised financial scope.":path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
-  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><details class="sidebar-menu" open><summary aria-label="Toggle sidebar" title="Toggle sidebar"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><span class="sidebar-toggle">'+icon("menu")+'</span></summary><div class="sidebar-content">'+navigation(p,path)+'</div></details></aside><div class="workspace"><header class="topbar"><span>Office workspace</span><div><span class="environment">Private staging</span><span>'+roleLabel(p)+'</span><a href="/logout">Sign out</a></div></header><main id="main" class="main"><div class="intro"><div><div class="eyebrow">Chambers of AK / Office</div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div></body></html>';
+  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar"><div class="sidebar-header"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar">'+icon("menu")+'</label></div><div class="sidebar-content">'+navigation(p,path)+'</div></aside><div class="workspace"><header class="topbar"><span>Office / '+escape(title)+'</span><span class="environment">Private staging · Synthetic data only</span></header><main id="main" class="main"><div class="intro"><div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div></body></html>';
   // Hash only the fixed stylesheet. Only authorised client and matter forms may submit same-origin requests; no scripts or external assets.
   const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(css)));
   const h=new Headers(headers);
