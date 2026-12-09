@@ -1,3 +1,8 @@
+## 2026-12-09 IST — DEL-C01 Delhi commercial suit filing (release candidate)
+- Owner approved watercolour illustration and final qualified editorial candidate; native article enabled at provisional 09:53:25 IST publication timestamp, pending independent candidate validation and actual deployment. Reconcile date before deployment if it changes.
+- Add approved 1200×675 and 640×360 JPEGs, five reciprocal article links and commercial recovery hub link; preserve existing publication metadata for link-only edits. Expected 75 articles, 114 canonical pages and 79 Markdown representations. Existing Legal Library and unpublished instruments unchanged.
+- Retain disclosed unresolved court-fee tariff, appellate disposition, court designation and authenticated portal limitations; no office-location claim. No deployment or search-engine submission from this candidate.
+
 ## 2026-12-09 IST — LIB-012C first public Legal Reference Library release
 - Exact enabled candidate ccb838d0d574d3549aaf10b4a4d014d658932293 validated in 48131548322, promoted, and manually deployed by owner to chambers-of-ak-production (reported Worker version ab40f549-f428-401b-9d80-7340e51c982a). Live marker and independent audit 48142928950 attempt 2 passed; 973 automated checks, including 579 redirects and 10 library-specific checks. First attempt had two network errors resolved on retry without production changes.
 - One link-only historical notification (lib-000005 v1) is published; four approved-only records remain excluded. 113 canonical URLs, 78 Markdown representations, 74 unchanged RSS articles, and all 111 prior routes retained. No hosted official PDFs, private archive exports or portal changes.
