@@ -7,12 +7,12 @@ excerpt: "A practical guide to selecting the competent Delhi commercial court, p
 category: "Practical Guide"
 tags: ["Commercial Courts", "Delhi", "Commercial Litigation", "Section 12A", "Court Fees", "E-Filing", "Statement of Truth"]
 author: "Abhijeet Kumar"
-published: "2026-12-09T00:00:00+05:30"
-modified: "2026-12-09T00:00:00+05:30"
+published: "2026-12-09T09:53:25+05:30"
+modified: "2026-12-09T09:53:25+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-commercial-suit-filing-procedure-delhi.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-commercial-suit-filing-procedure-delhi-640.jpg"
 imageAlt: "Watercolour editorial illustration of a Delhi commercial suit filing guide with India Gate, law books, a gavel and a checklist of filing documents"
-draft: true
+draft: false
 ---
 
 ## Answer in brief
