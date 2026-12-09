@@ -1,0 +1,136 @@
+name: LIB-014C PDF serving and download validation
+on:
+  push:
+    branches: [ci/lib-014c-pdf-serving]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 979dab6223f4b05f7ef11ba2b0f576c66f521911
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c7bf8ff003c8964d06543c79f39c519d5fd9a25
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently build empty-manifest baseline and candidate
+        run: |
+          set -e
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Production and security regression checks
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-library-registry.mjs 979dab6223f4b05f7ef11ba2b0f576c66f521911
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/test-library-search.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-library-pdf-serving.mjs
+      - name: Verify empty-manifest production equivalence
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('baseline/astro-site')
+          b=pathlib.Path('candidate/astro-site')
+          def files(root):
+              return {str(p.relative_to(root)).replace(chr(92),'/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          x,y=files(a/'dist-production'),files(b/'dist-production')
+          assert x==y, [p for p in set(x)|set(y) if x.get(p)!=y.get(p)]
+          old=json.loads((a/'dist-production/release-manifest.json').read_text())
+          new=json.loads((b/'dist-production/release-manifest.json').read_text())
+          assert old.pop('release')=='979dab6223f4b05f7ef11ba2b0f576c66f521911'
+          assert new.pop('release')=='5c7bf8ff003c8964d06543c79f39c519d5fd9a25'
+          assert old==new and len(old['urls'])==116
+          assert len(list((b/'dist-production/_ak-markdown').rglob('*.md')))==81
+          assert (b/'dist-production/feed.xml').read_text().count('<item>')==75
+          for p in ('src/data/library-records.json','src/data/library-release.json','src/data/library-pdf-release.json'):
+              assert (a/p).read_bytes()==(b/p).read_bytes()
+          assert not (b/'dist-production/assets/docs/library').exists()
+          assert not (b/'dist-production/_ak-library-pdf-index.json').exists()
+          print('PASS: empty manifest, identical static assets and unchanged record/approval manifests; Worker code intentionally differs.')
+          PY
+      - name: Disposable synthetic projection and production packaging
+        working-directory: candidate/astro-site
+        env:
+          AK_SYNTHETIC_PDF_PROJECTION: 'YES'
+        run: |
+          node scripts/create-library-pdf-ci-fixture.mjs
+          npm run build:production
+          node scripts/test-library-pdf-serving.mjs
+          node scripts/test-production.mjs
+          node scripts/test-security-headers.mjs
+      - name: Verify exact synthetic projection scope
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('baseline/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def files(root):
+              return {str(p.relative_to(root)).replace(chr(92),'/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          old,new=files(a),files(b)
+          f=json.loads((b/'_ak-library-pdf-index.json').read_text())['files'][0]
+          assert set(new)-set(old)=={f['path'][1:],'_ak-library-pdf-index.json'}
+          assert not set(old)-set(new)
+          assert {p for p in old if old[p]!=new[p]}=={f['canonical'][1:],'_ak-markdown'+f['canonical']+'.md'}
+          assert len(json.loads((b/'release-manifest.json').read_text())['urls'])==116
+          assert len(list((b/'_ak-markdown').rglob('*.md')))==81
+          assert (a/'feed.xml').read_bytes()==(b/'feed.xml').read_bytes()
+          print('PASS: exactly one synthetic PDF, internal index and two modified detail representations; no sitemap/RSS changes')
+          PY
+      - name: Install isolated browser tooling
+        if: runner.os == 'Linux'
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Browser download through local Worker adapter
+        if: runner.os == 'Linux'
+        working-directory: candidate/astro-site
+        run: node scripts/test-library-pdf-browser.mjs
+      - name: Verify preview exclusion with approved synthetic entry
+        working-directory: candidate/astro-site
+        run: |
+          npm run build:library-review
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          assert.ok(!existsSync('dist/assets/docs/library'));
+          assert.ok(!existsSync('dist/_ak-library-pdf-index.json'));
+          assert.ok(!readFileSync('dist/library/mediation-act-commencement-so-4384-e-2023.html','utf8').includes('data-library-pdf='));
+          NODE
+          if node scripts/prepare-worker-preview.mjs; then
+            echo 'Review output unexpectedly packageable'; exit 1
+          fi
+      - name: Remove synthetic fixture, validate withdrawal from rebuilt package
+        if: always()
+        working-directory: candidate/astro-site
+        run: |
+          git restore src/data/library-pdf-release.json
+          rm -rf library-pdf-source dist dist-production .astro
+          if [ -d node_modules ]; then
+            npm run build:production
+            node scripts/test-library-pdf-serving.mjs
+          fi
+      - run: echo 'Validation only. No official file acquisition, deployment, search submission or synthetic artifact publication.'
