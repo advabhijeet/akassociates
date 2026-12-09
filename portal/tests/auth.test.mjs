@@ -1510,6 +1510,13 @@ test("P04.2D Owner fee workspace: eligible picker, multi-row create/revise/end, 
     const url=new URL(created.headers.get("location")),id=url.searchParams.get("id"),detail=url.pathname+url.search;
     assert.equal((await get(base+"?client=c1")).status,200);
     const initial=await get(detail);assert.equal(initial.status,200);const html=await initial.text();assert.match(html,/Drafting &lt;script&gt;/);assert.doesNotMatch(html,/<script/);assert.match(html,/PRIVATE AGREEMENT BASIS/);
+    assert.ok(html.includes('href="'+detail+'">Current</a>'));
+    const initialSnapshot=await get(detail+"&version="+id);
+    assert.equal(initialSnapshot.status,200);
+    assert.match(initialSnapshot.headers.get("content-security-policy"),/form-action 'none'/);
+    const snapshotHtml=await initialSnapshot.text();
+    assert.match(snapshotHtml,/Read-only version snapshot|Return to current fee arrangement/);
+    assert.doesNotMatch(snapshotHtml,/action="\/office\/billing\/fees\/end"|Open revision form/);
     const editor=await get(base+"/edit?id="+id);assert.equal(editor.status,200);const revision=terms(await editor.text(),"New private scope","PRIVATE REVISION REASON");
     assert.equal((await post(base+"/revise",revision)).status,303);assert.equal((await post(base+"/revise",revision)).status,409);
     assert.match(await (await get(detail+"&version="+id)).text(),/Old private scope/);
@@ -1584,7 +1591,16 @@ test("P04.2E.3 Accounts quotation draft and Owner approval, replacement and with
     const approval=new URLSearchParams(form(await (await get(detail)).text(),base+"/approve"));
     assert.equal((await post(base+"/approve",approval)).status,303);assert.equal((await post(base+"/approve",approval)).status,409);
     const approved=f.sql.prepare("SELECT approved_version_id FROM fee_quotation_current WHERE quotation_id=?").get(id).approved_version_id;
-    assert.match(await (await get(detail)).text(),/Current approved quotation/);
+    const currentApproved=await (await get(detail)).text();
+    assert.match(currentApproved,/Current approved quotation/);
+    assert.ok(currentApproved.includes('href="'+detail+'">Current</a>'));
+    const approvedSnapshot=await get(detail+"&version="+approved);
+    assert.equal(approvedSnapshot.status,200);
+    assert.match(approvedSnapshot.headers.get("content-security-policy"),/form-action 'none'/);
+    const approvedSnapshotHtml=await approvedSnapshot.text();
+    assert.match(approvedSnapshotHtml,/Read-only version snapshot/);
+    assert.match(approvedSnapshotHtml,/Return to current quotation/);
+    assert.doesNotMatch(approvedSnapshotHtml,/action="\/office\/billing\/quotations\/(reopen|withdraw|approve)"|Open draft editor/);
     const reopen=form(await (await get(detail)).text(),base+"/reopen");
     assert.equal((await post(base+"/reopen",new URLSearchParams({...reopen,reason:"PRIVATE REOPEN REASON"}))).status,303);
     h=await login("accounts");
@@ -1640,4 +1656,38 @@ test("P04.2E.3 quotation routes enforce staff scope, session and strict request 
     assert.equal((await f.req(base+"/create",{method:"POST",headers:h,body:"probe=x"})).status,401);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fee_quotations").get().n,0);
   }finally{f.sql.close();}
+});
+
+test("UI-01 office navigation follows route permissions and highlights the current section",async()=>{
+  for(const role of ["owner","accounts","associate","client"]){
+    const f=fixture();try{
+      workspaceRecords(f);
+      if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
+      const session=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
+      const h={Cookie:session.cookie,"Cf-Access-Jwt-Assertion":"valid"};
+      if(role==="client"){
+        const r=await f.req("/client",{headers:h});assert.equal(r.status,200);
+        assert.doesNotMatch(await r.text(),/class="sidebar-menu"|href="\/office\/billing/);
+        continue;
+      }
+      const r=await f.req("/office",{headers:h});assert.equal(r.status,200);
+      const html=await r.text(),nav=html.match(/<aside class="sidebar">[\s\S]*?<\/aside>/)?.[0];
+      assert.ok(nav);assert.match(nav,/<details class="sidebar-menu" open><summary>Menu<\/summary>/);
+      assert.match(nav,/href="\/office" aria-current="page"/);
+      assert.equal((nav.match(/aria-current="page"/g)||[]).length,1);
+      for(const route of ["/office/clients","/office/matters","/office/hearings","/office/staff","/office/billing","/office/billing/fees","/office/billing/quotations"]){
+        const permitted=role==="owner"||(role==="accounts"&&route.startsWith("/office/billing"))||(role==="associate"&&["/office/clients","/office/matters","/office/hearings"].includes(route));
+        assert.equal(nav.includes('href="'+route+'"'),permitted,role+" "+route);
+        if(!permitted)assert.equal((await f.req(route,{headers:h})).status,403);
+      }
+      assert.ok(nav.includes('href="/office/account"'));assert.ok(nav.includes('href="/logout"'));
+      assert.doesNotMatch(html,/<script|P03D staff management/);
+      if(role!=="associate"){
+        const fee=await f.req("/office/billing/fees",{headers:h});assert.equal(fee.status,200);
+        assert.match(await fee.text(),/href="\/office\/billing\/fees" aria-current="page"/);
+        const quote=await f.req("/office/billing/quotations",{headers:h});assert.equal(quote.status,200);
+        assert.match(await quote.text(),/href="\/office\/billing\/quotations" aria-current="page"/);
+      }
+    }finally{f.sql.close();}
+  }
 });
