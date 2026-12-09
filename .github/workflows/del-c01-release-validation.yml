@@ -1,0 +1,109 @@
+name: DEL-C01 independent exact-candidate validation
+on:
+  push:
+    branches: [ci/del-c01-release-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7192640f65f524bb5feb3480506d2133762fb46f
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: eeff5bc4c898cfbb8895c94b1eb9bf2c7a543bca
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild accepted baseline and exact candidate
+        run: |
+          set -e
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Production, SEO, Markdown, security and enquiry regressions
+        working-directory: candidate/astro-site
+        run: |
+          set -e
+          node scripts/test-production.mjs
+          npm run test:seo
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-emailjs.mjs
+      - name: Verify release inventory, metadata, approved artwork and reciprocal links
+        working-directory: candidate/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync} from 'node:fs';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',slug='commercial-suit-filing-procedure-delhi',path='/updates/'+slug+'.html',url=origin+path;
+          const dir='dist-production',base='../../baseline/astro-site/dist-production';
+          const read=(p)=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
+          const previous=json(base+'/release-manifest.json'),current=json(dir+'/release-manifest.json');
+          assert.equal(previous.release,'7192640f65f524bb5feb3480506d2133762fb46f');
+          assert.equal(current.release,'eeff5bc4c898cfbb8895c94b1eb9bf2c7a543bca');
+          assert.equal(Object.keys(previous.urls).length,113);
+          assert.equal(Object.keys(current.urls).length,114);
+          assert.deepEqual(Object.keys(current.urls).filter(u=>!(u in previous.urls)),[url]);
+          assert.ok(Object.keys(previous.urls).every(u=>u in current.urls));
+          assert.equal(Object.keys(current.urls).filter(u=>new URL(u).pathname.startsWith('/updates/')).length,75);
+          assert.equal(readdirSync(dir+'/_ak-markdown',{recursive:true}).filter(p=>p.endsWith('.md')).length,79);
+          const oldFeed=read(base+'/feed.xml'),feed=read(dir+'/feed.xml'),items=s=>s.match(/<item>[\s\S]*?<\/item>/g)||[];
+          assert.equal(items(oldFeed).length,74);assert.equal(items(feed).length,75);
+          assert.deepEqual(items(feed).filter(x=>!x.includes(url)),items(oldFeed),'Existing RSS entries must remain identical');
+          assert.ok(items(feed).some(x=>x.includes(url)));
+          const sitemap=read(dir+'/sitemap.xml');assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
+          const html=read(dir+path),doc=parse(html);
+          const attr=(sel,k)=>querySelector(doc,sel)?.attributes?.[k];
+          assert.equal(attr('link[rel="canonical"]','href'),url);
+          assert.equal(attr('meta[name="robots"]','content'),'index,follow');
+          assert.ok(querySelector(doc,'h1'));
+          const image='assets/img/citadel/citadel-thumb-'+slug+'.jpg',card='assets/img/citadel/cards/citadel-thumb-'+slug+'-640.jpg';
+          assert.equal(attr('meta[property="og:image"]','content'),origin+'/'+image);
+          assert.ok(html.includes('Watercolour editorial illustration'));
+          for(const needle of ['Ninth Schedule','2025 INSC 696','2025 INSC 1256','10478','not been independently established','not a verified authenticated portal walkthrough'])assert.ok(html.includes(needle),needle);
+          assert.ok(!html.includes('Final editorial disposition')&&!html.includes('Owner approval and release preparation'));
+          const refs=['/updates/commercial-suit-documents-checklist.html','/updates/section-12a-commercial-courts-pre-institution-mediation.html','/updates/commercial-recovery-before-suit.html','/updates/summary-judgment-commercial-suits-order-xiii-a.html','/updates/arbitration-clause-checklist.html','/practice/commercial-recovery.html'];
+          function hasLink(content,from,to){return querySelectorAll(parse(content),'a[href]').some(a=>{try{return new URL(a.attributes.href,origin+from).href===origin+to}catch{return false}})}
+          for(const p of refs){assert.ok(hasLink(html,path,p),'Outgoing '+p);assert.ok(hasLink(read(dir+p),p,path),'Reciprocal '+p);}
+          for(const p of ['/','/legal-updates.html'])assert.ok(hasLink(read(dir+(p==='/'?'/index.html':p)),p,path),'Discovery '+p);
+          assert.ok(hasLink(html,path,'/library/delhi-e-filing-rule-3-4-amendment-2026.html'));
+          assert.deepEqual(json('src/data/library-release.json'),json('../../baseline/astro-site/src/data/library-release.json'));
+          assert.deepEqual(json('src/data/library-records.json'),json('../../baseline/astro-site/src/data/library-records.json'));
+          const jpgDimensions=b=>{assert.equal(b.readUInt16BE(0),0xffd8);let i=2;while(i<b.length){assert.equal(b[i++],0xff);while(b[i]===0xff)i++;const marker=b[i++];if([0xc0,0xc1,0xc2,0xc3].includes(marker))return [b.readUInt16BE(i+5),b.readUInt16BE(i+3)];assert.ok(marker!==0xda&&marker!==0xd9,'Missing SOF');i+=b.readUInt16BE(i);}throw Error('Invalid JPEG');};
+          assert.deepEqual(jpgDimensions(readFileSync(dir+'/'+image)),[1200,675]);assert.deepEqual(jpgDimensions(readFileSync(dir+'/'+card)),[640,360]);
+          const md=read(dir+'/_ak-markdown'+path+'.md');assert.ok(md.includes('Ninth Schedule')&&md.includes('General information only; not legal advice or solicitation'));
+          console.log('PASS: 114 canonicals, 75 RSS articles, 79 Markdown representations, six reciprocal links, artwork dimensions and preserved LIB registry');
+          NODE
+      - name: Install separate browser validation tooling
+        if: runner.os == 'Linux'
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Production browser regression
+        if: runner.os == 'Linux'
+        working-directory: candidate/astro-site
+        run: node scripts/test-production-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: del-c01-validation-${{ runner.os }}
+          path: candidate/astro-site/dist-production/release-manifest.json
+      - run: echo 'Validation only; no promotion, deployment or search submission.'
