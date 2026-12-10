@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'dc8cc71d224c6ed236256c64e6ac2d2c44a9407b'
+      AK_EXPECTED_RELEASE: 'cfc8dddeba8db9daef73352c1f71ca10cbce0bfb'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -614,7 +614,7 @@ jobs:
           const [sm,feed,marker]=await Promise.all([get('/sitemap.xml','application/xml'),get('/feed.xml','application/xml'),get('/release-manifest.json','application/json')]);
           const [xml,rss,manifest]=await Promise.all([sm.text(),feed.text(),marker.json()]);
           const checks=[
-            {name:'Release and canonical count',pass:marker.status===200&&manifest.release===expected.release&&Object.keys(manifest.urls).length===116&&Object.keys(expected.urls).every(u=>manifest.urls[u]===expected.urls[u])},
+            {name:'Release and canonical count',pass:marker.status===200&&manifest.release===expected.release&&Object.keys(manifest.urls).length===119&&Object.keys(expected.urls).every(u=>manifest.urls[u]===expected.urls[u])},
             {name:'Exact sitemap and RSS',pass:sm.status===200&&feed.status===200&&xml===readFileSync(root+'/sitemap.xml','utf8')&&rss===readFileSync(root+'/feed.xml','utf8')&&(rss.match(/<item>/g)||[]).length===75}
           ];
           for(const [path,markers] of pages){
@@ -628,12 +628,12 @@ jobs:
             }
             checks.push({name:path,detail,pass:detail.status===200&&Object.entries(detail).filter(([k])=>k!=='status').every(([,v])=>v===true)});
           }
-          const report={release:expected.release,workerVersionReportedByOwner:'b166627f-da8f-498b-9f0b-c750bd91ab37',checks};
+          const report={release:expected.release,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',checks};
           writeFileSync('../../msme-m01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'MSME-M01 live audit failed');
           NODE
-      - name: LIB-013B verify three public instruments and withheld records (GET only)
+      - name: LIB-015E verify six public instruments and withheld records (GET only)
         working-directory: release-source/astro-site
         run: |
           node --input-type=module - <<'NODE'
@@ -646,7 +646,7 @@ jobs:
           const manifest=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
           const rows=JSON.parse(readFileSync('src/data/library-records.json','utf8'));
           const released=rows.filter(r=>r.editorial.state==='published');
-          assert.deepEqual(released.map(r=>r.id),['lib-000004','lib-000005','lib-000008']);
+          assert.deepEqual(released.map(r=>r.id),['lib-000004','lib-000005','lib-000008','lib-000010','lib-000011','lib-000012']);
           const paths=['/legal-library.html',...released.map(r=>'/library/'+r.slug+'.html')];
           const withheld=rows.filter(r=>r.editorial.state!=='published').map(r=>'/library/'+r.slug+'.html');
           const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -654,7 +654,7 @@ jobs:
           const checks=[];
           const [sm,feed,home,marker]=await Promise.all([get('/sitemap.xml','application/xml'),get('/feed.xml','application/xml'),get('/'),get('/release-manifest.json','application/json')]);
           const [xml,rss,homeHtml,live]=await Promise.all([sm.text(),feed.text(),home.text(),marker.json()]);
-          checks.push({name:'Exact live release and 116 canonicals',pass:marker.status===200&&JSON.stringify(live)===JSON.stringify(manifest)&&Object.keys(live.urls).length===116});
+          checks.push({name:'Exact live release and 119 canonicals',pass:marker.status===200&&JSON.stringify(live)===JSON.stringify(manifest)&&Object.keys(live.urls).length===119});
           checks.push({name:'Sitemap contains all released routes and excludes withheld routes',pass:sm.status===200&&paths.every(p=>xml.includes('<loc>'+origin+p+'</loc>'))&&withheld.every(p=>!xml.includes(origin+p))});
           checks.push({name:'RSS contains 75 articles with no library additions',pass:feed.status===200&&rss===readFileSync(root+'/feed.xml','utf8')&&(rss.match(/<item>/g)||[]).length===75&&paths.every(p=>!rss.includes('<link>'+origin+p+'</link>'))});
           checks.push({name:'Homepage discovery link',pass:home.status===200&&!!querySelector(parse(homeHtml),'a[href="/legal-library.html"]')});
@@ -663,7 +663,7 @@ jobs:
             const [html,md]=await Promise.all([h.text(),m.text()]);
             const doc=parse(html),attr=(s,k)=>querySelector(doc,s)?.attributes?.[k];
             const detail={html:h.status===200&&hash(html)===manifest.urls[url],canonical:attr('link[rel="canonical"]','href')===url,indexable:attr('meta[name="robots"]','content')==='index,follow'&&!/noindex|nofollow/i.test(h.headers.get('x-robots-tag')||''),publicMode:html.includes('data-library-mode="public"'),markdown:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&md===readFileSync(root+'/_ak-markdown'+path+'.md','utf8'),withheldExcluded:withheld.every(p=>!html.includes(p)&&!md.includes(p))};
-            if(path===paths[0])detail.directory=html.includes('3 published records')&&html.includes('2 populated categories')&&html.includes('Showing 3 of 3 documents.')&&paths.slice(1).every(p=>!!querySelector(doc,'a[href="'+p+'"]'));
+            if(path===paths[0])detail.directory=html.includes('6 published records')&&html.includes('3 populated categories')&&html.includes('Showing 6 of 6 documents.')&&paths.slice(1).every(p=>!!querySelector(doc,'a[href="'+p+'"]'));
             else {
               const r=released.find(r=>path==='/library/'+r.slug+'.html');
               detail.officialSources=r.versions.at(-1).sources.every(s=>!!querySelector(doc,'a[href="'+s.url+'"]'));
@@ -671,6 +671,12 @@ jobs:
               detail.state=html.includes('data-editorial-state="published"');
               if(r.id==='lib-000004')detail.relationship=!!querySelector(doc,'a[href="/library/delhi-e-filing-rule-3-4-amendment-2026.html"]');
               if(r.id==='lib-000005')detail.relationship=!!querySelector(doc,'a[href="/library/delhi-high-court-e-filing-rules-2021.html"]');
+              if(['lib-000010','lib-000011','lib-000012'].includes(r.id)){
+                detail.qualified=html.includes('15 December 2026')&&html.includes('Sections 8–10');
+                detail.linkOnly=!html.includes('data-library-pdf=');
+                const related=released.filter(other=>r.relations.some(rel=>rel.target===other.id)||other.relations.some(rel=>rel.target===r.id));
+                detail.relationships=related.every(other=>!!querySelector(doc,'a[href="/library/'+other.slug+'.html"]'));
+              }
             }
             checks.push({name:path,detail,pass:Object.values(detail).every(Boolean)});
           }
@@ -678,7 +684,7 @@ jobs:
             const [h,m,raw]=await Promise.all([get(path),get(path,'text/markdown'),get('/_ak-markdown'+path+'.md')]);
             checks.push({name:'Withheld route inaccessible: '+path,pass:h.status===404&&m.status===404&&raw.status===404&&/noindex/i.test(h.headers.get('x-robots-tag')||'')});
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'b166627f-da8f-498b-9f0b-c750bd91ab37',checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',checks};
           writeFileSync('../../lib-013b-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'LIB-013B live audit failed');
@@ -718,7 +724,7 @@ jobs:
               checks.push({name:'Exact reciprocal Markdown '+p,pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&txt===readFileSync(root+'/_ak-markdown'+p+'.md','utf8')&&txt.includes(url)&&md.includes(origin+p)});
             }
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'b166627f-da8f-498b-9f0b-c750bd91ab37',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../del-c01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'DEL-C01 live audit failed');
           NODE
@@ -777,11 +783,11 @@ jobs:
             for(const p of ['/sitemap.xml','/feed.xml','/robots.txt','/release-manifest.json']){const r=await get(p);assert.equal(r.status,200);const body=await r.text();assert.equal(body,readFileSync(root+p,'utf8'));assert.ok(!body.includes(path));}
           });
           await test('Existing judgment PDFs remain byte-identical',async()=>{for(const p of ['/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf','/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf','/assets/judgments/2026-insc-303-sarfaesi-auction-sale.pdf']){const r=await get(p);assert.equal(r.status,200);assert.match(r.headers.get('content-type')||'',/^application\/pdf\b/i);assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(readFileSync(root+p)));}});
-          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'b166627f-da8f-498b-9f0b-c750bd91ab37',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../lib-014e-live-pdf-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'LIB-014E live PDF audit failed');
           NODE
-      - name: LIB-014S verify live compact directory, priority PDF actions, version disclosures and download
+      - name: LIB-015E verify live six-record directory, MSMED pages and existing PDF download
         working-directory: release-source/astro-site
         run: |
           npm install --no-save --package-lock=false playwright
@@ -802,9 +808,9 @@ jobs:
               assert.equal((await page.goto(origin+'/legal-library.html')).status(),200);
               for(const label of ['I acknowledge','Decline']){const b=page.getByRole('button',{name:label,exact:true});if(await b.isVisible())await b.click();}
               assert.equal(await page.locator('[data-library-category],.library-category-grid').count(),0);
-              assert.equal(await page.locator('[data-library-group]').count(),2);
+              assert.equal(await page.locator('[data-library-group]').count(),3);
               const rows=page.locator('[data-library-record]');
-              assert.equal(await rows.count(),3);
+              assert.equal(await rows.count(),6);
               assert.equal(await page.locator('.library-record-details[open]').count(),0);
               const heights=await rows.evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.libraryRecord,height:n.getBoundingClientRect().height})));
               assert.ok(heights.every(r=>r.height<250));
@@ -813,14 +819,26 @@ jobs:
               const row=page.locator('[data-library-record="lib-000008"]');
               await row.locator('summary').click();assert.ok(await row.locator('.library-source-list a').first().isVisible());await row.locator('summary').click();
               await page.locator('#library-query').fill('SO 4384 E');
-              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 1 of 3/);
+              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 1 of 6/);
               assert.equal(await page.locator('[data-library-results] [data-library-record="lib-000008"]').count(),1);
               await page.getByRole('button',{name:'Clear search and filters'}).click();
-              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 3 of 3/);
+              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 6 of 6/);
               await page.locator('[data-library-advanced]').evaluate(n=>n.open=true);
               await page.locator('#library-filter-type').selectOption('notification');
-              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 1 of 3/);
+              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 2 of 6/);
               await page.getByRole('button',{name:'Clear search and filters'}).click();
+              await page.getByLabel('Legal subject').selectOption('msme');
+              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 3 of 6/);
+              await page.getByLabel('Instrument type').selectOption('notification');
+              assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 1 of 6/);
+              assert.equal(await page.locator('[data-library-results] [data-library-record="lib-000012"]').count(),1);
+              for(const slug of ['msmed-act-2006','msmed-amendment-act-2026','msmed-amendment-act-2026-commencement-so-5575-e']){
+                assert.equal((await page.goto(origin+'/library/'+slug+'.html')).status(),200);
+                assert.equal(await page.locator('[data-library-pdf]').count(),0);
+                assert.equal(await page.locator('details.instrument-version[open]').count(),1);
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                await page.screenshot({path:'../../ui-evidence/'+slug+'-'+width+'.png'});
+              }
               assert.equal((await page.goto(detail)).status(),200);
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               const panel=page.locator('[data-library-pdf]');assert.equal(await panel.count(),1);
