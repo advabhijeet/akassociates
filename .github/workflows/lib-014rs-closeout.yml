@@ -1,0 +1,45 @@
+name: LIB-014RS documentation closeout
+on:
+  push:
+    branches: [ci/lib-014rs-closeout]
+permissions:
+  contents: read
+jobs:
+  equivalence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9569da2d2c02a56258ab8c506ef2f16a9a93c244
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 22f4adfff4058ec6a647c3a5e9fa0552038d1671
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build exact releases independently
+        run: |
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production) || exit 1
+          done
+      - name: Assert documentation-only production equivalence
+        run: |
+          python - <<'PY'
+          import hashlib,pathlib,json
+          def files(root):
+              root=pathlib.Path(root)
+              return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          a='baseline/astro-site/dist-production'
+          b='candidate/astro-site/dist-production'
+          assert files(a)==files(b),'Public output drift'
+          x,y=(json.loads((pathlib.Path(d)/'release-manifest.json').read_text()) for d in (a,b))
+          assert x.pop('release')=='9569da2d2c02a56258ab8c506ef2f16a9a93c244'
+          assert y.pop('release')=='22f4adfff4058ec6a647c3a5e9fa0552038d1671'
+          assert x==y
+          assert len(y['urls'])==116
+          print('Docs-only equivalence, 116 canonical URLs; no deployment.')
+          PY
