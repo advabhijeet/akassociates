@@ -1,0 +1,58 @@
+name: LIB-015B primary MSMED source acquisition (metadata only)
+on:
+  push:
+    branches: [ci/lib-015b-source-acquisition]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Acquire public source documents over verified HTTPS
+        run: |
+          mkdir -p "$RUNNER_TEMP/lib-015b" evidence
+          python - <<'PY'
+          import os, pathlib, subprocess, json, hashlib, datetime, re
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'lib-015b'
+          sources=[
+            ('principal-dated-india-code','https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content','official', [r'27 OF 2006',r'15th October, 2026',r'15-12-2026']),
+            ('principal-legacy-india-code','https://www.indiacode.nic.in/bitstream/123456789/5872/1/a2006-27.pdf','official',[r'27 OF 2006']),
+            ('amendment-original','https://egazette.gov.in/WriteReadData/2026/275448.pdf','official',[r'CG-DL-E-13082026-275448',r'16 of 2026']),
+            ('commencement-original','https://egazette.gov.in/WriteReadData/2026/277080.pdf','official',[r'CG-DL-E-12102026-277080',r'5575\(E\)',r'15th December, 2026']),
+            ('amendment-prs-copy','https://prsindia.org/files/bills_acts/acts_parliament/2026/Micro_Small_and_Medium_Enterprises_Development_%28A%29_Act_2026.pdf','third-party reproduction',[r'CG-DL-E-13082026-275448',r'16 of 2026']),
+          ]
+          reports=[]
+          for name,url,kind,patterns in sources:
+              dest=root/(name+'.pdf')
+              row={'source':name,'url':url,'provenance':kind,'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              cmd=['curl','--fail','--silent','--show-error','--proto','=https','--proto-redir','=https','--max-time','30','--max-filesize','15000000','--output',str(dest),'--write-out','%{http_code} %{content_type} %{url_effective}',url]
+              result=subprocess.run(cmd,capture_output=True,text=True)
+              row.update(curlExit=result.returncode,response=result.stdout,error=result.stderr[:500])
+              if result.returncode==0 and dest.exists() and dest.read_bytes().startswith(b'%PDF-'):
+                  data=dest.read_bytes()
+                  row.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                  info=subprocess.run(['pdfinfo',str(dest)],capture_output=True,text=True,timeout=30)
+                  row['pdfinfoExit']=info.returncode
+                  row['pdfinfo']=[l for l in info.stdout.splitlines() if l.startswith(('Pages:','Encrypted:','PDF version:','Page size:'))]
+                  extracted=subprocess.run(['pdftotext','-layout',str(dest),'-'],capture_output=True,text=True,timeout=30)
+                  normalized=' '.join(extracted.stdout.split())
+                  row['textExtractionExit']=extracted.returncode
+                  row['identityChecks']={p:bool(re.search(p,normalized,re.I)) for p in patterns}
+                  row['status']='retrieved-for-review' if info.returncode==0 and extracted.returncode==0 and all(row['identityChecks'].values()) else 'retrieved-needs-inspection'
+              else:
+                  row['status']='unavailable-or-non-pdf'
+              reports.append(row)
+              print(json.dumps(row,ensure_ascii=False))
+          pathlib.Path('evidence/source-acquisition.json').write_text(json.dumps(reports,indent=2,ensure_ascii=False))
+          print('No original files, extracted pages or rendered images uploaded to the public repository or artifact.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-015b-acquisition-metadata
+          path: evidence/source-acquisition.json
+          retention-days: 7
+      - name: Remove temporary copies
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/lib-015b"
