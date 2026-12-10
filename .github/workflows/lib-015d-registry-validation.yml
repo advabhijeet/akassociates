@@ -1,0 +1,150 @@
+name: LIB-015D approved-only MSMED registry validation
+on:
+  push:
+    branches: [ci/lib-015d-registry-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e1320cd1177006750e1d7d8c3d7a831cb5dfb18d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dc6fa11ee9df8b79851df16b96765a1b83e55da1
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build baseline and exact approved-only candidate
+        run: |
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production) || exit 1
+          done
+      - name: Validate registry history, approval gates, search and article dependencies
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-library-registry.mjs e1320cd1177006750e1d7d8c3d7a831cb5dfb18d
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-search.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/library-impact.mjs lib-000012 --check-build
+          node scripts/test-library-pdf-serving.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const old=read('../../baseline/astro-site/src/data/library-records.json');
+          const next=read('src/data/library-records.json');
+          assert.deepEqual(next.slice(0,old.length),old);
+          assert.equal(next.length,8);
+          const added=next.slice(old.length);
+          assert.deepEqual(added.map(r=>r.id),['lib-000010','lib-000011','lib-000012']);
+          for(const r of added){
+            assert.deepEqual(r.editorial,{state:'approved',publishedAt:null,modifiedAt:null});
+            assert.deepEqual(r.clearance,{decision:'link-only',approvedOn:'2026-12-10'});
+            assert.equal(r.versions.length,1);
+            assert.equal(r.versions[0].reviewOn,'2026-12-15');
+            assert.ok(r.versions[0].sources.every(s=>/\.gov\.in\//.test(s.url)));
+          }
+          assert.deepEqual(added[2].versions[0].effectiveDates.map(d=>d.effectiveOn),['2026-10-15','2026-12-15']);
+          assert.equal(added[1].versions[0].effectiveDates.at(-1).effectiveOn,null);
+          for(const file of ['library-release.json','library-pdf-release.json']){
+            assert.equal(readFileSync('src/data/'+file,'utf8'),readFileSync('../../baseline/astro-site/src/data/'+file,'utf8'));
+          }
+          console.log('Three qualified approved-only records; immutable prior records, exact publication and PDF approvals unchanged.');
+          NODE
+      - name: Compare exact production outputs and public route isolation
+        working-directory: candidate/astro-site
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('../../baseline/astro-site/dist-production')
+          b=pathlib.Path('dist-production')
+          def files(root):
+              return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          x,y=files(a),files(b)
+          assert x==y, sorted(k for k in x.keys()|y.keys() if x.get(k)!=y.get(k))
+          old,new=(json.loads((d/'release-manifest.json').read_text()) for d in (a,b))
+          assert old.pop('release')=='e1320cd1177006750e1d7d8c3d7a831cb5dfb18d'
+          assert new.pop('release')=='dc6fa11ee9df8b79851df16b96765a1b83e55da1'
+          assert old==new and len(new['urls'])==116
+          assert len(list((b/'_ak-markdown').rglob('*.md')))==81
+          assert len(list(b.rglob('*.pdf')))==4
+          for slug in ['msmed-act-2006','msmed-amendment-act-2026','msmed-amendment-act-2026-commencement-so-5575-e']:
+              assert not (b/'library'/f'{slug}.html').exists()
+              assert not (b/'_ak-markdown'/'library'/f'{slug}.html.md').exists()
+          print('Byte-identical public outputs except release marker; 116 canonicals, 81 Markdown, 4 existing PDFs.')
+          PY
+      - name: Review-only build and HTML relationship checks
+        working-directory: candidate/astro-site
+        run: |
+          npm run build:library-review
+          python - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('dist')
+          directory=(p/'legal-library.html').read_text()
+          assert 'data-library-count="8"' in directory
+          slugs=['msmed-act-2006','msmed-amendment-act-2026','msmed-amendment-act-2026-commencement-so-5575-e']
+          for slug in slugs:
+              html=(p/'library'/f'{slug}.html').read_text()
+              assert 'data-editorial-state="approved"' in html
+              assert 'noindex,nofollow' in html
+              assert 'data-library-pdf=' not in html
+              assert '15 December 2026' in html
+              assert f'/library/{slug}.html' in directory
+              assert f'/library/{slug}.html' not in (p/'sitemap.xml').read_text()
+          amendment=(p/'library'/f'{slugs[1]}.html').read_text()
+          assert '/library/msmed-act-2006.html' in amendment
+          assert '/library/msmed-amendment-act-2026-commencement-so-5575-e.html' in amendment
+          print('Eight review-only directory records; new records noindex, linked, without hosted PDF controls.')
+          PY
+      - name: Review-only browser checks
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist >/tmp/lib015-review-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/legal-library.html >/dev/null && break; sleep 1; done
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const origin='http://127.0.0.1:8765',browser=await chromium.launch({headless:true});
+          try {
+            for(const width of [1280,390]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              await page.goto(origin+'/legal-library.html');
+              assert.equal(await page.locator('[data-library-record]').count(),8);
+              await page.locator('[data-library-advanced]').evaluate(n=>n.open=true);
+              await page.getByLabel('Legal subject').selectOption('msme');
+              await page.waitForFunction(()=>document.querySelector('[data-library-result-count]').textContent.includes('Showing 3 of 8'));
+              await page.getByLabel('Instrument type').selectOption('notification');
+              await page.waitForFunction(()=>document.querySelector('[data-library-result-count]').textContent.includes('Showing 1 of 8'));
+              assert.equal(await page.locator('[data-library-results] [data-library-record="lib-000012"]').count(),1);
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              for(const slug of ['msmed-act-2006','msmed-amendment-act-2026','msmed-amendment-act-2026-commencement-so-5575-e']){
+                assert.equal((await page.goto(origin+'/library/'+slug+'.html')).status(),200);
+                assert.equal(await page.locator('[data-library-pdf]').count(),0);
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              }
+              assert.deepEqual(errors,[]);
+              await page.close();
+            }
+          }finally{await browser.close();}
+          console.log('Desktop and mobile review-mode search, filtering, linked detail pages and overflow checks passed.');
+          NODE
