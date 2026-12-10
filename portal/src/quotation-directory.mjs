@@ -60,7 +60,7 @@ async function list(db,url){
   const total=await count(db,"SELECT COUNT(*) n"+core+where,args),{page,max}=pages(total,requested);
   const records=await rows(db,"SELECT "+fields+core+where+" ORDER BY c.client_code,q.id LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]);
   const filters=["all","draft","approved","withdrawn"].map(s=>link(href(QUOTE_BASE,{...(client!==null?{client}:{}),status:s}),s[0].toUpperCase()+s.slice(1))).join(" · ");
-  return response(panel("Quotations",'<p>'+filters+'</p><p class="module-note">'+total+' records · Open a registered client billing profile to prepare a quotation.</p>'+table(["Client code","Billing name","Matter code","Latest status","Retained approval","Quotation date"],records.map(r=>[link(quotationDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.approved_version_id?"Yes":"No"),esc(r.proposed_on)]))+pager(page,max,n=>href(QUOTE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
+  return response(panel("Quotations",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'quotation':'quotations')+' · Open a registered client billing profile to prepare a quotation.</p>'+table(["Client code","Billing name","Matter code","Latest status","Retained approval","Quotation date"],records.map(r=>[link(quotationDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.approved_version_id?"Yes":"No"),esc(r.proposed_on)]))+pager(page,max,n=>href(QUOTE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
 }
 async function formFields(raw,action,id,revision="",profile="",matter=""){
   const token=await quotationToken(raw,action,id,revision,profile,matter);
