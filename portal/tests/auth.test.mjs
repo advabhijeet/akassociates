@@ -353,7 +353,7 @@ test("owner workspace provides read-only scoped data, escaped HTML and hash-only
   assert.match(clientsHtml,/<table class="directory-table">/);
   assert.match(clientsHtml,/<ul class="directory-mobile" aria-label="Client records">/);
   assert.equal(clientsHtml.match(/href="\/office\/clients\/detail\?id=c1"/g)?.length,2);
-  assert.match(clientsHtml,/<details class="directory-filter"><summary>Status: Active<\/summary>/);
+  assert.match(clientsHtml,/<label class="directory-status">Status<select name="status"><option value="active" selected>Active<\/option>/);assert.doesNotMatch(clientsHtml,/<details class="directory-filter"/);
   assert.match(clientsHtml,/<span class="status-pill status-positive">Active<\/span>/);
   assert.match(style,/--ui-control-radius:7px/);
   assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-2/);
@@ -378,7 +378,7 @@ test("associate workspace exposes only assigned active matter and related client
   assert.match(associateClients,/Synthetic/);
   assert.match(associateClients,/<td>Individual<\/td>/);
   assert.match(associateClients,/<ul class="directory-mobile"/);
-  assert.match(associateClients,/<summary>Assigned matter status: Active and closed<\/summary>/);
+  assert.match(associateClients,/<label class="directory-status">Assigned matter status<select name="status">/);assert.match(associateClients,/<option value="all" selected>Active and closed<\/option>/);assert.doesNotMatch(associateClients,/<details class="directory-filter"/);
   assert.doesNotMatch(associateClients,/\/office\/clients\/(detail|new)|Register client|<th scope="col">Status<\/th>/);
   assert.doesNotMatch(associateClients,/<td>individual<\/td>/);
   f.sql.exec("DELETE FROM matter_assignments");
@@ -435,7 +435,7 @@ test("P03B owner client directory searches literal terms, filters status, pagina
     const body=await detail.text();assert.match(body,/OLD-1/);assert.match(body,/Archived &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(body),/<script/);
     assert.equal((await f.req("/office/clients/detail?id=missing",opts)).status,404);
     assert.equal((await f.req("/office/clients/detail?id=c1&id=archived",opts)).status,400);
-    for(const query of ["&tab=bad","&tab=","&tab=manage&tab=overview","&unexpected=x"]){assert.equal((await f.req("/office/clients/detail?id=c1"+query,opts)).status,400);}
+    for(const query of ["&tab=bad","&tab=","&tab=manage&tab=overview","&unexpected=x","&matter_page=2","&tab=manage&matter_status=active","&tab=matters&matter_page=0","&tab=matters&matter_page=1&matter_page=2","&tab=matters&matter_status=unknown","&tab=matters&matter_status=active&matter_status=closed"]){assert.equal((await f.req("/office/clients/detail?id=c1"+query,opts)).status,400);}
     const management=await f.req("/office/clients/detail?id=archived&tab=manage",opts);assert.equal(management.status,200);assert.match(management.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(management.headers.get("referrer-policy"),"same-origin");
     const managementHtml=await management.text();assert.match(managementHtml,/action="\/office\/clients\/restore"/);assert.doesNotMatch(managementHtml,/action="\/office\/clients\/edit"/);
     assert.equal((await f.req("/office/clients/detail?id=c1",{...opts,method:"POST"})).status,405);
@@ -451,7 +451,7 @@ test("P03B owner detail cannot be reached by other roles or mismatched identitie
       if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
       const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
       const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-      for(const id of ["c1","c2","hidden"])for(const tab of ["","&tab=manage","&tab=overview"])assert.equal((await f.req("/office/clients/detail?id="+id+tab,opts)).status,403);
+      for(const id of ["c1","c2","hidden"])for(const tab of ["","&tab=manage","&tab=overview","&tab=matters","&tab=matters&matter_status=active"])assert.equal((await f.req("/office/clients/detail?id="+id+tab,opts)).status,403);
       const list=await f.req("/office/clients?status=all&q=Hidden",opts);
       if(role==="associate"){assert.equal(list.status,400);assert.doesNotMatch(await list.text(),/Hidden archive|Other client/);}
       else assert.equal(list.status,403);
@@ -620,7 +620,7 @@ test("Matter details deny unrelated matters, accounts, clients, missing sessions
       for(const id of ["m1","m2","unknown"])assert.equal((await f.req("/office/matters/detail?id="+id,opts)).status,role==="associate"?(id==="unknown"?404:200):403);
       const list=await f.req("/office/matters?status=all&page=1",opts);
       if(role==="associate"){
-        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.match(html,/MAT-2/);assert.match(html,/Closed/);assert.match(html,/href="\/office\/matters\/detail\?id=m1">MAT-1<\/a>/);
+        assert.equal(list.status,200);const html=await list.text();assert.match(html,/MAT-1/);assert.match(html,/MAT-2/);assert.match(html,/Closed/);assert.match(html,/href="\/office\/matters\/detail\?id=m1">Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;<\/a>/);
       }else assert.equal(list.status,403);
     }finally{f.sql.close();}
   }
