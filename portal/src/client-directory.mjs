@@ -1,3 +1,4 @@
+import {ownerClientOverview} from "./workspace-summary.mjs";
 import {matterRecords} from "./matter-ui.mjs";
 import {clientRecords,clientDirectoryFilter,clientDetailTabs,clientStatusLabel} from "./client-ui.mjs";
 import {clientTypeLabels as types,statusPill} from "./office-ui.mjs";
@@ -50,7 +51,7 @@ export async function ownerClientView(db,p,url,raw,privateQuery=null){
     const heading='<section class="panel record-summary"><div class="record-summary-head"><div class="record-identity"><strong>'+escape(r.client_code)+'</strong><span class="record-code">'+escape(types[r.client_type])+'</span></div>'+statusPill(statusLabel(r.status))+'</div><div class="record-summary-links"><a class="secondary-action" href="'+BASE+'">← All clients</a></div>'+clientDetailTabs(r.id,tab)+'</section>';
     if(tab==="overview"){
       const overview='<section class="panel"><h2>Client information</h2><dl class="record-facts"><div><dt>Client type</dt><dd>'+escape(types[r.client_type])+'</dd></div><div><dt>Created (IST)</dt><dd>'+escape(formatAuditIST(r.created_at))+'</dd></div></dl><p class="module-note">A client record does not create a login account. Client codes are permanent.</p></section>';
-      return {status:200,postForms:false,recordTitle:r.display_name,html:heading+overview};
+      return {status:200,postForms:false,recordTitle:r.display_name,html:heading+await ownerClientOverview(db,p,id)+overview};
     }
     if(tab==="matters"){
       // Owner-only read projection; include existing associations regardless of
