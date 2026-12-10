@@ -1,0 +1,158 @@
+name: LIB-015E exact MSMED link-only release validation
+on:
+  push:
+    branches: [ci/lib-015e-release-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dc6fa11ee9df8b79851df16b96765a1b83e55da1
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cfc8dddeba8db9daef73352c1f71ca10cbce0bfb
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently build baseline and exact candidate
+        run: |
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production) || exit 1
+          done
+      - name: Registry history, release gate, dependencies, security and SEO
+        working-directory: candidate/astro-site
+        run: |
+          npm audit
+          node scripts/test-library-registry.mjs dc6fa11ee9df8b79851df16b96765a1b83e55da1
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-search.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/library-impact.mjs lib-000012 --check-build
+          node scripts/test-library-pdf-serving.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          npm run test:seo
+      - name: Exact scope, immutable approvals and output comparison
+        working-directory: candidate/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync,existsSync} from 'node:fs';
+          import {resolve,relative,sep} from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {resolveLibraryRelease,recordDigest} from './src/data/library-release.mjs';
+          const j=p=>JSON.parse(readFileSync(p,'utf8'));
+          const before='../../baseline/astro-site/',root='dist-production/';
+          const a=j(before+'src/data/library-records.json'),b=j('src/data/library-records.json');
+          const old=j(before+'src/data/library-release.json'),gate=j('src/data/library-release.json');
+          const ids=['lib-000010','lib-000011','lib-000012'];
+          assert.equal(a.length,8);assert.equal(b.length,8);
+          assert.deepEqual(resolveLibraryRelease(b,gate).records.map(r=>r.id),['lib-000004','lib-000005','lib-000008',...ids]);
+          assert.equal(gate.schemaVersion,2);assert.equal(gate.records.length,6);
+          assert.deepEqual(gate.records.slice(0,3),old.records);
+          assert.equal(readFileSync('src/data/library-pdf-release.json','utf8'),readFileSync(before+'src/data/library-pdf-release.json','utf8'));
+          for(const r of b){
+            const prev=a.find(x=>x.id===r.id);assert.ok(prev);
+            if(ids.includes(r.id)){
+              assert.equal(r.editorial.state,'published');
+              assert.equal(prev.editorial.state,'approved');
+              assert.equal(r.versions.at(-1).number,1);
+              assert.deepEqual({...r,editorial:prev.editorial},prev);
+              const entry=gate.records.find(x=>x.id===r.id);
+              assert.equal(entry.sha256,recordDigest(r));assert.equal(entry.approvedOn,'2026-12-10');
+              assert.equal(r.editorial.publishedAt,'2026-12-10T22:54:00+05:30');
+              assert.equal(r.editorial.modifiedAt,r.editorial.publishedAt);
+            }else assert.deepEqual(r,prev);
+          }
+          const prev=j(before+root+'release-manifest.json'),next=j(root+'release-manifest.json');
+          const origin='https://chambersofak.in';
+          const added=ids.map(id=>'/library/'+b.find(r=>r.id===id).slug+'.html');
+          assert.equal(prev.release,'dc6fa11ee9df8b79851df16b96765a1b83e55da1');assert.equal(next.release,'cfc8dddeba8db9daef73352c1f71ca10cbce0bfb');assert.equal(Object.keys(next.urls).length,119);
+          assert.deepEqual(Object.keys(next.urls).filter(u=>!(u in prev.urls)).sort(),added.map(p=>origin+p).sort());
+          assert.ok(Object.keys(prev.urls).every(u=>u in next.urls));
+          assert.equal(readdirSync(root+'_ak-markdown',{recursive:true}).filter(p=>p.endsWith('.md')).length,84);
+          assert.equal(readFileSync(root+'feed.xml','utf8'),readFileSync(before+root+'feed.xml','utf8'));
+          const sitemap=readFileSync(root+'sitemap.xml','utf8');
+          for(const p of added){
+            assert.ok(sitemap.includes('<loc>'+origin+p+'</loc>'));
+            const html=readFileSync(root+p.slice(1),'utf8');
+            assert.ok(html.includes('id="version-1"'));assert.ok(html.includes('data-editorial-state="published"'));
+            assert.ok(!html.includes('data-library-pdf='));
+            assert.ok(html.includes('15 December 2026'));
+          }
+          for(const slug of ['mediation-act-2023','delhi-e-filing-rule-4-amendment-2025']){
+            assert.ok(!existsSync(root+'library/'+slug+'.html'));assert.ok(!existsSync(root+'_ak-markdown/library/'+slug+'.html.md'));
+            assert.ok(!sitemap.includes('/library/'+slug+'.html'));
+          }
+          function files(dir){
+            const base=resolve(dir),out={};
+            function visit(p){for(const e of readdirSync(p,{withFileTypes:true})){const q=resolve(p,e.name);if(e.isDirectory())visit(q);else out[relative(base,q).split(sep).join('/')]=createHash('sha256').update(readFileSync(q)).digest('hex');}}
+            visit(base);return out;
+          }
+          const x=files(before+root),y=files(root),changed=[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>x[k]!==y[k]).sort();
+          const allowed=['legal-library.html','_ak-markdown/legal-library.html.md','sitemap.xml','release-manifest.json',...added.flatMap(p=>[p.slice(1),'_ak-markdown'+p+'.md'])].sort();
+          console.log('Exact changed assets:',changed);
+          assert.deepEqual(changed,allowed);
+          assert.equal(Object.keys(y).filter(k=>k.endsWith('.pdf')).length,4);
+          console.log('PASS: 119 canonicals, 84 Markdown representations, unchanged RSS, exactly six published records and two withheld; no new PDFs.');
+          NODE
+      - name: Live-style browser PDF and new directory interactions (Linux)
+        if: runner.os == 'Linux'
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          node scripts/test-library-pdf-browser.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist-production >/tmp/lib015-public-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/legal-library.html >/dev/null && break; sleep 1; done
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const origin='http://127.0.0.1:8765',browser=await chromium.launch({headless:true});
+          try {
+            for(const width of [1280,768,390]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              await page.goto(origin+'/legal-library.html');
+              for(const label of ['I acknowledge','Decline']){const b=page.getByRole('button',{name:label,exact:true});if(await b.isVisible())await b.click();}
+              assert.equal(await page.locator('[data-library-record]').count(),6);
+              await page.locator('[data-library-advanced]').evaluate(n=>n.open=true);
+              await page.getByLabel('Legal subject').selectOption('msme');
+              await page.waitForFunction(()=>document.querySelector('[data-library-result-count]').textContent.includes('Showing 3 of 6'));
+              await page.getByLabel('Instrument type').selectOption('notification');
+              await page.waitForFunction(()=>document.querySelector('[data-library-result-count]').textContent.includes('Showing 1 of 6'));
+              assert.equal(await page.locator('[data-library-results] [data-library-record="lib-000012"]').count(),1);
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              for(const slug of ['msmed-act-2006','msmed-amendment-act-2026','msmed-amendment-act-2026-commencement-so-5575-e']){
+                assert.equal((await page.goto(origin+'/library/'+slug+'.html')).status(),200);
+                assert.equal(await page.locator('[data-library-pdf]').count(),0);
+                assert.equal(await page.locator('details.instrument-version[open]').count(),1);
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              }
+              assert.deepEqual(errors,[]);await page.close();
+            }
+          }finally{await browser.close();}
+          console.log('Public-style directory filter and three new instrument pages passed desktop/tablet/mobile; no local PDF controls.');
+          NODE
+      - run: echo 'Exact candidate validation only. No deployment or indexing submission.'
