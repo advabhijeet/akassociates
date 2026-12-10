@@ -1,0 +1,55 @@
+name: LIB-015E verified new canonical IndexNow submission
+on:
+  push:
+    branches: [ci/lib-015e-indexnow]
+permissions:
+  contents: read
+concurrency:
+  group: lib-015e-indexnow-exact-release
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dc8cc71d224c6ed236256c64e6ac2d2c44a9407b
+          path: previous
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cfc8dddeba8db9daef73352c1f71ca10cbce0bfb
+          path: current
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build the independently verified previous and current production releases
+        run: |
+          for dir in previous current; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production) || exit 1
+          done
+      - name: Restrict submission to exactly the three new instrument URLs
+        working-directory: current/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const before=JSON.parse(readFileSync('../../previous/astro-site/dist-production/release-manifest.json','utf8'));
+          const after=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          const scope=["https://chambersofak.in/library/msmed-act-2006.html","https://chambersofak.in/library/msmed-amendment-act-2026.html","https://chambersofak.in/library/msmed-amendment-act-2026-commencement-so-5575-e.html"];
+          assert.equal(before.release,'dc8cc71d224c6ed236256c64e6ac2d2c44a9407b');
+          assert.equal(after.release,'cfc8dddeba8db9daef73352c1f71ca10cbce0bfb');
+          assert.equal(Object.keys(before.urls).length,116);
+          assert.equal(Object.keys(after.urls).length,119);
+          assert.deepEqual(Object.keys(after.urls).filter(u=>!(u in before.urls)).sort(),[...scope].sort());
+          assert.ok(Object.keys(before.urls).every(u=>u in after.urls));
+          writeFileSync('../../scope.json',JSON.stringify(scope));
+          NODE
+          node scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json
+      - name: Submit once after independent live audit 48610107492 and fresh live checks
+        working-directory: current/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: node scripts/indexnow-production.mjs ../../previous/astro-site/dist-production/release-manifest.json --scope ../../scope.json --send
