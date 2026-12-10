@@ -350,6 +350,10 @@ test("owner workspace provides read-only scoped data, escaped HTML and hash-only
   assert.doesNotMatch(clientsHtml,/>2 records<\/span>/);
   assert.doesNotMatch(clientsHtml,/<h2>Client directory<\/h2>/i);
   assert.match(clientsHtml,/Register client/);
+  assert.match(clientsHtml,/<table class="directory-table">/);
+  assert.match(clientsHtml,/<ul class="directory-mobile" aria-label="Client records">/);
+  assert.equal(clientsHtml.match(/href="\/office\/clients\/detail\?id=c1"/g)?.length,2);
+  assert.match(clientsHtml,/<details class="directory-filter"><summary>Status: Active<\/summary>/);
   assert.match(clientsHtml,/<span class="status-pill status-positive">Active<\/span>/);
   assert.match(style,/--ui-control-radius:7px/);
   assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-2/);
@@ -373,6 +377,9 @@ test("associate workspace exposes only assigned active matter and related client
   const associateClients=await (await f.req("/office/clients",opts)).text();
   assert.match(associateClients,/Synthetic/);
   assert.match(associateClients,/<td>Individual<\/td>/);
+  assert.match(associateClients,/<ul class="directory-mobile"/);
+  assert.match(associateClients,/<summary>Assigned matter status: Active and closed<\/summary>/);
+  assert.doesNotMatch(associateClients,/\/office\/clients\/(detail|new)|Register client|<th scope="col">Status<\/th>/);
   assert.doesNotMatch(associateClients,/<td>individual<\/td>/);
   f.sql.exec("DELETE FROM matter_assignments");
   assert.doesNotMatch(await (await f.req("/office/matters",opts)).text(),/MAT-1/);
@@ -424,10 +431,13 @@ test("P03B owner client directory searches literal terms, filters status, pagina
       assert.equal((await f.req(path,opts)).status,400,path);
     }
     const detail=await f.req("/office/clients/detail?id=archived",opts);
-    assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(detail.headers.get("referrer-policy"),"same-origin");
+    assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);assert.equal(detail.headers.get("referrer-policy"),"same-origin");
     const body=await detail.text();assert.match(body,/OLD-1/);assert.match(body,/Archived &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(body),/<script/);
     assert.equal((await f.req("/office/clients/detail?id=missing",opts)).status,404);
     assert.equal((await f.req("/office/clients/detail?id=c1&id=archived",opts)).status,400);
+    for(const query of ["&tab=bad","&tab=","&tab=manage&tab=overview","&unexpected=x"]){assert.equal((await f.req("/office/clients/detail?id=c1"+query,opts)).status,400);}
+    const management=await f.req("/office/clients/detail?id=archived&tab=manage",opts);assert.equal(management.status,200);assert.match(management.headers.get("content-security-policy"),/form-action 'self'/);
+    const managementHtml=await management.text();assert.match(managementHtml,/action="\/office\/clients\/restore"/);assert.doesNotMatch(managementHtml,/action="\/office\/clients\/edit"/);
     assert.equal((await f.req("/office/clients/detail?id=c1",{...opts,method:"POST"})).status,405);
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,33);
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
@@ -441,7 +451,7 @@ test("P03B owner detail cannot be reached by other roles or mismatched identitie
       if(role!=="client")f.sql.prepare("UPDATE users SET role=? WHERE id='staff'").run(role);
       const s=await f.login(role==="client"?"client":"office",role==="client"?"client":"staff");
       const opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-      for(const id of ["c1","c2","hidden"])assert.equal((await f.req("/office/clients/detail?id="+id,opts)).status,403);
+      for(const id of ["c1","c2","hidden"])for(const tab of ["","&tab=manage","&tab=overview"])assert.equal((await f.req("/office/clients/detail?id="+id+tab,opts)).status,403);
       const list=await f.req("/office/clients?status=all&q=Hidden",opts);
       if(role==="associate"){assert.equal(list.status,400);assert.doesNotMatch(await list.text(),/Hidden archive|Other client/);}
       else assert.equal(list.status,403);
@@ -489,21 +499,25 @@ test("P03B authenticated owner form lifecycle, replay, concurrency and audit",as
     assert.match(row.client_code,/^AK-[A-F0-9]{12}$/);
     const duplicate=await post("create",fields);assert.equal(duplicate.status,409);
     assert.match(await duplicate.text(),/Return to Clients/);
-    const details=await (await get(path)).text();
-    assert.match(details,/Synthetic &lt;example&gt;/);
+    const overview=await get(path);assert.equal(overview.status,200);assert.match(overview.headers.get("content-security-policy"),/form-action 'none'/);
+    const overviewHtml=await overview.text();assert.match(overviewHtml,/Synthetic &lt;example&gt;/);assert.match(overviewHtml,/aria-current="page">Overview<\/a>/);assert.doesNotMatch(overviewHtml,/action="\/office\/clients\/(edit|archive|restore)"|name="csrf"/);
+    assert.match(overviewHtml,/&amp;tab=manage/);
+    const managePath=path+"&tab=manage",manageResponse=await get(managePath);assert.match(manageResponse.headers.get("content-security-policy"),/form-action 'self'/);
+    const details=await manageResponse.text();
+    assert.match(details,/Synthetic &lt;example&gt;/);assert.match(details,/aria-current="page">Manage<\/a>/);
     const edit=clientFields(details,"edit"),staleArchive=clientFields(details,"archive");
     assert.equal((await post("edit",{...edit,display_name:"Synthetic updated",client_type:"partnership"})).status,303);
     assert.equal((await post("archive",staleArchive)).status,409);
-    const updated=await (await get(path)).text();assert.match(updated,/Synthetic updated/);
+    const updated=await (await get(managePath)).text();assert.match(updated,/Synthetic updated/);
     const archive=clientFields(updated,"archive");
     assert.equal((await post("archive",archive)).status,303);
-    const archived=await (await get(path)).text();assert.doesNotMatch(archived,/action="\/office\/clients\/edit"/);
+    const archived=await (await get(managePath)).text();assert.doesNotMatch(archived,/action="\/office\/clients\/edit"/);
     assert.equal((await post("restore",clientFields(archived,"restore"))).status,303);
     const restored=f.sql.prepare("SELECT * FROM clients WHERE id=?").get(id);
     assert.equal(restored.client_code,row.client_code);assert.equal(restored.status,"active");
     assert.equal(restored.client_type,"partnership");assert.equal(restored.display_name,"Synthetic updated");
     assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["client.create","client.edit","client.archive","client.restore"]);
-    const blocked=clientFields(await (await get("/office/clients/detail?id=c1")).text(),"archive");
+    const blocked=clientFields(await (await get("/office/clients/detail?id=c1&tab=manage")).text(),"archive");
     assert.equal((await post("archive",blocked)).status,409);
     assert.equal(f.sql.prepare("SELECT status FROM clients WHERE id='c1'").get().status,"active");
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,4);
@@ -1298,7 +1312,7 @@ test("P03D.6 associate private search and pagination include assigned closed mat
     assert.match(await (await get("/office/matters?status=closed")).text(),/MAT-1/);
     assert.match(await (await search("/office/matters","CASE/26","closed")).text(),/PAGE-26/);
     assert.match(await (await search("/office/clients","Pagination client 26","closed")).text(),/PAGE-C-26/);
-    assert.doesNotMatch(await (await search("/office/clients","Other client")).text(),/OTHER<\/td>/);
+    assert.doesNotMatch(await (await search("/office/clients","Other client")).text(),/OTHER|Other client/);
     assert.equal((await get("/office/matters/detail?id=m1")).status,200);
     assert.equal((await get("/office/matters/detail?id=arch-m")).status,404);
     assert.equal((await get("/office/hearings/detail?id=h1")).status,200);
@@ -1311,7 +1325,7 @@ test("P03D.6 associate private search and pagination include assigned closed mat
     assert.equal((await get("/office/hearings/detail?id=h1")).status,404);
     assert.doesNotMatch(await (await get("/office/matters?status=closed")).text(),/MAT-1/);
     f.sql.exec("UPDATE matters SET status='archived' WHERE id='page-m-26'");
-    assert.doesNotMatch(await (await search("/office/clients","Pagination client 26")).text(),/PAGE-C-26<\/td>/);
+    assert.doesNotMatch(await (await search("/office/clients","Pagination client 26")).text(),/PAGE-C-26|Pagination client 26<\/strong>/);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
