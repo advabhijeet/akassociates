@@ -91,9 +91,115 @@ const css=`
 .hearing-text{white-space:pre-wrap;overflow-wrap:anywhere}.client-edit textarea{resize:vertical}.matter-picker{min-width:0;border:1px solid var(--line);border-radius:5px;margin:0;padding:12px}.matter-picker legend{font-size:14px;font-weight:600}.matter-options{max-height:320px;overflow:auto;margin-top:10px;display:grid;gap:4px}.client-edit .matter-option{display:flex;align-items:flex-start;gap:9px;padding:7px 5px;color:var(--ink)}.client-edit .matter-option input[type=checkbox]{width:auto;flex:0 0 auto;margin:4px 0 0;accent-color:var(--side)}.matter-option span{overflow-wrap:anywhere}
 @media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:20px 11px}.main{padding:22px}.topbar{padding:12px 22px}.cards{grid-template-columns:1fr}.card{min-height:auto}.intro{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.layout{display:block}.sidebar{padding:17px;gap:15px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side-note{display:none}.topbar{padding:12px 16px}.main{padding:20px 15px}.panel{padding:16px}.detail{grid-template-columns:1fr}.detail dd{margin-bottom:9px}}
+/* Compact office shell. Native checkbox controls remain usable without JavaScript. */
+.sidebar-toggle,.mobile-menu-toggle,.mobile-drawer-close,.nav-group-label{-webkit-user-select:none;user-select:none}
+#mobile-menu-open,.mobile-menu-toggle,.mobile-backdrop,.mobile-drawer-head{display:none}
+.layout{grid-template-columns:248px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;padding:8px;background:var(--side);border-right:1px solid #41443e}
+.sidebar-control{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.sidebar-header{height:44px;flex:none;padding:0 3px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f5f4ef}
+.sidebar-wordmark{font-family:Georgia,"Times New Roman",serif;font-size:18px;letter-spacing:-.025em;white-space:nowrap}.sidebar-wordmark b{font-weight:400;color:var(--gold)}
+.sidebar-toggle{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;flex:none;color:#c8c9c3;cursor:pointer}
+.sidebar-toggle:hover{background:#353832;color:white}
+.sidebar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-content{display:flex;flex:1;flex-direction:column;min-height:0;min-width:0}
+.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#50534c transparent;padding:8px 2px}
+.dashboard-nav{margin-bottom:12px}.nav-group{margin:0 0 12px}.nav-group-label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;color:#b6b9b0;font-size:11px;font-weight:600;cursor:pointer;border-radius:6px}
+.nav-group-label::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);flex:none;margin-right:5px}.nav-group-control:checked+.nav-group-label::after{transform:rotate(45deg)}
+
+.dashboard-nav,.nav-group .nav,.sidebar-account .nav{gap:2px;margin-top:3px;grid-template-columns:minmax(0,1fr)}.dashboard-nav a,.nav-group .nav a,.sidebar-account .nav a{justify-content:flex-start;gap:10px;padding:8px;border:0;border-radius:7px;min-height:36px;font-size:13px;color:#e1e3dc;overflow-wrap:anywhere}.nav a:hover,.nav-group-label:hover{background:#30332e}.nav a[aria-current=page]{background:#393c34;color:white;box-shadow:inset 2px 0 var(--gold)}.nav a svg{color:#bfc2b9}.nav a[aria-current=page] svg{color:var(--gold)}
+.sidebar a:focus-visible,#sidebar-collapsed:focus-visible~.sidebar-header .sidebar-toggle,.nav-group-control:focus-visible+.nav-group-label{outline:2px solid var(--gold);outline-offset:-2px}
+.sidebar-account{flex:none;border-top:1px solid #41443e;padding:8px 2px 4px}.sidebar-account .nav{gap:2px;margin:0}.sidebar-account .nav a span{min-width:0}.account-role{display:block;font-size:10px;color:#bfc2b9;font-weight:400}
+@media(min-width:601px){
+#sidebar-collapsed:not(:checked)~.sidebar-content .nav-group-control:not(:checked)~.nav{display:none}
+#sidebar-collapsed:checked~.sidebar-content .nav-group-control,#sidebar-collapsed:checked~.sidebar-content .nav-group-label{display:none}
+#sidebar-collapsed:checked~.sidebar-content .nav a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+#sidebar-collapsed:checked~.sidebar-content .nav a{justify-content:center;gap:0;padding:7px;min-height:36px}
+#sidebar-collapsed:checked~.sidebar-content .nav-group{margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid #41443e}
+#sidebar-collapsed:checked~.sidebar-content .nav-group:last-child{border-bottom:0}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-scroll{padding:6px 0;scrollbar-width:none}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-scroll::-webkit-scrollbar{display:none}
+#sidebar-collapsed:checked~.sidebar-content .sidebar-account{padding:6px 0 3px}
+#sidebar-collapsed:checked~.sidebar-header{padding:0;justify-content:center}
+#sidebar-collapsed:checked~.sidebar-header .sidebar-wordmark{display:none}
+#sidebar-collapsed:checked~.sidebar-content .dashboard-nav{margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #41443e}
+}
+.main{min-width:0;padding:26px 30px}.topbar{min-height:52px;padding:8px 30px;flex-wrap:wrap;font-size:13px}.intro{margin-bottom:20px}.intro p{margin-top:6px}h1{font-size:clamp(27px,3vw,34px)}h2{font-size:21px}.cards{gap:14px;margin-bottom:16px}.card{min-height:100px;padding:16px 19px}.number{font-size:28px;margin-top:5px}.panel{margin-bottom:16px;padding:19px}.panel-head{margin-bottom:12px}td,th{padding-top:10px;padding-bottom:10px}
+@media(min-width:601px){.layout:has(#sidebar-collapsed:checked){grid-template-columns:56px minmax(0,1fr)}}
+@media(min-width:601px) and (max-width:850px){.layout:not(:has(#sidebar-collapsed:checked)){grid-template-columns:216px minmax(0,1fr)}.sidebar-wordmark{font-size:16px}.main{padding:20px}.topbar{padding:8px 20px}}
+@media(max-width:600px){
+.layout{display:block}
+.sidebar{position:sticky;top:0;z-index:20;height:auto;overflow:visible;padding:0 14px;border-right:0;border-bottom:1px solid #41443e;box-shadow:0 2px 8px #00000012}
+.sidebar-header{height:58px;padding:0;gap:12px;justify-content:flex-start}
+.sidebar-wordmark{font-size:18px}
+#sidebar-collapsed,.sidebar-toggle{display:none}
+#mobile-menu-open{display:block}
+.mobile-menu-toggle,.mobile-drawer-close{display:grid;place-items:center;min-height:44px;min-width:44px;border:0;border-radius:8px;color:#f5f4ef;cursor:pointer;flex:none}
+.mobile-menu-toggle{order:-1;margin-left:-6px}
+.mobile-menu-toggle:hover,.mobile-drawer-close:hover{background:#353832}
+.mobile-menu-toggle svg,.mobile-drawer-close svg{width:23px;height:23px}
+.mobile-backdrop{display:block;position:fixed;inset:0;z-index:1;background:#0009;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.sidebar-content{position:fixed;inset:0 auto 0 0;z-index:2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(310px,calc(100vw - 48px));height:100vh;height:100dvh;background:var(--side);border-right:1px solid #41443e;box-shadow:6px 0 24px #0003;padding:0 10px max(8px,env(safe-area-inset-bottom));flex:none;overflow:hidden;transform:translateX(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+#mobile-menu-open:checked~.mobile-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+#mobile-menu-open:checked~.sidebar-content{transform:translateX(0);visibility:visible;transition-delay:0s}
+body:has(#mobile-menu-open:checked){overflow:hidden}
+.mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:60px;flex:none;padding:0 4px 0 8px;border-bottom:1px solid #41443e}
+#mobile-menu-open:not(:checked):focus-visible~.sidebar-header .mobile-menu-toggle,#mobile-menu-open:checked:focus-visible~.sidebar-content .mobile-drawer-close{outline:2px solid var(--gold);outline-offset:-2px}
+.sidebar-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 0}
+.nav-group-control:not(:checked)~.nav{display:none}
+.dashboard-nav,.nav-group .nav,.sidebar-account .nav{grid-template-columns:minmax(0,1fr)}
+.dashboard-nav a,.nav-group .nav a,.sidebar-account .nav a{min-height:44px;font-size:14px;padding:10px 12px}
+.nav-group-label{min-height:36px;font-size:12px}
+.sidebar-account{align-self:end;background:var(--side);padding:8px 0 0}
+.main{padding:18px 15px}.topbar{padding:8px 15px}.panel{padding:15px}
+.table-wrap{max-width:100%;overflow-x:auto}
+.table-wrap table:has(th:nth-child(5)){min-width:640px}
+.table-wrap table:has(th:nth-child(6)){min-width:760px}
+.table-wrap table:has(th:nth-child(5)) td{overflow-wrap:normal;word-break:normal}
+.table-wrap table:has(th:nth-child(5)) td:first-child{white-space:nowrap}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.mobile-backdrop,.sidebar-content{transition:none}}
+@media print{.sidebar,.topbar,.skip,.foot{display:none!important}.layout{display:block}.main{max-width:none;padding:0}.panel,.card{break-inside:avoid}}
 `;
-const navLink=(path,label,current)=>'<a href="'+path+'"'+(current===path?' aria-current="page"':'')+'>'+label+'</a>';
-const pending=label=>'<span class="disabled">'+label+'<small>Later</small></span>';
+// Fixed, hash-authorized presentation script: desktop boolean preference and
+// transient mobile drawer focus/visibility. No identity, records, network or authorization.
+const sidebarPreference="(()=>{const control=document.getElementById(\"sidebar-collapsed\");if(!control)return;const key=\"ak-office-sidebar-collapsed-v1\";const restore=()=>{try{control.checked=localStorage.getItem(key)===\"1\"}catch{}};restore();control.addEventListener(\"change\",()=>{try{localStorage.setItem(key,control.checked?\"1\":\"0\")}catch{}});window.addEventListener(\"pageshow\",restore)})();;(()=>{const toggle=document.getElementById(\"mobile-menu-open\"),drawer=document.getElementById(\"office-navigation\"),sidebar=document.querySelector(\".sidebar\"),workspace=document.querySelector(\".workspace\"),skip=document.querySelector(\".skip\");if(!toggle||!drawer||!sidebar||!workspace||!skip)return;const narrow=window.matchMedia(\"(max-width:600px)\");const sync=()=>{if(!narrow.matches)toggle.checked=false;const open=narrow.matches&&toggle.checked;workspace.inert=open;skip.inert=open;drawer.inert=narrow.matches&&!open;if(open){sidebar.setAttribute(\"role\",\"dialog\");sidebar.setAttribute(\"aria-modal\",\"true\");sidebar.setAttribute(\"aria-label\",\"Office navigation\")}else{sidebar.removeAttribute(\"role\");sidebar.removeAttribute(\"aria-modal\");sidebar.removeAttribute(\"aria-label\")}};const reset=()=>{toggle.checked=false;sync()};toggle.addEventListener(\"change\",()=>{sync();toggle.focus({preventScroll:true})});sidebar.addEventListener(\"keydown\",event=>{if(!narrow.matches||!toggle.checked)return;if(event.key===\"Escape\"){event.preventDefault();reset();toggle.focus({preventScroll:true});return}if(event.key!==\"Tab\")return;const targets=Array.from(sidebar.querySelectorAll(\"a[href],input:not([disabled])\")).filter(node=>node.getClientRects().length);if(!targets.length)return;const first=targets[0],last=targets[targets.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});narrow.addEventListener(\"change\",reset);window.addEventListener(\"pageshow\",reset);reset()})();";
+// Fixed local SVG paths; no external icons, client data or inline handlers.
+const icons={
+  menu:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  hamburger:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  clients:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v3"/>',
+  matters:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
+  hearings:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>',
+  staff:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+  billing:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/>',
+  fees:'<path d="M6 3h12l3 3v15H6zM18 3v4h3M9 12h8m-8 4h5"/>',
+  quotes:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
+  account:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M6 18a6 6 0 0 1 12 0"/>',
+  logout:'<path d="M10 17l5-5-5-5m5 5H3m11-8h6v16h-6"/>'
+};
+const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+icons[name]+'</svg>';
+const navLink=(path,label,current,name,subtitle="")=>'<a href="'+path+'"'+(current===path?' aria-current="page"':'')+' title="'+escape(label)+'">'+icon(name)+'<span>'+escape(label)+(subtitle?'<small class="account-role">'+escape(subtitle)+'</small>':"")+'</span></a>';
+// Navigation is a presentation of existing route policy, never an authorization grant.
+function navigation(p,path){
+  const active=isQuotePage(path)?QUOTE_BASE:isFeePage(path)?FEE_BASE:isBillingPage(path)?BILLING_BASE:
+    (path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW)?"/office/clients":
+    (path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW)?"/office/matters":
+    (path===HEARING_DETAIL||path===HEARING_NEW)?"/office/hearings":
+    (isStaffPage(path)||isOnboardingPage(path))?"/office/staff":path;
+  const groups=[
+    ["Practice",[["/office/clients","Clients","clients"],["/office/matters","Cases & matters","matters"],["/office/hearings","Hearings","hearings"],["/office/staff","Staff","staff"]]],
+    ["Finance",[[BILLING_BASE,"Billing","billing"],[FEE_BASE,"Fee arrangements","fees"],[QUOTE_BASE,"Quotations","quotes"]]]
+  ];
+  const menu=groups.map(([label,items])=>{
+    const links=items.filter(([href])=>canViewOfficePage(p,href)).map(([href,name,glyph])=>navLink(href,name,active,glyph)).join("");
+    const id="nav-group-"+label.toLowerCase();
+    return links?'<section class="nav-group"><input type="checkbox" class="sidebar-control nav-group-control" id="'+id+'" checked aria-label="Show '+label+' navigation"><label class="nav-group-label" for="'+id+'">'+label+'</label><nav class="nav" aria-label="'+label+'">'+links+'</nav></section>':"";
+  }).join("");
+  return '<div class="sidebar-scroll"><nav class="nav dashboard-nav" aria-label="Dashboard">'+navLink("/office","Dashboard",active,"dashboard")+'</nav>'+menu+'</div><div class="sidebar-account"><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",active,"account",roleLabel(p))+navLink("/logout","Sign out",active,"logout")+'</nav></div>';
+}
 const table=(records,columns,empty)=>records.length?
   '<div class="table-wrap"><table><thead><tr>'+columns.map(([label])=>'<th scope="col">'+label+'</th>').join("")+
   '</tr></thead><tbody>'+records.map(r=>'<tr>'+columns.map(([,key,render])=>'<td>'+(render?render(r):escape(r[key]))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':
@@ -121,16 +227,16 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=billingPage?"Manage billing details within your authorised financial scope.":path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
-  const links=navLink("/office","Dashboard",path)+(legal?navLink("/office/clients","Clients",(path===OWNER_CLIENT_DETAIL||path===OWNER_CLIENT_NEW)?"/office/clients":path)+navLink("/office/matters","Cases & matters",(path===OWNER_MATTER_DETAIL||path===OWNER_MATTER_NEW)?"/office/matters":path)+navLink("/office/hearings","Hearings",hearingPage?"/office/hearings":path):"")+(p.role==="owner"?navLink("/office/staff","Staff",staffPage?"/office/staff":path):"");
-  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><div class="brand">Chambers <span>of</span> AK<small>Practice management</small></div><div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Workspace">'+links+(canPerformBillingAction(p,"profile.read")?navLink(BILLING_BASE,"Billing",billingPage?BILLING_BASE:path):"")+pending("Expenses")+(legal?pending("Documents"):"")+pending("Calendar")+'</nav></div><div><div class="nav-label">Account</div><nav class="nav" aria-label="Account">'+navLink("/office/account","My account",path)+'<a href="/logout">Sign out</a></nav></div><div class="side-note">Private staging · Synthetic data only</div></aside><div class="workspace"><header class="topbar"><span>Office workspace</span><div><span class="environment">Private staging</span><span>'+roleLabel(p)+'</span><a href="/logout">Sign out</a></div></header><main id="main" class="main"><div class="intro"><div><div class="eyebrow">Chambers of AK / Office</div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace · P03D staff management</footer></main></div></div></body></html>';
-  // Hash only the fixed stylesheet. Only authorised client and matter forms may submit same-origin requests; no scripts or external assets.
-  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(css)));
+  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar"><input type="checkbox" id="mobile-menu-open" class="sidebar-control" aria-label="Navigation menu" aria-controls="office-navigation" autocomplete="off"><div class="sidebar-header"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar">'+icon("menu")+'</label><label class="mobile-menu-toggle" for="mobile-menu-open" title="Open navigation">'+icon("hamburger")+'</label></div><label class="mobile-backdrop" for="mobile-menu-open" aria-hidden="true"></label><div id="office-navigation" class="sidebar-content"><div class="mobile-drawer-head"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="mobile-drawer-close" for="mobile-menu-open" title="Close navigation">'+icon("close")+'</label></div>'+navigation(p,path)+'</div></aside><div class="workspace"><header class="topbar"><span>Office / '+escape(title)+'</span><span class="environment">Private staging · Synthetic data only</span></header><main id="main" class="main"><div class="intro"><div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div><script>'+sidebarPreference+'</script></body></html>';
+  // Hash the fixed stylesheet and the exact local preference script. No external or dynamic scripts, inline handlers, or external assets.
+  const hash=async value=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)))));
+  const [styleHash,scriptHash]=await Promise.all([hash(css),hash(sidebarPreference)]);
   const h=new Headers(headers);
   h.set("Content-Type","text/html; charset=utf-8");
   h.set("Cache-Control","no-store");
   // Native same-origin POSTs require a non-null Origin in browsers. Do not
   // send referrers to other origins; keep no-referrer for read-only pages.
   if(view?.postForms)h.set("Referrer-Policy","same-origin");
-  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((billingPage&&view?.postForms||ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||staffPage&&p.role==="owner"&&view?.postForms||hearingPage&&legal&&view?.postForms||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
+  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+styleHash+"'; script-src 'sha256-"+scriptHash+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((billingPage&&view?.postForms||ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||staffPage&&p.role==="owner"&&view?.postForms||hearingPage&&legal&&view?.postForms||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
   return new Response(body,{status:view?.status??200,headers:h});
 }

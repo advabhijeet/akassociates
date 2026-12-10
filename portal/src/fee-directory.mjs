@@ -56,7 +56,7 @@ async function list(db,url,owner){
   const total=await count(db,"SELECT COUNT(*) n"+core+where,args),{page,max}=pages(total,requested);
   const records=await rows(db,"SELECT "+baseFields+core+where+" ORDER BY c.client_code,a.id LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]);
   const filters=["all","active","ended"].map(s=>link(href(FEE_BASE,{...(client!==null?{client}:{}),status:s}),s==="all"?"All":s==="active"?"Recorded active":"Ended")).join(" · ");
-  return response(panel("Fee arrangements",'<p>'+filters+'</p><p class="module-note">'+total+' records · '+(owner?"To create an arrangement, open a registered client billing profile.":"Read-only current financial terms.")+'</p>'+table(["Client code","Billing name","Matter code","Recorded status","Effective start"],records.map(r=>[link(feeDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.effective_start_on)]))+pager(page,max,n=>href(FEE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
+  return response(panel("Fee arrangements",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'fee arrangement':'fee arrangements')+' · '+(owner?"To create an arrangement, open a registered client billing profile.":"Read-only current financial terms.")+'</p>'+table(["Client code","Billing name","Matter code","Recorded status","Effective start"],records.map(r=>[link(feeDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.effective_start_on)]))+pager(page,max,n=>href(FEE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
 }
 async function detail(db,url,raw,owner){
   if(!allowed(url,owner?["id","version","page"]:["id"]))return invalid();
@@ -71,7 +71,8 @@ async function detail(db,url,raw,owner){
   const ch=await children(db,version);
   let html=panel(version===r.version_id?"Current recorded terms":"Historical recorded terms",termsView(v,ch,owner)),forms=false;
   if(owner){
-    if(version===r.version_id&&r.status==="active"){
+    if(selected!==null)html+=panel("Read-only version snapshot",link(feeDetailHref(id),"Return to current fee arrangement"));
+    if(selected===null&&version===r.version_id&&r.status==="active"){
       const eligible=r.client_status==="active"&&r.live_profile&&(r.matter_id===null||r.linked===1&&r.matter_status==="active");
       if(eligible)html+=panel("Revise terms",link(href(FEE_EDIT,{id}),"Open revision form"));
       else html+=panel("Revision unavailable","<p>Restore eligible client, billing profile and matter association before revising.</p>");
@@ -82,7 +83,7 @@ async function detail(db,url,raw,owner){
     }
     const total=await count(db,"SELECT COUNT(*) n FROM fee_arrangement_versions WHERE arrangement_id=?",[id]),{page,max}=pages(total,requested);
     const history=await rows(db,"SELECT v.audit_id,v.audit_action,v.status,v.reason,a.created_at,u.display_name AS actor FROM fee_arrangement_versions v JOIN audit_events a ON a.id=v.audit_id JOIN users u ON u.id=a.actor_id WHERE v.arrangement_id=? ORDER BY a.created_at DESC,v.audit_id DESC LIMIT ? OFFSET ?",[id,LIMIT,(page-1)*LIMIT]);
-    html+=panel("Fee arrangement history",table(["Version","Recorded (IST)","Action","Reason","Actor (current name)"],history.map(x=>[link(href(FEE_DETAIL,{id,version:x.audit_id}),x.audit_id===r.version_id?"Current":"Previous"),esc(formatAuditIST(x.created_at)),esc(x.audit_action),esc(x.reason),esc(x.actor??"Staff account")]))+pager(page,max,n=>href(FEE_DETAIL,{id,...(selected!==null?{version:selected}:{}),page:String(n)})));
+    html+=panel("Fee arrangement history",table(["Version","Recorded (IST)","Action","Reason","Actor (current name)"],history.map(x=>[link(x.audit_id===r.version_id?feeDetailHref(id):href(FEE_DETAIL,{id,version:x.audit_id}),x.audit_id===r.version_id?"Current":"Previous"),esc(formatAuditIST(x.created_at)),esc(x.audit_action),esc(x.reason),esc(x.actor??"Staff account")]))+pager(page,max,n=>href(FEE_DETAIL,{id,...(selected!==null?{version:selected}:{}),page:String(n)})));
   }
   return response(html,forms);
 }

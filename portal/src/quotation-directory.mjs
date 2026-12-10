@@ -60,7 +60,7 @@ async function list(db,url){
   const total=await count(db,"SELECT COUNT(*) n"+core+where,args),{page,max}=pages(total,requested);
   const records=await rows(db,"SELECT "+fields+core+where+" ORDER BY c.client_code,q.id LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]);
   const filters=["all","draft","approved","withdrawn"].map(s=>link(href(QUOTE_BASE,{...(client!==null?{client}:{}),status:s}),s[0].toUpperCase()+s.slice(1))).join(" · ");
-  return response(panel("Quotations",'<p>'+filters+'</p><p class="module-note">'+total+' records · Open a registered client billing profile to prepare a quotation.</p>'+table(["Client code","Billing name","Matter code","Latest status","Retained approval","Quotation date"],records.map(r=>[link(quotationDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.approved_version_id?"Yes":"No"),esc(r.proposed_on)]))+pager(page,max,n=>href(QUOTE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
+  return response(panel("Quotations",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'quotation':'quotations')+' · Open a registered client billing profile to prepare a quotation.</p>'+table(["Client code","Billing name","Matter code","Latest status","Retained approval","Quotation date"],records.map(r=>[link(quotationDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.approved_version_id?"Yes":"No"),esc(r.proposed_on)]))+pager(page,max,n=>href(QUOTE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
 }
 async function formFields(raw,action,id,revision="",profile="",matter=""){
   const token=await quotationToken(raw,action,id,revision,profile,matter);
@@ -80,8 +80,8 @@ async function detail(db,url,raw,owner){
   const version=selected??r.version_id,v=version===r.version_id?r:await snapshot(db,r,version,owner);if(!v)return missing();
   const historical=version!==r.version_id;
   let html=panel(historical?"Historical quotation":r.status==="draft"?"Current draft":r.status==="approved"?"Current approved quotation":"Withdrawn quotation",termsView(v,await children(db,version),owner)),forms=false;
-  if(historical)html+=panel("Return to current quotation",link(quotationDetailHref(id),"Current version"));
-  if(!historical&&r.status==="draft"&&r.approved_version_id){
+  if(selected!==null)html+=panel("Read-only version snapshot",link(quotationDetailHref(id),"Return to current quotation"));
+  if(selected===null&&r.status==="draft"&&r.approved_version_id){
     const approved=await snapshot(db,r,r.approved_version_id,owner);
     if(!approved||approved.status!=="approved")throw Error("Approved proposal unavailable");
     html+=panel("Retained approved quotation",'<p class="module-note">The previous approval remains recorded until replacement approval or withdrawal. Validity still applies.</p>'+termsView(approved,await children(db,r.approved_version_id),owner));
@@ -103,7 +103,7 @@ async function detail(db,url,raw,owner){
   if(owner){
     const total=await count(db,"SELECT COUNT(*) n FROM fee_quotation_versions WHERE quotation_id=?",[id]),{page,max}=pages(total,requested);
     const history=await rows(db,"SELECT v.audit_id,v.audit_action,v.status,v.reason,a.created_at,u.display_name AS actor FROM fee_quotation_versions v JOIN audit_events a ON a.id=v.audit_id JOIN users u ON u.id=a.actor_id WHERE v.quotation_id=? ORDER BY a.created_at DESC,v.audit_id DESC LIMIT ? OFFSET ?",[id,LIMIT,(page-1)*LIMIT]);
-    html+=panel("Quotation history",table(["Version","Recorded (IST)","Action","Reason","Actor (current name)"],history.map(x=>[link(href(QUOTE_DETAIL,{id,version:x.audit_id}),x.audit_id===r.version_id?"Current":x.audit_id===r.approved_version_id?"Retained approval":"Previous"),esc(formatAuditIST(x.created_at)),esc(x.audit_action),esc(x.reason),esc(x.actor??"Staff account")]))+pager(page,max,n=>href(QUOTE_DETAIL,{id,...(selected!==null?{version:selected}:{}),page:String(n)})));
+    html+=panel("Quotation history",table(["Version","Recorded (IST)","Action","Reason","Actor (current name)"],history.map(x=>[link(x.audit_id===r.version_id?quotationDetailHref(id):href(QUOTE_DETAIL,{id,version:x.audit_id}),x.audit_id===r.version_id?"Current":x.audit_id===r.approved_version_id?"Retained approval":"Previous"),esc(formatAuditIST(x.created_at)),esc(x.audit_action),esc(x.reason),esc(x.actor??"Staff account")]))+pager(page,max,n=>href(QUOTE_DETAIL,{id,...(selected!==null?{version:selected}:{}),page:String(n)})));
   }
   return response(html,forms);
 }
