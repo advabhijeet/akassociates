@@ -1,3 +1,4 @@
+import {clientTypeLabels as types,statusPill} from "./office-ui.mjs";
 import {formatAuditIST} from "./display-time.mjs";
 // P03B owner directory and management forms. The auth handler verifies both staff
 // identities before invoking this module; role is checked again here.
@@ -20,7 +21,6 @@ function listHref(q,status,page){
 }
 export function detailHref(id){return DETAIL+"?"+new URLSearchParams({id:String(id)}).toString();}
 const statusLabel=s=>s==="active"?"Active":"Archived";
-const types={individual:"Individual",company:"Company",partnership:"Partnership",institution:"Institution",other:"Other"};
 const hidden=(name,value)=>'<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
 const typeSelect=type=>'<select name="client_type" required>'+Object.entries(types).map(([value,label])=>'<option value="'+value+'"'+(value===type?' selected':'')+'>'+label+'</option>').join("")+'</select>';
 async function clientForm(raw,action,record=null){
@@ -45,7 +45,7 @@ export async function ownerClientView(db,p,url,raw,privateQuery=null){
     const edit=r.status==="active"?'<section class="panel"><h2>Edit client</h2>'+await clientForm(raw,"edit",r)+'</section>':"";
     const action=r.status==="active"?"archive":"restore";
     const manage='<section class="panel"><h2>'+ (action==="archive"?"Archive client":"Restore client")+'</h2><p class="module-note">'+(action==="archive"?"Archiving preserves the record and its history. Active matters or active client memberships prevent archival.":"Restore this record to the active client directory.")+'</p>'+await clientForm(raw,action,r)+'</section>';
-    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Client details</h2><a href="'+BASE+'">All clients</a></div><dl class="detail"><dt>Client code</dt><dd>'+escape(r.client_code)+'</dd><dt>Client name</dt><dd>'+escape(r.display_name)+'</dd><dt>Type</dt><dd>'+escape(types[r.client_type])+'</dd><dt>Status</dt><dd>'+escape(statusLabel(r.status))+'</dd><dt>Created (IST)</dt><dd>'+escape(formatAuditIST(r.created_at))+'</dd></dl><p class="module-note">A client record does not create a login account. Client codes are permanent.</p></section>'+edit+manage};
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Client details</h2><a href="'+BASE+'">All clients</a></div><dl class="detail"><dt>Client code</dt><dd>'+escape(r.client_code)+'</dd><dt>Client name</dt><dd>'+escape(r.display_name)+'</dd><dt>Type</dt><dd>'+escape(types[r.client_type])+'</dd><dt>Status</dt><dd>'+statusPill(statusLabel(r.status))+'</dd><dt>Created (IST)</dt><dd>'+escape(formatAuditIST(r.created_at))+'</dd></dl><p class="module-note">A client record does not create a login account. Client codes are permanent.</p></section>'+edit+manage};
   }
   if(url.pathname!==BASE||!allowedParams(url,["status","page"]))return invalid();
   const query=privateQuery?searchParams(privateQuery,["active","archived","all"]):{q:"",status:url.searchParams.get("status")??"active",page:url.searchParams.get("page")??"1"};
@@ -66,7 +66,7 @@ export async function ownerClientView(db,p,url,raw,privateQuery=null){
   const records=result.results;
   const select=["active","archived","all"].map(s=>'<option value="'+s+'"'+(s===status?' selected':'')+'>'+ (s==="all"?"All statuses":statusLabel(s))+'</option>').join("");
   const filter='<form class="client-filter" action="'+BASE+'/search" method="post"><label>Search name or code<input type="search" name="q" maxlength="100" value="'+escape(q)+'"></label><label>Status<select name="status">'+select+'</select></label><button type="submit">Search</button><a href="'+BASE+'">Clear</a></form>';
-  const table=records.length?'<div class="table-wrap"><table><thead><tr><th scope="col">Client code</th><th scope="col">Client name</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead><tbody>'+records.map(r=>'<tr><td><a href="'+escape(detailHref(r.id))+'">'+escape(r.client_code)+'</a></td><td>'+escape(r.display_name)+'</td><td>'+escape(types[r.client_type])+'</td><td>'+escape(statusLabel(r.status))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">No clients match these filters.</p>';
+  const table=records.length?'<div class="table-wrap"><table><thead><tr><th scope="col">Client code</th><th scope="col">Client name</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead><tbody>'+records.map(r=>'<tr><td><a href="'+escape(detailHref(r.id))+'">'+escape(r.client_code)+'</a></td><td>'+escape(r.display_name)+'</td><td>'+escape(types[r.client_type])+'</td><td>'+statusPill(statusLabel(r.status))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">No clients match these filters.</p>';
   const previous=page>1?'<a rel="prev" href="'+escape(listHref(q,status,page-1))+'">Previous</a>':'';
   const next=page<pages?'<a rel="next" href="'+escape(listHref(q,status,page+1))+'">Next</a>':'';
   return {status:200,postForms:true,html:'<section class="panel" aria-label="Client records"><div class="panel-head"><span class="muted">'+total+' '+(total===1?'client':'clients')+'</span><a class="primary-action" href="'+NEW+'">Register client</a></div>'+filter+table+(privateQuery?searchNav(BASE+'/search',q,status,page,pages,records.length,'Client directory pages'):'<nav class="client-pagination" aria-label="Client directory pages">'+previous+'<span>Page '+page+' of '+pages+' · '+records.length+' shown</span>'+next+'</nav>')+'<p class="module-note">Owner view · synthetic data only</p></section>'};
