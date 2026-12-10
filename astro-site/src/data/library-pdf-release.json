@@ -15,6 +15,21 @@
       "rightsEvidenceUrl": "https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html",
       "rightsScope": "Section 52(1)(q)(i): unchanged two-page historical Gazette notification only; Government attribution retained; no claim of certified copy, current consolidation, or Ministry-wide permission.",
       "originalFilename": "mediation-act-commencement-so-4384-e-2023.pdf"
+    },
+    {
+      "instrumentId": "lib-000012",
+      "version": 1,
+      "sourceId": "commencement-gazette",
+      "sha256": "17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260",
+      "byteLength": 401709,
+      "pageCount": 2,
+      "acquiredOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "hostingApprovedOn": "2026-12-10",
+      "rightsBasis": "gazette-non-act",
+      "rightsEvidenceUrl": "https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html",
+      "rightsScope": "Section 52(1)(q)(i): exact owner-supplied two-page historical commencement notification; Government attribution retained; direct eGazette TLS retrieval failed, signature cryptographically valid but issuing certificate trust unverified; no claim of official byte match, certified copy, current consolidation or blanket source permission.",
+      "originalFilename": "msmed-amendment-act-2026-commencement-so-5575-e.pdf"
     }
   ]
 }
