@@ -1811,3 +1811,63 @@ test("UI-02B.2A client Matters tab scopes lifecycle filters and pages to the sel
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
+
+test("UI-02B.2B owner matter detail tabs isolate forms, histories and legacy pagination",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const path="/office/matters/detail?id=m1";
+    const get=async(suffix,forms=false)=>{const r=await f.req(path+suffix,opts);assert.equal(r.status,200);assert.match(r.headers.get("content-security-policy"),forms?/form-action 'self'/:/form-action 'none'/);return r.text();};
+    const overview=await get("");assert.match(overview,/<h1>Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;<\/h1>/);assert.match(overview,/Assigned hearing/);assert.match(overview,/aria-current="page">Overview/);assert.doesNotMatch(overview,/<form |PRIVATE INTERNAL NOTE|OTHER PRIVATE NOTE|Unassigned hearing/);
+    const clients=await get("&tab=clients",true);assert.match(clients,/aria-current="page">Clients/);assert.match(clients,/action="\/office\/matters\/add-clients"/);assert.doesNotMatch(clients,/action="\/office\/matters\/(edit|close|assign|revoke)"/);
+    const legacy=await get("&client_page=1",true);assert.match(legacy,/aria-current="page">Clients/);
+    const hearings=await get("&tab=hearings");assert.match(hearings,/Assigned hearing/);assert.match(hearings,/View hearing schedule and history/);assert.doesNotMatch(hearings,/<form |PRIVATE INTERNAL NOTE|Unassigned hearing/);
+    const assignments=await get("&tab=assignments",true);assert.match(assignments,/Assigned staff/);assert.match(assignments,/action="\/office\/matters\/revoke"/);assert.doesNotMatch(assignments,/Assignment history|Associate case edit history|action="\/office\/matters\/close"/);
+    const history=await get("&tab=history");assert.match(history,/Assignment history/);assert.match(history,/Associate case edit history/);assert.doesNotMatch(history,/<form |name="csrf"/);
+    const manage=await get("&tab=manage",true);matterFields(manage,"edit");matterFields(manage,"close");assert.doesNotMatch(manage,/action="\/office\/matters\/(add-clients|assign|revoke)"/);
+    for(const q of ["&tab=unknown","&tab=","&tab=history&tab=manage","&tab=overview&client_page=1","&tab=history&assigned_page=1","&tab=clients&client_page=0","&tab=clients&client_page=1&client_page=2","&tab=manage&extra=x"])assert.equal((await f.req(path+q,opts)).status,400,q);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
+
+test("UI-02B.2B associate detail tabs preserve scope, hide owner sections and close delegated forms",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const path="/office/matters/detail?id=m1";
+    for(const tab of ["overview","clients","hearings","manage"]){
+      const r=await f.req(path+"&tab="+tab,opts);assert.equal(r.status,200);
+      const html=await r.text();assert.match(html,new RegExp('aria-current="page">'+tab[0].toUpperCase()+tab.slice(1)));
+      assert.doesNotMatch(html,/tab=assignments|tab=history|PRIVATE INTERNAL NOTE|OTHER PRIVATE NOTE|Unassigned hearing|Other client|\/office\/clients\/detail/);
+      assert.match(r.headers.get("content-security-policy"),tab==="manage"?/form-action 'self'/:/form-action 'none'/);
+      if(tab==="manage")matterFields(html,"associate-edit");else assert.doesNotMatch(html,/<form /);
+      assert.equal((await f.req("/office/matters/detail?id=m2&tab="+tab,opts)).status,404);
+    }
+    for(const q of ["&tab=assignments","&tab=history","&history_page=1","&tab=manage&client_page=1"])assert.equal((await f.req(path+q,opts)).status,400);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
+    const closed=await f.req(path+"&tab=manage",opts);assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'none'/);assert.doesNotMatch(await closed.text(),/<form /);
+    f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
+    for(const tab of ["overview","clients","hearings","manage"])assert.equal((await f.req(path+"&tab="+tab,opts)).status,404);
+  }finally{f.sql.close();}
+});
+
+test("UI-02B.2B client overview counts only associated matters and eligible scheduled hearings",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    f.sql.exec("INSERT INTO matters(id,matter_code,title,status) VALUES('m3','MAT-3','Closed related','closed'),('m4','MAT-4','Archived related','archived'); INSERT INTO matter_clients VALUES('m3','c1'),('m4','c1')");
+    const insert=f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,purpose,internal_notes,status) VALUES(?,?,?,?,?,?)");
+    insert.run("old","m1","2000-01-01","Overdue excluded","PRIVATE OLD","scheduled");
+    insert.run("completed","m1","2099-01-01","Completed excluded","PRIVATE COMPLETED","completed");
+    insert.run("closed","m3","2099-01-01","Closed excluded","PRIVATE CLOSED","scheduled");
+    insert.run("archived","m4","2099-01-01","Archived excluded","PRIVATE ARCHIVED","scheduled");
+    insert.run("future","m1","2099-01-02","Future & scoped","PRIVATE FUTURE","scheduled");
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const r=await f.req("/office/clients/detail?id=c1",opts);assert.equal(r.status,200);assert.match(r.headers.get("content-security-policy"),/form-action 'none'/);
+    const html=await r.text();
+    for(const [label,n] of [["Total matters",3],["Active matters",1],["Closed matters",1],["Archived matters",1],["Upcoming hearings",2]])assert.ok(html.includes(label+'</span><strong class="summary-value">'+n+'</strong>'),label);
+    assert.match(html,/Assigned hearing/);assert.match(html,/Future &amp; scoped/);assert.match(html,/matter_status=active/);
+    assert.doesNotMatch(html,/Unassigned hearing|Unassigned private matter|Overdue excluded|Completed excluded|Closed excluded|Archived excluded|PRIVATE INTERNAL NOTE|PRIVATE FUTURE|name="csrf"/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
