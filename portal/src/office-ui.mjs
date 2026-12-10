@@ -104,7 +104,7 @@ export const officeComponentCSS=`
   .main .directory-toolbar{grid-template-columns:minmax(0,1fr) auto auto;align-items:end}
   .main .directory-toolbar .directory-search{grid-column:1/-1}
 }
-@media(max-width:600px){
+@media(max-width:850px){
   .main .directory-desktop{display:none}
   .main .directory-mobile{display:grid;gap:10px}
   .main .directory-toolbar{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
