@@ -26,5 +26,5 @@ export const clientDirectoryFilter=directoryFilter;
 
 export function clientDetailTabs(id,tab){
   const overview=clientDetailHref(id);
-  return '<nav class="record-tabs" aria-label="Client detail sections">'+[["overview","Overview"],["matters","Matters"],["manage","Manage"]].map(([key,label])=>'<a href="'+esc(overview+(key==="overview"?"":"&tab="+key))+'"'+(tab===key?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav>';
+  return '<nav class="record-tabs" aria-label="Client detail sections">'+[["overview","Overview"],["matters","Matters"],["manage","Manage"]].map(([key,label])=>'<a href="'+esc(overview+(key==="overview"?"":"&tab="+key))+'"'+(tab===key?' aria-current="page"':'')+'>'+label+'</a>').join("")+'<a href="/office/billing/profiles/detail?'+esc(new URLSearchParams({id:String(id)}).toString())+'">Billing profile</a></nav>';
 }
