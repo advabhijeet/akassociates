@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: a56fc1d07beca63cfaa199b34a68f78a2f6f2c32
+          ref: 8feb3097d3d2945ecd9d8284e78eceac9ffeebad
           path: candidate
           fetch-depth: 0
           persist-credentials: false
@@ -94,6 +94,29 @@ jobs:
                 await page.locator('#directory').scrollIntoViewIfNeeded();
                 await page.screenshot({path:'../../evidence/'+name+'-directory-'+width+'.png'});
                 if(name==='after'){
+                  const tabs=page.locator('[data-library-category]');
+                  assert.equal(await tabs.count(),7);
+                  assert.equal(await page.locator('[data-library-category="all"]').getAttribute('aria-current'),'true');
+                  const nav=page.locator('.library-category-tabs');
+                  assert.ok(await nav.evaluate(n=>getComputedStyle(n).display==='flex'&&getComputedStyle(n).flexWrap==='nowrap'));
+                  assert.equal(await page.locator('.library-record-grid').first().evaluate(n=>getComputedStyle(n).display),'block');
+                  await page.locator('[data-library-category="rules"]').click();
+                  assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 2 of 3/);
+                  assert.equal(await page.locator('[data-library-group]:visible').count(),1);
+                  assert.equal(await page.locator('[data-library-category="rules"]').getAttribute('aria-current'),'true');
+                  await page.locator('#library-query').fill('SO 4384 E');
+                  assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 0 of 3/);
+                  assert.ok(await page.locator('[data-library-no-results]').isVisible());
+                  await page.locator('[data-library-category="notifications"]').click();
+                  assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 1 of 3/);
+                  assert.equal(await page.locator('[data-library-results] [data-library-record="lib-000008"]').count(),1);
+                  await page.getByRole('button',{name:'Clear search and filters'}).click();
+                  assert.equal(await page.locator('[data-library-category="all"]').getAttribute('aria-current'),'true');
+                  await page.locator('[data-library-category="legislation"]').click();
+                  assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 0 of 3/);
+                  assert.ok(await page.locator('#category-legislation .library-empty').isVisible());
+                  await page.locator('[data-library-category="all"]').click();
+                  assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 3 of 3/);
                   const disclosures=page.locator('.library-record-details');
                   assert.equal(await disclosures.count(),3);assert.equal(await page.locator('.library-record-details[open]').count(),0);
                   const record=page.locator('[data-library-record="lib-000008"]');const summary=record.locator('summary');
