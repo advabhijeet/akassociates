@@ -60,4 +60,59 @@ export const officeComponentCSS=`
   .main .client-filter input,.main .client-filter select,.main .client-filter button,.main .client-edit input:not([type=hidden]),.main .client-edit select,.main .primary-action,.main .danger-action{min-height:44px}
 }
 @media print{.main .status-pill{background:transparent!important;color:inherit!important;border-color:#999!important}}
+/* UI-02B.1 responsive records. Alternate views are hidden from layout and
+   accessibility tree with display:none. Print retains the desktop table. */
+.main .directory-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,auto) auto auto;align-items:end;gap:10px;margin:0 0 18px}
+.main .directory-toolbar .directory-search{min-width:0}
+.main .directory-toolbar input{width:100%}
+.main .directory-filter{min-width:0;align-self:end}
+.main .directory-filter summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:8px 10px;border:1px solid var(--ui-control-line);border-radius:var(--ui-control-radius);background:white;color:var(--ink);font-size:13px;cursor:pointer;list-style:none}
+.main .directory-filter summary::-webkit-details-marker{display:none}
+.main .directory-filter summary::after{content:"⌄";font-size:16px;line-height:1}
+.main .directory-filter[open] summary::after{content:"⌃"}
+.main .directory-filter label{margin-top:8px}
+.main .directory-filter select{width:100%}
+.main .directory-clear{min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:6px 5px;color:var(--ui-link)}
+.main .directory-desktop{border:1px solid var(--line);border-radius:var(--ui-radius)}
+.main .directory-table th{background:var(--ui-surface-muted);padding:11px 14px}
+.main .directory-table td{padding:14px;vertical-align:middle;overflow-wrap:normal}
+.main .directory-table th:first-child,.main .directory-table td:first-child{width:62%}
+.main .directory-table tbody tr:hover{background:#faf9f6}
+.main .record-identity{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.main .record-name{font-weight:600;font-size:15px;line-height:1.4;color:var(--ink);text-underline-offset:3px}
+.main .record-code{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.main .directory-mobile{display:none;padding:0;margin:0;list-style:none}
+.main .record-card{min-width:0;border:1px solid var(--line);border-radius:var(--ui-radius);background:white;padding:14px}
+.main .record-card-head{display:flex;align-items:center;gap:10px;min-width:0}
+.main .record-card-head .record-identity{flex:1}
+.main .record-card-head a.record-name{display:flex;align-items:center;min-height:44px;text-decoration:underline}
+.main .record-avatar{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:8px;background:#f3eee3;color:#72572a;font-size:16px;font-weight:600}
+.main .record-chevron{font-size:21px;color:var(--muted)}
+.main .record-card-meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin:12px 0 0;padding:10px 0 0}
+.main .record-card-meta div,.main .record-facts div{min-width:0}
+.main .record-card-meta dt,.main .record-facts dt{font-size:12px;color:var(--muted)}
+.main .record-card-meta dd,.main .record-facts dd{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}
+.main .record-summary{padding-bottom:0}
+.main .record-summary-head{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.main .record-summary-head h2{overflow-wrap:anywhere}
+.main .record-summary-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--ui-link)}
+.main .record-tabs{display:flex;gap:16px;overflow-x:auto;margin-top:14px}
+.main .record-tabs a{display:flex;align-items:center;min-height:44px;padding:8px 4px;border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none;font-size:14px}
+.main .record-tabs a[aria-current=page]{color:var(--ui-link);font-weight:600;border-bottom-color:#a58b58}
+.main .record-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 0}
+@media(max-width:850px){
+  .main .directory-toolbar{grid-template-columns:minmax(0,1fr) auto auto;align-items:end}
+  .main .directory-toolbar .directory-search{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .main .directory-desktop{display:none}
+  .main .directory-mobile{display:grid;gap:10px}
+  .main .directory-toolbar{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+  .main .directory-filter summary,.main .directory-clear{min-height:44px}
+  .main .directory-filter summary{overflow-wrap:anywhere}
+  .main .record-facts{grid-template-columns:1fr}
+  .main .record-summary-head{flex-wrap:wrap}
+}
+@media print{.main .directory-desktop{display:block}.main .directory-mobile,.main .directory-toolbar,.main .record-tabs{display:none}}
+
 `;
