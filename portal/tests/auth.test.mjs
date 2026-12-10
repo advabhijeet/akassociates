@@ -1788,3 +1788,21 @@ test("UI-01 mobile drawer resets, isolates background and restores keyboard focu
   media.matches=true;media.listeners.change();closed();open();win.listeners.pageshow();closed();
   assert.equal(storage.size,0);
 });
+
+test("UI-02B.2A client Matters tab scopes lifecycle filters and pages to the selected client",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const insert=f.sql.prepare("INSERT INTO matters(id,matter_code,title,status) VALUES(?,?,?,?)");
+    const link=f.sql.prepare("INSERT INTO matter_clients(matter_id,client_id) VALUES(?,?)");
+    for(let i=0;i<26;i++){insert.run("related-"+i,"REL-"+i,"Related "+String(i).padStart(2,"0"),i===25?"archived":"closed");link.run("related-"+i,"c1");}
+    const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const path="/office/clients/detail?id=c1&tab=matters";
+    const r=await f.req(path,opts);assert.equal(r.status,200);assert.match(r.headers.get("content-security-policy"),/form-action 'none'/);
+    const body=await r.text();assert.match(body,/27 matters/);assert.match(body,/MAT-1/);assert.match(body,/Page 1 of 2/);assert.match(body,/aria-current="page">Matters/);
+    assert.doesNotMatch(body,/MAT-2|Unassigned private matter|PRIVATE INTERNAL NOTE|name="csrf"/);
+    const next=await (await f.req(path+"&matter_page=2",opts)).text();assert.match(next,/Page 2 of 2/);assert.match(next,/REL-25/);
+    const active=await (await f.req(path+"&matter_status=active",opts)).text();assert.match(active,/1 matter/);assert.match(active,/MAT-1/);assert.doesNotMatch(active,/REL-\d|MAT-2/);
+    const archive=await (await f.req(path+"&matter_status=archived",opts)).text();assert.match(archive,/REL-25/);assert.doesNotMatch(archive,/MAT-1|MAT-2/);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});
