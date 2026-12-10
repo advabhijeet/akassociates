@@ -1,3 +1,4 @@
+import {clientTypeLabel,statusPill} from "./office-ui.mjs";
 import {formatAuditIST} from "./display-time.mjs";
 // Owner matter management and independently scoped read-only associate details.
 import {associateMatterToken,ASSOCIATE_FIELDS} from "./associate-matter-mutations.mjs";
@@ -134,7 +135,7 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
     const {page,pages,offset}=pagination(total,requested);
     const clients=await rows(db,"SELECT c.id,c.client_code,c.display_name,c.client_type,c.status"+base+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[id,LIMIT,offset]);
     const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:key==="created_at"?formatAuditIST(m[key]):m[key])+'</dd>').join("");
-    const linked=clients.length?table(["Client code","Client name","Type","Status"],clients.map(c=>['<a href="'+escape(href("/office/clients/detail",{id:c.id}))+'">'+escape(c.client_code)+'</a>',escape(c.display_name),escape(c.client_type),escape(statuses[c.status])])):'<p class="empty">No linked clients recorded.</p>';
+    const linked=clients.length?table(["Client code","Client name","Type","Status"],clients.map(c=>['<a href="'+escape(href("/office/clients/detail",{id:c.id}))+'">'+escape(c.client_code)+'</a>',escape(c.display_name),escape(clientTypeLabel(c.client_type)),statusPill(statuses[c.status])])):'<p class="empty">No linked clients recorded.</p>';
     const editable=m.status==="active";
     const edit=editable?'<section class="panel"><h2>Edit matter</h2><p class="module-note">Editing preserves the matter code and existing client associations.</p>'+await matterForm(raw,"edit",m)+'</section>':"";
     return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">All matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Case and CNR values are recorded metadata, not court-verified.</p></section><section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+countLabel(total,"client","clients")+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,m.id,m.status)+edit+await addClientsForm(db,raw,m,total)+await ownerAssignmentSection(db,p,raw,m,url,assignmentPages)+await delegatedEditHistory(db,id,url,editPage)+await lifecycleForms(raw,m)};
@@ -154,7 +155,7 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
   const records=await rows(db,"SELECT m.id,m.matter_code,m.title,m.case_number,m.forum,m.stage,m.status,(SELECT COUNT(*) FROM matter_clients mc WHERE mc.matter_id=m.id) AS client_count FROM matters m"+where+" ORDER BY m.title COLLATE NOCASE,m.id LIMIT ? OFFSET ?",[...args,LIMIT,offset]);
   const select=Object.entries(statuses).map(([value,label])=>'<option value="'+value+'"'+(value===status?' selected':'')+'>'+label+'</option>').join("");
   const filter='<form class="client-filter" action="'+BASE+'/search" method="post"><label>Search title, code, case, CNR or forum<input type="search" name="q" maxlength="100" value="'+escape(q)+'"></label><label>Status<select name="status">'+select+'</select></label><button type="submit">Filter</button><a href="'+BASE+'">Clear</a></form>';
-  const listing=records.length?table(["Matter code","Title","Case number","Forum","Stage","Status","Clients"],records.map(m=>['<a href="'+escape(matterDetailHref(m.id))+'">'+escape(m.matter_code)+'</a>',escape(m.title),escape(m.case_number),escape(m.forum),escape(m.stage),escape(statuses[m.status]),escape(m.client_count)])):'<p class="empty">No matters match this search and status.</p>';
+  const listing=records.length?table(["Matter code","Title","Case number","Forum","Stage","Status","Clients"],records.map(m=>['<a href="'+escape(matterDetailHref(m.id))+'">'+escape(m.matter_code)+'</a>',escape(m.title),escape(m.case_number),escape(m.forum),escape(m.stage),statusPill(statuses[m.status]),escape(m.client_count)])):'<p class="empty">No matters match this search and status.</p>';
   return {status:200,filterForm:true,postForms:true,html:'<section class="panel" aria-label="Matter records"><div class="panel-head"><span class="muted">'+countLabel(total,"matter","matters")+'</span><a class="primary-action" href="'+NEW+'">Register matter</a></div>'+filter+listing+(privateQuery?searchNav(BASE+"/search",q,status,page,pages,records.length,"Matter directory pages"):nav(page,pages,records.length,n=>listHref(status,n),"Matter directory pages"))+'<p class="module-note">Owner view · synthetic data only. Search terms are submitted in the request body.</p></section>'};
 }
 
@@ -175,7 +176,7 @@ export async function associateMatterView(db,p,url,raw){
   // Recheck effective scope before returning separately loaded records.
   if(!await stmt(db,"SELECT 1 AS ok FROM matters m WHERE "+scope,args).first())return missing();
   const details=metadata.map(([label,key])=>'<dt>'+label+'</dt><dd>'+escape(key==="status"?statuses[m.status]:key==="created_at"?formatAuditIST(m[key]):m[key])+'</dd>').join("");
-  const linked=clients.length?table(["Client code","Client name","Type"],clients.map(c=>[escape(c.client_code),escape(c.display_name),escape(c.client_type)])):'<p class="empty">No active linked clients in your scope.</p>';
+  const linked=clients.length?table(["Client code","Client name","Type"],clients.map(c=>[escape(c.client_code),escape(c.display_name),escape(clientTypeLabel(c.client_type))])):'<p class="empty">No active linked clients in your scope.</p>';
   const editable=m.status==="active";
   return {status:200,postForms:editable,html:'<section class="panel"><div class="panel-head"><h2>Matter details</h2><a href="'+BASE+'">Assigned matters</a></div><dl class="detail">'+details+'</dl><p class="module-note">Assigned matter. Case and CNR values are recorded metadata, not court-verified. Closed matters are read-only.</p></section><section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+countLabel(total,"client","clients")+'</span></div>'+linked+nav(page,pages,clients.length,n=>matterDetailHref(id,n),"Associated client pages")+'</section>'+matterHearingLinks(p,id,m.status)+(editable?await delegatedEditForm(raw,m):"")};
 }
