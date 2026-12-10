@@ -1689,7 +1689,13 @@ test("UI-01 office navigation follows route permissions and highlights the curre
       const html=await r.text(),nav=html.match(/<aside class="sidebar">[\s\S]*?<\/aside>/)?.[0];
       assert.ok(nav);assert.match(nav,/<input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar">/);
       assert.match(nav,/<label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/);
-      assert.match(nav,/<input type="checkbox" class="sidebar-control nav-group-control" id="nav-group-overview" checked/);
+      assert.doesNotMatch(nav,/nav-group-overview|aria-label="Show Overview navigation"/);
+      assert.match(nav,/<nav class="nav dashboard-nav" aria-label="Dashboard"><a href="\/office" aria-current="page"/);
+      assert.match(nav,/<input type="checkbox" id="mobile-menu-open" class="sidebar-control" aria-label="Show navigation menu" autocomplete="off">/);
+      assert.match(nav,/<label class="mobile-menu-toggle" for="mobile-menu-open">/);
+      assert.match(html,/#mobile-menu-open:not\(:checked\)~\.sidebar-content\{display:none\}/);
+      assert.match(html,/#mobile-menu-open:focus-visible\+\.sidebar-header \.mobile-menu-toggle/);
+      assert.match(html,/\.table-wrap table:has\(th:nth-child\(5\)\)\{min-width:640px\}/);
       assert.match(nav,/<a href="\/office" aria-current="page" title="Dashboard"><svg/);
       assert.match(html,/#sidebar-collapsed:checked~\.sidebar-content \.nav a>span/);
       assert.equal((html.match(/href="\/logout"/g)||[]).length,1);
