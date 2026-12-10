@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: ae6f25a4b505eb28251e233465afb8bedd05e5a7
+          ref: 0fb722ba940fe345fe5aa886a44bc61d61be1d28
           path: candidate
           fetch-depth: 0
           persist-credentials: false
@@ -58,6 +58,9 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
+      - name: Verify PDF browser download remains unchanged
+        working-directory: candidate/astro-site
+        run: node scripts/test-library-pdf-browser.mjs
       - name: Compare directory card density and test interactions
         working-directory: candidate/astro-site
         run: |
