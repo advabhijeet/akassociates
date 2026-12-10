@@ -92,8 +92,8 @@ const css=`
 @media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:20px 11px}.main{padding:22px}.topbar{padding:12px 22px}.cards{grid-template-columns:1fr}.card{min-height:auto}.intro{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.layout{display:block}.sidebar{padding:17px;gap:15px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side-note{display:none}.topbar{padding:12px 16px}.main{padding:20px 15px}.panel{padding:16px}.detail{grid-template-columns:1fr}.detail dd{margin-bottom:9px}}
 /* Compact office shell. Native checkbox controls remain usable without JavaScript. */
-.sidebar-toggle,.mobile-menu-toggle,.nav-group-label{-webkit-user-select:none;user-select:none}
-#mobile-menu-open,.mobile-menu-toggle{display:none}
+.sidebar-toggle,.mobile-menu-toggle,.mobile-drawer-close,.nav-group-label{-webkit-user-select:none;user-select:none}
+#mobile-menu-open,.mobile-menu-toggle,.mobile-backdrop,.mobile-drawer-head{display:none}
 .layout{grid-template-columns:248px minmax(0,1fr)}
 .sidebar{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;padding:8px;background:var(--side);border-right:1px solid #41443e}
 .sidebar-control{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
@@ -129,21 +129,23 @@ const css=`
 @media(min-width:601px) and (max-width:850px){.layout:not(:has(#sidebar-collapsed:checked)){grid-template-columns:216px minmax(0,1fr)}.sidebar-wordmark{font-size:16px}.main{padding:20px}.topbar{padding:8px 20px}}
 @media(max-width:600px){
 .layout{display:block}
-.sidebar{position:sticky;top:0;z-index:5;height:auto;overflow:visible;padding:0 14px;border-right:0;border-bottom:1px solid #41443e;box-shadow:0 2px 8px #00000012}
-.sidebar-header{height:58px;padding:0;gap:8px}
+.sidebar{position:sticky;top:0;z-index:20;height:auto;overflow:visible;padding:0 14px;border-right:0;border-bottom:1px solid #41443e;box-shadow:0 2px 8px #00000012}
+.sidebar-header{height:58px;padding:0;gap:12px;justify-content:flex-start}
 .sidebar-wordmark{font-size:18px}
 #sidebar-collapsed,.sidebar-toggle{display:none}
 #mobile-menu-open{display:block}
-.mobile-menu-toggle{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:88px;padding:0 10px;border:1px solid #555850;border-radius:8px;font-size:13px;color:#f5f4ef;cursor:pointer}
-.mobile-menu-toggle:hover{background:#353832}
-.mobile-menu-toggle .mobile-close{display:none}
-#mobile-menu-open:checked+.sidebar-header .mobile-open{display:none}
-#mobile-menu-open:checked+.sidebar-header .mobile-close{display:flex;align-items:center;gap:7px}
-.mobile-open{display:flex;align-items:center;gap:7px}
-#mobile-menu-open:focus-visible+.sidebar-header .mobile-menu-toggle{outline:2px solid var(--gold);outline-offset:2px}
-#mobile-menu-open:not(:checked)~.sidebar-content{display:none}
-.sidebar-content{flex:none;max-height:calc(100dvh - 74px);max-height:min(65dvh,calc(100dvh - 74px));overflow-y:auto;overscroll-behavior:contain;padding-bottom:8px}
-.sidebar-scroll{flex:none;overflow:visible;padding:6px 0}
+.mobile-menu-toggle,.mobile-drawer-close{display:grid;place-items:center;min-height:44px;min-width:44px;border:0;border-radius:8px;color:#f5f4ef;cursor:pointer;flex:none}
+.mobile-menu-toggle{order:-1;margin-left:-6px}
+.mobile-menu-toggle:hover,.mobile-drawer-close:hover{background:#353832}
+.mobile-menu-toggle svg,.mobile-drawer-close svg{width:23px;height:23px}
+.mobile-backdrop{display:block;position:fixed;inset:0;z-index:1;background:#0009;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.sidebar-content{position:fixed;inset:0 auto 0 0;z-index:2;width:min(310px,calc(100vw - 48px));height:100vh;height:100dvh;background:var(--side);border-right:1px solid #41443e;box-shadow:6px 0 24px #0003;padding:0 10px 8px;flex:none;overflow:hidden;transform:translateX(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+#mobile-menu-open:checked~.mobile-backdrop{opacity:1;visibility:visible;transition-delay:0s}
+#mobile-menu-open:checked~.sidebar-content{transform:translateX(0);visibility:visible;transition-delay:0s}
+body:has(#mobile-menu-open:checked){overflow:hidden}
+.mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:60px;flex:none;padding:0 4px 0 8px;border-bottom:1px solid #41443e}
+#mobile-menu-open:not(:checked):focus-visible~.sidebar-header .mobile-menu-toggle,#mobile-menu-open:checked:focus-visible~.sidebar-content .mobile-drawer-close{outline:2px solid var(--gold);outline-offset:-2px}
+.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 0}
 .nav-group-control:not(:checked)~.nav{display:none}
 .dashboard-nav,.nav-group .nav,.sidebar-account .nav{grid-template-columns:minmax(0,1fr)}
 .dashboard-nav a,.nav-group .nav a,.sidebar-account .nav a{min-height:44px;font-size:14px;padding:10px 12px}
@@ -156,11 +158,12 @@ const css=`
 .table-wrap table:has(th:nth-child(5)) td{overflow-wrap:normal;word-break:normal}
 .table-wrap table:has(th:nth-child(5)) td:first-child{white-space:nowrap}
 }
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.mobile-backdrop,.sidebar-content{transition:none}}
 @media print{.sidebar,.topbar,.skip,.foot{display:none!important}.layout{display:block}.main{max-width:none;padding:0}.panel,.card{break-inside:avoid}}
 `;
-// Fixed, hash-authorized presentation script. Only a local boolean preference;
-// no identity, record data, network request, URL mutation, or authorization decision.
-const sidebarPreference="(()=>{const control=document.getElementById(\"sidebar-collapsed\");if(!control)return;const key=\"ak-office-sidebar-collapsed-v1\";const restore=()=>{try{control.checked=localStorage.getItem(key)===\"1\"}catch{}};restore();control.addEventListener(\"change\",()=>{try{localStorage.setItem(key,control.checked?\"1\":\"0\")}catch{}});window.addEventListener(\"pageshow\",restore)})();";
+// Fixed, hash-authorized presentation script: desktop boolean preference and
+// transient mobile drawer focus/visibility. No identity, records, network or authorization.
+const sidebarPreference="(()=>{const control=document.getElementById(\"sidebar-collapsed\");if(!control)return;const key=\"ak-office-sidebar-collapsed-v1\";const restore=()=>{try{control.checked=localStorage.getItem(key)===\"1\"}catch{}};restore();control.addEventListener(\"change\",()=>{try{localStorage.setItem(key,control.checked?\"1\":\"0\")}catch{}});window.addEventListener(\"pageshow\",restore)})();;(()=>{const toggle=document.getElementById(\"mobile-menu-open\"),drawer=document.getElementById(\"office-navigation\"),sidebar=document.querySelector(\".sidebar\"),workspace=document.querySelector(\".workspace\"),skip=document.querySelector(\".skip\");if(!toggle||!drawer||!sidebar||!workspace||!skip)return;const narrow=window.matchMedia(\"(max-width:600px)\");const sync=()=>{if(!narrow.matches)toggle.checked=false;const open=narrow.matches&&toggle.checked;workspace.inert=open;skip.inert=open;drawer.inert=narrow.matches&&!open;if(open){sidebar.setAttribute(\"role\",\"dialog\");sidebar.setAttribute(\"aria-modal\",\"true\");sidebar.setAttribute(\"aria-label\",\"Office navigation\")}else{sidebar.removeAttribute(\"role\");sidebar.removeAttribute(\"aria-modal\");sidebar.removeAttribute(\"aria-label\")}};const reset=()=>{toggle.checked=false;sync()};toggle.addEventListener(\"change\",()=>{sync();toggle.focus({preventScroll:true})});sidebar.addEventListener(\"keydown\",event=>{if(!narrow.matches||!toggle.checked)return;if(event.key===\"Escape\"){event.preventDefault();reset();toggle.focus({preventScroll:true});return}if(event.key!==\"Tab\")return;const targets=Array.from(sidebar.querySelectorAll(\"a[href],input:not([disabled])\")).filter(node=>node.getClientRects().length);if(!targets.length)return;const first=targets[0],last=targets[targets.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});narrow.addEventListener(\"change\",reset);window.addEventListener(\"pageshow\",reset);reset()})();";
 // Fixed local SVG paths; no external icons, client data or inline handlers.
 const icons={
   menu:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
@@ -224,7 +227,7 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=billingPage?"Manage billing details within your authorised financial scope.":path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
-  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar"><input type="checkbox" id="mobile-menu-open" class="sidebar-control" aria-label="Show navigation menu" autocomplete="off"><div class="sidebar-header"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar">'+icon("menu")+'</label><label class="mobile-menu-toggle" for="mobile-menu-open"><span class="mobile-open">'+icon("hamburger")+'Menu</span><span class="mobile-close">'+icon("close")+'Close</span></label></div><div class="sidebar-content">'+navigation(p,path)+'</div></aside><script>'+sidebarPreference+'</script><div class="workspace"><header class="topbar"><span>Office / '+escape(title)+'</span><span class="environment">Private staging · Synthetic data only</span></header><main id="main" class="main"><div class="intro"><div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div></body></html>';
+  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar"><input type="checkbox" id="mobile-menu-open" class="sidebar-control" aria-label="Navigation menu" aria-controls="office-navigation" autocomplete="off"><div class="sidebar-header"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar">'+icon("menu")+'</label><label class="mobile-menu-toggle" for="mobile-menu-open" title="Open navigation">'+icon("hamburger")+'</label></div><label class="mobile-backdrop" for="mobile-menu-open" aria-hidden="true"></label><div id="office-navigation" class="sidebar-content"><div class="mobile-drawer-head"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="mobile-drawer-close" for="mobile-menu-open" title="Close navigation">'+icon("close")+'</label></div>'+navigation(p,path)+'</div></aside><div class="workspace"><header class="topbar"><span>Office / '+escape(title)+'</span><span class="environment">Private staging · Synthetic data only</span></header><main id="main" class="main"><div class="intro"><div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div><script>'+sidebarPreference+'</script></body></html>';
   // Hash the fixed stylesheet and the exact local preference script. No external or dynamic scripts, inline handlers, or external assets.
   const hash=async value=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)))));
   const [styleHash,scriptHash]=await Promise.all([hash(css),hash(sidebarPreference)]);
