@@ -16,15 +16,15 @@ export function clientRecords(records,{owner=false,emptyMessage="No clients matc
   return table+cards;
 }
 
-// Native disclosure controls: hidden-by-disclosure selects remain part of the
-// same POST form. The summary reflects the applied filter, not an unsaved choice.
-export function clientDirectoryFilter({q,status,choices,filterLabel}){
-  const current=Object.hasOwn(choices,status)?choices[status]:"All";
+// Simple filters use a single permanently visible native select.
+export function directoryFilter({q,status,choices,filterLabel,path=BASE,searchLabel="Search name or code",placeholder="Client name or code"}){
+  if(![BASE,"/office/matters"].includes(path))throw Error("Unsupported directory");
   const options=Object.entries(choices).map(([value,label])=>'<option value="'+esc(value)+'"'+(value===status?' selected':'')+'>'+esc(label)+'</option>').join("");
-  return '<form class="client-filter directory-toolbar" action="'+BASE+'/search" method="post"><label class="directory-search">Search name or code<input type="search" name="q" maxlength="100" value="'+esc(q)+'" placeholder="Client name or code"></label><details class="directory-filter"><summary>'+esc(filterLabel)+': '+esc(current)+'</summary><label>'+esc(filterLabel)+'<select name="status">'+options+'</select></label></details><button type="submit">Search</button><a class="directory-clear" href="'+BASE+'">Clear</a></form>';
+  return '<form class="client-filter directory-toolbar" action="'+path+'/search" method="post"><label class="directory-search">'+esc(searchLabel)+'<input type="search" name="q" maxlength="100" value="'+esc(q)+'" placeholder="'+esc(placeholder)+'"></label><label class="directory-status">'+esc(filterLabel)+'<select name="status">'+options+'</select></label><button type="submit">Search</button><a class="directory-clear" href="'+path+'">Clear</a></form>';
 }
+export const clientDirectoryFilter=directoryFilter;
 
 export function clientDetailTabs(id,tab){
-  const overview=clientDetailHref(id),manage=overview+"&tab=manage";
-  return '<nav class="record-tabs" aria-label="Client detail sections"><a href="'+esc(overview)+'"'+(tab==="overview"?' aria-current="page"':'')+'>Overview</a><a href="'+esc(manage)+'"'+(tab==="manage"?' aria-current="page"':'')+'>Manage</a></nav>';
+  const overview=clientDetailHref(id);
+  return '<nav class="record-tabs" aria-label="Client detail sections">'+[["overview","Overview"],["matters","Matters"],["manage","Manage"]].map(([key,label])=>'<a href="'+esc(overview+(key==="overview"?"":"&tab="+key))+'"'+(tab===key?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav>';
 }
