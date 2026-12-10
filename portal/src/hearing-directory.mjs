@@ -1,3 +1,4 @@
+import {statusPill} from "./office-ui.mjs";
 import {formatAuditIST} from "./display-time.mjs";
 // P03D.7: enhanced scoped hearing views and lifecycle controls.
 import {associateMatterScope} from "./associate-scope.mjs";
@@ -125,5 +126,5 @@ export async function hearingView(db,p,url,raw){
   const controls='<nav class="client-pagination" aria-label="Hearing status filters">'+Object.entries(filters).map(([k,v])=>'<a href="'+esc(link(k))+'"'+(k===status?' aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>';
   const head='<section class="panel"><div class="panel-head"><h2>'+esc(matter?matter.matter_code+" · "+matter.title:"Hearing directory")+'</h2><span class="muted">'+result.total+' '+(result.total===1?'hearing':'hearings')+'</span></div>';
   const actions=matter?'<p><a href="'+esc(matterHref(matter.id))+'">Return to matter</a> · <a href="'+BASE+'">All matters</a></p>'+(matter.status==="active"?'<p><a class="primary-action" href="'+esc(href(HEARING_NEW,{matter_id:matter.id}))+'">Schedule hearing</a></p>':""):'<p class="module-note">To schedule a hearing, open an active matter from <a href="/office/matters">Cases &amp; matters</a>.</p>';
-  return {status:200,html:head+actions+controls+(result.records.length?table(["Date (IST)","Time (IST)","Matter","Forum","Purpose","Status"],result.records.map(h=>['<a href="'+esc(hearingDetailHref(h.id))+'">'+esc(h.hearing_date)+'</a>',esc(h.hearing_time),esc(h.matter_code+" · "+h.title),esc(h.forum),esc(h.purpose),esc(h.disposition==="adjourned"?"Adjourned":labels[h.status])])):'<p class="empty">No hearings match this filter.</p>')+nav(result,page=>link(status,page),"Hearing directory pages")+'</section>'};
+  return {status:200,html:head+actions+controls+(result.records.length?table(["Date (IST)","Time (IST)","Matter","Forum","Purpose","Status"],result.records.map(h=>['<a href="'+esc(hearingDetailHref(h.id))+'">'+esc(h.hearing_date)+'</a>',esc(h.hearing_time),esc(h.matter_code+" · "+h.title),esc(h.forum),esc(h.purpose),statusPill(h.disposition==="adjourned"?"Adjourned":labels[h.status])])):'<p class="empty">No hearings match this filter.</p>')+nav(result,page=>link(status,page),"Hearing directory pages")+'</section>'};
 }
