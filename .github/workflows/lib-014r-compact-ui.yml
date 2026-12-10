@@ -1,0 +1,131 @@
+name: LIB-014R compact library UI scope and browser validation
+on:
+  push:
+    branches: [ci/lib-014r-compact-ui]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b97c1d64cb1eff6b1dc1f60019f1deb4ba843d3
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: a56fc1d07beca63cfaa199b34a68f78a2f6f2c32
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independent production builds
+        run: |
+          set -e
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Exact release scope and existing PDF regression
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-library-pdf-serving.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('../../baseline/astro-site/dist-production');b=pathlib.Path('dist-production')
+          def files(root):
+              return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          x,y=files(a),files(b)
+          assert set(x)==set(y)
+          changed={p for p in x if x[p]!=y[p]}
+          allowed={'legal-library.html','_ak-markdown/legal-library.html.md'}
+          for p in ['delhi-high-court-e-filing-rules-2021','delhi-e-filing-rule-3-4-amendment-2026','mediation-act-commencement-so-4384-e-2023']:
+              allowed|={'library/'+p+'.html','_ak-markdown/library/'+p+'.html.md'}
+          assert changed<=allowed and 'legal-library.html' in changed
+          assert len(json.loads((b/'release-manifest.json').read_text())['urls'])==116
+          assert len(list((b/'_ak-markdown').rglob('*.md')))==81
+          assert len(list(b.rglob('*.pdf')))==4
+          print('Exact changed assets:',sorted(changed))
+          PY
+      - name: Install Chromium
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Compare directory card density and test interactions
+        working-directory: candidate/astro-site
+        run: |
+          mkdir -p ../../evidence
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {createServer} from 'node:http';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {resolve} from 'node:path';
+          import {chromium} from 'playwright';
+          const mime=p=>p.endsWith('.html')?'text/html':p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.png')?'image/png':p.endsWith('.jpg')?'image/jpeg':p.endsWith('.webp')?'image/webp':p.endsWith('.pdf')?'application/pdf':'application/octet-stream';
+          const roots={before:resolve('../../baseline/astro-site/dist-production'),after:resolve('dist-production')};
+          const servers={};
+          for(const [name,root] of Object.entries(roots)){
+            const server=createServer((req,res)=>{try{const p=new URL(req.url,'http://local').pathname;const b=readFileSync(resolve(root,'.'+(p==='/'?'/index.html':p)));res.writeHead(200,{'content-type':mime(p)});res.end(b);}catch{res.writeHead(404);res.end();}});
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));servers[name]=server;
+          }
+          const browser=await chromium.launch({headless:true}),report=[];
+          try{
+            for(const width of [1280,768,390]){
+              const measured={width};
+              for(const [name,server] of Object.entries(servers)){
+                const origin='http://127.0.0.1:'+server.address().port;
+                const page=await browser.newPage({viewport:{width,height:900}});
+                await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+                const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+                assert.equal((await page.goto(origin+'/legal-library.html')).status(),200);
+                for(const label of ['I acknowledge','Decline']){const b=page.getByRole('button',{name:label,exact:true});if(await b.isVisible())await b.click();}
+                const heights=await page.locator('[data-library-record]').evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.libraryRecord,height:n.getBoundingClientRect().height})));
+                const category=await page.locator('.library-category').first().evaluate(n=>n.getBoundingClientRect().height);
+                measured[name]={heights,category};
+                assert.equal(heights.length,3);
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                await page.locator('#directory').scrollIntoViewIfNeeded();
+                await page.screenshot({path:'../../evidence/'+name+'-directory-'+width+'.png'});
+                if(name==='after'){
+                  const disclosures=page.locator('.library-record-details');
+                  assert.equal(await disclosures.count(),3);assert.equal(await page.locator('.library-record-details[open]').count(),0);
+                  const record=page.locator('[data-library-record="lib-000008"]');const summary=record.locator('summary');
+                  await summary.click();assert.equal(await record.locator('details').getAttribute('open'),'');
+                  assert.ok(await record.getByText('Status scope:',{exact:true}).isVisible());
+                  assert.ok(await record.locator('.library-source-list a').first().isVisible());
+                  await summary.click();
+                  await page.locator('#library-query').fill('SO 4384 E');
+                  assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 1 of 3/);
+                  assert.equal(await page.locator('[data-library-results] [data-library-record="lib-000008"]').count(),1);
+                  await page.getByRole('button',{name:'Clear search and filters'}).click();
+                  assert.match(await page.locator('[data-library-result-count]').innerText(),/Showing 3 of 3/);
+                  assert.equal((await page.goto(origin+'/library/mediation-act-commencement-so-4384-e-2023.html')).status(),200);
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+                  const panel=page.locator('[data-library-pdf]');assert.equal(await panel.count(),1);
+                  await panel.scrollIntoViewIfNeeded();await page.screenshot({path:'../../evidence/after-pdf-'+width+'.png'});
+                  assert.equal(await panel.getByRole('link',{name:/Download PDF/}).count(),1);
+                  assert.deepEqual(errors,[]);
+                }
+                await page.close();
+              }
+              for(const old of measured.before.heights){const now=measured.after.heights.find(n=>n.id===old.id);assert.ok(now.height<old.height,JSON.stringify({width,old,now}));}
+              assert.ok(measured.after.category<measured.before.category);
+              report.push(measured);
+            }
+          }finally{await browser.close();for(const s of Object.values(servers))await new Promise(r=>s.close(r));}
+          writeFileSync('../../evidence/compact-ui-report.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-014r-ui-evidence
+          path: evidence/
+      - run: echo 'UI candidate validation only; no deployment or search submission.'
