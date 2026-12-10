@@ -350,6 +350,8 @@ test("owner workspace provides read-only scoped data, escaped HTML and hash-only
   assert.doesNotMatch(clientsHtml,/>2 records<\/span>/);
   assert.doesNotMatch(clientsHtml,/<h2>Client directory<\/h2>/i);
   assert.match(clientsHtml,/Register client/);
+  assert.match(clientsHtml,/<span class="status-pill status-positive">Active<\/span>/);
+  assert.match(style,/--ui-control-radius:7px/);
   assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-2/);
   assert.match(await (await f.req("/office/hearings",opts)).text(),/Unassigned hearing/);
   assert.equal((await f.req("/office/account",opts)).status,200);
@@ -368,7 +370,10 @@ test("associate workspace exposes only assigned active matter and related client
     const html=await r.text();assert.doesNotMatch(html,/Unassigned private matter|Other client|Unassigned hearing|MAT-2|PRIVATE INTERNAL NOTE/);
   }
   assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-1/);
-  assert.match(await (await f.req("/office/clients",opts)).text(),/Synthetic/);
+  const associateClients=await (await f.req("/office/clients",opts)).text();
+  assert.match(associateClients,/Synthetic/);
+  assert.match(associateClients,/<td>Individual<\/td>/);
+  assert.doesNotMatch(associateClients,/<td>individual<\/td>/);
   f.sql.exec("DELETE FROM matter_assignments");
   assert.doesNotMatch(await (await f.req("/office/matters",opts)).text(),/MAT-1/);
   assert.match(await (await f.req("/office/clients",opts)).text(),/No active clients/);
@@ -1524,7 +1529,7 @@ test("P04.2D Owner fee workspace: eligible picker, multi-row create/revise/end, 
     const created=await post(base+"/create",terms(formHtml,"Old private scope"));assert.equal(created.status,303);
     const url=new URL(created.headers.get("location")),id=url.searchParams.get("id"),detail=url.pathname+url.search;
     assert.equal((await get(base+"?client=c1")).status,200);
-    const initial=await get(detail);assert.equal(initial.status,200);const html=await initial.text();assert.match(html,/Drafting &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(html),/<script/);assert.match(html,/PRIVATE AGREEMENT BASIS/);
+    const initial=await get(detail);assert.equal(initial.status,200);const html=await initial.text();assert.match(html,/Drafting &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(html),/<script/);assert.match(html,/PRIVATE AGREEMENT BASIS/);assert.match(html,/₹150\.00/);
     assert.ok(html.includes('href="'+detail+'">Current</a>'));
     const initialSnapshot=await get(detail+"&version="+id);
     assert.equal(initialSnapshot.status,200);
