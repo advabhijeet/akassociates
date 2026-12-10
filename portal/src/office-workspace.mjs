@@ -1,3 +1,4 @@
+import {officeComponentCSS} from "./office-ui.mjs";
 import {BILLING_BASE,BILLING_DETAIL,isBillingPage,billingView} from "./billing-directory.mjs";
 import {canPerformBillingAction} from "./billing-policy.mjs";
 import {FEE_BASE,FEE_DETAIL,FEE_NEW,FEE_EDIT,isFeePage,isFeeEditor,feeView} from "./fee-directory.mjs";
@@ -160,6 +161,7 @@ body:has(#mobile-menu-open:checked){overflow:hidden}
 }
 @media(max-width:600px) and (prefers-reduced-motion:reduce){.mobile-backdrop,.sidebar-content{transition:none}}
 @media print{.sidebar,.topbar,.skip,.foot{display:none!important}.layout{display:block}.main{max-width:none;padding:0}.panel,.card{break-inside:avoid}}
+${officeComponentCSS}
 `;
 // Fixed, hash-authorized presentation script: desktop boolean preference and
 // transient mobile drawer focus/visibility. No identity, records, network or authorization.
