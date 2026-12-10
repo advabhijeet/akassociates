@@ -259,3 +259,7 @@ and must not be used for new deployments.
 Final live authentication verification, DNS and SSL verification,
 data reconciliation and legacy resource cleanup remain outstanding.
 No production portal activation is authorised.
+
+### Office sidebar display preference (UI-01)
+
+Authenticated office HTML permits one fixed, SHA-256 hash-authorized script in addition to its fixed stylesheet. It reads and writes only the local browser preference key `ak-office-sidebar-collapsed-v1` with `0` or `1`, restores the checkbox on page load and pageshow, and tolerates unavailable storage. The preference is per browser/origin, not per account. It contains no identity, tokens, client data or authorization state, makes no network requests, and does not affect route permission checks. No unsafe-inline, unsafe-eval, external script sources or inline event handlers are enabled. Logout and client pages remain script-free. Native navigation and manual toggle still work without storage or script execution; cross-page persistence is then unavailable. Regression tests pin the exact script and CSP hash, exercise the boolean preference and storage failure, and continue to reject any other injected script markup.
