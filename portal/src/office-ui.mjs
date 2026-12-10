@@ -120,4 +120,23 @@ export const officeComponentCSS=`
 @media(max-width:850px){.main .secondary-action{min-height:44px}.main .directory-toolbar .directory-status{min-width:0}.main .directory-status select{max-width:100%}}
 @media(max-width:360px){.main .directory-toolbar{grid-template-columns:minmax(0,1fr) auto}.main .directory-toolbar .directory-status{grid-column:1/-1}.main .matter-card-meta{grid-template-columns:1fr}}
 
+
+/* UI-02B.2B: read-only scoped summary cards and hearing previews. */
+.main .summary-cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.main .summary-cards .card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.main .summary-value{font-size:clamp(18px,2.2vw,26px);line-height:1.3;overflow-wrap:anywhere;color:var(--ink)}
+.main .summary-cards a{font-size:12px;color:var(--ui-link);text-underline-offset:3px}
+.main .summary-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.main .summary-list li{border:1px solid var(--line);border-radius:var(--ui-radius);padding:14px;min-width:0}
+.main .summary-entry{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.main .summary-entry .record-identity{flex:1}
+.main .summary-entry .status-pill{flex-shrink:0}
+.main .summary-date{display:grid;gap:4px;flex:0 0 auto;max-width:46%;text-align:right;font-size:13px;overflow-wrap:anywhere}
+.main .summary-date span{font-size:12px;color:var(--muted)}
+.main .record-tabs{max-width:100%}
+.main .record-tabs a{flex:0 0 auto}
+.main .record-tabs a:focus-visible,.main .summary-list a:focus-visible,.main .summary-cards a:focus-visible{outline:2px solid var(--ui-focus);outline-offset:-2px}
+.main .intro h1{overflow-wrap:anywhere}
+@media(max-width:600px){.main .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.main .summary-entry{flex-wrap:wrap}.main .summary-entry .record-identity{flex-basis:55%}.main .summary-date{max-width:100%;text-align:left}}
+@media print{.main .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.main .summary-list li{break-inside:avoid}.main .record-summary-links{display:none}}
 `;
