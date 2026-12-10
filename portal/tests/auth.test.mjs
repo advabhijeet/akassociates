@@ -309,7 +309,7 @@ test("logout return page is fixed and does not automatically sign out shared Acc
   const body=await r.text();
   assert.match(body,/href="\/cdn-cgi\/access\/logout"/);
   assert.match(body,/all applications/);
-  assert.doesNotMatch(withoutOfficePreference(body),/evil\.example|<script|http-equiv/i);
+  assert.doesNotMatch(body,/evil\.example|<script|http-equiv/i);
   assert.equal(r.headers.get("location"),null);
   assert.equal((await f.req("/api/client/session",{headers:{Cookie:s.cookie}})).status,200);
   assert.deepEqual(await (await f.req("/")).json(),{status:"staging",office:"/office",client:"/client"});
@@ -342,7 +342,12 @@ test("owner workspace provides read-only scoped data, escaped HTML and hash-only
   assert.equal(html.match(/<script>/g)?.length,1);
   assert.ok(html.includes("<script>"+expectedSidebarScript+"</script>"));
   assert.equal(policy.split("; ").find(x=>x.startsWith("script-src ")),"script-src 'sha256-"+createHash("sha256").update(expectedSidebarScript).digest("base64")+"'");
-  assert.match(await (await f.req("/office/clients",opts)).text(),/Other client/);
+  const clientsHtml=await (await f.req("/office/clients",opts)).text();
+  assert.match(clientsHtml,/Other client/);
+  assert.match(clientsHtml,/<h1>Clients<\/h1>/);
+  assert.match(clientsHtml,/aria-label="Client records"/);
+  assert.doesNotMatch(clientsHtml,/<h2>Client directory<\/h2>/i);
+  assert.match(clientsHtml,/Register client/);
   assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-2/);
   assert.match(await (await f.req("/office/hearings",opts)).text(),/Unassigned hearing/);
   assert.equal((await f.req("/office/account",opts)).status,200);
