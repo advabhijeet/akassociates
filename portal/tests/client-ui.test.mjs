@@ -26,11 +26,13 @@ test("UI-02B.1 Associate presentation has no Owner action or status projection",
   assert.doesNotMatch(html,/href=|status-pill|<th scope="col">Status|record-chevron|id%26x/);
   assert.equal(clientRecords([],{emptyMessage:"No <records>"}),'<p class="empty">No &lt;records&gt;</p>');
 });
-test("UI-02B.1 disclosure search keeps private POST fields and applied status",()=>{
+test("UI-02B.2A direct status select keeps private POST fields and applied status",()=>{
   const html=clientDirectoryFilter({q:'"><script>',status:"archived",choices:{active:"Active",archived:"Archived"},filterLabel:"Status"});
   assert.match(html,/action="\/office\/clients\/search" method="post"/);
   assert.match(html,/name="q" maxlength="100" value="&quot;&gt;&lt;script&gt;"/);
-  assert.match(html,/<details class="directory-filter"><summary>Status: Archived<\/summary>/);
+  assert.match(html,/<label class="directory-status">Status<select name="status">/);
+  assert.doesNotMatch(html,/<details|<summary/);
+  assert.equal(html.match(/<select name="status">/g)?.length,1);
   assert.match(html,/<select name="status">/);
   assert.match(html,/<option value="archived" selected>Archived<\/option>/);
   assert.doesNotMatch(html,/<script|disabled|\?q=/);
@@ -40,7 +42,9 @@ test("UI-02B.1 detail navigation uses canonical overview and encoded Manage link
   const overview=clientDetailTabs("id&x","overview");
   assert.match(overview,/href="\/office\/clients\/detail\?id=id%26x" aria-current="page">Overview/);
   assert.match(overview,/href="\/office\/clients\/detail\?id=id%26x&amp;tab=manage">Manage/);
+  assert.match(overview,/id=id%26x&amp;tab=matters">Matters/);
+  assert.match(clientDetailTabs("id&x","matters"),/aria-current="page">Matters/);
   const manage=clientDetailTabs("id&x","manage");
   assert.equal(manage.match(/aria-current="page"/g)?.length,1);
-  assert.match(manage,/aria-current="page">Manage/);
+  assert.match(manage,/aria-current="page">Manage<\/a><a href="\/office\/billing\/profiles\/detail\?id=id%26x">Billing profile<\/a>/);
 });

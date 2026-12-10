@@ -65,13 +65,8 @@ export const officeComponentCSS=`
 .main .directory-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,auto) auto auto;align-items:end;gap:10px;margin:0 0 18px}
 .main .directory-toolbar .directory-search{min-width:0}
 .main .directory-toolbar input{width:100%}
-.main .directory-filter{min-width:0;align-self:end}
-.main .directory-filter summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:8px 10px;border:1px solid var(--ui-control-line);border-radius:var(--ui-control-radius);background:white;color:var(--ink);font-size:13px;cursor:pointer;list-style:none}
-.main .directory-filter summary::-webkit-details-marker{display:none}
-.main .directory-filter summary::after{content:"⌄";font-size:16px;line-height:1}
-.main .directory-filter[open] summary::after{content:"⌃"}
-.main .directory-filter label{margin-top:8px}
-.main .directory-filter select{width:100%}
+.main .directory-status{min-width:0;align-self:end}
+.main .directory-status select{width:100%;min-width:0}
 .main .directory-clear{min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:6px 5px;color:var(--ui-link)}
 .main .directory-desktop{border:1px solid var(--line);border-radius:var(--ui-radius)}
 .main .directory-table th{background:var(--ui-surface-muted);padding:11px 14px}
@@ -108,11 +103,21 @@ export const officeComponentCSS=`
   .main .directory-desktop{display:none}
   .main .directory-mobile{display:grid;gap:10px}
   .main .directory-toolbar{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
-  .main .directory-filter summary,.main .directory-clear{min-height:44px}
-  .main .directory-filter summary{overflow-wrap:anywhere}
+  .main .directory-status select,.main .directory-clear{min-height:44px}
   .main .record-facts{grid-template-columns:1fr}
   .main .record-summary-head{flex-wrap:wrap}
 }
 @media print{.main .directory-desktop{display:block}.main .directory-mobile,.main .directory-toolbar,.main .record-tabs{display:none}}
+
+/* UI-02B.2A: wider metadata tables and compact contextual actions. */
+.main .matter-table th:first-child,.main .matter-table td:first-child{width:34%;white-space:normal}
+.main .matter-table td{overflow-wrap:anywhere}
+.main .matter-card-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.main .record-card-head .status-pill{flex-shrink:0}
+.main .secondary-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid var(--ui-control-line);border-radius:var(--ui-control-radius);color:var(--ui-link);text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.main .secondary-action:hover{background:var(--ui-surface-muted)}
+.main .secondary-action:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+@media(max-width:850px){.main .secondary-action{min-height:44px}.main .directory-toolbar .directory-status{min-width:0}.main .directory-status select{max-width:100%}}
+@media(max-width:360px){.main .directory-toolbar{grid-template-columns:minmax(0,1fr) auto}.main .directory-toolbar .directory-status{grid-column:1/-1}.main .matter-card-meta{grid-template-columns:1fr}}
 
 `;

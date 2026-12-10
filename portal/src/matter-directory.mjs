@@ -1,3 +1,5 @@
+import {matterRecords} from "./matter-ui.mjs";
+import {directoryFilter} from "./client-ui.mjs";
 import {clientTypeLabel,statusPill} from "./office-ui.mjs";
 import {formatAuditIST} from "./display-time.mjs";
 // Owner matter management and independently scoped read-only associate details.
@@ -153,10 +155,9 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
   const total=await count(db,"SELECT COUNT(*) AS n FROM matters m"+where,args);
   const {page,pages,offset}=pagination(total,requested);
   const records=await rows(db,"SELECT m.id,m.matter_code,m.title,m.case_number,m.forum,m.stage,m.status,(SELECT COUNT(*) FROM matter_clients mc WHERE mc.matter_id=m.id) AS client_count FROM matters m"+where+" ORDER BY m.title COLLATE NOCASE,m.id LIMIT ? OFFSET ?",[...args,LIMIT,offset]);
-  const select=Object.entries(statuses).map(([value,label])=>'<option value="'+value+'"'+(value===status?' selected':'')+'>'+label+'</option>').join("");
-  const filter='<form class="client-filter" action="'+BASE+'/search" method="post"><label>Search title, code, case, CNR or forum<input type="search" name="q" maxlength="100" value="'+escape(q)+'"></label><label>Status<select name="status">'+select+'</select></label><button type="submit">Filter</button><a href="'+BASE+'">Clear</a></form>';
-  const listing=records.length?table(["Matter code","Title","Case number","Forum","Stage","Status","Clients"],records.map(m=>['<a href="'+escape(matterDetailHref(m.id))+'">'+escape(m.matter_code)+'</a>',escape(m.title),escape(m.case_number),escape(m.forum),escape(m.stage),statusPill(statuses[m.status]),escape(m.client_count)])):'<p class="empty">No matters match this search and status.</p>';
-  return {status:200,filterForm:true,postForms:true,html:'<section class="panel" aria-label="Matter records"><div class="panel-head"><span class="muted">'+countLabel(total,"matter","matters")+'</span><a class="primary-action" href="'+NEW+'">Register matter</a></div>'+filter+listing+(privateQuery?searchNav(BASE+"/search",q,status,page,pages,records.length,"Matter directory pages"):nav(page,pages,records.length,n=>listHref(status,n),"Matter directory pages"))+'<p class="module-note">Owner view · synthetic data only. Search terms are submitted in the request body.</p></section>'};
+  const filter=directoryFilter({path:BASE,q,status,choices:statuses,filterLabel:"Status",searchLabel:"Search title, code, case, CNR or forum",placeholder:"Matter title or case number"});
+  const listing=matterRecords(records,{includeClientCount:true});
+  return {status:200,filterForm:true,postForms:true,html:'<section class="panel" aria-label="Matter records"><div class="panel-head"><span class="muted">'+countLabel(total,"matter","matters")+'</span><a class="primary-action" href="'+NEW+'">Register matter</a></div>'+filter+listing+(privateQuery?searchNav(BASE+"/search",q,status,page,pages,records.length,"Matter directory pages"):nav(page,pages,records.length,n=>listHref(status,n),"Matter directory pages"))+'</section>'};
 }
 
 // P03D.2: never reuse the owner renderer or expose owner form tokens.
