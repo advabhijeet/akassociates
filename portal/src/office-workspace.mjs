@@ -139,18 +139,18 @@ const css=`
 .mobile-menu-toggle:hover,.mobile-drawer-close:hover{background:#353832}
 .mobile-menu-toggle svg,.mobile-drawer-close svg{width:23px;height:23px}
 .mobile-backdrop{display:block;position:fixed;inset:0;z-index:1;background:#0009;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
-.sidebar-content{position:fixed;inset:0 auto 0 0;z-index:2;width:min(310px,calc(100vw - 48px));height:100vh;height:100dvh;background:var(--side);border-right:1px solid #41443e;box-shadow:6px 0 24px #0003;padding:0 10px 8px;flex:none;overflow:hidden;transform:translateX(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+.sidebar-content{position:fixed;inset:0 auto 0 0;z-index:2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(310px,calc(100vw - 48px));height:100vh;height:100dvh;background:var(--side);border-right:1px solid #41443e;box-shadow:6px 0 24px #0003;padding:0 10px max(8px,env(safe-area-inset-bottom));flex:none;overflow:hidden;transform:translateX(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
 #mobile-menu-open:checked~.mobile-backdrop{opacity:1;visibility:visible;transition-delay:0s}
 #mobile-menu-open:checked~.sidebar-content{transform:translateX(0);visibility:visible;transition-delay:0s}
 body:has(#mobile-menu-open:checked){overflow:hidden}
 .mobile-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:60px;flex:none;padding:0 4px 0 8px;border-bottom:1px solid #41443e}
 #mobile-menu-open:not(:checked):focus-visible~.sidebar-header .mobile-menu-toggle,#mobile-menu-open:checked:focus-visible~.sidebar-content .mobile-drawer-close{outline:2px solid var(--gold);outline-offset:-2px}
-.sidebar-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 0}
+.sidebar-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 0}
 .nav-group-control:not(:checked)~.nav{display:none}
 .dashboard-nav,.nav-group .nav,.sidebar-account .nav{grid-template-columns:minmax(0,1fr)}
 .dashboard-nav a,.nav-group .nav a,.sidebar-account .nav a{min-height:44px;font-size:14px;padding:10px 12px}
 .nav-group-label{min-height:36px;font-size:12px}
-.sidebar-account{padding:8px 0 0}
+.sidebar-account{align-self:end;background:var(--side);padding:8px 0 0}
 .main{padding:18px 15px}.topbar{padding:8px 15px}.panel{padding:15px}
 .table-wrap{max-width:100%;overflow-x:auto}
 .table-wrap table:has(th:nth-child(5)){min-width:640px}
