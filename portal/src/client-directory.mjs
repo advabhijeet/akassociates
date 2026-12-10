@@ -1,3 +1,4 @@
+import {matterRecords} from "./matter-ui.mjs";
 import {clientRecords,clientDirectoryFilter,clientDetailTabs,clientStatusLabel} from "./client-ui.mjs";
 import {clientTypeLabels as types,statusPill} from "./office-ui.mjs";
 import {formatAuditIST} from "./display-time.mjs";
@@ -38,22 +39,36 @@ export async function ownerClientView(db,p,url,raw,privateQuery=null){
     return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Register a client</h2><a href="'+BASE+'">All clients</a></div><p class="module-note">Synthetic records only. A unique client code will be assigned automatically. Registration does not create a login account.</p>'+await clientForm(raw,"create")+'</section>'};
   }
   if(url.pathname===DETAIL){
-    if(!allowedParams(url,["id","tab"]))return invalid();
+    if(!allowedParams(url,["id","tab","matter_page"]))return invalid();
     const tab=url.searchParams.get("tab")??"overview";
-    if(!["overview","manage"].includes(tab))return invalid();
+    const matterPage=url.searchParams.get("matter_page")??"1";
+    if(!["overview","matters","manage"].includes(tab)||!(/^[1-9][0-9]{0,6}$/.test(matterPage))||(tab!=="matters"&&url.searchParams.has("matter_page")))return invalid();
     const id=url.searchParams.get("id");
     if(!id||id.length>128||/[\u0000-\u001f\u007f]/u.test(id))return invalid();
     const r=await stmt(db,"SELECT id,client_code,display_name,client_type,status,created_at,revision FROM clients WHERE id=?",[id]).first();
     if(!r)return missing();
-    const heading='<section class="panel record-summary"><div class="record-summary-head"><div class="record-identity"><h2>'+escape(r.display_name)+'</h2><span class="record-code">'+escape(r.client_code)+'</span></div>'+statusPill(statusLabel(r.status))+'</div><div class="record-summary-links"><a href="'+BASE+'">All clients</a><a href="/office/billing/profiles/detail?'+escape(new URLSearchParams({id:r.id}).toString())+'">Billing profile</a></div>'+clientDetailTabs(r.id,tab)+'</section>';
+    const heading='<section class="panel record-summary"><div class="record-summary-head"><div class="record-identity"><h2>'+escape(r.display_name)+'</h2><span class="record-code">'+escape(r.client_code)+'</span></div>'+statusPill(statusLabel(r.status))+'</div><div class="record-summary-links"><a class="secondary-action" href="'+BASE+'">← All clients</a><a class="secondary-action" href="/office/billing/profiles/detail?'+escape(new URLSearchParams({id:r.id}).toString())+'">Billing profile</a></div>'+clientDetailTabs(r.id,tab)+'</section>';
     if(tab==="overview"){
       const overview='<section class="panel"><h2>Client information</h2><dl class="record-facts"><div><dt>Client type</dt><dd>'+escape(types[r.client_type])+'</dd></div><div><dt>Created (IST)</dt><dd>'+escape(formatAuditIST(r.created_at))+'</dd></div></dl><p class="module-note">A client record does not create a login account. Client codes are permanent.</p></section>';
-      return {status:200,postForms:false,html:heading+overview};
+      return {status:200,postForms:false,recordTitle:r.display_name,html:heading+overview};
+    }
+    if(tab==="matters"){
+      // Owner-only read projection; include existing associations regardless of
+      // matter lifecycle, without joining unrelated client or confidential data.
+      const base=" FROM matters m WHERE EXISTS (SELECT 1 FROM matter_clients mc WHERE mc.matter_id=m.id AND mc.client_id=?)";
+      const total=(await stmt(db,"SELECT COUNT(*) AS n"+base,[id]).first())?.n;
+      if(!Number.isSafeInteger(total)||total<0)throw Error("Associated matter count unavailable");
+      const pages=Math.max(1,Math.ceil(total/LIMIT)),page=Math.min(Number(matterPage),pages);
+      const result=await stmt(db,"SELECT m.id,m.matter_code,m.title,m.case_number,m.forum,m.stage,m.status"+base+" ORDER BY m.title COLLATE NOCASE,m.id LIMIT ? OFFSET ?",[id,LIMIT,(page-1)*LIMIT]).all();
+      if(!Array.isArray(result?.results))throw Error("Associated matters unavailable");
+      const records=result.results,link=n=>escape(detailHref(id)+"&tab=matters&matter_page="+n);
+      const paging='<nav class="client-pagination" aria-label="Client matter pages">'+(page>1?'<a rel="prev" href="'+link(page-1)+'">Previous</a>':'')+'<span>Page '+page+' of '+pages+' · '+records.length+' shown</span>'+(page<pages?'<a rel="next" href="'+link(page+1)+'">Next</a>':'')+'</nav>';
+      return {status:200,postForms:false,recordTitle:r.display_name,html:heading+'<section class="panel"><div class="panel-head"><h2>Associated matters</h2><span class="muted">'+total+' '+(total===1?"matter":"matters")+'</span></div>'+matterRecords(records,{emptyMessage:"No associated matters recorded."})+paging+'</section>'};
     }
     const edit=r.status==="active"?'<section class="panel"><h2>Edit client</h2>'+await clientForm(raw,"edit",r)+'</section>':"";
     const action=r.status==="active"?"archive":"restore";
     const manage='<section class="panel"><h2>'+ (action==="archive"?"Archive client":"Restore client")+'</h2><p class="module-note">'+(action==="archive"?"Archiving preserves the record and its history. Active matters or active client memberships prevent archival.":"Restore this record to the active client directory.")+'</p>'+await clientForm(raw,action,r)+'</section>';
-    return {status:200,postForms:true,html:heading+edit+manage};
+    return {status:200,postForms:true,recordTitle:r.display_name,html:heading+edit+manage};
   }
   if(url.pathname!==BASE||!allowedParams(url,["status","page"]))return invalid();
   const query=privateQuery?searchParams(privateQuery,["active","archived","all"]):{q:"",status:url.searchParams.get("status")??"active",page:url.searchParams.get("page")??"1"};
