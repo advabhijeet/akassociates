@@ -1,0 +1,106 @@
+name: LIB-014 final documentation equivalence and live browser closeout
+on:
+  push:
+    branches: [ci/lib-014-final-closeout]
+permissions:
+  contents: read
+jobs:
+  closeout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 53df8ab57b12f5cbf38b2d9871443704893ef60b
+          path: deployed
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b97c1d64cb1eff6b1dc1f60019f1deb4ba843d3
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independent production builds
+        run: |
+          set -e
+          for dir in deployed candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Exact documentation-only equivalence
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('deployed/astro-site/dist-production')
+          b=pathlib.Path('candidate/astro-site/dist-production')
+          def files(root):
+              return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          assert files(a)==files(b)
+          x=json.loads((a/'release-manifest.json').read_text())
+          y=json.loads((b/'release-manifest.json').read_text())
+          assert x.pop('release')=='53df8ab57b12f5cbf38b2d9871443704893ef60b'
+          assert y.pop('release')=='0b97c1d64cb1eff6b1dc1f60019f1deb4ba843d3'
+          assert x==y and len(x['urls'])==116
+          assert len(list(b.rglob('*.pdf')))==4
+          assert len(list((b/'_ak-markdown').rglob('*.md')))==81
+          print('PASS: documentation-only output equality, 116 canonical URLs, 81 Markdown representations, four PDFs including three existing judgment assets.')
+          PY
+      - name: Install isolated browser tooling
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Live browser actual official PDF download at desktop and mobile widths
+        working-directory: candidate/astro-site
+        run: |
+          mkdir -p ../../evidence
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {chromium} from 'playwright';
+          const origin='https://chambersofak.in',detail=origin+'/library/mediation-act-commencement-so-4384-e-2023.html',digest='e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e',path='/assets/docs/library/lib-000008/v2/commencement-2023-'+digest+'.pdf';
+          const checkRelease=async()=>{const r=await fetch(origin+'/release-manifest.json',{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});assert.equal(r.status,200);assert.equal((await r.json()).release,'53df8ab57b12f5cbf38b2d9871443704893ef60b');};
+          await checkRelease();
+          const browser=await chromium.launch({headless:true});
+          const results=[];
+          try{
+            for(const width of [1280,390]){
+              const page=await browser.newPage({viewport:{width,height:900},acceptDownloads:true});
+              await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              assert.equal((await page.goto(detail,{waitUntil:'domcontentloaded',timeout:45000})).status(),200);
+              const panel=page.locator('[data-library-pdf]');
+              assert.equal(await panel.count(),1);
+              assert.equal(await panel.getAttribute('data-library-pdf'),digest);
+              const view=panel.getByRole('link',{name:/View PDF/}),download=panel.getByRole('link',{name:/Download PDF/});
+              assert.equal(await view.getAttribute('href'),path);
+              assert.equal(await view.getAttribute('target'),'_blank');
+              assert.equal(await download.getAttribute('href'),path);
+              assert.equal(await download.getAttribute('download'),'mediation-act-commencement-so-4384-e-2023.pdf');
+              // Dismiss only visible optional analytics refusal if present.
+              const reject=page.getByRole('button',{name:/Reject|Decline|Essential only|No thanks/i}).first();
+              if(await reject.isVisible())await reject.click();
+              await panel.scrollIntoViewIfNeeded();
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              await page.screenshot({path:'../../evidence/pdf-controls-'+width+'.png'});
+              const [file]=await Promise.all([page.waitForEvent('download',{timeout:30000}),download.click()]);
+              const bytes=readFileSync(await file.path());
+              assert.equal(file.suggestedFilename(),'mediation-act-commencement-so-4384-e-2023.pdf');
+              assert.equal(bytes.length,908739);assert.equal(createHash('sha256').update(bytes).digest('hex'),digest);
+              assert.deepEqual(errors,[]);
+              results.push({width,downloadBytes:bytes.length,sha256:digest,filename:file.suggestedFilename(),horizontalOverflow:false,pageErrors:errors});
+              await page.close();
+            }
+          }finally{await browser.close();}
+          await checkRelease();
+          writeFileSync('../../evidence/live-browser-report.json',JSON.stringify(results,null,2));
+          console.log(JSON.stringify(results,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-014-final-browser-evidence
+          path: evidence/
+      - run: echo 'Read-only live checks and documentation validation. No deployment, search submission, or production withdrawal.'
