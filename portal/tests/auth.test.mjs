@@ -8,7 +8,7 @@ import {createAuthHandler, exchange} from "../src/auth.mjs";
 import {ATTEMPT_CAP, AUTH_LIMITS, checkAuthLimit, cleanupExpired} from "../src/auth-safeguards.mjs";
 import worker from "../src/worker.mjs";
 // Allow only the independently pinned, exact preference script in office HTML.
-const expectedSidebarScript="(()=>{const control=document.getElementById(\"sidebar-collapsed\");if(!control)return;const key=\"ak-office-sidebar-collapsed-v1\";const restore=()=>{try{control.checked=localStorage.getItem(key)===\"1\"}catch{}};restore();control.addEventListener(\"change\",()=>{try{localStorage.setItem(key,control.checked?\"1\":\"0\")}catch{}});window.addEventListener(\"pageshow\",restore)})();";
+const expectedSidebarScript="(()=>{const control=document.getElementById(\"sidebar-collapsed\");if(!control)return;const key=\"ak-office-sidebar-collapsed-v1\";const restore=()=>{try{control.checked=localStorage.getItem(key)===\"1\"}catch{}};restore();control.addEventListener(\"change\",()=>{try{localStorage.setItem(key,control.checked?\"1\":\"0\")}catch{}});window.addEventListener(\"pageshow\",restore)})();;(()=>{const toggle=document.getElementById(\"mobile-menu-open\"),drawer=document.getElementById(\"office-navigation\"),sidebar=document.querySelector(\".sidebar\"),workspace=document.querySelector(\".workspace\"),skip=document.querySelector(\".skip\");if(!toggle||!drawer||!sidebar||!workspace||!skip)return;const narrow=window.matchMedia(\"(max-width:600px)\");const sync=()=>{if(!narrow.matches)toggle.checked=false;const open=narrow.matches&&toggle.checked;workspace.inert=open;skip.inert=open;drawer.inert=narrow.matches&&!open;if(open){sidebar.setAttribute(\"role\",\"dialog\");sidebar.setAttribute(\"aria-modal\",\"true\");sidebar.setAttribute(\"aria-label\",\"Office navigation\")}else{sidebar.removeAttribute(\"role\");sidebar.removeAttribute(\"aria-modal\");sidebar.removeAttribute(\"aria-label\")}};const reset=()=>{toggle.checked=false;sync()};toggle.addEventListener(\"change\",()=>{sync();toggle.focus({preventScroll:true})});sidebar.addEventListener(\"keydown\",event=>{if(!narrow.matches||!toggle.checked)return;if(event.key===\"Escape\"){event.preventDefault();reset();toggle.focus({preventScroll:true});return}if(event.key!==\"Tab\")return;const targets=Array.from(sidebar.querySelectorAll(\"a[href],input:not([disabled])\")).filter(node=>node.getClientRects().length);if(!targets.length)return;const first=targets[0],last=targets[targets.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});narrow.addEventListener(\"change\",reset);window.addEventListener(\"pageshow\",reset);reset()})();";
 const withoutOfficePreference=html=>html.replace("<script>"+expectedSidebarScript+"</script>","");
 const origin="https://portal-staging.chambersofak.in";
 const issuer="https://synthetic.jp.auth0.com/";
@@ -1691,10 +1691,14 @@ test("UI-01 office navigation follows route permissions and highlights the curre
       assert.match(nav,/<label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">/);
       assert.doesNotMatch(nav,/nav-group-overview|aria-label="Show Overview navigation"/);
       assert.match(nav,/<nav class="nav dashboard-nav" aria-label="Dashboard"><a href="\/office" aria-current="page"/);
-      assert.match(nav,/<input type="checkbox" id="mobile-menu-open" class="sidebar-control" aria-label="Show navigation menu" autocomplete="off">/);
-      assert.match(nav,/<label class="mobile-menu-toggle" for="mobile-menu-open">/);
-      assert.match(html,/#mobile-menu-open:not\(:checked\)~\.sidebar-content\{display:none\}/);
-      assert.match(html,/#mobile-menu-open:focus-visible\+\.sidebar-header \.mobile-menu-toggle/);
+      assert.match(nav,/<input type="checkbox" id="mobile-menu-open" class="sidebar-control" aria-label="Navigation menu" aria-controls="office-navigation" autocomplete="off">/);
+      assert.match(nav,/<label class="mobile-menu-toggle" for="mobile-menu-open" title="Open navigation"><svg[^>]*>[\s\S]*?<\/svg><\/label>/);
+      assert.match(nav,/<label class="mobile-backdrop" for="mobile-menu-open" aria-hidden="true"><\/label>/);
+      assert.match(nav,/<label class="mobile-drawer-close" for="mobile-menu-open" title="Close navigation"><svg[^>]*>[\s\S]*?<\/svg><\/label>/);
+      assert.match(html,/#mobile-menu-open:checked~\.sidebar-content\{transform:translateX\(0\);visibility:visible/);
+      assert.match(html,/transform:translateX\(-100%\);visibility:hidden/);
+      assert.match(html,/prefers-reduced-motion:reduce/);
+      assert.match(html,/#mobile-menu-open:checked:focus-visible~\.sidebar-content \.mobile-drawer-close/);
       assert.match(html,/\.table-wrap table:has\(th:nth-child\(5\)\)\{min-width:640px\}/);
       assert.match(nav,/<a href="\/office" aria-current="page" title="Dashboard"><svg/);
       assert.match(html,/#sidebar-collapsed:checked~\.sidebar-content \.nav a>span/);
@@ -1730,7 +1734,7 @@ test("UI-01 sidebar preference survives navigation and storage failures without 
     const control={checked:false,addEventListener(name,fn){assert.equal(name,"change");this.change=fn;}};
     const win={addEventListener(name,fn){assert.equal(name,"pageshow");this.restore=fn;}};
     const localStorage={getItem(k){assert.equal(k,key);if(blocked)throw Error("blocked");return storage.get(k)??null},setItem(k,v){assert.equal(k,key);assert.ok(v==="0"||v==="1");if(blocked)throw Error("blocked");storage.set(k,v)}};
-    runInNewContext(expectedSidebarScript,{document:{getElementById(id){assert.equal(id,"sidebar-collapsed");return control;}},window:win,localStorage});
+    runInNewContext(expectedSidebarScript,{document:{getElementById(id){return id==="sidebar-collapsed"?control:null;},querySelector(){return null;}},window:win,localStorage});
     return {control,win};
   };
   const first=mount();assert.equal(first.control.checked,false);first.control.checked=true;first.control.change();
@@ -1738,4 +1742,27 @@ test("UI-01 sidebar preference survives navigation and storage failures without 
   first.win.restore();assert.equal(first.control.checked,false);
   storage.set(key,"unexpected");assert.equal(mount().control.checked,false);
   const blocked=mount(true);assert.equal(blocked.control.checked,false);blocked.control.checked=true;assert.doesNotThrow(()=>blocked.control.change());assert.equal(blocked.control.checked,true);
+});
+
+test("UI-01 mobile drawer resets, isolates background and restores keyboard focus",()=>{
+  const events=(fields={})=>({...fields,listeners:{},addEventListener(name,fn){this.listeners[name]=fn;}});
+  const desktop=events({checked:false});
+  const attrs=new Map(),drawer={inert:false},workspace={inert:false},skip={inert:false};
+  let active=null;
+  const node=()=>events({checked:false,getClientRects(){return [1]},focus(){active=this}});
+  const toggle=node(),last=node(),hidden={getClientRects(){return []}};
+  const sidebar=events({setAttribute(k,v){attrs.set(k,v)},removeAttribute(k){attrs.delete(k)},querySelectorAll(){return [hidden,toggle,last]}});
+  const media=events({matches:true});
+  const win=events({matchMedia(query){assert.equal(query,"(max-width:600px)");return media;}});
+  const document={getElementById(id){return {"sidebar-collapsed":desktop,"mobile-menu-open":toggle,"office-navigation":drawer}[id]??null;},querySelector(s){return {".sidebar":sidebar,".workspace":workspace,".skip":skip}[s]??null;},get activeElement(){return active;}};
+  const storage=new Map();
+  runInNewContext(expectedSidebarScript,{document,window:win,localStorage:{getItem(k){assert.equal(k,"ak-office-sidebar-collapsed-v1");return storage.get(k)??null;},setItem(k,v){assert.equal(k,"ak-office-sidebar-collapsed-v1");storage.set(k,v)}}});
+  const key=(key,shiftKey=false)=>{let prevented=false;sidebar.listeners.keydown({key,shiftKey,preventDefault(){prevented=true}});return prevented;};
+  const open=()=>{toggle.checked=true;toggle.listeners.change();assert.equal(workspace.inert,true);assert.equal(skip.inert,true);assert.equal(drawer.inert,false);assert.equal(attrs.get("role"),"dialog");assert.equal(attrs.get("aria-modal"),"true");assert.equal(active,toggle);};
+  const closed=()=>{assert.equal(toggle.checked,false);assert.equal(workspace.inert,false);assert.equal(skip.inert,false);assert.equal(drawer.inert,media.matches);assert.equal(attrs.has("aria-modal"),false);};
+  closed();open();assert.ok(key("Tab",true));assert.equal(active,last);assert.ok(key("Tab"));assert.equal(active,toggle);last.focus();assert.ok(key("Escape"));closed();assert.equal(active,toggle);
+  open();toggle.checked=false;toggle.listeners.change();closed();assert.equal(active,toggle);
+  open();media.matches=false;media.listeners.change();closed();
+  media.matches=true;media.listeners.change();closed();open();win.listeners.pageshow();closed();
+  assert.equal(storage.size,0);
 });
