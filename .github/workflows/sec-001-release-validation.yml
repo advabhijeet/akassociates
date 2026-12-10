@@ -1,0 +1,134 @@
+name: SEC-001 exact release validation
+on:
+  push:
+    branches: [ci/sec-001-release-validation]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 22f4adfff4058ec6a647c3a5e9fa0552038d1671
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dc8cc71d224c6ed236256c64e6ac2d2c44a9407b
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Capture advisory baseline and original production output
+        working-directory: baseline/astro-site
+        run: |
+          mkdir -p ../../evidence
+          npm ci --no-audit --no-fund
+          npm audit --json > ../../evidence/baseline-audit.json || true
+          node -e "const a=require('../../evidence/baseline-audit.json');if(a.error||!a.metadata)process.exit(1);console.log(a.metadata.vulnerabilities)"
+          npm run build:production
+      - name: Install exact committed audited dependency files
+        working-directory: candidate/astro-site
+        run: |
+          test "$(git rev-parse HEAD)" = "dc8cc71d224c6ed236256c64e6ac2d2c44a9407b"
+          test "$(git rev-parse HEAD:astro-site/package.json)" = "b220c8d7996cd979ecbe5b1b24486e2f369c1e9e"
+          test "$(git rev-parse HEAD:astro-site/package-lock.json)" = "17bc513253df4d044b3b64ac4e9f8c3ea6d7dcd9"
+          npm ci --no-audit --no-fund
+          npm ls astro svgo css-select css-what --all
+          npm audit --json > ../../evidence/candidate-audit.json || true
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const a=JSON.parse(readFileSync('../../evidence/candidate-audit.json','utf8'));
+          assert.ok(!a.error&&a.metadata&&a.vulnerabilities);
+          const before=JSON.parse(readFileSync('../../baseline/astro-site/package-lock.json','utf8')).packages;
+          const after=JSON.parse(readFileSync('package-lock.json','utf8')).packages;
+          const changed=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>JSON.stringify(before[k])!==JSON.stringify(after[k]));
+          console.log('Lockfile changes:',changed);
+          console.log('Audit:',a.metadata.vulnerabilities);
+          assert.equal(after['node_modules/astro'].version,'7.4.11');
+          assert.equal(after['node_modules/svgo'].version,'4.1.0');
+          assert.equal(after['node_modules/css-select'].version,'6.0.0');
+          const parsers=Object.entries(after).filter(([k])=>k.endsWith('/css-what'));
+          assert.ok(parsers.length>0&&parsers.every(([,v])=>v.version==='8.1.0'),'Unpatched parser in lockfile');
+          assert.deepEqual(changed,['node_modules/css-what']);
+          assert.ok(!a.vulnerabilities['css-what']&&!a.vulnerabilities['css-select']&&!a.vulnerabilities.svgo&&!a.vulnerabilities.astro,'Affected dependency chain remains flagged');
+          assert.equal(a.metadata.vulnerabilities.total,0,'Other audit findings remain');
+          writeFileSync('../../evidence/lockfile-diff.json',JSON.stringify(changed,null,2));
+          NODE
+          git diff --exit-code -- package.json package-lock.json
+          cp package.json package-lock.json ../../evidence/
+      - name: Verify SVG optimizer and selector compatibility
+        working-directory: candidate/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {optimize} from 'svgo';
+          import {parse,stringify} from 'css-what';
+          import {selectAll} from 'css-select';
+          import {Element} from 'domhandler';
+          for(const selector of ['svg > g.icon','[data-x="a,b"]','.a:not(.b)','svg path:first-child']){
+            assert.equal(stringify(parse(stringify(parse(selector)))),stringify(parse(selector)));
+          }
+          const path=new Element('path',{d:'M0 0L1 1'}),g=new Element('g',{class:'icon'},[path]),svg=new Element('svg',{},[g]);
+          path.parent=g;g.parent=svg;
+          assert.equal(selectAll('svg > g.icon path',[svg]).length,1);
+          const result=optimize('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><style>.icon{fill:red}</style><g class="icon"><path d="M0 0L10 10"/></g></svg>');
+          assert.match(result.data,/<svg/);assert.match(result.data,/<path/);
+          console.log('SVG optimize, selector parse/stringify and matching smoke checks passed.');
+          NODE
+      - name: Exact production scope, build and security regressions
+        working-directory: candidate/astro-site
+        run: |
+          npm run build:production
+          node scripts/test-library-pdf-serving.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+          import {resolve,relative,sep} from 'node:path';
+          import {createHash} from 'node:crypto';
+          function files(root){
+            const result={};
+            function visit(dir){for(const e of readdirSync(dir,{withFileTypes:true})){
+              const p=resolve(dir,e.name);if(e.isDirectory())visit(p);else{
+                const k=relative(root,p).split(sep).join('/');
+                if(k!=='release-manifest.json')result[k]=createHash('sha256').update(readFileSync(p)).digest('hex');
+              }
+            }}
+            visit(resolve(root));return result;
+          }
+          const a=files('../../baseline/astro-site/dist-production'),b=files('dist-production');
+          const changed=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]!==b[k]).sort();
+          writeFileSync('../../evidence/output-diff.json',JSON.stringify(changed,null,2));
+          console.log('Production changes excluding release marker:',changed);assert.deepEqual(changed,[]);
+          const x=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json','utf8')),y=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(x.release,'22f4adfff4058ec6a647c3a5e9fa0552038d1671');assert.equal(y.release,'dc8cc71d224c6ed236256c64e6ac2d2c44a9407b');
+          delete x.release;delete y.release;assert.deepEqual(x,y);assert.equal(Object.keys(y.urls).length,116);
+          NODE
+          git diff --exit-code -- package.json package-lock.json
+      - name: Real PDF download and compact directory interaction regression
+        if: runner.os == 'Linux'
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          node scripts/test-library-pdf-browser.mjs
+          git diff --exit-code -- package.json package-lock.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sec-001-exact-release-${{ matrix.os }}
+          path: evidence/
