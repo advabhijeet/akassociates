@@ -1698,6 +1698,9 @@ test("UI-01 office navigation follows route permissions and highlights the curre
       assert.match(html,/#mobile-menu-open:checked~\.sidebar-content\{transform:translateX\(0\);visibility:visible/);
       assert.match(html,/transform:translateX\(-100%\);visibility:hidden/);
       assert.match(html,/prefers-reduced-motion:reduce/);
+      assert.match(html,/\.sidebar-content\{position:fixed;[^}]*display:grid;grid-template-rows:auto minmax\(0,1fr\) auto;/);
+      assert.match(html,/\.sidebar-scroll\{min-height:0;overflow-y:auto;overscroll-behavior:contain/);
+      assert.match(html,/\.sidebar-account\{align-self:end;background:var\(--side\)/);
       assert.match(html,/#mobile-menu-open:checked:focus-visible~\.sidebar-content \.mobile-drawer-close/);
       assert.match(html,/\.table-wrap table:has\(th:nth-child\(5\)\)\{min-width:640px\}/);
       assert.match(nav,/<a href="\/office" aria-current="page" title="Dashboard"><svg/);
