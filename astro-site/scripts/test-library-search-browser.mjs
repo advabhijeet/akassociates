@@ -33,7 +33,8 @@ try{
  await page.getByRole('button',{name:'Clear search and filters'}).click();await count(5);
  await page.getByLabel('Sort by').selectOption('gazette');await count(5);
  assert.deepEqual(await visible(),['lib-000005','lib-000009','lib-000008','lib-000007','lib-000004']);
- await page.locator('a[href="#category-rules"]').click();await count(5);
+ assert.equal(await page.locator('[data-library-category],.library-category-grid').count(),0);
+ await page.getByRole('button',{name:'Clear search and filters'}).click();await count(5);
  assert.ok(await page.locator('#category-rules').isVisible());assert.ok(!(await page.locator('[data-library-filtered]').isVisible()));
  await query.focus();await query.fill('Mediation');await query.press('Enter');await count(2);
  assert.equal(await page.evaluate(()=>document.activeElement.id),'library-query');
@@ -70,5 +71,5 @@ try{
  assert.deepEqual(errors,[],'Browser script errors');
  const fallback=await browser.newPage({javaScriptEnabled:false});
  await fallback.goto(origin+'/legal-library.html');assert.equal(await fallback.locator('[data-library-record]:visible').count(),5);assert.ok(!(await fallback.locator('[data-library-search]').isVisible()));
- console.log('LIB-006 browser: five visible records, search, six-facet controls, reset, sorting, empty state, category navigation, keyboard submission, mobile width and no-JS fallback passed.');
+ console.log('LIB-006 browser: five visible records, search, six-facet controls, reset, sorting, empty state, tab-free category grouping, keyboard submission, mobile width and no-JS fallback passed.');
 }finally{await browser.close();}

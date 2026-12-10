@@ -72,11 +72,14 @@ const facets=[
   {records.length===0&&<p class="library-empty">No records have been released to the directory yet.</p>}
   {sections.filter(g=>g.records.length>0).map(g=><section class="library-group" data-library-group id={'category-'+g.id} aria-labelledby={'title-'+g.id}><div class="library-group-heading"><h3 id={'title-'+g.id}>{g.title}</h3><span>{g.records.length} {g.records.length===1?'record':'records'}</span></div>
   {g.records.length?<div class="library-record-grid">{g.records.map(r=><article class="library-record" id={'record-'+r.slug} data-library-record={r.id} data-editorial-state={r.editorial.state} data-library-search-entry={JSON.stringify(searchById.get(r.id))}>
-    <p class="eyebrow">{typeNames[r.type]} · {r.jurisdiction.region}{r.jurisdiction.forum?' · '+r.jurisdiction.forum:''}</p>
-    <h4><a href={'/library/'+r.slug+'.html'}>{r.title}</a></h4>{r.editorial.state==='approved'&&<p class="library-note"><strong>Approved for review — unpublished</strong></p>}<p class="library-note muted">{r.authority}{r.officialNumber?' · '+r.officialNumber:''}</p>
-    <p>{r.overview}</p>
+    <div class="library-record-row">
+      <span class="library-record-icon" aria-hidden="true"><svg width="23" height="27" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 1h11l5 5v21H4z"/><path d="M15 1v6h5M8 12h8M8 16h8M8 20h6"/></svg></span>
+      <div class="library-record-heading"><h4><a href={'/library/'+r.slug+'.html'}>{r.title}</a></h4><p class="library-row-meta">{typeNames[r.type]} · {r.jurisdiction.region} · {formatDate(r.publishedInGazetteOn??r.issuedOn)} · {statusNames[latest(r).status.state]} · Version {latest(r).number}</p>{r.editorial.state==='approved'&&<p class="library-note"><strong>Approved for review — unpublished</strong></p>}</div>
+      <a class="library-row-open" href={'/library/'+r.slug+'.html'} aria-label={'Open '+r.title}><span aria-hidden="true">›</span></a>
+    </div>
+    <details class="library-record-details"><summary>Reference details &amp; official sources</summary><div class="library-record-extra"><p class="library-note muted">{r.authority}{r.officialNumber?' · '+r.officialNumber:''}{r.jurisdiction.forum?' · '+r.jurisdiction.forum:''}</p><p>{r.overview}</p>
     <dl><div><dt>Issue date</dt><dd>{formatDate(r.issuedOn)}</dd></div><div><dt>Gazette publication</dt><dd>{formatDate(r.publishedInGazetteOn)}</dd></div><div><dt>Legal status</dt><dd>{statusNames[latest(r).status.state]} · as of {formatDate(latest(r).status.asOf)}</dd></div><div><dt>Last checked</dt><dd>{formatDate(latest(r).verifiedOn)} · Version {latest(r).number}</dd></div></dl>
-    <details class="library-record-details"><summary>Scope, commencement &amp; official sources</summary><div class="library-record-extra"><p class="library-note"><strong>Status scope:</strong> {latest(r).status.scope}</p>
+    <p class="library-note"><strong>Status scope:</strong> {latest(r).status.scope}</p>
     <p class="library-note"><strong>Limitations:</strong> {r.limitations}</p>
     {latest(r).effectiveDates.length>0&&<div class="library-effective"><strong>Recorded commencement</strong><ul>{latest(r).effectiveDates.map(d=><li>{d.provisions.join(', ')} — {formatDate(d.effectiveOn)}</li>)}</ul></div>}
     <div class="library-source-list"><strong>Official sources</strong><ul>{latest(r).sources.map(s=><li><a href={s.url} rel="external">{s.authority}{s.citation?' — '+s.citation:''} <span aria-hidden="true">↗</span></a><small>Accessed {formatDate(s.accessedOn)}</small></li>)}</ul></div></div></details>
@@ -206,4 +209,15 @@ const facets=[
 .library-record h4 a{color:var(--gold)}.library-record h4 a:hover{text-decoration:underline}
 .library-record-details summary{min-height:40px}
 .library-group-heading h3{font-size:1.05rem}
+
+/* Approved compact rows: title and essential metadata first; details available on demand. */
+.library-record-row{display:grid;grid-template-columns:26px minmax(0,1fr) 34px;align-items:center;gap:.65rem}
+.library-record-icon{display:flex;color:var(--muted)}.library-record-heading{min-width:0}
+.library-record-heading h4{margin:0;font:600 1rem/1.4 var(--sans,system-ui,sans-serif)}
+.library-record-heading .library-row-meta{margin:.2rem 0 0;color:var(--muted);font-size:.79rem;line-height:1.45}
+.library-row-open{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--gold);text-decoration:none;font-size:1.55rem}
+.library-record-details{margin:.15rem 0 0 2.1rem}.library-record-details summary{font-size:.76rem;min-height:32px}
+.library-record-details[open] .library-record-extra{padding:.5rem 0}
+.library-group-heading h3{font-size:.87rem}.library-group-heading span{font-size:.75rem}
+@media(max-width:570px){.library-record-row{grid-template-columns:22px minmax(0,1fr) 28px;gap:.45rem}.library-record-details{margin-left:1.7rem}.library-record-heading h4{font-size:.94rem}}
 </style>

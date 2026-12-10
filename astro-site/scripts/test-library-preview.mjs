@@ -46,12 +46,21 @@ for(const r of records){
 const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length,'Duplicate HTML IDs');
 for(const m of page.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'Broken preview anchor '+m[1]);
-for(const id of ['legislation','rules','notifications','decisions','forms','reference'])assert.ok(ids.includes('category-'+id));
+// The compact list emits only populated groups; empty category cards/tabs are retired.
+const types={legislation:['act','amendment'],rules:['rule','regulation'],notifications:['notification','circular','practice-direction'],decisions:['judgment','order'],forms:['form','specimen'],reference:['fee-schedule','report']};
+const groupType=r=>{
+ if(r.type!=='amendment')return r.type;
+ const targets=r.relations.filter(rel=>rel.type==='amends').map(rel=>records.find(x=>x.id===rel.target)?.type);
+ return targets.length&&targets.every(t=>t==='rule'||t==='regulation')?'rule':'amendment';
+};
+for(const [id,allowed] of Object.entries(types))assert.equal(ids.includes('category-'+id),visible.some(r=>allowed.includes(groupType(r))),'Populated category '+id);
+assert.doesNotMatch(page,/data-library-category=|class="library-category-grid/);
+assert.equal((page.match(/class="library-record-details"/g)||[]).length,visible.length);
 assert.ok(!page.includes('\uFFFD'));
 const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
 if(production){const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>p==='/legal-library.html'||p.startsWith('/library/')).sort();assert.deepEqual(paths,[...release.paths].sort());}else assert.doesNotMatch(sitemap,/\/legal-library\.html|\/library\//);
 assert.ok(!(await readFile(new URL('feed.xml',root),'utf8')).includes('/legal-library.html'));
 if(!production)assert.ok((await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
 if(production){const tools=await readFile(new URL('legal-tools.html',root),'utf8');assert.ok(tools.includes('href="/legal-library.html"'));}
-console.log('LIB-004B: preview directory, '+visible.length+ ' visible records, category anchors, release visibility and preview navigation passed.');
+console.log('LIB-004B: preview directory, '+visible.length+ ' visible records, populated category anchors, tab-free list, release visibility and preview navigation passed.');
 }
