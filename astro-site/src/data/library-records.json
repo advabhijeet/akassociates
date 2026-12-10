@@ -798,9 +798,9 @@
       "approvedOn": "2026-12-10"
     },
     "editorial": {
-      "state": "approved",
-      "publishedAt": null,
-      "modifiedAt": null
+      "state": "published",
+      "publishedAt": "2026-12-10T22:54:00+05:30",
+      "modifiedAt": "2026-12-10T22:54:00+05:30"
     },
     "id": "lib-000010",
     "slug": "msmed-act-2006",
@@ -997,9 +997,9 @@
       "approvedOn": "2026-12-10"
     },
     "editorial": {
-      "state": "approved",
-      "publishedAt": null,
-      "modifiedAt": null
+      "state": "published",
+      "publishedAt": "2026-12-10T22:54:00+05:30",
+      "modifiedAt": "2026-12-10T22:54:00+05:30"
     },
     "id": "lib-000011",
     "slug": "msmed-amendment-act-2026",
@@ -1216,9 +1216,9 @@
       "approvedOn": "2026-12-10"
     },
     "editorial": {
-      "state": "approved",
-      "publishedAt": null,
-      "modifiedAt": null
+      "state": "published",
+      "publishedAt": "2026-12-10T22:54:00+05:30",
+      "modifiedAt": "2026-12-10T22:54:00+05:30"
     },
     "id": "lib-000012",
     "slug": "msmed-amendment-act-2026-commencement-so-5575-e",

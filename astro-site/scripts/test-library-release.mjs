@@ -27,7 +27,7 @@ console.log('LIB-012B: actual manifest, disabled fixture, exact published set, s
 
  // LIB-013A: staggered approvals with the existing published snapshot preserved.
  const stored=JSON.parse(readFileSync(new URL('../src/data/library-release.json',import.meta.url),'utf8'));
- const staggered=structuredClone(actual);
+ const staggered=structuredClone(actual).map(r=>['lib-000004','lib-000005','lib-000008'].includes(r.id)?r:{...r,editorial:{state:'approved',publishedAt:null,modifiedAt:null}});
  const original=staggered.find(r=>r.id==='lib-000005');
  const existing=stored.records.find(r=>r.id===original.id);
  const oldApproval=stored.schemaVersion===1?stored.approvedOn:existing.approvedOn;
@@ -44,3 +44,11 @@ console.log('LIB-012B: actual manifest, disabled fixture, exact published set, s
  }
  assert.throws(()=>resolveLibraryRelease(staggered,{schemaVersion:1,enabled:true,approvedOn:'2027-01-08',records:batch.records.map(({approvedOn,...r})=>r)}),/approval chronology/);
  console.log('LIB-013A: staggered exact approvals, original snapshot preservation and invalid approval rejection passed.');
+
+// LIB-015E: the approved live projection must contain the exact three additional snapshots.
+const current=loadLibraryRelease();
+assert.deepEqual(current.records.map(r=>r.id),['lib-000004','lib-000005','lib-000008','lib-000010','lib-000011','lib-000012']);
+for(const id of ['lib-000010','lib-000011','lib-000012']){
+ const entry=stored.records.find(r=>r.id===id),record=actual.find(r=>r.id===id);
+ assert.equal(entry.version,1);assert.equal(entry.sha256,recordDigest(record));assert.equal(entry.approvedOn,'2026-12-10');
+}
