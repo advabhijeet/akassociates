@@ -46,5 +46,5 @@ test("UI-02B.1 detail navigation uses canonical overview and encoded Manage link
   assert.match(clientDetailTabs("id&x","matters"),/aria-current="page">Matters/);
   const manage=clientDetailTabs("id&x","manage");
   assert.equal(manage.match(/aria-current="page"/g)?.length,1);
-  assert.match(manage,/aria-current="page">Manage/);
+  assert.match(manage,/aria-current="page">Manage<\/a><a href="\/office\/billing\/profiles\/detail\?id=id%26x">Billing profile<\/a>/);
 });
