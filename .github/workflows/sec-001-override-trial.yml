@@ -30,17 +30,18 @@ jobs:
           npm audit --json > ../../evidence/baseline-audit.json || true
           node -e "const a=require('../../evidence/baseline-audit.json');if(a.error||!a.metadata)process.exit(1);console.log(a.metadata.vulnerabilities)"
           npm run build:production
-      - name: Try exact scoped override and reproduce lockfile
+      - name: Try exact shared override and reproduce lockfile
         working-directory: candidate/astro-site
         run: |
           node --input-type=module - <<'NODE'
           import {readFileSync,writeFileSync} from 'node:fs';
           const p=JSON.parse(readFileSync('package.json','utf8'));
           if(p.dependencies.astro!=='7.4.11'||p.overrides)throw Error('Unexpected dependency baseline');
-          p.overrides={'svgo@4.1.0':{'css-what':'8.1.0','css-select@6.0.0':{'css-what':'8.1.0'}}};
+          p.overrides={'css-what':'8.1.0'};
           writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
           NODE
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          cp package.json package-lock.json ../../evidence/
           npm ci --no-audit --no-fund
           npm ls astro svgo css-select css-what --all
           npm audit --json > ../../evidence/candidate-audit.json || true
@@ -57,7 +58,9 @@ jobs:
           assert.equal(after['node_modules/astro'].version,'7.4.11');
           assert.equal(after['node_modules/svgo'].version,'4.1.0');
           assert.equal(after['node_modules/css-select'].version,'6.0.0');
-          assert.ok(Object.entries(after).filter(([k])=>k.endsWith('/css-what')).every(([,v])=>v.version==='8.1.0'));
+          const parsers=Object.entries(after).filter(([k])=>k.endsWith('/css-what'));
+          assert.ok(parsers.length>0&&parsers.every(([,v])=>v.version==='8.1.0'),'Unpatched parser in lockfile');
+          assert.ok(changed.every(k=>k.endsWith('/css-what')),'Unrelated lockfile changes: '+changed.join(', '));
           assert.ok(!a.vulnerabilities['css-what']&&!a.vulnerabilities['css-select']&&!a.vulnerabilities.svgo&&!a.vulnerabilities.astro,'Affected dependency chain remains flagged');
           assert.equal(a.metadata.vulnerabilities.total,0,'Other audit findings remain');
           writeFileSync('../../evidence/lockfile-diff.json',JSON.stringify(changed,null,2));
@@ -71,12 +74,13 @@ jobs:
           import {optimize} from 'svgo';
           import {parse,stringify} from 'css-what';
           import {selectAll} from 'css-select';
-          import {parseDocument} from 'htmlparser2';
+          import {Element} from 'domhandler';
           for(const selector of ['svg > g.icon','[data-x="a,b"]','.a:not(.b)','svg path:first-child']){
             assert.equal(stringify(parse(stringify(parse(selector)))),stringify(parse(selector)));
           }
-          const doc=parseDocument('<svg><g class="icon"><path d="M0 0L1 1"/></g></svg>');
-          assert.equal(selectAll('svg > g.icon path',doc).length,1);
+          const path=new Element('path',{d:'M0 0L1 1'}),g=new Element('g',{class:'icon'},[path]),svg=new Element('svg',{},[g]);
+          path.parent=g;g.parent=svg;
+          assert.equal(selectAll('svg > g.icon path',[svg]).length,1);
           const result=optimize('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><style>.icon{fill:red}</style><g class="icon"><path d="M0 0L10 10"/></g></svg>');
           assert.match(result.data,/<svg/);assert.match(result.data,/<path/);
           console.log('SVG optimize, selector parse/stringify and matching smoke checks passed.');
