@@ -584,11 +584,12 @@ test("P03C owner matter directory filters statuses, paginates and escapes metada
       assert.equal((await get(path)).status,400,path);
     }
     const detail=await get("/office/matters/detail?id=closed");assert.equal(detail.status,200);
-    assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
-    assert.equal(detail.headers.get("referrer-policy"),"same-origin");
-    const d=await detail.text();assert.match(d,/MAT-CLOSED/);assert.match(d,/BRPT010000012026/);assert.match(d,/Forum &amp; court/);assert.match(d,/Bihar/);assert.match(d,/Commercial/);assert.match(d,/Evidence/);assert.match(d,/Associated clients/);assert.match(d,/Other client/);assert.match(d,/href="\/office\/clients\/detail\?id=c1"/);assert.doesNotMatch(withoutOfficePreference(d),/<script|PRIVATE INTERNAL NOTE/);
+    assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);
+    assert.equal(detail.headers.get("referrer-policy"),"no-referrer");
+    const d=await detail.text();assert.match(d,/MAT-CLOSED/);assert.match(d,/BRPT010000012026/);assert.match(d,/Forum &amp; court/);assert.match(d,/Bihar/);assert.match(d,/Commercial/);assert.match(d,/Evidence/);assert.match(d,/Associated clients/);assert.doesNotMatch(withoutOfficePreference(d),/<script|PRIVATE INTERNAL NOTE|Other client|name="csrf"/);
+    const related=await (await get("/office/matters/detail?id=closed&tab=clients")).text();assert.match(related,/Other client/);assert.match(related,/href="\/office\/clients\/detail\?id=c1"/);assert.doesNotMatch(withoutOfficePreference(related),/<script|PRIVATE INTERNAL NOTE/);
     assert.equal((await get("/office/matters/detail?id=missing")).status,404);
-    assert.match(await (await get("/office/matters/detail?id=archived")).text(),/No linked clients recorded/);
+    assert.match(await (await get("/office/matters/detail?id=archived&tab=clients")).text(),/No linked clients recorded/);
     assert.equal((await f.req("/office/matters/detail?id=closed",{...opts,method:"POST"})).status,405);
     assert.equal((await f.req("/office/matters/delete",{...opts,method:"POST"})).status,405);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
@@ -602,8 +603,8 @@ test("P03C linked-client pagination preserves historical associations",async()=>
     for(let i=0;i<30;i++){add.run("linked-"+i,"LC-"+i,"Linked "+String(i).padStart(2,"0"),"individual",i===29?"archived":"active");link.run("m1","linked-"+i);}
     f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
     const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-    const first=await (await f.req("/office/matters/detail?id=m1",opts)).text();
-    assert.match(first,/31 clients/);assert.match(first,/Page 1 of 2/);assert.match(first,/id=m1&amp;client_page=2/);assert.doesNotMatch(first,/LC-29/);
+    const first=await (await f.req("/office/matters/detail?id=m1&tab=clients",opts)).text();
+    assert.match(first,/31 clients/);assert.match(first,/Page 1 of 2/);assert.match(first,/id=m1&amp;tab=clients&amp;client_page=2/);assert.doesNotMatch(first,/LC-29/);
     const second=await (await f.req("/office/matters/detail?id=m1&client_page=2",opts)).text();
     assert.match(second,/Page 2 of 2/);assert.match(second,/LC-29/);assert.match(second,/Archived/);assert.match(second,/Synthetic/);
     assert.doesNotMatch(second,/Other client|PRIVATE INTERNAL NOTE/);
@@ -668,9 +669,11 @@ test("P03C authenticated matter create and edit forms persist metadata and multi
     const m=f.sql.prepare("SELECT * FROM matters WHERE id=?").get(id);
     assert.match(m.matter_code,/^MAT-[A-F0-9]{12}$/);assert.equal(m.cnr_number,"BRPT010000012026");
     assert.equal((await post("create",fields,["c1","c2"])).status,409);
-    const detail=await get(path);assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
-    const body=await detail.text();assert.match(body,/Synthetic &lt;matter&gt;/);assert.match(body,/Associated clients/);assert.match(body,/Other client/);assert.doesNotMatch(withoutOfficePreference(body),/<script/);
-    const edit={...matterFields(body,"edit"),...syntheticMatterFields,title:"Updated synthetic",stage:"Arguments"};
+    const detail=await get(path);assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);
+    const body=await detail.text();assert.match(body,/Synthetic &lt;matter&gt;/);assert.match(body,/Associated clients/);assert.doesNotMatch(withoutOfficePreference(body),/<script|name="csrf"/);
+    const clientsBody=await (await get(path+"&tab=clients")).text();assert.match(clientsBody,/Other client/);
+    const manage=await get(path+"&tab=manage");assert.equal(manage.status,200);assert.match(manage.headers.get("content-security-policy"),/form-action 'self'/);
+    const edit={...matterFields(await manage.text(),"edit"),...syntheticMatterFields,title:"Updated synthetic",stage:"Arguments"};
     assert.equal((await post("edit",edit,["c1"])).status,400);
     assert.equal((await post("edit",edit)).status,303);assert.equal((await post("edit",edit)).status,409);
     const updated=f.sql.prepare("SELECT * FROM matters WHERE id=?").get(id);assert.equal(updated.title,"Updated synthetic");assert.equal(updated.stage,"Arguments");assert.equal(updated.matter_code,m.matter_code);
@@ -678,7 +681,7 @@ test("P03C authenticated matter create and edit forms persist metadata and multi
     assert.deepEqual(f.sql.prepare("SELECT action FROM audit_events ORDER BY rowid").all().map(r=>r.action),["matter.create","matter.edit"]);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM client_memberships").get().n,1);
     f.sql.prepare("UPDATE matters SET status='closed' WHERE id=?").run(id);
-    const closed=await get(path);assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'self'/);const closedBody=await closed.text();assert.doesNotMatch(closedBody,/action="\/office\/matters\/(edit|add-clients|close)"/);matterFields(closedBody,"reopen");matterFields(closedBody,"archive");
+    const closed=await get(path+"&tab=manage");assert.equal(closed.status,200);assert.match(closed.headers.get("content-security-policy"),/form-action 'self'/);const closedBody=await closed.text();assert.doesNotMatch(closedBody,/action="\/office\/matters\/(edit|add-clients|close)"/);matterFields(closedBody,"reopen");matterFields(closedBody,"archive");
   }finally{f.sql.close();}
 });
 test("P03C matter registration denies other roles and safely handles empty or large client pickers",async()=>{
@@ -710,12 +713,12 @@ test("P03C owner lifecycle and additional-client forms enforce state, history an
     workspaceRecords(f);
     f.sql.exec("INSERT INTO clients(id,client_code,display_name,client_type,status) VALUES('c3','OLD','Archived option','other','archived')");
     const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-    const path="/office/matters/detail?id=m1",get=async()=>{const r=await f.req(path,opts);assert.equal(r.status,200);return r.text();};
+    const path="/office/matters/detail?id=m1",get=async(tab="manage")=>{const r=await f.req(path+"&tab="+tab,opts);assert.equal(r.status,200);return r.text();};
     const post=(action,fields,clients=[],extra={})=>{
       const body=new URLSearchParams(fields);for(const id of clients)body.append("client_id",id);
       return f.req("/office/matters/"+action,{method:"POST",body,headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded",...extra}});
     };
-    const initial=await get(),add=matterFields(initial,"add-clients"),oldClose=matterFields(initial,"close");
+    const initial=await get("clients"),add=matterFields(initial,"add-clients"),oldClose=matterFields(await get(),"close");
     const addBody=initial.split('action="/office/matters/add-clients">')[1].split("</form>")[0];
     assert.match(addBody,/name="client_id" value="c2"/);assert.doesNotMatch(addBody,/name="client_id" value="c1"|Archived option/);
     assert.equal((await post("add-clients",add,["c1"])).status,409);
@@ -822,7 +825,7 @@ test("P03D owner assignment forms, history and revocation preserve scope",async(
       user.run(id,issuer,id,email,role,status);if(mapped)identity.run(id,accessIssuer,id+"-access");
     }
     const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
-    const get=async()=>{const r=await f.req("/office/matters/detail?id=m1",{headers});assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.match(r.headers.get("content-security-policy"),/form-action 'self'/);return r.text();};
+    const get=async(tab="assignments")=>{const r=await f.req("/office/matters/detail?id=m1&tab="+tab,{headers});assert.equal(r.status,200);assert.equal(r.headers.get("cache-control"),"no-store");assert.match(r.headers.get("content-security-policy"),tab==="history"?/form-action 'none'/:/form-action 'self'/);return r.text();};
     const post=(action,fields,extra={})=>f.req("/office/matters/"+action,{method:"POST",headers:{...headers,...extra},body:new URLSearchParams(fields)});
     const form=(html,action,target)=>{
       const forms=html.split('<form class="client-edit" method="post" action="/office/matters/'+action+'">').slice(1);
@@ -832,19 +835,19 @@ test("P03D owner assignment forms, history and revocation preserve scope",async(
       }throw Error("Missing assignment form");
     };
     const initial=await get();assert.match(initial,/Assigned staff/);assert.match(initial,/eligible@example.test/);assert.doesNotMatch(initial,/suspended-a@example.test|unmapped@example.test|accounts-a@example.test/);
-    assert.match(initial,/No recorded assignment changes/);
-    const assign=form(initial,"assign","eligible"),oldClose=matterFields(initial,"close");
+    assert.match(await get("history"),/No recorded assignment changes/);
+    const assign=form(initial,"assign","eligible"),oldClose=matterFields(await get("manage"),"close");
     assert.equal((await post("assign",{...assign,user_id:"unmapped"})).status,403);
     assert.equal((await post("assign",assign,{Origin:"null"})).status,403);
     assert.equal((await post("assign",assign,{"Cf-Access-Jwt-Assertion":"wrong-sub"})).status,403);
     assert.equal((await post("assign",assign)).status,303);
     assert.equal((await post("assign",assign)).status,409);
     assert.equal((await post("close",oldClose)).status,409);
-    const linked=await get();assert.match(linked,/Assignment history/);assert.match(linked,/>Assigned</);assert.match(linked,/No eligible unassigned associates/);
-    assert.equal((await post("close",matterFields(linked,"close"))).status,303);
+    const linked=await get();const history=await get("history");assert.match(history,/Assignment history/);assert.match(history,/>Assigned</);assert.match(linked,/No eligible unassigned associates/);
+    assert.equal((await post("close",matterFields(await get("manage"),"close"))).status,303);
     const closed=await get();assert.doesNotMatch(closed,/action="\/office\/matters\/assign"/);assert.match(closed,/New assignments require an active matter/);
     assert.equal((await post("revoke",form(closed,"revoke","eligible"))).status,303);
-    assert.match(await get(),/>Revoked</);
+    assert.match(await get("history"),/>Revoked</);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE user_id='eligible'").get().n,0);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignments WHERE user_id='staff'").get().n,1);
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_assignment_history").get().n,2);
@@ -867,9 +870,11 @@ test("P03D associate detail is independently scoped, escaped and immediately rev
     for(let i=0;i<26;i++){const id="linked-"+i;insert.run(id,"LINK-"+i,"Linked "+String(i).padStart(2,"0"));link.run(id);}
     const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
     const path="/office/matters/detail?id=m1";
-    const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"same-origin");assert.match(res.headers.get("content-security-policy"),/form-action 'self'/);
-    const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);assert.match(html,/27 clients/);assert.match(html,/Page 1 of 2/);
-    assert.doesNotMatch(withoutOfficePreference(html),/<script|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);matterFields(html,"associate-edit");
+    const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"no-referrer");assert.match(res.headers.get("content-security-policy"),/form-action 'none'/);
+    const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);
+    const clients=await (await f.req(path+"&tab=clients",opts)).text();assert.match(clients,/27 clients/);assert.match(clients,/Page 1 of 2/);
+    const manage=await f.req(path+"&tab=manage",opts);assert.equal(manage.status,200);assert.equal(manage.headers.get("referrer-policy"),"same-origin");assert.match(manage.headers.get("content-security-policy"),/form-action 'self'/);const manageHtml=await manage.text();matterFields(manageHtml,"associate-edit");
+    assert.doesNotMatch(withoutOfficePreference(html)+withoutOfficePreference(clients)+withoutOfficePreference(manageHtml),/<script|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);
     const page2=await f.req(path+"&client_page=2",opts);assert.equal(page2.status,200);assert.match(await page2.text(),/Page 2 of 2/);
     const hidden=await f.req("/office/matters/detail?id=m2",opts),unknown=await f.req("/office/matters/detail?id=unknown",opts);assert.equal(hidden.status,404);assert.equal(unknown.status,404);assert.equal(await hidden.text(),await unknown.text());
     for(const q of ["&assigned_page=1","&client_page=0","&id=m2","&q=secret"])assert.equal((await f.req(path+q,opts)).status,400);
@@ -905,7 +910,7 @@ test("P03D owner assignment and revocation change access for the same authentica
     const ao={headers:{Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token"}};
     const detail="/office/matters/detail?id=m2";
     const ownerForm=async action=>{
-      const res=await f.req(detail,{headers:oh});assert.equal(res.status,200);
+      const res=await f.req(detail+"&tab=assignments",{headers:oh});assert.equal(res.status,200);
       const html=await res.text(),forms=html.split('<form class="client-edit" method="post" action="/office/matters/'+action+'">').slice(1);
       for(const candidate of forms){
         const fields=Object.fromEntries([...candidate.split("</form>")[0].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
@@ -918,7 +923,7 @@ test("P03D owner assignment and revocation change access for the same authentica
     assert.doesNotMatch(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
     assert.equal((await mutate("assign")).status,303);
     const granted=await f.req(detail,ao);assert.equal(granted.status,200);
-    const html=await granted.text();assert.match(html,/Unassigned private matter/);assert.match(html,/Other client/);assert.doesNotMatch(html,/Assignment history|OTHER PRIVATE NOTE/);matterFields(html,"associate-edit");
+    const html=await granted.text();assert.match(html,/Unassigned private matter/);const clients=await (await f.req(detail+"&tab=clients",ao)).text();assert.match(clients,/Other client/);assert.doesNotMatch(html+clients,/Assignment history|OTHER PRIVATE NOTE/);matterFields(await (await f.req(detail+"&tab=manage",ao)).text(),"associate-edit");
     assert.match(await (await f.req("/office/matters",ao)).text(),/MAT-2/);
     assert.match(await (await f.req("/office/hearings",ao)).text(),/Unassigned hearing/);
     assert.equal((await mutate("revoke")).status,303);
@@ -1167,7 +1172,7 @@ test("P03D.5 Owner staff directory, private search, profile history and session 
     assert.equal((await post("edit-profile",edit)).status,303);
     assert.equal((await post("edit-profile",edit)).status,409);
     const changed=await (await get(path)).text();assert.match(changed,/Advocate &lt;Renamed&gt;/);assert.match(changed,/Synthetic Advocate/);assert.doesNotMatch(changed,/<Renamed>/);
-    assert.match(await (await get("/office/matters/detail?id=m1")).text(),/Advocate &lt;Renamed&gt;/);
+    assert.match(await (await get("/office/matters/detail?id=m1&tab=assignments")).text(),/Advocate &lt;Renamed&gt;/);
     assert.equal((await f.req("/office/matters/detail?id=m1",{headers:ah})).status,200);
     assert.equal((await f.req("/office/staff",{headers:ah})).status,403);
     assert.equal((await f.req(path,{headers:ah})).status,403);
@@ -1344,7 +1349,7 @@ test("P03D.6 delegated edits protect owner fields and retain audit snapshots",as
     const owner=await f.login("office","staff"),associate=await f.login("office","a1");
     const oh={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"owner-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
     const ah={Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"associate-token",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
-    const path="/office/matters/detail?id=m1",get=()=>f.req(path,{headers:ah});
+    const path="/office/matters/detail?id=m1",get=()=>f.req(path+"&tab=manage",{headers:ah});
     const post=(fields,headers=ah)=>f.req("/office/matters/associate-edit",{method:"POST",headers,body:new URLSearchParams(fields)});
     const form=async()=>({...matterFields(await (await get()).text(),"associate-edit"),case_number:"123/2026",cnr_number:"brpt010000012026",forum:"Patna High Court",jurisdiction:"Bihar",stage:"Arguments"});
     const original=f.sql.prepare("SELECT * FROM matters WHERE id='m1'").get(),edit=await form();
@@ -1367,7 +1372,7 @@ test("P03D.6 delegated edits protect owner fields and retain audit snapshots",as
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM matter_clients WHERE matter_id='m1'").get().n,1);
     const history=f.sql.prepare("SELECT h.*,a.actor_id,a.action FROM associate_matter_edit_history h JOIN audit_events a ON a.id=h.audit_id").get();
     assert.equal(history.previous_stage,original.stage);assert.equal(history.resulting_stage,"Arguments");assert.equal(history.actor_name,"Synthetic Advocate");assert.equal(history.actor_id,"a1");assert.equal(history.action,"matter.associate-edit");
-    const ownerHtml=await (await f.req(path,{headers:oh})).text();assert.match(ownerHtml,/Associate case edit history/);assert.match(ownerHtml,/Synthetic Advocate/);
+    const ownerHtml=await (await f.req(path+"&tab=history",{headers:oh})).text();assert.match(ownerHtml,/Associate case edit history/);assert.match(ownerHtml,/Synthetic Advocate/);
     const stale=await form();
     f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
     assert.equal((await post(stale)).status,409);
