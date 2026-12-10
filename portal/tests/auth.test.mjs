@@ -346,6 +346,8 @@ test("owner workspace provides read-only scoped data, escaped HTML and hash-only
   assert.match(clientsHtml,/Other client/);
   assert.match(clientsHtml,/<h1>Clients<\/h1>/);
   assert.match(clientsHtml,/aria-label="Client records"/);
+  assert.match(clientsHtml,/>2 clients<\/span>/);
+  assert.doesNotMatch(clientsHtml,/>2 records<\/span>/);
   assert.doesNotMatch(clientsHtml,/<h2>Client directory<\/h2>/i);
   assert.match(clientsHtml,/Register client/);
   assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-2/);
@@ -550,15 +552,15 @@ test("P03C owner matter directory filters statuses, paginates and escapes metada
     assert.equal(page.headers.get("cache-control"),"no-store");
     assert.match(page.headers.get("content-security-policy"),/form-action 'self'/);
     const html=await page.text();
-    assert.match(html,/32 records/);assert.match(html,/Page 1 of 2/);assert.match(html,/rel="next"/);
+    assert.match(html,/32 matters/);assert.match(html,/Page 1 of 2/);assert.match(html,/rel="next"/);
     assert.match(html,/Assigned &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(html),/<script|MAT-CLOSED|MAT-ARCHIVE|Seed 29/);
     const last=await (await get("/office/matters?page=999")).text();
     assert.match(last,/Page 2 of 2/);assert.match(last,/Seed 29/);assert.match(last,/rel="prev"/);assert.doesNotMatch(last,/rel="next"/);
     const closed=await (await get("/office/matters?status=closed")).text();
-    assert.match(closed,/1 record<\/span>/);assert.match(closed,/MAT-CLOSED/);assert.doesNotMatch(withoutOfficePreference(closed),/MAT-ARCHIVE|MAT-SEED|<script/);
+    assert.match(closed,/1 matter<\/span>/);assert.match(closed,/MAT-CLOSED/);assert.doesNotMatch(withoutOfficePreference(closed),/MAT-ARCHIVE|MAT-SEED|<script/);
     const archived=await (await get("/office/matters?status=archived")).text();
     assert.match(archived,/MAT-ARCHIVE/);assert.doesNotMatch(archived,/MAT-CLOSED/);
-    assert.match(await (await get("/office/matters?status=all")).text(),/34 records/);
+    assert.match(await (await get("/office/matters?status=all")).text(),/34 matters/);
     for(const path of ["/office/matters?status=unknown","/office/matters?status=toString","/office/matters?page=0","/office/matters?page=1&page=2","/office/matters?status=active&status=all","/office/matters?q=private","/office/matters/detail?id=closed&id=archived","/office/matters/detail?id=closed&client_page=0","/office/matters/detail?id="+encodeURIComponent("\u0000")]){
       assert.equal((await get(path)).status,400,path);
     }
@@ -582,7 +584,7 @@ test("P03C linked-client pagination preserves historical associations",async()=>
     f.sql.exec("UPDATE matters SET status='closed' WHERE id='m1'");
     const s=await f.login("office","staff"),opts={headers:{Cookie:s.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
     const first=await (await f.req("/office/matters/detail?id=m1",opts)).text();
-    assert.match(first,/31 records/);assert.match(first,/Page 1 of 2/);assert.match(first,/id=m1&amp;client_page=2/);assert.doesNotMatch(first,/LC-29/);
+    assert.match(first,/31 clients/);assert.match(first,/Page 1 of 2/);assert.match(first,/id=m1&amp;client_page=2/);assert.doesNotMatch(first,/LC-29/);
     const second=await (await f.req("/office/matters/detail?id=m1&client_page=2",opts)).text();
     assert.match(second,/Page 2 of 2/);assert.match(second,/LC-29/);assert.match(second,/Archived/);assert.match(second,/Synthetic/);
     assert.doesNotMatch(second,/Other client|PRIVATE INTERNAL NOTE/);
@@ -740,7 +742,7 @@ test("Owner private search uses POST bodies, literal matching and restricted pag
     const first=await search("matters",{q:"Confidential <sample>",status:"all"});
     assert.equal(first.status,200);assert.equal(first.headers.get("cache-control"),"no-store");assert.equal(first.headers.get("referrer-policy"),"same-origin");
     assert.equal(first.headers.get("location"),null);
-    const html=await first.text();assert.match(html,/31 records/);assert.match(html,/Page 1 of 2/);assert.match(html,/name="page" value="2"/);assert.match(html,/Confidential &lt;sample&gt;/);assert.doesNotMatch(html,/href="[^"]*q=|MAT-SEARCH-30/);
+    const html=await first.text();assert.match(html,/31 matters/);assert.match(html,/Page 1 of 2/);assert.match(html,/name="page" value="2"/);assert.match(html,/Confidential &lt;sample&gt;/);assert.doesNotMatch(html,/href="[^"]*q=|MAT-SEARCH-30/);
     const last=await search("matters",{q:"Confidential <sample>",status:"all",page:"2"});assert.match(await last.text(),/MAT-SEARCH-30/);
     assert.match(await (await search("matters",{q:"brpt010000012026",status:"closed"})).text(),/MAT-CL/);
     assert.match(await (await search("matters",{q:"%_",status:"all"})).text(),/MAT-CL/);
@@ -847,7 +849,7 @@ test("P03D associate detail is independently scoped, escaped and immediately rev
     const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
     const path="/office/matters/detail?id=m1";
     const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"same-origin");assert.match(res.headers.get("content-security-policy"),/form-action 'self'/);
-    const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);
+    const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);assert.match(html,/27 clients/);assert.match(html,/Page 1 of 2/);
     assert.doesNotMatch(withoutOfficePreference(html),/<script|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);matterFields(html,"associate-edit");
     const page2=await f.req(path+"&client_page=2",opts);assert.equal(page2.status,200);assert.match(await page2.text(),/Page 2 of 2/);
     const hidden=await f.req("/office/matters/detail?id=m2",opts),unknown=await f.req("/office/matters/detail?id=unknown",opts);assert.equal(hidden.status,404);assert.equal(unknown.status,404);assert.equal(await hidden.text(),await unknown.text());
@@ -1133,7 +1135,7 @@ test("P03D.5 Owner staff directory, private search, profile history and session 
     const post=(action,fields,extra={})=>f.req("/office/staff/"+action,{method:"POST",headers:{...oh,...extra},body:new URLSearchParams(fields)});
     const dir=await get("/office/staff");assert.equal(dir.status,200);assert.match(dir.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(dir.headers.get("referrer-policy"),"same-origin");
     const listing=await dir.text();assert.match(listing,/Synthetic Advocate/);assert.match(listing,/Unmapped Advocate/);assert.match(listing,/Synthetic Accounts/);assert.doesNotMatch(listing,/client@example.test|access-a1|synthetic.jp.auth0.com/);
-    const filtered=await post("search",{q:"Synthetic Advocate",role:"associate",status:"active"});assert.equal(filtered.status,200);const filteredHtml=await filtered.text();assert.match(filteredHtml,/1 records/);assert.match(filteredHtml,/Synthetic Advocate/);assert.doesNotMatch(filteredHtml,/Unmapped Advocate|Synthetic Accounts|staff@example.test/);
+    const filtered=await post("search",{q:"Synthetic Advocate",role:"associate",status:"active"});assert.equal(filtered.status,200);const filteredHtml=await filtered.text();assert.match(filteredHtml,/1 staff member<\/span>/);assert.match(filteredHtml,/Synthetic Advocate/);assert.doesNotMatch(filteredHtml,/Unmapped Advocate|Synthetic Accounts|staff@example.test/);
     const empty=await post("search",{q:"unmatched",role:"all",status:"all"});assert.match(await empty.text(),/No staff match this filter/);
     assert.equal((await post("search",{q:"",role:"client",status:"all"})).status,400);
     assert.equal((await post("search",{q:"",role:"all",status:"all"},{Origin:"null"})).status,403);
@@ -1177,7 +1179,7 @@ test("P03D.5 staff private search and pagination never expose client accounts",a
     for(let i=0;i<27;i++){const id="staff-"+String(i).padStart(2,"0");insert.run(id,issuer,id,id+"@example.test","associate","active","Synthetic Staff "+String(i).padStart(2,"0"));}
     const owner=await f.login("office","staff"),headers={Cookie:owner.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
     const search=page=>f.req("/office/staff/search",{method:"POST",headers,body:new URLSearchParams({q:"Synthetic Staff",role:"associate",status:"active",page:String(page)})});
-    const first=await search(1);assert.equal(first.status,200);const a=await first.text();assert.match(a,/27 records/);assert.match(a,/Page 1 of 2/);assert.match(a,/Synthetic Staff 00/);assert.doesNotMatch(a,/Synthetic Staff 26|client@example.test/);
+    const first=await search(1);assert.equal(first.status,200);const a=await first.text();assert.match(a,/27 staff members/);assert.match(a,/Page 1 of 2/);assert.match(a,/Synthetic Staff 00/);assert.doesNotMatch(a,/Synthetic Staff 26|client@example.test/);
     const second=await search(2);assert.equal(second.status,200);const b=await second.text();assert.match(b,/Page 2 of 2/);assert.match(b,/Synthetic Staff 26/);assert.doesNotMatch(b,/Synthetic Staff 00|client@example.test/);
   }finally{f.sql.close();}
 });
@@ -1278,7 +1280,7 @@ test("P03D.6 associate private search and pagination include assigned closed mat
     const search=(path,q,status="all",page=1,extra={})=>f.req(path+"/search",{method:"POST",headers:{...headers,...extra},body:new URLSearchParams({q,status,page:String(page)})});
     for(const [path,q,last,first] of [["/office/matters","Pagination matter","PAGE-26","PAGE-00"],["/office/clients","Pagination client","PAGE-C-26","PAGE-C-00"]]){
       const a=await search(path,q);assert.equal(a.status,200);assert.equal(a.headers.get("cache-control"),"no-store");assert.equal(a.headers.get("referrer-policy"),"same-origin");assert.match(a.headers.get("content-security-policy"),/form-action 'self'/);
-      const html=await a.text();assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);assert.ok(html.includes(first));assert.ok(!html.includes(last));assert.doesNotMatch(html,/ARCH-SECRET|Other client|Unassigned private matter/);
+      const html=await a.text();assert.match(html,path.endsWith('/matters')?/27 matters/:/27 clients/);assert.match(html,/Page 1 of 2/);assert.ok(html.includes(first));assert.ok(!html.includes(last));assert.doesNotMatch(html,/ARCH-SECRET|Other client|Unassigned private matter/);
       const b=await search(path,q,"all",2);assert.equal(b.status,200);const body=await b.text();assert.match(body,/Page 2 of 2/);assert.ok(body.includes(last));assert.ok(!body.includes(first));
       assert.equal((await search(path,q,"archived")).status,400);
       assert.equal((await search(path,q,"all",1,{Origin:"null"})).status,403);
