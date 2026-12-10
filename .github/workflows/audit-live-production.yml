@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: '0fb722ba940fe345fe5aa886a44bc61d61be1d28'
+      AK_EXPECTED_RELEASE: '9569da2d2c02a56258ab8c506ef2f16a9a93c244'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -614,7 +614,7 @@ jobs:
             }
             checks.push({name:path,detail,pass:detail.status===200&&Object.entries(detail).filter(([k])=>k!=='status').every(([,v])=>v===true)});
           }
-          const report={release:expected.release,workerVersionReportedByOwner:'25699195-b70a-4cd8-9867-d2aeab2b4367',checks};
+          const report={release:expected.release,workerVersionReportedByOwner:'0bb11d0c-a731-4e30-afa8-3f7a1436398b',checks};
           writeFileSync('../../msme-m01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'MSME-M01 live audit failed');
@@ -664,7 +664,7 @@ jobs:
             const [h,m,raw]=await Promise.all([get(path),get(path,'text/markdown'),get('/_ak-markdown'+path+'.md')]);
             checks.push({name:'Withheld route inaccessible: '+path,pass:h.status===404&&m.status===404&&raw.status===404&&/noindex/i.test(h.headers.get('x-robots-tag')||'')});
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'25699195-b70a-4cd8-9867-d2aeab2b4367',checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'0bb11d0c-a731-4e30-afa8-3f7a1436398b',checks};
           writeFileSync('../../lib-013b-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'LIB-013B live audit failed');
@@ -704,7 +704,7 @@ jobs:
               checks.push({name:'Exact reciprocal Markdown '+p,pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&txt===readFileSync(root+'/_ak-markdown'+p+'.md','utf8')&&txt.includes(url)&&md.includes(origin+p)});
             }
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'25699195-b70a-4cd8-9867-d2aeab2b4367',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'0bb11d0c-a731-4e30-afa8-3f7a1436398b',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../del-c01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'DEL-C01 live audit failed');
           NODE
@@ -763,11 +763,11 @@ jobs:
             for(const p of ['/sitemap.xml','/feed.xml','/robots.txt','/release-manifest.json']){const r=await get(p);assert.equal(r.status,200);const body=await r.text();assert.equal(body,readFileSync(root+p,'utf8'));assert.ok(!body.includes(path));}
           });
           await test('Existing judgment PDFs remain byte-identical',async()=>{for(const p of ['/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf','/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf','/assets/judgments/2026-insc-303-sarfaesi-auction-sale.pdf']){const r=await get(p);assert.equal(r.status,200);assert.match(r.headers.get('content-type')||'',/^application\/pdf\b/i);assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(readFileSync(root+p)));}});
-          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'25699195-b70a-4cd8-9867-d2aeab2b4367',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'0bb11d0c-a731-4e30-afa8-3f7a1436398b',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../lib-014e-live-pdf-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'LIB-014E live PDF audit failed');
           NODE
-      - name: LIB-014R verify live compact directory and actual PDF download
+      - name: LIB-014S verify live compact directory, priority PDF actions, version disclosures and download
         working-directory: release-source/astro-site
         run: |
           npm install --no-save --package-lock=false playwright
@@ -810,6 +810,21 @@ jobs:
               assert.equal((await page.goto(detail)).status(),200);
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
               const panel=page.locator('[data-library-pdf]');assert.equal(await panel.count(),1);
+              assert.equal(await page.locator('.instrument-primary-files [data-library-pdf]').count(),1);
+              assert.ok(await panel.evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector('#overview'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+              assert.ok(await panel.locator('.instrument-pdf-actions a').evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>n.getBoundingClientRect().height>=44)));
+              assert.equal(await page.locator('.instrument-facts div').filter({hasText:'Jurisdiction'}).locator('dd').innerText(),'India');
+              const versions=page.locator('details.instrument-version');
+              assert.equal(await versions.count(),2);
+              assert.equal(await page.locator('details.instrument-version[open]').count(),1);
+              assert.equal(await versions.first().evaluate(n=>n.open),true);
+              assert.equal(await versions.last().evaluate(n=>n.open),false);
+              await versions.last().locator('summary').click();
+              assert.equal(await versions.last().evaluate(n=>n.open),true);
+              await versions.last().locator('summary').click();
+              assert.equal(await versions.last().evaluate(n=>n.open),false);
+              await page.locator('#versions').scrollIntoViewIfNeeded();await page.screenshot({path:'../../ui-evidence/versions-'+width+'.png'});
+
               await panel.scrollIntoViewIfNeeded();await page.screenshot({path:'../../ui-evidence/pdf-'+width+'.png'});
               const [download]=await Promise.all([page.waitForEvent('download',{timeout:30000}),panel.getByRole('link',{name:/Download PDF/}).click()]);
               const bytes=readFileSync(await download.path());assert.equal(bytes.length,908739);assert.equal(createHash('sha256').update(bytes).digest('hex'),digest);assert.equal(download.suggestedFilename(),'mediation-act-commencement-so-4384-e-2023.pdf');
