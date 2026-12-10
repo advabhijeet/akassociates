@@ -431,12 +431,12 @@ test("P03B owner client directory searches literal terms, filters status, pagina
       assert.equal((await f.req(path,opts)).status,400,path);
     }
     const detail=await f.req("/office/clients/detail?id=archived",opts);
-    assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);assert.equal(detail.headers.get("referrer-policy"),"same-origin");
+    assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'none'/);assert.equal(detail.headers.get("referrer-policy"),"no-referrer");
     const body=await detail.text();assert.match(body,/OLD-1/);assert.match(body,/Archived &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(body),/<script/);
     assert.equal((await f.req("/office/clients/detail?id=missing",opts)).status,404);
     assert.equal((await f.req("/office/clients/detail?id=c1&id=archived",opts)).status,400);
     for(const query of ["&tab=bad","&tab=","&tab=manage&tab=overview","&unexpected=x"]){assert.equal((await f.req("/office/clients/detail?id=c1"+query,opts)).status,400);}
-    const management=await f.req("/office/clients/detail?id=archived&tab=manage",opts);assert.equal(management.status,200);assert.match(management.headers.get("content-security-policy"),/form-action 'self'/);
+    const management=await f.req("/office/clients/detail?id=archived&tab=manage",opts);assert.equal(management.status,200);assert.match(management.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(management.headers.get("referrer-policy"),"same-origin");
     const managementHtml=await management.text();assert.match(managementHtml,/action="\/office\/clients\/restore"/);assert.doesNotMatch(managementHtml,/action="\/office\/clients\/edit"/);
     assert.equal((await f.req("/office/clients/detail?id=c1",{...opts,method:"POST"})).status,405);
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM clients").get().n,33);
@@ -766,7 +766,7 @@ test("Owner private search uses POST bodies, literal matching and restricted pag
     assert.match(await (await search("matters",{q:"brpt010000012026",status:"closed"})).text(),/MAT-CL/);
     assert.match(await (await search("matters",{q:"%_",status:"all"})).text(),/MAT-CL/);
     assert.match(await (await search("matters",{q:"' OR 1=1 --",status:"all"})).text(),/No matters match/);
-    const clientResult=await search("clients",{q:"Synthetic",status:"all"});assert.equal(clientResult.status,200);assert.match(await clientResult.text(),/href="\/office\/clients\/detail\?id=c1">TEST<\/a>/);
+    const clientResult=await search("clients",{q:"Synthetic",status:"all"});assert.equal(clientResult.status,200);const clientHtml=await clientResult.text();assert.match(clientHtml,/href="\/office\/clients\/detail\?id=c1">Synthetic<\/a>/);assert.match(clientHtml,/<span class="record-code">TEST<\/span>/);assert.doesNotMatch(clientHtml,/href="[^"]*q=/);
     for(const kind of ["clients","matters"]){
       assert.equal((await f.req("/office/"+kind+"?q=secret",{headers})).status,400);
       assert.equal((await f.req("/office/"+kind+"/search",{headers})).status,405);
