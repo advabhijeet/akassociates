@@ -1,3 +1,4 @@
+import {displayINR,statusPill} from "./office-ui.mjs";
 // P04.2D: authenticated, server-rendered financial projection.
 import {canPerformBillingAction} from "./billing-policy.mjs";
 import {feeArrangementToken} from "./fee-arrangement-mutations.mjs";
@@ -30,7 +31,7 @@ const LIMIT=25;
 function pages(total,requested){const max=Math.max(1,Math.ceil(total/LIMIT));return {max,page:Math.min(Number(requested),max)};}
 const pager=(page,max,make)=>'<nav class="client-pagination" aria-label="Record pages">'+(page>1?link(make(page-1),"Previous"):"")+'<span>Page '+page+' of '+max+'</span>'+(page<max?link(make(page+1),"Next"):"")+'</nav>';
 const labels={fixed:"Fixed",appearance:"Per appearance",stage:"Stage-based",retainer_monthly:"Monthly retainer",hourly:"Hourly",consultation_fixed:"Fixed consultation",consultation_rate:"Per consultation"};
-const money=n=>"INR "+formatINRPaise(n);
+const money=displayINR;
 const today=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10);
 const state=(v)=>v.status==="ended"?"Ended":v.effective_start_on>today()?"Recorded — future start":v.effective_end_on&&v.effective_end_on<today()?"Recorded — term elapsed":"Recorded — active";
 const core=" FROM fee_arrangements a JOIN fee_arrangement_current x ON x.arrangement_id=a.id JOIN fee_arrangement_versions v ON v.audit_id=x.version_id JOIN clients c ON c.id=a.client_id JOIN billing_profile_versions b ON b.audit_id=v.billing_profile_version_id LEFT JOIN matters m ON m.id=a.matter_id";
@@ -56,7 +57,7 @@ async function list(db,url,owner){
   const total=await count(db,"SELECT COUNT(*) n"+core+where,args),{page,max}=pages(total,requested);
   const records=await rows(db,"SELECT "+baseFields+core+where+" ORDER BY c.client_code,a.id LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]);
   const filters=["all","active","ended"].map(s=>link(href(FEE_BASE,{...(client!==null?{client}:{}),status:s}),s==="all"?"All":s==="active"?"Recorded active":"Ended")).join(" · ");
-  return response(panel("Fee arrangements",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'fee arrangement':'fee arrangements')+' · '+(owner?"To create an arrangement, open a registered client billing profile.":"Read-only current financial terms.")+'</p>'+table(["Client code","Billing name","Matter code","Recorded status","Effective start"],records.map(r=>[link(feeDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.effective_start_on)]))+pager(page,max,n=>href(FEE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
+  return response(panel("Fee arrangements",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'fee arrangement':'fee arrangements')+' · '+(owner?"To create an arrangement, open a registered client billing profile.":"Read-only current financial terms.")+'</p>'+table(["Client code","Billing name","Matter code","Recorded status","Effective start"],records.map(r=>[link(feeDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),statusPill(state(r)),esc(r.effective_start_on)]))+pager(page,max,n=>href(FEE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
 }
 async function detail(db,url,raw,owner){
   if(!allowed(url,owner?["id","version","page"]:["id"]))return invalid();

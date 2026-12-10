@@ -1,3 +1,4 @@
+import {displayINR,statusPill} from "./office-ui.mjs";
 // P04.2E.3: private quotation workspace; no client release or financial posting.
 import {canPerformBillingAction} from "./billing-policy.mjs";
 import {quotationToken} from "./quotation-mutations.mjs";
@@ -30,7 +31,7 @@ const LIMIT=25;
 function pages(total,requested){const max=Math.max(1,Math.ceil(total/LIMIT));return {max,page:Math.min(Number(requested),max)};}
 const pager=(page,max,make)=>'<nav class="client-pagination" aria-label="Record pages">'+(page>1?link(make(page-1),"Previous"):"")+'<span>Page '+page+' of '+max+'</span>'+(page<max?link(make(page+1),"Next"):"")+'</nav>';
 const labels={fixed:"Fixed",appearance:"Per appearance",stage:"Stage-based",retainer_monthly:"Monthly retainer",hourly:"Hourly",consultation_fixed:"Fixed consultation",consultation_rate:"Per consultation"};
-const money=n=>"INR "+formatINRPaise(n);
+const money=displayINR;
 const today=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10);
 const state=v=>({draft:"Draft",approved:"Approved",withdrawn:"Withdrawn"})[v.status]+(v.status!=="withdrawn"&&v.valid_until&&v.valid_until<today()?" — validity elapsed":"");
 const core=" FROM fee_quotations q JOIN fee_quotation_current x ON x.quotation_id=q.id JOIN fee_quotation_versions v ON v.audit_id=x.version_id JOIN clients c ON c.id=q.client_id JOIN billing_profile_versions b ON b.audit_id=v.billing_profile_version_id LEFT JOIN matters m ON m.id=q.matter_id";
@@ -60,7 +61,7 @@ async function list(db,url){
   const total=await count(db,"SELECT COUNT(*) n"+core+where,args),{page,max}=pages(total,requested);
   const records=await rows(db,"SELECT "+fields+core+where+" ORDER BY c.client_code,q.id LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]);
   const filters=["all","draft","approved","withdrawn"].map(s=>link(href(QUOTE_BASE,{...(client!==null?{client}:{}),status:s}),s[0].toUpperCase()+s.slice(1))).join(" · ");
-  return response(panel("Quotations",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'quotation':'quotations')+' · Open a registered client billing profile to prepare a quotation.</p>'+table(["Client code","Billing name","Matter code","Latest status","Retained approval","Quotation date"],records.map(r=>[link(quotationDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.approved_version_id?"Yes":"No"),esc(r.proposed_on)]))+pager(page,max,n=>href(QUOTE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
+  return response(panel("Quotations",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'quotation':'quotations')+' · Open a registered client billing profile to prepare a quotation.</p>'+table(["Client code","Billing name","Matter code","Latest status","Retained approval","Quotation date"],records.map(r=>[link(quotationDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),statusPill(state(r)),esc(r.approved_version_id?"Yes":"No"),esc(r.proposed_on)]))+pager(page,max,n=>href(QUOTE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
 }
 async function formFields(raw,action,id,revision="",profile="",matter=""){
   const token=await quotationToken(raw,action,id,revision,profile,matter);

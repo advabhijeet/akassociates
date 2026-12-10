@@ -1,0 +1,42 @@
+# Office UI redesign — component standards and screen acceptance
+
+Baseline: UI-01, PR #155, merged main add8110e795255d986a28e55568d90c676837a07. Backlog sources: PR #155 comments 7574335870 and 7574996144, Owner's direction to redesign each screen and defer minor cosmetic findings to consolidated phases.
+
+## UI-02A: shared visual primitives (first implementation)
+- Preserve the black/cream/gold brand, compact desktop navigation, mobile overlay drawer and existing responsive shell.
+- Shared office-only CSS in src/office-ui.mjs: spacing scale, surface and control radius, heading hierarchy, input borders, minimum control heights, focus treatment, empty states and restrained status treatments. Include it in the existing stylesheet hash; do not introduce external assets or relax CSP.
+- Status pills retain the existing label text; use fixed classes, escaped labels and a neutral fallback. Meaning must not depend on colour. Active is not a grant of permission; approved quotation is not acceptance, payment or delivery.
+- Reuse known client type labels; do not change stored codes or expose hidden records.
+- Currency display uses exact integer paise, two decimal places and Indian grouping. Keep canonical ungrouped numeric form inputs, arithmetic, storage and validation unchanged.
+- Scope of this increment: office shell styles and initial directory presentation, not complete individual page redesigns. The client portal/authentication UI is a separate later phase.
+
+## Screen-level implementation and acceptance inventory
+
+| Screen or workflow | Phase | Required visual/usability result |
+|---|---|---|
+| Owner and Associate dashboards | UI-02C | Compact metrics, useful authorized quick actions, responsive upcoming hearings; replace explanatory placeholders where meaningful |
+| Accounts dashboard | UI-02C | Authorized billing/fee/quotation summaries only; no fabricated receivables, invoices or cash balances |
+| Clients directory (Owner / Associate) | UI-02B | Compact toolbar, correct counts, searchable/filterable list, desktop table and readable mobile records; no new access for Associate |
+| Client detail, edit, registration, archive/restore | UI-02B / UI-03 | Clear identity and status, contextual actions, compact detail fields, consistent forms and validation; preserve archive safeguards |
+| Matters directory and detail | UI-02B | Title and code readable, linked clients and assignments clear; preserve role-specific projections and matter status |
+| Matter registration, edits, assignments, delegated edits and history | UI-03 | Organized fields, grouped related controls, clear edit/history distinction and confirmation; no role or state expansion |
+| Hearings directory and detail | UI-02B | Compact date and status filters, readable mobile records, remove redundant headings, preserve matter links and scope |
+| Scheduling, rescheduling, disposition, publication drafts and approvals | UI-03 | Clear state transitions, grouped forms and feedback; preserve Owner/Associate/Client confidentiality and publication boundary |
+| Staff directory, profile, onboarding | UI-02B / UI-03 / UI-04 | Compact role/status filters, staff identity and profile clarity, usable invitation/verification/activation controls without conflating their distinct steps |
+| Billing profiles directory and details | UI-02D | Remove repeated workspace navigation, readable profile metadata and registered status; preserve Accounts projection and Owner-only edits |
+| Fee arrangements directory and detail/history | UI-02D | Correct amounts, visible selected version, understandable history labels/actions, responsive components and instalments; read-only snapshots remain immutable |
+| Fee arrangement creation/revision/end | UI-03 | Consistent inputs, contextual fee basis and schedule fields, clear reasons/confirmations; retain canonical numeric input and validation |
+| Quotations directory and detail/history | UI-02D | Distinguish current, retained approval, replacement and historical states; readable history and money; quotation identifiers depend on P04.3 numbering, not fabricated in UI-02 |
+| Quotation creation/revision/approval/reopen/withdraw | UI-03 | Clear terms, versions, contextual actions and validation; no delivery/client acceptance features or new financial mutations |
+| My account | UI-04 | Meaningful verified staff identity/designation, compact profile, session and access information; do not rewrite historical actor identity |
+| Login, logout, session expiry and browser error pages | UI-04 | Branded, accessible HTML for browser flows where appropriate; preserve API response contracts and authentication/authorization security |
+| Client portal dashboard, matter details, hearings and published updates | UI-04 / UI-05 | Separate client-facing visual hierarchy and responsive review; never expose internal notes, staff-only controls or financial metadata beyond existing permission |
+| Every implemented route, all role variants | UI-05 | Integrated visual, responsive, keyboard, screen-reader semantics, consistency and usability audit, with explicit findings and evidence |
+
+## Acceptance and deferral rules
+1. Each phase has a bounded candidate, code review, CI, local regression, staging dry run, explicit staging deployment and representative live desktop/mobile acceptance. Preserve accepted baseline and rollback references. No automatic production portal deployment.
+2. Review the actual individual screens, not just the shell. For each changed screen record route, role, viewport, permitted actions, empty/filter/pagination states where applicable, defects and disposition. At minimum verify desktop and narrow mobile; short-height drawer and keyboard behavior in UI-05.
+3. Maintain scope and server-side permission enforcement, origin/session safeguards, output escaping, fixed CSP, form field contracts, pagination and audit/financial integrity. No schema changes in presentation phases unless separately specified and accepted.
+4. Fix security, data-integrity, authorization, broken navigation and materially unusable controls before acceptance. Record other refinements in the appropriate subsequent phase; consolidate rather than repeatedly deploy isolated cosmetic changes.
+5. Previously deferred UI-01 live checks: final drawer Escape/outside tap, desktop restoration and actual historical return-link navigation. Automated coverage and canonical destinations verified, but these interactions require integrated live acceptance.
+6. Further backlog: mobile record cards versus accessible horizontal tables, compact filter toolbars, status labels, meaningful actor display names, quotation references and currency display, duplicate headings, useful role dashboards. Do not imply these are completed merely because a shared component exists.
