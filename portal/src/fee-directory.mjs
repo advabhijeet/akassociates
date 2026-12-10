@@ -56,7 +56,7 @@ async function list(db,url,owner){
   const total=await count(db,"SELECT COUNT(*) n"+core+where,args),{page,max}=pages(total,requested);
   const records=await rows(db,"SELECT "+baseFields+core+where+" ORDER BY c.client_code,a.id LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]);
   const filters=["all","active","ended"].map(s=>link(href(FEE_BASE,{...(client!==null?{client}:{}),status:s}),s==="all"?"All":s==="active"?"Recorded active":"Ended")).join(" · ");
-  return response(panel("Fee arrangements",'<p>'+filters+'</p><p class="module-note">'+total+' records · '+(owner?"To create an arrangement, open a registered client billing profile.":"Read-only current financial terms.")+'</p>'+table(["Client code","Billing name","Matter code","Recorded status","Effective start"],records.map(r=>[link(feeDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.effective_start_on)]))+pager(page,max,n=>href(FEE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
+  return response(panel("Fee arrangements",'<p>'+filters+'</p><p class="module-note">'+total+' '+(total===1?'fee arrangement':'fee arrangements')+' · '+(owner?"To create an arrangement, open a registered client billing profile.":"Read-only current financial terms.")+'</p>'+table(["Client code","Billing name","Matter code","Recorded status","Effective start"],records.map(r=>[link(feeDetailHref(r.id),r.client_code),esc(r.billing_name),esc(r.matter_code??"Independent"),esc(state(r)),esc(r.effective_start_on)]))+pager(page,max,n=>href(FEE_BASE,{...(client!==null?{client}:{}),status,page:String(n)}))));
 }
 async function detail(db,url,raw,owner){
   if(!allowed(url,owner?["id","version","page"]:["id"]))return invalid();
