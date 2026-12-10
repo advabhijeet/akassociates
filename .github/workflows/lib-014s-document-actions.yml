@@ -1,0 +1,109 @@
+name: LIB-014S document actions and version history
+on:
+  push:
+    branches: [ci/lib-014s-document-actions]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0fb722ba940fe345fe5aa886a44bc61d61be1d28
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9569da2d2c02a56258ab8c506ef2f16a9a93c244
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build baseline and candidate
+        run: |
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production) || exit 1
+          done
+      - name: Exact asset scope and PDF regression
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-library-pdf-serving.mjs
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('../../baseline/astro-site/dist-production')
+          b=pathlib.Path('dist-production')
+          def files(root):
+              return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          x,y=files(a),files(b)
+          assert x.keys()==y.keys()
+          allowed=set()
+          for slug in ['delhi-e-filing-rule-3-4-amendment-2026','delhi-high-court-e-filing-rules-2021','mediation-act-commencement-so-4384-e-2023']:
+              allowed.update(['library/'+slug+'.html','_ak-markdown/library/'+slug+'.html.md'])
+          changed={p for p in x if x[p]!=y[p]}
+          assert changed<=allowed and 'library/mediation-act-commencement-so-4384-e-2023.html' in changed,changed
+          assert len(json.loads((b/'release-manifest.json').read_text())['urls'])==116
+          assert len(list((b/'_ak-markdown').rglob('*.md')))==81
+          assert len(list(b.rglob('*.pdf')))==4
+          print('Exact changed files:',sorted(changed))
+          PY
+      - name: Install Chromium
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Actual PDF download regression
+        working-directory: candidate/astro-site
+        run: node scripts/test-library-pdf-browser.mjs
+      - name: Verify prominent actions, native version disclosures and mobile fit
+        working-directory: candidate/astro-site
+        run: |
+          mkdir -p ../../evidence
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createServer} from 'node:http';
+          import {resolve} from 'node:path';
+          import {chromium} from 'playwright';
+          const root=resolve('dist-production');
+          const mime=p=>p.endsWith('.html')?'text/html':p.endsWith('.js')?'application/javascript':p.endsWith('.css')?'text/css':p.endsWith('.pdf')?'application/pdf':p.endsWith('.jpg')?'image/jpeg':p.endsWith('.png')?'image/png':'application/octet-stream';
+          const server=createServer((req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;res.writeHead(200,{'Content-Type':mime(p)});res.end(readFileSync(resolve(root,'.'+p)));}catch{res.writeHead(404);res.end();}});
+          await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+          const browser=await chromium.launch({headless:true}),report=[];
+          try{
+            for(const width of [1280,768,390]){
+              const page=await browser.newPage({viewport:{width,height:900}});await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+              for(const slug of ['mediation-act-commencement-so-4384-e-2023','delhi-high-court-e-filing-rules-2021','delhi-e-filing-rule-3-4-amendment-2026']){
+                assert.equal((await page.goto(origin+'/library/'+slug+'.html')).status(),200);
+                for(const label of ['I acknowledge','Decline']){const b=page.getByRole('button',{name:label,exact:true});if(await b.isVisible())await b.click();}
+                const versions=page.locator('details.instrument-version');assert.ok(await versions.count()>=1);assert.equal(await page.locator('details.instrument-version[open]').count(),1);assert.ok(await versions.first().evaluate(n=>n.open));
+                for(let i=1;i<await versions.count();i++){const v=versions.nth(i);assert.equal(await v.evaluate(n=>n.open),false);await v.locator('summary').click();assert.ok(await v.evaluate(n=>n.open));await v.locator('summary').click();}
+                const panel=page.locator('[data-library-pdf]');
+                if(slug.startsWith('mediation')){
+                  assert.equal(await panel.count(),1);assert.equal(await page.locator('.instrument-primary-files [data-library-pdf]').count(),1);
+                  assert.equal(await panel.locator('a[href]').count(),2);assert.equal(await panel.getByRole('link',{name:/Download PDF/}).getAttribute('download'),'mediation-act-commencement-so-4384-e-2023.pdf');
+                  assert.ok(await panel.locator('.instrument-pdf-actions a').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44)));
+                  assert.ok(await panel.evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector('#overview'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+                  assert.equal(await page.locator('.instrument-facts div').filter({hasText:'Jurisdiction'}).locator('dd').innerText(),'India');
+                  await panel.scrollIntoViewIfNeeded();await page.screenshot({path:'../../evidence/pdf-actions-'+width+'.png'});
+                  await page.locator('#versions').scrollIntoViewIfNeeded();await page.screenshot({path:'../../evidence/versions-'+width+'.png'});
+                }else{assert.equal(await panel.count(),0);assert.equal(await page.locator('.instrument-primary-files').count(),0);}
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              }
+              assert.deepEqual(errors,[]);report.push({width,prominentActions:true,latestOpen:true,previousCollapsed:true,scopeVerified:true,noOverflow:true,errors});await page.close();
+            }
+          }finally{await browser.close();await new Promise(r=>server.close(r));}
+          writeFileSync('../../evidence/actions-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-014s-ui-evidence
+          path: evidence/
