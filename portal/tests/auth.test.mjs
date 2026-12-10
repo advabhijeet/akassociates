@@ -2,9 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
+import {createHash} from "node:crypto";
 import {createAuthHandler, exchange} from "../src/auth.mjs";
 import {ATTEMPT_CAP, AUTH_LIMITS, checkAuthLimit, cleanupExpired} from "../src/auth-safeguards.mjs";
 import worker from "../src/worker.mjs";
+// Allow only the independently pinned, exact preference script in office HTML.
+const expectedSidebarScript="(()=>{const control=document.getElementById(\"sidebar-collapsed\");if(!control)return;const key=\"ak-office-sidebar-collapsed-v1\";const restore=()=>{try{control.checked=localStorage.getItem(key)===\"1\"}catch{}};restore();control.addEventListener(\"change\",()=>{try{localStorage.setItem(key,control.checked?\"1\":\"0\")}catch{}});window.addEventListener(\"pageshow\",restore)})();";
+const withoutOfficePreference=html=>html.replace("<script>"+expectedSidebarScript+"</script>","");
 const origin="https://portal-staging.chambersofak.in";
 const issuer="https://synthetic.jp.auth0.com/";
 const accessIssuer="https://synthetic.cloudflareaccess.com";
@@ -304,7 +309,7 @@ test("logout return page is fixed and does not automatically sign out shared Acc
   const body=await r.text();
   assert.match(body,/href="\/cdn-cgi\/access\/logout"/);
   assert.match(body,/all applications/);
-  assert.doesNotMatch(body,/evil\.example|<script|http-equiv/i);
+  assert.doesNotMatch(withoutOfficePreference(body),/evil\.example|<script|http-equiv/i);
   assert.equal(r.headers.get("location"),null);
   assert.equal((await f.req("/api/client/session",{headers:{Cookie:s.cookie}})).status,200);
   assert.deepEqual(await (await f.req("/")).json(),{status:"staging",office:"/office",client:"/client"});
@@ -328,12 +333,15 @@ test("owner workspace provides read-only scoped data, escaped HTML and hash-only
   assert.match(html,/Upcoming hearings/);
   assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.match(html,/Unassigned private matter/);
-  assert.doesNotMatch(html,/<script|PRIVATE INTERNAL NOTE|staff@example.test|OTHER PRIVATE NOTE/);
+  assert.doesNotMatch(withoutOfficePreference(html),/<script|PRIVATE INTERNAL NOTE|staff@example.test|OTHER PRIVATE NOTE/);
   const style=html.match(/<style>([\s\S]*?)<\/style>/)[1];
   const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(style)));
   const policy=r.headers.get("content-security-policy");
   assert.ok(policy.includes("style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'"));
   assert.doesNotMatch(policy,/unsafe-inline|unsafe-eval/);
+  assert.equal(html.match(/<script>/g)?.length,1);
+  assert.ok(html.includes("<script>"+expectedSidebarScript+"</script>"));
+  assert.equal(policy.split("; ").find(x=>x.startsWith("script-src ")),"script-src 'sha256-"+createHash("sha256").update(expectedSidebarScript).digest("base64")+"'");
   assert.match(await (await f.req("/office/clients",opts)).text(),/Other client/);
   assert.match(await (await f.req("/office/matters",opts)).text(),/MAT-2/);
   assert.match(await (await f.req("/office/hearings",opts)).text(),/Unassigned hearing/);
@@ -390,7 +398,7 @@ test("P03B owner client directory searches literal terms, filters status, pagina
     assert.match(second,/Page 2 of 2/);assert.match(second,/Seed 29/);assert.match(second,/rel="prev"/);assert.doesNotMatch(second,/rel="next"/);
     assert.match(await (await f.req("/office/clients?page=999",opts)).text(),/Page 2 of 2/);
     const archived=await (await f.req("/office/clients?status=archived",opts)).text();
-    assert.match(archived,/OLD-1/);assert.match(archived,/Archived &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.doesNotMatch(archived,/<script|SEED-0/);
+    assert.match(archived,/OLD-1/);assert.match(archived,/Archived &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.doesNotMatch(withoutOfficePreference(archived),/<script|SEED-0/);
     const search=(q,status="active",page="1")=>f.req("/office/clients/search",{method:"POST",body:new URLSearchParams({q,status,page}),headers:{...opts.headers,Origin:origin,"Content-Type":"application/x-www-form-urlencoded"}});
     assert.match(await (await search("old-1","all")).text(),/OLD-1/);
     assert.match(await (await search("synthetic")).text(),/Synthetic/);
@@ -399,13 +407,13 @@ test("P03B owner client directory searches literal terms, filters status, pagina
     const injection=await (await search("' OR 1=1 --")).text();
     assert.match(injection,/No clients match/);assert.doesNotMatch(injection,/SEED-0/);
     const reflected=await (await search('"><script>')).text();
-    assert.doesNotMatch(reflected,/<script/);
+    assert.doesNotMatch(withoutOfficePreference(reflected),/<script/);
     for(const path of ["/office/clients?status=bad","/office/clients?page=0","/office/clients?page=1&page=2","/office/clients?q=a&q=b","/office/clients?unexpected=x","/office/clients?q="+"a".repeat(101)]){
       assert.equal((await f.req(path,opts)).status,400,path);
     }
     const detail=await f.req("/office/clients/detail?id=archived",opts);
     assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(detail.headers.get("referrer-policy"),"same-origin");
-    const body=await detail.text();assert.match(body,/OLD-1/);assert.match(body,/Archived &lt;script&gt;/);assert.doesNotMatch(body,/<script/);
+    const body=await detail.text();assert.match(body,/OLD-1/);assert.match(body,/Archived &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(body),/<script/);
     assert.equal((await f.req("/office/clients/detail?id=missing",opts)).status,404);
     assert.equal((await f.req("/office/clients/detail?id=c1&id=archived",opts)).status,400);
     assert.equal((await f.req("/office/clients/detail?id=c1",{...opts,method:"POST"})).status,405);
@@ -538,11 +546,11 @@ test("P03C owner matter directory filters statuses, paginates and escapes metada
     assert.match(page.headers.get("content-security-policy"),/form-action 'self'/);
     const html=await page.text();
     assert.match(html,/32 records/);assert.match(html,/Page 1 of 2/);assert.match(html,/rel="next"/);
-    assert.match(html,/Assigned &lt;script&gt;/);assert.doesNotMatch(html,/<script|MAT-CLOSED|MAT-ARCHIVE|Seed 29/);
+    assert.match(html,/Assigned &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(html),/<script|MAT-CLOSED|MAT-ARCHIVE|Seed 29/);
     const last=await (await get("/office/matters?page=999")).text();
     assert.match(last,/Page 2 of 2/);assert.match(last,/Seed 29/);assert.match(last,/rel="prev"/);assert.doesNotMatch(last,/rel="next"/);
     const closed=await (await get("/office/matters?status=closed")).text();
-    assert.match(closed,/1 record<\/span>/);assert.match(closed,/MAT-CLOSED/);assert.doesNotMatch(closed,/MAT-ARCHIVE|MAT-SEED|<script/);
+    assert.match(closed,/1 record<\/span>/);assert.match(closed,/MAT-CLOSED/);assert.doesNotMatch(withoutOfficePreference(closed),/MAT-ARCHIVE|MAT-SEED|<script/);
     const archived=await (await get("/office/matters?status=archived")).text();
     assert.match(archived,/MAT-ARCHIVE/);assert.doesNotMatch(archived,/MAT-CLOSED/);
     assert.match(await (await get("/office/matters?status=all")).text(),/34 records/);
@@ -552,7 +560,7 @@ test("P03C owner matter directory filters statuses, paginates and escapes metada
     const detail=await get("/office/matters/detail?id=closed");assert.equal(detail.status,200);
     assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
     assert.equal(detail.headers.get("referrer-policy"),"same-origin");
-    const d=await detail.text();assert.match(d,/MAT-CLOSED/);assert.match(d,/BRPT010000012026/);assert.match(d,/Forum &amp; court/);assert.match(d,/Bihar/);assert.match(d,/Commercial/);assert.match(d,/Evidence/);assert.match(d,/Associated clients/);assert.match(d,/Other client/);assert.match(d,/href="\/office\/clients\/detail\?id=c1"/);assert.doesNotMatch(d,/<script|PRIVATE INTERNAL NOTE/);
+    const d=await detail.text();assert.match(d,/MAT-CLOSED/);assert.match(d,/BRPT010000012026/);assert.match(d,/Forum &amp; court/);assert.match(d,/Bihar/);assert.match(d,/Commercial/);assert.match(d,/Evidence/);assert.match(d,/Associated clients/);assert.match(d,/Other client/);assert.match(d,/href="\/office\/clients\/detail\?id=c1"/);assert.doesNotMatch(withoutOfficePreference(d),/<script|PRIVATE INTERNAL NOTE/);
     assert.equal((await get("/office/matters/detail?id=missing")).status,404);
     assert.match(await (await get("/office/matters/detail?id=archived")).text(),/No linked clients recorded/);
     assert.equal((await f.req("/office/matters/detail?id=closed",{...opts,method:"POST"})).status,405);
@@ -619,7 +627,7 @@ test("P03C authenticated matter create and edit forms persist metadata and multi
     };
     const newPage=await get("/office/matters/new");
     assert.equal(newPage.status,200);assert.equal(newPage.headers.get("cache-control"),"no-store");assert.equal(newPage.headers.get("referrer-policy"),"same-origin");assert.match(newPage.headers.get("content-security-policy"),/form-action 'self'/);
-    const html=await newPage.text();assert.match(html,/name="client_id" value="c1"/);assert.match(html,/name="client_id" value="c2"/);assert.match(html,/Name &lt;script&gt;/);assert.doesNotMatch(html,/Archived invisible|<script/);
+    const html=await newPage.text();assert.match(html,/name="client_id" value="c1"/);assert.match(html,/name="client_id" value="c2"/);assert.match(html,/Name &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(html),/Archived invisible|<script/);
     assert.match(await (await get("/office/matters")).text(),/href="\/office\/matters\/new"/);
     const fields={...matterFields(html,"create"),...syntheticMatterFields};
     assert.equal((await post("create",fields,[])).status,400);
@@ -635,7 +643,7 @@ test("P03C authenticated matter create and edit forms persist metadata and multi
     assert.match(m.matter_code,/^MAT-[A-F0-9]{12}$/);assert.equal(m.cnr_number,"BRPT010000012026");
     assert.equal((await post("create",fields,["c1","c2"])).status,409);
     const detail=await get(path);assert.equal(detail.status,200);assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
-    const body=await detail.text();assert.match(body,/Synthetic &lt;matter&gt;/);assert.match(body,/Associated clients/);assert.match(body,/Other client/);assert.doesNotMatch(body,/<script/);
+    const body=await detail.text();assert.match(body,/Synthetic &lt;matter&gt;/);assert.match(body,/Associated clients/);assert.match(body,/Other client/);assert.doesNotMatch(withoutOfficePreference(body),/<script/);
     const edit={...matterFields(body,"edit"),...syntheticMatterFields,title:"Updated synthetic",stage:"Arguments"};
     assert.equal((await post("edit",edit,["c1"])).status,400);
     assert.equal((await post("edit",edit)).status,303);assert.equal((await post("edit",edit)).status,409);
@@ -835,7 +843,7 @@ test("P03D associate detail is independently scoped, escaped and immediately rev
     const path="/office/matters/detail?id=m1";
     const res=await f.req(path,opts);assert.equal(res.status,200);assert.equal(res.headers.get("cache-control"),"no-store");assert.equal(res.headers.get("referrer-policy"),"same-origin");assert.match(res.headers.get("content-security-policy"),/form-action 'self'/);
     const html=await res.text();assert.match(html,/Assigned &lt;script&gt;alert\(1\)&lt;\/script&gt;/);assert.match(html,/BRPT010000012026/);assert.match(html,/Evidence/);assert.match(html,/Bihar/);assert.match(html,/27 records/);assert.match(html,/Page 1 of 2/);
-    assert.doesNotMatch(html,/<script|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);matterFields(html,"associate-edit");
+    assert.doesNotMatch(withoutOfficePreference(html),/<script|Assignment history|Assigned staff|staff@example.test|Archived secret|Other client|Unassigned private matter|PRIVATE INTERNAL NOTE|\/office\/clients\/detail/);matterFields(html,"associate-edit");
     const page2=await f.req(path+"&client_page=2",opts);assert.equal(page2.status,200);assert.match(await page2.text(),/Page 2 of 2/);
     const hidden=await f.req("/office/matters/detail?id=m2",opts),unknown=await f.req("/office/matters/detail?id=unknown",opts);assert.equal(hidden.status,404);assert.equal(unknown.status,404);assert.equal(await hidden.text(),await unknown.text());
     for(const q of ["&assigned_page=1","&client_page=0","&id=m2","&q=secret"])assert.equal((await f.req(path+q,opts)).status,400);
@@ -918,7 +926,7 @@ test("P03D owner hearing forms and filters preserve private notes and exclude te
     const location=new URL(created.headers.get("location"));assert.equal(location.pathname,"/office/hearings/detail");
     const id=location.searchParams.get("id"),path=location.pathname+location.search;
     assert.equal((await post("workflow/schedule",create)).status,409);
-    const detail=await get(path);assert.equal(detail.status,200);const detailHtml=await detail.text();assert.match(detailHtml,/Private &lt;script&gt;/);assert.doesNotMatch(detailHtml,/<script>/);
+    const detail=await get(path);assert.equal(detail.status,200);const detailHtml=await detail.text();assert.match(detailHtml,/Private &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(detailHtml),/<script>/);
     assert.match(await (await get("/office")).text(),/Synthetic current hearing/);
     assert.match(await (await get("/office/hearings")).text(),/Synthetic current hearing/);
     assert.doesNotMatch(await (await get("/office/hearings?status=all")).text(),/Private &lt;script&gt;|PRIVATE INTERNAL NOTE/);
@@ -1417,7 +1425,7 @@ test("P04.1D Owner billing directory, private search, create/revise and archived
     assert.equal((await post(base+"/profiles/create",create)).status,303);
     assert.equal((await post(base+"/profiles/create",create)).status,409);
     const revised=await get(detail),revisionHtml=await revised.text();
-    assert.match(revisionHtml,/Synthetic &lt;script&gt;billing&lt;\/script&gt;/);assert.doesNotMatch(revisionHtml,/<script/);
+    assert.match(revisionHtml,/Synthetic &lt;script&gt;billing&lt;\/script&gt;/);assert.doesNotMatch(withoutOfficePreference(revisionHtml),/<script/);
     assert.match(revisionHtml,/Billing profile history/);
     const revise={...fields(revisionHtml),billing_name:"Current billing name",billing_address:"New address",reason:"Owner private correction"};
     assert.equal((await post(base+"/profiles/revise",revise)).status,303);
@@ -1500,7 +1508,7 @@ test("P04.2D Owner fee workspace: eligible picker, multi-row create/revise/end, 
     const fields=(html)=>hidden(html.match(/<form class="client-edit" method="post"[\s\S]*?<\/form>/)[0]);
     const billing=await get("/office/billing/profiles/detail?id=c1");
     assert.equal((await post("/office/billing/profiles/create",new URLSearchParams({...hidden(await billing.text()),billing_name:"Synthetic bill",billing_address:"Address"}))).status,303);
-    const picker=await get(base+"/new?client=c1");assert.equal(picker.status,200);const pick=await picker.text();assert.match(pick,/MAT-1/);assert.doesNotMatch(pick,/MAT-2|Unassigned private matter|PRIVATE INTERNAL NOTE|<script/);
+    const picker=await get(base+"/new?client=c1");assert.equal(picker.status,200);const pick=await picker.text();assert.match(pick,/MAT-1/);assert.doesNotMatch(withoutOfficePreference(pick),/MAT-2|Unassigned private matter|PRIVATE INTERNAL NOTE|<script/);
     assert.equal((await get(base+"/new?client=c1&matter=m2")).status,404);
     assert.equal((await get(base+"/new?client=c1&matter=m1&components=51")).status,400);
     const form=await get(base+"/new?client=c1&matter=m1&components=2&instalments=2");assert.equal(form.status,200);assert.match(form.headers.get("content-security-policy"),/form-action 'self'/);
@@ -1509,7 +1517,7 @@ test("P04.2D Owner fee workspace: eligible picker, multi-row create/revise/end, 
     const created=await post(base+"/create",terms(formHtml,"Old private scope"));assert.equal(created.status,303);
     const url=new URL(created.headers.get("location")),id=url.searchParams.get("id"),detail=url.pathname+url.search;
     assert.equal((await get(base+"?client=c1")).status,200);
-    const initial=await get(detail);assert.equal(initial.status,200);const html=await initial.text();assert.match(html,/Drafting &lt;script&gt;/);assert.doesNotMatch(html,/<script/);assert.match(html,/PRIVATE AGREEMENT BASIS/);
+    const initial=await get(detail);assert.equal(initial.status,200);const html=await initial.text();assert.match(html,/Drafting &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(html),/<script/);assert.match(html,/PRIVATE AGREEMENT BASIS/);
     assert.ok(html.includes('href="'+detail+'">Current</a>'));
     const initialSnapshot=await get(detail+"&version="+id);
     assert.equal(initialSnapshot.status,200);
@@ -1585,7 +1593,7 @@ test("P04.2E.3 Accounts quotation draft and Owner approval, replacement and with
     const created=await post(base+"/create",terms(await editor.text(),"create","Original proposal"));assert.equal(created.status,303);
     const u=new URL(created.headers.get("location")),id=u.searchParams.get("id"),detail=u.pathname+u.search;
     const draft=await get(detail);assert.equal(draft.status,200);assert.match(draft.headers.get("content-security-policy"),/form-action 'none'/);
-    const draftHtml=await draft.text();assert.match(draftHtml,/Current draft/);assert.match(draftHtml,/Terms &lt;script&gt;/);assert.doesNotMatch(draftHtml,/<script|Quotation history|name="csrf"|PRIVATE INTERNAL NOTE/);
+    const draftHtml=await draft.text();assert.match(draftHtml,/Current draft/);assert.match(draftHtml,/Terms &lt;script&gt;/);assert.doesNotMatch(withoutOfficePreference(draftHtml),/<script|Quotation history|name="csrf"|PRIVATE INTERNAL NOTE/);
     assert.equal((await post(base+"/approve","probe=x")).status,403);
     h=await login("owner");
     const approval=new URLSearchParams(form(await (await get(detail)).text(),base+"/approve"));
@@ -1692,7 +1700,7 @@ test("UI-01 office navigation follows route permissions and highlights the curre
         if(!permitted)assert.equal((await f.req(route,{headers:h})).status,403);
       }
       assert.ok(nav.includes('href="/office/account"'));assert.ok(nav.includes('href="/logout"'));
-      assert.doesNotMatch(html,/<script|P03D staff management/);
+      assert.doesNotMatch(withoutOfficePreference(html),/<script|P03D staff management/);
       if(role!=="associate"){
         const fee=await f.req("/office/billing/fees",{headers:h});assert.equal(fee.status,200);
         assert.match(await fee.text(),/href="\/office\/billing\/fees" aria-current="page"/);
@@ -1701,4 +1709,20 @@ test("UI-01 office navigation follows route permissions and highlights the curre
       }
     }finally{f.sql.close();}
   }
+});
+
+test("UI-01 sidebar preference survives navigation and storage failures without reading identity",()=>{
+  const storage=new Map(),key="ak-office-sidebar-collapsed-v1";
+  const mount=(blocked=false)=>{
+    const control={checked:false,addEventListener(name,fn){assert.equal(name,"change");this.change=fn;}};
+    const win={addEventListener(name,fn){assert.equal(name,"pageshow");this.restore=fn;}};
+    const localStorage={getItem(k){assert.equal(k,key);if(blocked)throw Error("blocked");return storage.get(k)??null},setItem(k,v){assert.equal(k,key);assert.ok(v==="0"||v==="1");if(blocked)throw Error("blocked");storage.set(k,v)}};
+    runInNewContext(expectedSidebarScript,{document:{getElementById(id){assert.equal(id,"sidebar-collapsed");return control;}},window:win,localStorage});
+    return {control,win};
+  };
+  const first=mount();assert.equal(first.control.checked,false);first.control.checked=true;first.control.change();
+  const next=mount();assert.equal(next.control.checked,true);next.control.checked=false;next.control.change();
+  first.win.restore();assert.equal(first.control.checked,false);
+  storage.set(key,"unexpected");assert.equal(mount().control.checked,false);
+  const blocked=mount(true);assert.equal(blocked.control.checked,false);blocked.control.checked=true;assert.doesNotThrow(()=>blocked.control.change());assert.equal(blocked.control.checked,true);
 });
