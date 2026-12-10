@@ -92,6 +92,7 @@ const css=`
 @media(max-width:850px){.layout{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:20px 11px}.main{padding:22px}.topbar{padding:12px 22px}.cards{grid-template-columns:1fr}.card{min-height:auto}.intro{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.layout{display:block}.sidebar{padding:17px;gap:15px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side-note{display:none}.topbar{padding:12px 16px}.main{padding:20px 15px}.panel{padding:16px}.detail{grid-template-columns:1fr}.detail dd{margin-bottom:9px}}
 /* Compact office shell. Native checkbox controls remain usable without JavaScript. */
+.sidebar-toggle,.nav-group-label{-webkit-user-select:none;user-select:none}
 .layout{grid-template-columns:248px minmax(0,1fr)}
 .sidebar{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:0;min-width:0;padding:8px;background:var(--side);border-right:1px solid #41443e}
 .sidebar-control{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
@@ -133,6 +134,9 @@ const css=`
 #sidebar-collapsed:checked~.sidebar-content .sidebar-account{border:0;border-left:1px solid #41443e;padding:0 0 0 4px}}
 @media print{.sidebar,.topbar,.skip,.foot{display:none!important}.layout{display:block}.main{max-width:none;padding:0}.panel,.card{break-inside:avoid}}
 `;
+// Fixed, hash-authorized presentation script. Only a local boolean preference;
+// no identity, record data, network request, URL mutation, or authorization decision.
+const sidebarPreference="(()=>{const control=document.getElementById(\"sidebar-collapsed\");if(!control)return;const key=\"ak-office-sidebar-collapsed-v1\";const restore=()=>{try{control.checked=localStorage.getItem(key)===\"1\"}catch{}};restore();control.addEventListener(\"change\",()=>{try{localStorage.setItem(key,control.checked?\"1\":\"0\")}catch{}});window.addEventListener(\"pageshow\",restore)})();";
 // Fixed local SVG paths; no external icons, client data or inline handlers.
 const icons={
   menu:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
@@ -195,15 +199,16 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const data=view?null:await load(db,p,path);
   const title=pages.get(path),legal=legalRole(p);
   const intro=billingPage?"Manage billing details within your authorised financial scope.":path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":"Active records within your authorised scope.";
-  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar"><div class="sidebar-header"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar">'+icon("menu")+'</label></div><div class="sidebar-content">'+navigation(p,path)+'</div></aside><div class="workspace"><header class="topbar"><span>Office / '+escape(title)+'</span><span class="environment">Private staging · Synthetic data only</span></header><main id="main" class="main"><div class="intro"><div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div></body></html>';
-  // Hash only the fixed stylesheet. Only authorised client and matter forms may submit same-origin requests; no scripts or external assets.
-  const digest=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(css)));
+  const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar"><div class="sidebar-header"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar">'+icon("menu")+'</label></div><div class="sidebar-content">'+navigation(p,path)+'</div></aside><script>'+sidebarPreference+'</script><div class="workspace"><header class="topbar"><span>Office / '+escape(title)+'</span><span class="environment">Private staging · Synthetic data only</span></header><main id="main" class="main"><div class="intro"><div><h1>'+title+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div></body></html>';
+  // Hash the fixed stylesheet and the exact local preference script. No external or dynamic scripts, inline handlers, or external assets.
+  const hash=async value=>btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)))));
+  const [styleHash,scriptHash]=await Promise.all([hash(css),hash(sidebarPreference)]);
   const h=new Headers(headers);
   h.set("Content-Type","text/html; charset=utf-8");
   h.set("Cache-Control","no-store");
   // Native same-origin POSTs require a non-null Origin in browsers. Do not
   // send referrers to other origins; keep no-referrer for read-only pages.
   if(view?.postForms)h.set("Referrer-Policy","same-origin");
-  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((billingPage&&view?.postForms||ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||staffPage&&p.role==="owner"&&view?.postForms||hearingPage&&legal&&view?.postForms||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
+  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+styleHash+"'; script-src 'sha256-"+scriptHash+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((billingPage&&view?.postForms||ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||staffPage&&p.role==="owner"&&view?.postForms||hearingPage&&legal&&view?.postForms||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
   return new Response(body,{status:view?.status??200,headers:h});
 }
