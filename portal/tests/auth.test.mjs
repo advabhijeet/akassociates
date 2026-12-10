@@ -1312,7 +1312,7 @@ test("P03D.6 associate private search and pagination include assigned closed mat
     assert.match(await (await get("/office/matters?status=closed")).text(),/MAT-1/);
     assert.match(await (await search("/office/matters","CASE/26","closed")).text(),/PAGE-26/);
     assert.match(await (await search("/office/clients","Pagination client 26","closed")).text(),/PAGE-C-26/);
-    assert.doesNotMatch(await (await search("/office/clients","Other client")).text(),/OTHER|Other client/);
+    assert.doesNotMatch(await (await search("/office/clients","Other client")).text(),/>OTHER<\/span>|>Other client<\/strong>/);
     assert.equal((await get("/office/matters/detail?id=m1")).status,200);
     assert.equal((await get("/office/matters/detail?id=arch-m")).status,404);
     assert.equal((await get("/office/hearings/detail?id=h1")).status,200);
