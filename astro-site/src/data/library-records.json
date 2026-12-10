@@ -781,5 +781,595 @@
       "publishedAt": null,
       "modifiedAt": null
     }
+  },
+  {
+    "jurisdiction": {
+      "country": "India",
+      "region": "India",
+      "forum": null
+    },
+    "subjects": [
+      "msme",
+      "commercial-litigation",
+      "arbitration"
+    ],
+    "clearance": {
+      "decision": "link-only",
+      "approvedOn": "2026-12-10"
+    },
+    "editorial": {
+      "state": "approved",
+      "publishedAt": null,
+      "modifiedAt": null
+    },
+    "id": "lib-000010",
+    "slug": "msmed-act-2006",
+    "title": "Micro, Small and Medium Enterprises Development Act, 2006",
+    "type": "act",
+    "authority": "Ministry of Law and Justice, Legislative Department",
+    "officialNumber": "Act 27 of 2006",
+    "tags": [
+      "MSME",
+      "MSMED Act",
+      "Delayed payments",
+      "Facilitation Council"
+    ],
+    "issuedOn": "2006-06-16",
+    "publishedInGazetteOn": null,
+    "overview": "The principal Act governs enterprise classification, registration, development measures and delayed-payment remedies for eligible suppliers. The dated India Code edition incorporates specified 2026 amendments. Chapter V supplier eligibility must be distinguished from the wider TReDS framework.",
+    "limitations": "India Code edition as on 15 October 2026, not a certified current consolidation. It prints substituted Section 21 before its scheduled 15 December 2026 commencement and retains earlier Sections 18 and 19. The Section 29(2)(db) cross-reference does not establish commencement of Section 18(7). Original 2006 commencement Gazette not independently reviewed; the edition footnote identifies S.O. 1154(E). Verify later instruments and the Mediation Act Section 62 dependency before applying the law.",
+    "attribution": "India Code and Government of India; original editorial summary by Chambers of AK.",
+    "versions": [
+      {
+        "number": 1,
+        "asOf": "2026-10-15",
+        "acquiredOn": "2026-12-10",
+        "verifiedOn": "2026-12-10",
+        "reviewOn": "2026-12-15",
+        "changeNote": "Initial qualified reference to the dated India Code edition, with scheduled commencement expressly distinguished.",
+        "sources": [
+          {
+            "id": "dated-india-code",
+            "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+            "authority": "India Code, Government of India",
+            "citation": "Act 27 of 2006; edition as on 15 October 2026",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Dated India Code edition; independently acquired bytes match supplied copy",
+            "pages": 18,
+            "accessedOn": "2026-12-10"
+          },
+          {
+            "id": "commencement-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+            "authority": "Ministry of Micro, Small and Medium Enterprises",
+            "citation": "S.O. 5575(E); Gazette Extraordinary Part II, Section 3(ii), No. 5363, 12 October 2026; CG-DL-E-12102026-277080",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Supplied bilingual Gazette copy reviewed; direct Gazette TLS retrieval failed",
+            "pages": 2,
+            "accessedOn": "2026-12-10"
+          }
+        ],
+        "status": {
+          "state": "partially-amended",
+          "scope": "Dated edition independently matched to the official download. S.O. 5575(E) commences specified amendments from 15 October and schedules the Section 21 substitution for 15 December 2026. Amendment Sections 8–10 are not appointed by that notice; later commencement not established. Original 2006 commencement reported by India Code footnote.",
+          "asOf": "2026-12-10",
+          "evidence": [
+            "dated-india-code",
+            "commencement-gazette"
+          ]
+        },
+        "effectiveDates": [
+          {
+            "provisions": [
+              "Original Act (India Code commencement footnote)"
+            ],
+            "effectiveOn": "2006-10-02",
+            "sourceIds": [
+              "dated-india-code"
+            ]
+          },
+          {
+            "provisions": [
+              "Principal Act Sections 2, 3, 7, 8 and 14",
+              "Principal Act Sections 15A, 20 and 22A",
+              "Principal Act Sections 27, 27A, 29 and 30",
+              "Amendment Act Section 17 (saving)"
+            ],
+            "effectiveOn": "2026-10-15",
+            "sourceIds": [
+              "commencement-gazette",
+              "dated-india-code"
+            ]
+          },
+          {
+            "provisions": [
+              "Principal Act Section 21"
+            ],
+            "effectiveOn": "2026-12-15",
+            "sourceIds": [
+              "commencement-gazette",
+              "dated-india-code"
+            ]
+          }
+        ]
+      }
+    ],
+    "relations": [],
+    "dependencies": [
+      {
+        "type": "article",
+        "href": "/updates/msmed-amendment-act-2026.html",
+        "provisions": [
+          "Amendment Act Sections 2–17"
+        ],
+        "reviewReason": "Recheck provision-specific commencement and later notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/treds-msme-invoice-settlement-section-15a.html",
+        "provisions": [
+          "Sections 15A and 22A"
+        ],
+        "reviewReason": "Check later routing, reporting and implementing notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html",
+        "provisions": [
+          "Sections 18–21 and 30"
+        ],
+        "reviewReason": "Review State rules against operative Central provisions and Council constitution."
+      },
+      {
+        "type": "article",
+        "href": "/updates/delhi-msefc-filing-procedure-msme-delayed-payment.html",
+        "provisions": [
+          "Sections 18–21 and 30"
+        ],
+        "reviewReason": "Review current Council procedure, constitution and notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+        "provisions": [
+          "Sections 18A and 19"
+        ],
+        "reviewReason": "Check commencement, transitional applicability and challenge/enforcement procedure."
+      },
+      {
+        "type": "article",
+        "href": "/updates/section-19-msmed-act-75-percent-pre-deposit.html",
+        "provisions": [
+          "Section 19"
+        ],
+        "reviewReason": "Recheck operative pre-deposit and release provisions."
+      },
+      {
+        "type": "article",
+        "href": "/updates/msme-delayed-payment.html",
+        "provisions": [
+          "Sections 2(n), 15–19"
+        ],
+        "reviewReason": "Check supplier eligibility, payment periods and operative remedies."
+      },
+      {
+        "type": "article",
+        "href": "/updates/msme-45-days-payment-rule.html",
+        "provisions": [
+          "Sections 2(b) and 15"
+        ],
+        "reviewReason": "Verify statutory acceptance and payment periods."
+      },
+      {
+        "type": "article",
+        "href": "/updates/section-16-msmed-act-compound-interest.html",
+        "provisions": [
+          "Section 16"
+        ],
+        "reviewReason": "Check statutory interest framework and applicable RBI bank rate."
+      },
+      {
+        "type": "article",
+        "href": "/updates/msme-facilitation-council-process.html",
+        "provisions": [
+          "Sections 18, 20 and 21"
+        ],
+        "reviewReason": "Recheck Council framework and commencement."
+      }
+    ]
+  },
+  {
+    "jurisdiction": {
+      "country": "India",
+      "region": "India",
+      "forum": null
+    },
+    "subjects": [
+      "msme",
+      "commercial-litigation",
+      "arbitration",
+      "mediation"
+    ],
+    "clearance": {
+      "decision": "link-only",
+      "approvedOn": "2026-12-10"
+    },
+    "editorial": {
+      "state": "approved",
+      "publishedAt": null,
+      "modifiedAt": null
+    },
+    "id": "lib-000011",
+    "slug": "msmed-amendment-act-2026",
+    "title": "Micro, Small and Medium Enterprises Development (Amendment) Act, 2026",
+    "type": "amendment",
+    "authority": "Ministry of Law and Justice, Legislative Department",
+    "officialNumber": "Act 16 of 2026",
+    "tags": [
+      "MSME",
+      "Amendment",
+      "TReDS",
+      "Commencement"
+    ],
+    "issuedOn": "2026-08-13",
+    "publishedInGazetteOn": "2026-08-13",
+    "overview": "The Act amends the principal Act's definitions, classification, registration, invoice settlement, Council procedure and composition, reporting, penalties and rule-making, with a saving provision. Section 1(2) allows phased commencement.",
+    "limitations": "The supplied Gazette-format copy matches an independently acquired third-party reproduction byte-for-byte. Direct official Gazette retrieval failed certificate verification. The supplied signature is cryptographically valid but issuing certificate trust is unverified. The PDF extraction contains stray Bill wording; rendered Act identity corroborated. Sections 8–10 are not appointed by S.O. 5575(E); later commencement and Mediation Act Section 62 remain unestablished. Section 12 is scheduled for 15 December 2026 as of review.",
+    "attribution": "Government of India, Legislative Department; original editorial summary by Chambers of AK.",
+    "versions": [
+      {
+        "number": 1,
+        "asOf": "2026-08-13",
+        "acquiredOn": "2026-12-10",
+        "verifiedOn": "2026-12-10",
+        "reviewOn": "2026-12-15",
+        "changeNote": "Initial enacted amendment reference; distinguish October commencement, scheduled December commencement and provisions not appointed by this notice.",
+        "sources": [
+          {
+            "id": "amendment-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf",
+            "authority": "Ministry of Law and Justice, Legislative Department",
+            "citation": "Act 16 of 2026; Gazette Extraordinary Part II, Section 1, No. 32, 13 August 2026; CG-DL-E-13082026-275448",
+            "kind": "gazette",
+            "language": "English",
+            "edition": "Supplied Gazette-format copy reviewed; exact PRS reproduction match; direct Gazette TLS retrieval failed",
+            "pages": 8,
+            "accessedOn": "2026-12-10"
+          },
+          {
+            "id": "commencement-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+            "authority": "Ministry of Micro, Small and Medium Enterprises",
+            "citation": "S.O. 5575(E); Gazette Extraordinary Part II, Section 3(ii), No. 5363, 12 October 2026; CG-DL-E-12102026-277080",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Supplied bilingual Gazette copy reviewed; direct Gazette TLS retrieval failed",
+            "pages": 2,
+            "accessedOn": "2026-12-10"
+          },
+          {
+            "id": "dated-india-code",
+            "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+            "authority": "India Code, Government of India",
+            "citation": "Act 27 of 2006; edition as on 15 October 2026",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Dated India Code edition; independently acquired bytes match supplied copy",
+            "pages": 18,
+            "accessedOn": "2026-12-10"
+          }
+        ],
+        "status": {
+          "state": "verification-pending",
+          "scope": "Enacted amendment with partial commencement corroborated by S.O. 5575(E) and the dated India Code edition. Official Gazette byte provenance and later commencement history remain qualified.",
+          "asOf": "2026-12-10",
+          "evidence": [
+            "amendment-gazette",
+            "commencement-gazette",
+            "dated-india-code"
+          ]
+        },
+        "effectiveDates": [
+          {
+            "provisions": [
+              "Amendment Act Sections 2–7",
+              "Amendment Act Section 11",
+              "Amendment Act Sections 13–17"
+            ],
+            "effectiveOn": "2026-10-15",
+            "sourceIds": [
+              "commencement-gazette"
+            ]
+          },
+          {
+            "provisions": [
+              "Amendment Act Section 12"
+            ],
+            "effectiveOn": "2026-12-15",
+            "sourceIds": [
+              "commencement-gazette"
+            ]
+          },
+          {
+            "provisions": [
+              "Amendment Act Sections 8–10 (principal Act Sections 18, 18A and 19)"
+            ],
+            "effectiveOn": null,
+            "sourceIds": [
+              "amendment-gazette",
+              "commencement-gazette"
+            ]
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "type": "amends",
+        "target": "lib-000010",
+        "provisions": [
+          "Principal Act Sections 2, 3, 7, 8 and 14",
+          "Principal Act Sections 15A, 20 and 22A",
+          "Principal Act Sections 27, 27A, 29 and 30",
+          "Amendment Act Section 17 (saving)"
+        ],
+        "effectiveOn": "2026-10-15",
+        "sourceVersion": 1,
+        "sourceIds": [
+          "amendment-gazette",
+          "commencement-gazette"
+        ]
+      },
+      {
+        "type": "amends",
+        "target": "lib-000010",
+        "provisions": [
+          "Principal Act Section 21"
+        ],
+        "effectiveOn": "2026-12-15",
+        "sourceVersion": 1,
+        "sourceIds": [
+          "amendment-gazette",
+          "commencement-gazette"
+        ]
+      },
+      {
+        "type": "amends",
+        "target": "lib-000010",
+        "provisions": [
+          "Principal Act Sections 18, 18A and 19"
+        ],
+        "effectiveOn": null,
+        "sourceVersion": 1,
+        "sourceIds": [
+          "amendment-gazette",
+          "commencement-gazette"
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "type": "article",
+        "href": "/updates/msmed-amendment-act-2026.html",
+        "provisions": [
+          "Amendment Act Sections 2–17"
+        ],
+        "reviewReason": "Recheck provision-specific commencement and later notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/treds-msme-invoice-settlement-section-15a.html",
+        "provisions": [
+          "Sections 15A and 22A"
+        ],
+        "reviewReason": "Check later routing, reporting and implementing notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html",
+        "provisions": [
+          "Sections 18–21 and 30"
+        ],
+        "reviewReason": "Review State rules against operative Central provisions and Council constitution."
+      },
+      {
+        "type": "article",
+        "href": "/updates/delhi-msefc-filing-procedure-msme-delayed-payment.html",
+        "provisions": [
+          "Sections 18–21 and 30"
+        ],
+        "reviewReason": "Review current Council procedure, constitution and notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+        "provisions": [
+          "Sections 18A and 19"
+        ],
+        "reviewReason": "Check commencement, transitional applicability and challenge/enforcement procedure."
+      },
+      {
+        "type": "article",
+        "href": "/updates/section-19-msmed-act-75-percent-pre-deposit.html",
+        "provisions": [
+          "Section 19"
+        ],
+        "reviewReason": "Recheck operative pre-deposit and release provisions."
+      }
+    ]
+  },
+  {
+    "jurisdiction": {
+      "country": "India",
+      "region": "India",
+      "forum": null
+    },
+    "subjects": [
+      "msme",
+      "commercial-litigation",
+      "arbitration"
+    ],
+    "clearance": {
+      "decision": "link-only",
+      "approvedOn": "2026-12-10"
+    },
+    "editorial": {
+      "state": "approved",
+      "publishedAt": null,
+      "modifiedAt": null
+    },
+    "id": "lib-000012",
+    "slug": "msmed-amendment-act-2026-commencement-so-5575-e",
+    "title": "MSMED (Amendment) Act, 2026 — Commencement Notification S.O. 5575(E)",
+    "type": "notification",
+    "authority": "Ministry of Micro, Small and Medium Enterprises",
+    "officialNumber": "S.O. 5575(E)",
+    "tags": [
+      "MSME",
+      "Gazette",
+      "Commencement"
+    ],
+    "issuedOn": "2026-10-12",
+    "publishedInGazetteOn": "2026-10-12",
+    "overview": "The notification under Section 1(2) of Act 16 of 2026 appoints 15 October and 15 December 2026 for two specified groups of amending provisions.",
+    "limitations": "The supplied two-page bilingual Gazette copy was reviewed. Direct official Gazette retrieval failed certificate verification; cryptographic signature valid but independent issuer-chain trust and official byte match not established. This historical notice does not appoint commencement of amendment Sections 8–10 and does not establish whether later notices do so. As of 10 December, the 15 December date is scheduled, not elapsed.",
+    "attribution": "Government of India, Ministry of Micro, Small and Medium Enterprises; original editorial summary by Chambers of AK.",
+    "versions": [
+      {
+        "number": 1,
+        "asOf": "2026-10-12",
+        "acquiredOn": "2026-12-10",
+        "verifiedOn": "2026-12-10",
+        "reviewOn": "2026-12-15",
+        "changeNote": "Initial historical notification reference; both commencement groups preserved.",
+        "sources": [
+          {
+            "id": "commencement-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+            "authority": "Ministry of Micro, Small and Medium Enterprises",
+            "citation": "S.O. 5575(E); Gazette Extraordinary Part II, Section 3(ii), No. 5363, 12 October 2026; CG-DL-E-12102026-277080",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Supplied bilingual Gazette copy reviewed; direct Gazette TLS retrieval failed",
+            "pages": 2,
+            "accessedOn": "2026-12-10"
+          },
+          {
+            "id": "dated-india-code",
+            "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+            "authority": "India Code, Government of India",
+            "citation": "Act 27 of 2006; edition as on 15 October 2026",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Dated India Code edition; independently acquired bytes match supplied copy",
+            "pages": 18,
+            "accessedOn": "2026-12-10"
+          }
+        ],
+        "status": {
+          "state": "historical",
+          "scope": "Historical notification fixes 15 October 2026 for amendment Sections 2–7, 11 and 13–17 and schedules 15 December for Section 12. This is not a complete later commencement history.",
+          "asOf": "2026-12-10",
+          "evidence": [
+            "commencement-gazette",
+            "dated-india-code"
+          ]
+        },
+        "effectiveDates": [
+          {
+            "provisions": [
+              "Amendment Act Sections 2–7",
+              "Amendment Act Section 11",
+              "Amendment Act Sections 13–17"
+            ],
+            "effectiveOn": "2026-10-15",
+            "sourceIds": [
+              "commencement-gazette"
+            ]
+          },
+          {
+            "provisions": [
+              "Amendment Act Section 12"
+            ],
+            "effectiveOn": "2026-12-15",
+            "sourceIds": [
+              "commencement-gazette"
+            ]
+          }
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "type": "commences",
+        "target": "lib-000011",
+        "provisions": [
+          "Amendment Act Sections 2–7",
+          "Amendment Act Section 11",
+          "Amendment Act Sections 13–17"
+        ],
+        "effectiveOn": "2026-10-15",
+        "sourceVersion": 1,
+        "sourceIds": [
+          "commencement-gazette"
+        ]
+      },
+      {
+        "type": "commences",
+        "target": "lib-000011",
+        "provisions": [
+          "Amendment Act Section 12"
+        ],
+        "effectiveOn": "2026-12-15",
+        "sourceVersion": 1,
+        "sourceIds": [
+          "commencement-gazette"
+        ]
+      }
+    ],
+    "dependencies": [
+      {
+        "type": "article",
+        "href": "/updates/msmed-amendment-act-2026.html",
+        "provisions": [
+          "Amendment Act Sections 2–17"
+        ],
+        "reviewReason": "Recheck provision-specific commencement and later notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html",
+        "provisions": [
+          "Sections 18–21 and 30"
+        ],
+        "reviewReason": "Review State rules against operative Central provisions and Council constitution."
+      },
+      {
+        "type": "article",
+        "href": "/updates/delhi-msefc-filing-procedure-msme-delayed-payment.html",
+        "provisions": [
+          "Sections 18–21 and 30"
+        ],
+        "reviewReason": "Review current Council procedure, constitution and notifications."
+      },
+      {
+        "type": "article",
+        "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+        "provisions": [
+          "Sections 18A and 19"
+        ],
+        "reviewReason": "Check commencement, transitional applicability and challenge/enforcement procedure."
+      },
+      {
+        "type": "article",
+        "href": "/updates/section-19-msmed-act-75-percent-pre-deposit.html",
+        "provisions": [
+          "Section 19"
+        ],
+        "reviewReason": "Recheck operative pre-deposit and release provisions."
+      }
+    ]
   }
 ]

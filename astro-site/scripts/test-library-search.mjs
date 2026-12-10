@@ -27,3 +27,8 @@ assert.equal(filterLibrary([...entries,missing],{sort:'gazette'}).at(-1).id,miss
 assert.deepEqual(filterLibrary([],{query:'test'}),[]);
 assert.equal(JSON.stringify(entries),before,'Search must not mutate the input');
 console.log('LIB-006: query normalization, official numbers, six combined facets, deterministic date sorting, missing dates, empty results and input immutability passed.');
+
+const current=JSON.parse(readFileSync(new URL('../src/data/library-records.json',import.meta.url),'utf8')).map(librarySearchEntry);
+assert.deepEqual(filterLibrary(current,{subject:'msme'}).map(r=>r.id).sort(),['lib-000010','lib-000011','lib-000012']);
+assert.ok(filterLibrary(current,{query:'SO 5575 E'}).some(r=>r.id==='lib-000012'));
+assert.deepEqual(filterLibrary(current,{subject:'msme',type:'notification'}).map(r=>r.id),['lib-000012']);
