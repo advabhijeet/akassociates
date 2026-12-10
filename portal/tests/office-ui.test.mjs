@@ -4,7 +4,7 @@ import {clientTypeLabel,clientTypeLabels,displayINR,statusPill,officeComponentCS
 import {formatINRPaise,parseINRPaise} from "../src/billing-money.mjs";
 
 test("UI-02A display INR preserves exact integer paise and Indian grouping",()=>{
-  for(const [value,expected] of [[0,"₹0.00"],[1,"₹0.01"],[99999,"₹999.99"],[100000,"₹1,000.00"],[123456789,"₹12,34,567.89"],[-123456789,"−₹12,34,567.89"],[Number.MAX_SAFE_INTEGER,"₹9,00,71,99,25,474.91"]]){
+  for(const [value,expected] of [[0,"₹0.00"],[1,"₹0.01"],[99999,"₹999.99"],[100000,"₹1,000.00"],[123456789,"₹12,34,567.89"],[-123456789,"−₹12,34,567.89"],[Number.MAX_SAFE_INTEGER,"₹9,00,71,99,25,47,409.91"]]){
     assert.equal(displayINR(value),expected);
   }
   for(const value of [NaN,Infinity,1.5,"100",Number.MAX_SAFE_INTEGER+1])assert.throws(()=>displayINR(value));
