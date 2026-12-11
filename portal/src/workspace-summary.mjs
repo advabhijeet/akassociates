@@ -1,3 +1,4 @@
+import {formatCivilDate,formatCivilTime} from "./display-time.mjs";
 // Explicit read-only projections for existing authorized workspace summaries.
 // No financial values, confidential notes, mutation forms or implicit client publication.
 import {associateMatterScope} from "./associate-scope.mjs";
@@ -20,7 +21,7 @@ export function summaryCards(items){
 }
 function hearingRows(records,{withMatter=false}={}){
   if(!records.length)return '<p class="empty">No scheduled hearings from today.</p>';
-  return '<ul class="summary-list">'+records.map(h=>'<li><div class="summary-entry"><div class="record-identity"><a class="record-name" href="'+esc(hearingLink(h.id))+'">'+esc(h.purpose??"Hearing")+'</a>'+(withMatter?'<span class="record-code">'+esc(h.title)+'</span>':'')+'<span>'+esc(h.forum)+'</span><span class="record-code">'+esc([h.courtroom,h.bench].filter(Boolean).join(" · ")||"Courtroom / bench not recorded")+'</span></div><div class="summary-date"><strong>'+esc(h.hearing_date)+'</strong><span>'+esc(h.hearing_time?h.hearing_time+" IST":"Time not recorded")+'</span></div></div></li>').join("")+'</ul>';
+  return '<ul class="summary-list">'+records.map(h=>'<li><div class="summary-entry"><div class="record-identity"><a class="record-name" href="'+esc(hearingLink(h.id))+'">'+esc(h.purpose??"Hearing")+'</a>'+(withMatter?'<span class="record-code">'+esc(h.title)+'</span>':'')+'<span>'+esc(h.forum)+'</span><span class="record-code">'+esc([h.courtroom,h.bench].filter(Boolean).join(" · ")||"Courtroom / bench not recorded")+'</span></div><div class="summary-date"><strong>'+esc(formatCivilDate(h.hearing_date))+'</strong><span>'+esc(h.hearing_time?formatCivilTime(h.hearing_time):"Time not recorded")+'</span></div></div></li>').join("")+'</ul>';
 }
 export async function matterUpcoming(db,p,id){
   if(p?.status!=="active"||!p.userId||!["owner","associate"].includes(p.role))throw Error("Authorized legal role required");
@@ -29,8 +30,8 @@ export async function matterUpcoming(db,p,id){
   const records=await rows(db,hearingFields+where+hearingOrder+" LIMIT 5",args);
   return records;
 }
-export function matterUpcomingPanel(records,{nextOnly=false}={}){
-  return '<section class="panel"><h2>'+(nextOnly?"Next scheduled hearing":"Upcoming hearings")+'</h2><p class="module-note">Scheduled dates from today (IST). '+(nextOnly?"":"Showing up to five.")+'</p>'+hearingRows(nextOnly?records.slice(0,1):records)+'</section>';
+export function matterUpcomingPanel(records,{nextOnly=false,actions=""}={}){
+  return '<section class="panel"><h2>'+(nextOnly?"Next scheduled hearing":"Upcoming hearings")+'</h2><p class="module-note">Scheduled dates from today (IST). '+(nextOnly?"":"Showing up to five.")+'</p>'+hearingRows(nextOnly?records.slice(0,1):records)+actions+'</section>';
 }
 export async function ownerClientOverview(db,p,id){
   if(p?.role!=="owner"||p.status!=="active"||!p.userId)throw Error("Owner required");
