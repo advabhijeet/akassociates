@@ -1,3 +1,5 @@
+import {hearingRecords} from "./hearing-ui.mjs";
+import {summaryCards} from "./workspace-summary.mjs";
 import {statusPill} from "./office-ui.mjs";
 import {formatAuditIST} from "./display-time.mjs";
 // P03D.7: enhanced scoped hearing views and lifecycle controls.
@@ -14,7 +16,7 @@ const stmt=(db,sql,args)=>db.prepare(sql).bind(...args);
 const href=(path,params={})=>path+(Object.keys(params).length?"?"+new URLSearchParams(params).toString():"");
 export const hearingDetailHref=id=>href(HEARING_DETAIL,{id});
 const matterHref=id=>href("/office/matters/detail",{id});
-const filters=Object.freeze({week:"Next 7 days",upcoming:"All upcoming",overdue:"Past scheduled",completed:"Completed",cancelled:"Cancelled",all:"All hearings"});
+const filters=Object.freeze({today:"Today",week:"Next 7 days",upcoming:"All upcoming",overdue:"Overdue",completed:"Completed",cancelled:"Cancelled",all:"All hearings"});
 const labels={scheduled:"Scheduled",completed:"Completed",cancelled:"Cancelled"};
 const invalid=()=>({status:400,html:'<section class="panel"><h2>Invalid hearing request</h2><a href="'+BASE+'">Return to hearings</a></section>'});
 const missing=()=>({status:404,html:'<section class="panel"><h2>Hearing or matter not found</h2><a href="'+BASE+'">Return to hearings</a></section>'});
@@ -114,17 +116,22 @@ export async function hearingView(db,p,url,raw){
   }
   const where=["1=1"],params=[];
   if(matterId!==null){where.push("m.id=?");params.push(matterId);}
-  if(status==="week"||status==="upcoming"||status==="overdue"){
+  const today=todayIST(),end=new Date(today+"T00:00:00Z");
+  end.setUTCDate(end.getUTCDate()+7);
+  const weekEnd=end.toISOString().slice(0,10);
+  const summaryWhere=where.join(" AND ")+restriction;
+  const counts=await stmt(db,"SELECT COUNT(CASE WHEN h.hearing_date=? THEN 1 END) AS today,COUNT(CASE WHEN h.hearing_date>=? AND h.hearing_date<? THEN 1 END) AS week,COUNT(CASE WHEN h.hearing_date<? THEN 1 END) AS overdue,COUNT(CASE WHEN h.hearing_date>=? THEN 1 END) AS upcoming FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE m.status='active' AND h.status='scheduled' AND "+summaryWhere,[today,today,weekEnd,today,today,...params,...args]).first();
+  if(!counts||!["today","week","overdue","upcoming"].every(k=>Number.isSafeInteger(counts[k])&&counts[k]>=0))throw Error("Hearing summary unavailable");
+  if(["today","week","upcoming","overdue"].includes(status)){
     where.push("m.status='active'","h.status='scheduled'");
-    const today=todayIST();
-    where.push("h.hearing_date"+(status==="overdue"?"<?":">=?"));params.push(today);
-    if(status==="week"){const end=new Date(today+"T00:00:00Z");end.setUTCDate(end.getUTCDate()+7);where.push("h.hearing_date<?");params.push(end.toISOString().slice(0,10));}
+    where.push("h.hearing_date"+(status==="today"?"=?":status==="overdue"?"<?":">=?"));params.push(today);
+    if(status==="week"){where.push("h.hearing_date<?");params.push(weekEnd);}
   }else if(status!=="all"){where.push("h.status=?");params.push(status);}
-  const result=await paged(db,"SELECT h.id,h.hearing_date,h.hearing_time,h.purpose,h.status,h.disposition,m.matter_code,m.title,m.forum","FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE "+where.join(" AND ")+restriction,[...params,...args],"ORDER BY h.hearing_date "+(["completed","cancelled","all","overdue"].includes(status)?"DESC":"ASC")+",h.id",requested);
+  const result=await paged(db,"SELECT h.id,h.hearing_date,h.hearing_time,h.purpose,h.status,h.disposition,h.courtroom,h.bench,m.matter_code,m.title,m.case_number,m.forum","FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE "+where.join(" AND ")+restriction,[...params,...args],"ORDER BY h.hearing_date "+(["completed","cancelled","all","overdue"].includes(status)?"DESC":"ASC")+",CASE WHEN h.hearing_time IS NULL OR h.hearing_time='' THEN 1 ELSE 0 END,h.hearing_time ASC,h.id",requested);
   if(matterId!==null&&!await stmt(db,"SELECT 1 AS ok FROM matters m WHERE m.id=?"+restriction,[matterId,...args]).first())return missing();
   const link=(s,page=1)=>href(BASE,{...(matterId!==null?{matter_id:matterId}:{}),status:s,...(page>1?{page:String(page)}:{})});
-  const controls='<nav class="client-pagination" aria-label="Hearing status filters">'+Object.entries(filters).map(([k,v])=>'<a href="'+esc(link(k))+'"'+(k===status?' aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>';
-  const head='<section class="panel"><div class="panel-head"><h2>'+esc(matter?matter.matter_code+" · "+matter.title:"Hearing directory")+'</h2><span class="muted">'+result.total+' '+(result.total===1?'hearing':'hearings')+'</span></div>';
+  const controls='<nav class="record-tabs hearing-filters" aria-label="Hearing status filters">'+Object.entries(filters).map(([k,v])=>'<a href="'+esc(link(k))+'"'+(k===status?' aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>';
+  const head=summaryCards([["Today",counts.today,link("today")],["Next 7 days",counts.week,link("week")],["Overdue",counts.overdue,link("overdue")],["Upcoming",counts.upcoming,link("upcoming")]])+'<section class="panel"><div class="panel-head"><h2>'+esc(matter?matter.matter_code+" · "+matter.title:"Hearing directory")+'</h2><span class="muted">'+result.total+' '+(result.total===1?'hearing':'hearings')+'</span></div>';
   const actions=matter?'<p><a href="'+esc(matterHref(matter.id))+'">Return to matter</a> · <a href="'+BASE+'">All matters</a></p>'+(matter.status==="active"?'<p><a class="primary-action" href="'+esc(href(HEARING_NEW,{matter_id:matter.id}))+'">Schedule hearing</a></p>':""):'<p class="module-note">To schedule a hearing, open an active matter from <a href="/office/matters">Cases &amp; matters</a>.</p>';
-  return {status:200,html:head+actions+controls+(result.records.length?table(["Date (IST)","Time (IST)","Matter","Forum","Purpose","Status"],result.records.map(h=>['<a href="'+esc(hearingDetailHref(h.id))+'">'+esc(h.hearing_date)+'</a>',esc(h.hearing_time),esc(h.matter_code+" · "+h.title),esc(h.forum),esc(h.purpose),statusPill(h.disposition==="adjourned"?"Adjourned":labels[h.status])])):'<p class="empty">No hearings match this filter.</p>')+nav(result,page=>link(status,page),"Hearing directory pages")+'</section>'};
+  return {status:200,html:head+actions+'<p class="module-note">Today, upcoming and overdue counts include scheduled hearings on active matters only. Next 7 days includes today. Overdue means a past scheduled date, not a recorded court outcome.</p>'+controls+hearingRecords(result.records)+nav(result,page=>link(status,page),"Hearing directory pages")+'</section>'};
 }
