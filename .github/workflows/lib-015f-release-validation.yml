@@ -1,0 +1,161 @@
+name: LIB-015F exact two-PDF release validation
+on:
+  push:
+    branches: [ci/lib-015f-release-validation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cfc8dddeba8db9daef73352c1f71ca10cbce0bfb
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d937e00b75d29c139075e1eb8489452b8e65fe7c
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build baseline and exact candidate
+        run: |
+          set -e
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Registry, security, production and SEO regression
+        working-directory: candidate/astro-site
+        run: |
+          set -e
+          npm audit
+          node scripts/test-library-registry.mjs cfc8dddeba8db9daef73352c1f71ca10cbce0bfb
+          node scripts/test-library-pilot.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-search.mjs
+          node scripts/test-library-impact.mjs --check-build
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          npm run test:seo
+      - name: Verify immutable approvals, original PDF bytes and exact output scope
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib
+          a=pathlib.Path('baseline/astro-site')
+          b=pathlib.Path('candidate/astro-site')
+          x=a/'dist-production'; y=b/'dist-production'
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def files(root):
+              return {p.relative_to(root).as_posix():digest(p) for p in root.rglob('*') if p.is_file()}
+          def j(p): return json.loads(p.read_text(encoding='utf-8'))
+          before=j(a/'src/data/library-pdf-release.json')
+          after=j(b/'src/data/library-pdf-release.json')
+          assert before['schemaVersion']==after['schemaVersion']==1
+          assert len(before['files'])==1 and len(after['files'])==2
+          assert after['files'][:1]==before['files']
+          f=after['files'][1]
+          h='17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260'
+          assert (f['instrumentId'],f['version'],f['sourceId'],f['sha256'],f['byteLength'],f['pageCount'],f['hostingApprovedOn'])==('lib-000012',1,'commencement-gazette',h,401709,2,'2026-12-10')
+          rel='lib-000012/v1/commencement-gazette-'+h+'.pdf'
+          path='assets/docs/library/'+rel
+          canonical='/library/msmed-amendment-act-2026-commencement-so-5575-e.html'
+          oldidx=j(x/'_ak-library-pdf-index.json')
+          newidx=j(y/'_ak-library-pdf-index.json')
+          assert newidx=={'schemaVersion':1,'files':oldidx['files']+[{'path':'/'+path,'canonical':canonical,'byteLength':401709,'originalFilename':'msmed-amendment-act-2026-commencement-so-5575-e.pdf'}]}
+          for entry in newidx['files']:
+              p=entry['path'].lstrip('/')
+              src=b/'library-pdf-source'/p.removeprefix('assets/docs/library/')
+              assert src.read_bytes()==(y/p).read_bytes()
+              assert digest(src)==p.rsplit('-',1)[1].removesuffix('.pdf')
+              assert src.stat().st_size==entry['byteLength']
+          old,new=files(x),files(y)
+          assert set(new)-set(old)=={path},set(new)-set(old)
+          assert not set(old)-set(new)
+          changed={p for p in old if old[p]!=new[p]}
+          print('Exact changed assets:',sorted(changed))
+          assert changed=={canonical[1:],'_ak-markdown'+canonical+'.md','_ak-library-pdf-index.json','release-manifest.json'},changed
+          bm=j(x/'release-manifest.json'); cm=j(y/'release-manifest.json')
+          assert bm['release']=='cfc8dddeba8db9daef73352c1f71ca10cbce0bfb'
+          assert cm['release']=='d937e00b75d29c139075e1eb8489452b8e65fe7c'
+          assert set(bm['urls'])==set(cm['urls']) and len(cm['urls'])==119
+          assert [u for u in bm['urls'] if bm['urls'][u]!=cm['urls'][u]]==['https://chambersofak.in'+canonical]
+          assert len(list((y/'_ak-markdown').rglob('*.md')))==84
+          assert len(list(y.rglob('*.pdf')))==5
+          for p in ['feed.xml','sitemap.xml']:
+              assert (x/p).read_bytes()==(y/p).read_bytes()
+          assert (y/'feed.xml').read_text(encoding='utf-8').count('<item>')==75
+          for p in ['src/data/library-records.json','src/data/library-release.json']:
+              assert (a/p).read_bytes()==(b/p).read_bytes()
+          for slug in ['msmed-act-2006','msmed-amendment-act-2026']:
+              assert 'data-library-pdf=' not in (y/'library'/f'{slug}.html').read_text(encoding='utf-8')
+          for slug in ['mediation-act-2023','delhi-e-filing-rule-4-amendment-2025']:
+              assert not (y/'library'/f'{slug}.html').exists()
+          assert (y/canonical[1:]).read_text(encoding='utf-8').count('data-library-pdf=')==1
+          print('PASS: original PDFs, exact five-asset delta, 119 canonicals, 84 Markdown, 75 RSS, unchanged registry, Acts link-only.')
+          PY
+      - name: Adapt existing regression harnesses to exercise both PDFs (CI only)
+        working-directory: candidate/astro-site
+        run: |
+          python - <<'PY'
+          import pathlib
+          p=pathlib.Path('scripts/test-library-pdf-serving.mjs')
+          s=p.read_text(encoding='utf-8')
+          old="const active=plan[0]?.path||fake;"
+          assert s.count(old)==1
+          s=s.replace(old,"assert.equal(plan.length,2); if(process.env.PDF_TEST_INDEX==='1')plan.reverse();\n"+old)
+          pathlib.Path('scripts/lib015f-ci-serving.mjs').write_text(s,encoding='utf-8')
+          p=pathlib.Path('scripts/test-library-pdf-browser.mjs')
+          s=p.read_text(encoding='utf-8')
+          old='assert.equal(index.files.length,1);const f=index.files[0]'
+          assert s.count(old)==1
+          s=s.replace(old,'assert.equal(index.files.length,2);const f=index.files[Number(process.env.PDF_TEST_INDEX)]')
+          assert s.count('[1280,390]')==1
+          s=s.replace('[1280,390]','[1280,768,390]')
+          pathlib.Path('scripts/lib015f-ci-browser.mjs').write_text(s,encoding='utf-8')
+          PY
+          PDF_TEST_INDEX=0 node scripts/lib015f-ci-serving.mjs
+          PDF_TEST_INDEX=1 node scripts/lib015f-ci-serving.mjs
+      - name: Actual browser downloads of both approved PDFs
+        if: runner.os == 'Linux'
+        working-directory: candidate/astro-site
+        run: |
+          set -e
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          PDF_TEST_INDEX=0 node scripts/lib015f-ci-browser.mjs
+          PDF_TEST_INDEX=1 node scripts/lib015f-ci-browser.mjs
+      - name: Review build excludes hosted PDFs and cannot be packaged
+        working-directory: candidate/astro-site
+        run: |
+          npm run build:library-review
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {existsSync,readFileSync} from 'node:fs';
+          assert.ok(!existsSync('dist/assets/docs/library'));
+          assert.ok(!existsSync('dist/_ak-library-pdf-index.json'));
+          for(const slug of ['mediation-act-commencement-so-4384-e-2023','msmed-amendment-act-2026-commencement-so-5575-e'])assert.ok(!readFileSync('dist/library/'+slug+'.html','utf8').includes('data-library-pdf='));
+          NODE
+          if node scripts/prepare-worker-preview.mjs; then
+            echo 'Review output unexpectedly packageable'; exit 1
+          fi
+      - name: Check live baseline (GET only)
+        run: |
+          curl --fail --silent --show-error --max-time 30 https://chambersofak.in/release-manifest.json -o live.json
+          python - <<'PY'
+          import pathlib,json
+          assert json.loads(pathlib.Path('live.json').read_text())==json.loads(pathlib.Path('baseline/astro-site/dist-production/release-manifest.json').read_text())
+          PY
+      - run: echo 'Validation only. No production deployment or indexing submission.'
