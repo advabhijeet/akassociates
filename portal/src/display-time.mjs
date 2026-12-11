@@ -11,3 +11,19 @@ export function formatAuditIST(value){
   if(!Number.isFinite(local.getTime()))return "—";
   return local.toISOString().slice(0,19).replace("T"," ");
 }
+
+// Civil hearing dates/times are already IST. Format for presentation only,
+// never shift the date or change stored values, form fields or API contracts.
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const weekdays=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+export function formatCivilDate(value,{weekday=false}={}){
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return "—";
+  const d=new Date(value+"T00:00:00Z");
+  if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==value)return "—";
+  return (weekday?weekdays[d.getUTCDay()]+", ":"")+d.getUTCDate()+" "+months[d.getUTCMonth()]+" "+d.getUTCFullYear();
+}
+export function formatCivilTime(value){
+  if(typeof value!=="string"||!/^([01]\d|2[0-3]):[0-5]\d$/.test(value))return "—";
+  const h=Number(value.slice(0,2));
+  return (h%12||12)+":"+value.slice(3)+" "+(h<12?"AM":"PM")+" IST";
+}

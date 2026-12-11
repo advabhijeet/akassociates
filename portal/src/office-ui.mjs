@@ -139,4 +139,17 @@ export const officeComponentCSS=`
 .main .intro h1{overflow-wrap:anywhere}
 @media(max-width:600px){.main .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.main .summary-entry{flex-wrap:wrap}.main .summary-entry .record-identity{flex-basis:55%}.main .summary-date{max-width:100%;text-align:left}}
 @media print{.main .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.main .summary-list li{break-inside:avoid}.main .record-summary-links{display:none}}
+
+/* UI-02B.3A: grouped hearing schedule and consolidated matter overview. */
+.main .hearing-filters{margin-bottom:16px}
+.main .hearing-day{margin:16px 0}
+.main .hearing-day .hearing-day-heading{margin:0 0 10px;color:var(--muted);font-size:14px}
+.main .hearing-table th:first-child,.main .hearing-table td:first-child{width:30%;white-space:normal}
+.main .hearing-table td{overflow-wrap:anywhere}
+.main .hearing-card-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.main .matter-overview-grid{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:16px;align-items:start;margin-bottom:16px}
+.main .matter-overview-grid>.cards,.main .matter-overview-grid>.panel{margin:0;min-width:0}
+.main .matter-overview-grid>.cards{grid-template-columns:minmax(0,1fr)}
+@media(max-width:850px){.main .matter-overview-grid{grid-template-columns:minmax(0,1fr);gap:12px}.main .matter-overview-grid>.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.main .hearing-card-meta{grid-template-columns:1fr}}
 `;
