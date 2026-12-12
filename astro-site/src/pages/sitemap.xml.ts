@@ -1,4 +1,6 @@
 import {getPublishedArticles} from '../data/publishing';
+import {loadCompleteProvisionRelease} from '../data/library-provisions.mjs';
+import {provisionNavigation} from '../data/library-provision-navigation.mjs';
 import {loadLibraryRelease} from '../data/library-release.mjs';
 import inventory from '../../migration/legacy-inventory.json';
 import {readFileSync} from 'node:fs';
@@ -18,6 +20,7 @@ export async function GET(){
   if(release.enabled){
    routes.set(origin+'/legal-library.html',release.records.map(r=>r.editorial.modifiedAt.slice(0,10)).sort().at(-1));
    for(const r of release.records)routes.set(origin+'/library/'+r.slug+'.html',r.editorial.modifiedAt.slice(0,10));
+   for(const e of provisionNavigation(loadCompleteProvisionRelease().orderedRecords,release.records,undefined,true))routes.set(origin+e.href,[e.snapshot.verifiedOn,e.commentary.verifiedOn].sort().at(-1));
   }
  }
  const xml=[...routes].map(([url,date])=>'<url><loc>'+url+'</loc>'+(date&&/^\d{4}-\d{2}-\d{2}$/.test(date)?'<lastmod>'+date+'</lastmod>':'')+'</url>').join('\n');
