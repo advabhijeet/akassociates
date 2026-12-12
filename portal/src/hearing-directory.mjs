@@ -41,7 +41,7 @@ function table(headers,records){
 const textarea=(name,value,max,label,required=false)=>'<label>'+label+'<textarea name="'+name+'" maxlength="'+max+'" rows="5"'+(required?' required':'')+'>'+esc(value??"")+'</textarea></label>';
 const fieldLabels={hearing_date:"Hearing date (IST)",status:"Status",disposition:"Disposition",purpose:"Purpose",hearing_time:"Time (IST)",courtroom:"Courtroom",bench:"Bench",listing_type:"Listing type",shared_notes:"Shared internal notes",internal_notes:"Owner-confidential notes",outcome:"Hearing outcome",cancellation_reason:"Cancellation reason"};
 const input=(key,value,type="text")=>'<label>'+fieldLabels[key]+'<input name="'+key+'" type="'+type+'"'+(type==="date"?' min="1900-01-01" max="2099-12-31" required':type==="time"?' step="60"':' maxlength="'+WORKFLOW_FIELDS[key]+'"')+' value="'+esc(value??"")+'"></label>';
-async function form(raw,action,record,owner){
+async function form(raw,action,record,owner,{independentV2=false}={}){
   const token=await workflowFormToken(raw,action,record.id,record.revision);
   const fields=hiddenField("csrf",token)+hiddenField("id",record.id)+hiddenField("revision",record.revision);
   const metadata=["schedule","revise","correct"].includes(action),finish=["record-outcome","adjourn"].includes(action);
@@ -50,6 +50,7 @@ async function form(raw,action,record,owner){
   if(finish||action==="correct")inputs+=textarea("outcome",record.outcome,WORKFLOW_FIELDS.outcome,"Hearing outcome",record.status==="completed"||finish);
   if(action==="cancel"||action==="correct")inputs+=textarea("cancellation_reason",action==="correct"?record.cancellation_reason:"",WORKFLOW_FIELDS.cancellation_reason,"Cancellation reason",action==="cancel"||record.status==="cancelled");
   if(action==="correct")inputs+=textarea("reason","",500,"Correction reason (required)",true);
+  if(action==="schedule"&&independentV2)inputs+=textarea("distinct_reason","",500,"Distinct-listing reason (required if a matching scheduled listing exists)");
   const label={schedule:"Schedule hearing",revise:"Save changes / reschedule","record-outcome":"Record as heard",adjourn:"Record adjournment",cancel:"Cancel hearing",correct:"Save correction"}[action];
   return '<form class="client-edit" method="post" action="'+BASE+'/workflow/'+action+'">'+fields+inputs+'<button class="'+(action==="cancel"?"danger-action":"primary-action")+'" type="submit">'+label+'</button></form>';
 }
@@ -57,7 +58,7 @@ const revisionTable=(before,after)=>table(["Field","Previous","Resulting"],Objec
 export function matterHearingLinks(p,matterId,status){
   return '<section class="panel"><h2>Hearings</h2><p><a href="'+esc(href(BASE,{matter_id:matterId,status:"all"}))+'">View hearing schedule and history</a></p>'+(["owner","associate"].includes(p.role)&&status==="active"?'<p><a class="primary-action" href="'+esc(href(HEARING_NEW,{matter_id:matterId}))+'">Schedule hearing</a></p>':"")+'</section>';
 }
-export async function hearingView(db,p,url,raw){
+export async function hearingView(db,p,url,raw,{independentV2=false}={}){
   if(!["owner","associate"].includes(p?.role)||p.status!=="active"||!p.userId)throw Error("Legal staff required");
   const owner=p.role==="owner",restriction=scope(p),args=scopeArgs(p);
   if(url.pathname===HEARING_NEW){
@@ -65,7 +66,7 @@ export async function hearingView(db,p,url,raw){
     if(!allowed(url,["matter_id"])||!validId(id))return invalid();
     const m=await stmt(db,"SELECT m.id,m.matter_code,m.title,m.revision FROM matters m WHERE m.id=? AND m.status='active'"+restriction,[id,...args]).first();
     if(!m)return missing();
-    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Schedule hearing</h2><a href="'+esc(matterHref(m.id))+'">Return to matter</a></div><p>'+esc(m.matter_code)+' · '+esc(m.title)+'</p><p class="module-note">Past dates are permitted for historical records. Shared notes are visible to assigned advocates. Confidential notes are Owner-only. No automatic client publication.</p>'+await form(raw,"schedule",m,owner)+'</section>'};
+    return {status:200,postForms:true,html:'<section class="panel"><div class="panel-head"><h2>Schedule hearing</h2><a href="'+esc(matterHref(m.id))+'">Return to matter</a></div><p>'+esc(m.matter_code)+' · '+esc(m.title)+'</p><p class="module-note">Past dates are permitted for historical records. Shared notes are visible to assigned advocates. Confidential notes are Owner-only. No automatic client publication.</p>'+await form(raw,"schedule",m,owner,{independentV2})+'</section>'};
   }
   if(url.pathname===HEARING_DETAIL){
     const id=url.searchParams.get("id"),requested=readPage(url,"history_page"),publicationPage=readPage(url,"publication_page");
