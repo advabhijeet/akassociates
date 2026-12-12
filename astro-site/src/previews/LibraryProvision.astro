@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerNotice from '../components/DisclaimerNotice.astro';
+import ProvisionReader from '../components/ProvisionReader.astro';
+import {loadCompleteProvisionRelease} from '../data/library-provisions.mjs';
+import {loadLibraryRelease} from '../data/library-release.mjs';
+import {provisionNavigation} from '../data/library-provision-navigation.mjs';
+export function getStaticPaths(){
+ const parents=loadLibraryRelease().records;
+ const entries=provisionNavigation(loadCompleteProvisionRelease().orderedRecords,parents,undefined,true);
+ return entries.map(entry=>({params:{slug:entry.parent.slug,provision:entry.href.split('/').at(-1).replace(/\.html$/,'')},props:{entry,parents}}));
+}
+const {entry,parents}=Astro.props;
+const territory=entry.record.territory==='india'?'':' ('+entry.record.territory+')';
+const title=entry.label+' — '+entry.snapshot.heading+territory+' | '+entry.parent.title+' | Chambers of AK';
+const description=(entry.label+' of '+entry.parent.title+territory+': '+entry.snapshot.heading+'. Verified wording, status and original commentary.').slice(0,180);
+const canonical='https://chambersofak.in'+entry.href;
+---
+<BaseLayout title={title} description={description}>
+ <Fragment slot="head">{process.env.AK_BUILD_TARGET==='production'&&<link rel="canonical" href={canonical}/>}</Fragment>
+ <DisclaimerNotice/>
+ <ProvisionReader entry={entry} parents={parents}/>
+</BaseLayout>
