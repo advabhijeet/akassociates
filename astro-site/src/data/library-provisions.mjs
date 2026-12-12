@@ -1,5 +1,7 @@
 import {z} from 'astro/zod';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 import {resolveLibraryRelease,recordDigest} from './library-release.mjs';
 
 // LIB-017A: build-time only. No reader imports, public routes or real text yet.
@@ -14,7 +16,7 @@ const territory=z.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
 const positive=z.number().int().positive();
 const plain=(max)=>z.string().min(1).max(max).refine(s=>s.trim().length>0&&!/[\u0000-\u0008\u000b-\u001f\u007f]/.test(s)&&!/<\/?[A-Za-z][^>]*>/.test(s),'Use plain LF text, no HTML or control characters');
 const short=plain(240),long=plain(24000);
-const status=z.enum(['operative','historical','awaiting-commencement','judicially-invalidated','repealed','verification-pending']);
+const status=z.enum(['operative','historical','awaiting-commencement','judicially-invalidated','repealed','omitted','verification-pending']);
 const officialUrl=z.string().max(2048).refine(s=>{
  try{
   const u=new URL(s),h=u.hostname.toLowerCase();
@@ -29,7 +31,7 @@ const refs=z.array(ref).min(1).max(50);
 const identity=z.object({instrumentId:id,kind,number,territory}).strict();
 const snapshot=z.object({
  version:positive,heading:short,language:z.enum(['en','hi']),text:long,
- textSha256:digest,representation:z.enum(['source-transcription','editorial-consolidation']),
+ textSha256:digest,representation:z.enum(['source-transcription','editorial-consolidation','omission-notice']),
  formattingNote:short,sourceEvidence:refs,legalEvidence:refs,status,statusNote:long,
  effectiveFrom:date.nullable(),effectiveUntil:date.nullable(),
  verifiedOn:date,reviewOn:date
@@ -87,6 +89,7 @@ function validateRows(input,parents){
   byKey.set(k,r);
   for(const [i,s] of r.snapshots.entries()){
    if(s.version!==i+1||i&&s.verifiedOn<r.snapshots[i-1].verifiedOn)fail('invalid statutory history');
+   if((s.representation==='omission-notice')!==(s.status==='omitted'))fail('omission notice must be explicitly labelled');
    if(s.textSha256!==textDigest(s.text))fail('statutory text digest mismatch');
    if(s.reviewOn<s.verifiedOn||s.effectiveFrom&&s.effectiveUntil&&s.effectiveUntil<=s.effectiveFrom)fail('invalid statutory dates');
    if(s.status==='operative'&&(!s.effectiveFrom||s.effectiveFrom>s.verifiedOn||s.effectiveUntil&&s.effectiveUntil<=s.verifiedOn))fail('operative status outside effective interval');
@@ -144,4 +147,49 @@ export function resolveProvisionRelease(input,approvalInput,registry,release){
   if(x.approvedOn<s.verifiedOn||x.approvedOn<c.verifiedOn||x.approvedOn<p.clearance.approvedOn||x.approvedOn>s.reviewOn||x.approvedOn>c.reviewOn)fail('approval outside verification/review window');
  }
  return {enabled:true,records:rows};
+}
+
+// An independently reviewed Act inventory is required in addition to per-page approvals.
+// The array order is the verified statutory sequence, not inferred from page slugs.
+const inventory=z.object({
+ instrumentId:id,parentSha256:digest,verifiedOn:date,reviewOn:date,
+ evidence:refs,entries:z.array(identity.extend({disposition:z.enum(['text','omission'])}).strict()).min(1)
+}).strict();
+const inventoryFile=z.object({schemaVersion:z.literal(1),inventories:z.array(z.object({
+ inventory,sha256:digest,approvedOn:date
+}).strict())}).strict();
+export function resolveCompleteProvisionRelease(input,approvalInput,inventoryInput,registry,release,asOf){
+ const day=parsed(date,asOf,'invalid release date');
+ const base=resolveProvisionRelease(input,approvalInput,registry,release);
+ const catalog=parsed(inventoryFile,inventoryInput,'invalid complete Act inventory');
+ if(!base.enabled){
+  if(catalog.inventories.length)fail('disabled release must contain no approved inventory');
+  return {...base,orderedRecords:[],inventories:[]};
+ }
+ const parents=parentMap(registry,release),byKey=new Map(base.records.map(r=>[provisionKey(r),r])),seen=new Set(),acts=new Set(),orderedRecords=[];
+ for(const a of catalog.inventories){
+  const inv=a.inventory,p=parents.get(inv.instrumentId);
+  if(acts.has(inv.instrumentId)||!p||inv.parentSha256!==recordDigest(p)||a.sha256!==recordDigest(inv))fail('duplicate or stale Act inventory approval');
+  acts.add(inv.instrumentId);
+  if(inv.verifiedOn>day||a.approvedOn<inv.verifiedOn||a.approvedOn<p.clearance.approvedOn||a.approvedOn>day||inv.reviewOn<day)fail('Act inventory outside review window');
+  verifyRefs(inv.evidence,parents,inv.verifiedOn);
+  // A parent inventory must include its home territory. Supplemental territories
+  // are explicitly enumerated; completeness is an editorial source review.
+  if(!inv.entries.some(e=>e.territory==='india'||e.territory===p.jurisdiction.region.toLowerCase()))fail('missing home territory inventory');
+  for(const e of inv.entries){
+   const k=provisionKey(e),r=byKey.get(k);
+   if(e.instrumentId!==inv.instrumentId||seen.has(k)||!r)fail('missing, duplicate or foreign expected provision '+k);
+   const s=r.snapshots.at(-1),c=r.commentaries.at(-1),ap=approvalInput.records.find(x=>provisionKey(x.provision)===k);
+   if((e.disposition==='omission')!==(s.status==='omitted'))fail('inventory disposition mismatch '+k);
+   if(s.verifiedOn>day||c.verifiedOn>day||ap.approvedOn>day||s.reviewOn<day||c.reviewOn<day||s.status==='operative'&&s.effectiveUntil&&s.effectiveUntil<=day)fail('provision outside current review window '+k);
+   seen.add(k);orderedRecords.push(r);
+  }
+ }
+ if(seen.size!==byKey.size)fail('unexpected provision outside approved Act inventory');
+ return {...base,orderedRecords,inventories:catalog.inventories};
+}
+export function loadCompleteProvisionRelease(root=process.cwd()){
+ const json=name=>JSON.parse(readFileSync(resolve(root,'src/data',name),'utf8'));
+ const asOf=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ return resolveCompleteProvisionRelease(json('library-provisions.json'),json('library-provisions-release.json'),json('library-provision-inventory.json'),json('library-records.json'),json('library-release.json'),asOf);
 }
