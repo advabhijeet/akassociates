@@ -1,6 +1,8 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
+import {followupUpdateToken,mutateFollowupUpdate} from "../src/hearing-followup-update.mjs";
+import {todayIST} from "../src/hearing-mutations.mjs";
 import {quotationToken,mutateQuotation} from "../src/quotation-mutations.mjs";
 import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
 import {billingProfileToken,mutateBillingProfile} from "../src/billing-profile-mutations.mjs";
@@ -691,6 +693,34 @@ try{
   assert.deepEqual(await capture([...oldNames,...followupTables]),resolvedState);
   assert.deepEqual(await followupCounts(),[2,1]);
   console.log("HW-02B.1 local D1 schema passed: populated upgrade, source-specific history, cross-matter and duplicate link denial, batch rollback.");
+  // HW-02B.2 actual local D1 mutation service: no Worker route activation.
+  {
+    const sid="hw02-engine-source",mid="hw02-engine-matter",tid="hw02-engine-target";
+    const today=todayIST(),later=todayIST(new Date(Date.now()+3*86400000));
+    await run("INSERT INTO matters(id,matter_code,title) VALUES(?,?,?)",mid,"HW02-ENGINE","Synthetic workflow engine matter");
+    await run("INSERT INTO hearings(id,matter_id,hearing_date,internal_notes) VALUES(?,?,?,?),(?,?,?,NULL)",sid,mid,today,"PRIVATE SOURCE",tid,mid,later);
+    const form=async extras=>({csrf:await followupUpdateToken(raw,sid,"initial","initial"),id:sid,revision:"initial",matter_revision:"initial",followup_revision:"initial",disposition:"heard",outcome:"Synthetic directions",next_kind:"date_fixed",successor_mode:"create",next_hearing_date:later,next_purpose:"Separate listing",...extras});
+    const post=f=>mutateFollowupUpdate(db,p,access,raw,new Request(origin+"/office/hearings/workflow/update",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin);
+    const names=[...oldNames,...followupTables],baseline=await capture(names),candidate=await form({});
+    for(const table of ["hearing_followups","hearing_followup_history","hearing_revision_history"]){
+      await run("CREATE TRIGGER synthetic_followup_fail BEFORE INSERT ON "+table+" BEGIN SELECT RAISE(IGNORE); END");
+      await assert.rejects(post(candidate));assert.deepEqual(await capture(names),baseline);
+      await run("DROP TRIGGER synthetic_followup_fail");
+    }
+    await run("CREATE TRIGGER synthetic_followup_fail BEFORE INSERT ON hearing_followups BEGIN SELECT RAISE(ABORT,'synthetic failure'); END");
+    await assert.rejects(post(candidate));assert.deepEqual(await capture(names),baseline);
+    await run("DROP TRIGGER synthetic_followup_fail");
+    const competing=await Promise.all([candidate,await form({})].map(post));
+    assert.deepEqual(competing.map(x=>x.status).sort(),[303,409]);
+    const created=competing.find(x=>x.status===303).successorId;
+    assert.equal((await first("SELECT disposition FROM hearings WHERE id=?",sid)).disposition,"heard");
+    assert.equal((await first("SELECT internal_notes FROM hearings WHERE id=?",created)).internal_notes,null);
+    assert.equal((await first("SELECT successor_hearing_id FROM hearing_followups WHERE source_hearing_id=?",sid)).successor_hearing_id,created);
+    const committed=await capture(names);
+    assert.equal((await post(candidate)).status,409);assert.deepEqual(await capture(names),committed);
+    assert.equal((await first("SELECT status FROM matters WHERE id=?",mid)).status,"active");
+    console.log("HW-02B.2 local D1 update service passed: atomic successor, failure and suppression rollback, concurrency and replay.");
+  }
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
