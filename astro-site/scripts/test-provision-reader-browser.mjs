@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,mkdir} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {previewEntries} from '../src/previews/provision-fixtures.mjs';
+// Test-only dependency installed outside the website's npm dependency tree.
+assert.ok(process.env.CAK_BROWSER_MODULE,'Missing isolated browser module');
+const {chromium}=await import(pathToFileURL(process.env.CAK_BROWSER_MODULE).href);
+const root=resolve('dist'),out=resolve(process.env.CAK_BROWSER_ARTIFACTS??'../.tmp-reader-browser');
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const server=createServer(async(req,res)=>{
+ try{
+  const p=new URL(req.url,'http://localhost').pathname, file=resolve(root,'.'+(p==='/'?'/index.html':p));
+  if(!file.startsWith(root+sep))throw Error('Unsafe path');
+  const body=await readFile(file);
+  res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream','X-Robots-Tag':'noindex, nofollow'});res.end(body);
+ }catch{res.writeHead(404);res.end('Not found');}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port;
+const entries=previewEntries(),sample=entries.find(x=>x.record.number==='15');
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ await mkdir(out,{recursive:true});
+ for(const width of [1280,768,390]){
+  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+  await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  const response=await page.goto(origin+sample.href,{waitUntil:'load'});assert.equal(response.status(),200);
+  assert.equal(await page.locator('[data-statutory-text]').textContent(),sample.snapshot.text);
+  assert.deepEqual(await page.locator('#provision-list [data-provision-item]').allTextContents(),entries.map(e=>e.label));
+  assert.equal(await page.locator('#provision-list [aria-current="page"]').textContent(),sample.label);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
+  const search=page.locator('#provision-search');
+  await search.fill('payment');
+  assert.equal(await page.locator('#provision-list [data-provision-item]:not([hidden])').count(),1);
+  assert.equal(await page.locator('#provision-results').textContent(),'1 available');
+  await search.fill('15A');
+  assert.equal(await page.locator('#provision-list [data-provision-item]:not([hidden])').textContent(),'Section 15A');
+  await search.fill('not-found-query');
+  assert.equal(await page.locator('#provision-results').textContent(),'0 available');
+  await search.fill('');
+  assert.equal(await page.locator('#provision-results').textContent(),'4 available');
+  await page.screenshot({path:resolve(out,'reader-'+width+'.png'),fullPage:true});
+  await page.locator('#provision-list [data-provision-item]').filter({hasText:/^Section 15A$/}).click();
+  await page.waitForURL(origin+entries.find(x=>x.record.number==='15A').href);
+  assert.match(await page.locator('h1').textContent(),/Section 15A/);
+  await page.locator('.provision-pager a').filter({hasText:/Previous|← Section 15$/}).click();
+  await page.waitForURL(origin+sample.href);
+  await page.close();
+  console.log('LIB-017B.2 browser: '+width+'px exact wording, compact sidebar, search, navigation and overflow checks passed.');
+ }
+}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
