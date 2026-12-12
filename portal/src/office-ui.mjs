@@ -141,7 +141,12 @@ export const officeComponentCSS=`
 @media print{.main .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.main .summary-list li{break-inside:avoid}.main .record-summary-links{display:none}}
 
 /* UI-02B.3A: grouped hearing schedule and consolidated matter overview. */
-.main .hearing-filters{margin-bottom:16px}
+.main .hearing-filters{margin:12px 0 16px;display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.main .hearing-filters label{flex:0 1 250px;min-width:0;max-width:100%}
+.main .hearing-filters select{width:100%;min-width:0;max-width:100%}
+.main .hearing-filters button{flex:0 0 auto}
+@media(max-width:600px){.main .hearing-filters label{flex:1 1 160px}.main .hearing-filters select,.main .hearing-filters button{min-height:44px}}
+@media print{.main .hearing-filters{display:none!important}}
 .main .hearing-day{margin:16px 0}
 .main pre.hearing-text{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 system-ui,sans-serif;background:#f6f5f1;border:1px solid var(--line);border-radius:6px;padding:12px}
 .main .record-tabs[aria-label="Hearing detail sections"]{margin-bottom:8px}
@@ -167,9 +172,9 @@ export const officeComponentCSS=`
 .main .hearing-status{display:grid;gap:4px;min-width:0;max-width:100%;justify-items:start}
 .main .record-card-head .status-pill{flex-shrink:1;white-space:normal}
 .main .summary-entry .status-pill{flex-shrink:1}
-.main .hearing-filters,.main .record-tabs[aria-label="Hearing detail sections"],.main .hearing-selection{flex-wrap:wrap;gap:4px 12px;overflow:visible}
-.main .hearing-selection a,.main .hearing-filters a{border:1px solid var(--ui-control-line);border-radius:var(--ui-control-radius);padding:8px 10px;white-space:normal;overflow-wrap:anywhere}
-.main .hearing-selection a[aria-current=page],.main .hearing-filters a[aria-current=page]{border:2px solid var(--ui-link);padding:7px 9px;background:#f3eee3}
+.main .record-tabs[aria-label="Hearing detail sections"],.main .hearing-selection{flex-wrap:wrap;gap:4px 12px;overflow:visible}
+.main .hearing-selection a{border:1px solid var(--ui-control-line);border-radius:var(--ui-control-radius);padding:8px 10px;white-space:normal;overflow-wrap:anywhere}
+.main .hearing-selection a[aria-current=page]{border:2px solid var(--ui-link);padding:7px 9px;background:#f3eee3}
 .main .hearing-selection-label{margin-top:16px;font-weight:600;font-size:14px}
 .main .hearing-selection{margin-top:6px;margin-bottom:12px}
 .main .panel>h2,.main .panel h3,.main .panel h4,.main .record-name{overflow-wrap:anywhere}
