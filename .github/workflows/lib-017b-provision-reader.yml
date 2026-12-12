@@ -1,0 +1,43 @@
+name: LIB-017B isolated reader and regression validation
+on:
+  push:
+    branches: [dev/lib-017b-provision-reader]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+          cache: npm
+          cache-dependency-path: astro-site/package-lock.json
+      - working-directory: astro-site
+        run: npm ci
+      - name: Provision schema tests
+        working-directory: astro-site
+        run: node --test scripts/test-library-provisions.mjs
+      - name: Isolated synthetic review build
+        working-directory: astro-site
+        env:
+          AK_BUILD_TARGET: review
+          AK_PROVISION_PREVIEW: '1'
+        run: npm run build
+      - name: Reject packaging synthetic review output
+        working-directory: astro-site
+        run: |
+          if node scripts/prepare-worker-preview.mjs; then exit 1; fi
+          if node scripts/prepare-production.mjs; then exit 1; fi
+      - name: Reject production with synthetic flag
+        working-directory: astro-site
+        env:
+          AK_BUILD_TARGET: production
+          AK_PROVISION_PREVIEW: '1'
+        run: |
+          if npx astro build; then exit 1; fi
+      - name: Production regression with provision feature disabled
+        working-directory: astro-site
+        run: npm run build:production
