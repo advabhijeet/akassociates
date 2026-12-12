@@ -106,10 +106,19 @@ const {validatePdfBuildInputs}=await import('../src/data/library-pdf-release.mjs
 validatePdfBuildInputs();
 await import('./test-library-pdf-release.mjs');
 
-// LIB-017B: keep the unintegrated provision release disabled and synthetic preview isolated.
-const provisionRows=JSON.parse(await readFile(new URL('../src/data/library-provisions.json',import.meta.url),'utf8'));
-const provisionApproval=JSON.parse(await readFile(new URL('../src/data/library-provisions-release.json',import.meta.url),'utf8'));
-assert.deepEqual(provisionRows,[]);assert.deepEqual(provisionApproval,{schemaVersion:1,enabled:false,records:[]});
+// LIB-017B.2: validate complete-Act release even when disabled.
+const {loadCompleteProvisionRelease}=await import('../src/data/library-provisions.mjs');
+const {loadLibraryRelease}=await import('../src/data/library-release.mjs');
+const {provisionNavigation}=await import('../src/data/library-provision-navigation.mjs');
+const approvedProvisions=provisionNavigation(loadCompleteProvisionRelease().orderedRecords,loadLibraryRelease().records,undefined,true);
+for(const e of approvedProvisions){
+ const html=await readFile(new URL(e.href.slice(1),root),'utf8');
+ assert.match(html,/data-provision-reader/);
+ assert.doesNotMatch(html,/data-provision-preview/);
+ const parent=await readFile(new URL('library/'+e.parent.slug+'.html',root),'utf8');
+ assert.ok(parent.includes('href="'+e.href+'"'));
+ assert.equal(locs.includes(inventory.origin+e.href),process.env.AK_BUILD_TARGET==='production');
+}
 const provisionPreview=process.env.AK_PROVISION_PREVIEW==='1'&&process.env.AK_BUILD_TARGET==='review';
 const outputEntries=await readdir(root);
 assert.equal(outputEntries.includes('annotated-reader-preview.html'),provisionPreview);
