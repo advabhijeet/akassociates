@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {recordDigest,resolveLibraryRelease} from '../src/data/library-release.mjs';
-import {textDigest,validateProvisionRegistry,assertProvisionHistory,resolveProvisionRelease} from '../src/data/library-provisions.mjs';
+import {textDigest,validateProvisionRegistry,assertProvisionHistory,resolveProvisionRelease,resolveCompleteProvisionRelease} from '../src/data/library-provisions.mjs';
 const json=name=>JSON.parse(readFileSync(new URL('../src/data/'+name,import.meta.url),'utf8'));
 const registry=json('library-records.json'),release=json('library-release.json');
 const parent=resolveLibraryRelease(registry,release).records.find(r=>r.id==='lib-000010');
@@ -19,10 +19,10 @@ const approval=(r,p=parent)=>({schemaVersion:1,enabled:true,records:[{provision:
 const validate=rows=>validateProvisionRegistry(rows,registry,release);
 const resolve=(rows,a)=>resolveProvisionRelease(rows,a,registry,release);
 const reject=(name,change)=>test(name,()=>{const r=fixture();change(r);assert.throws(()=>validate([r]),/Provision registry:/);});
-test('real provision files are empty and release disabled',()=>{
- const rows=json('library-provisions.json'),a=json('library-provisions-release.json');
- assert.deepEqual(rows,[]);assert.deepEqual(a,{schemaVersion:1,enabled:false,records:[]});
- assert.deepEqual(resolve(rows,a),{enabled:false,records:[]});
+test('on-disk complete release is internally valid',()=>{
+ const rows=json('library-provisions.json'),a=json('library-provisions-release.json'),i=json('library-provision-inventory.json');
+ const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ assert.equal(resolveCompleteProvisionRelease(rows,a,i,registry,release,day).enabled,a.enabled);
 });
 test('synthetic exact approval works without altering parent',()=>{const r=fixture();assert.equal(validate([r]).length,1);assert.equal(resolve([r],approval(r)).records.length,1);});
 test('disabled manifest rejects content and approvals',()=>{const r=fixture();assert.throws(()=>resolve([r],{schemaVersion:1,enabled:false,records:[]}),/disabled release/);assert.throws(()=>resolve([], {...approval(r),enabled:false}),/disabled release/);});
@@ -62,3 +62,19 @@ test('approval date cannot precede verification',()=>{const r=fixture(),a=approv
 test('duplicate and mismatched release entries fail',()=>{const r=fixture(),a=approval(r);a.records.push(structuredClone(a.records[0]));assert.throws(()=>resolve([r],a),/exact provision set/);const b=approval(r);b.records[0].parentSha256='0'.repeat(64);assert.throws(()=>resolve([r],b),/stale parent/);});
 test('parent digest change invalidates provision release even if parent remains published',()=>{const r=fixture(),a=approval(r),next=structuredClone(registry),nextRelease=structuredClone(release),p=next.find(x=>x.id===parent.id);p.overview+=' Synthetic test change.';nextRelease.records.find(x=>x.id===p.id).sha256=recordDigest(p);assert.throws(()=>resolveProvisionRelease([r],a,next,nextRelease),/stale parent approval/);});
 test('related approved provision resolves',()=>{const r=fixture(),s=fixture();s.number='999998';r.commentaries[0].related=[approval(s).records[0].provision];assert.equal(validate([r,s]).length,2);});
+
+const asOf=parent.clearance.approvedOn;
+const identity=r=>({instrumentId:r.instrumentId,kind:r.kind,number:r.number,territory:r.territory});
+const batchApproval=rows=>({schemaVersion:1,enabled:true,records:rows.flatMap(r=>approval(r).records)});
+const catalog=rows=>{
+ const inventory={instrumentId:parent.id,parentSha256:recordDigest(parent),verifiedOn:verified,reviewOn:review,evidence:[structuredClone(evidence)],entries:rows.map(r=>({...identity(r),disposition:r.snapshots.at(-1).status==='omitted'?'omission':'text'}))};
+ return {schemaVersion:1,inventories:[{inventory,sha256:recordDigest(inventory),approvedOn:asOf}]};
+};
+const complete=(rows,a,i,day=asOf)=>resolveCompleteProvisionRelease(rows,a,i,registry,release,day);
+test('complete inventory preserves reviewed sequence including schedule',()=>{const r=fixture(),s=fixture();s.kind='schedule';s.number='II';assert.deepEqual(complete([r,s],batchApproval([r,s]),catalog([s,r])).orderedRecords.map(x=>x.kind),['schedule','section']);});
+test('incomplete edition cannot publish even with valid page approval',()=>{const r=fixture(),s=fixture();s.number='999998';assert.throws(()=>complete([r],batchApproval([r]),catalog([r,s])),/missing, duplicate or foreign expected provision/);});
+test('unlisted section rejected',()=>{const r=fixture(),s=fixture();s.number='999998';assert.throws(()=>complete([r,s],batchApproval([r,s]),catalog([r])),/unexpected provision/);});
+test('inventory tampering rejected',()=>{const r=fixture(),i=catalog([r]);i.inventories[0].inventory.entries[0].number='999998';assert.throws(()=>complete([r],batchApproval([r]),i),/stale Act inventory/);});
+test('stale inventory or parent review rejects release',()=>{const r=fixture(),i=catalog([r]);assert.throws(()=>complete([r],batchApproval([r]),i,'2099-12-31'),/review window/);});
+test('omitted provisions require explicit omission representation and inventory entry',()=>{const r=fixture();r.snapshots[0].status='omitted';assert.throws(()=>validate([r]),/omission notice/);r.snapshots[0].representation='omission-notice';assert.equal(complete([r],batchApproval([r]),catalog([r])).orderedRecords.length,1);const i=catalog([r]);i.inventories[0].inventory.entries[0].disposition='text';i.inventories[0].sha256=recordDigest(i.inventories[0].inventory);assert.throws(()=>complete([r],batchApproval([r]),i),/disposition mismatch/);});
+test('disabled release rejects approved Act inventory',()=>{assert.throws(()=>complete([],{schemaVersion:1,enabled:false,records:[]},catalog([fixture()])),/disabled release/);});
