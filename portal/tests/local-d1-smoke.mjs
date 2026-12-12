@@ -825,6 +825,16 @@ try{
     assert.equal((await read("order-awaited",reader)).total,1);
     await run("DELETE FROM matter_assignments WHERE matter_id=? AND user_id=?",mid,reader.userId);
     assert.equal(await read("all",reader),null);
+    // Missing nullable JSON keys must not be treated as an explicit recorded null.
+    // Only corrupt synthetic local data, then restore the exact original snapshot.
+    const savedSnapshot=await first("SELECT v.audit_id,v.resulting_snapshot FROM hearing_followups f JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id WHERE f.source_hearing_id=?",waiting);
+    await run("UPDATE hearing_followup_history SET resulting_snapshot=json_remove(resulting_snapshot,'$.successor_time') WHERE audit_id=?",savedSnapshot.audit_id);
+    assert.equal((await read("date-awaited")).total,0);
+    const invalidRead=await read("all");
+    assert.equal(invalidRead.records.find(x=>x.id===waiting).followup_state,"inconsistent");
+    await run("UPDATE hearing_followup_history SET resulting_snapshot=? WHERE audit_id=?",savedSnapshot.resulting_snapshot,savedSnapshot.audit_id);
+    assert.equal((await read("date-awaited")).total,1);
+    console.log("HW-02B.4 local D1 incomplete snapshot fail-closed rehearsal passed.");
     console.log("HW-02B.4 local D1 operational read passed: parallel queues, corrected successor, immutable reads, scope and matter lifecycle.");
 
 
