@@ -14,7 +14,7 @@ const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").
 const payload=(action,id,hr,mr,fr,n,e)=>encoder.encode(JSON.stringify(["ak-hearing-followup-v1",action,id,hr,mr,fr,n,e]));
 const validTarget=(id,hr,mr,fr)=>validId(id)&&revision(hr)&&revision(mr)&&fr==="initial";
 const terminalActions=new Set(["resolve-followup","enrich-followup","correct-followup"]);
-const terminalTarget=(action,id,hr,mr,fr)=>terminalActions.has(action)&&validId(id)&&revision(hr)&&revision(mr)&&(action==="enrich-followup"?fr==="initial":uuid.test(fr));
+const terminalTarget=(action,id,hr,mr,fr)=>validId(id)&&revision(hr)&&revision(mr)&&(action==="revise-listing"?revision(fr):terminalActions.has(action)&&(action==="enrich-followup"?fr==="initial":uuid.test(fr)));
 export async function followupActionToken(raw,action,id,hr,mr,fr){
   if(!rawValid(raw)||!terminalTarget(action,id,hr,mr,fr))throw Error("Invalid follow-up target");
   const n=crypto.randomUUID(),e=now()+900;
@@ -293,4 +293,96 @@ async function mutateCommand(db,p,access,raw,request,origin,action){
   if(counts?.length===writes.length&&counts.every(n=>n===0))return {status:409};
   if(counts?.length===writes.length&&counts[0]===1&&counts.slice(0,expected).every(n=>n===1)&&counts.slice(expected).every(n=>n===0))return {status:303,id:c.id,matterId:matter,successorId:child};
   throw Error("Hearing follow-up unavailable");
+}
+
+// Correct a scheduled listing's date/time without resolving its proceedings.
+// An immediate predecessor's immutable follow-up snapshot must be revised in
+// the same batch; old client approvals remain stored but cease to be current.
+export async function reviseFollowupListing(db,p,access,raw,request,origin){
+  const owner=p?.role==="owner";
+  if(!["owner","associate"].includes(p?.role)||p.status!=="active"||!p.userId||!access||access.email!==p.email||!rawValid(raw))return {status:403};
+  if(request.method!=="POST")return {status:405};
+  const action="revise-listing";
+  if(new URL(request.url).pathname!=="/office/hearings/workflow/"+action)return {status:403};
+  const parsed=await privateFields(request,origin,65536);
+  if(parsed.status!==200)return {status:parsed.status};
+  const f=parsed.fields,required=["csrf","id","revision","matter_revision","followup_revision","hearing_date","hearing_time","reason"],optional=["predecessor_revision","no_proceedings","same_day_confirmed","earlier_date_reason","distinct_reason"];
+  if([...f.keys()].some(k=>![...required,...optional].includes(k))||required.some(k=>f.getAll(k).length!==1)||optional.some(k=>f.getAll(k).length>1))return {status:400};
+  const id=f.get("id"),hr=f.get("revision"),mr=f.get("matter_revision"),fr=f.get("followup_revision"),pr=f.get("predecessor_revision");
+  const date=f.get("hearing_date"),time=clean(f.get("hearing_time"),5),reason=clean(f.get("reason"),500,true),earlier=f.has("earlier_date_reason")?clean(f.get("earlier_date_reason"),500,true):null,distinct=f.has("distinct_reason")?clean(f.get("distinct_reason"),500,true):null;
+  if(!terminalTarget(action,id,hr,mr,fr)||!validHearingDate(date)||time===undefined||time!==null&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!reason||f.has("earlier_date_reason")&&!earlier||f.has("distinct_reason")&&!distinct||fr==="initial"&&pr!==null||fr!=="initial"&&!revision(pr))return {status:400};
+  for(const k of ["no_proceedings","same_day_confirmed"])if(f.has(k)&&f.get(k)!=="yes")return {status:400};
+  const nonce=await verify(raw,action,id,hr,mr,fr,f.get("csrf"));
+  if(!nonce)return {status:403};
+  const today=todayIST(),hash=b64(await crypto.subtle.digest("SHA-256",encoder.encode(raw)));
+  const guard="EXISTS (SELECT 1 FROM portal_sessions s JOIN users u ON u.id=s.user_id JOIN staff_access_identities a ON a.user_id=u.id WHERE s.token_hash=? AND s.expires_at>unixepoch() AND u.id=? AND u.status='active' AND u.role=? AND s.role=u.role AND s.email=? AND lower(trim(u.email))=s.email AND a.issuer=? AND a.subject=?) AND NOT EXISTS (SELECT 1 FROM audit_events WHERE id=?)";
+  const scope=owner?"":" AND EXISTS (SELECT 1 FROM matter_assignments a WHERE a.matter_id=m.id AND a.user_id=?)";
+  const where="id=? AND revision=? AND status='scheduled' AND disposition IS NULL AND "+guard+" AND EXISTS (SELECT 1 FROM matters m WHERE m.id=hearings.matter_id AND m.revision=? AND m.status='active'"+scope+") AND NOT EXISTS (SELECT 1 FROM hearing_followup_history h WHERE h.source_hearing_id=hearings.id) AND NOT EXISTS (SELECT 1 FROM hearing_followups h WHERE h.source_hearing_id=hearings.id)";
+  const wa=[id,hr,hash,p.userId,p.role,p.email,access.issuer,access.subject,nonce,mr,...(owner?[]:[p.userId])];
+  const columns=keys.join(",")+",id,matter_id,revision,published_at,published_by,(SELECT pub.audit_id FROM hearing_publications pub WHERE pub.audit_id=hearings.revision AND pub.hearing_id=hearings.id) AS publication_id";
+  const h=await stmt(db,"SELECT "+columns+" FROM hearings WHERE "+where,wa).first();
+  if(!h)return {status:409};
+  if((h.published_at===null)!==(h.published_by===null)||!validHearingDate(h.hearing_date))return {status:409};
+  if(date===h.hearing_date&&time===h.hearing_time||date!==h.hearing_date&&date<today||f.has("no_proceedings")!==(h.hearing_date<=today))return {status:400};
+  const link=await stmt(db,"SELECT f.*,v.resulting_snapshot FROM hearing_followups f JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id WHERE f.successor_hearing_id=? AND f.matter_id=?",[id,h.matter_id]).first();
+  if((link?.revision_audit_id??"initial")!==fr)return {status:409};
+  let parent=null,old=null,next=null,parentCondition="",pa=[];
+  if(link){
+    parent=await stmt(db,"SELECT "+columns+" FROM hearings WHERE id=? AND matter_id=? AND revision=? AND status IN ('completed','cancelled')",[link.source_hearing_id,h.matter_id,pr]).first();
+    if(!parent||(parent.published_at===null)!==(parent.published_by===null))return {status:409};
+    old=JSON.parse(link.resulting_snapshot);
+    if(!["date_fixed","order_awaited"].includes(link.next_kind)||!["reason_code","next_kind","successor_hearing_id","next_note","same_day_confirmed","earlier_date_reason"].every(k=>old[k]===link[k])||old.source_status!==parent.status||old.source_disposition!==parent.disposition||old.successor_date!==h.hearing_date||old.successor_time!==h.hearing_time)return {status:409};
+    const same=f.has("same_day_confirmed");
+    // Preserve the earlier-date exception only for the exact already-approved
+    // date on a time-only correction; new exceptional dates are Owner-only.
+    const unchangedDate=date===h.hearing_date;
+    if(same!==(date===parent.hearing_date)||!!earlier!==(date<parent.hearing_date))return {status:400};
+    if(date<parent.hearing_date&&!(unchangedDate&&link.earlier_date_reason===earlier)&&(!owner||parent.status!=="cancelled"||parent.hearing_date<=today||date<today))return {status:400};
+    next={...old,successor_date:date,successor_time:time,same_day_confirmed:same?1:0,earlier_date_reason:earlier,past_confirmed:date<today,action_reason:reason,fact_date:today,...(distinct?{distinct_reason:distinct}:{})};
+    parentCondition=" AND EXISTS (SELECT 1 FROM hearing_followups f JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id JOIN hearings p ON p.id=f.source_hearing_id AND p.matter_id=f.matter_id WHERE f.successor_hearing_id=hearings.id AND f.matter_id=hearings.matter_id AND f.revision_audit_id=? AND v.resulting_snapshot=? AND p.revision=? AND p.hearing_date=? AND p.status=? AND p.disposition IS ? AND p.published_at IS ? AND p.published_by IS ? AND NOT EXISTS (SELECT 1 FROM hearing_followup_history n WHERE n.previous_revision_audit_id=v.audit_id))";
+    pa=[fr,link.resulting_snapshot,pr,parent.hearing_date,parent.status,parent.disposition,parent.published_at,parent.published_by];
+  }else{
+    if(f.has("same_day_confirmed")||earlier)return {status:400};
+    parentCondition=" AND NOT EXISTS (SELECT 1 FROM hearing_followups f WHERE f.successor_hearing_id=hearings.id)";
+  }
+  const dup=distinct?"":" AND NOT EXISTS (SELECT 1 FROM hearings t WHERE t.id<>hearings.id AND t.matter_id=hearings.matter_id AND t.status='scheduled' AND t.hearing_date=? AND t.hearing_time IS ? AND t.purpose IS ?)";
+  const op=crypto.randomUUID(),parentOp=parent?crypto.randomUUID():null,parentAudit=parent?crypto.randomUUID():null;
+  const writes=[stmt(db,"UPDATE hearings SET hearing_date=?,hearing_time=?,revision=?,published_at=NULL,published_by=NULL WHERE "+where+" AND hearing_date=? AND hearing_time IS ? AND published_at IS ? AND published_by IS ?"+parentCondition+dup,[date,time,op,...wa,h.hearing_date,h.hearing_time,h.published_at,h.published_by,...pa,...(distinct?[]:[date,time,h.purpose])])];
+  const gate="EXISTS (SELECT 1 FROM hearings h WHERE h.id=? AND h.revision=?)",g=[id,op];
+  const add=(sql,args)=>writes.push(stmt(db,sql,args));
+  const checks=[],assertRow=(sql,args)=>checks.push([sql,args]);
+  const audit=(aid,act,target)=>{add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT ?,?,?,'hearing',? WHERE "+gate,[aid,p.userId,act,target,...g]);assertRow("SELECT 1 FROM audit_events WHERE id=? AND actor_id=? AND action=? AND resource_type='hearing' AND resource_id=?",[aid,p.userId,act,target]);};
+  const history=(aid,row,after,oldF,newF)=>{
+    const before=snapshot(row,oldF),result=snapshot(after,newF);
+    add("INSERT INTO hearing_history(audit_id,hearing_id,previous_date,previous_status,resulting_date,resulting_status) SELECT ?,?,?,?,?,? WHERE "+gate,[aid,row.id,row.hearing_date,row.status,after.hearing_date,after.status,...g]);
+    add("INSERT INTO hearing_revision_history(audit_id,hearing_id,previous_snapshot,resulting_snapshot,actor_email,actor_name,reason) SELECT ?,?,?,?,u.email,u.display_name,? FROM users u WHERE u.id=? AND "+gate,[aid,row.id,before,result,reason,p.userId,...g]);
+    assertRow("SELECT 1 FROM hearing_history WHERE audit_id=? AND hearing_id=? AND previous_date=? AND previous_status=? AND resulting_date=? AND resulting_status=?",[aid,row.id,row.hearing_date,row.status,after.hearing_date,after.status]);
+    assertRow("SELECT 1 FROM hearing_revision_history WHERE audit_id=? AND hearing_id=? AND previous_snapshot=? AND resulting_snapshot=? AND reason=?",[aid,row.id,before,result,reason]);
+  };
+  const withdraw=row=>{
+    if(row.published_at===null)return;
+    const a=crypto.randomUUID();audit(a,"hearing.invalidate-publication",row.id);
+    add("INSERT INTO hearing_publication_withdrawals(audit_id,hearing_id,publication_id,reason) SELECT ?,?,?,? WHERE "+gate,[a,row.id,row.publication_id,"Automatically withdrawn after linked listing correction; fresh approval required.",...g]);
+    assertRow("SELECT 1 FROM hearing_publication_withdrawals WHERE audit_id=? AND hearing_id=? AND publication_id IS ?",[a,row.id,row.publication_id]);
+  };
+  audit(nonce,date===h.hearing_date?"hearing.edit":"hearing.reschedule",id);
+  history(nonce,h,{...h,hearing_date:date,hearing_time:time},null,null);withdraw(h);
+  assertRow("SELECT 1 FROM hearings WHERE id=? AND matter_id=? AND revision=? AND hearing_date=? AND hearing_time IS ? AND status='scheduled' AND published_at IS NULL AND published_by IS NULL",[id,h.matter_id,op,date,time]);
+  assertRow("SELECT 1 FROM matters WHERE id=? AND revision=? AND status='active'",[h.matter_id,mr]);
+  if(parent){
+    add("UPDATE hearings SET revision=?,published_at=NULL,published_by=NULL WHERE id=? AND matter_id=? AND revision=? AND "+gate,[parentOp,parent.id,h.matter_id,pr,...g]);
+    audit(parentAudit,"hearing.followup.successor-revision",parent.id);history(parentAudit,parent,parent,old,next);withdraw(parent);
+    const full=JSON.stringify(next);
+    add("INSERT INTO hearing_followup_history(audit_id,source_hearing_id,matter_id,previous_revision_audit_id,audit_action,previous_snapshot,resulting_snapshot,actor_email,actor_name,reason) SELECT ?,?,?,?,'hearing.followup.successor-revision',?,?,u.email,u.display_name,? FROM users u WHERE u.id=? AND "+gate,[parentAudit,parent.id,h.matter_id,fr,link.resulting_snapshot,full,reason,p.userId,...g]);
+    add("UPDATE hearing_followups SET revision_audit_id=?,same_day_confirmed=?,earlier_date_reason=? WHERE source_hearing_id=? AND revision_audit_id=? AND "+gate,[parentAudit,next.same_day_confirmed,earlier,parent.id,fr,...g]);
+    assertRow("SELECT 1 FROM hearings WHERE id=? AND matter_id=? AND revision=? AND status=? AND disposition IS ? AND published_at IS NULL AND published_by IS NULL",[parent.id,h.matter_id,parentOp,parent.status,parent.disposition]);
+    assertRow("SELECT 1 FROM hearing_followup_history WHERE audit_id=? AND source_hearing_id=? AND previous_revision_audit_id=? AND previous_snapshot=? AND resulting_snapshot=? AND reason=?",[parentAudit,parent.id,fr,link.resulting_snapshot,full,reason]);
+    assertRow("SELECT 1 FROM hearing_followups WHERE source_hearing_id=? AND matter_id=? AND revision_audit_id=? AND successor_hearing_id=? AND same_day_confirmed=? AND earlier_date_reason IS ?",[parent.id,h.matter_id,parentAudit,id,next.same_day_confirmed,earlier]);
+  }
+  const expected=writes.length;
+  for(const [sql,args] of checks)add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT NULL,?,'hearing.followup-integrity','hearing',? WHERE "+gate+" AND NOT EXISTS ("+sql+")",[p.userId,id,...g,...args]);
+  const counts=(await db.batch(writes))?.map(r=>r?.meta?.changes);
+  if(counts?.length===writes.length&&counts.every(n=>n===0))return {status:409};
+  if(counts?.length===writes.length&&counts.slice(0,expected).every(n=>n===1)&&counts.slice(expected).every(n=>n===0))return {status:303,id,matterId:h.matter_id};
+  throw Error("Hearing listing correction unavailable");
 }
