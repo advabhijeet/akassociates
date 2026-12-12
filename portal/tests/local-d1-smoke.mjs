@@ -658,6 +658,39 @@ try{
   assert.equal((await qptr()).status,"withdrawn");assert.equal((await qptr()).approved_version_id,null);
   assert.deepEqual(await quoteCounts(),[2,11,2,17,17]);assert.deepEqual(await feeCounts(),[2,6,2,9,9]);assert.equal(await count(),60);
   console.log("P04.2E.2 local D1 quotation engine passed: Accounts draft, Owner approval, replacement history, concurrency and rollback.");
+  // HW-02B.1: apply additive, inactive schema to the populated D1 fixture.
+  // Compare every pre-existing application table, including publications and drafts.
+  const oldNames=(await db.prepare("SELECT name FROM sqlite_schema WHERE type='table' AND substr(name,1,7)<>'sqlite_' AND substr(name,1,4)<>'_cf_' ORDER BY name").all()).results.map(r=>r.name);
+  assert.ok(oldNames.includes("hearings")&&oldNames.includes("hearing_publications")&&oldNames.includes("hearing_client_draft_versions")&&oldNames.includes("fee_quotations"));
+  const capture=async names=>Object.fromEntries(await Promise.all(names.map(async n=>[n,(await db.prepare('SELECT * FROM "'+n.replace(/"/g,'""')+'" ORDER BY rowid').all()).results])));
+  const followupBefore=await capture(oldNames);
+  await migration("0017_hearing_followups.sql");
+  assert.deepEqual(await capture(oldNames),followupBefore);
+  const followupTables=["hearing_followup_history","hearing_followups"];
+  const followupCounts=async()=>Promise.all(followupTables.map(async t=>(await first("SELECT COUNT(*) n FROM "+t)).n));
+  assert.deepEqual(await followupCounts(),[0,0]);
+  // Explicitly synthetic test rows in this isolated database only.
+  const source="hw02-source",child="hw02-child",otherSource="hw02-other-source",foreignChild="hw02-foreign-child",matter="hw02-matter",foreignMatter="hw02-foreign-matter";
+  await run("INSERT INTO matters(id,matter_code,title) VALUES(?,?,?),(?,?,?)",matter,"HW02-M","Synthetic follow-up matter",foreignMatter,"HW02-F","Synthetic foreign matter");
+  await run("INSERT INTO hearings(id,matter_id,hearing_date,status,disposition) VALUES(?,?,?,'completed','adjourned'),(?,?,?,'scheduled',NULL),(?,?,?,'completed','heard'),(?,?,?,'scheduled',NULL)",source,matter,"2026-12-01",child,matter,"2026-12-14",otherSource,matter,"2026-12-02",foreignChild,foreignMatter,"2026-12-14");
+  const hfa=(id,source,action)=>db.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,?,'hearing',?)").bind(id,p.userId,"hearing.followup."+action,source);
+  const hfh=(id,source,action,previous,before,after,reason)=>db.prepare("INSERT INTO hearing_followup_history(audit_id,source_hearing_id,matter_id,previous_revision_audit_id,audit_action,previous_snapshot,resulting_snapshot,actor_email,reason) VALUES(?,?,?,?,?,?,?,?,?)").bind(id,source,matter,previous,"hearing.followup."+action,before,after,p.email,reason);
+  const hfc=(id,source,kind,successor)=>db.prepare("INSERT INTO hearing_followups(source_hearing_id,matter_id,revision_audit_id,next_kind,successor_hearing_id) VALUES(?,?,?,?,?)").bind(source,matter,id,kind,successor);
+  const pending=JSON.stringify({next_kind:"date_awaited",successor_hearing_id:null});
+  const fixed=JSON.stringify({next_kind:"date_fixed",successor_hearing_id:child});
+  const initialState=await capture([...oldNames,...followupTables]);
+  await assert.rejects(db.batch([hfa("hw02-a",source,"update"),hfh("hw02-a",source,"update",null,null,pending,null),hfc("hw02-a",source,"date_fixed",foreignChild)]));
+  assert.deepEqual(await capture([...oldNames,...followupTables]),initialState);
+  await db.batch([hfa("hw02-a",source,"update"),hfh("hw02-a",source,"update",null,null,pending,null),hfc("hw02-a",source,"date_awaited",null)]);
+  const resolve=[hfa("hw02-b",source,"resolve"),hfh("hw02-b",source,"resolve","hw02-a",pending,fixed,"Date communicated"),db.prepare("UPDATE hearing_followups SET revision_audit_id=?,next_kind='date_fixed',successor_hearing_id=? WHERE source_hearing_id=?").bind("hw02-b",child,source)];
+  await db.batch(resolve);
+  assert.equal((await first("SELECT resulting_snapshot FROM hearing_followup_history WHERE audit_id='hw02-a'")).resulting_snapshot,pending);
+  assert.equal((await first("SELECT successor_hearing_id FROM hearing_followups WHERE source_hearing_id=?",source)).successor_hearing_id,child);
+  const resolvedState=await capture([...oldNames,...followupTables]);
+  await assert.rejects(db.batch([hfa("hw02-c",otherSource,"update"),hfh("hw02-c",otherSource,"update",null,null,fixed,null),hfc("hw02-c",otherSource,"date_fixed",child)]));
+  assert.deepEqual(await capture([...oldNames,...followupTables]),resolvedState);
+  assert.deepEqual(await followupCounts(),[2,1]);
+  console.log("HW-02B.1 local D1 schema passed: populated upgrade, source-specific history, cross-matter and duplicate link denial, batch rollback.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
