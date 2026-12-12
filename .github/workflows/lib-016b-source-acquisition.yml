@@ -1,0 +1,98 @@
+name: LIB-016B official arbitration source acquisition (metadata only)
+on:
+  push:
+    branches: [ci/lib-016b-source-acquisition]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils qpdf
+          python -m pip install --disable-pip-version-check pypdf
+      - name: Acquire and inspect exact files over verified HTTPS
+        run: |
+          mkdir -p "$RUNNER_TEMP/lib-016b" evidence
+          python - <<'PY'
+          import os,pathlib,subprocess,json,hashlib,datetime,re,io
+          from pypdf import PdfReader
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'lib-016b'
+          sources=[
+            ('principal-india-code','https://www.indiacode.nic.in/bitstream/123456789/1978/1/A1996-26.pdf',[r'ARBITRATION AND CONCILIATION ACT',r'26 OF 1996']),
+            ('principal-alternate','https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile',[r'ARBITRATION AND CONCILIATION ACT',r'26 OF 1996']),
+            ('amendment-2015-archived','https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf',[r'ARBITRATION AND CONCILIATION\s*\(AMENDMENT\)',r'3 OF 2016',r'23rd October,?\s*2015']),
+            ('amendment-2019','https://egazette.gov.in/WriteReadData/2019/210414.pdf',[r'ARBITRATION AND CONCILIATION\s*\(AMENDMENT\)',r'33 OF 2019']),
+            ('commencement-2019','https://egazette.gov.in/WriteReadData/2019/211902.pdf',[r'3154\s*\(E\)',r'30th August,?\s*2019',r'section 4 to section 9',r'section 11 to section 13']),
+            ('commencement-2023-ministry','https://www.legalaffairs.gov.in/static/uploads/2026/07/0dfa60281b29241dc24ced1526f11b1c.pdf',[r'4486\s*\(E\)',r'12th day of October,?\s*2023',r'section 10']),
+            ('commencement-2023-gazette','https://egazette.gov.in/WriteReadData/2023/249358.pdf',[r'4486\s*\(E\)',r'12th day of October,?\s*2023',r'section 10']),
+            ('amendment-2021','https://egazette.gov.in/WriteReadData/2021/225832.pdf',[r'ARBITRATION AND CONCILIATION\s*\(AMENDMENT\)',r'3 OF 2021']),
+            ('repealing-2025-india-code','https://www.indiacode.nic.in/bitstream/123456789/22046/1/A2025-37.pdf',[r'REPEALING AND AMENDING ACT',r'37 OF 2025',r'ARBITRATION AND CONCILIATION']),
+            ('repealing-2025-gazette','https://egazette.gov.in/WriteReadData/2025/268826.pdf',[r'REPEALING AND AMENDING ACT',r'37 OF 2025',r'ARBITRATION AND CONCILIATION']),
+            ('mediation-2023','https://egazette.gov.in/WriteReadData/2023/248775.pdf',[r'MEDIATION ACT',r'32 OF 2023']),
+            ('commencement-1996-court-corroboration','https://api.sci.gov.in/jonew/judis/17807.pdf',[r'375\s*\(E\)',r'22nd day of August,?\s*1996']),
+            ('hcc-2019-judgment','https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf',[r'Hindustan Construction Company',r'Section 87']),
+            ('section-11-2023-judgment','https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf',[r'11\s*\(\s*6A\s*\)']),
+            ('section-11-2024-judgment','https://api.sci.gov.in/supremecourt/2024/6361/6361_2024_1_1501_53650_Judgement_18-Jul-2024.pdf',[r'11\s*\(\s*6A\s*\)']),
+          ]
+          reports=[]
+          def run(args,timeout=35):
+              return subprocess.run(args,capture_output=True,text=True,errors='replace',timeout=timeout)
+          def save():
+              pathlib.Path('evidence/source-acquisition.json').write_text(json.dumps(reports,indent=2,ensure_ascii=False),encoding='utf-8')
+          for name,url,patterns in sources:
+              dest=root/(name+'.pdf')
+              row={'source':name,'url':url,'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              try:
+                  r=run(['curl','--fail','--silent','--show-error','--location','--max-redirs','4','--proto','=https','--proto-redir','=https','--max-time','30','--max-filesize','25000000','--output',str(dest),'--write-out','%{http_code} %{content_type} %{url_effective}',url])
+                  row.update(curlExit=r.returncode,response=r.stdout,error=r.stderr[:500])
+                  if r.returncode or not dest.exists() or not dest.read_bytes().startswith(b'%PDF-'):
+                      row['status']='unavailable-or-non-pdf'
+                  else:
+                      data=dest.read_bytes()
+                      row.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                      info=run(['pdfinfo',str(dest)])
+                      row['pdfinfoExit']=info.returncode
+                      row['pdfinfo']=[l for l in info.stdout.splitlines() if l.startswith(('Pages:','Encrypted:','PDF version:','Page size:','JavaScript:','Form:'))]
+                      q=run(['qpdf','--check',str(dest)])
+                      row['qpdfExit']=q.returncode
+                      row['qpdfWarnings']=len([l for l in (q.stdout+q.stderr).splitlines() if 'WARNING' in l])
+                      t=run(['pdftotext','-layout',str(dest),'-'])
+                      normalized=' '.join(t.stdout.split())
+                      row['textExtractionExit']=t.returncode
+                      row['identityChecks']={p:bool(re.search(p,normalized,re.I)) for p in patterns}
+                      sig=run(['pdfsig',str(dest)])
+                      row['pdfsigExit']=sig.returncode
+                      row['signatureSummary']=[l.strip() for l in sig.stdout.splitlines() if any(k in l for k in ['Signature Validation:','Certificate Validation:','Signature Type:','Total document signed','does not contain any signatures'])]
+                      try:
+                          reader=PdfReader(io.BytesIO(data),strict=True)
+                          row['strictParser']={'pages':len(reader.pages),'encrypted':reader.is_encrypted,'attachments':len(reader.attachments)}
+                      except Exception as e:
+                          row['strictParserError']=type(e).__name__
+                      render=run(['pdftoppm','-f','1','-l','1','-r','72','-png',str(dest),str(root/(name+'-first'))])
+                      row['firstPageRenderExit']=render.returncode
+                      row['firstPageRendered']=any(root.glob(name+'-first-*.png'))
+                      row['status']='retrieved-for-human-review' if info.returncode==0 and q.returncode==0 and t.returncode==0 and all(row['identityChecks'].values()) and row.get('strictParser') and render.returncode==0 and row['firstPageRendered'] else 'retrieved-needs-inspection'
+              except Exception as e:
+                  row.update(status='inspection-error',inspectionError=type(e).__name__)
+              reports.append(row)
+              print(json.dumps(row,ensure_ascii=False),flush=True)
+              save()
+          groups={}
+          for row in reports:
+              if row.get('sha256'):groups.setdefault(row['sha256'],[]).append(row['source'])
+          pathlib.Path('evidence/hash-groups.json').write_text(json.dumps(groups,indent=2),encoding='utf-8')
+          print('Completed acquisition attempt; no binary, extracted text or image uploaded. Retrieval success is not editorial clearance or full visual review.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lib-016b-acquisition-metadata
+          path: evidence/
+          retention-days: 7
+      - name: Remove temporary copies
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/lib-016b"
