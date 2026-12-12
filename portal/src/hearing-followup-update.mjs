@@ -27,7 +27,7 @@ async function verify(raw,id,hr,mr,fr,token){
 }
 const reasons={
   cancelled:["court_not_sitting","presiding_officer_unavailable","bench_not_constituted","cause_list_cancelled","administrative","other"],
-  adjourned:["our_request","opposing_request","joint_request","court_direction","not_called"]
+  adjourned:["our_request","opposing_request","joint_request","court_direction","not_called","other"]
 };
 const clean=(v,max,multi=false)=>{
   if(typeof v!=="string")return undefined;
@@ -180,7 +180,7 @@ export async function mutateFollowupUpdate(db,p,access,raw,request,origin){
   check("SELECT 1 FROM audit_events WHERE id=? AND actor_id=? AND action='hearing.followup.update' AND resource_type='hearing' AND resource_id=?",[nonce,p.userId,c.id]);
   check("SELECT 1 FROM hearing_history WHERE audit_id=? AND hearing_id=? AND previous_date=? AND previous_status='scheduled' AND resulting_date=? AND resulting_status=?",[nonce,c.id,prior.hearing_date,prior.hearing_date,c.changes.status]);
   check("SELECT 1 FROM hearing_revision_history WHERE audit_id=? AND hearing_id=? AND previous_snapshot=? AND resulting_snapshot=?",[nonce,c.id,before,after]);
-  check("SELECT 1 FROM hearing_followup_history WHERE audit_id=? AND source_hearing_id=? AND matter_id=? AND previous_revision_audit_id IS NULL AND resulting_snapshot=? AND actor_email=?",[nonce,c.id,matter,full,p.email]);
+  check("SELECT 1 FROM hearing_followup_history WHERE audit_id=? AND source_hearing_id=? AND matter_id=? AND previous_revision_audit_id IS NULL AND resulting_snapshot=? AND lower(trim(actor_email))=?",[nonce,c.id,matter,full,p.email]);
   check("SELECT 1 FROM hearing_followups WHERE source_hearing_id=? AND matter_id=? AND revision_audit_id=? AND reason_code IS ? AND next_kind=? AND successor_hearing_id IS ? AND next_note IS ? AND same_day_confirmed=? AND earlier_date_reason IS ?",[c.id,matter,nonce,c.reason,c.kind,child,c.note,c.same?1:0,c.earlier]);
   if(child){
     check("SELECT 1 FROM hearings t WHERE t.id=? AND t.matter_id=? AND t.revision=? AND t.status='scheduled' AND t.disposition IS NULL AND "+nextFields.map(k=>"t."+k+" IS ?").join(" AND ")+" AND NOT EXISTS (SELECT 1 FROM hearing_followups f WHERE f.source_hearing_id=t.id)",[child,matter,childAudit??target.revision,...nextFields.map(k=>target[k])]);
@@ -201,8 +201,6 @@ export async function mutateFollowupUpdate(db,p,access,raw,request,origin){
   const flush=()=>{if(group.length)add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT NULL,?,'hearing.followup-integrity','hearing',? WHERE "+gate+" AND ("+group.join(" OR ")+")",[p.userId,c.id,...g,...bound]);group=[];bound=[];};
   for(const sql of checks){const n=(sql.match(/\?/g)||[]).length;if(bound.length+n>80)flush();group.push(sql);bound.push(...args.slice(pos,pos+n));pos+=n;}
   flush();
-  // If earlier flushes were required, distinguish write statements from assertions by
-  // capturing their count before building checks rather than accepting partial changes.
   const results=await db.batch(writes),counts=results?.map(r=>r?.meta?.changes);
   if(counts?.length===writes.length&&counts.every(n=>n===0))return {status:409};
   if(counts?.length===writes.length&&counts[0]===1&&counts.slice(0,expected).every(n=>n===1)&&counts.slice(expected).every(n=>n===0))return {status:303,id:c.id,matterId:matter,successorId:child};
