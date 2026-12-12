@@ -49,14 +49,14 @@ const edgeChronology="((s.hearing_date>h.hearing_date AND f.same_day_confirmed=0
 // unknown. It is projected as inconsistent, without exposing its private data.
 // Current valid links are scoped by both endpoints and matched to the tip;
 // no recursive traversal is needed to select a leaf (no outgoing successor).
-function cte(p,matterId,day,weekEnd){
+function cte(p,matterId,day,weekEnd,hearingId=null){
   const owner=p?.role==="owner";
   if(!["owner","associate"].includes(p?.role)||p.status!=="active"||!validId(p.userId))throw Error("Authorized legal role required");
   const scope=owner?"EXISTS (SELECT 1 FROM users u JOIN staff_access_identities sa ON sa.user_id=u.id WHERE u.id=? AND u.role='owner' AND u.status='active')":associateMatterScope;
-  const args=[day,weekEnd,p.userId,...(matterId===null?[]:[matterId])];
+  const args=[day,weekEnd,p.userId,...(matterId===null?[]:[matterId]),...(hearingId===null?[]:[hearingId])];
   return {args,sql:
     "WITH clock AS (SELECT ? AS day,? AS week_end),"+
-    " scoped_matters AS (SELECT m.id,m.matter_code,m.title,m.case_number,m.forum,m.status FROM matters m WHERE "+scope+(matterId===null?"":" AND m.id=?")+"),"+
+    " scoped_matters AS (SELECT m.id,m.matter_code,m.title,m.case_number,m.forum,m.status FROM matters m WHERE "+scope+(matterId===null?"":" AND m.id=?")+(hearingId===null?"":" AND m.id=(SELECT matter_id FROM hearings WHERE id=?)")+"),"+
     " scoped_hearings AS (SELECT h.id,h.matter_id,h.hearing_date,h.hearing_time,h.purpose,h.courtroom,h.bench,h.listing_type,h.status,h.disposition,m.matter_code,m.title,m.case_number,m.forum,m.status matter_status FROM scoped_matters m JOIN hearings h ON h.matter_id=m.id),"+
     " valid_followups AS (SELECT f.source_hearing_id,f.matter_id,f.next_kind,f.successor_hearing_id,s.hearing_date successor_date,s.hearing_time successor_time,s.status successor_status,s.disposition successor_disposition FROM hearing_followups f JOIN scoped_hearings h ON h.id=f.source_hearing_id AND h.matter_id=f.matter_id JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id AND v.source_hearing_id=f.source_hearing_id AND v.matter_id=f.matter_id LEFT JOIN scoped_hearings s ON s.id=f.successor_hearing_id AND s.matter_id=f.matter_id WHERE "+compatible("h","f")+" AND "+civil("h.hearing_date")+" AND NOT EXISTS (SELECT 1 FROM hearing_followup_history n WHERE n.previous_revision_audit_id=v.audit_id AND n.source_hearing_id=f.source_hearing_id AND n.matter_id=f.matter_id) AND "+matching+" AND json_type(v.resulting_snapshot,'$.source_status') IS NOT NULL AND json_type(v.resulting_snapshot,'$.source_disposition') IS NOT NULL AND json_type(v.resulting_snapshot,'$.successor_date') IS NOT NULL AND json_type(v.resulting_snapshot,'$.successor_time') IS NOT NULL AND json_extract(v.resulting_snapshot,'$.source_status') IS h.status AND json_extract(v.resulting_snapshot,'$.source_disposition') IS h.disposition AND json_extract(v.resulting_snapshot,'$.successor_date') IS s.hearing_date AND json_extract(v.resulting_snapshot,'$.successor_time') IS s.hearing_time AND (f.next_kind<>'order_awaited' OR f.next_note IS NOT NULL) AND (f.successor_hearing_id IS NULL OR (s.id IS NOT NULL AND s.id<>h.id AND "+civil("s.hearing_date")+" AND "+validLifecycle("s")+" AND "+edgeChronology+"))),"+
     " classified AS (SELECT h.*,clock.day,clock.week_end,CASE WHEN h.matter_status='active' THEN 1 ELSE 0 END operational,"+
@@ -129,7 +129,7 @@ export async function hearingMatterOverview(db,p,matterId,{day=todayIST()}={}){
 export async function hearingOperationalDetail(db,p,id,{day=todayIST()}={}){
   if(!validId(id)||!validHearingDate(day))throw Error("Invalid hearing detail request");
   const end=new Date(day+"T00:00:00Z");end.setUTCDate(end.getUTCDate()+7);
-  const base=cte(p,null,day,end.toISOString().slice(0,10));
+  const base=cte(p,null,day,end.toISOString().slice(0,10),id);
   const sql=base.sql+" SELECT "+columns.join(",")+" FROM projected WHERE id=?";
   const row=await db.prepare(sql).bind(...base.args,id).first();
   return row?{...pick(row,columns),label:hearingListingLabel(row),followup_label:hearingFollowupLabel(row)}:null;

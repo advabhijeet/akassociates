@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {followupUpdateToken,mutateFollowupUpdate,followupActionToken,mutateFollowupAction,reviseFollowupListing,editFollowupParticulars} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
 import {hearingWorkspaceV2} from "../src/hearing-workspace-v2.mjs";
-import {hearingOperationalPage,hearingMatterOverview} from "../src/hearing-operational-read.mjs";
+import {hearingOperationalPage,hearingMatterOverview,hearingOperationalDetail} from "../src/hearing-operational-read.mjs";
 import {quotationToken,mutateQuotation} from "../src/quotation-mutations.mjs";
 import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
 import {billingProfileToken,mutateBillingProfile} from "../src/billing-profile-mutations.mjs";
@@ -901,6 +901,36 @@ try{
     assert.equal(historicalRead.records.find(x=>x.id===historyIds[1]).followup_state,"recorded");
     assert.equal((await historicalPost(historicalForm)).status,409);assert.deepEqual(await capture(names),historicalAfter);
     console.log("UI-02B.3B local D1 linked historical correction passed: both incident edges, rollback and replay.");
+
+    // UI-05 representative synthetic high-volume read rehearsal; actual
+    // Miniflare D1, never the remote database. 200 matters x 50 hearings.
+    // Every matter has 10 pending, 20 future, and 20 completed hearings.
+    await run("WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<200) INSERT INTO matters(id,matter_code,title) SELECT 'scale-m-'||i,'SCALE-'||i,'Synthetic scale matter '||i FROM n");
+    await run("WITH RECURSIVE m(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM m WHERE i<200), h(j) AS (VALUES(1) UNION ALL SELECT j+1 FROM h WHERE j<50) INSERT INTO hearings(id,matter_id,hearing_date,status,disposition,purpose) SELECT 'scale-h-'||i||'-'||j,'scale-m-'||i,CASE WHEN j<=10 OR j>30 THEN ? ELSE ? END,CASE WHEN j>30 THEN 'completed' ELSE 'scheduled' END,CASE WHEN j>30 THEN 'heard' ELSE NULL END,'Synthetic hearing '||j FROM m CROSS JOIN h",past,today);
+    await run("WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<200) INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT 'scale-a-'||i,?,'hearing.followup.update','hearing','scale-h-'||i||'-31' FROM n",p.userId);
+    const scaleSnapshot=JSON.stringify({reason_code:null,next_kind:"date_awaited",successor_hearing_id:null,next_note:null,same_day_confirmed:0,earlier_date_reason:null,past_confirmed:false,distinct_reason:null,source_status:"completed",source_disposition:"heard",successor_date:null,successor_time:null});
+    await run("WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<200) INSERT INTO hearing_followup_history(audit_id,source_hearing_id,matter_id,audit_action,resulting_snapshot,actor_email) SELECT 'scale-a-'||i,'scale-h-'||i||'-31','scale-m-'||i,'hearing.followup.update',?,? FROM n",scaleSnapshot,p.email);
+    await run("WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<200) INSERT INTO hearing_followups(source_hearing_id,matter_id,revision_audit_id,next_kind) SELECT 'scale-h-'||i||'-31','scale-m-'||i,'scale-a-'||i,'date_awaited' FROM n");
+    await run("INSERT INTO matter_assignments(matter_id,user_id) VALUES('scale-m-1',?)",reader.userId);
+    const sample=async(label,fn)=>{
+      const times=[];let result;
+      for(let i=0;i<3;i++){const t=performance.now();result=await fn();times.push(performance.now()-t);}
+      times.sort((a,b)=>a-b);
+      console.log("UI-05 local D1 scale "+label+" median_ms="+times[1].toFixed(1)+" max_ms="+times[2].toFixed(1));
+      assert.ok(times[2]<5000,"Synthetic local read exceeded 5s guard: "+label);
+      return result;
+    };
+    const scaleOwner=await sample("owner 10000 hearings",()=>hearingOperationalPage(db,p,{status:"all",day:today,page:999999}));
+    assert.ok(scaleOwner.total>=10000);assert.ok(scaleOwner.records.length<=25);
+    const scaleAssociate=await sample("assigned 50 hearings",()=>hearingOperationalPage(db,reader,{status:"all",day:today}));
+    assert.equal(scaleAssociate.total,50);assert.equal(scaleAssociate.counts.overdue,10);assert.equal(scaleAssociate.counts.today,20);assert.equal(scaleAssociate.counts.heard,20);assert.equal(scaleAssociate.counts["date-awaited"],1);
+    const scaleMatter=await sample("single matter",()=>hearingMatterOverview(db,p,"scale-m-200",{day:today}));
+    assert.equal(scaleMatter.counts.pending_update,10);assert.equal(scaleMatter.counts.date_awaited,1);
+    const scaleDetail=await sample("single hearing",()=>hearingOperationalDetail(db,p,"scale-h-200-31",{day:today}));
+    assert.equal(scaleDetail.followup_state,"recorded");assert.equal(scaleDetail.operational_queue,"date-awaited");
+    assert.equal(await hearingOperationalDetail(db,reader,"scale-h-200-31",{day:today}),null);
+    console.log("UI-05 actual local D1 scale acceptance passed: 200 matters, 10000 hearings, 200 follow-ups, scoped counts and bounded page.");
+
 
 
 
