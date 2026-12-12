@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-source-extraction-not-release",
+  "preparedOn": "2026-12-13",
+  "parentInstrumentId": "lib-000010",
+  "sourceEdition": "India Code Act 27 of 2006 as on 15 October 2026, user-supplied indexed A2006-27.pdf and A2006-27 (1).pdf",
+  "sourceUrl": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+  "amendmentSource": "User-supplied Act 16 of 2026 Gazette 275448.pdf, page 4 for section 18A",
+  "amendmentUrl": "https://egazette.gov.in/WriteReadData/2026/275448.pdf",
+  "commencementUrl": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+  "sourceNotes": [
+    "Two indexed copies produce identical extracted text; this is not proof of independent sources or byte identity.",
+    "Raw original PDF materialization and direct retrieval failed; page images unavailable. All normalized candidates require full rendered-source comparison, punctuation and amendment marker review. No claim of exact verified transcription.",
+    "Watermark fragments, page numbers, chapter headers, source footnotes and isolated amendment-number markers are excluded from candidate wording; preserve source spelling, normalize wraps, keep amendment annotations in separate source evidence. Reordered lines recorded explicitly. Source excerpt is a cleaned extraction with original line breaks, not original binary.",
+    "Section 21 candidate is substituted text printed ahead of scheduled commencement, not operative as of 13 December. Earlier version needs complete verified transcription from original Act before release.",
+    "Section 18A text derives from enacted amendment only; no assertion of commencement. Sections 18 and 19 use earlier wording in October consolidation; Mediation Act Seventh Schedule and Act 16 of 2026 sections 8–10 need separate versions and currency review.",
+    "S.2 citation of Industries (Development and Regulation) Act appears as 65 of 1951 in October edition, versus 55 of 1951 in older India Code extraction; preserve source wording pending Gazette check. S.3 source spellings midium, fileds, delcared need visual comparison, not silent correction."
+  ],
+  "reorderedLines": [
+    {
+      "page": 5,
+      "reason": "Indexed extraction places the continuation of subsection 1(1) before its heading; moved the exact continuation after the heading. Visual confirmation pending."
+    },
+    {
+      "page": 7,
+      "reason": "Moved displaced concluding ex officio phrase of section 3(3)(f) after preceding continuation. Visual confirmation pending."
+    },
+    {
+      "page": 10,
+      "reason": "Moved displaced concluding word Government. after preceding continuation of section 8(2). Visual confirmation pending."
+    }
+  ],
+  "sourceFootnotes": [
+    {
+      "page": 5,
+      "text": "1. 2nd October, 2006, vide notifn. No. S.O. 1154(E), dated 18th July, 2006, see Gazette of India, Extraordinary Part II sec.3(ii)."
+    },
+    {
+      "page": 6,
+      "text": "1. Ins. by Act 16 of 2026, s. 2 (w.e.f. 15-10-2026).\n2. The words “sub-clause (iii) of clause (a) or sub-clause (iii) of clause (b) of” omitted by s. 2, ibid. (w.e.f. 15-10-2026).\n3. The words “sub-clause (i) of clause (a) or sub-clause (i) of clause (b) of” omitted by s. 2, ibid. (w.e.f. 15-10-2026).\n4. The words “sub-clause (ii) of clause (a) or sub-clause (ii) of clause (b) of” omitted by s. 2, ibid. (w.e.f. 15-10-2026)."
+    },
+    {
+      "page": 7,
+      "text": "1. Subs. by Act 16 of 2026, s. 3, for “one officer not below the rank of Joint Secretary to the Government of India” (w.e.f. 15-10-\n2026)."
+    },
+    {
+      "page": 9,
+      "text": "1. Subs. by Act 16 of 2026, s. 4, for sub-section (1) (w.e.f. 15-10-2026)."
+    },
+    {
+      "page": 10,
+      "text": "1. Subs. by Act 16 of 2026, s. 5, for section 8 (w.e.f. 15-10-2026)."
+    },
+    {
+      "page": 11,
+      "text": "1. The words “sub-section (1) of” omitted by Act 16 of 2026, s. 6 (w.e.f. 15-10-2026).\n2. Ins. by, s. 7, ibid. (w.e.f. 15-10-2026)."
+    },
+    {
+      "page": 12,
+      "text": "1. Subs. by Act 16 of 2026, s. 11, for section 20 (w.e.f. 15-10-2026).\n2. Subs. by s. 12, ibid., for section 21 (w.e.f. 15-12-2026)."
+    },
+    {
+      "page": 13,
+      "text": "1. Ins. by Act 16 of 2026, s. 13 (w.e.f. 15-10-2026)."
+    },
+    {
+      "page": 14,
+      "text": "1. Subs. by Act 16 of 2026, s. 14, for section 27 (w.e.f. 15-10-2026)."
+    },
+    {
+      "page": 15,
+      "text": "1. Ins. by Act 16 of 2026, s. 15 (w.e.f. 15-10-2026).\n2. Subs. by s. 16, ibid., for clauses (a) and (b) (w.e.f. 15-10-2026)."
+    }
+  ],
+  "entries": [
+    {
+      "number": "1",
+      "sourcePages": [
+        5
+      ],
+      "sourceExcerpt": "1. Short title and commencement.—(1) This Act may be called the Micro, Small and Medium\nEnterprises Development Act, 2006.\n     (2) It shall come into force on such date1 as the Central Government may, by notification, appoint;\nand different dates may be appointed for different provisions of this Act and any reference in any such\nprovision to the commencement of this Act shall be construed as a reference to the coming into force of\nthat provision.",
+      "normalizedCandidate": "1. Short title and commencement.—(1) This Act may be called the Micro, Small and Medium Enterprises Development Act, 2006.\n\n(2) It shall come into force on such date as the Central Government may, by notification, appoint; and different dates may be appointed for different provisions of this Act and any reference in any such provision to the commencement of this Act shall be construed as a reference to the coming into force of that provision.",
+      "status": "draft-not-visual-verified",
+      "heading": "Short title and commencement",
+      "chapter": 1,
+      "track": "original",
+      "commentaryDraft": "The date an Act receives assent is not necessarily the date its provisions take effect. Establish commencement from the Gazette, and distinguish the original Act's start from later amendment dates.",
+      "remainingReview": "Identify the original commencement notification and explain phased commencement separately.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "2",
+      "sourcePages": [
+        5,
+        6
+      ],
+      "sourceExcerpt": "2. Definitions.—In this Act, unless the context otherwise requires,—\n         (a) “Advisory Committee” means the committee constituted by the Central Government under\n     sub-section (2) of section 7;\n        (b) “appointed day” means the day following immediately after the expiry of the period of fifteen\n     days from the day of acceptance or the day of deemed acceptance of any goods or any services by a\n     buyer from a supplier.\n          Explanation.—For the purposes of this clause,—\n               (i) “the day of acceptance” means,—\n                    (a) the day of the actual delivery of goods or the rendering of services; or\n                   (b) where any objection is made in writing by the buyer regarding acceptance of goods or\n               services within fifteen days from the day of the delivery of goods or the rendering of services,\n               the day on which such objection is removed by the supplier;\n              (ii) “the day of deemed acceptance” means, where no objection is made in writing by the\n          buyer regarding acceptance of goods or services within fifteen days from the day of the delivery\n          of goods or the rendering of services, the day of the actual delivery of goods or the rendering of\n          services;\n        (c) “Board” means the National Board for Micro, Small and Medium Enterprises established\n     under section 3;\n        (d) “buyer” means whoever buys any goods or receives any services from a supplier for\n     consideration;\n          1\n        [(da) “Development Commissioner” means the administrative head of the office of Development\n     Commissioner of the Government of India in the Ministry of Micro, Small and Medium Enterprises;]\n         (e) “enterprise” means an industrial undertaking or a business concern or any other establishment,\n     by whatever name called, engaged in the manufacture or production of goods, in any manner,\n     pertaining to any industry specified in the First Schedule to the Industries (Development and\n     Regulation) Act, 1951 (65 of 1951) or engaged in providing or rendering of any service or services;\n          (f) “goods” means every kind of movable property other than actionable claims and money;\n         (g) “medium enterprise” means an enterprise classified as such under 2*** sub-section (1) of\n     section 7;\n         (h) “micro enterprise” means an enterprise classified as such under 3*** sub-section (1) of\n     section 7;\n        (i) “National Bank” means the National Bank for Agriculture and Rural Development established\n     under section 3 of the National Bank for Agriculture and Rural Development Act, 1981 (61 of 1981);\n         (j) “notification” means a notification published in the Official Gazette 1[and the expression\n     “notify” shall be construed accordingly];\n          (k) “prescribed” means prescribed by rules made under this Act;\n        (l) “Reserve Bank” means the Reserve Bank of India constituted under section 3 of the Reserve\n     Bank of India Act, 1934 (2 of 1934);\n         (m) “small enterprise” means an enterprise classified as such under 4*** sub-section (1) of\n     section 7;\n         (n) “supplier” means a micro or small enterprise, which has filed a memorandum with the\n     authority referred to in sub-section (1) of section 8, and includes,—\n             (i) the National Small Industries Corporation, being a company, registered under the\n          Companies Act, 1956 (1 of 1956);\n             (ii) the Small Industries Development Corporation of a State or a Union territory, by\n          whatever name called, being a company registered under the Companies Act, 1956 (1 of 1956);\n              (iii) any company, co-operative society, trust or a body, by whatever name called, registered\n          or constituted under any law for the time being in force and engaged in selling goods produced by\n          micro or small enterprises and rendering services which are provided by such enterprises;\n         (o) “Small Industries Bank” means the Small Industries Development Bank of India established\n     under sub-section (1) of section 3 of the Small Industries Development Bank of India Act, 1989\n     (39 of 1989);\n        (p) “State Government”, in relation to a Union territory, means the Administrator thereof\n     appointed under article 239 of the Constitution.",
+      "normalizedCandidate": "2. Definitions.—In this Act, unless the context otherwise requires,—\n\n(a) “Advisory Committee” means the committee constituted by the Central Government under sub-section (2) of section 7;\n\n(b) “appointed day” means the day following immediately after the expiry of the period of fifteen days from the day of acceptance or the day of deemed acceptance of any goods or any services by a buyer from a supplier.\n\nExplanation.—For the purposes of this clause,—\n\n(i) “the day of acceptance” means,—\n\n(a) the day of the actual delivery of goods or the rendering of services; or\n\n(b) where any objection is made in writing by the buyer regarding acceptance of goods or services within fifteen days from the day of the delivery of goods or the rendering of services, the day on which such objection is removed by the supplier;\n\n(ii) “the day of deemed acceptance” means, where no objection is made in writing by the buyer regarding acceptance of goods or services within fifteen days from the day of the delivery of goods or the rendering of services, the day of the actual delivery of goods or the rendering of services;\n\n(c) “Board” means the National Board for Micro, Small and Medium Enterprises established under section 3;\n\n(d) “buyer” means whoever buys any goods or receives any services from a supplier for consideration;\n\n(da) “Development Commissioner” means the administrative head of the office of Development Commissioner of the Government of India in the Ministry of Micro, Small and Medium Enterprises;\n\n(e) “enterprise” means an industrial undertaking or a business concern or any other establishment, by whatever name called, engaged in the manufacture or production of goods, in any manner, pertaining to any industry specified in the First Schedule to the Industries (Development and Regulation) Act, 1951 (65 of 1951) or engaged in providing or rendering of any service or services;\n\n(f) “goods” means every kind of movable property other than actionable claims and money;\n\n(g) “medium enterprise” means an enterprise classified as such under sub-section (1) of section 7;\n\n(h) “micro enterprise” means an enterprise classified as such under sub-section (1) of section 7;\n\n(i) “National Bank” means the National Bank for Agriculture and Rural Development established under section 3 of the National Bank for Agriculture and Rural Development Act, 1981 (61 of 1981);\n\n(j) “notification” means a notification published in the Official Gazette and the expression “notify” shall be construed accordingly;\n\n(k) “prescribed” means prescribed by rules made under this Act;\n\n(l) “Reserve Bank” means the Reserve Bank of India constituted under section 3 of the Reserve Bank of India Act, 1934 (2 of 1934);\n\n(m) “small enterprise” means an enterprise classified as such under sub-section (1) of section 7;\n\n(n) “supplier” means a micro or small enterprise, which has filed a memorandum with the authority referred to in sub-section (1) of section 8, and includes,—\n\n(i) the National Small Industries Corporation, being a company, registered under the Companies Act, 1956 (1 of 1956);\n\n(ii) the Small Industries Development Corporation of a State or a Union territory, by whatever name called, being a company registered under the Companies Act, 1956 (1 of 1956);\n\n(iii) any company, co-operative society, trust or a body, by whatever name called, registered or constituted under any law for the time being in force and engaged in selling goods produced by micro or small enterprises and rendering services which are provided by such enterprises;\n\n(o) “Small Industries Bank” means the Small Industries Development Bank of India established under sub-section (1) of section 3 of the Small Industries Development Bank of India Act, 1989 (39 of 1989);\n\n(p) “State Government”, in relation to a Union territory, means the Administrator thereof appointed under article 239 of the Constitution.",
+      "status": "draft-not-visual-verified",
+      "heading": "Definitions",
+      "chapter": 1,
+      "track": "october",
+      "commentaryDraft": "Definitions control eligibility and payment calculations throughout the statute. In a delayed-payment case, first establish the supplier's legal status, the relevant registration and the delivery or acceptance chronology. A timely written objection affects the acceptance date, not automatically the validity of the entire debt.",
+      "remainingReview": "Explain each defined term; reconcile updated classification references and the Development Commissioner definition. Verify registration case law separately.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "3",
+      "sourcePages": [
+        6,
+        7,
+        8
+      ],
+      "sourceExcerpt": "3. Establishment of Board.—(1) With effect from such date as the Central Government may, by\nnotification, appoint, there shall be established, for the purposes of this Act, a Board to be known as the\nNational Board for Micro, Small and Medium Enterprises.\n     (2) The head office of the Board shall be at Delhi.\n     (3) The Board shall consist of the following members, namely:—\n        (a) the Minister in charge of the Ministry or Department of the Central Government having\n     administrative control of the micro, small and medium enterprises who shall be the ex officio\n     Chairperson of the Board;\n         (b) the Minister of State or a Deputy Minister, if any, in the Ministry or Department of the Central\n     Government having administrative control of the micro, small and medium enterprises who shall be\n     ex officio Vice-Chairperson of the Board, and where there is no such Minister of State or Deputy\n     Minister, such person as may be appointed by the Central Government to be the Vice-Chairperson of\n     the Board;\n         (c) six Ministers of the State Governments having administrative control of the departments of\n     small scale industries or, as the case may be, micro, small and medium enterprises, to be appointed by\n     the Central Government to represent such regions of the country as may be notified by the Central\n     Government in this behalf, ex officio;\n         (d) three Members of Parliament of whom two shall be elected by the House of the People and\n     one by the Council of States;\n          (e) the Administrator of a Union territory to be appointed by the Central Government, ex officio;\n         (f) the Secretary to the Government of India in charge of the Ministry or Department of the\n     Central Government having administrative control of the micro, small and medium enterprises,\n     ex officio;\n         (g) four Secretaries to the Government of India, to represent the Ministries of the Central\n     Government dealing with commerce and industry, finance, food processing industries, labour and\n     planning to be appointed by the Central Government, ex officio;\n          (h) the Chairman of the Board of Directors of the National Bank, ex officio;\n         (i) the chairman and managing director of the Board of Directors of the Small Industries Bank,\n     ex officio;\n          (j) the chairman, Indian Banks Association, ex officio;\n         (k) one officer of the Reserve Bank, not below the rank of an Executive Director, to be appointed\n     by the Central Government to represent the Reserve Bank;\n         (l) twenty persons to represent the associations of micro, small and midium enterprises, including\n     not less than three persons representing associations of women's enterprises and not less than three\n     persons representing associations of micro enterprises, to be appointed by the Central Government;\n         (m) three persons of eminence, one each from the fileds of economics, industry and science and\n     technology, not less than one of whom shall be a woman, to be appointed by the Central Government;\n        (n) two representatives of Central Trade Union Organisations, to be appointed by the Central\n     Government; and\n         (o) 1[the Development Commissioner] in the Ministry or Department of the Central Government\n     having administrative control of the micro, small and medium enterprises to be appointed by the\n     Central Government, who shall be the Member-Secretary of the Board, ex officio.\n   (4) The term of office of the members of the Board, other than ex officio members of the Board, the\nmanner of filling vacancies, and the procedure to be followed in the discharge of their functions by the\nmembers of the Board, shall be such as may be prescribed:\n    Provided that the term of office of an ex officio member of the Board shall continue so long as he\nholds the office by virtue of which he is such a member.\n    (5) No act or proceedings of the Board shall be invalid merely by reason of—\n        (a) any vacancy in, or any defect in the constitution of, the Board; or\n        (b) any defect in the appointment of a person acting as a member of the Board; or\n        (c) any irregularity in the procedure of the Board not affecting the merits of the case.\n    (6) The Board shall meet at least once in every three months in a year.\n    (7) The Board may associate with itself, in such manner and for such purposes as it may deem\nnecessary, any person or persons whose assistance or advice it may desire in complying with any of the\nprovisions of this Act and a person so associated shall have the right to take part in the discussions of the\nBoard relevant to the purposes for which he has been associated but shall not have the right to vote.\n    (8) Without prejudice to sub-section (7) the Chairperson of the Board shall, for not less than two of\nthe meetings of the Board in a year, invite such Ministers of the State Governments having administrative\ncontrol of the departments of small scale industries or, as the case may be, the micro, small and medium\nenterprises, or the Administrators of Union territories and representatives of such other associations of\nmicro, small and medium enterprises, as he may deem necessary for carrying out the purposes of this Act.\n    (9) It is hereby delcared that the office of member of the Board shall not disqualify its holder for\nbeing chosen as, or for being, a member of either House of Parliament.",
+      "normalizedCandidate": "3. Establishment of Board.—(1) With effect from such date as the Central Government may, by notification, appoint, there shall be established, for the purposes of this Act, a Board to be known as the National Board for Micro, Small and Medium Enterprises.\n\n(2) The head office of the Board shall be at Delhi.\n\n(3) The Board shall consist of the following members, namely:—\n\n(a) the Minister in charge of the Ministry or Department of the Central Government having administrative control of the micro, small and medium enterprises who shall be the ex officio Chairperson of the Board;\n\n(b) the Minister of State or a Deputy Minister, if any, in the Ministry or Department of the Central Government having administrative control of the micro, small and medium enterprises who shall be ex officio Vice-Chairperson of the Board, and where there is no such Minister of State or Deputy Minister, such person as may be appointed by the Central Government to be the Vice-Chairperson of the Board;\n\n(c) six Ministers of the State Governments having administrative control of the departments of small scale industries or, as the case may be, micro, small and medium enterprises, to be appointed by the Central Government to represent such regions of the country as may be notified by the Central Government in this behalf, ex officio;\n\n(d) three Members of Parliament of whom two shall be elected by the House of the People and one by the Council of States;\n\n(e) the Administrator of a Union territory to be appointed by the Central Government, ex officio;\n\n(f) the Secretary to the Government of India in charge of the Ministry or Department of the Central Government having administrative control of the micro, small and medium enterprises, ex officio;\n\n(g) four Secretaries to the Government of India, to represent the Ministries of the Central Government dealing with commerce and industry, finance, food processing industries, labour and planning to be appointed by the Central Government, ex officio;\n\n(h) the Chairman of the Board of Directors of the National Bank, ex officio;\n\n(i) the chairman and managing director of the Board of Directors of the Small Industries Bank, ex officio;\n\n(j) the chairman, Indian Banks Association, ex officio;\n\n(k) one officer of the Reserve Bank, not below the rank of an Executive Director, to be appointed by the Central Government to represent the Reserve Bank;\n\n(l) twenty persons to represent the associations of micro, small and midium enterprises, including not less than three persons representing associations of women's enterprises and not less than three persons representing associations of micro enterprises, to be appointed by the Central Government;\n\n(m) three persons of eminence, one each from the fileds of economics, industry and science and technology, not less than one of whom shall be a woman, to be appointed by the Central Government;\n\n(n) two representatives of Central Trade Union Organisations, to be appointed by the Central Government; and\n\n(o) the Development Commissioner] in the Ministry or Department of the Central Government having administrative control of the micro, small and medium enterprises to be appointed by the Central Government, who shall be the Member-Secretary of the Board, ex officio.\n\n(4) The term of office of the members of the Board, other than ex officio members of the Board, the manner of filling vacancies, and the procedure to be followed in the discharge of their functions by the members of the Board, shall be such as may be prescribed:\n\nProvided that the term of office of an ex officio member of the Board shall continue so long as he holds the office by virtue of which he is such a member.\n\n(5) No act or proceedings of the Board shall be invalid merely by reason of—\n\n(a) any vacancy in, or any defect in the constitution of, the Board; or\n\n(b) any defect in the appointment of a person acting as a member of the Board; or\n\n(c) any irregularity in the procedure of the Board not affecting the merits of the case.\n\n(6) The Board shall meet at least once in every three months in a year.\n\n(7) The Board may associate with itself, in such manner and for such purposes as it may deem necessary, any person or persons whose assistance or advice it may desire in complying with any of the provisions of this Act and a person so associated shall have the right to take part in the discussions of the Board relevant to the purposes for which he has been associated but shall not have the right to vote.\n\n(8) Without prejudice to sub-section (7) the Chairperson of the Board shall, for not less than two of the meetings of the Board in a year, invite such Ministers of the State Governments having administrative control of the departments of small scale industries or, as the case may be, the micro, small and medium enterprises, or the Administrators of Union territories and representatives of such other associations of micro, small and medium enterprises, as he may deem necessary for carrying out the purposes of this Act.\n\n(9) It is hereby delcared that the office of member of the Board shall not disqualify its holder for being chosen as, or for being, a member of either House of Parliament.",
+      "status": "draft-not-visual-verified",
+      "heading": "Establishment of Board",
+      "chapter": 2,
+      "track": "october",
+      "commentaryDraft": "The National Board is a policy-level institution, not the dispute-resolution Council. Its composition provides representation from government, industry and other stakeholders. The Member-Secretary designation must be read in its amended form.",
+      "remainingReview": "Explain membership, appointments, meetings, vacancies and participation; distinguish section 20 Council.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "4",
+      "sourcePages": [
+        8
+      ],
+      "sourceExcerpt": "4. Removal of member from Board.—(1) The Central Government may remove a member of the\nBoard from it, if he—\n        (a) is, or at any time has been, adjudged as insolvent; or\n        (b) is, or becomes, of unsound mind and stands so declared by a competent court; or\n        (c) refuses to act or becomes incapable of acting as a member of the Board; or\n       (d) has been convicted of an offence which, in the opinion of the Central Government, involves\n    moral turpitude; or\n       (e) has so abused, in the opinion of the Central Government, his position as a member of the\n    Board as to render his continuance in the Board detrimental to the interests of the general public.\n    (2) Notwithstanding anything contained in sub-section (1), no member shall be removed from his\noffice on the grounds specified in clauses (c) to (e) of that sub-section unless he has been given a\nreasonable opportunity of being heard in the matter.",
+      "normalizedCandidate": "4. Removal of member from Board.—(1) The Central Government may remove a member of the Board from it, if he—\n\n(a) is, or at any time has been, adjudged as insolvent; or\n\n(b) is, or becomes, of unsound mind and stands so declared by a competent court; or\n\n(c) refuses to act or becomes incapable of acting as a member of the Board; or\n\n(d) has been convicted of an offence which, in the opinion of the Central Government, involves moral turpitude; or\n\n(e) has so abused, in the opinion of the Central Government, his position as a member of the Board as to render his continuance in the Board detrimental to the interests of the general public.\n\n(2) Notwithstanding anything contained in sub-section (1), no member shall be removed from his office on the grounds specified in clauses (c) to (e) of that sub-section unless he has been given a reasonable opportunity of being heard in the matter.",
+      "status": "draft-not-visual-verified",
+      "heading": "Removal of member from Board",
+      "chapter": 2,
+      "track": "original",
+      "commentaryDraft": "Removal of a Board member is subject to specified statutory grounds. The hearing safeguard is tied to particular grounds, so it should not be paraphrased as an unrestricted power or a uniform procedure.",
+      "remainingReview": "Check clauses (a)–(e) and scope of subsection (2).",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "5",
+      "sourcePages": [
+        8
+      ],
+      "sourceExcerpt": "5. Functions of Board.—The Board shall, subject to the general directions of the Central\nGovernment, perform all or any of the following functions, namely:—\n        (a) examine the factors affecting the promotion and development of micro, small and medium\n    enterprises and review the policies and programmes of the Central Government in regard to\n    facilitating the promotion and development and enhancing the competitiveness of such enterprises\n    and the impact thereof on such enterprises;\n         (b) make recommendations on matters referred to in clause (a) or on any other matter referred to\n    it by the Central Government which, in the opinion of that Government, is necessary or expedient for\n    facilitating the promotion and development and enhancing the competitiveness of the micro, small\n    and medium enterprises; and\n        (c) advise the Central Government on the use of the Fund or Funds constituted under section 12.",
+      "normalizedCandidate": "5. Functions of Board.—The Board shall, subject to the general directions of the Central Government, perform all or any of the following functions, namely:—\n\n(a) examine the factors affecting the promotion and development of micro, small and medium enterprises and review the policies and programmes of the Central Government in regard to facilitating the promotion and development and enhancing the competitiveness of such enterprises and the impact thereof on such enterprises;\n\n(b) make recommendations on matters referred to in clause (a) or on any other matter referred to it by the Central Government which, in the opinion of that Government, is necessary or expedient for facilitating the promotion and development and enhancing the competitiveness of the micro, small and medium enterprises; and\n\n(c) advise the Central Government on the use of the Fund or Funds constituted under section 12.",
+      "status": "draft-not-visual-verified",
+      "heading": "Functions of Board",
+      "chapter": 2,
+      "track": "original",
+      "commentaryDraft": "The Board evaluates enterprise-development policy and advises government on improvements and funds. Its recommendations should not be confused with adjudication of individual invoices or an automatic entitlement to a scheme.",
+      "remainingReview": "Link sections 9–14 and distinguish advisory role from binding scheme conditions.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "6",
+      "sourcePages": [
+        8
+      ],
+      "sourceExcerpt": "6. Powers and functions of Member-Secretary of Board.—Subject to other provisions of this Act,\nthe Member-Secretary of the Board shall exercise such powers and perform such functions as may be\nprescribed.",
+      "normalizedCandidate": "6. Powers and functions of Member-Secretary of Board.—Subject to other provisions of this Act, the Member-Secretary of the Board shall exercise such powers and perform such functions as may be prescribed.",
+      "status": "draft-not-visual-verified",
+      "heading": "Powers and functions of Member-Secretary of Board",
+      "chapter": 2,
+      "track": "original",
+      "commentaryDraft": "The office has prescribed administrative responsibilities; the Act does not itself enumerate every operational power. Read the applicable rules before asserting a specific authority.",
+      "remainingReview": "Check rules made under section 29 and amended section 3 membership.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "7",
+      "sourcePages": [
+        9,
+        10
+      ],
+      "sourceExcerpt": "7. Classification of enterprises.—1[(1) Notwithstanding anything contained in section 11B of the\nIndustries (Development and Regulation) Act, 1951 (65 of 1951), the Central Government may, by\nnotification, classify the enterprises as micro, small and medium enterprises, having regard to the\nprovisions of sub-sections (4) and (5), and subject to such limits as it may consider necessary as to both of\nthe following criteria, namely:—\n             (a) investment in plant and machinery or equipment; and\n             (b) turnover.\n           Explanation 1.––For the removal of doubts, it is hereby clarified that in calculating the\n        investment in plant and machinery, the cost of pollution control, research and development,\n        industrial safety devices and such other items as may be specified, by notification, shall be\n        excluded.\n           Explanation 2.––It is clarified that the provisions of section 29B of the Industries (Development\n        and Regulation) Act, 1951 (65 of 1951) shall be applicable to the enterprises specified in this sub-\n        section.]\n    (2) The Central Government shall, by notification, constitute an Advisory Committee consisting of the\nfollowing members, namely:—\n        (a) the Secretary to the Government of India in the Ministry or Department of the Central\n     Government having administrative control of the small and medium enterprises who shall be the\n     Chairperson, ex officio;\n        (b) not more than five officers of the Central Government possessing necessary expertise in\n     matters relating to micro, small and medium enterprises, members, ex officio;\n          (c) not more than three representatives of the State Governments, members, ex officio; and\n         (d) one representative each of the associations of micro, small and medium enterprises, members,\n     ex officio.\n   (3) The Member-Secretary of the Board shall also be the ex officio Member-Secretary of the Advisory\nCommittee.\n    (4) The Central Government shall, prior to classifying any class or classes of enterprises under\nsub-section (1), obtain the recommendations of the Advisory Committee.\n    (5) The Advisory Committee shall examine the matters referred to it by the Board in connection with\nany subject referred to in section 5 and furnish its recommendations to the Board.\n    (6) The Central Government may seek the advice of the Advisory Committee on any of the matters\nspecified in section 9, 10, 11, 12 or 14 of Chapter IV.\n    (7) The State Government may seek advice of the Advisory Committee on any of the matters\nspecified in the rules made under section 30.\n    (8) The Advisory Committee shall, after considering the following matters, communicate its\nrecommendations or advice to the Central Government or, as the case may be, State Government or the\nBoard, namely:—\n          (a) the level of employment in a class or classes of enterprises;\n         (b) the level of investments in plant and machinery or equipment in a class or classes of\n     enterprises;\n         (c) the need of higher investment in plant and machinery or equipment for technological\n     upgradation, employment generation and enhanced competitiveness of the class or classes of\n     enterprises;\n         (d) the possibility of promoting and diffusing entrepreneurship in micro, small or medium\n     enterprises; and\n          (e) the international standards for classification of small and medium enterprises.\n     (9) Notwithstanding anything contained in section 11B of the Industries (Development and\nRegulation) Act, 1951 (65 of 1951) and clause (h) of section 2 of the Khadi and Village Industries\nCommission Act, 1956 (61 of 1956), the Central Government may, while classifying any class or classes\nof enterprises under sub-section (1), vary, from time to time, the criterion of investment and also consider\ncriteria or standards in respect of employment or turnover of the enterprises and include in such\nclassification the micro or tiny enterprises or the village enterprises, as part of small enterprises.\n     1",
+      "normalizedCandidate": "7. Classification of enterprises.—1(1) Notwithstanding anything contained in section 11B of the Industries (Development and Regulation) Act, 1951 (65 of 1951), the Central Government may, by notification, classify the enterprises as micro, small and medium enterprises, having regard to the provisions of sub-sections (4) and (5), and subject to such limits as it may consider necessary as to both of the following criteria, namely:—\n\n(a) investment in plant and machinery or equipment; and\n\n(b) turnover.\n\nExplanation 1.––For the removal of doubts, it is hereby clarified that in calculating the investment in plant and machinery, the cost of pollution control, research and development, industrial safety devices and such other items as may be specified, by notification, shall be excluded.\n\nExplanation 2.––It is clarified that the provisions of section 29B of the Industries (Development and Regulation) Act, 1951 (65 of 1951) shall be applicable to the enterprises specified in this sub-section.\n\n(2) The Central Government shall, by notification, constitute an Advisory Committee consisting of the following members, namely:—\n\n(a) the Secretary to the Government of India in the Ministry or Department of the Central Government having administrative control of the small and medium enterprises who shall be the Chairperson, ex officio;\n\n(b) not more than five officers of the Central Government possessing necessary expertise in matters relating to micro, small and medium enterprises, members, ex officio;\n\n(c) not more than three representatives of the State Governments, members, ex officio; and\n\n(d) one representative each of the associations of micro, small and medium enterprises, members, ex officio.\n\n(3) The Member-Secretary of the Board shall also be the ex officio Member-Secretary of the Advisory Committee.\n\n(4) The Central Government shall, prior to classifying any class or classes of enterprises under sub-section (1), obtain the recommendations of the Advisory Committee.\n\n(5) The Advisory Committee shall examine the matters referred to it by the Board in connection with any subject referred to in section 5 and furnish its recommendations to the Board.\n\n(6) The Central Government may seek the advice of the Advisory Committee on any of the matters specified in section 9, 10, 11, 12 or 14 of Chapter IV.\n\n(7) The State Government may seek advice of the Advisory Committee on any of the matters specified in the rules made under section 30.\n\n(8) The Advisory Committee shall, after considering the following matters, communicate its recommendations or advice to the Central Government or, as the case may be, State Government or the Board, namely:—\n\n(a) the level of employment in a class or classes of enterprises;\n\n(b) the level of investments in plant and machinery or equipment in a class or classes of enterprises;\n\n(c) the need of higher investment in plant and machinery or equipment for technological upgradation, employment generation and enhanced competitiveness of the class or classes of enterprises;\n\n(d) the possibility of promoting and diffusing entrepreneurship in micro, small or medium enterprises; and\n\n(e) the international standards for classification of small and medium enterprises.\n\n(9) Notwithstanding anything contained in section 11B of the Industries (Development and Regulation) Act, 1951 (65 of 1951) and clause (h) of section 2 of the Khadi and Village Industries Commission Act, 1956 (61 of 1956), the Central Government may, while classifying any class or classes of enterprises under sub-section (1), vary, from time to time, the criterion of investment and also consider criteria or standards in respect of employment or turnover of the enterprises and include in such classification the micro or tiny enterprises or the village enterprises, as part of small enterprises.",
+      "status": "draft-not-visual-verified",
+      "heading": "Classification of enterprises",
+      "chapter": 3,
+      "track": "october",
+      "commentaryDraft": "Classification determines which size category applies. Use the operative notified investment and turnover limits for the relevant date, not the obsolete figures in an older printed Act. Classification by itself does not establish eligibility for every remedy.",
+      "remainingReview": "Reconcile subsection (1) substitution, unchanged subsections, notifications and date-specific thresholds.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "8",
+      "sourcePages": [
+        10
+      ],
+      "sourceExcerpt": "[8. Memorandum of micro, small and medium enterprises.—(1) The Central Government shall\nnotify a national digital platform for free and voluntary filing of memorandum for registration of micro,\nsmall and medium enterprises, to empower and enable them to avail the benefits from the Central\nGovernment under the provisions of this Act in such form and manner as may be prescribed by the\nCentral Government.\n   (2) The State Government may notify a State digital platform for free and voluntary filing of\nmemorandum for registration of micro, small and medium enterprises in the State, to avail the applicable\nbenefits from the State Government in such form and manner as may be prescribed by the State\nGovernment.\n    Explanation.—For the purposes of this section, it is hereby clarified that the State Government may\nalso provide to micro, small and medium enterprises registered under sub-section (1), applicable benefits\nunder their Schemes.]",
+      "normalizedCandidate": "8. Memorandum of micro, small and medium enterprises.—(1) The Central Government shall notify a national digital platform for free and voluntary filing of memorandum for registration of micro, small and medium enterprises, to empower and enable them to avail the benefits from the Central Government under the provisions of this Act in such form and manner as may be prescribed by the Central Government.\n\n(2) The State Government may notify a State digital platform for free and voluntary filing of memorandum for registration of micro, small and medium enterprises in the State, to avail the applicable benefits from the State Government in such form and manner as may be prescribed by the State Government.\n\nExplanation.—For the purposes of this section, it is hereby clarified that the State Government may also provide to micro, small and medium enterprises registered under sub-section (1), applicable benefits under their Schemes.",
+      "status": "draft-not-visual-verified",
+      "heading": "Memorandum of micro, small and medium enterprises",
+      "chapter": 3,
+      "track": "october",
+      "commentaryDraft": "Registration supports access to benefits; voluntary registration does not mean registration conditions for a particular benefit can be ignored. A national registration and an optional State platform have distinct roles. For older transactions, identify the applicable registration framework at the relevant date.",
+      "remainingReview": "Review both substituted subsections, explanation and savings; supplier definition and registration timing authorities.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "9",
+      "sourcePages": [
+        10
+      ],
+      "sourceExcerpt": "9. Measures for promotion and development.—The Central Government may, from time to time,\nfor the purposes of facilitating the promotion and development and enhancing the competitiveness of\nmicro, small and medium enterprises, particularly of the micro and small enterprises, by way of\ndevelopment of skill in the employees, management and entrepreneurs, provisioning for technological\nupgradation, marketing assistance or infrastructure facilities and cluster development of such enterprises\nwith a view to strengthening backward and forward linkages, specify, by notification, such programmes,\nguidelines or instructions, as it may deem fit.",
+      "normalizedCandidate": "9. Measures for promotion and development.—The Central Government may, from time to time, for the purposes of facilitating the promotion and development and enhancing the competitiveness of micro, small and medium enterprises, particularly of the micro and small enterprises, by way of development of skill in the employees, management and entrepreneurs, provisioning for technological upgradation, marketing assistance or infrastructure facilities and cluster development of such enterprises with a view to strengthening backward and forward linkages, specify, by notification, such programmes, guidelines or instructions, as it may deem fit.",
+      "status": "draft-not-visual-verified",
+      "heading": "Measures for promotion and development",
+      "chapter": 4,
+      "track": "original",
+      "commentaryDraft": "This is the enabling basis for notified development programmes. Eligibility, funding and application processes depend on the implementing measure; the section alone is not a promise of a grant.",
+      "remainingReview": "Distinguish statutory authority from scheme terms; link sections 12–14.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "10",
+      "sourcePages": [
+        10
+      ],
+      "sourceExcerpt": "10. Credit facilities.—The policies and practices in respect of credit to the micro, small and medium\nenterprises shall be progressive and such as may be specified in the guidelines or instructions issued by\nthe Reserve Bank, from time to time, to ensure timely and smooth flow of credit to such enterprises,\nminimise the incidence of sickness among and enhance the competitiveness of such enterprises.",
+      "normalizedCandidate": "10. Credit facilities.—The policies and practices in respect of credit to the micro, small and medium enterprises shall be progressive and such as may be specified in the guidelines or instructions issued by the Reserve Bank, from time to time, to ensure timely and smooth flow of credit to such enterprises, minimise the incidence of sickness among and enhance the competitiveness of such enterprises.",
+      "status": "draft-not-visual-verified",
+      "heading": "Credit facilities",
+      "chapter": 4,
+      "track": "original",
+      "commentaryDraft": "Credit policy aims to improve financing access. A particular loan remains governed by applicable RBI directions, eligibility, lender assessment and contract terms; the provision is not an unconditional right to credit.",
+      "remainingReview": "Verify applicable RBI directions before discussing specific lending products.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "11",
+      "sourcePages": [
+        10
+      ],
+      "sourceExcerpt": "11. Procurement preference policy.—For facilitating promotion and development of micro and\nsmall enterprises, the Central Government or the State Government may, by order notify from time to\ntime, preference policies in respect of procurement of goods and services, produced and provided by\nmicro and small enterprises, by its Ministries or departments, as the case may be, or its aided institutions\nand public sector enterprises.",
+      "normalizedCandidate": "11. Procurement preference policy.—For facilitating promotion and development of micro and small enterprises, the Central Government or the State Government may, by order notify from time to time, preference policies in respect of procurement of goods and services, produced and provided by micro and small enterprises, by its Ministries or departments, as the case may be, or its aided institutions and public sector enterprises.",
+      "status": "draft-not-visual-verified",
+      "heading": "Procurement preference policy",
+      "chapter": 4,
+      "track": "original",
+      "commentaryDraft": "Public procurement preferences operate through applicable government orders. Their applicability depends on procurement category and policy conditions, not simply possession of an MSME certificate.",
+      "remainingReview": "Identify operative procurement orders and distinguish micro/small preferences from medium-enterprise benefits.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "12",
+      "sourcePages": [
+        10
+      ],
+      "sourceExcerpt": "12. Funds.—There shall be constituted, by notification, one or more Funds to be called by such name\nas may be specified in the notification and there shall be credited thereto any grants made by the Central\nGovernment under section 13.",
+      "normalizedCandidate": "12. Funds.—There shall be constituted, by notification, one or more Funds to be called by such name as may be specified in the notification and there shall be credited thereto any grants made by the Central Government under section 13.",
+      "status": "draft-not-visual-verified",
+      "heading": "Funds",
+      "chapter": 4,
+      "track": "original",
+      "commentaryDraft": "This section authorises creation of designated funds. A statutory fund is distinct from the individual financial assistance distributed under a notified programme.",
+      "remainingReview": "Check notifications establishing funds and relationship to sections 13–14.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "13",
+      "sourcePages": [
+        11
+      ],
+      "sourceExcerpt": "13. Grants by Central Government.—The Central Government may, after due appropriation made\nby Parliament by law in this behalf, credit to the Fund or Funds by way of grants for the purposes of this\nAct, such sums of money as that Government may consider necessary to provide.",
+      "normalizedCandidate": "13. Grants by Central Government.—The Central Government may, after due appropriation made by Parliament by law in this behalf, credit to the Fund or Funds by way of grants for the purposes of this Act, such sums of money as that Government may consider necessary to provide.",
+      "status": "draft-not-visual-verified",
+      "heading": "Grants by Central Government",
+      "chapter": 4,
+      "track": "original",
+      "commentaryDraft": "Government grants into statutory funds depend on parliamentary appropriation and executive allocation. The provision governs the funding mechanism rather than directly awarding money to each enterprise.",
+      "remainingReview": "Explain appropriation versus individual scheme disbursement.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "14",
+      "sourcePages": [
+        11
+      ],
+      "sourceExcerpt": "14. Administration and utilisation of Fund or Funds.—(1) The Central Government shall have the\npower to administer the Fund or Funds in such manner as may be prescribed.\n       (2) The Fund or Funds shall be utilised exclusively for the measures specified in 1*** section 9.\n    (3) The Central Government shall be responsible for the coordination and ensuring timely utilisation\nand release of sums in accordance with such criteria as may be prescribed.",
+      "normalizedCandidate": "14. Administration and utilisation of Fund or Funds.—(1) The Central Government shall have the power to administer the Fund or Funds in such manner as may be prescribed.\n\n(2) The Fund or Funds shall be utilised exclusively for the measures specified in section 9.\n\n(3) The Central Government shall be responsible for the coordination and ensuring timely utilisation and release of sums in accordance with such criteria as may be prescribed.",
+      "status": "draft-not-visual-verified",
+      "heading": "Administration and utilisation of Fund or Funds",
+      "chapter": 4,
+      "track": "october",
+      "commentaryDraft": "The administration and spending of statutory funds are limited by their legislative purpose and prescribed criteria. The 2026 amendment corrects the reference to section 9; do not reproduce the superseded cross-reference as operative wording.",
+      "remainingReview": "Check amended subsection (2), administration and release rules.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "15",
+      "sourcePages": [
+        11
+      ],
+      "sourceExcerpt": "15. Liability of buyer to make payment.—Where any supplier supplies any goods or renders any\nservices to any buyer, the buyer shall make payment therefor on or before the date agreed upon between\nhim and the supplier in writing or, where there is no agreement in this behalf, before the appointed day:\n    Provided that in no case the period agreed upon between the supplier and the buyer in writing shall\nexceed forty-five days from the day of acceptance or the day of deemed acceptance.\n   2",
+      "normalizedCandidate": "15. Liability of buyer to make payment.—Where any supplier supplies any goods or renders any services to any buyer, the buyer shall make payment therefor on or before the date agreed upon between him and the supplier in writing or, where there is no agreement in this behalf, before the appointed day:\n\nProvided that in no case the period agreed upon between the supplier and the buyer in writing shall exceed forty-five days from the day of acceptance or the day of deemed acceptance.",
+      "status": "draft-not-visual-verified",
+      "heading": "Liability of buyer to make payment",
+      "chapter": 5,
+      "track": "original",
+      "commentaryDraft": "The payment deadline depends on acceptance and a written agreement. The statutory ceiling is not a universal 45-day credit period; where there is no qualifying written agreement, the appointed-day rule applies. Evidence of acceptance and timely written objections matters.",
+      "remainingReview": "Use invoice example, section 2(b) and section 16; distinguish due date and interest start.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "15A",
+      "sourcePages": [
+        11
+      ],
+      "sourceExcerpt": "[15A. Mandatory settlement of receivables through Trade Receivables Discounting\nSystem.—(1) Notwithstanding anything contained in this Act or any other law for the time being in force,\nevery Central Public Sector Enterprise shall, in respect of procurement of goods or services from micro,\nsmall and medium enterprises, route the settlement of invoices through a Trade Receivables Discounting\nSystem platform, authorised by the Reserve Bank, in such form and manner as may be prescribed by the\nCentral Government.\n    (2) The Central Government may, by notification, specify any other authority, body, or entity other\nthan Central Public Sector Enterprise, in respect of procurement of goods or services from micro, small\nand medium enterprises, who shall thereafter route the settlement of invoices as provided for in\nsub-section (1), in such form and manner as may be prescribed by the Central Government.\n    (3) The State Government may, by notification, specify such State Public Sector Enterprise, any other\nauthority, body, or entity, in respect of procurement of goods or services from micro, small and medium\nenterprises, who shall thereafter route the settlement of invoices as provided for in sub-section (1), in such\nform and manner as may be prescribed by the State Government.\n    Explanation.––For the purposes of this section, the expression “Trade Receivables Discounting\nSystem” means an electronic platform for facilitating the financing or discounting of trade receivables of\nmicro, small and medium enterprises in accordance with the guidelines issued by the Reserve Bank from\ntime to time.]",
+      "normalizedCandidate": "15A. Mandatory settlement of receivables through Trade Receivables Discounting System.—(1) Notwithstanding anything contained in this Act or any other law for the time being in force, every Central Public Sector Enterprise shall, in respect of procurement of goods or services from micro, small and medium enterprises, route the settlement of invoices through a Trade Receivables Discounting System platform, authorised by the Reserve Bank, in such form and manner as may be prescribed by the Central Government.\n\n(2) The Central Government may, by notification, specify any other authority, body, or entity other than Central Public Sector Enterprise, in respect of procurement of goods or services from micro, small and medium enterprises, who shall thereafter route the settlement of invoices as provided for in sub-section (1), in such form and manner as may be prescribed by the Central Government.\n\n(3) The State Government may, by notification, specify such State Public Sector Enterprise, any other authority, body, or entity, in respect of procurement of goods or services from micro, small and medium enterprises, who shall thereafter route the settlement of invoices as provided for in sub-section (1), in such form and manner as may be prescribed by the State Government.\n\nExplanation.––For the purposes of this section, the expression “Trade Receivables Discounting System” means an electronic platform for facilitating the financing or discounting of trade receivables of micro, small and medium enterprises in accordance with the guidelines issued by the Reserve Bank from time to time.",
+      "status": "draft-not-visual-verified",
+      "heading": "Mandatory settlement of receivables through Trade Receivables Discounting System",
+      "chapter": 5,
+      "track": "october",
+      "commentaryDraft": "This is a distinct receivables-routing framework that can cover medium enterprises. It should not be read as enlarging Chapter V supplier eligibility for every delayed-payment remedy. Check which procuring entity is covered and whether the required implementing form and manner are in place.",
+      "remainingReview": "Central public sector enterprises versus notified other entities; State notifications; RBI-authorised platform; no universal private-buyer mandate.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "16",
+      "sourcePages": [
+        11
+      ],
+      "sourceExcerpt": "16. Date from which and rate at which interest is payable.—Where any buyer fails to make\npayment of the amount to the supplier, as required under section 15, the buyer shall, notwithstanding\nanything contained in any agreement between the buyer and the supplier or in any law for the time being\nin force, be liable to pay compound interest with monthly rests to the supplier on that amount from the\nappointed day or, as the case may be, from the date immediately following the date agreed upon, at three\ntimes of the bank rate notified by the Reserve Bank.",
+      "normalizedCandidate": "16. Date from which and rate at which interest is payable.—Where any buyer fails to make payment of the amount to the supplier, as required under section 15, the buyer shall, notwithstanding anything contained in any agreement between the buyer and the supplier or in any law for the time being in force, be liable to pay compound interest with monthly rests to the supplier on that amount from the appointed day or, as the case may be, from the date immediately following the date agreed upon, at three times of the bank rate notified by the Reserve Bank.",
+      "status": "draft-not-visual-verified",
+      "heading": "Date from which and rate at which interest is payable",
+      "chapter": 5,
+      "track": "original",
+      "commentaryDraft": "Compute statutory interest using monthly compounding and the relevant RBI bank rate, not the repo rate or a flat contractual percentage. Establish the applicable start date separately for each supply and account for actual payments.",
+      "remainingReview": "Verify bank-rate history and calculation convention; distinguish example from legally binding computation.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "17",
+      "sourcePages": [
+        11
+      ],
+      "sourceExcerpt": "17. Recovery of amount due.—For any goods supplied or services rendered by the supplier, the\nbuyer shall be liable to pay the amount with interest thereon as provided under section 16.",
+      "normalizedCandidate": "17. Recovery of amount due.—For any goods supplied or services rendered by the supplier, the buyer shall be liable to pay the amount with interest thereon as provided under section 16.",
+      "status": "draft-not-visual-verified",
+      "heading": "Recovery of amount due",
+      "chapter": 5,
+      "track": "original",
+      "commentaryDraft": "This links the buyer's payment obligation to statutory interest. Recovery still requires proof of supply, amount, eligibility and applicable limitation. The provision is distinct from an enforcement mechanism for an existing award.",
+      "remainingReview": "Link sections 15,16,18; principal, interest, credits and disputed supplies.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "18",
+      "sourcePages": [
+        11,
+        12
+      ],
+      "sourceExcerpt": "18. Reference to Micro and Small Enterprises Facilitation Council.—(1) Notwithstanding\nanything contained in any other law for the time being in force, any party to a dispute may, with regard to\nany amount due under section 17, make a reference to the Micro and Small Enterprises Facilitation\nCouncil.\n    (2) On receipt of a reference under sub-section (1), the Council shall either itself conduct conciliation\nin the matter or seek the assistance of any institution or centre providing alternate dispute resolution\nservices by making a reference to such an institution or centre, for conducting conciliation and the\nprovisions of sections 65 to 81 of the Arbitration and Conciliation Act, 1996 (26 of 1996) shall apply to\nsuch a dispute as if the conciliation was initiated under Part III of that Act.\n    (3) Where the conciliation initiated under sub-section (2) is not successful and stands terminated\nwithout any settlement between the parties, the Council shall either itself take up the dispute for\narbitration or refer it to any institution or centre providing alternate dispute resolution services for such\narbitration and the provisions of the Arbitration and Conciliation Act, 1996 (26 of 1996) shall then apply\nto the dispute as if the arbitration was in pursuance of an arbitration agreement referred to in\nsub-section (1) of section 7 of that Act.\n    (4) Notwithstanding anything contained in any other law for the time being in force, the Micro and\nSmall Enterprises Facilitation Council or the centre providing alternate dispute resolution services shall\nhave jurisdiction to act as an Arbitrator or Conciliator under this section in a dispute between the supplier\nlocated within its jurisdiction and a buyer located anywhere in India.\n    (5) Every reference made under this section shall be decided within a period of ninety days from the\ndate of making such a reference.",
+      "normalizedCandidate": "18. Reference to Micro and Small Enterprises Facilitation Council.—(1) Notwithstanding anything contained in any other law for the time being in force, any party to a dispute may, with regard to any amount due under section 17, make a reference to the Micro and Small Enterprises Facilitation Council.\n\n(2) On receipt of a reference under sub-section (1), the Council shall either itself conduct conciliation in the matter or seek the assistance of any institution or centre providing alternate dispute resolution services by making a reference to such an institution or centre, for conducting conciliation and the provisions of sections 65 to 81 of the Arbitration and Conciliation Act, 1996 (26 of 1996) shall apply to such a dispute as if the conciliation was initiated under Part III of that Act.\n\n(3) Where the conciliation initiated under sub-section (2) is not successful and stands terminated without any settlement between the parties, the Council shall either itself take up the dispute for arbitration or refer it to any institution or centre providing alternate dispute resolution services for such arbitration and the provisions of the Arbitration and Conciliation Act, 1996 (26 of 1996) shall then apply to the dispute as if the arbitration was in pursuance of an arbitration agreement referred to in sub-section (1) of section 7 of that Act.\n\n(4) Notwithstanding anything contained in any other law for the time being in force, the Micro and Small Enterprises Facilitation Council or the centre providing alternate dispute resolution services shall have jurisdiction to act as an Arbitrator or Conciliator under this section in a dispute between the supplier located within its jurisdiction and a buyer located anywhere in India.\n\n(5) Every reference made under this section shall be decided within a period of ninety days from the date of making such a reference.",
+      "status": "draft-not-visual-verified",
+      "heading": "Reference to Micro and Small Enterprises Facilitation Council",
+      "chapter": 5,
+      "track": "mediation-dependent",
+      "commentaryDraft": "Under the earlier framework, a reference proceeds through conciliation and, if unsuccessful, arbitration. Keep the reference procedure, jurisdiction and decision deadline distinct from the proposed mediation-based changes. Do not replace operative wording solely because a later Act was enacted.",
+      "remainingReview": "Recheck Mediation Act s62 and amendment s8 commencement, limitation, counterclaims, mandatory conciliation, forum and Supreme Court authorities.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Earlier printed wording; later version and commencement reconciliation pending."
+    },
+    {
+      "number": "18A",
+      "sourcePages": [
+        4
+      ],
+      "sourceExcerpt": "Enforcement of                    “18A. (1) The mediated settlement agreement or arbitral award made by\nmediated                    the Micro and Small Enterprises Facilitation Council itself or mediation\nsettlement\nagreements and              service provider or any institution or centre providing alternative dispute\narbitral awards.            resolution services to which a reference is made under section 18, may be\n                            recovered as an arrear of land revenue by the State Government through\n                            District Collector or Deputy Commissioner or any such authority notified by\n                            the State in this behalf, where the assets of the buyer is located.\n                                  (2) The amount determined by the mediated settlement agreement or\n                            arbitral award shall constitute a valid and legally enforceable debt and is\n                            liable to be recognised under the provisions of the Insolvency and Bankruptcy\n                            Code, 2016.”.                                                                       31 of 2016.",
+      "normalizedCandidate": "18A. Enforcement of mediated settlement agreements and arbitral awards.—(1) The mediated settlement agreement or arbitral award made by the Micro and Small Enterprises Facilitation Council itself or mediation service provider or any institution or centre providing alternative dispute resolution services to which a reference is made under section 18, may be recovered as an arrear of land revenue by the State Government through District Collector or Deputy Commissioner or any such authority notified by the State in this behalf, where the assets of the buyer is located.\n\n(2) The amount determined by the mediated settlement agreement or arbitral award shall constitute a valid and legally enforceable debt and is liable to be recognised under the provisions of the Insolvency and Bankruptcy Code, 2016.",
+      "status": "draft-not-visual-verified",
+      "heading": "Enforcement of mediated settlement agreements and arbitral awards",
+      "chapter": 5,
+      "track": "uncommenced-dependent",
+      "commentaryDraft": "The enacted insertion proposes an additional recovery route through designated State authorities and recognition of the resulting debt under insolvency law. It must not be presented as an available remedy until commencement and prerequisites are established. Existing award-enforcement options remain a separate analysis.",
+      "remainingReview": "Recheck both commencement dependencies, notified authority, buyer asset location, IBC conditions; no automatic insolvency admission.",
+      "source": "amendment-gazette",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Enacted insertion; commencement not established."
+    },
+    {
+      "number": "19",
+      "sourcePages": [
+        12
+      ],
+      "sourceExcerpt": "19. Application for setting aside decree, award or order.—No application for setting aside any\ndecree, award or other order made either by the Council itself or by any institution or centre providing\nalternate dispute resolution services to which a reference is made by the Council, shall be entertained by\nany court unless the appellant (not being a supplier) has deposited with it seventy-five per cent. of the\namount in terms of the decree, award or, as the case may be, the other order in the manner directed by\nsuch court:\n    Provided that pending disposal of the application to set aside the decree, award or order, the court\nshall order that such percentage of the amount deposited shall be paid to the supplier, as it considers\nreasonable under the circumstances of the case, subject to such conditions as it deems necessary to\nimpose.\n     1",
+      "normalizedCandidate": "19. Application for setting aside decree, award or order.—No application for setting aside any decree, award or other order made either by the Council itself or by any institution or centre providing alternate dispute resolution services to which a reference is made by the Council, shall be entertained by any court unless the appellant (not being a supplier) has deposited with it seventy-five per cent. of the amount in terms of the decree, award or, as the case may be, the other order in the manner directed by such court:\n\nProvided that pending disposal of the application to set aside the decree, award or order, the court shall order that such percentage of the amount deposited shall be paid to the supplier, as it considers reasonable under the circumstances of the case, subject to such conditions as it deems necessary to impose.",
+      "status": "draft-not-visual-verified",
+      "heading": "Application for setting aside decree, award or order",
+      "chapter": 5,
+      "track": "mediation-dependent",
+      "commentaryDraft": "The pre-deposit rule must be distinguished from the merits of a challenge and any separate stay of enforcement. The earlier wording permits court-directed release of part of the deposit; the later substitution introduces additional conditions that must not be treated as operative prematurely.",
+      "remainingReview": "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Earlier printed wording; later version and commencement reconciliation pending."
+    },
+    {
+      "number": "20",
+      "sourcePages": [
+        12
+      ],
+      "sourceExcerpt": "[20. Establishment of Micro and Small Enterprises Facilitation Council.—(1) The State\nGovernment shall, by notification, establish adequate number of Micro and Small Enterprises Facilitation\nCouncil, in addition to the existing Council, at such places, exercising such jurisdiction, and for such\nareas, as may be specified in that notification.\n    (2) The Micro and Small Enterprises Facilitation Council shall meet on regular basis for timely\nresolution of references made under section 18, at such intervals and in accordance with such procedure\nas may be prescribed by the State Government.\n    (3) The State Government may provide adequate infrastructure and resources, including physical\ninfrastructure, digital systems and trained manpower, as may be necessary for effective and timely\ndisposal of references, to the Council established under this section.]\n     2",
+      "normalizedCandidate": "20. Establishment of Micro and Small Enterprises Facilitation Council.—(1) The State Government shall, by notification, establish adequate number of Micro and Small Enterprises Facilitation Council, in addition to the existing Council, at such places, exercising such jurisdiction, and for such areas, as may be specified in that notification.\n\n(2) The Micro and Small Enterprises Facilitation Council shall meet on regular basis for timely resolution of references made under section 18, at such intervals and in accordance with such procedure as may be prescribed by the State Government.\n\n(3) The State Government may provide adequate infrastructure and resources, including physical infrastructure, digital systems and trained manpower, as may be necessary for effective and timely disposal of references, to the Council established under this section.",
+      "status": "draft-not-visual-verified",
+      "heading": "Establishment of Micro and Small Enterprises Facilitation Council",
+      "chapter": 5,
+      "track": "october",
+      "commentaryDraft": "The substituted provision addresses State responsibility for the number, functioning and support of Councils. Actual territorial competence still depends on the relevant notification; a statutory amendment alone does not identify the competent local Council.",
+      "remainingReview": "Check State establishment notifications, meeting rules and infrastructure provisions.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "21",
+      "sourcePages": [
+        12,
+        13
+      ],
+      "sourceExcerpt": "[21. Composition of Micro and Small Enterprises Facilitation Council.—(1) The Micro and\nSmall Enterprises Facilitation Council shall consist of not less than three but not more than five members.\n    (2) Each Micro and Small Enterprises Facilitation Council constituted by the State Government shall\ninclude the following members, namely:––\n       (a) an officer not below the rank of Joint Director as the Chairperson of the Micro and Small\n    Enterprises Facilitation Council; and\n       (b) one or more office-bearers or representatives of associations of micro or small industry or\n    enterprises; and\n          (c) at least one member from the field of law.\n    (3) Subject to the provisions of sub-sections (1) and (2), the composition of the Micro and Small\nEnterprises Facilitation Council, the manner of filling vacancies of its members and the procedure to be\nfollowed in the discharge of their functions by the members shall be such, as may be prescribed by the\nState Government.]",
+      "normalizedCandidate": "21. Composition of Micro and Small Enterprises Facilitation Council.—(1) The Micro and Small Enterprises Facilitation Council shall consist of not less than three but not more than five members.\n\n(2) Each Micro and Small Enterprises Facilitation Council constituted by the State Government shall include the following members, namely:––\n\n(a) an officer not below the rank of Joint Director as the Chairperson of the Micro and Small Enterprises Facilitation Council; and\n\n(b) one or more office-bearers or representatives of associations of micro or small industry or enterprises; and\n\n(c) at least one member from the field of law.\n\n(3) Subject to the provisions of sub-sections (1) and (2), the composition of the Micro and Small Enterprises Facilitation Council, the manner of filling vacancies of its members and the procedure to be followed in the discharge of their functions by the members shall be such, as may be prescribed by the State Government.",
+      "status": "draft-not-visual-verified",
+      "heading": "Composition of Micro and Small Enterprises Facilitation Council",
+      "chapter": 5,
+      "track": "scheduled-december",
+      "commentaryDraft": "The earlier and substituted membership frameworks must be displayed as separate versions. The substitution is scheduled for 15 December 2026; as of 13 December it is not yet operative on the known notice. Actual appointments and transition require State-specific evidence.",
+      "remainingReview": "Review original categories, new Joint Director chairperson threshold and law member, section 17 savings and State rules; recheck on 15 December.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Substituted wording scheduled 15 December 2026; earlier wording pending."
+    },
+    {
+      "number": "22",
+      "sourcePages": [
+        13
+      ],
+      "sourceExcerpt": "22. Requirement to specify unpaid amount with interest in the annual statement of accounts.—\nWhere any buyer is required to get his annual accounts audited under any law for the time being in force,\nsuch buyer shall furnish the following additional information in his annual statement of accounts,\nnamely:—\n            (i) the principal amount and the interest due thereon (to be shown separately) remaining unpaid to\n        any supplier as at the end of each accounting year;\n           (ii) the amount of interest paid by the buyer in terms of section 16, along with the amount of the\n        payment made to the supplier beyond the appointed day during each accounting year;\n            (iii) the amount of interest due and payable for the period of delay in making payment (which\n        have been paid but beyond the appointed day during the year) but without adding the interest\n        specified under this Act;\n            (iv) the amount of interest accrued and remaining unpaid at the end of each accounting year; and\n            (v) the amount of further interest remaining due and payable even in the succeeding years, until\n        such date when the interest dues as above are actually paid to the small enterprise, for the purpose of\n        disallowance as a deductible expenditure under section 23.\n    1",
+      "normalizedCandidate": "22. Requirement to specify unpaid amount with interest in the annual statement of accounts.— Where any buyer is required to get his annual accounts audited under any law for the time being in force, such buyer shall furnish the following additional information in his annual statement of accounts, namely:—\n\n(i) the principal amount and the interest due thereon (to be shown separately) remaining unpaid to any supplier as at the end of each accounting year;\n\n(ii) the amount of interest paid by the buyer in terms of section 16, along with the amount of the payment made to the supplier beyond the appointed day during each accounting year;\n\n(iii) the amount of interest due and payable for the period of delay in making payment (which have been paid but beyond the appointed day during the year) but without adding the interest specified under this Act;\n\n(iv) the amount of interest accrued and remaining unpaid at the end of each accounting year; and\n\n(v) the amount of further interest remaining due and payable even in the succeeding years, until such date when the interest dues as above are actually paid to the small enterprise, for the purpose of disallowance as a deductible expenditure under section 23.",
+      "status": "draft-not-visual-verified",
+      "heading": "Requirement to specify unpaid amount with interest in the annual statement of accounts",
+      "chapter": 5,
+      "track": "original",
+      "commentaryDraft": "Audited buyers must account for prescribed unpaid amounts and delayed-payment interest information. Disclosure is a compliance obligation distinct from payment itself. The figures should reconcile to the supplier ledger and interest computation.",
+      "remainingReview": "Explain each disclosure category; link section 27; distinguish separate reporting schemes.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "22A",
+      "sourcePages": [
+        13
+      ],
+      "sourceExcerpt": "[22A. Reporting of compliance.—(1) Every Central Public Sector Enterprise or any other authority,\nbody or entity, notified by the Central Government, shall disclose the details of invoices of micro, small\nand medium enterprises routed and settled through Trade Receivables Discounting System platform as\nreferred to in sub-sections (1) and (2) of section 15A, in such form and manner as may be prescribed by\nthe Central Government.\n    (2) Every State Public Sector Enterprise or any other authority, body, or entity, notified by the State\nGovernment, shall disclose the details of invoices of micro, small and medium enterprises routed and\nsettled through Trade Receivables Discounting System platform as referred to in sub-section (3) of\nsection 15A, in such form and manner as may be prescribed by the State Government.]",
+      "normalizedCandidate": "22A. Reporting of compliance.—(1) Every Central Public Sector Enterprise or any other authority, body or entity, notified by the Central Government, shall disclose the details of invoices of micro, small and medium enterprises routed and settled through Trade Receivables Discounting System platform as referred to in sub-sections (1) and (2) of section 15A, in such form and manner as may be prescribed by the Central Government.\n\n(2) Every State Public Sector Enterprise or any other authority, body, or entity, notified by the State Government, shall disclose the details of invoices of micro, small and medium enterprises routed and settled through Trade Receivables Discounting System platform as referred to in sub-section (3) of section 15A, in such form and manner as may be prescribed by the State Government.",
+      "status": "draft-not-visual-verified",
+      "heading": "Reporting of compliance",
+      "chapter": 5,
+      "track": "october",
+      "commentaryDraft": "This added reporting obligation concerns receivable routing under section 15A. Identify the covered entity, applicable form and reporting authority rather than assuming all businesses file an identical report.",
+      "remainingReview": "Check Central and State prescribed reporting and entity notifications; distinguish section 22 annual accounts.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "23",
+      "sourcePages": [
+        13
+      ],
+      "sourceExcerpt": "23. Interest not to be allowed as deduction from income.—Notwithstanding anything contained in\nthe Income-tax Act, 1961 (43 of 1961), the amount of interest payable or paid by any buyer, under or in\naccordance with the provisions of this Act, shall not, for the purposes of computation of income under the\nIncome-tax Act, 1961, be allowed as deduction.",
+      "normalizedCandidate": "23. Interest not to be allowed as deduction from income.—Notwithstanding anything contained in the Income-tax Act, 1961 (43 of 1961), the amount of interest payable or paid by any buyer, under or in accordance with the provisions of this Act, shall not, for the purposes of computation of income under the Income-tax Act, 1961, be allowed as deduction.",
+      "status": "draft-not-visual-verified",
+      "heading": "Interest not to be allowed as deduction from income",
+      "chapter": 5,
+      "track": "original",
+      "commentaryDraft": "The statutory interest payment has a specific income-tax treatment. It should not be confused with the separate tax rules for deductibility of the principal amount payable to an enterprise.",
+      "remainingReview": "Explain scope of interest only; separately verify Income-tax Act and transition before discussing section 43B(h).",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "24",
+      "sourcePages": [
+        13
+      ],
+      "sourceExcerpt": "24. Overriding effect.—The provisions of sections 15 to 23 shall have effect notwithstanding\nanything inconsistent therewith contained in any other law for the time being in force.",
+      "normalizedCandidate": "24. Overriding effect.—The provisions of sections 15 to 23 shall have effect notwithstanding anything inconsistent therewith contained in any other law for the time being in force.",
+      "status": "draft-not-visual-verified",
+      "heading": "Overriding effect",
+      "chapter": 5,
+      "track": "original",
+      "commentaryDraft": "The priority rule addresses conflicts with other law for the specified delayed-payment provisions. It is not a blanket exemption from every procedural or substantive law; identify the actual conflict and the scope of the override.",
+      "remainingReview": "Read precise covered sections, Arbitration Act interaction and case-specific conflict authorities.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "25",
+      "sourcePages": [
+        13
+      ],
+      "sourceExcerpt": "25. Scheme for closure of business of micro, small and medium enterprises.—Notwithstanding\nanything contained in any law for the time being in force, the Central Government may, with a view to\nfacilitating closure of business by a micro, small or medium enterprise, not being a company registered\nunder the Companies Act, 1956 (1 of 1956), notify a Scheme within one year from the date of\ncommencement of this Act.",
+      "normalizedCandidate": "25. Scheme for closure of business of micro, small and medium enterprises.—Notwithstanding anything contained in any law for the time being in force, the Central Government may, with a view to facilitating closure of business by a micro, small or medium enterprise, not being a company registered under the Companies Act, 1956 (1 of 1956), notify a Scheme within one year from the date of commencement of this Act.",
+      "status": "draft-not-visual-verified",
+      "heading": "Scheme for closure of business of micro, small and medium enterprises",
+      "chapter": 5,
+      "track": "original",
+      "commentaryDraft": "This enabling provision concerns a notified closure scheme. It is not a stand-alone insolvency or dissolution order, nor a guarantee that a particular closure process is available.",
+      "remainingReview": "Verify any notified scheme, exclusions, later company/IBC framework.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "26",
+      "sourcePages": [
+        14
+      ],
+      "sourceExcerpt": "26. Appointment of officers and other employees.—(1) The Central Government or the State\nGovernment may appoint such officers with such designations and such other employees as it thinks fit\nfor the purposes of this Act and may entrust to them such of the powers and functions under this Act as it\nmay deem fit.\n    (2) The Officers appointed under sub-section (1) may, for the purposes of this Act, by order require\nany person to furnish such information, in such form, as may be prescribed.\n     1",
+      "normalizedCandidate": "26. Appointment of officers and other employees.—(1) The Central Government or the State Government may appoint such officers with such designations and such other employees as it thinks fit for the purposes of this Act and may entrust to them such of the powers and functions under this Act as it may deem fit.\n\n(2) The Officers appointed under sub-section (1) may, for the purposes of this Act, by order require any person to furnish such information, in such form, as may be prescribed.",
+      "status": "draft-not-visual-verified",
+      "heading": "Appointment of Officers and other employees",
+      "chapter": 6,
+      "track": "original",
+      "commentaryDraft": "The provision creates a mechanism for designated officers to carry out statutory work and obtain prescribed information. A request should be evaluated against the officer's authority and applicable form.",
+      "remainingReview": "Verify appointments, information requirements and section 27 linkage.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "27",
+      "sourcePages": [
+        14
+      ],
+      "sourceExcerpt": "[27. Penalty for contravention of section 8 or section 22 or section 26.—(1) Whoever wilfully\nfurnishes false information in the memorandum of registration filed under section 8 or fails to comply\nwith the provisions of sub-section (2) of section 26 shall be—\n         (a) warned at the first instance of non-compliance;\n       (b) liable to penalty which shall not be less than one thousand rupees but which may extend to fifty\n    thousand rupees in case of second or subsequent instances of non-compliance.\n     (2) Where a buyer contravenes the provisions of section 22, he shall be—\n         (a) warned at the first instance of non-compliance;\n       (b) liable to penalty which shall not be less than ten thousand rupees but which may extend to fifty\n    thousand rupees in case of second contravention;\n       (c) punishable with fine which shall not be less than fifty thousand rupees but which may extend to\n    one lakh rupees in case of third or subsequent contravention.\n   (3) The penalties provided under this section shall be increased by ten per cent. of minimum amount of\npenalty provided therefor, after the expiry of every three years from the date of commencement of the\nMicro, Small and Medium Enterprises Development (Amendment) Act, 2026, as may be notified by the\nCentral Government.",
+      "normalizedCandidate": "27. Penalty for contravention of section 8 or section 22 or section 26.—(1) Whoever wilfully furnishes false information in the memorandum of registration filed under section 8 or fails to comply with the provisions of sub-section (2) of section 26 shall be—\n\n(a) warned at the first instance of non-compliance;\n\n(b) liable to penalty which shall not be less than one thousand rupees but which may extend to fifty thousand rupees in case of second or subsequent instances of non-compliance.\n\n(2) Where a buyer contravenes the provisions of section 22, he shall be—\n\n(a) warned at the first instance of non-compliance;\n\n(b) liable to penalty which shall not be less than ten thousand rupees but which may extend to fifty thousand rupees in case of second contravention;\n\n(c) punishable with fine which shall not be less than fifty thousand rupees but which may extend to one lakh rupees in case of third or subsequent contravention.\n\n(3) The penalties provided under this section shall be increased by ten per cent. of minimum amount of penalty provided therefor, after the expiry of every three years from the date of commencement of the Micro, Small and Medium Enterprises Development (Amendment) Act, 2026, as may be notified by the Central Government.",
+      "status": "draft-not-visual-verified",
+      "heading": "Penalty for contravention of section 8 or section 22 or section 26",
+      "chapter": 6,
+      "track": "october",
+      "commentaryDraft": "The amended enforcement framework distinguishes categories and repeat instances of non-compliance. It introduces warnings and graduated sanctions; not every breach attracts the same consequence. Check when the conduct occurred and whether a later increase is notified.",
+      "remainingReview": "Verify each amount and warning/penalty/fine distinction against enacted text; section 27A process and savings.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "27A",
+      "sourcePages": [
+        14,
+        15
+      ],
+      "sourceExcerpt": "27A. Adjudication of penalties.—(1) For the purposes of adjudging the penalties under section 27,\nthe Central Government shall appoint the Development Commissioner to be an adjudicating officer for\nholding an inquiry and imposing penalty in such manner as may be prescribed by the Central\nGovernment:\n   Provided that no such penalty shall be imposed without giving the person concerned a reasonable\nopportunity of being heard.\n    (2) Whoever is aggrieved by an order of the adjudicating officer under sub-section (1) may prefer an\nappeal to the Secretary to the Government of India in charge of the Ministry or Department of the Central\nGovernment having administrative control of micro, small and medium enterprises, within a period of\nthirty days from the date of receipt of such order in such form and manner as may be prescribed by the\nCentral Government.\n   (3) An appeal may be admitted after the expiry of the period of thirty days if the appellant satisfies the\nappellate authority that he had sufficient cause for not preferring the appeal within that period.\n   (4) The appellate authority may, after giving the party to the appeal an opportunity of being heard,\npass such order as it may think fit.\n    (5) An appeal under sub-section (2) shall be disposed of within a period of sixty days from the date of\nfiling.\n    (6) If penalty imposed by the adjudicating officer under sub-section (1) or by an order of the appellate\nauthority under sub-section (4), is not deposited, the amount shall be recovered as an arrear of land\nrevenue.]",
+      "normalizedCandidate": "27A. Adjudication of penalties.—(1) For the purposes of adjudging the penalties under section 27, the Central Government shall appoint the Development Commissioner to be an adjudicating officer for holding an inquiry and imposing penalty in such manner as may be prescribed by the Central Government:\n\nProvided that no such penalty shall be imposed without giving the person concerned a reasonable opportunity of being heard.\n\n(2) Whoever is aggrieved by an order of the adjudicating officer under sub-section (1) may prefer an appeal to the Secretary to the Government of India in charge of the Ministry or Department of the Central Government having administrative control of micro, small and medium enterprises, within a period of thirty days from the date of receipt of such order in such form and manner as may be prescribed by the Central Government.\n\n(3) An appeal may be admitted after the expiry of the period of thirty days if the appellant satisfies the appellate authority that he had sufficient cause for not preferring the appeal within that period.\n\n(4) The appellate authority may, after giving the party to the appeal an opportunity of being heard, pass such order as it may think fit.\n\n(5) An appeal under sub-section (2) shall be disposed of within a period of sixty days from the date of filing.\n\n(6) If penalty imposed by the adjudicating officer under sub-section (1) or by an order of the appellate authority under sub-section (4), is not deposited, the amount shall be recovered as an arrear of land revenue.",
+      "status": "draft-not-visual-verified",
+      "heading": "Adjudication of penalties",
+      "chapter": 6,
+      "track": "october",
+      "commentaryDraft": "This establishes a statutory penalty-adjudication and appeal framework with hearing protections. The administrative appeal is distinct from challenging a Council award under section 19.",
+      "remainingReview": "Verify designated officer, prescribed procedure, appeal time, condonation, disposal and recovery; distinguish fine under section 27.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "28",
+      "sourcePages": [
+        15
+      ],
+      "sourceExcerpt": "28. Jurisdiction of courts.—No court inferior to that of a Metropolitan Magistrate or a Magistrate of\nthe first class shall try any offence punishable under this Act.",
+      "normalizedCandidate": "28. Jurisdiction of courts.—No court inferior to that of a Metropolitan Magistrate or a Magistrate of the first class shall try any offence punishable under this Act.",
+      "status": "draft-not-visual-verified",
+      "heading": "Jurisdiction of courts",
+      "chapter": 6,
+      "track": "original",
+      "commentaryDraft": "The provision concerns the criminal-court jurisdiction specified in the statute. Do not use it as the general jurisdiction rule for commercial award challenges or penalty adjudication.",
+      "remainingReview": "Read with amended section 27 and section 27A; confirm exact court rank and applicable procedural transition.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "29",
+      "sourcePages": [
+        15
+      ],
+      "sourceExcerpt": "29. Power to make rules.—(1) The Central Government may, by notification, make rules to carry\nout the provisions of this Act.\n    (2) In particular, and without prejudice to the generality of the foregoing power, such rules may\nprovide for all or any of the following matters, namely:—\n         (a) the term of office of the members of the Board, the manner of filling vacancies, and the\n     procedure to be followed in the discharge of functions by the members of the Board under\n     sub-section (4) of section 3;\n            (b) the powers and functions of the Member-Secretary under section 6;\n            1\n          [(ba) the form and manner to file memorandum for registration of micro, small and medium\n     enterprises under sub-section (1) of section 8;]\n            (c) the manner in which the Fund may be administered under sub-section (1) of section 14;\n            (d) the criteria based on which sums may be released under sub-section (3) of section 14;\n            1\n         [(da) the form and manner to route the settlement of invoices through Trade Receivables\n     Discounting System platform under sub-sections (1) and (2) of section 15A;\n            (db) the procedure and manner of online mechanism under sub-section (7) of section 18;\n         (dc) the form and manner to disclose the details of invoices of micro, small and medium\n     enterprises under sub-section (1) of section 22A;]\n         (e) the information to be furnished and the form in which it is to be furnished under\n     sub-section (2) of section 26; and\n            1\n             [(ea) the manner of holding inquiry and imposing penalties under sub-section (1) of section 27A;\n         (eb) the form and manner of preferring appeal to the appellate authority against the order of\n     adjudicating officer under sub-section (2) of section 27A;]\n            (f) any other matter which is to be or may be prescribed under this Act.\n     (3) Every notification issued under section 9 and every rule made by the Central Government under\nthis section shall be laid, as soon as may be after it is made, before each House of Parliament, while it is\nin session, for a total period of thirty days which may be comprised in one session or in two or more\nsuccessive sessions, and if, before the expiry of the session immediately following the session or the\nsuccessive sessions aforesaid, both Houses agree in making any modification in the notification or rule or\nboth Houses agree that the notification or rule should not be made, the notification or rule shall thereafter\nhave effect only in such modified form or be of no effect, as the case may be; so, however, that any such\nmodification or annulment shall be without prejudice to the validity of anything previously done under\nthat notification or rule.",
+      "normalizedCandidate": "29. Power to make rules.—(1) The Central Government may, by notification, make rules to carry out the provisions of this Act.\n\n(2) In particular, and without prejudice to the generality of the foregoing power, such rules may provide for all or any of the following matters, namely:—\n\n(a) the term of office of the members of the Board, the manner of filling vacancies, and the procedure to be followed in the discharge of functions by the members of the Board under sub-section (4) of section 3;\n\n(b) the powers and functions of the Member-Secretary under section 6;\n\n(ba) the form and manner to file memorandum for registration of micro, small and medium enterprises under sub-section (1) of section 8;\n\n(c) the manner in which the Fund may be administered under sub-section (1) of section 14;\n\n(d) the criteria based on which sums may be released under sub-section (3) of section 14;\n\n(da) the form and manner to route the settlement of invoices through Trade Receivables Discounting System platform under sub-sections (1) and (2) of section 15A;\n\n(db) the procedure and manner of online mechanism under sub-section (7) of section 18;\n\n(dc) the form and manner to disclose the details of invoices of micro, small and medium enterprises under sub-section (1) of section 22A;\n\n(e) the information to be furnished and the form in which it is to be furnished under sub-section (2) of section 26; and\n\n(ea) the manner of holding inquiry and imposing penalties under sub-section (1) of section 27A;\n\n(eb) the form and manner of preferring appeal to the appellate authority against the order of adjudicating officer under sub-section (2) of section 27A;\n\n(f) any other matter which is to be or may be prescribed under this Act.\n\n(3) Every notification issued under section 9 and every rule made by the Central Government under this section shall be laid, as soon as may be after it is made, before each House of Parliament, while it is in session, for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following the session or the successive sessions aforesaid, both Houses agree in making any modification in the notification or rule or both Houses agree that the notification or rule should not be made, the notification or rule shall thereafter have effect only in such modified form or be of no effect, as the case may be; so, however, that any such modification or annulment shall be without prejudice to the validity of anything previously done under that notification or rule.",
+      "status": "draft-not-visual-verified",
+      "heading": "Power to make rules",
+      "chapter": 6,
+      "track": "october",
+      "commentaryDraft": "Central rule-making supplies operational detail and parliamentary oversight. A cross-reference to a proposed provision does not by itself commence that provision. Identify actual rules and dates before describing a procedure as available.",
+      "remainingReview": "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "30",
+      "sourcePages": [
+        15,
+        16
+      ],
+      "sourceExcerpt": "30. Power to make rules by State Government.—(1) The State Government may, by notification,\nmake rules to carry out the provisions of this Act.\n    (2) In particular, and without prejudice to the generality of the foregoing power, such rules may\nprovide for all or any of the following matters, namely:—\n        2\n        [(a) the form and manner to file memorandum for registration of micro, small and medium\n    enterprises under sub-section (2) of section 8;\n      (b) the form and manner to route the settlement of invoices through Trade Receivables Discounting\n   System platform under sub-section (3) of section 15A;\n      (c) the intervals and procedure for meeting of the Micro and Small Enterprises Facilitation Council\n   under sub-section (2) of section 20;\n      (d) the composition of the Micro and Small Enterprises Facilitation Council, the manner of filling\n   vacancies of the members and the procedure to be followed in the discharge of their functions by the\n   members of that Council under sub-section (3) of section 21;\n      (e) the form and manner to disclose the details of invoices of micro, small and medium enterprises\n   under sub-section (2) of section 22A; and\n      (f) any other matter which is to be, or may be, prescribed under this Act.]\n   (3) The rule made under this section shall, as soon as may be after it is made, be laid before each\nHouse of the State Legislature where there are two Houses, and where there is one House of the State\nLegislature, before that House.",
+      "normalizedCandidate": "30. Power to make rules by State Government.—(1) The State Government may, by notification, make rules to carry out the provisions of this Act.\n\n(2) In particular, and without prejudice to the generality of the foregoing power, such rules may provide for all or any of the following matters, namely:—\n\n(a) the form and manner to file memorandum for registration of micro, small and medium enterprises under sub-section (2) of section 8;\n\n(b) the form and manner to route the settlement of invoices through Trade Receivables Discounting System platform under sub-section (3) of section 15A;\n\n(c) the intervals and procedure for meeting of the Micro and Small Enterprises Facilitation Council under sub-section (2) of section 20;\n\n(d) the composition of the Micro and Small Enterprises Facilitation Council, the manner of filling vacancies of the members and the procedure to be followed in the discharge of their functions by the members of that Council under sub-section (3) of section 21;\n\n(e) the form and manner to disclose the details of invoices of micro, small and medium enterprises under sub-section (2) of section 22A; and\n\n(f) any other matter which is to be, or may be, prescribed under this Act.\n\n(3) The rule made under this section shall, as soon as may be after it is made, be laid before each House of the State Legislature where there are two Houses, and where there is one House of the State Legislature, before that House.",
+      "status": "draft-not-visual-verified",
+      "heading": "Power to make rules by State Government",
+      "chapter": 6,
+      "track": "october",
+      "commentaryDraft": "State rules provide local procedural and administrative detail under the Central Act. A Council's practice must be checked against the applicable State rules and statutory commencement; one State's procedure is not necessarily universal.",
+      "remainingReview": "Verify substituted clauses, preserved other text, local rules and section 21 transition.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "31",
+      "sourcePages": [
+        16
+      ],
+      "sourceExcerpt": "31. Power to remove difficulties.—(1) If any difficulty arises in giving effect to the provisions of\nthis Act, the Central Government may, by order published in the Official Gazette, make such provisions\nnot inconsistent with the provisions of this Act as may appear to be necessary for removing the difficulty:\n   Provided that no order shall be made under this section after the expiry of two years from the\ncommencement of this Act.\n   (2) Every order made under this section shall, as soon as may be after it is made, be laid before each\nHouse of Parliament.",
+      "normalizedCandidate": "31. Power to remove difficulties.—(1) If any difficulty arises in giving effect to the provisions of this Act, the Central Government may, by order published in the Official Gazette, make such provisions not inconsistent with the provisions of this Act as may appear to be necessary for removing the difficulty:\n\nProvided that no order shall be made under this section after the expiry of two years from the commencement of this Act.\n\n(2) Every order made under this section shall, as soon as may be after it is made, be laid before each House of Parliament.",
+      "status": "draft-not-visual-verified",
+      "heading": "Power to remove difficulties",
+      "chapter": 6,
+      "track": "original",
+      "commentaryDraft": "The removal-of-difficulties power is a limited transitional mechanism, not an unlimited power to rewrite an Act. Its original time restriction and any orders must be read exactly.",
+      "remainingReview": "Check time limit, consistency requirement and parliamentary laying.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    },
+    {
+      "number": "32",
+      "sourcePages": [
+        16
+      ],
+      "sourceExcerpt": "32. Repeal of Act 32 of 1993.—(1) The Interest on Delayed Payments to Small Scale and Ancillary\nIndustrial Undertakings Act, 1993 is hereby repealed.\n    (2) Notwithstanding such repeal, anything done or any action taken under the Act so repealed under\nsub-section (1), shall be deemed to have been done or taken under the corresponding provisions of this\nAct.",
+      "normalizedCandidate": "32. Repeal of Act 32 of 1993.—(1) The Interest on Delayed Payments to Small Scale and Ancillary Industrial Undertakings Act, 1993 is hereby repealed.\n\n(2) Notwithstanding such repeal, anything done or any action taken under the Act so repealed under sub-section (1), shall be deemed to have been done or taken under the corresponding provisions of this Act.",
+      "status": "draft-not-visual-verified",
+      "heading": "Repeal of Act 32 of 1993",
+      "chapter": 6,
+      "track": "original",
+      "commentaryDraft": "The repeal replaces the earlier delayed-payment enactment while preserving specified prior steps under corresponding provisions. An older dispute may require a transition analysis rather than automatic application of the newest text.",
+      "remainingReview": "Distinguish original repeal/savings from 2026 amendment section 17 and General Clauses Act.",
+      "source": "dated-india-code",
+      "editorialDecision": "pending",
+      "exactTextState": "extracted-draft-not-cleared",
+      "versionQualification": "Printed October edition wording; confirm against Gazette and operative status."
+    }
+  ]
+}
