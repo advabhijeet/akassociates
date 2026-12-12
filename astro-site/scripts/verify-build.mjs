@@ -105,3 +105,14 @@ await import('./test-library-preview.mjs');
 const {validatePdfBuildInputs}=await import('../src/data/library-pdf-release.mjs');
 validatePdfBuildInputs();
 await import('./test-library-pdf-release.mjs');
+
+// LIB-017B: keep the unintegrated provision release disabled and synthetic preview isolated.
+const provisionRows=JSON.parse(await readFile(new URL('../src/data/library-provisions.json',import.meta.url),'utf8'));
+const provisionApproval=JSON.parse(await readFile(new URL('../src/data/library-provisions-release.json',import.meta.url),'utf8'));
+assert.deepEqual(provisionRows,[]);assert.deepEqual(provisionApproval,{schemaVersion:1,enabled:false,records:[]});
+const provisionPreview=process.env.AK_PROVISION_PREVIEW==='1'&&process.env.AK_BUILD_TARGET==='review';
+const outputEntries=await readdir(root);
+assert.equal(outputEntries.includes('annotated-reader-preview.html'),provisionPreview);
+assert.equal(outputEntries.includes('annotated-reader-preview'),provisionPreview);
+assert.doesNotMatch(sitemap,/annotated-reader-preview/);assert.doesNotMatch(feed,/annotated-reader-preview/);
+if(provisionPreview)await import('./test-provision-reader-preview.mjs');
