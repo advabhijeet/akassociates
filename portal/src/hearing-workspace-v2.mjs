@@ -207,7 +207,7 @@ async function historyView(db,p,raw,h,q,url){
 }
 export async function hearingWorkspaceV2(db,p,url,raw){
   if(!legal(p))throw Error("Legal staff required");
-  if(url.pathname===BASE+"/new")return hearingView(db,p,url,raw);
+  if(url.pathname===BASE+"/new")return hearingView(db,p,url,raw,{independentV2:true});
   if(url.pathname===BASE){
     const q=parseHearingOperationalQuery(url);if(!q)return invalid();
     const result=await hearingOperationalPage(db,p,q);if(!result)return missing();
