@@ -30,14 +30,14 @@ const predicates={
   all:"1=1"
 };
 predicates["pending-update"]=predicates.overdue;
-const countName=k=>k.replace(/-/g,"_");
+const countName=k=>"count_"+k.replace(/-/g,"_");
 const columns=[
   "id","matter_id","matter_code","title","case_number","forum","matter_status",
   "hearing_date","hearing_time","purpose","courtroom","bench","listing_type",
   "status","disposition","listing_status","operational","pending_update",
   "followup_state","next_kind","successor_id","successor_date","successor_time",
   "successor_status","successor_disposition","predecessor_id","predecessor_kind",
-  "reserved_listing"
+  "reserved_listing","operational_queue"
 ];
 const civil=col=>"("+col+" GLOB '[12][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND "+col+">='1900-01-01' AND "+col+"<='2099-12-31' AND date("+col+",'+0 days')="+col+")";
 const compatible=(h,f)=>"(("+h+".status='completed' AND "+h+".disposition='heard' AND "+f+".reason_code IS NULL) OR ("+h+".status='completed' AND "+h+".disposition='adjourned' AND "+f+".reason_code IN ('our_request','opposing_request','joint_request','court_direction','not_called','other') AND "+f+".next_kind IN ('date_fixed','date_awaited')) OR ("+h+".status='cancelled' AND "+h+".disposition IS NULL AND "+f+".reason_code IN ('court_not_sitting','presiding_officer_unavailable','bench_not_constituted','cause_list_cancelled','administrative','other') AND "+f+".next_kind IN ('date_fixed','date_awaited')))";
@@ -58,11 +58,11 @@ function cte(p,matterId,day,weekEnd){
     " scoped_hearings AS (SELECT h.id,h.matter_id,h.hearing_date,h.hearing_time,h.purpose,h.courtroom,h.bench,h.listing_type,h.status,h.disposition,m.matter_code,m.title,m.case_number,m.forum,m.status matter_status FROM scoped_matters m JOIN hearings h ON h.matter_id=m.id),"+
     " valid_followups AS (SELECT f.source_hearing_id,f.matter_id,f.next_kind,f.successor_hearing_id,s.hearing_date successor_date,s.hearing_time successor_time,s.status successor_status,s.disposition successor_disposition FROM hearing_followups f JOIN scoped_hearings h ON h.id=f.source_hearing_id AND h.matter_id=f.matter_id JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id AND v.source_hearing_id=f.source_hearing_id AND v.matter_id=f.matter_id LEFT JOIN scoped_hearings s ON s.id=f.successor_hearing_id AND s.matter_id=f.matter_id WHERE "+compatible("h","f")+" AND "+civil("h.hearing_date")+" AND NOT EXISTS (SELECT 1 FROM hearing_followup_history n WHERE n.previous_revision_audit_id=v.audit_id AND n.source_hearing_id=f.source_hearing_id AND n.matter_id=f.matter_id) AND "+matching+" AND json_extract(v.resulting_snapshot,'$.source_status') IS h.status AND json_extract(v.resulting_snapshot,'$.source_disposition') IS h.disposition AND json_extract(v.resulting_snapshot,'$.successor_date') IS s.hearing_date AND json_extract(v.resulting_snapshot,'$.successor_time') IS s.hearing_time AND (f.successor_hearing_id IS NULL OR (s.id IS NOT NULL AND s.id<>h.id AND "+civil("s.hearing_date")+"))),"+
     " classified AS (SELECT h.*,clock.day,clock.week_end,CASE WHEN h.matter_status='active' THEN 1 ELSE 0 END operational,"+
-    " CASE WHEN NOT COALESCE("+civil("h.hearing_date")+",0) THEN 'inconsistent' WHEN h.status='scheduled' AND h.disposition IS NULL THEN 'scheduled' WHEN h.status='completed' AND h.disposition='heard' THEN 'heard' WHEN h.status='completed' AND h.disposition='adjourned' THEN 'adjourned' WHEN h.status='completed' AND h.disposition IS NULL THEN 'completed-legacy' WHEN h.status='cancelled' AND h.disposition IS NULL THEN 'cancelled' ELSE 'inconsistent' END listing_status,"+
-    " CASE WHEN f.source_hearing_id IS NOT NULL THEN 'recorded' WHEN raw.source_hearing_id IS NOT NULL OR EXISTS (SELECT 1 FROM hearing_followup_history x WHERE x.source_hearing_id=h.id AND x.matter_id=h.matter_id) THEN 'inconsistent' WHEN h.status='scheduled' AND h.disposition IS NULL THEN 'not-applicable' WHEN (h.status='completed' OR h.status='cancelled') THEN 'legacy-unknown' ELSE 'inconsistent' END followup_state,"+
+    " CASE WHEN NOT COALESCE("+civil("h.hearing_date")+",0) THEN 'inconsistent' WHEN h.status='scheduled' AND h.disposition IS NULL AND raw.source_hearing_id IS NULL AND NOT EXISTS (SELECT 1 FROM hearing_followup_history x WHERE x.source_hearing_id=h.id AND x.matter_id=h.matter_id) THEN 'scheduled' WHEN h.status='completed' AND h.disposition='heard' THEN 'heard' WHEN h.status='completed' AND h.disposition='adjourned' THEN 'adjourned' WHEN h.status='completed' AND h.disposition IS NULL THEN 'completed-legacy' WHEN h.status='cancelled' AND h.disposition IS NULL THEN 'cancelled' ELSE 'inconsistent' END listing_status,"+
+    " CASE WHEN f.source_hearing_id IS NOT NULL THEN 'recorded' WHEN raw.source_hearing_id IS NOT NULL OR EXISTS (SELECT 1 FROM hearing_followup_history x WHERE x.source_hearing_id=h.id AND x.matter_id=h.matter_id) THEN 'inconsistent' WHEN h.status='scheduled' AND h.disposition IS NULL THEN 'not-applicable' WHEN (h.status='completed' OR (h.status='cancelled' AND h.disposition IS NULL)) THEN 'legacy-unknown' ELSE 'inconsistent' END followup_state,"+
     " f.next_kind,f.successor_hearing_id successor_id,f.successor_date,f.successor_time,f.successor_status,f.successor_disposition,p.source_hearing_id predecessor_id,p.next_kind predecessor_kind"+
     " FROM scoped_hearings h CROSS JOIN clock LEFT JOIN hearing_followups raw ON raw.source_hearing_id=h.id AND raw.matter_id=h.matter_id LEFT JOIN valid_followups f ON f.source_hearing_id=h.id AND f.matter_id=h.matter_id LEFT JOIN valid_followups p ON p.successor_hearing_id=h.id AND p.matter_id=h.matter_id),"+
-    " projected AS (SELECT classified.*,CASE WHEN operational=1 AND listing_status='scheduled' AND hearing_date<day THEN 1 ELSE 0 END pending_update,CASE WHEN listing_status='scheduled' AND predecessor_kind='order_awaited' THEN 1 ELSE 0 END reserved_listing FROM classified)"
+    " projected AS (SELECT classified.*,CASE WHEN operational=1 AND listing_status='scheduled' AND hearing_date<day THEN 1 ELSE 0 END pending_update,CASE WHEN listing_status='scheduled' AND predecessor_kind='order_awaited' THEN 1 ELSE 0 END reserved_listing,CASE WHEN operational=1 AND listing_status='scheduled' AND hearing_date<day THEN 'pending-update' WHEN operational=1 AND next_kind='date_awaited' AND successor_id IS NULL THEN 'date-awaited' WHEN operational=1 AND next_kind='order_awaited' AND successor_id IS NULL THEN 'order-awaited' ELSE NULL END operational_queue FROM classified)"
   };
 }
 const countSQL=countKeys.map(k=>"COUNT(CASE WHEN "+predicates[k]+" THEN 1 END) AS "+countName(k)).join(",");
@@ -77,6 +77,7 @@ export function hearingFollowupLabel(record){
   if(record.followup_state==="inconsistent")return "Follow-up inconsistent";
   if(record.followup_state==="legacy-unknown")return "Next action not recorded";
   if(record.followup_state!=="recorded")return null;
+  if(record.next_kind==="order_awaited"&&record.successor_id!==null)return record.successor_status==="scheduled"?"Order awaited · listing fixed":"Order awaited · listing resolved";
   return ({date_fixed:"Date fixed",date_awaited:"Next Date Awaited",order_awaited:"Order Awaited",disposed:"Disposed"})[record.next_kind]??null;
 }
 // One SQL statement produces the count, clamped page, matter scope and next
