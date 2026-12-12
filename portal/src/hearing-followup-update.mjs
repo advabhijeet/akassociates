@@ -1,4 +1,4 @@
-// HW-02B.2: inactive scheduled -> resolved hearing command. No route imports this module.
+// HW-02B.2–3: inactive hearing update, terminal follow-up and listing correction. No route imports this module.
 import {privateFields,validId} from "./private-read.mjs";
 import {todayIST,validHearingDate} from "./hearing-mutations.mjs";
 import {WORKFLOW_FIELDS} from "./hearing-workflow.mjs";
@@ -185,6 +185,7 @@ async function mutateCommand(db,p,access,raw,request,origin,action){
     if(current){
       previousJSON=current.resulting_snapshot;
       previous=JSON.parse(previousJSON);
+      if(action==="resolve-followup"&&previous.fact_date&&c.factDate<previous.fact_date)return {status:400};
       const matching=["reason_code","next_kind","successor_hearing_id","next_note","same_day_confirmed","earlier_date_reason"].every(k=>previous[k]===current[k])&&previous.source_status===prior.status&&previous.source_disposition===prior.disposition;
       if(!matching||current.successor_hearing_id!==null&&!c.oldTargetRevision||current.successor_hearing_id===null&&c.oldTargetRevision!==null)return {status:409};
       oldCondition=" AND EXISTS (SELECT 1 FROM hearing_followups f JOIN hearing_followup_history h ON h.audit_id=f.revision_audit_id WHERE f.source_hearing_id=hearings.id AND f.revision_audit_id=? AND h.resulting_snapshot=? AND "+["reason_code","next_kind","successor_hearing_id","next_note","same_day_confirmed","earlier_date_reason"].map(k=>"f."+k+" IS ?").join(" AND ")+")";
@@ -339,8 +340,8 @@ export async function reviseFollowupListing(db,p,access,raw,request,origin){
     if(same!==(date===parent.hearing_date)||!!earlier!==(date<parent.hearing_date))return {status:400};
     if(date<parent.hearing_date&&!(unchangedDate&&link.earlier_date_reason===earlier)&&(!owner||parent.status!=="cancelled"||parent.hearing_date<=today||date<today))return {status:400};
     next={...old,successor_date:date,successor_time:time,same_day_confirmed:same?1:0,earlier_date_reason:earlier,past_confirmed:date<today,action_reason:reason,fact_date:today,...(distinct?{distinct_reason:distinct}:{})};
-    parentCondition=" AND EXISTS (SELECT 1 FROM hearing_followups f JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id JOIN hearings p ON p.id=f.source_hearing_id AND p.matter_id=f.matter_id WHERE f.successor_hearing_id=hearings.id AND f.matter_id=hearings.matter_id AND f.revision_audit_id=? AND v.resulting_snapshot=? AND p.revision=? AND p.hearing_date=? AND p.status=? AND p.disposition IS ? AND p.published_at IS ? AND p.published_by IS ? AND NOT EXISTS (SELECT 1 FROM hearing_followup_history n WHERE n.previous_revision_audit_id=v.audit_id))";
-    pa=[fr,link.resulting_snapshot,pr,parent.hearing_date,parent.status,parent.disposition,parent.published_at,parent.published_by];
+    parentCondition=" AND EXISTS (SELECT 1 FROM hearing_followups f JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id JOIN hearings p ON p.id=f.source_hearing_id AND p.matter_id=f.matter_id WHERE f.successor_hearing_id=hearings.id AND f.matter_id=hearings.matter_id AND f.revision_audit_id=? AND v.resulting_snapshot=? AND p.revision=? AND p.hearing_date=? AND p.status=? AND p.disposition IS ? AND p.published_at IS ? AND p.published_by IS ? AND f.reason_code IS ? AND f.next_kind=? AND f.next_note IS ? AND f.same_day_confirmed=? AND f.earlier_date_reason IS ? AND NOT EXISTS (SELECT 1 FROM hearing_followup_history n WHERE n.previous_revision_audit_id=v.audit_id))";
+    pa=[fr,link.resulting_snapshot,pr,parent.hearing_date,parent.status,parent.disposition,parent.published_at,parent.published_by,link.reason_code,link.next_kind,link.next_note,link.same_day_confirmed,link.earlier_date_reason];
   }else{
     if(f.has("same_day_confirmed")||earlier)return {status:400};
     parentCondition=" AND NOT EXISTS (SELECT 1 FROM hearing_followups f WHERE f.successor_hearing_id=hearings.id)";
