@@ -507,7 +507,7 @@ function renderedForm(view,action){
 }
 test("UI-02B.3B directory and overview expose scoped operational labels and strict tab selection",async()=>{
   const f=fixture("associate");try{
-    const list=await renderV2(f,"?status=pending-update");assert.equal(list.status,200);assert.match(list.html,/Pending Update/);assert.doesNotMatch(list.html,/PRIVATE|Other/);
+    const list=await renderV2(f,"?status=pending-update");assert.equal(list.status,200);assert.match(list.html,/<option value="overdue" selected>Pending Update/);assert.equal(list.filterForm,true);assert.equal(list.postForms,false);assert.doesNotMatch(list.html,/PRIVATE|Other|<nav class="record-tabs hearing-filters"/);
     const overview=await renderV2(f,"/detail?id=source");assert.equal(overview.status,200);assert.equal(overview.postForms,false);assert.match(overview.html,/aria-current="page">Overview/);assert.doesNotMatch(overview.html,/Owner-confidential notes|PRIVATE|>History</);
     assert.equal((await renderV2(f,"/detail?id=foreign")).status,404);assert.equal((await renderV2(f,"/detail?id=source&tab=history")).status,400);
     for(const q of ["?id=source&tab=overview&op=update","?id=source&tab=proceedings&next=","?id=source&tab=proceedings&mode=create&target=target","?id=source&id=target","?id=source&history_page=2"]){assert.equal(parseHearingV2Detail(new URL(origin+"/office/hearings/detail"+q),false),null,q);}
