@@ -4,6 +4,8 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {generateMarkdown} from './generate-markdown.mjs';
+import {loadCompleteProvisionRelease} from '../src/data/library-provisions.mjs';
+import {provisionNavigation} from '../src/data/library-provision-navigation.mjs';
 import {loadLibraryRelease} from '../src/data/library-release.mjs';
 import {validatePdfBuildInputs,packageLibraryPdfs} from '../src/data/library-pdf-release.mjs';
 validatePdfBuildInputs();
@@ -13,14 +15,23 @@ const release=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const sitemap=await readFile(resolve(src,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);
 const libraryRelease=loadLibraryRelease();
+const provisionEntries=provisionNavigation(loadCompleteProvisionRelease().orderedRecords,libraryRelease.records,undefined,true);
+const approvedPaths=[...libraryRelease.paths,...provisionEntries.map(e=>e.href)];
 const isLibraryPath=p=>p==='/legal-library.html'||p.startsWith('/library/');
 const libraryPaths=urls.map(u=>new URL(u).pathname).filter(isLibraryPath).sort();
-assert.deepEqual(libraryPaths,[...libraryRelease.paths].sort(),'Library sitemap must match exact approved release paths');
+assert.deepEqual(libraryPaths,[...approvedPaths].sort(),'Library sitemap must match exact approved release paths');
 const actualLibraryFiles=[];
 const entries=await readdir(src);
 if(entries.includes('legal-library.html'))actualLibraryFiles.push('/legal-library.html');
-if(entries.includes('library'))for(const file of await readdir(resolve(src,'library')))actualLibraryFiles.push('/library/'+file);
-assert.deepEqual(actualLibraryFiles.sort(),[...libraryRelease.paths].sort(),'Unexpected or missing library build files');
+async function listLibrary(relative){
+ for(const file of await readdir(resolve(src,relative),{withFileTypes:true})){
+  const next=relative+'/'+file.name;
+  if(file.isDirectory())await listLibrary(next);
+  else{assert.ok(file.isFile(),'Unexpected non-file in library');actualLibraryFiles.push('/'+next);}
+ }
+}
+if(entries.includes('library'))await listLibrary('library');
+assert.deepEqual(actualLibraryFiles.sort(),[...approvedPaths].sort(),'Unexpected or missing library build files');
 for(const path of libraryPaths){const html=await readFile(resolve(src,'.'+path),'utf8');assert.match(html,/data-library-mode="public"/);assert.doesNotMatch(html,/data-editorial-state="approved"|Approved for editorial review|Approved for review — unpublished/);}
 
 await rm(out,{recursive:true,force:true});await cp(src,out,{recursive:true});await rm(resolve(out,'_redirects'),{force:true});
