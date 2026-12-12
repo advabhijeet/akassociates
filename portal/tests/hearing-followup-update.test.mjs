@@ -317,3 +317,39 @@ test("HW-02B.3 correction requires explicit past-listing confirmation and checks
     const fresh=await a.reviseForm();assert.equal((await a.revisePost(fresh)).status,303);
   }finally{a.sql.close();}
 });
+
+test("HW-02B.3 audit suppression cannot suppress the rollback assertion itself",async()=>{
+  const f=fixture();try{
+    const form=await f.form(),before=f.state();
+    f.sql.exec("CREATE TRIGGER ignore_audit BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(f.post(form));assert.deepEqual(f.state(),before);
+    f.sql.exec("DROP TRIGGER ignore_audit");
+    assert.equal((await f.post(form)).status,303);
+    const terminal=await f.actionForm("resolve-followup"),initial=f.state();
+    f.sql.exec("CREATE TRIGGER ignore_audit BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(f.actionPost("resolve-followup",terminal));assert.deepEqual(f.state(),initial);
+    f.sql.exec("DROP TRIGGER ignore_audit");
+    assert.equal((await f.actionPost("resolve-followup",terminal)).status,303);
+    const correction=await f.reviseForm(),linked=f.state();
+    f.sql.exec("CREATE TRIGGER ignore_audit BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(f.revisePost(correction));assert.deepEqual(f.state(),linked);
+  }finally{f.sql.close();}
+});
+test("HW-02B.3 successor correction retains communication provenance and explicit listing acknowledgments",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form())).status,303);
+    const resolution=await f.actionForm("resolve-followup");
+    assert.equal((await f.actionPost("resolve-followup",resolution)).status,303);
+    const prev=JSON.parse(f.get("SELECT resulting_snapshot FROM hearing_followup_history WHERE audit_id=(SELECT revision_audit_id FROM hearing_followups WHERE source_hearing_id='source')").resulting_snapshot);
+    const correction=await f.reviseForm({distinct_reason:"Independent additional application"});
+    assert.equal((await f.revisePost(correction)).status,303);
+    const current=JSON.parse(f.get("SELECT resulting_snapshot FROM hearing_followup_history WHERE audit_id=(SELECT revision_audit_id FROM hearing_followups WHERE source_hearing_id='source')").resulting_snapshot);
+    assert.equal(current.fact_date,prev.fact_date);assert.equal(current.action_reason,prev.action_reason);
+    assert.equal(current.successor_correction_date,date(0));assert.equal(current.successor_correction_reason,correction.reason);
+    assert.equal(current.successor_correction_distinct_reason,correction.distinct_reason);
+    const independent=await f.reviseForm({id:"future",hearing_date:date(6),distinct_reason:"Separate listing"});
+    assert.equal((await f.revisePost(independent)).status,303);
+    const audit=JSON.parse(f.get("SELECT resulting_snapshot FROM hearing_revision_history WHERE hearing_id='future'").resulting_snapshot);
+    assert.deepEqual(audit.listing_correction,{no_proceedings_confirmed:false,distinct_reason:"Separate listing",correction_date:date(0)});
+  }finally{f.sql.close();}
+});
