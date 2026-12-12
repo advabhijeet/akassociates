@@ -6,7 +6,10 @@ import {readFileSync,readdirSync,mkdirSync} from "node:fs";
 import {createRequire} from "node:module";
 import {resolve} from "node:path";
 import {createHash} from "node:crypto";
-import {createServer} from "node:http";
+import {createServer} from "node:https";
+import {execFileSync} from "node:child_process";
+import {mkdtempSync,rmSync} from "node:fs";
+import {tmpdir} from "node:os";
 import {createAuthHandler} from "../src/auth.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
 const toolDir=process.argv[2],output=process.argv[3]??"ui05-browser-results";
@@ -51,7 +54,10 @@ let checks=0;
 // Use a real loopback HTTP transport for native redirect navigation.
 // Translate only the test origin, never weaken application CSP or CSRF.
 // The HTTP server never makes outbound requests.
-const server=createServer(async(req,res)=>{
+const tlsDir=mkdtempSync(resolve(tmpdir(),"ak-ui05-tls-"));
+const keyPath=resolve(tlsDir,"key.pem"),certPath=resolve(tlsDir,"cert.pem");
+execFileSync("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=127.0.0.1","-addext","subjectAltName=IP:127.0.0.1","-keyout",keyPath,"-out",certPath],{stdio:"ignore"});
+const server=createServer({key:readFileSync(keyPath),cert:readFileSync(certPath)},async(req,res)=>{
   try{
     const role=req.headers.cookie?.match(/(?:^|;\s*)__Host-ak_session=([A-Za-z0-9_-]+)/)?.[1];
     const staff=Object.keys(tokens).find(k=>tokens[k]===role&&k!=="client");
@@ -73,11 +79,12 @@ const server=createServer(async(req,res)=>{
   }catch(e){console.error("UI-05 loopback adapter",e.message);res.writeHead(500);res.end("Synthetic adapter failure");}
 });
 await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
-const browserOrigin="http://127.0.0.1:"+server.address().port;
+const browserOrigin="https://127.0.0.1:"+server.address().port;
 async function contextFor(browser,role){
-  const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:"block",reducedMotion:"reduce"});
-  await context.addCookies([{name:"__Host-ak_session",value:tokens[role],url:browserOrigin,secure:true,httpOnly:true,sameSite:"Lax"}]);
-  // Loopback is a trustworthy origin in Chromium. Prevent all non-local traffic,
+  const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:"block",reducedMotion:"reduce",ignoreHTTPSErrors:true});
+  await context.addCookies([{name:"__Host-ak_session",value:tokens[role],url:browserOrigin+"/",secure:true,httpOnly:true,sameSite:"Lax"}]);
+  // Only the ephemeral loopback certificate is trusted by the isolated test context.
+  // Prevent all non-local traffic,
   // including navigation to production or staging.
   await context.route("**/*",async route=>{
     if(new URL(route.request().url()).origin===browserOrigin)await route.continue();
@@ -208,4 +215,4 @@ async function main(type,name,widths){
 try{
   await main(chromium,"chromium",[1280,1024,768,600,390,320]);
   console.log("UI-05 browser acceptance passed: "+checks+" viewport/page checks; Chromium native workflow and role checks.");
-}finally{await new Promise(resolve=>server.close(resolve));sql.close();}
+}finally{await new Promise(resolve=>server.close(resolve));rmSync(tlsDir,{recursive:true,force:true});sql.close();}
