@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProvisionReader from '../components/ProvisionReader.astro';
+import {previewEntries,previewParents} from './provision-fixtures.mjs';
+export function getStaticPaths(){
+ if(process.env.AK_PROVISION_PREVIEW!=='1'||process.env.AK_BUILD_TARGET==='production')return [];
+ return previewEntries().map(entry=>({params:{section:entry.record.number.toLowerCase()},props:{entry}}));
+}
+const {entry}=Astro.props;
+---
+<BaseLayout title={entry.label+' — Synthetic reader preview | Chambers of AK'} description="Development-only annotated provision reader demonstration. No actual statutory text.">
+ <ProvisionReader entry={entry} parents={previewParents} preview={true}/>
+</BaseLayout>
