@@ -1,4 +1,4 @@
-import {hearingRecords} from "./hearing-ui.mjs";
+import {hearingRecords,hearingStatusFilter} from "./hearing-ui.mjs";
 import {summaryCards} from "./workspace-summary.mjs";
 import {statusPill} from "./office-ui.mjs";
 import {formatAuditIST} from "./display-time.mjs";
@@ -131,8 +131,8 @@ export async function hearingView(db,p,url,raw,{independentV2=false}={}){
   const result=await paged(db,"SELECT h.id,h.hearing_date,h.hearing_time,h.purpose,h.status,h.disposition,h.courtroom,h.bench,m.matter_code,m.title,m.case_number,m.forum","FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE "+where.join(" AND ")+restriction,[...params,...args],"ORDER BY h.hearing_date "+(["completed","cancelled","all","overdue"].includes(status)?"DESC":"ASC")+",CASE WHEN h.hearing_time IS NULL OR h.hearing_time='' THEN 1 ELSE 0 END,h.hearing_time ASC,h.id",requested);
   if(matterId!==null&&!await stmt(db,"SELECT 1 AS ok FROM matters m WHERE m.id=?"+restriction,[matterId,...args]).first())return missing();
   const link=(s,page=1)=>href(BASE,{...(matterId!==null?{matter_id:matterId}:{}),status:s,...(page>1?{page:String(page)}:{})});
-  const controls='<nav class="record-tabs hearing-filters" aria-label="Hearing status filters">'+Object.entries(filters).map(([k,v])=>'<a href="'+esc(link(k))+'"'+(k===status?' aria-current="page"':'')+'>'+v+'</a>').join("")+'</nav>';
+  const controls=hearingStatusFilter(Object.entries(filters),status,matterId);
   const head=summaryCards([["Today",counts.today,link("today")],["Next 7 days",counts.week,link("week")],["Overdue",counts.overdue,link("overdue")],["Upcoming",counts.upcoming,link("upcoming")]])+'<section class="panel"><div class="panel-head"><h2>'+esc(matter?matter.matter_code+" · "+matter.title:"Hearing directory")+'</h2><span class="muted">'+result.total+' '+(result.total===1?'hearing':'hearings')+'</span></div>';
   const actions=matter?'<p><a href="'+esc(matterHref(matter.id))+'">Return to matter</a> · <a href="'+BASE+'">All matters</a></p>'+(matter.status==="active"?'<p><a class="primary-action" href="'+esc(href(HEARING_NEW,{matter_id:matter.id}))+'">Schedule hearing</a></p>':""):'<p class="module-note">To schedule a hearing, open an active matter from <a href="/office/matters">Cases &amp; matters</a>.</p>';
-  return {status:200,html:head+actions+'<p class="module-note">Today, upcoming and overdue counts include scheduled hearings on active matters only. Next 7 days includes today. Overdue means a past scheduled date, not a recorded court outcome.</p>'+controls+hearingRecords(result.records)+nav(result,page=>link(status,page),"Hearing directory pages")+'</section>'};
+  return {status:200,filterForm:true,html:head+actions+'<p class="module-note">Today, upcoming and overdue counts include scheduled hearings on active matters only. Next 7 days includes today. Overdue means a past scheduled date, not a recorded court outcome.</p>'+controls+hearingRecords(result.records)+nav(result,page=>link(status,page),"Hearing directory pages")+'</section>'};
 }

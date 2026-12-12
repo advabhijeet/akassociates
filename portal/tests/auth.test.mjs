@@ -993,7 +993,7 @@ test("P03D.7 associate hearing forms are scoped and never expose confidential no
     workspaceRecords(f);
     f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'; UPDATE hearings SET client_summary='Synthetic private draft', cancellation_reason='Private reason' WHERE id='h1'");
     const login=await f.login("office","staff"),headers={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"},opts={headers};
-    const list=await f.req("/office/hearings?status=all",opts);assert.equal(list.status,200);assert.match(list.headers.get("content-security-policy"),/form-action 'none'/);const html=await list.text();assert.match(html,/Assigned hearing/);assert.doesNotMatch(html,/Unassigned hearing|OTHER PRIVATE NOTE|PRIVATE INTERNAL NOTE|Schedule hearing/);
+    const list=await f.req("/office/hearings?status=all",opts);assert.equal(list.status,200);assert.match(list.headers.get("content-security-policy"),/form-action 'self'/);const html=await list.text();assert.match(html,/Assigned hearing/);assert.doesNotMatch(html,/Unassigned hearing|OTHER PRIVATE NOTE|PRIVATE INTERNAL NOTE|Schedule hearing/);
     const detail=await f.req("/office/hearings/detail?id=h1",opts);assert.equal(detail.status,200);assert.equal(detail.headers.get("referrer-policy"),"same-origin");assert.match(detail.headers.get("content-security-policy"),/form-action 'self'/);
     const body=await detail.text();assert.match(body,/Assigned hearing/);assert.doesNotMatch(body,/PRIVATE INTERNAL NOTE|Synthetic private draft|Private reason|Confidential revision history|name="internal_notes"|Publication history/);assert.match(body,/name="shared_notes"/);
     const inaccessible=await f.req("/office/hearings/detail?id=h2",opts),missing=await f.req("/office/hearings/detail?id=unknown",opts);assert.equal(inaccessible.status,404);assert.equal(missing.status,404);assert.equal(await inaccessible.text(),await missing.text());
@@ -1883,14 +1883,14 @@ test("UI-02B.3A hearing directory counts, dates, grouping and filters remain wit
     const insert=f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,hearing_time,purpose,internal_notes,status) VALUES(?,?,?,?,?,?,?)");
     for(const [id,m,date,time,purpose,status] of [["early","m1",today,"09:00","Morning listing","scheduled"],["late","m1",today,null,"Time unrecorded","scheduled"],["overdue","m1",offset(-1),null,"Past scheduled listing","scheduled"],["six","m1",offset(6),"11:30","Six-day listing","scheduled"],["seven","m1",offset(7),"11:30","Seven-day listing","scheduled"],["done","m1",today,"12:00","Completed listing","completed"],["cancel","m1",today,"12:00","Cancelled listing","cancelled"],["closed","closed-h",today,null,"Closed listing","scheduled"],["archived","archived-h",today,null,"Archived listing","scheduled"]])insert.run(id,m,date,time,purpose,"PRIVATE DIRECTORY NOTE",status);
     const login=await f.login("office","staff"),opts={headers:{Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
-    const get=async(path)=>{const r=await f.req(path,opts);assert.equal(r.status,200,path);assert.match(r.headers.get("content-security-policy"),/form-action 'none'/);return r.text();};
+    const get=async(path)=>{const r=await f.req(path,opts);assert.equal(r.status,200,path);assert.match(r.headers.get("content-security-policy"),/form-action 'self'/);assert.equal(r.headers.get("referrer-policy"),"no-referrer");return r.text();};
     const base="/office/hearings", scoped=base+"?matter_id=m1";
     const summary=(html,label,n)=>assert.ok(html.includes(label+'</span><strong class="summary-value">'+n+'</strong>'),label+" "+n);
     const global=await get(base);
     summary(global,"Today",4);summary(global,"Next 7 days",5);summary(global,"Overdue",1);summary(global,"Upcoming",6);
     const current=await get(scoped+"&status=today");
     summary(current,"Today",3);summary(current,"Next 7 days",4);summary(current,"Overdue",1);summary(current,"Upcoming",5);
-    assert.match(current,/aria-current="page">Today/);assert.match(current,/3 hearings/);assert.match(current,/9:00 AM IST/);assert.match(current,/2:00 PM IST/);
+    assert.match(current,/<form class="client-filter hearing-filters" method="get" action="\/office\/hearings"/);assert.match(current,/<input type="hidden" name="matter_id" value="m1">/);assert.match(current,/<option value="today" selected>Today/);assert.doesNotMatch(current,/<nav class="record-tabs hearing-filters"|name="page"/);assert.match(current,/3 hearings/);assert.match(current,/9:00 AM IST/);assert.match(current,/2:00 PM IST/);
     assert.ok(current.indexOf("Morning listing")<current.indexOf("Assigned hearing"));assert.ok(current.indexOf("Assigned hearing")<current.indexOf("Time unrecorded"));
     assert.match(current,/Court &lt;A&gt;/);assert.match(current,/Single &amp; bench/);
     assert.equal(current.match(/href="\/office\/hearings\/detail\?id=h1"/g)?.length,2);

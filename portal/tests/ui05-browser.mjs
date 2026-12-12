@@ -143,6 +143,11 @@ async function main(type,name,widths){
       for(const [path,label] of routes){
         await go(p,path);await audit(p,owner.errors,name+" "+label+" "+width,{accessibility:width===widths[0]||width===widths.at(-1)});
         if(label==="hearings"){
+          const filter=p.getByRole("combobox",{name:"Hearing status"});
+          assert.equal(await filter.count(),1);
+          assert.equal(await filter.inputValue(),"all");
+          assert.equal(await filter.locator("option").count(),12);
+          assert.equal(await p.locator("nav.hearing-filters").count(),0);
           if(width===320)assert.equal(await p.locator(".summary-cards").evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(" ").length),2,"Compact mobile summary columns");
           assert.equal(await p.locator(".directory-desktop").first().isVisible(),width>850);
           assert.equal(await p.locator(".directory-mobile").first().isVisible(),width<=850);
@@ -192,6 +197,20 @@ async function main(type,name,widths){
       await submit(p,"approve-draft",p.getByRole("button",{name:"Approve and publish"}),"/office/hearings/detail?id=past&tab=client-updates");
       assert.ok(sql.prepare("SELECT published_at FROM hearings WHERE id='past'").get().published_at);
     }
+    // Native GET filtering retains matter scope, drops the page parameter,
+    // does not create an audit event, and works with the actual CSP.
+    const auditBefore=sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n;
+    for(const width of [320,1280]){
+      await p.setViewportSize({width,height:900});
+      await go(p,"/office/hearings?matter_id=m1&status=all&page=2");
+      await p.getByRole("combobox",{name:"Hearing status"}).selectOption("today");
+      await Promise.all([p.waitForURL(u=>u.searchParams.get("matter_id")==="m1"&&u.searchParams.get("status")==="today"&&!u.searchParams.has("page")),p.getByRole("button",{name:"Apply",exact:true}).click()]);
+      assert.equal(await p.getByRole("combobox",{name:"Hearing status"}).inputValue(),"today");
+      assert.doesNotMatch(await p.locator("main").innerText(),/Unassigned hearing/);
+      await audit(p,owner.errors,name+" scoped dropdown "+width);
+      await screen(p,name+"-dropdown-"+width);
+    }
+    assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,auditBefore);
     await owner.context.close();
     for(const role of ["associate","accounts","client"]){
       const ctx=await contextFor(browser,role),page=ctx.page;

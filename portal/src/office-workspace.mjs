@@ -246,6 +246,6 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   // Native same-origin POSTs require a non-null Origin in browsers. Do not
   // send referrers to other origins; keep no-referrer for read-only pages.
   if(view?.postForms)h.set("Referrer-Policy","same-origin");
-  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+styleHash+"'; script-src 'sha256-"+scriptHash+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((billingPage&&view?.postForms||ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||staffPage&&p.role==="owner"&&view?.postForms||hearingPage&&legal&&view?.postForms||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
+  h.set("Content-Security-Policy","default-src 'none'; style-src 'sha256-"+styleHash+"'; script-src 'sha256-"+scriptHash+"'; frame-ancestors 'none'; base-uri 'none'; form-action "+((billingPage&&view?.postForms||ownerDirectory&&(path==="/office/clients"||view?.postForms)||ownerMatters&&(view?.filterForm||view?.postForms)||staffPage&&p.role==="owner"&&view?.postForms||hearingPage&&legal&&(view?.postForms||path==="/office/hearings"&&view?.filterForm)||(associateList||associateDetail)&&view?.postForms)?"'self'":"'none'"));
   return new Response(body,{status:view?.status??200,headers:h});
 }
