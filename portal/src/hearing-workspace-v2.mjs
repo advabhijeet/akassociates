@@ -34,7 +34,7 @@ const check=(k,label,required=false)=>'<label class="matter-option"><input type=
 const select=(k,label,options,value)=>'<label>'+esc(label)+'<select name="'+k+'" required>'+options.map(([v,t])=>'<option value="'+esc(v)+'"'+(v===value?' selected':'')+'>'+esc(t)+'</option>').join("")+'</select></label>';
 const post=(action,hidden,inputs,label)=>'<form class="client-edit" method="post" action="'+BASE+'/workflow/'+action+'">'+fields(hidden)+inputs+'<button class="primary-action" type="submit">'+esc(label)+'</button></form>';
 const tabNames={overview:"Overview",proceedings:"Proceedings","client-updates":"Client Updates",history:"History"};
-const operations=["update","resolve-followup","enrich-followup","correct-followup","revise-listing"];
+const operations=["update","resolve-followup","enrich-followup","correct-followup","revise-listing","edit-particulars","correct-record"];
 const kinds={date_fixed:"Date fixed",date_awaited:"Next Date Awaited",order_awaited:"Order Awaited",disposed:"Disposed"};
 const dispositions={heard:"Heard",adjourned:"Adjourned",cancelled:"Cancelled"};
 const reasons={cancelled:[["court_not_sitting","Court not sitting"],["presiding_officer_unavailable","Presiding officer unavailable"],["bench_not_constituted","Bench not constituted"],["cause_list_cancelled","Cause list cancelled"],["administrative","Administrative"],["other","Other"]],adjourned:[["our_request","Our request"],["opposing_request","Opposing request"],["joint_request","Joint request"],["court_direction","Court direction"],["not_called","Not called"],["other","Other"]]};
@@ -64,14 +64,14 @@ async function detailRow(db,p,id){
 }
 function availableOperations(h,projection,owner){
   if(h.matter_status!=="active"||projection.followup_state==="inconsistent"||projection.listing_status==="inconsistent"||(h.incoming_id??null)!==projection.predecessor_id||(h.successor_hearing_id??null)!==projection.successor_id)return [];
-  if(h.status==="scheduled")return ["update","revise-listing"];
-  if(!h.followup_revision)return owner?["enrich-followup"]:[];
+  if(h.status==="scheduled")return ["update","revise-listing","edit-particulars"];
+  if(!h.followup_revision)return owner?["enrich-followup","correct-record"]:[];
   const ops=[];
   if(!h.successor_hearing_id&&["date_awaited","order_awaited"].includes(h.next_kind))ops.push("resolve-followup");
-  if(owner)ops.push("correct-followup");
+  if(owner)ops.push("correct-followup","correct-record");
   return ops;
 }
-const operationLabels={update:"Record proceedings","resolve-followup":"Resolve awaited action","enrich-followup":"Classify / enrich legacy hearing","correct-followup":"Correct follow-up","revise-listing":"Correct scheduled date / time"};
+const operationLabels={update:"Record proceedings","resolve-followup":"Resolve awaited action","enrich-followup":"Classify / enrich legacy hearing","correct-followup":"Correct follow-up","revise-listing":"Correct scheduled date / time","edit-particulars":"Edit listing particulars","correct-record":"Correct historical record"};
 async function eligibleTargets(db,p,h,page,selected){
   const args=[h.matter_id,h.id,h.id,p.userId];
   const where=" FROM hearings t JOIN matters m ON m.id=t.matter_id WHERE m.id=? AND t.id<>? AND t.status='scheduled' AND t.disposition IS NULL AND NOT EXISTS (SELECT 1 FROM hearing_followups f WHERE f.source_hearing_id=t.id OR (f.successor_hearing_id=t.id AND f.source_hearing_id<>?)) AND NOT EXISTS (SELECT 1 FROM hearing_followup_history v WHERE v.source_hearing_id=t.id) AND m.status='active' AND "+scope(p);
@@ -100,6 +100,22 @@ async function proceedings(db,p,raw,h,projection,opt,day){
   let body=selection(h.id,active,"op",available.map(k=>[k,operationLabels[k]]));
   if(h.published_at)body+=note("Saving a procedural revision withdraws any currently approved client update. Fresh approval is required.");
   const base={id:h.id,revision:h.revision,matter_revision:h.matter_revision};
+  if(["edit-particulars","correct-record"].includes(op)){
+    if(opt.disposition||opt.next||opt.mode||opt.target||opt.exception||opt.target_page||op==="correct-record"&&opt.distinct)return invalid();
+    const fr=h.followup_revision??"initial",ir=h.incoming_revision??"initial",historical=op==="correct-record";
+    const hidden={...base,followup_revision:fr,incoming_revision:ir,csrf:await followupActionToken(raw,op,h.id,h.revision,h.matter_revision,fr)};
+    let inputs=["purpose","courtroom","bench","listing_type"].map(k=>textField(k,({purpose:"Purpose",courtroom:"Courtroom",bench:"Bench",listing_type:"Listing type"})[k],WORKFLOW_FIELDS[k],h[k])).join("")+area("shared_notes","Shared internal notes",6000,h.shared_notes)+(owner?area("internal_notes","Owner-confidential notes",6000,h.internal_notes):"");
+    if(historical){
+      if(fr==="initial"&&ir==="initial")inputs=dateField("hearing_date","Historical hearing date (IST)",h.hearing_date)+timeField("hearing_time",h.hearing_time)+inputs;
+      else body+=note("Historical date/time is locked for recorded follow-up relationships. Correct factual particulars here; relationship changes use the dedicated follow-up command.");
+      inputs+=h.status==="completed"?area("outcome","Verified proceedings / outcome",4000,h.outcome,true):area("cancellation_reason","Cancellation reason",500,h.cancellation_reason,true);
+    }else{
+      if(opt.distinct==="yes")inputs+=area("distinct_reason","Distinct-listing justification",500,"",true);
+      body+=selection(h.id,active,"distinct",[["yes","Distinct-listing justification"]]);
+    }
+    inputs+=area("reason","Correction reason",500,"",true);
+    return {html:panel("Proceedings",body+post(op,hidden,inputs,operationLabels[op])),postForms:true};
+  }
   if(op==="revise-listing"){
     if(opt.disposition||opt.next||opt.mode||opt.target)return invalid();
     const fr=h.incoming_revision??"initial";
