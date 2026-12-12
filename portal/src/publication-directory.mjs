@@ -14,11 +14,14 @@ async function formFields(raw,action,h){
   return hiddenField("csrf",await publicationFormToken(raw,action,h.id,h.revision))+hiddenField("id",h.id)+hiddenField("revision",h.revision);
 }
 const audienceList=clients=>clients.length?'<ul>'+clients.map(c=>'<li>'+esc(c.client_code)+' · '+esc(c.display_name)+(c.status==="archived"?' (Archived)':'')+'</li>').join("")+'</ul>':'<p class="empty">No approved audience recorded.</p>';
-export async function ownerPublicationSection(db,p,raw,h,url,requested){
+export async function ownerPublicationSection(db,p,raw,h,url,requested,{section="all"}={}){
   if(p?.role!=="owner"||p.status!=="active"||!p.userId)throw Error("Owner required");
+  if(!["all","controls","history"].includes(section))throw Error("Invalid publication section");
+  let forms=false,body="";
+  if(section!=="history"){
   const published=!!h.published_at&&!!h.published_by;
   const current=published?await stmt(db,"SELECT audit_id,summary,hearing_date,hearing_status,case_title,case_number,forum,hearing_time FROM hearing_publications WHERE audit_id=? AND hearing_id=?",[h.revision,h.id]).first():null;
-  let forms=false,body='<section class="panel"><h2>Client publication</h2>';
+  body='<section class="panel"><h2>Client publication</h2>';
   if(published){
     if(current){
       const clients=await rows(db,"SELECT c.client_code,c.display_name,c.status FROM hearing_publication_clients pc JOIN clients c ON c.id=pc.client_id WHERE pc.publication_id=? ORDER BY c.display_name COLLATE NOCASE,c.id",[current.audit_id]);
@@ -32,6 +35,8 @@ export async function ownerPublicationSection(db,p,raw,h,url,requested){
     body+='<p class="module-note">Save and review a client-facing draft below before approving publication.</p>';
   }else body+='<p class="module-note">New publication requires an active matter.</p>';
   body+='</section>';
+  }
+  if(section==="controls")return {html:body,postForms:forms};
   const total=(await stmt(db,"SELECT (SELECT COUNT(*) FROM hearing_publications WHERE hearing_id=?)+(SELECT COUNT(*) FROM hearing_publication_withdrawals WHERE hearing_id=?) AS n",[h.id,h.id]).first())?.n;
   if(!Number.isSafeInteger(total)||total<0)throw Error("Publication history unavailable");
   const pages=Math.max(1,Math.ceil(total/LIMIT)),page=Math.min(requested,pages);
