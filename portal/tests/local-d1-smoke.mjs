@@ -875,6 +875,34 @@ try{
     assert.equal((await view("/detail?id="+waiting,reader)).status,404);
     console.log("UI-02B.3B local D1 rendered-form acceptance passed: scoped tabs, signed resolution, metadata and rollback.");
 
+    // Linked historical temporal correction on a separate actual D1 track.
+    const historyIds=["ui-history-parent","ui-history-middle","ui-history-child"];
+    const historyDates=[-5,-3,-1].map(n=>todayIST(new Date(Date.now()+n*86400000)));
+    for(let i=0;i<3;i++)await run("INSERT INTO hearings(id,matter_id,hearing_date,purpose) VALUES(?,?,?,'Historical synthetic listing')",historyIds[i],mid,historyDates[i]);
+    for(let i=0;i<2;i++){
+      const form={csrf:await followupUpdateToken(raw,historyIds[i],"initial","initial"),id:historyIds[i],revision:"initial",matter_revision:"initial",followup_revision:"initial",disposition:"heard",outcome:"Verified historical proceedings",next_kind:"date_fixed",successor_mode:"link",successor_id:historyIds[i+1],successor_revision:"initial",past_confirmed:"yes"};
+      assert.equal((await post(form)).status,303);
+    }
+    const middleView=await view("/detail?id="+historyIds[1]+"&tab=proceedings&op=correct-record");
+    const correctedHistoricalDate=todayIST(new Date(Date.now()-2*86400000));
+    const historicalForm={...emitted(middleView,"correct-record"),purpose:"Historical synthetic listing",courtroom:"",bench:"",listing_type:"",shared_notes:"",internal_notes:"",outcome:"Verified corrected historical proceedings",reason:"Correct date from original order",hearing_date:correctedHistoricalDate,hearing_time:"09:30"};
+    const historicalPost=f=>editFollowupParticulars(db,p,access,raw,new Request(origin+"/office/hearings/workflow/correct-record",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin,"correct-record");
+    const beforeHistorical=await capture(names),historicalChild=await first("SELECT * FROM hearings WHERE id=?",historyIds[2]);
+    await run("CREATE TRIGGER synthetic_ui_fail BEFORE UPDATE ON hearing_followups BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(historicalPost(historicalForm));assert.deepEqual(await capture(names),beforeHistorical);
+    await run("DROP TRIGGER synthetic_ui_fail");
+    assert.equal((await historicalPost(historicalForm)).status,303);
+    const historicalAfter=await capture(names);
+    assert.equal(historicalAfter.hearing_followup_history.length,beforeHistorical.hearing_followup_history.length+2);
+    assert.deepEqual(await first("SELECT * FROM hearings WHERE id=?",historyIds[2]),historicalChild);
+    const historicalRead=await read("all");
+    assert.equal(historicalRead.records.find(x=>x.id===historyIds[0]).successor_date,correctedHistoricalDate);
+    assert.equal(historicalRead.records.find(x=>x.id===historyIds[0]).successor_time,"09:30");
+    assert.equal(historicalRead.records.find(x=>x.id===historyIds[1]).followup_state,"recorded");
+    assert.equal((await historicalPost(historicalForm)).status,409);assert.deepEqual(await capture(names),historicalAfter);
+    console.log("UI-02B.3B local D1 linked historical correction passed: both incident edges, rollback and replay.");
+
+
 
 
 
