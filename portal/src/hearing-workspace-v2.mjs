@@ -106,8 +106,10 @@ async function proceedings(db,p,raw,h,projection,opt,day){
     const hidden={...base,followup_revision:fr,incoming_revision:ir,csrf:await followupActionToken(raw,op,h.id,h.revision,h.matter_revision,fr)};
     let inputs=["purpose","courtroom","bench","listing_type"].map(k=>textField(k,({purpose:"Purpose",courtroom:"Courtroom",bench:"Bench",listing_type:"Listing type"})[k],WORKFLOW_FIELDS[k],h[k])).join("")+area("shared_notes","Shared internal notes",6000,h.shared_notes)+(owner?area("internal_notes","Owner-confidential notes",6000,h.internal_notes):"");
     if(historical){
-      if(fr==="initial"&&ir==="initial")inputs=dateField("hearing_date","Historical hearing date (IST)",h.hearing_date)+timeField("hearing_time",h.hearing_time)+inputs;
-      else body+=note("Historical date/time is locked for recorded follow-up relationships. Correct factual particulars here; relationship changes use the dedicated follow-up command.");
+      inputs=dateField("hearing_date","Historical hearing date (IST)",h.hearing_date)+timeField("hearing_time",h.hearing_time)+inputs;
+      if(h.incoming_id){hidden.predecessor_revision=h.predecessor_revision;inputs+=check("incoming_same_day","If this correction newly places this listing on the same date as its predecessor, I confirm these are distinct listings.");}
+      if(h.successor_hearing_id){hidden.successor_revision=h.successor_revision;inputs+=check("outgoing_same_day","If this correction newly places this listing on the same date as its successor, I confirm these are distinct listings.");}
+      if(fr!=="initial"||ir!=="initial")body+=note("Date/time corrections revise the recorded follow-up history and withdraw any affected predecessor publication in the same transaction. Existing link identity is preserved; new retrospective earlier-date exceptions are not permitted.");
       inputs+=h.status==="completed"?area("outcome","Verified proceedings / outcome",4000,h.outcome,true):area("cancellation_reason","Cancellation reason",500,h.cancellation_reason,true);
     }else{
       if(opt.distinct==="yes")inputs+=area("distinct_reason","Distinct-listing justification",500,"",true);
