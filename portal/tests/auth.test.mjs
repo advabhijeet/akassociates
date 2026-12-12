@@ -1915,3 +1915,72 @@ test("UI-02B.3A hearing directory counts, dates, grouping and filters remain wit
     assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
+
+
+test("UI-02B.3B authenticated workflow activation, stale forms, Access, origin, replay and downgrade maintenance",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const login=await f.login("office","staff"),h={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=(path,extra={})=>f.req(path,{headers:{...h,...extra}});
+    const post=(action,body,extra={})=>f.req("/office/hearings/workflow/"+action,{method:"POST",headers:{...h,...extra},body:new URLSearchParams(body)});
+    const detail="/office/hearings/detail?id=h1";
+    const stale=hearingFields(await (await get(detail)).text(),"workflow/record-outcome");
+    assert.equal((await post("update",{})).status,403);
+    f.env.PORTAL_HEARING_WORKFLOW_V2="true";
+    assert.equal((await post("record-outcome",{...stale,shared_notes:"",outcome:"stale"})).status,409);
+    assert.equal((await get("/office/hearings/workflow/update")).status,405);
+    const page=await get(detail+"&tab=proceedings&next=date_awaited");assert.equal(page.status,200);
+    const body={...hearingFields(await page.text(),"workflow/update"),outcome:"Verified arguments",shared_notes:"Shared",internal_notes:"Private",next_note:""};
+    for(const extra of [{Origin:"https://evil.example"},{"Cf-Access-Jwt-Assertion":"wrong-sub"},{"Cf-Access-Jwt-Assertion":"wrong-email"},{"Cf-Access-Jwt-Assertion":""}])assert.equal((await post("update",body,extra)).status,403);
+    assert.equal((await post("update",{...body,csrf:"invalid"})).status,403);
+    const result=await post("update",body);assert.equal(result.status,303);assert.equal(new URL(result.headers.get("location")).searchParams.get("tab"),"proceedings");
+    assert.equal((await post("update",body)).status,409);
+    assert.match(await (await get(detail)).text(),/Next Date Awaited/);
+    assert.match(await (await get("/office")).text(),/Next Date Awaited/);
+    assert.match(await (await get("/office/matters/detail?id=m1&tab=hearings")).text(),/Next Date Awaited/);
+    f.env.PORTAL_HEARING_WORKFLOW_V2="false";
+    assert.equal((await get(detail)).status,503);
+    assert.equal((await get("/office")).status,503);
+    assert.equal((await post("record-outcome",stale)).status,409);
+    assert.equal((await post("schedule",{})).status,409);
+    assert.equal((await post("resolve-followup",{})).status,403);
+    assert.equal((await get("/office/account")).status,200);
+    f.env.PORTAL_HEARING_WORKFLOW_V2="true";
+    assert.equal((await get(detail)).status,200);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearing_followup_history").get().n,1);
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B authenticated associate scope and new mode independent duplicate scheduling",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    f.env.PORTAL_HEARING_WORKFLOW_V2="true";
+    const login=await f.login("office","staff"),h={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid",Origin:origin,"Content-Type":"application/x-www-form-urlencoded"};
+    const get=path=>f.req(path,{headers:h});
+    const post=(action,body)=>f.req("/office/hearings/workflow/"+action,{method:"POST",headers:h,body:new URLSearchParams(body)});
+    assert.equal((await get("/office/hearings/detail?id=h2")).status,404);
+    assert.equal((await get("/office/hearings/detail?id=h1&tab=history")).status,400);
+    for(const op of ["correct-record","correct-followup","enrich-followup"])assert.equal((await post(op,{})).status,403);
+    const make=async()=>({...hearingFields(await (await get("/office/hearings/new?matter_id=m1")).text(),"workflow/schedule"),...workflowDefaults,purpose:"Independent duplicate test",hearing_date:"2099-12-31",distinct_reason:""});
+    const first=await make();assert.equal((await post("schedule",first)).status,303);assert.equal((await post("schedule",first)).status,409);
+    const duplicate=await make();assert.equal((await post("schedule",duplicate)).status,409);
+    assert.equal((await post("schedule",{...duplicate,distinct_reason:"Separate application on the same list"})).status,303);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM hearings WHERE purpose='Independent duplicate test'").get().n,2);
+    const revision=f.sql.prepare("SELECT reason FROM hearing_revision_history WHERE reason='Separate application on the same list'").get();assert.ok(revision);
+    const page=await get("/office/hearings/detail?id=h1&tab=proceedings&next=date_awaited");
+    const fields={...hearingFields(await page.text(),"workflow/update"),outcome:"Verified arguments",next_note:"",shared_notes:""};
+    f.sql.exec("DELETE FROM matter_assignments WHERE matter_id='m1' AND user_id='staff'");
+    assert.equal((await post("update",fields)).status,409);
+    assert.equal((await get("/office/hearings/detail?id=h1")).status,404);
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B new workflow refuses activation before migration 0017 is present",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const login=await f.login("office","staff"),h={Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"};
+    f.sql.exec("DROP TABLE hearing_followups; DROP TABLE hearing_followup_history");
+    assert.equal((await f.req("/office/hearings",{headers:h})).status,200);
+    f.env.PORTAL_HEARING_WORKFLOW_V2="true";
+    for(const path of ["/office/hearings","/office","/office/matters/detail?id=m1"])assert.equal((await f.req(path,{headers:h})).status,503);
+    assert.equal((await f.req("/office/account",{headers:h})).status,200);
+  }finally{f.sql.close();}
+});

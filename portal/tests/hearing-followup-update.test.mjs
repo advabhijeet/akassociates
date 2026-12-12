@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync,readdirSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {followupUpdateToken,mutateFollowupUpdate,parseFollowupUpdate,validFollowupChronology,followupActionToken,mutateFollowupAction,reviseFollowupListing} from "../src/hearing-followup-update.mjs";
+import {followupUpdateToken,mutateFollowupUpdate,parseFollowupUpdate,validFollowupChronology,followupActionToken,mutateFollowupAction,reviseFollowupListing,editFollowupParticulars} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
+import {hearingWorkspaceV2,parseHearingV2Detail} from "../src/hearing-workspace-v2.mjs";
+import {officePage} from "../src/office-workspace.mjs";
 import {hearingOperationalPage,hearingMatterOverview,parseHearingOperationalQuery,HEARING_FILTERS} from "../src/hearing-operational-read.mjs";
 
 const origin="https://portal-staging.chambersofak.in",raw="a".repeat(43);
@@ -41,7 +43,8 @@ function fixture(role="owner"){
     f.csrf=await followupActionToken(raw,"revise-listing",f.id,f.revision,f.matter_revision,f.followup_revision);return f;
   };
   const revisePost=f=>reviseFollowupListing(db,p,access,raw,new Request(origin+"/office/hearings/workflow/revise-listing",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin);
-  return {sql,db,p,form,post,get,state,actionForm,actionPost,reviseForm,revisePost,before:fn=>{beforeBatch=fn;}};
+  const particularsPost=(action,f)=>editFollowupParticulars(db,p,access,raw,new Request(origin+"/office/hearings/workflow/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin,action);
+  return {sql,db,p,access,form,post,get,state,actionForm,actionPost,reviseForm,revisePost,particularsPost,before:fn=>{beforeBatch=fn;}};
 }
 test("HW-02B.2 strict disposition and action matrix, duplicate fields and Owner-only notes",()=>{
   for(const disposition of ["heard","adjourned","cancelled"])for(const next_kind of ["date_fixed","date_awaited","order_awaited","disposed"]){
@@ -491,5 +494,149 @@ test("HW-02B.4 impossible edge chronology or successor lifecycle is not projecte
     assert.equal((await show()).successor_id,null);
     const invalid=await read(f,{matterId:"m",status:"all"});
     assert.equal(invalid.records.find(r=>r.id==="target").predecessor_id,null);
+  }finally{f.sql.close();}
+});
+
+
+// Test the exact hidden fields emitted by the UI, not hand-created tokens.
+const renderV2=(f,query="")=>hearingWorkspaceV2(f.db,f.p,new URL(origin+"/office/hearings"+query),raw);
+function renderedForm(view,action){
+  const match=[...view.html.matchAll(/<form\b[^>]*action="([^"]+)"[^>]*>([\s\S]*?)<\/form>/g)].find(m=>m[1]==="/office/hearings/workflow/"+action);
+  assert.ok(match,"Expected rendered form "+action);
+  return Object.fromEntries([...match[2].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+}
+test("UI-02B.3B directory and overview expose scoped operational labels and strict tab selection",async()=>{
+  const f=fixture("associate");try{
+    const list=await renderV2(f,"?status=pending-update");assert.equal(list.status,200);assert.match(list.html,/Pending Update/);assert.doesNotMatch(list.html,/PRIVATE|Other/);
+    const overview=await renderV2(f,"/detail?id=source");assert.equal(overview.status,200);assert.equal(overview.postForms,false);assert.match(overview.html,/aria-current="page">Overview/);assert.doesNotMatch(overview.html,/Owner-confidential notes|PRIVATE|>History</);
+    assert.equal((await renderV2(f,"/detail?id=foreign")).status,404);assert.equal((await renderV2(f,"/detail?id=source&tab=history")).status,400);
+    for(const q of ["?id=source&tab=overview&op=update","?id=source&tab=proceedings&next=","?id=source&tab=proceedings&mode=create&target=target","?id=source&id=target","?id=source&history_page=2"]){assert.equal(parseHearingV2Detail(new URL(origin+"/office/hearings/detail"+q),false),null,q);}
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B rendered proceedings submit signed update then resolve to an explicit scoped target",async()=>{
+  const f=fixture("associate");try{
+    const view=await renderV2(f,"/detail?id=source&tab=proceedings&disposition=heard&next=date_awaited");
+    const fields=renderedForm(view,"update");assert.equal(fields.disposition,"heard");assert.equal(fields.next_kind,"date_awaited");assert.doesNotMatch(view.html,/name="internal_notes"|name="cancellation_reason"|name="successor_mode"/);
+    assert.equal((await f.post({...fields,outcome:"Verified arguments",shared_notes:"Shared note",next_note:""})).status,303);
+    const choices=await renderV2(f,"/detail?id=source&tab=proceedings&op=resolve-followup&next=date_fixed&mode=link");
+    assert.match(choices.html,/Next arguments/);assert.doesNotMatch(choices.html,/foreign|Other/);assert.equal(choices.postForms,false);
+    const invalid=await renderV2(f,"/detail?id=source&tab=proceedings&op=resolve-followup&next=date_fixed&mode=link&target=foreign");assert.equal(invalid.status,404);
+    const selected=await renderV2(f,"/detail?id=source&tab=proceedings&op=resolve-followup&next=date_fixed&mode=link&target=target");
+    const resolve=renderedForm(selected,"resolve-followup");assert.equal(resolve.successor_id,"target");assert.equal(resolve.successor_revision,"initial");
+    assert.equal((await f.actionPost("resolve-followup",{...resolve,fact_date:date(0),reason:"Court communication",next_note:""})).status,303);
+    const overview=await renderV2(f,"/detail?id=source");assert.match(overview.html,/Next linked listing/);
+    assert.equal((await f.actionPost("resolve-followup",{...resolve,fact_date:date(0),reason:"Replay",next_note:""})).status,409);
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B future cancellation and closed matter forms follow lifecycle boundaries",async()=>{
+  const f=fixture();try{
+    const future=await renderV2(f,"/detail?id=target&tab=proceedings&next=date_awaited");
+    assert.equal(renderedForm(future,"update").disposition,"cancelled");assert.doesNotMatch(future.html,/name="outcome"/);
+    assert.equal((await renderV2(f,"/detail?id=target&tab=proceedings&disposition=heard")).status,400);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m'");
+    const closed=await renderV2(f,"/detail?id=target&tab=proceedings");assert.equal(closed.postForms,false);assert.doesNotMatch(closed.html,/<form\b/);
+    const client=await renderV2(f,"/detail?id=target&tab=client-updates");assert.equal(client.postForms,false);assert.doesNotMatch(client.html,/Confidential revision history/);
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B Owner history is separate from client controls and escapes private snapshot text",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form({outcome:"<script>secret</script>"}))).status,303);
+    const history=await renderV2(f,"/detail?id=source&history_page=1");assert.equal(history.status,200);assert.equal(history.postForms,false);assert.match(history.html,/Date and status history/);assert.match(history.html,/Follow-up history/);assert.match(history.html,/Publication history/);assert.match(history.html,/&lt;script&gt;secret&lt;\/script&gt;/);assert.doesNotMatch(history.html,/<script>secret|<form\b/);
+    const client=await renderV2(f,"/detail?id=source&tab=client-updates");assert.match(client.html,/Client-facing draft/);assert.doesNotMatch(client.html,/Publication history|Confidential revision history|<script>secret/);
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B scheduled particulars preserve incoming links, Owner notes, and rollback suppressed history",async()=>{
+  const f=fixture("associate");try{
+    assert.equal((await f.post(await f.form({next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"}))).status,303);
+    f.sql.exec("UPDATE hearings SET internal_notes='OWNER_PRIVATE' WHERE id='target'");
+    const view=await renderV2(f,"/detail?id=target&tab=proceedings&op=edit-particulars");
+    const signed=renderedForm(view,"edit-particulars");assert.notEqual(signed.incoming_revision,"initial");assert.doesNotMatch(view.html,/OWNER_PRIVATE|name="internal_notes"|name="hearing_date"/);
+    const body={...signed,purpose:"Corrected purpose",courtroom:"Court 2",bench:"Bench",listing_type:"Arguments",shared_notes:"Updated note",reason:"Correct typographical error"};
+    const before=f.state();
+    f.sql.exec("CREATE TRIGGER suppress BEFORE INSERT ON hearing_revision_history BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(f.particularsPost("edit-particulars",body));assert.deepEqual(f.state(),before);
+    f.sql.exec("DROP TRIGGER suppress");
+    assert.equal((await f.particularsPost("edit-particulars",{...body,internal_notes:""})).status,400);
+    assert.equal((await f.particularsPost("edit-particulars",body)).status,303);
+    assert.equal(f.get("SELECT internal_notes FROM hearings WHERE id='target'").internal_notes,"OWNER_PRIVATE");assert.equal(f.get("SELECT purpose FROM hearings WHERE id='target'").purpose,"Corrected purpose");
+    assert.deepEqual(f.state().hearing_followups,before.hearing_followups);assert.deepEqual(f.state().hearing_followup_history,before.hearing_followup_history);
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B historical factual correction preserves disposition and unchanged relationship dates",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form())).status,303);
+    const view=await renderV2(f,"/detail?id=source&tab=proceedings&op=correct-record");
+    const signed=renderedForm(view,"correct-record");assert.match(view.html,/name="hearing_date"/);assert.match(view.html,/name="hearing_time"/);
+    const body={...signed,purpose:"Arguments",courtroom:"Court 1",bench:"",listing_type:"",shared_notes:"",internal_notes:"PRIVATE",outcome:"Corrected verified outcome",reason:"Typographical correction"};
+    assert.equal((await f.particularsPost("correct-record",{...body,hearing_date:date(-2)})).status,400);
+    const before=f.state();assert.equal((await f.particularsPost("correct-record",body)).status,303);
+    assert.equal(f.get("SELECT disposition FROM hearings WHERE id='source'").disposition,"heard");assert.equal(f.get("SELECT outcome FROM hearings WHERE id='source'").outcome,"Corrected verified outcome");
+    assert.deepEqual(f.state().hearing_followups,before.hearing_followups);assert.deepEqual(f.state().hearing_followup_history,before.hearing_followup_history);
+    f.sql.exec("UPDATE hearings SET status='completed' WHERE id='future'");
+    // Historical unlinked record has a separately guarded date/time correction.
+    const legacy=await renderV2(f,"/detail?id=future&tab=proceedings&op=correct-record");
+    const form=renderedForm(legacy,"correct-record");assert.match(legacy.html,/name="hearing_date"/);
+    assert.equal((await f.particularsPost("correct-record",{...form,purpose:"Legacy",courtroom:"",bench:"",listing_type:"",shared_notes:"",internal_notes:"",outcome:"Verified facts",reason:"Correct legacy date",hearing_date:date(-3),hearing_time:"09:00"})).status,303);
+    assert.equal(f.get("SELECT disposition FROM hearings WHERE id='future'").disposition,null);
+  }finally{f.sql.close();}
+});
+test("UI-02B.3B office shell enables forms only on active tab and flag selects candidate",async()=>{
+  const f=fixture();try{
+    const cfg={hearingWorkflowV2:true},path="/office/hearings/detail",url=new URL(origin+path+"?id=source");
+    const readOnly=await officePage(f.db,f.p,path,{},url,raw,null,cfg);
+    assert.equal(readOnly.status,200);assert.match(readOnly.headers.get("Content-Security-Policy"),/form-action 'none'/);assert.match(await readOnly.text(),/Hearing particulars/);
+    url.searchParams.set("tab","proceedings");url.searchParams.set("next","date_awaited");
+    const write=await officePage(f.db,f.p,path,{},url,raw,null,cfg);
+    assert.equal(write.status,200);assert.match(write.headers.get("Content-Security-Policy"),/form-action 'self'/);assert.match(await write.text(),/workflow\/update/);
+    const legacy=await officePage(f.db,f.p,path,{},new URL(origin+path+"?id=source"),raw,null,{hearingWorkflowV2:false});
+    assert.match(await legacy.text(),/workflow\/record-outcome/);
+    const dash=await officePage(f.db,f.p,"/office",{},new URL(origin+"/office"),raw,null,cfg);assert.match(await dash.text(),/Pending Update/);
+  }finally{f.sql.close();}
+});
+
+test("UI-02B.3B historical temporal correction revises both incident links and withdraws affected approvals atomically",async()=>{
+  const f=fixture();try{
+    for(const [id,d] of [["source",date(-5)],["target",date(-3)],["future",date(-1)]])f.sql.prepare("UPDATE hearings SET hearing_date=? WHERE id=?").run(d,id);
+    assert.equal((await f.post(await f.form({next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial",past_confirmed:"yes"}))).status,303);
+    assert.equal((await f.post(await f.form({id:"target",next_kind:"date_fixed",successor_mode:"link",successor_id:"future",successor_revision:"initial",past_confirmed:"yes"}))).status,303);
+    const publications=[];
+    for(const id of ["source","target"]){
+      const hr=f.get("SELECT revision FROM hearings WHERE id=?",id).revision,draft=crypto.randomUUID(),pub=crypto.randomUUID();
+      f.sql.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,'staff','hearing.save-draft','hearing',?),(?,'staff','hearing.publish','hearing',?)").run(draft,id,pub,id);
+      f.sql.prepare("INSERT INTO hearing_client_draft_versions(audit_id,hearing_id,hearing_revision,matter_revision,summary,case_title,actor_email) VALUES(?,?,?,'initial','Approved context','Synthetic','staff@example.test')").run(draft,id,hr);
+      f.sql.prepare("INSERT INTO hearing_client_drafts(hearing_id,version_id) VALUES(?,?)").run(id,draft);
+      f.sql.prepare("INSERT INTO hearing_publications(audit_id,hearing_id,summary,hearing_date,hearing_status,case_title,draft_version_id) VALUES(?,?,'Approved context',?,'completed','Synthetic',?)").run(pub,id,f.get("SELECT hearing_date FROM hearings WHERE id=?",id).hearing_date,draft);
+      f.sql.prepare("UPDATE hearings SET revision=?,client_summary='Approved context',published_at=CURRENT_TIMESTAMP,published_by='staff' WHERE id=?").run(pub,id);
+      publications.push(pub);
+    }
+    const view=await renderV2(f,"/detail?id=target&tab=proceedings&op=correct-record"),signed=renderedForm(view,"correct-record");
+    assert.equal(signed.predecessor_revision,publications[0]);assert.equal(signed.successor_revision,"initial");
+    const body={...signed,purpose:"Next arguments",courtroom:"",bench:"",listing_type:"",shared_notes:"",internal_notes:"",outcome:"Corrected actual proceedings",reason:"Correct court record",hearing_date:date(-2),hearing_time:"11:30"};
+    const before=f.state(),child=f.get("SELECT * FROM hearings WHERE id='future'");
+    assert.equal((await f.particularsPost("correct-record",{...body,hearing_date:date(-6)})).status,400);
+    assert.equal((await f.particularsPost("correct-record",{...body,hearing_date:date(-5)})).status,400);
+    assert.equal((await f.particularsPost("correct-record",{...body,hearing_date:date(-1)})).status,400);
+    assert.equal((await f.particularsPost("correct-record",{...body,predecessor_revision:"initial"})).status,409);
+    assert.deepEqual(f.state(),before);
+    for(const [table,verb] of [["hearing_followup_history","INSERT"],["hearing_followups","UPDATE"],["hearing_publication_withdrawals","INSERT"]]){
+      f.sql.exec("CREATE TRIGGER suppress BEFORE "+verb+" ON "+table+" BEGIN SELECT RAISE(IGNORE); END");
+      await assert.rejects(f.particularsPost("correct-record",body));assert.deepEqual(f.state(),before);f.sql.exec("DROP TRIGGER suppress");
+    }
+    assert.equal((await f.particularsPost("correct-record",body)).status,303);
+    const after=f.state(),page=await read(f,{matterId:"m",status:"all"});
+    assert.equal(after.hearing_followup_history.length,before.hearing_followup_history.length+2);
+    assert.deepEqual(after.hearing_followup_history.slice(0,2),before.hearing_followup_history);
+    assert.equal(page.records.find(x=>x.id==="source").successor_date,date(-2));assert.equal(page.records.find(x=>x.id==="source").successor_time,"11:30");
+    assert.equal(page.records.find(x=>x.id==="target").followup_state,"recorded");
+    assert.deepEqual(f.get("SELECT * FROM hearings WHERE id='future'"),child);
+    assert.deepEqual(after.hearing_publications,before.hearing_publications);
+    assert.deepEqual(after.hearing_client_draft_versions,before.hearing_client_draft_versions);
+    assert.equal(after.hearing_publication_withdrawals.length,2);
+    assert.deepEqual(new Set(after.hearing_publication_withdrawals.map(x=>x.publication_id)),new Set(publications));
+    assert.equal(f.get("SELECT disposition FROM hearings WHERE id='target'").disposition,"heard");
+    assert.equal((await f.particularsPost("correct-record",body)).status,409);assert.deepEqual(f.state(),after);
+    const fresh=renderedForm(await renderV2(f,"/detail?id=target&tab=proceedings&op=correct-record"),"correct-record");
+    assert.equal((await f.particularsPost("correct-record",{...body,...fresh,hearing_date:date(-5),incoming_same_day:"yes"})).status,303);
+    assert.equal(f.get("SELECT same_day_confirmed FROM hearing_followups WHERE source_hearing_id='source'").same_day_confirmed,1);
   }finally{f.sql.close();}
 });

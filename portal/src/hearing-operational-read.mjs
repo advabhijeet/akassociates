@@ -123,3 +123,14 @@ export async function hearingMatterOverview(db,p,matterId,{day=todayIST()}={}){
   const {matter,counts,diagnostics,nextListing}=result;
   return {matter,nextListing,counts:{today:counts.today,week:counts.week,upcoming:counts.upcoming,pending_update:counts.overdue,date_awaited:counts["date-awaited"],order_awaited:counts["order-awaited"],disposed:counts.disposed,reserved_listing:diagnostics.reserved_listing,legacy_unknown:diagnostics.legacy_unknown,inconsistent:diagnostics.inconsistent}};
 }
+
+
+// Single-record version of the same scoped projection, not a scan of paginated lists.
+export async function hearingOperationalDetail(db,p,id,{day=todayIST()}={}){
+  if(!validId(id)||!validHearingDate(day))throw Error("Invalid hearing detail request");
+  const end=new Date(day+"T00:00:00Z");end.setUTCDate(end.getUTCDate()+7);
+  const base=cte(p,null,day,end.toISOString().slice(0,10));
+  const sql=base.sql+" SELECT "+columns.join(",")+" FROM projected WHERE id=?";
+  const row=await db.prepare(sql).bind(...base.args,id).first();
+  return row?{...pick(row,columns),label:hearingListingLabel(row),followup_label:hearingFollowupLabel(row)}:null;
+}

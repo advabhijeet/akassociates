@@ -22,6 +22,8 @@ import {mutatePublication} from "./publication-mutations.mjs";
 import {CLIENT_HEARINGS,CLIENT_HEARING_DETAIL,clientHearingData} from "./client-hearings.mjs";
 import {isClientHearingPage,clientHearingPage} from "./client-workspace.mjs";
 import {mutateHearingWorkflow} from "./hearing-workflow.mjs";
+import {mutateFollowupUpdate,mutateFollowupAction,reviseFollowupListing,editFollowupParticulars} from "./hearing-followup-update.mjs";
+import {hearingV2Href} from "./hearing-workspace-v2.mjs";
 import {hearingDetailHref} from "./hearing-directory.mjs";
 import {mutateAssignment} from "./assignment-mutations.mjs";
 import {privateFields} from "./private-read.mjs";
@@ -65,7 +67,8 @@ export function config(env) {
     auth0ClientId: env.AUTH0_CLIENT_ID, auth0Secret: env.AUTH0_CLIENT_SECRET,
     redirectUri: env.PORTAL_ORIGIN+"/auth/callback",
     accessIssuer: "https://"+env.CF_ACCESS_TEAM_DOMAIN, accessAudience: env.CF_ACCESS_AUD,
-    staffEnabled: env.PORTAL_STAFF_ACCESS_ENABLED === "true"
+    staffEnabled: env.PORTAL_STAFF_ACCESS_ENABLED === "true",
+    hearingWorkflowV2: env.PORTAL_HEARING_WORKFLOW_V2 === "true"
   };
 }
 const stmt = (db, sql, ...args) => db.prepare(sql).bind(...args);
@@ -264,6 +267,7 @@ export function createAuthHandler(deps = {}) {
         const associateEdit=path==="/office/matters/associate-edit";
         const assignmentAction=path.match(/^\/office\/matters\/(assign|revoke)$/)?.[1];
         const workflowAction=path.match(/^\/office\/hearings\/workflow\/(schedule|revise|record-outcome|adjourn|cancel|correct)$/)?.[1];
+        const followupAction=path.match(/^\/office\/hearings\/workflow\/(update|resolve-followup|enrich-followup|correct-followup|revise-listing|edit-particulars|correct-record)$/)?.[1];
         const hearingAction=path.match(/^\/office\/hearings\/(create|edit|complete|cancel)$/)?.[1];
         const draftAction=path.match(/^\/office\/hearings\/(save-draft|approve-draft)$/)?.[1];
         const publicationAction=path.match(/^\/office\/hearings\/(publish|withdraw)$/)?.[1];
@@ -275,7 +279,7 @@ export function createAuthHandler(deps = {}) {
         const billingSearch=path===BILLING_BASE+"/search";
         const feeAction=path.match(/^\/office\/billing\/fees\/(create|revise|end)$/)?.[1];
         const quoteAction=path.match(/^\/office\/billing\/quotations\/(create|revise|reopen|approve|withdraw)$/)?.[1];
-        const allowed=quoteAction||feeAction||billingAction||billingSearch||action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
+        const allowed=quoteAction||feeAction||billingAction||billingSearch||action||matterAction||associateEdit||assignmentAction||hearingAction||workflowAction||followupAction||draftAction||publicationAction||staffAction||onboardingAction||privateRead||picker?"POST":"GET";
         if (request.method !== allowed) return method(allowed);
         let access;
         try { access=await getAccess(request.headers.get("Cf-Access-Jwt-Assertion"),cfg); }
@@ -284,6 +288,24 @@ export function createAuthHandler(deps = {}) {
         const p=await currentSession(request,db);
         if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
+        // Check the schema only after authenticated staff authorization. A
+        // disabled workflow with recorded data enters hearing maintenance mode.
+        const hearingSurface=path==="/office/hearings"||path.startsWith("/office/hearings/")||path==="/office"||path==="/office/matters/detail";
+        let hearingSchema=false;
+        if(hearingSurface&&["owner","associate"].includes(p.role)){
+          const schema=await stmt(db,"SELECT COUNT(*) n FROM sqlite_master WHERE type=\'table\' AND name IN (\'hearing_followups\',\'hearing_followup_history\')").first();
+          if(!schema||![0,1,2].includes(schema.n)||schema.n===1)return unavailable();
+          hearingSchema=schema.n===2;
+          if(cfg.hearingWorkflowV2&&!hearingSchema)return unavailable();
+          if(!cfg.hearingWorkflowV2&&hearingSchema){
+            const used=await stmt(db,"SELECT EXISTS (SELECT 1 FROM hearing_followups) OR EXISTS (SELECT 1 FROM hearing_followup_history) used").first();
+            if(!used||![0,1].includes(used.used))return unavailable();
+            if(used.used===1){
+              if(workflowAction||hearingAction||draftAction||publicationAction)return clientFormError(headers,409,"hearing");
+              if(!followupAction)return unavailable();
+            }
+          }
+        }
         if(billingSearch){
           if(!canPerformBillingAction(p,"profile.read"))return denied();
           const parsed=await privateFields(request,cfg.origin);
@@ -350,7 +372,7 @@ export function createAuthHandler(deps = {}) {
         if (draftAction) {
           if(!["owner","associate"].includes(p.role)||draftAction==="approve-draft"&&p.role!=="owner")return denied();
           const result=await (draftAction==="approve-draft"?approveDraft:mutateDraft)(db,p,access,readCookie(request,SESSION),request,cfg.origin);
-          if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
+          if(result.status===303)return redirect(cfg.origin+(cfg.hearingWorkflowV2?hearingV2Href(result.id,"client-updates"):hearingDetailHref(result.id)),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
           if(result.status===403)return denied();
           return unavailable();
@@ -359,7 +381,7 @@ export function createAuthHandler(deps = {}) {
           if(p.role!=="owner")return denied();
           if(publicationAction==="publish")return clientFormError(headers,409,"hearing");
           const result=await mutatePublication(db,p,access,readCookie(request,SESSION),request,cfg.origin,publicationAction);
-          if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
+          if(result.status===303)return redirect(cfg.origin+(cfg.hearingWorkflowV2?hearingV2Href(result.id,"client-updates"):hearingDetailHref(result.id)),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
           if(result.status===403)return denied();
           return unavailable();
@@ -369,9 +391,19 @@ export function createAuthHandler(deps = {}) {
           if(p.role!=="owner")return denied();
           return clientFormError(headers,409,"hearing");
         }
+        if(followupAction){
+          if(!cfg.hearingWorkflowV2||!["owner","associate"].includes(p.role))return denied();
+          const raw=readCookie(request,SESSION);
+          const result=await (followupAction==="update"?mutateFollowupUpdate(db,p,access,raw,request,cfg.origin):followupAction==="revise-listing"?reviseFollowupListing(db,p,access,raw,request,cfg.origin):["edit-particulars","correct-record"].includes(followupAction)?editFollowupParticulars(db,p,access,raw,request,cfg.origin,followupAction):mutateFollowupAction(db,p,access,raw,request,cfg.origin,followupAction));
+          if(result.status===303)return redirect(cfg.origin+hearingV2Href(result.id,"proceedings"),[],headers);
+          if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
+          if(result.status===403)return denied();
+          return unavailable();
+        }
         if (workflowAction) {
           if(!["owner","associate"].includes(p.role))return denied();
-          const result=await mutateHearingWorkflow(db,p,access,readCookie(request,SESSION),request,cfg.origin,workflowAction);
+          if(cfg.hearingWorkflowV2&&workflowAction!=="schedule")return clientFormError(headers,409,"hearing");
+          const result=await mutateHearingWorkflow(db,p,access,readCookie(request,SESSION),request,cfg.origin,workflowAction,{legacyEmptySchema:hearingSchema&&!cfg.hearingWorkflowV2,independentV2:cfg.hearingWorkflowV2});
           if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
           if(result.status===403)return denied();
