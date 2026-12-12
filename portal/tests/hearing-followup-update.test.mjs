@@ -1,0 +1,192 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync,readdirSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {followupUpdateToken,mutateFollowupUpdate,parseFollowupUpdate,validFollowupChronology} from "../src/hearing-followup-update.mjs";
+import {todayIST} from "../src/hearing-mutations.mjs";
+
+const origin="https://portal-staging.chambersofak.in",raw="a".repeat(43);
+const date=offset=>todayIST(new Date(Date.now()+offset*86400000));
+const fields={csrf:"placeholder",id:"source",revision:"initial",matter_revision:"initial",followup_revision:"initial",disposition:"heard",outcome:"Arguments heard",next_kind:"date_awaited"};
+const parse=(f,owner=true)=>parseFollowupUpdate(new URLSearchParams(f),owner);
+const migrations=new URL("../database/migrations/",import.meta.url);
+function fixture(role="owner"){
+  const sql=new DatabaseSync(":memory:");
+  sql.exec("PRAGMA foreign_keys=ON");
+  for(const n of readdirSync(migrations).filter(n=>/^\d{4}_.*\.sql$/.test(n)).sort())sql.exec(readFileSync(new URL(n,migrations),"utf8"));
+  const p={userId:"staff",email:"staff@example.test",role,status:"active"},access={issuer:"synthetic",subject:"access",email:p.email};
+  sql.prepare("INSERT INTO users(id,issuer,subject,email,role,status) VALUES('staff','synthetic','staff',?,?,'active')").run(p.email,role);
+  sql.exec("INSERT INTO staff_access_identities(user_id,issuer,subject) VALUES('staff','synthetic','access'); INSERT INTO matters(id,matter_code,title) VALUES('m','M','Synthetic'),('other','O','Other'); INSERT INTO matter_assignments VALUES('m','staff');");
+  sql.prepare("INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,'staff',?,?,?)").run(createHash("sha256").update(raw).digest("base64url"),p.email,role,Math.floor(Date.now()/1000)+600);
+  for(const [id,m,d,purpose] of [["source","m",date(-1),"Arguments"],["target","m",date(2),"Next arguments"],["foreign","other",date(2),"Next arguments"],["future","m",date(4),"Future listing"]])sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,purpose,internal_notes) VALUES(?,?,?,?,?)").run(id,m,d,purpose,id==="source"?"PRIVATE":null);
+  let beforeBatch=null;
+  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)??null},run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){if(beforeBatch){const fn=beforeBatch;beforeBatch=null;fn();}sql.exec("BEGIN");try{const out=writes.map(w=>({meta:{changes:Number(w.run().changes)}}));sql.exec("COMMIT");return out;}catch(e){sql.exec("ROLLBACK");throw e;}}};
+  const form=async(overrides={})=>{const f={...fields,...overrides};f.csrf=await followupUpdateToken(raw,f.id,f.revision,f.matter_revision,f.followup_revision);return f;};
+  const post=f=>mutateFollowupUpdate(db,p,access,raw,new Request(origin+"/office/hearings/workflow/update",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin);
+  const get=(q,...a)=>sql.prepare(q).get(...a);
+  const state=()=>Object.fromEntries(["hearings","hearing_history","hearing_revision_history","hearing_followups","hearing_followup_history","audit_events","hearing_publications","hearing_publication_withdrawals","hearing_client_drafts","hearing_client_draft_versions","matters"].map(t=>[t,sql.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()]));
+  return {sql,form,post,get,state,before:fn=>{beforeBatch=fn;}};
+}
+test("HW-02B.2 strict disposition and action matrix, duplicate fields and Owner-only notes",()=>{
+  for(const disposition of ["heard","adjourned","cancelled"])for(const next_kind of ["date_fixed","date_awaited","order_awaited","disposed"]){
+    const f={...fields,disposition,next_kind};
+    if(disposition==="adjourned")f.reason_code="other";
+    if(disposition==="cancelled"){delete f.outcome;f.reason_code="administrative";f.cancellation_reason="Official cancellation";}
+    if(next_kind==="date_fixed")Object.assign(f,{successor_mode:"create",next_hearing_date:date(2)});
+    if(next_kind==="order_awaited")Object.assign(f,{successor_mode:"none",next_note:"Order reserved"});
+    assert.equal(!!parse(f),disposition==="heard"||["date_fixed","date_awaited"].includes(next_kind),JSON.stringify(f));
+  }
+  for(const f of [{...fields,reason_code:"other"},{...fields,outcome:" "},{...fields,outcome:"x".repeat(4001)},{...fields,unknown:"x"},{...fields,next_kind:"date_fixed"},{...fields,next_kind:"order_awaited",successor_mode:"none"},{...fields,next_kind:"date_fixed",successor_mode:"create",next_hearing_date:"2026-02-29"},{...fields,next_kind:"date_fixed",successor_mode:"create",next_hearing_date:date(2),next_hearing_time:"24:00"}])assert.equal(parse(f),null);
+  assert.equal(parse({...fields,internal_notes:""},false),null);
+  const duplicate=new URLSearchParams(fields);duplicate.append("outcome","another");assert.equal(parseFollowupUpdate(duplicate,true),null);
+});
+test("HW-02B.2 IST chronology, earlier cancellation exception and explicit confirmations",()=>{
+  const base={disposition:"heard",same:false,earlier:null,past:false};
+  assert.equal(validFollowupChronology(base,"2026-12-13",null,"2026-12-12"),false);
+  assert.equal(validFollowupChronology(base,"2026-12-12","2026-12-12","2026-12-12"),false);
+  assert.equal(validFollowupChronology({...base,same:true},"2026-12-12","2026-12-12","2026-12-12"),true);
+  assert.equal(validFollowupChronology({...base,past:true},"2026-12-01","2026-12-02","2026-12-12"),true);
+  assert.equal(validFollowupChronology({...base,disposition:"cancelled",earlier:"New list"},"2026-12-15","2026-12-13","2026-12-12"),true);
+  assert.equal(validFollowupChronology({...base,disposition:"cancelled",earlier:"New list",past:true},"2026-12-15","2026-12-11","2026-12-12"),false);
+});
+test("HW-02B.2 atomic create, private history, no copied notes, replay and no matter closure",async()=>{
+  const f=fixture();try{
+    const form=await f.form({next_kind:"date_fixed",successor_mode:"create",next_hearing_date:date(3),next_purpose:"Fresh listing",shared_notes:"Office note"});
+    const result=await f.post(form);assert.equal(result.status,303);
+    const child=f.get("SELECT * FROM hearings WHERE id=?",result.successorId),source=f.get("SELECT * FROM hearings WHERE id='source'");
+    assert.equal(source.status,"completed");assert.equal(source.disposition,"heard");assert.equal(source.internal_notes,"PRIVATE");
+    assert.equal(child.status,"scheduled");assert.equal(child.internal_notes,null);assert.equal(child.shared_notes,null);assert.equal(child.client_summary,null);
+    assert.equal(f.get("SELECT successor_hearing_id FROM hearing_followups").successor_hearing_id,child.id);
+    assert.equal(f.get("SELECT COUNT(*) n FROM hearing_revision_history").n,2);
+    assert.equal(f.get("SELECT status FROM matters WHERE id='m'").status,"active");
+    const before=f.state();assert.equal((await f.post(form)).status,409);assert.deepEqual(f.state(),before);
+    assert.deepEqual(f.sql.prepare("PRAGMA foreign_key_check").all(),[]);
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 linking is explicit, cross-matter and stale target denied, duplicate candidate requires reason",async()=>{
+  const f=fixture();try{
+    const link={next_kind:"date_fixed",successor_mode:"link",successor_revision:"initial"};
+    const initial=f.state();
+    assert.equal((await f.post(await f.form({...link,successor_id:"foreign"}))).status,409);
+    assert.equal((await f.post(await f.form({...link,successor_id:"target",successor_revision:crypto.randomUUID()}))).status,409);
+    const create={next_kind:"date_fixed",successor_mode:"create",next_hearing_date:date(2),next_purpose:"Next arguments"};
+    assert.equal((await f.post(await f.form(create))).status,409);assert.deepEqual(f.state(),initial);
+    const target=f.get("SELECT * FROM hearings WHERE id='target'");
+    assert.equal((await f.post(await f.form({...link,successor_id:"target"}))).status,303);
+    assert.deepEqual(f.get("SELECT * FROM hearings WHERE id='target'"),target);
+    assert.equal(f.get("SELECT successor_hearing_id FROM hearing_followups").successor_hearing_id,"target");
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 distinct candidate with factual reason and competing source requests",async()=>{
+  const f=fixture();try{
+    const create={next_kind:"date_fixed",successor_mode:"create",next_hearing_date:date(2),next_purpose:"Next arguments",distinct_reason:"Separate application listed"};
+    const forms=await Promise.all([f.form(create),f.form(create)]);
+    const results=await Promise.all(forms.map(f.post));assert.deepEqual(results.map(x=>x.status).sort(),[303,409]);
+    assert.equal(f.get("SELECT COUNT(*) n FROM hearing_followups").n,1);
+    assert.equal(f.get("SELECT COUNT(*) n FROM hearings WHERE matter_id='m' AND hearing_date=?",date(2)).n,2);
+    assert.equal(f.get("SELECT reason FROM hearing_followup_history").reason,create.distinct_reason);
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 revoked assignment, matter revision and session changes at write time fail closed",async()=>{
+  for(const revoke of ["DELETE FROM matter_assignments","UPDATE matters SET revision='changed' WHERE id='m'","UPDATE portal_sessions SET expires_at=0","UPDATE users SET role='accounts' WHERE id='staff'"]){
+    const f=fixture("associate");try{
+      const form=await f.form();f.before(()=>f.sql.exec(revoke));
+      assert.equal((await f.post(form)).status,409);
+      assert.equal(f.get("SELECT status FROM hearings WHERE id='source'").status,"scheduled");
+      assert.equal(f.get("SELECT COUNT(*) n FROM audit_events").n,0);
+    }finally{f.sql.close();}
+  }
+});
+test("HW-02B.2 suppressed or failed dependent writes roll back source, child and audit",async()=>{
+  for(const [table,raise] of [["hearing_followups","IGNORE"],["hearing_revision_history","IGNORE"],["hearing_followup_history","IGNORE"],["hearing_followups","ABORT,'synthetic failure'"],["hearings","IGNORE"]]){
+    const f=fixture();try{
+      const predicate=table==="hearings"?" WHEN NEW.id NOT IN ('source','target','foreign','future')":"";
+      f.sql.exec("CREATE TRIGGER injected BEFORE INSERT ON "+table+predicate+" BEGIN SELECT RAISE("+raise+"); END");
+      const before=f.state(),form=await f.form({next_kind:"date_fixed",successor_mode:"create",next_hearing_date:date(3)});
+      await assert.rejects(f.post(form));assert.deepEqual(f.state(),before);
+    }finally{f.sql.close();}
+  }
+});
+test("HW-02B.2 published source withdrawal preserves exact approval and stale draft snapshot",async()=>{
+  const f=fixture();try{
+    const pub=crypto.randomUUID(),draft=crypto.randomUUID();
+    const a=f.sql.prepare("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,'staff',?,'hearing','source')");
+    a.run(draft,"hearing.save-draft");a.run(pub,"hearing.publish");
+    f.sql.prepare("INSERT INTO hearing_client_draft_versions(audit_id,hearing_id,hearing_revision,matter_revision,summary,case_title,actor_email) VALUES(?,'source','initial','initial','Approved','Synthetic','staff@example.test')").run(draft);
+    f.sql.prepare("INSERT INTO hearing_client_drafts(hearing_id,version_id) VALUES('source',?)").run(draft);
+    f.sql.prepare("INSERT INTO hearing_publications(audit_id,hearing_id,summary,hearing_date,hearing_status,case_title,draft_version_id) VALUES(?,'source','Approved',?,'scheduled','Synthetic',?)").run(pub,date(-1),draft);
+    f.sql.prepare("UPDATE hearings SET revision=?,client_summary='Approved',published_at=CURRENT_TIMESTAMP,published_by='staff' WHERE id='source'").run(pub);
+    const before=f.state();
+    assert.equal((await f.post(await f.form({revision:pub,next_kind:"disposed"}))).status,303);
+    assert.deepEqual(f.state().hearing_publications,before.hearing_publications);
+    assert.deepEqual(f.state().hearing_client_draft_versions,before.hearing_client_draft_versions);
+    assert.equal(f.get("SELECT published_at FROM hearings WHERE id='source'").published_at,null);
+    assert.equal(f.get("SELECT publication_id FROM hearing_publication_withdrawals").publication_id,pub);
+    assert.equal(f.get("SELECT status FROM matters WHERE id='m'").status,"active");
+  }finally{f.sql.close();}
+});
+
+test("HW-02B.2 assigned Associate resolves a listing without modifying Owner notes; revoked and inactive scopes denied",async()=>{
+  const f=fixture("associate");try{
+    const unauthorized=await f.form({internal_notes:"Attempt to overwrite"});
+    assert.equal((await f.post(unauthorized)).status,400);
+    const request=await f.form({disposition:"adjourned",reason_code:"court_direction",outcome:"Procedural appearance only",shared_notes:"Shared office note"});
+    for(const status of ["closed","archived"]){
+      f.sql.prepare("UPDATE matters SET status=? WHERE id='m'").run(status);
+      const before=f.state();assert.equal((await f.post(request)).status,409);assert.deepEqual(f.state(),before);
+    }
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m'");
+    assert.equal((await f.post(request)).status,303);
+    const source=f.get("SELECT * FROM hearings WHERE id='source'");
+    assert.equal(source.internal_notes,"PRIVATE");assert.equal(source.shared_notes,"Shared office note");assert.equal(source.disposition,"adjourned");
+    assert.equal(f.get("SELECT reason_code FROM hearing_followups").reason_code,"court_direction");
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 current successor ownership prevents competing claims and back-links, while permitting forward chain",async()=>{
+  const f=fixture();try{
+    f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date) VALUES('parallel','m',?)").run(date(-1));
+    const link={next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"};
+    const forms=await Promise.all([f.form(link),f.form({...link,id:"parallel"})]);
+    const results=await Promise.all(forms.map(f.post));
+    assert.deepEqual(results.map(x=>x.status).sort(),[303,409]);
+    const winner=results.find(x=>x.status===303).id;
+    assert.equal(f.get("SELECT COUNT(*) n FROM hearing_followups WHERE successor_hearing_id='target'").n,1);
+    // Cancellation of the already-linked future listing is valid, but it cannot
+    // link back to its now-resolved predecessor or claim itself.
+    const cancellation={id:"target",disposition:"cancelled",reason_code:"court_not_sitting",cancellation_reason:"Official cancellation",next_kind:"date_fixed",successor_mode:"link",successor_revision:"initial"};
+    delete cancellation.outcome;
+    const cancelForm=async successor=>{const form=await f.form({...cancellation,successor_id:successor});delete form.outcome;return form;};
+    const before=f.state();
+    assert.equal((await f.post(await cancelForm(winner))).status,409);
+    assert.equal((await f.post(await cancelForm("target"))).status,400);
+    assert.deepEqual(f.state(),before);
+    const next=await cancelForm("future");
+    assert.equal((await f.post(next)).status,303);
+    assert.equal(f.get("SELECT successor_hearing_id FROM hearing_followups WHERE source_hearing_id='target'").successor_hearing_id,"future");
+    assert.equal(f.get("SELECT successor_hearing_id FROM hearing_followups WHERE source_hearing_id=?",winner).successor_hearing_id,"target");
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 target revision and duplicate candidate are rechecked within the atomic write",async()=>{
+  const f=fixture();try{
+    const link=await f.form({next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"});
+    f.before(()=>f.sql.prepare("UPDATE hearings SET revision=? WHERE id='target'").run(crypto.randomUUID()));
+    assert.equal((await f.post(link)).status,409);
+    const create=await f.form({next_kind:"date_fixed",successor_mode:"create",next_hearing_date:date(3),next_purpose:"Concurrent listing"});
+    f.before(()=>f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,purpose) VALUES('race','m',?,'Concurrent listing')").run(date(3)));
+    assert.equal((await f.post(create)).status,409);
+    assert.equal(f.get("SELECT status FROM hearings WHERE id='source'").status,"scheduled");
+    assert.equal(f.get("SELECT COUNT(*) n FROM audit_events").n,0);
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 signed form rejects tampering and stale source revision without mutation",async()=>{
+  const f=fixture();try{
+    const form=await f.form();
+    const before=f.state();
+    assert.equal((await f.post({...form,id:"future"})).status,403);
+    assert.equal((await f.post({...form,matter_revision:crypto.randomUUID()})).status,403);
+    assert.deepEqual(f.state(),before);
+    f.sql.prepare("UPDATE hearings SET revision=? WHERE id='source'").run(crypto.randomUUID());
+    const stale=f.state();assert.equal((await f.post(form)).status,409);assert.deepEqual(f.state(),stale);
+  }finally{f.sql.close();}
+});
