@@ -288,6 +288,24 @@ export function createAuthHandler(deps = {}) {
         const p=await currentSession(request,db);
         if (!p) return isOfficePage(path) ? redirect(cfg.origin+"/login?area=office",[],headers) : unauthorized();
         if (!await staffAuthorized(db,p,access)) return denied();
+        // Check the schema only after authenticated staff authorization. A
+        // disabled workflow with recorded data enters hearing maintenance mode.
+        const hearingSurface=path==="/office/hearings"||path.startsWith("/office/hearings/")||path==="/office"||path==="/office/matters/detail";
+        let hearingSchema=false;
+        if(hearingSurface&&["owner","associate"].includes(p.role)){
+          const schema=await stmt(db,"SELECT COUNT(*) n FROM sqlite_master WHERE type=\'table\' AND name IN (\'hearing_followups\',\'hearing_followup_history\')").first();
+          if(!schema||![0,1,2].includes(schema.n)||schema.n===1)return unavailable();
+          hearingSchema=schema.n===2;
+          if(cfg.hearingWorkflowV2&&!hearingSchema)return unavailable();
+          if(!cfg.hearingWorkflowV2&&hearingSchema){
+            const used=await stmt(db,"SELECT EXISTS (SELECT 1 FROM hearing_followups) OR EXISTS (SELECT 1 FROM hearing_followup_history) used").first();
+            if(!used||![0,1].includes(used.used))return unavailable();
+            if(used.used===1){
+              if(workflowAction||hearingAction||draftAction||publicationAction)return clientFormError(headers,409,"hearing");
+              if(!followupAction)return unavailable();
+            }
+          }
+        }
         if(billingSearch){
           if(!canPerformBillingAction(p,"profile.read"))return denied();
           const parsed=await privateFields(request,cfg.origin);
@@ -385,11 +403,7 @@ export function createAuthHandler(deps = {}) {
         if (workflowAction) {
           if(!["owner","associate"].includes(p.role))return denied();
           if(cfg.hearingWorkflowV2&&workflowAction!=="schedule")return clientFormError(headers,409,"hearing");
-          if(!cfg.hearingWorkflowV2&&workflowAction!=="schedule"){
-            const table=await stmt(db,"SELECT 1 present FROM sqlite_master WHERE type=\'table\' AND name=\'hearing_followups\'").first();
-            if(table&&await stmt(db,"SELECT 1 present FROM hearing_followups LIMIT 1").first())return clientFormError(headers,409,"hearing");
-          }
-          const result=await mutateHearingWorkflow(db,p,access,readCookie(request,SESSION),request,cfg.origin,workflowAction);
+          const result=await mutateHearingWorkflow(db,p,access,readCookie(request,SESSION),request,cfg.origin,workflowAction,{legacyEmptySchema:hearingSchema&&!cfg.hearingWorkflowV2,independentV2:cfg.hearingWorkflowV2});
           if(result.status===303)return redirect(cfg.origin+hearingDetailHref(result.id),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
           if(result.status===403)return denied();
