@@ -22,7 +22,7 @@ import {mutatePublication} from "./publication-mutations.mjs";
 import {CLIENT_HEARINGS,CLIENT_HEARING_DETAIL,clientHearingData} from "./client-hearings.mjs";
 import {isClientHearingPage,clientHearingPage} from "./client-workspace.mjs";
 import {mutateHearingWorkflow} from "./hearing-workflow.mjs";
-import {mutateFollowupUpdate,mutateFollowupAction,reviseFollowupListing} from "./hearing-followup-update.mjs";
+import {mutateFollowupUpdate,mutateFollowupAction,reviseFollowupListing,editFollowupParticulars} from "./hearing-followup-update.mjs";
 import {hearingV2Href} from "./hearing-workspace-v2.mjs";
 import {hearingDetailHref} from "./hearing-directory.mjs";
 import {mutateAssignment} from "./assignment-mutations.mjs";
@@ -267,7 +267,7 @@ export function createAuthHandler(deps = {}) {
         const associateEdit=path==="/office/matters/associate-edit";
         const assignmentAction=path.match(/^\/office\/matters\/(assign|revoke)$/)?.[1];
         const workflowAction=path.match(/^\/office\/hearings\/workflow\/(schedule|revise|record-outcome|adjourn|cancel|correct)$/)?.[1];
-        const followupAction=path.match(/^\/office\/hearings\/workflow\/(update|resolve-followup|enrich-followup|correct-followup|revise-listing)$/)?.[1];
+        const followupAction=path.match(/^\/office\/hearings\/workflow\/(update|resolve-followup|enrich-followup|correct-followup|revise-listing|edit-particulars|correct-record)$/)?.[1];
         const hearingAction=path.match(/^\/office\/hearings\/(create|edit|complete|cancel)$/)?.[1];
         const draftAction=path.match(/^\/office\/hearings\/(save-draft|approve-draft)$/)?.[1];
         const publicationAction=path.match(/^\/office\/hearings\/(publish|withdraw)$/)?.[1];
@@ -376,7 +376,7 @@ export function createAuthHandler(deps = {}) {
         if(followupAction){
           if(!cfg.hearingWorkflowV2||!["owner","associate"].includes(p.role))return denied();
           const raw=readCookie(request,SESSION);
-          const result=await (followupAction==="update"?mutateFollowupUpdate(db,p,access,raw,request,cfg.origin):followupAction==="revise-listing"?reviseFollowupListing(db,p,access,raw,request,cfg.origin):mutateFollowupAction(db,p,access,raw,request,cfg.origin,followupAction));
+          const result=await (followupAction==="update"?mutateFollowupUpdate(db,p,access,raw,request,cfg.origin):followupAction==="revise-listing"?reviseFollowupListing(db,p,access,raw,request,cfg.origin):["edit-particulars","correct-record"].includes(followupAction)?editFollowupParticulars(db,p,access,raw,request,cfg.origin,followupAction):mutateFollowupAction(db,p,access,raw,request,cfg.origin,followupAction));
           if(result.status===303)return redirect(cfg.origin+hearingV2Href(result.id,"proceedings"),[],headers);
           if(result.status===400||result.status===409)return clientFormError(headers,result.status,"hearing");
           if(result.status===403)return denied();
