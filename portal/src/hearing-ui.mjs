@@ -8,7 +8,7 @@ const value=v=>v===null||v===undefined||v===""?"—":v;
 function identity(h){
   return '<div class="record-identity"><a class="record-name" href="'+esc(detail(h.id))+'">'+esc(h.title)+'</a><span class="record-code">'+esc(h.matter_code)+'</span><span class="record-code">'+esc(value(h.case_number))+'</span></div>';
 }
-function status(h){return statusPill(h.label??(h.disposition==="adjourned"?"Adjourned":labels[h.status]??"Unknown"))+(h.followup_label?'<div class="record-code">'+esc(h.followup_label)+'</div>':"");}
+function status(h){return '<div class="hearing-status">'+statusPill(h.label??(h.disposition==="adjourned"?"Adjourned":labels[h.status]??"Unknown"))+(h.followup_label?'<span class="record-code">'+esc(h.followup_label)+'</span>':"")+'</div>';}
 function fact(label,v){return '<div><dt>'+label+'</dt><dd>'+esc(value(v))+'</dd></div>';}
 export function hearingRecords(records){
   if(!records.length)return '<p class="empty">No hearings match this filter.</p>';
