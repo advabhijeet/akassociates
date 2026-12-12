@@ -720,6 +720,32 @@ try{
     assert.equal((await post(candidate)).status,409);assert.deepEqual(await capture(names),committed);
     assert.equal((await first("SELECT status FROM matters WHERE id=?",mid)).status,"active");
     console.log("HW-02B.2 local D1 update service passed: atomic successor, failure and suppression rollback, concurrency and replay.");
+    // Resolve a separate source by explicitly linking the previously untouched target.
+    // Seed a real immutable publication + audience and ensure withdrawal is atomic.
+    const publishedSource="hw02-engine-published",pub=crypto.randomUUID(),draft=crypto.randomUUID();
+    await run("INSERT INTO hearings(id,matter_id,hearing_date) VALUES(?,?,?)",publishedSource,mid,today);
+    await run("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,'hearing.save-draft','hearing',?),(?,?,'hearing.publish','hearing',?)",draft,p.userId,publishedSource,pub,p.userId,publishedSource);
+    await run("INSERT INTO hearing_client_draft_versions(audit_id,hearing_id,hearing_revision,matter_revision,summary,case_title,actor_email) VALUES(?,?,'initial','initial','Approved synthetic update','Synthetic matter',?)",draft,publishedSource,p.email);
+    await run("INSERT INTO hearing_client_drafts(hearing_id,version_id) VALUES(?,?)",publishedSource,draft);
+    await run("INSERT INTO hearing_publications(audit_id,hearing_id,summary,hearing_date,hearing_status,case_title,draft_version_id) VALUES(?,?,'Approved synthetic update',?,'scheduled','Synthetic matter',?)",pub,publishedSource,today,draft);
+    await run("INSERT INTO hearing_publication_clients(publication_id,client_id) VALUES(?,?)",pub,"existing");
+    await run("UPDATE hearings SET revision=?,client_summary='Approved synthetic update',published_at=CURRENT_TIMESTAMP,published_by=? WHERE id=?",pub,p.userId,publishedSource);
+    const link={csrf:await followupUpdateToken(raw,publishedSource,pub,"initial"),id:publishedSource,revision:pub,matter_revision:"initial",followup_revision:"initial",disposition:"adjourned",reason_code:"court_direction",outcome:"Synthetic adjournment",next_kind:"date_fixed",successor_mode:"link",successor_id:tid,successor_revision:"initial"};
+    const beforeLink=await capture(names),untouchedTarget=await first("SELECT * FROM hearings WHERE id=?",tid);
+    await run("CREATE TRIGGER synthetic_followup_fail BEFORE INSERT ON hearing_publication_withdrawals BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(post(link));assert.deepEqual(await capture(names),beforeLink);
+    await run("DROP TRIGGER synthetic_followup_fail");
+    assert.equal((await post(link)).status,303);
+    const linkedState=await capture(names);
+    assert.deepEqual(linkedState.hearing_publications,beforeLink.hearing_publications);
+    assert.deepEqual(linkedState.hearing_publication_clients,beforeLink.hearing_publication_clients);
+    assert.deepEqual(linkedState.hearing_client_draft_versions,beforeLink.hearing_client_draft_versions);
+    assert.deepEqual(await first("SELECT * FROM hearings WHERE id=?",tid),untouchedTarget);
+    assert.equal((await first("SELECT publication_id FROM hearing_publication_withdrawals WHERE hearing_id=?",publishedSource)).publication_id,pub);
+    assert.equal((await first("SELECT published_at FROM hearings WHERE id=?",publishedSource)).published_at,null);
+    assert.equal((await post(link)).status,409);assert.deepEqual(await capture(names),linkedState);
+    console.log("HW-02B.2 local D1 existing-target linking and publication withdrawal passed, including suppression rollback.");
+
   }
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
