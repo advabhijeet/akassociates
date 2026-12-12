@@ -1,7 +1,7 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
-import {followupUpdateToken,mutateFollowupUpdate} from "../src/hearing-followup-update.mjs";
+import {followupUpdateToken,mutateFollowupUpdate,followupActionToken,mutateFollowupAction,reviseFollowupListing} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
 import {quotationToken,mutateQuotation} from "../src/quotation-mutations.mjs";
 import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
@@ -745,6 +745,51 @@ try{
     assert.equal((await first("SELECT published_at FROM hearings WHERE id=?",publishedSource)).published_at,null);
     assert.equal((await post(link)).status,409);assert.deepEqual(await capture(names),linkedState);
     console.log("HW-02B.2 local D1 existing-target linking and publication withdrawal passed, including suppression rollback.");
+
+    // HW-02B.3: resolve an undated reserved order without inventing a listing.
+    const reserved="hw03-engine-reserved";
+    await run("INSERT INTO hearings(id,matter_id,hearing_date) VALUES(?,?,?)",reserved,mid,today);
+    const reserve={csrf:await followupUpdateToken(raw,reserved,"initial","initial"),id:reserved,revision:"initial",matter_revision:"initial",followup_revision:"initial",disposition:"heard",outcome:"Synthetic arguments heard",next_kind:"order_awaited",successor_mode:"none",next_note:"Order reserved"};
+    assert.equal((await post(reserve)).status,303);
+    const reservedRow=await first("SELECT * FROM hearings WHERE id=?",reserved),reservedFollow=await first("SELECT * FROM hearing_followups WHERE source_hearing_id=?",reserved);
+    const resolveAction="resolve-followup";
+    const resolution={csrf:await followupActionToken(raw,resolveAction,reserved,reservedRow.revision,"initial",reservedFollow.revision_audit_id),id:reserved,revision:reservedRow.revision,matter_revision:"initial",followup_revision:reservedFollow.revision_audit_id,disposition:"heard",next_kind:"disposed",fact_date:today,reason:"Final order received"};
+    const terminalPost=(action,f)=>mutateFollowupAction(db,p,access,raw,new Request(origin+"/office/hearings/workflow/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin,action);
+    const beforeResolution=await capture(names);
+    await run("CREATE TRIGGER synthetic_followup_fail BEFORE UPDATE ON hearing_followups BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(terminalPost(resolveAction,resolution));assert.deepEqual(await capture(names),beforeResolution);
+    await run("DROP TRIGGER synthetic_followup_fail");
+    assert.equal((await terminalPost(resolveAction,resolution)).status,303);
+    assert.equal((await first("SELECT next_kind FROM hearing_followups WHERE source_hearing_id=?",reserved)).next_kind,"disposed");
+    assert.equal((await first("SELECT status FROM matters WHERE id=?",mid)).status,"active");
+    const resolved=await capture(names);assert.equal((await terminalPost(resolveAction,resolution)).status,409);assert.deepEqual(await capture(names),resolved);
+    // Correct the previously linked scheduled hearing; re-publish a synthetic
+    // predecessor snapshot first so withdrawal is exercised in the same batch.
+    const parentRow=await first("SELECT * FROM hearings WHERE id=?",publishedSource),parentFollow=await first("SELECT * FROM hearing_followups WHERE source_hearing_id=?",publishedSource);
+    const repub=crypto.randomUUID(),redraft=crypto.randomUUID();
+    await run("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) VALUES(?,?,'hearing.save-draft','hearing',?),(?,?,'hearing.publish','hearing',?)",redraft,p.userId,publishedSource,repub,p.userId,publishedSource);
+    await run("INSERT INTO hearing_client_draft_versions(audit_id,hearing_id,hearing_revision,matter_revision,summary,case_title,actor_email) VALUES(?,?,?,'initial','Approved next listing','Synthetic matter',?)",redraft,publishedSource,parentRow.revision,p.email);
+    await run("UPDATE hearing_client_drafts SET version_id=? WHERE hearing_id=?",redraft,publishedSource);
+    await run("INSERT INTO hearing_publications(audit_id,hearing_id,summary,hearing_date,hearing_status,case_title,draft_version_id) VALUES(?,?,'Approved next listing',?,'completed','Synthetic matter',?)",repub,publishedSource,today,redraft);
+    await run("INSERT INTO hearing_publication_clients(publication_id,client_id) VALUES(?,?)",repub,"existing");
+    await run("UPDATE hearings SET revision=?,client_summary='Approved next listing',published_at=CURRENT_TIMESTAMP,published_by=? WHERE id=?",repub,p.userId,publishedSource);
+    const revisedDate=todayIST(new Date(Date.now()+6*86400000));
+    const correction={csrf:await followupActionToken(raw,"revise-listing",tid,"initial","initial",parentFollow.revision_audit_id),id:tid,revision:"initial",matter_revision:"initial",followup_revision:parentFollow.revision_audit_id,predecessor_revision:repub,hearing_date:revisedDate,hearing_time:"11:00",reason:"Corrected court listing"};
+    const revisePost=f=>reviseFollowupListing(db,p,access,raw,new Request(origin+"/office/hearings/workflow/revise-listing",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin);
+    const beforeCorrection=await capture(names);
+    await run("CREATE TRIGGER synthetic_followup_fail BEFORE INSERT ON hearing_publication_withdrawals BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(revisePost(correction));assert.deepEqual(await capture(names),beforeCorrection);
+    await run("DROP TRIGGER synthetic_followup_fail");
+    assert.equal((await revisePost(correction)).status,303);
+    const corrected=await capture(names);
+    assert.deepEqual(corrected.hearing_publications,beforeCorrection.hearing_publications);
+    assert.deepEqual(corrected.hearing_publication_clients,beforeCorrection.hearing_publication_clients);
+    assert.equal((await first("SELECT hearing_date FROM hearings WHERE id=?",tid)).hearing_date,revisedDate);
+    assert.equal((await first("SELECT published_at FROM hearings WHERE id=?",publishedSource)).published_at,null);
+    assert.equal((await first("SELECT COUNT(*) n FROM hearing_publication_withdrawals WHERE publication_id=?",repub)).n,1);
+    assert.equal((await revisePost(correction)).status,409);assert.deepEqual(await capture(names),corrected);
+    console.log("HW-02B.3 local D1 terminal resolution and linked correction passed, including atomic predecessor withdrawal and rollback.");
+
 
   }
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
