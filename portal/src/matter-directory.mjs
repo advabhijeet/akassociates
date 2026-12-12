@@ -1,5 +1,6 @@
 import {clientRecords} from "./client-ui.mjs";
 import {matterUpcoming,matterUpcomingPanel,summaryCards} from "./workspace-summary.mjs";
+import {hearingOperationalPage} from "./hearing-operational-read.mjs";
 import {matterRecords} from "./matter-ui.mjs";
 import {directoryFilter} from "./client-ui.mjs";
 import {statusPill} from "./office-ui.mjs";
@@ -56,9 +57,9 @@ function matterInfo(m,owner){
   const details=metadata.filter(([,key])=>!["title","matter_code","status"].includes(key)).map(([label,key])=>'<div><dt>'+label+'</dt><dd>'+escape(key==="created_at"?formatAuditIST(m[key]):m[key])+'</dd></div>').join("");
   return '<section class="panel"><h2>Case information</h2><dl class="record-facts">'+details+'</dl><p class="module-note">'+(owner?"":"Assigned matter. ")+'Case and CNR values are recorded metadata, not court-verified.'+(owner?"":" Closed matters are read-only.")+'</p></section>';
 }
-function matterOverview(m,owner,total,upcoming){
+function matterOverview(m,owner,total,upcoming,operational=""){
   const actions='<div class="record-summary-links"><a class="secondary-action" href="'+escape(tabHref(m.id,"hearings"))+'">View hearings</a>'+(m.status==="active"?'<a class="primary-action" href="'+escape(href("/office/hearings/new",{matter_id:m.id}))+'">Schedule hearing</a>':"")+'</div>';
-  return '<div class="matter-overview-grid">'+summaryCards([[owner?"Associated clients":"Associated active clients",total,tabHref(m.id,"clients")]])+matterUpcomingPanel(upcoming,{nextOnly:true,actions})+'</div>'+matterInfo(m,owner);
+  return '<div class="matter-overview-grid">'+summaryCards([[owner?"Associated clients":"Associated active clients",total,tabHref(m.id,"clients")]])+matterUpcomingPanel(upcoming,{nextOnly:true,actions})+'</div>'+operational+matterInfo(m,owner);
 }
 const listHref=(status,page)=>href(BASE,{...(status!=="active"?{status}:{}),...(page>1?{page:String(page)}:{})});
 async function count(db,sql,args){
@@ -145,7 +146,14 @@ async function lifecycleForms(raw,m){
   const forms=await Promise.all(actions.map(async ([action,label,note])=>'<form class="client-edit" method="post" action="'+BASE+'/'+action+'">'+hidden("csrf",await matterFormToken(raw,action,m.id,m.revision))+hidden("id",m.id)+hidden("revision",m.revision)+'<p class="module-note">'+note+'</p><button class="'+(action==="close"||action==="archive"?"danger-action":"primary-action")+'" type="submit">'+label+'</button></form>'));
   return '<section class="panel"><h2>Matter lifecycle</h2>'+forms.join("")+'</section>';
 }
-export async function ownerMatterView(db,p,url,raw,privateQuery=null){
+async function scopedHearingSummary(db,p,id,cfg){
+  if(!cfg?.hearingWorkflowV2)return {upcoming:await matterUpcoming(db,p,id),operational:""};
+  const page=await hearingOperationalPage(db,p,{matterId:id,status:"upcoming"});
+  if(!page)throw Error("Matter hearing summary unavailable");
+  const c=page.counts,link=status=>href("/office/hearings",{matter_id:id,status});
+  return {upcoming:page.records.slice(0,5),operational:summaryCards([["Pending Update",c.overdue,link("overdue")],["Next Date Awaited",c["date-awaited"],link("date-awaited")],["Order Awaited",c["order-awaited"],link("order-awaited")],["Disposed hearing tracks",c.disposed,link("disposed")]])};
+}
+export async function ownerMatterView(db,p,url,raw,privateQuery=null,cfg=null){
   if(p?.role!=="owner"||p.status!=="active"||!p.userId)throw Error("Owner required");
   if(url.pathname===NEW){
     if(!allowedParams(url,[]))return invalid();
@@ -166,7 +174,7 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
     let content="";
     if(tab==="overview"){
       const total=await count(db,"SELECT COUNT(*) AS n"+base,[id]);
-      content=matterOverview(m,true,total,await matterUpcoming(db,p,id));
+      const hearings=await scopedHearingSummary(db,p,id,cfg);content=matterOverview(m,true,total,hearings.upcoming,hearings.operational);
     }else if(tab==="clients"){
       const total=await count(db,"SELECT COUNT(*) AS n"+base,[id]);
       const {page,pages,offset}=pagination(total,pageValue(sectionUrl,"client_page"));
@@ -174,7 +182,7 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
       const linked=clientRecords(clients,{owner:true,emptyMessage:"No linked clients recorded."});
       content='<section class="panel"><div class="panel-head"><h2>Associated clients</h2><span class="muted">'+countLabel(total,"client","clients")+'</span></div>'+linked+nav(page,pages,clients.length,n=>tabHref(id,"clients",{client_page:String(n)}),"Associated client pages")+'</section>'+await addClientsForm(db,raw,m,total);
     }else if(tab==="hearings"){
-      content=matterUpcomingPanel(await matterUpcoming(db,p,id))+matterHearingLinks(p,id,m.status);
+      const hearings=await scopedHearingSummary(db,p,id,cfg);content=hearings.operational+matterUpcomingPanel(hearings.upcoming)+matterHearingLinks(p,id,m.status);
     }else if(tab==="assignments"||tab==="history"){
       const assignmentPages={assigned:pageValue(sectionUrl,"assigned_page"),eligible:pageValue(sectionUrl,"eligible_page"),history:pageValue(sectionUrl,"history_page")};
       content=await ownerAssignmentSection(db,p,raw,m,sectionUrl,assignmentPages,tab);
@@ -205,7 +213,7 @@ export async function ownerMatterView(db,p,url,raw,privateQuery=null){
 
 // P03D.2: never reuse the owner renderer or expose owner form tokens.
 // Missing, inactive and unassigned matters are indistinguishable to associates.
-export async function associateMatterView(db,p,url,raw){
+export async function associateMatterView(db,p,url,raw,cfg=null){
   if(p?.role!=="associate"||p.status!=="active"||!p.userId)throw Error("Associate required");
   const request=detailRequest(url,false);
   if(url.pathname!==DETAIL||!request)return invalid();
@@ -218,14 +226,14 @@ export async function associateMatterView(db,p,url,raw){
   let content="";
   if(tab==="overview"){
     const total=await count(db,"SELECT COUNT(*) AS n"+base,args);
-    content=matterOverview(m,false,total,await matterUpcoming(db,p,id));
+    const hearings=await scopedHearingSummary(db,p,id,cfg);content=matterOverview(m,false,total,hearings.upcoming,hearings.operational);
   }else if(tab==="clients"){
     const total=await count(db,"SELECT COUNT(*) AS n"+base,args);
     const {page,pages,offset}=pagination(total,pageValue(sectionUrl,"client_page"));
     const clients=await rows(db,"SELECT c.client_code,c.display_name,c.client_type"+base+" ORDER BY c.display_name COLLATE NOCASE,c.id LIMIT ? OFFSET ?",[...args,LIMIT,offset]);
     content='<section class="panel"><div class="panel-head"><h2>Associated active clients</h2><span class="muted">'+countLabel(total,"client","clients")+'</span></div>'+clientRecords(clients,{emptyMessage:"No active linked clients in your scope."})+nav(page,pages,clients.length,n=>tabHref(id,"clients",{client_page:String(n)}),"Associated client pages")+'</section>';
   }else if(tab==="hearings"){
-    content=matterUpcomingPanel(await matterUpcoming(db,p,id))+matterHearingLinks(p,id,m.status);
+    const hearings=await scopedHearingSummary(db,p,id,cfg);content=hearings.operational+matterUpcomingPanel(hearings.upcoming)+matterHearingLinks(p,id,m.status);
   }else{
     content=m.status==="active"?await delegatedEditForm(raw,m):'<section class="panel"><h2>Case management</h2><p>Closed matters are read-only.</p></section>';
   }
