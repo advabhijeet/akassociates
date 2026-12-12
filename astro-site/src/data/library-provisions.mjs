@@ -171,17 +171,17 @@ export function resolveCompleteProvisionRelease(input,approvalInput,inventoryInp
   const inv=a.inventory,p=parents.get(inv.instrumentId);
   if(acts.has(inv.instrumentId)||!p||inv.parentSha256!==recordDigest(p)||a.sha256!==recordDigest(inv))fail('duplicate or stale Act inventory approval');
   acts.add(inv.instrumentId);
-  if(inv.verifiedOn>day||a.approvedOn<inv.verifiedOn||a.approvedOn<p.clearance.approvedOn||a.approvedOn>day||inv.reviewOn<day)fail('Act inventory outside review window');
+  if(inv.verifiedOn>day||a.approvedOn<inv.verifiedOn||a.approvedOn<p.clearance.approvedOn||a.approvedOn>day||inv.reviewOn<day||p.versions.at(-1).reviewOn<day)fail('Act inventory outside review window');
   verifyRefs(inv.evidence,parents,inv.verifiedOn);
   // A parent inventory must include its home territory. Supplemental territories
   // are explicitly enumerated; completeness is an editorial source review.
-  if(!inv.entries.some(e=>e.territory==='india'||e.territory===p.jurisdiction.region.toLowerCase()))fail('missing home territory inventory');
+  if(!inv.entries.some(e=>e.territory===p.jurisdiction.region.toLowerCase().replace(/[^a-z0-9]+/g,'-')))fail('missing home territory inventory');
   for(const e of inv.entries){
    const k=provisionKey(e),r=byKey.get(k);
    if(e.instrumentId!==inv.instrumentId||seen.has(k)||!r)fail('missing, duplicate or foreign expected provision '+k);
    const s=r.snapshots.at(-1),c=r.commentaries.at(-1),ap=approvalInput.records.find(x=>provisionKey(x.provision)===k);
    if((e.disposition==='omission')!==(s.status==='omitted'))fail('inventory disposition mismatch '+k);
-   if(s.verifiedOn>day||c.verifiedOn>day||ap.approvedOn>day||s.reviewOn<day||c.reviewOn<day||s.status==='operative'&&s.effectiveUntil&&s.effectiveUntil<=day)fail('provision outside current review window '+k);
+   if(s.verifiedOn>day||c.verifiedOn>day||ap.approvedOn>day||s.reviewOn<day||c.reviewOn<day||s.status==='operative'&&s.effectiveUntil&&s.effectiveUntil<=day||s.status==='awaiting-commencement'&&s.effectiveFrom&&s.effectiveFrom<=day)fail('provision outside current review window '+k);
    seen.add(k);orderedRecords.push(r);
   }
  }
