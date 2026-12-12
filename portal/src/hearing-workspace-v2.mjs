@@ -1,6 +1,6 @@
 // UI-02B.3B candidate. All workflow selection is server-rendered; no dynamic JS.
 import {hearingOperationalPage,hearingOperationalDetail,parseHearingOperationalQuery,HEARING_FILTERS} from "./hearing-operational-read.mjs";
-import {hearingRecords} from "./hearing-ui.mjs";
+import {hearingRecords,hearingStatusFilter} from "./hearing-ui.mjs";
 import {summaryCards} from "./workspace-summary.mjs";
 import {associateMatterScope} from "./associate-scope.mjs";
 import {draftSection} from "./draft-directory.mjs";
@@ -214,9 +214,9 @@ export async function hearingWorkspaceV2(db,p,url,raw){
     const result=await hearingOperationalPage(db,p,q);if(!result)return missing();
     const filter=(status,page=1)=>href(BASE,{...(q.matterId?{matter_id:q.matterId}:{}),status,...(page>1?{page}:{})});
     const cards=summaryCards(["today","week","overdue","date-awaited","order-awaited","upcoming"].map(k=>[HEARING_FILTERS[k],result.counts[k],filter(k)]));
-    const controls='<nav class="record-tabs hearing-filters" aria-label="Hearing status filters">'+Object.entries(HEARING_FILTERS).filter(([k])=>k!=="pending-update").map(([k,label])=>'<a href="'+esc(filter(k))+'"'+(q.status===k||k==="overdue"&&q.status==="pending-update"?' aria-current="page"':'')+'>'+esc(label)+'</a>').join("")+'</nav>';
+    const controls=hearingStatusFilter(Object.entries(HEARING_FILTERS).filter(([k])=>k!=="pending-update"),q.status==="pending-update"?"overdue":q.status,q.matterId);
     const context=result.matter?link(href("/office/matters/detail",{id:result.matter.id}),"Return to matter")+(result.matter.status==="active"?' · '+link(href(BASE+"/new",{matter_id:result.matter.id}),"Schedule independent hearing"):""):note("Schedule a hearing from an active matter.");
-    return {status:200,html:cards+panel(result.matter?result.matter.matter_code+" · "+result.matter.title:"Hearing directory",context+note(result.total+" matching hearings. Operational queues include active matters only.")+controls+hearingRecords(result.records)+nav(result,n=>filter(q.status,n),"Hearing directory pages")),postForms:false};
+    return {status:200,html:cards+panel(result.matter?result.matter.matter_code+" · "+result.matter.title:"Hearing directory",context+note(result.total+" matching hearings. Operational queues include active matters only.")+controls+hearingRecords(result.records)+nav(result,n=>filter(q.status,n),"Hearing directory pages")),filterForm:true,postForms:false};
   }
   const owner=p.role==="owner",q=parseHearingV2Detail(url,owner);if(!q)return invalid();
   const day=todayIST(),projection=await hearingOperationalDetail(db,p,q.id,{day});if(!projection)return missing();
