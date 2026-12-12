@@ -205,7 +205,20 @@
       ],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Official India Code locator and corroborating Act metadata; supplied consolidation not independently matched.",
+        "textualIntegrity": "Readable 52-page consolidation, but contents entry for principal s26 conflicts with body; s87 printed despite judicial invalidation.",
+        "legalCurrency": "Principal Act reference only; explicit judicial, Bihar and Mediation qualifications. No representation as complete current text.",
+        "technicalIntegrity": "Strict parse and all pages rendered; unsigned, no independent bytes; not approved for hosting.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Keep edition cutoff unknown; do not use as unqualified operative transcription. Recheck subsequent amendments and 15 December dependencies.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     },
     {
       "key": "a2015",
@@ -275,7 +288,20 @@
       ],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Government repealed-Act archive corroborates supplied PRS reproduction; byte identity not established.",
+        "textualIntegrity": "15-page historical enacted text reviewed; original title, dates and transition wording corroborated.",
+        "legalCurrency": "Historical repealed amendment; savings and transitional effect require qualification.",
+        "technicalIntegrity": "Unsigned reproduction, xref warning, readable; no hosting approval.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Use government archive, not PRS as issuing authority. Include repeal/savings and HCC caveat.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     },
     {
       "key": "a2019",
@@ -409,7 +435,20 @@
       ],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Gazette locator and official commencement sources corroborate supplied Act identity; exact official bytes pending.",
+        "textualIntegrity": "Nine pages rendered; section 16 identified and included in uncertainty.",
+        "legalCurrency": "Staged commencement; sections 13/15 judicially invalidated; further commencement of 2/3/14/16 not established.",
+        "technicalIntegrity": "Signed bytes verified cryptographically; historical trust unverified; no hosting approval.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Preserve appointed dates separately from operative effect; check later notices before any categorical claim.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     },
     {
       "key": "a2021",
@@ -512,7 +551,20 @@
       ],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Gazette locator corroborates supplied Act identity; exact official bytes pending.",
+        "textualIntegrity": "Two pages rendered; retrospective proviso and sections 3–5 verified.",
+        "legalCurrency": "Historical repealed amendment; savings and Part IA timing; no automatic stay on mere filing.",
+        "technicalIntegrity": "Signed bytes cryptographically valid; historical trust unverified; no hosting approval.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Distinguish general deemed date from retrospective s36(3) proviso and later repeal.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     },
     {
       "key": "n1996",
@@ -574,7 +626,20 @@
       "dependencies": [],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Owner-reported eGazette search retrieval, precise bibliography and India Code metadata; independent archive access failed.",
+        "textualIntegrity": "Bilingual historical scan legible, substantive page complete, second page blank.",
+        "legalCurrency": "Appointed commencement 22 August 1996; not a current consolidation.",
+        "technicalIntegrity": "Unsigned paper-era scan; strict parse/render passed; no hosting approval.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Use archive link plus exact search particulars; do not imply a direct download or independent matching.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     },
     {
       "key": "n2019",
@@ -640,7 +705,20 @@
       "dependencies": [],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Official Ministry locator and extracted notification text; older eGazette copy retained as evidence only; exact Ministry bytes pending.",
+        "textualIntegrity": "New reproduction and earlier English rendered page match; appointed section list corroborated.",
+        "legalCurrency": "Historical appointed date and scope; HCC qualifications for amendment ss13/15.",
+        "technicalIntegrity": "Ministry copy has no embedded signature; old binary signature invalid; neither cleared for hosting.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Prefer Ministry locator; disclose distinction from older invalid-signature file; no authenticated-binary claim.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     },
     {
       "key": "n2023",
@@ -699,7 +777,20 @@
       "dependencies": [],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Independent verified HTTPS Ministry acquisition matches supplied bytes.",
+        "textualIntegrity": "Two pages rendered, English operative text confirmed.",
+        "legalCurrency": "Section 10 only; no inference about actual Council constitution or other commencement.",
+        "technicalIntegrity": "Cryptographic signature valid; historical trust unverified; 12 QPDF warnings.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Separate link-only reference from QPDF/signature review for hosting.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     },
     {
       "key": "repeal",
@@ -781,7 +872,20 @@
       ],
       "proposedPublication": "link-only",
       "editorialDecision": "pending",
-      "hostingDecision": "not-approved"
+      "hostingDecision": "not-approved",
+      "sourceAssessment": {
+        "provenance": "Correct Gazette locator and enacted reproduction evidence; exact official bytes pending.",
+        "textualIntegrity": "Seven pages visually reviewed; signed/current rendering and extraction match; extracted overlapping Bill text not authoritative.",
+        "legalCurrency": "Assent-date commencement under GCA s5; both 2015/2021 Acts repealed subject to savings; no reversal of incorporated amendments.",
+        "technicalIntegrity": "Signed revision valid, 11308 unsigned trailing bytes; historical trust unverified; no hosting approval.",
+        "recommendation": "qualified-link-only-review",
+        "remainingReview": "Require rendered enacted text, not raw extraction, for repeal/savings and postal-service claims; corroborate before approval.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     }
   ],
   "withheld": [
@@ -834,7 +938,26 @@
       },
       "editorialDecision": "pending",
       "hostingDecision": "not-approved",
-      "qualification": "Original text establishes omission throughout Bihar as enacted; later legislative history and territorial applicability not certified. Do not infer repeal of Limitation Act application."
+      "qualification": "Original text establishes omission throughout Bihar as enacted; later legislative history and territorial applicability not certified. Do not infer repeal of Limitation Act application.",
+      "sourceAssessment": {
+        "provenance": "Official Bihar Vidhan Sabha locator; supplied scan, independent bytes pending.",
+        "textualIntegrity": "Two PDF pages/three Gazette pages; faded but operative text legible.",
+        "legalCurrency": "Historical extent and commencement verified; later legislative history and present territorial applicability not established.",
+        "technicalIntegrity": "Unsigned historical scan; strict parse/render passed; no hosting approval.",
+        "recommendation": "deferred-current-law-review",
+        "remainingReview": "No deferral solely for scan quality. Review subsequent Bihar amendments and territorial application; historical-only reference may be reconsidered separately.",
+        "assessedOn": "2026-12-13",
+        "evidenceDocuments": [
+          "LIB-016-ARBITRATION-SOURCE-REVIEW.md",
+          "LIB-016C-LEGAL-CURRENCY-REVIEW.md"
+        ]
+      }
     }
-  ]
+  ],
+  "sourceVerificationPolicy": {
+    "document": "docs/planning/LIB-016E-SOURCE-VERIFICATION-POLICY.md",
+    "commit": "d228530e5f8f5f83c23c9528ca9bdea36e306459",
+    "assessedOn": "2026-12-13",
+    "scope": "Research-stage link-only eligibility assessment; does not grant individual editorial or hosting approval."
+  }
 }
