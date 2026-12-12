@@ -2,12 +2,12 @@
 import {presentationEvidence,provisionLabel} from '../data/library-provision-navigation.mjs';
 const {entry,parents,preview=false}=Astro.props;
 const {parent,record,snapshot:s,commentary:c,previous,next,siblings,related}=entry;
-const labels={'operative':'Operative','historical':'Historical text','awaiting-commencement':'Awaiting commencement','judicially-invalidated':'Judicially invalidated','repealed':'Repealed','verification-pending':'Verification pending'};
+const labels={'operative':'Operative','historical':'Historical text','awaiting-commencement':'Awaiting commencement','judicially-invalidated':'Judicially invalidated','repealed':'Repealed','omitted':'Omitted','verification-pending':'Verification pending'};
 const date=d=>d??'Not established';
 const sources=refs=>refs.map(e=>presentationEvidence(e,parents));
-const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slug+'.html';
+const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slug+'.html#annotated-provisions';
 ---
-<div class="provision-reader" data-provision-reader data-provision-preview={preview?'true':undefined}>
+<div class="provision-reader" data-provision-reader data-library-mode={preview?undefined:process.env.AK_BUILD_TARGET==='production'?'public':'published-only'} data-provision-preview={preview?'true':undefined}>
  <header class="provision-mast">
   <div class="wrap">
    <nav aria-label="Breadcrumb" class="provision-crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-library.html">Legal Library</a><span aria-hidden="true">/</span><a href={parentHref}>{parent.title}</a></nav>
@@ -35,9 +35,9 @@ const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slu
    <article class="provision-main">
     <p class="provision-notice"><strong>{labels[s.status]}:</strong> {s.statusNote} Read the wording with its recorded legal status and territorial scope. This is not an official certified copy.</p>
     <section id="statutory-text">
-     <p class="eyebrow">01 / Statutory wording</p><h2>Statutory text</h2>
-     <p class="provision-meta">{s.representation==='source-transcription'?'Source transcription':'Editorial consolidation'} · {s.language==='en'?'English':'Hindi'} · Statutory version {s.version}</p>
-     <div class="statute-block" lang={s.language}><pre data-statutory-text>{s.text}</pre></div>
+     <p class="eyebrow">01 / Statutory wording</p><h2>{s.representation==='omission-notice'?'Omission record':'Statutory text'}</h2>
+     <p class="provision-meta">{s.representation==='source-transcription'?'Source transcription':s.representation==='omission-notice'?'Editorial omission notice — not statutory wording':'Editorial consolidation'} · {s.language==='en'?'English':'Hindi'} · Statutory version {s.version}</p>
+     <div class="statute-block" lang={s.language}><pre data-statutory-text><span>{s.text}</span></pre></div>
      <p class="provision-meta">{s.formattingNote}</p>
      <ul class="provision-evidence">{sources(s.sourceEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul>
     </section>
@@ -50,7 +50,7 @@ const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slu
     </section>
     {c.judgments.length>0&&<section id="judgments"><p class="eyebrow">03 / Judicial interpretation</p><h2>Relevant judgments</h2>{c.judgments.map(j=>{const e=presentationEvidence(j.source,parents);return <div><h3>{j.title}</h3><p class="provision-text">{j.holding}</p><a href={e.url} rel="external">{e.title} · {e.pinpoint}</a></div>})}</section>}
     <section id="legal-status"><h2>Legal status &amp; version history</h2><dl class="provision-facts"><div><dt>Effective from</dt><dd>{date(s.effectiveFrom)}</dd></div><div><dt>Effective until (exclusive)</dt><dd>{s.effectiveUntil??'No end date recorded'}</dd></div><div><dt>Text verified</dt><dd>{s.verifiedOn}</dd></div><div><dt>Commentary verified</dt><dd>{c.verifiedOn}</dd></div><div><dt>Next review</dt><dd>{[s.reviewOn,c.reviewOn].sort()[0]}</dd></div></dl>
-     {record.snapshots.length>1&&<details><summary>Earlier statutory versions (historical reference)</summary>{record.snapshots.slice(0,-1).reverse().map(v=><div><h3>Version {v.version} — {labels[v.status]}</h3><p>{v.statusNote} · {date(v.effectiveFrom)} to {date(v.effectiveUntil)}</p><pre class="statute-block" lang={v.language}>{v.text}</pre><ul>{sources(v.sourceEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul></div>)}</details>}
+     {record.snapshots.length>1&&<details><summary>Earlier statutory versions (historical reference)</summary>{record.snapshots.slice(0,-1).reverse().map(v=><div><h3>Version {v.version} — {labels[v.status]}</h3><p>{v.statusNote} · {date(v.effectiveFrom)} to {date(v.effectiveUntil)}</p><pre class="statute-block" lang={v.language}><span>{v.text}</span></pre><ul>{sources(v.sourceEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul></div>)}</details>}
     </section>
     <section id="sources"><h2>Sources and verification</h2><h3>Legal status evidence</h3><ul class="provision-evidence">{sources(s.legalEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul><h3>Commentary references</h3><ul class="provision-evidence">{sources(c.evidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul><details><summary>Text fingerprint and commentary version</summary><p class="provision-hash">SHA-256: {s.textSha256}</p><p>Commentary version {c.version}, bound to statutory version {c.statutoryVersion}.</p></details></section>
     {related.length>0&&<section><h2>Related provisions</h2><ul>{related.map(p=><li><a href={p.href}>{p.label} — {p.snapshot.heading}</a></li>)}</ul></section>}
