@@ -6,6 +6,7 @@ import {readFileSync,readdirSync,mkdirSync} from "node:fs";
 import {createRequire} from "node:module";
 import {resolve} from "node:path";
 import {createHash} from "node:crypto";
+import {createServer} from "node:http";
 import {createAuthHandler} from "../src/auth.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
 const toolDir=process.argv[2],output=process.argv[3]??"ui05-browser-results";
@@ -47,21 +48,40 @@ const handler=createAuthHandler({verifyAccess:async token=>{
   return {issuer:accessIssuer,subject:token,email:token+"@example.test"};
 }});
 let checks=0;
+// Use a real loopback HTTP transport for native redirect navigation.
+// Translate only the test origin, never weaken application CSP or CSRF.
+// The HTTP server never makes outbound requests.
+const server=createServer(async(req,res)=>{
+  try{
+    const role=req.headers.cookie?.match(/(?:^|;\s*)__Host-ak_session=([A-Za-z0-9_-]+)/)?.[1];
+    const staff=Object.keys(tokens).find(k=>tokens[k]===role&&k!=="client");
+    const hs=new Headers();
+    for(const [k,v] of Object.entries(req.headers))if(v!==undefined)hs.set(k,Array.isArray(v)?v.join(", "):v);
+    hs.delete("cf-access-jwt-assertion");
+    if(staff)hs.set("Cf-Access-Jwt-Assertion",staff);
+    if(hs.get("origin")===browserOrigin)hs.set("origin",origin);
+    const chunks=[];for await(const chunk of req)chunks.push(chunk);
+    const url=new URL(req.url,browserOrigin);
+    if(url.origin!==browserOrigin){res.writeHead(400);res.end();return;}
+    if(url.pathname==="/favicon.ico"){res.writeHead(204);res.end();return;}
+    const response=await handler(new Request(origin+url.pathname+url.search,{method:req.method,headers:hs,...(["GET","HEAD"].includes(req.method)?{}:{body:Buffer.concat(chunks)})}),env,json,headers);
+    if(!response)throw Error("Synthetic router not available");
+    const out=Object.fromEntries(response.headers);
+    if(out.location?.startsWith(origin+"/"))out.location=browserOrigin+out.location.slice(origin.length);
+    res.writeHead(response.status,out);
+    res.end(await response.text());
+  }catch(e){console.error("UI-05 loopback adapter",e.message);res.writeHead(500);res.end("Synthetic adapter failure");}
+});
+await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+const browserOrigin="http://127.0.0.1:"+server.address().port;
 async function contextFor(browser,role){
   const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:"block",reducedMotion:"reduce"});
-  await context.addCookies([{name:"__Host-ak_session",value:tokens[role],url:origin,secure:true,httpOnly:true,sameSite:"Lax"}]);
-  // Every request is intercepted, including redirects and assets. Never contact
-  // the real hostname. Only the synthetic Access assertion is supplied here.
+  await context.addCookies([{name:"__Host-ak_session",value:tokens[role],url:browserOrigin,secure:true,httpOnly:true,sameSite:"Lax"}]);
+  // Loopback is a trustworthy origin in Chromium. Prevent all non-local traffic,
+  // including navigation to production or staging.
   await context.route("**/*",async route=>{
-    const q=route.request(),url=new URL(q.url());
-    if(url.origin!==origin){await route.abort();return;}
-    if(url.pathname==="/favicon.ico"){await route.fulfill({status:204,body:""});return;}
-    const hs=new Headers(await q.allHeaders());
-    hs.delete("Cf-Access-Jwt-Assertion");
-    if(role!=="client")hs.set("Cf-Access-Jwt-Assertion",role);
-    const response=await handler(new Request(q.url(),{method:q.method(),headers:hs,...(["GET","HEAD"].includes(q.method())?{}:{body:q.postData()??""})}),env,json,headers);
-    if(!response)throw Error("Synthetic router not available");
-    await route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:await response.text()});
+    if(new URL(route.request().url()).origin===browserOrigin)await route.continue();
+    else await route.abort();
   });
   const page=await context.newPage(),errors=[];
   page.on("pageerror",e=>errors.push(e.message));
@@ -69,7 +89,7 @@ async function contextFor(browser,role){
   return {context,page,errors};
 }
 async function go(page,path,status=200){
-  const response=await page.goto(origin+path,{waitUntil:"domcontentloaded"});
+  const response=await page.goto(browserOrigin+path,{waitUntil:"domcontentloaded"});
   assert.equal(response.status(),status,path);
   assert.equal(response.headers()["cache-control"],"no-store",path);
   if(status===200){
@@ -181,4 +201,4 @@ async function main(type,name,widths){
 try{
   await main(chromium,"chromium",[1280,1024,768,600,390,320]);
   console.log("UI-05 browser acceptance passed: "+checks+" viewport/page checks; Chromium native workflow and role checks.");
-}finally{sql.close();}
+}finally{await new Promise(resolve=>server.close(resolve));sql.close();}
