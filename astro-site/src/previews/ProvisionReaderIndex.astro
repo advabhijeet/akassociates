@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {previewEntries} from './provision-fixtures.mjs';
+const entries=previewEntries();
+---
+<BaseLayout title="Annotated reader — Synthetic preview | Chambers of AK" description="Development-only provision navigation demonstration.">
+ <div class="wrap" style="padding-block:2rem" data-provision-preview="true">
+ <p class="eyebrow">Development preview — not legislation</p>
+ <h1>Annotated statutory reader</h1><p>All content on this preview is synthetic and must not be deployed or indexed.</p>
+ <ul>{entries.map(e=><li><a href={e.href}>{e.label} — {e.snapshot.heading}</a></li>)}</ul>
+ </div>
+</BaseLayout>
