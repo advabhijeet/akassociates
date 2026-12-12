@@ -1,0 +1,77 @@
+---
+import {presentationEvidence,provisionLabel} from '../data/library-provision-navigation.mjs';
+const {entry,parents,preview=false}=Astro.props;
+const {parent,record,snapshot:s,commentary:c,previous,next,siblings,related}=entry;
+const labels={'operative':'Operative','historical':'Historical text','awaiting-commencement':'Awaiting commencement','judicially-invalidated':'Judicially invalidated','repealed':'Repealed','verification-pending':'Verification pending'};
+const date=d=>d??'Not established';
+const sources=refs=>refs.map(e=>presentationEvidence(e,parents));
+const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slug+'.html';
+---
+<div class="provision-reader" data-provision-reader data-provision-preview={preview?'true':undefined}>
+ <header class="provision-mast">
+  <div class="wrap">
+   <nav aria-label="Breadcrumb" class="provision-crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-library.html">Legal Library</a><span aria-hidden="true">/</span><a href={parentHref}>{parent.title}</a></nav>
+   <p class="eyebrow">Annotated statutory reference · {record.territory==='india'?'India':record.territory}</p>
+   <h1>{entry.label} — {s.heading}</h1>
+   <p>{parent.title} · {parent.officialNumber}</p>
+   <p class="provision-status">{labels[s.status]} · Verified <time datetime={s.verifiedOn}>{s.verifiedOn}</time></p>
+  </div>
+ </header>
+ <div class="wrap provision-content">
+  {preview&&<p class="provision-notice" role="note"><strong>Development preview — synthetic test text only.</strong> Not an actual statute. This page must not be deployed or indexed.</p>}
+  <div class="provision-layout">
+   <aside class="provision-sidebar">
+    <details open>
+     <summary>Browse provisions</summary>
+     <label for="provision-search">Find a section or heading</label>
+     <input id="provision-search" type="search" placeholder="e.g. 15 or payment" autocomplete="off" aria-controls="provision-list"/>
+     <p id="provision-results" aria-live="polite" class="provision-count">{siblings.length} available</p>
+     <nav id="provision-list" aria-label="Available provisions">
+      {siblings.map(p=><a href={p.href} aria-current={p.key===entry.key?'page':undefined} data-provision-item data-search={p.label+' '+p.snapshot.heading}><strong>{p.label}</strong><span>{p.snapshot.heading}</span></a>)}
+     </nav>
+    </details>
+    <nav aria-label="On this page" class="provision-toc"><a href="#statutory-text">Statutory text</a><a href="#explanation">Explanation</a>{c.judgments.length>0&&<a href="#judgments">Judgments</a>}<a href="#legal-status">Legal status &amp; history</a><a href="#sources">Sources</a></nav>
+   </aside>
+   <article class="provision-main">
+    <p class="provision-notice"><strong>{labels[s.status]}:</strong> {s.statusNote} Read the wording with its recorded legal status and territorial scope. This is not an official certified copy.</p>
+    <section id="statutory-text">
+     <p class="eyebrow">01 / Statutory wording</p><h2>Statutory text</h2>
+     <p class="provision-meta">{s.representation==='source-transcription'?'Source transcription':'Editorial consolidation'} · {s.language==='en'?'English':'Hindi'} · Statutory version {s.version}</p>
+     <div class="statute-block" lang={s.language}><pre data-statutory-text>{s.text}</pre></div>
+     <p class="provision-meta">{s.formattingNote}</p>
+     <ul class="provision-evidence">{sources(s.sourceEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul>
+    </section>
+    <section id="explanation">
+     <p class="eyebrow">02 / Editorial commentary</p><h2>Explanation</h2>
+     <p class="provision-text">{c.explanation}</p>
+     {c.subsections.map(x=><div class="provision-subsection"><h3>{x.label}</h3><p class="provision-text">{x.explanation}</p></div>)}
+     {c.illustrations.length>0&&<><h3>Practical illustrations</h3>{c.illustrations.map(x=><p class="provision-illustration provision-text">{x}</p>)}</>}
+     {c.qualifications.length>0&&<><h3>Qualifications</h3><ul>{c.qualifications.map(x=><li>{x}</li>)}</ul></>}
+    </section>
+    {c.judgments.length>0&&<section id="judgments"><p class="eyebrow">03 / Judicial interpretation</p><h2>Relevant judgments</h2>{c.judgments.map(j=>{const e=presentationEvidence(j.source,parents);return <div><h3>{j.title}</h3><p class="provision-text">{j.holding}</p><a href={e.url} rel="external">{e.title} · {e.pinpoint}</a></div>})}</section>}
+    <section id="legal-status"><h2>Legal status &amp; version history</h2><dl class="provision-facts"><div><dt>Effective from</dt><dd>{date(s.effectiveFrom)}</dd></div><div><dt>Effective until (exclusive)</dt><dd>{s.effectiveUntil??'No end date recorded'}</dd></div><div><dt>Text verified</dt><dd>{s.verifiedOn}</dd></div><div><dt>Commentary verified</dt><dd>{c.verifiedOn}</dd></div><div><dt>Next review</dt><dd>{[s.reviewOn,c.reviewOn].sort()[0]}</dd></div></dl>
+     {record.snapshots.length>1&&<details><summary>Earlier statutory versions (historical reference)</summary>{record.snapshots.slice(0,-1).reverse().map(v=><div><h3>Version {v.version} — {labels[v.status]}</h3><p>{v.statusNote} · {date(v.effectiveFrom)} to {date(v.effectiveUntil)}</p><pre class="statute-block" lang={v.language}>{v.text}</pre><ul>{sources(v.sourceEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul></div>)}</details>}
+    </section>
+    <section id="sources"><h2>Sources and verification</h2><h3>Legal status evidence</h3><ul class="provision-evidence">{sources(s.legalEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul><h3>Commentary references</h3><ul class="provision-evidence">{sources(c.evidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul><details><summary>Text fingerprint and commentary version</summary><p class="provision-hash">SHA-256: {s.textSha256}</p><p>Commentary version {c.version}, bound to statutory version {c.statutoryVersion}.</p></details></section>
+    {related.length>0&&<section><h2>Related provisions</h2><ul>{related.map(p=><li><a href={p.href}>{p.label} — {p.snapshot.heading}</a></li>)}</ul></section>}
+    {c.dependencies.length>0&&<section><h2>Further reading</h2><ul>{c.dependencies.map(d=><li><a href={d.href}>{d.reason}</a></li>)}</ul></section>}
+    <nav aria-label="Previous and next provisions" class="provision-pager">{previous?<a href={previous.href}>← {previous.label}</a>:<span/>}<a href={parentHref}>All provisions</a>{next?<a href={next.href}>{next.label} →</a>:<span/>}</nav>
+    <p class="provision-meta">Original editorial commentary by Chambers of AK. General legal information only; not legal advice or solicitation. <a href="/disclaimer.html">Full disclaimer</a>.</p>
+   </article>
+  </div>
+ </div>
+</div>
+<script>
+const input=document.querySelector<HTMLInputElement>('#provision-search');
+const count=document.querySelector('#provision-results');
+const items=[...document.querySelectorAll<HTMLElement>('[data-provision-item]')];
+input?.addEventListener('input',()=>{
+ const q=input.value.trim().toLocaleLowerCase();
+ let visible=0;
+ for(const a of items){a.hidden=!(a.dataset.search??'').toLocaleLowerCase().includes(q);if(!a.hidden)visible++;}
+ if(count)count.textContent=visible+' available';
+});
+</script>
+<style>
+.provision-mast{background:#090909;color:#f4f0e7;border-bottom:1px solid #987744;padding:clamp(1.25rem,3vw,2.5rem) 0}.provision-mast h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.14;margin:.4rem 0;overflow-wrap:anywhere}.provision-mast .eyebrow,.provision-crumb a,.provision-status{color:#dfbd7e}.provision-crumb{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.8rem;margin-bottom:1rem}.provision-mast p{margin:.4rem 0}.provision-content{padding-block:1.25rem 3rem}.provision-layout{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(1rem,3vw,2rem)}.provision-sidebar{min-width:0}.provision-sidebar details{border:1px solid var(--line);background:var(--surface);padding:.8rem}.provision-sidebar summary{cursor:pointer;font-weight:600;min-height:44px;padding:.5rem 0}.provision-sidebar label{display:block;font-size:.82rem;margin:.4rem 0}.provision-sidebar input{width:100%;min-height:44px;padding:.55rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-sizing:border-box}.provision-count{font-size:.8rem;color:var(--muted)}#provision-list{max-height:52vh;overflow-y:auto}#provision-list a{display:grid;gap:.1rem;padding:.55rem .35rem;border-bottom:1px solid var(--line);font-size:.85rem;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}#provision-list a[hidden]{display:none}#provision-list a[aria-current=page]{border-left:3px solid var(--gold-line);padding-left:.55rem;background:var(--surface);color:var(--gold)}#provision-list span{color:var(--muted)}.provision-toc{display:grid;gap:.4rem;padding:.8rem;font-size:.85rem}.provision-toc a,.provision-main a{color:var(--gold)}.provision-main{min-width:0;overflow-wrap:anywhere}.provision-main section{padding:1.25rem 0;border-bottom:1px solid var(--line);scroll-margin-top:7rem}.provision-main h2{font-size:clamp(1.5rem,3vw,2rem);margin:.2rem 0 .6rem}.provision-main h3{font-size:1.1rem;margin:1rem 0 .5rem}.provision-notice{border:1px solid var(--line);border-left:3px solid var(--gold-line);padding:.75rem 1rem;background:var(--surface);font-size:.9rem}.statute-block{border:1px solid var(--line);border-left:3px solid var(--gold-line);padding:clamp(.85rem,2vw,1.4rem);background:var(--surface)}.statute-block pre,pre.statute-block{font:inherit;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.provision-meta{color:var(--muted);font-size:.82rem}.provision-text{white-space:pre-line;line-height:1.7}.provision-illustration{border-left:2px solid var(--gold-line);padding:.75rem;background:var(--surface)}.provision-evidence{font-size:.88rem;padding-left:1.25rem}.provision-facts div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.5rem;border-bottom:1px solid var(--line)}.provision-facts dd{margin:0}.provision-hash{font-size:.8rem;overflow-wrap:anywhere}.provision-pager{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center;margin-top:1.25rem}.provision-pager a{padding:.65rem .3rem;border:1px solid var(--line);min-height:44px}.provision-reader a:focus-visible,.provision-reader input:focus-visible,.provision-reader summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(max-width:800px){.provision-layout{grid-template-columns:1fr}.provision-toc{display:flex;flex-wrap:wrap}#provision-list{max-height:32vh}}@media(max-width:400px){.provision-facts div{grid-template-columns:1fr}.provision-pager{grid-template-columns:1fr}.provision-pager span{display:none}}
+</style>
