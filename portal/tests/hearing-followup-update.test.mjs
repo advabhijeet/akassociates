@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync,readdirSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {followupUpdateToken,mutateFollowupUpdate,parseFollowupUpdate,validFollowupChronology} from "../src/hearing-followup-update.mjs";
+import {followupUpdateToken,mutateFollowupUpdate,parseFollowupUpdate,validFollowupChronology,followupActionToken,mutateFollowupAction} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
 
 const origin="https://portal-staging.chambersofak.in",raw="a".repeat(43);
@@ -26,7 +26,14 @@ function fixture(role="owner"){
   const post=f=>mutateFollowupUpdate(db,p,access,raw,new Request(origin+"/office/hearings/workflow/update",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin);
   const get=(q,...a)=>sql.prepare(q).get(...a);
   const state=()=>Object.fromEntries(["hearings","hearing_history","hearing_revision_history","hearing_followups","hearing_followup_history","audit_events","hearing_publications","hearing_publication_withdrawals","hearing_client_drafts","hearing_client_draft_versions","matters"].map(t=>[t,sql.prepare("SELECT * FROM "+t+" ORDER BY rowid").all()]));
-  return {sql,form,post,get,state,before:fn=>{beforeBatch=fn;}};
+  const actionForm=async(action,overrides={})=>{
+    const h=get("SELECT * FROM hearings WHERE id=?",overrides.id??"source");
+    const current=get("SELECT * FROM hearing_followups WHERE source_hearing_id=?",h.id);
+    const f={id:h.id,revision:h.revision,matter_revision:"initial",followup_revision:current?.revision_audit_id??"initial",disposition:h.disposition??(h.status==="cancelled"?"cancelled":"heard"),next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial",reason:"Court communication verified",fact_date:date(-1),...(current?.reason_code?{reason_code:current.reason_code}:{}),...overrides};
+    f.csrf=await followupActionToken(raw,action,f.id,f.revision,f.matter_revision,f.followup_revision);return f;
+  };
+  const actionPost=(action,f)=>mutateFollowupAction(db,p,access,raw,new Request(origin+"/office/hearings/workflow/"+action,{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin,action);
+  return {sql,form,post,get,state,actionForm,actionPost,before:fn=>{beforeBatch=fn;}};
 }
 test("HW-02B.2 strict disposition and action matrix, duplicate fields and Owner-only notes",()=>{
   for(const disposition of ["heard","adjourned","cancelled"])for(const next_kind of ["date_fixed","date_awaited","order_awaited","disposed"]){
@@ -188,5 +195,73 @@ test("HW-02B.2 signed form rejects tampering and stale source revision without m
     assert.deepEqual(f.state(),before);
     f.sql.prepare("UPDATE hearings SET revision=? WHERE id='source'").run(crypto.randomUUID());
     const stale=f.state();assert.equal((await f.post(form)).status,409);assert.deepEqual(f.state(),stale);
+  }finally{f.sql.close();}
+});
+
+test("HW-02B.3 awaited date resolution appends exact previous history and rejects stale/replayed forms",async()=>{
+  const f=fixture("associate");try{
+    assert.equal((await f.post(await f.form())).status,303);
+    const initial=f.state(),form=await f.actionForm("resolve-followup");
+    assert.equal((await f.actionPost("resolve-followup",form)).status,303);
+    const after=f.state(),current=f.get("SELECT * FROM hearing_followups");
+    assert.equal(current.successor_hearing_id,"target");
+    assert.equal(after.hearing_followup_history.length,2);
+    assert.equal(after.hearing_followup_history[1].previous_snapshot,initial.hearing_followup_history[0].resulting_snapshot);
+    assert.equal(after.hearing_followup_history[1].previous_revision_audit_id,initial.hearing_followups[0].revision_audit_id);
+    assert.equal(f.get("SELECT outcome FROM hearings WHERE id='source'").outcome,"Arguments heard");
+    assert.equal((await f.actionPost("resolve-followup",form)).status,409);assert.deepEqual(f.state(),after);
+  }finally{f.sql.close();}
+});
+test("HW-02B.3 reserved order receipt can record disposal without inventing a hearing or closing matter",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form({next_kind:"order_awaited",successor_mode:"none",next_note:"Judgment reserved"}))).status,303);
+    const form=await f.actionForm("resolve-followup",{next_kind:"disposed",reason:"Final order received"});
+    for(const k of ["successor_mode","successor_id","successor_revision"])delete form[k];
+    assert.equal((await f.actionPost("resolve-followup",form)).status,303);
+    assert.equal(f.get("SELECT next_kind FROM hearing_followups").next_kind,"disposed");
+    assert.equal(f.get("SELECT COUNT(*) n FROM hearings").n,4);
+    assert.equal(f.get("SELECT status FROM matters WHERE id='m'").status,"active");
+    const snap=JSON.parse(f.state().hearing_followup_history[1].resulting_snapshot);
+    assert.equal(snap.fact_date,date(-1));assert.equal(snap.action_reason,"Final order received");
+  }finally{f.sql.close();}
+});
+test("HW-02B.3 Owner-only explicit legacy classification and enrichment preserves before snapshot",async()=>{
+  const f=fixture();try{
+    f.sql.exec("UPDATE hearings SET status='completed' WHERE id='source'");
+    const form=await f.actionForm("enrich-followup",{legacy_outcome:"Verified substantive arguments"});
+    assert.equal((await f.actionPost("enrich-followup",form)).status,303);
+    assert.equal(f.get("SELECT disposition FROM hearings WHERE id='source'").disposition,"heard");
+    assert.equal(JSON.parse(f.get("SELECT previous_snapshot FROM hearing_revision_history").previous_snapshot).disposition,null);
+    assert.equal(f.get("SELECT audit_action FROM hearing_followup_history").audit_action,"hearing.followup.enrich");
+  }finally{f.sql.close();}
+  const a=fixture("associate");try{
+    a.sql.exec("UPDATE hearings SET status='completed' WHERE id='source'");
+    const form=await a.actionForm("enrich-followup",{legacy_outcome:"Verified facts"});
+    const before=a.state();assert.equal((await a.actionPost("enrich-followup",form)).status,403);assert.deepEqual(a.state(),before);
+  }finally{a.sql.close();}
+});
+test("HW-02B.3 Owner relink preserves old target and immutable history; rollback on suppressed pointer",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form({next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"}))).status,303);
+    const old=f.get("SELECT * FROM hearings WHERE id='target'"),before=f.state();
+    const form=await f.actionForm("correct-followup",{old_successor_revision:"initial",successor_id:"future",reason:"Incorrect linked listing"});
+    f.sql.exec("CREATE TRIGGER suppress BEFORE UPDATE ON hearing_followups BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(f.actionPost("correct-followup",form));assert.deepEqual(f.state(),before);
+    f.sql.exec("DROP TRIGGER suppress");
+    assert.equal((await f.actionPost("correct-followup",form)).status,303);
+    assert.deepEqual(f.get("SELECT * FROM hearings WHERE id='target'"),old);
+    assert.equal(f.get("SELECT successor_hearing_id FROM hearing_followups").successor_hearing_id,"future");
+    assert.equal(f.state().hearing_followup_history[0].resulting_snapshot,before.hearing_followup_history[0].resulting_snapshot);
+  }finally{f.sql.close();}
+});
+test("HW-02B.3 invalid transitions and revoked write-time authorization do not mutate",async()=>{
+  const f=fixture("associate");try{
+    assert.equal((await f.post(await f.form())).status,303);
+    const before=f.state(),bad=await f.actionForm("resolve-followup",{next_kind:"disposed"});
+    for(const k of ["successor_mode","successor_id","successor_revision"])delete bad[k];
+    assert.equal((await f.actionPost("resolve-followup",bad)).status,400);assert.deepEqual(f.state(),before);
+    const form=await f.actionForm("resolve-followup");
+    f.before(()=>f.sql.exec("DELETE FROM matter_assignments"));
+    assert.equal((await f.actionPost("resolve-followup",form)).status,409);assert.deepEqual(f.state(),before);
   }finally{f.sql.close();}
 });
