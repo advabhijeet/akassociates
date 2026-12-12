@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {publishedLibraryRecords} from '../src/data/library-registry.mjs';
+import {loadCompleteProvisionRelease} from '../src/data/library-provisions.mjs';
+import {provisionNavigation} from '../src/data/library-provision-navigation.mjs';
 import {loadLibraryRelease} from '../src/data/library-release.mjs';
 const root=new URL('../dist/',import.meta.url);
 const records=JSON.parse(await readFile(new URL('../src/data/library-records.json',import.meta.url),'utf8'));
@@ -58,7 +60,7 @@ assert.doesNotMatch(page,/data-library-category=|class="library-category-grid/);
 assert.equal((page.match(/class="library-record-details"/g)||[]).length,visible.length);
 assert.ok(!page.includes('\uFFFD'));
 const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
-if(production){const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>p==='/legal-library.html'||p.startsWith('/library/')).sort();assert.deepEqual(paths,[...release.paths].sort());}else assert.doesNotMatch(sitemap,/\/legal-library\.html|\/library\//);
+if(production){const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>p==='/legal-library.html'||p.startsWith('/library/')).sort();assert.deepEqual(paths,[...release.paths,...provisionNavigation(loadCompleteProvisionRelease().orderedRecords,release.records,undefined,true).map(e=>e.href)].sort());}else assert.doesNotMatch(sitemap,/\/legal-library\.html|\/library\//);
 assert.ok(!(await readFile(new URL('feed.xml',root),'utf8')).includes('/legal-library.html'));
 if(!production)assert.ok((await readFile(new URL('design-system.html',root),'utf8')).includes('href="/legal-library.html"'));
 if(production){const tools=await readFile(new URL('legal-tools.html',root),'utf8');assert.ok(tools.includes('href="/legal-library.html"'));}
