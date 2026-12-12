@@ -111,6 +111,12 @@ async function audit(page,errors,label,{accessibility=true}={}){
   }
   checks++;console.log("UI-05 browser check passed: "+label+" "+overflow.width+"px");
 }
+async function submit(page,action,button,expected){
+  const [post]=await Promise.all([page.waitForResponse(r=>r.request().method()==="POST"&&new URL(r.url()).pathname==="/office/hearings/"+action),button.click()]);
+  assert.equal(post.status(),303,"Native POST "+action);
+  await page.waitForURL(url=>url.pathname+url.search===expected,{waitUntil:"domcontentloaded"});
+  await page.waitForLoadState("domcontentloaded");
+}
 async function screen(page,name){await page.screenshot({path:resolve(output,name+".png"),fullPage:true,animations:"disabled"});}
 async function main(type,name,widths){
   const browser=await type.launch({headless:true});
@@ -130,6 +136,7 @@ async function main(type,name,widths){
       for(const [path,label] of routes){
         await go(p,path);await audit(p,owner.errors,name+" "+label+" "+width,{accessibility:width===widths[0]||width===widths.at(-1)});
         if(label==="hearings"){
+          if(width===320)assert.equal(await p.locator(".summary-cards").evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(" ").length),2,"Compact mobile summary columns");
           assert.equal(await p.locator(".directory-desktop").first().isVisible(),width>850);
           assert.equal(await p.locator(".directory-mobile").first().isVisible(),width<=850);
         }
@@ -163,7 +170,7 @@ async function main(type,name,widths){
       await p.getByRole("link",{name:"Heard",exact:true}).click();
       await p.getByRole("link",{name:"Next Date Awaited",exact:true}).click();
       await p.locator('textarea[name="outcome"]').fill("Verified browser rehearsal");
-      await Promise.all([p.waitForURL("**/detail?id=past&tab=proceedings"),p.getByRole("button",{name:"Record proceedings",exact:true}).click()]);
+      await submit(p,"workflow/update",p.getByRole("button",{name:"Record proceedings",exact:true}),"/office/hearings/detail?id=past&tab=proceedings");
       assert.equal(sql.prepare("SELECT status FROM hearings WHERE id='past'").get().status,"completed");
       await go(p,"/office/hearings/detail?id=past&tab=history");
       await p.locator("details summary").first().click();
@@ -172,10 +179,10 @@ async function main(type,name,widths){
       await go(p,"/office/hearings/detail?id=past&tab=client-updates");
       await p.locator('input[name="case_title"]').fill("Approved synthetic client update");
       await p.locator('textarea[name="summary"]').fill("Client-safe browser rehearsal");
-      await Promise.all([p.waitForURL("**/detail?id=past&tab=client-updates"),p.getByRole("button",{name:"Save draft"}).click()]);
+      await submit(p,"save-draft",p.getByRole("button",{name:"Save draft"}),"/office/hearings/detail?id=past&tab=client-updates");
       await p.locator('input[name="client_id"][value="c1"]').check();
       await p.locator('input[name="approve"]').check();
-      await Promise.all([p.waitForURL("**/detail?id=past&tab=client-updates"),p.getByRole("button",{name:"Approve and publish"}).click()]);
+      await submit(p,"approve-draft",p.getByRole("button",{name:"Approve and publish"}),"/office/hearings/detail?id=past&tab=client-updates");
       assert.ok(sql.prepare("SELECT published_at FROM hearings WHERE id='past'").get().published_at);
     }
     await owner.context.close();
