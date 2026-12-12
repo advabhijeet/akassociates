@@ -5,6 +5,7 @@ import {readFileSync,readdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {followupUpdateToken,mutateFollowupUpdate,parseFollowupUpdate,validFollowupChronology,followupActionToken,mutateFollowupAction,reviseFollowupListing} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
+import {hearingOperationalPage,hearingMatterOverview,parseHearingOperationalQuery,HEARING_FILTERS} from "../src/hearing-operational-read.mjs";
 
 const origin="https://portal-staging.chambersofak.in",raw="a".repeat(43);
 const date=offset=>todayIST(new Date(Date.now()+offset*86400000));
@@ -21,7 +22,7 @@ function fixture(role="owner"){
   sql.prepare("INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,'staff',?,?,?)").run(createHash("sha256").update(raw).digest("base64url"),p.email,role,Math.floor(Date.now()/1000)+600);
   for(const [id,m,d,purpose] of [["source","m",date(-1),"Arguments"],["target","m",date(2),"Next arguments"],["foreign","other",date(2),"Next arguments"],["future","m",date(4),"Future listing"]])sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,purpose,internal_notes) VALUES(?,?,?,?,?)").run(id,m,d,purpose,id==="source"?"PRIVATE":null);
   let beforeBatch=null;
-  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)??null},run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){if(beforeBatch){const fn=beforeBatch;beforeBatch=null;fn();}sql.exec("BEGIN");try{const out=writes.map(w=>({meta:{changes:Number(w.run().changes)}}));sql.exec("COMMIT");return out;}catch(e){sql.exec("ROLLBACK");throw e;}}};
+  const db={prepare(query){return {bind(...args){return {async first(){return sql.prepare(query).get(...args)??null},async all(){return {results:sql.prepare(query).all(...args)}},run(){return sql.prepare(query).run(...args)}}}}},async batch(writes){if(beforeBatch){const fn=beforeBatch;beforeBatch=null;fn();}sql.exec("BEGIN");try{const out=writes.map(w=>({meta:{changes:Number(w.run().changes)}}));sql.exec("COMMIT");return out;}catch(e){sql.exec("ROLLBACK");throw e;}}};
   const form=async(overrides={})=>{const f={...fields,...overrides};f.csrf=await followupUpdateToken(raw,f.id,f.revision,f.matter_revision,f.followup_revision);return f;};
   const post=f=>mutateFollowupUpdate(db,p,access,raw,new Request(origin+"/office/hearings/workflow/update",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin);
   const get=(q,...a)=>sql.prepare(q).get(...a);
@@ -40,7 +41,7 @@ function fixture(role="owner"){
     f.csrf=await followupActionToken(raw,"revise-listing",f.id,f.revision,f.matter_revision,f.followup_revision);return f;
   };
   const revisePost=f=>reviseFollowupListing(db,p,access,raw,new Request(origin+"/office/hearings/workflow/revise-listing",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin);
-  return {sql,form,post,get,state,actionForm,actionPost,reviseForm,revisePost,before:fn=>{beforeBatch=fn;}};
+  return {sql,db,p,form,post,get,state,actionForm,actionPost,reviseForm,revisePost,before:fn=>{beforeBatch=fn;}};
 }
 test("HW-02B.2 strict disposition and action matrix, duplicate fields and Owner-only notes",()=>{
   for(const disposition of ["heard","adjourned","cancelled"])for(const next_kind of ["date_fixed","date_awaited","order_awaited","disposed"]){
@@ -351,5 +352,144 @@ test("HW-02B.3 successor correction retains communication provenance and explici
     assert.equal((await f.revisePost(independent)).status,303);
     const audit=JSON.parse(f.get("SELECT resulting_snapshot FROM hearing_revision_history WHERE hearing_id='future'").resulting_snapshot);
     assert.deepEqual(audit.listing_correction,{no_proceedings_confirmed:false,distinct_reason:"Separate listing",correction_date:date(0)});
+  }finally{f.sql.close();}
+});
+
+
+// HW-02B.4 projections use the actual accepted mutation engine as well as
+// deliberately malformed legacy records; no live route or real data is used.
+const read=(f,options={})=>hearingOperationalPage(f.db,f.p,{day:date(0),...options});
+const seedListing=(f,id,offset,{matter="m",status="scheduled",disposition=null,time=null}={})=>f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,status,disposition,hearing_time,purpose,internal_notes,shared_notes,outcome,client_summary) VALUES(?,?,?,?,?,?,?,'OWNER_SECRET','SHARED_SECRET','OUTCOME_SECRET','APPROVED_SECRET')").run(id,matter,date(offset),status,disposition,time,id);
+test("HW-02B.4 default week, IST day, seven-day exclusive end, pending alias and legacy filters",async()=>{
+  const f=fixture();try{
+    seedListing(f,"today-late",0,{time:"23:59"});seedListing(f,"today-early",0,{time:"00:01"});seedListing(f,"day-six",6);seedListing(f,"day-seven",7);
+    seedListing(f,"legacy",-3,{status:"completed"});seedListing(f,"legacy-heard",-4,{status:"completed",disposition:"heard"});seedListing(f,"legacy-adjourned",-5,{status:"completed",disposition:"adjourned"});seedListing(f,"legacy-cancelled",-6,{status:"cancelled"});
+    const all=await read(f,{matterId:"m",status:"all"}),week=await read(f,{matterId:"m"}),today=await read(f,{matterId:"m",status:"today"}),overdue=await read(f,{matterId:"m",status:"overdue"}),alias=await read(f,{matterId:"m",status:"pending-update"});
+    assert.equal(week.status,"week");assert.equal(week.weekEnd,date(7));assert.equal(week.total,5);
+    assert.deepEqual(today.records.map(x=>x.id),["today-early","today-late"]);assert.equal(today.total,2);
+    assert.equal(overdue.total,1);assert.deepEqual(overdue.records,alias.records);assert.equal(alias.counts["pending-update"],1);assert.equal(overdue.records[0].label,"Pending Update");
+    assert.equal(all.counts.upcoming,6);assert.equal(all.counts.completed,3);assert.equal(all.counts.heard,1);assert.equal(all.counts.adjourned,1);assert.equal(all.counts.cancelled,1);
+    assert.equal(all.diagnostics.legacy_unknown,4);assert.equal(all.records.find(x=>x.id==="legacy").label,"Completed (legacy)");
+    assert.equal(all.records.find(x=>x.id==="legacy-heard").followup_label,"Next action not recorded");assert.equal(all.counts["date-awaited"],0);
+    assert.equal(all.nextListing.id,"today-early");
+    for(const status of Object.keys(HEARING_FILTERS)){const page=await read(f,{matterId:"m",status});assert.equal(page.total,all.counts[status]);}
+  }finally{f.sql.close();}
+});
+test("HW-02B.4 parallel date/order-awaited and disposal tracks remain independent and no private text leaks",async()=>{
+  const f=fixture();try{
+    for(const id of ["reserve","disposed","adjourned"])seedListing(f,id,-1);
+    assert.equal((await f.post(await f.form())).status,303);
+    assert.equal((await f.post(await f.form({id:"reserve",next_kind:"order_awaited",successor_mode:"none",next_note:"PRIVATE_NEXT_NOTE"}))).status,303);
+    assert.equal((await f.post(await f.form({id:"disposed",next_kind:"disposed"}))).status,303);
+    assert.equal((await f.post(await f.form({id:"adjourned",disposition:"adjourned",reason_code:"court_direction"}))).status,303);
+    const before=f.state(),overview=await hearingMatterOverview(f.db,f.p,"m",{day:date(0)});
+    assert.equal(overview.matter.status,"active");assert.equal(overview.counts.date_awaited,2);assert.equal(overview.counts.order_awaited,1);assert.equal(overview.counts.disposed,1);assert.equal(overview.nextListing.id,"target");
+    const page=await read(f,{matterId:"m",status:"date-awaited"});assert.equal(page.total,2);assert.ok(page.records.every(r=>r.operational_queue==="date-awaited"));
+    const output=JSON.stringify([page,overview,await read(f,{status:"all"})]);
+    for(const secret of ["OWNER_SECRET","SHARED_SECRET","OUTCOME_SECRET","APPROVED_SECRET","PRIVATE_NEXT_NOTE","internal_notes","resulting_snapshot","actor_email","client_summary"])assert.ok(!output.includes(secret),secret);
+    assert.deepEqual(f.state(),before);
+  }finally{f.sql.close();}
+});
+test("HW-02B.4 linked pronouncement is scheduled context, not undated queue; child resolution moves the head",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form({next_kind:"order_awaited",successor_mode:"link",successor_id:"target",successor_revision:"initial",next_note:"Reserved order"}))).status,303);
+    let all=await read(f,{matterId:"m",status:"all"});
+    assert.equal(all.counts["order-awaited"],0);assert.equal(all.diagnostics.reserved_listing,1);
+    let parent=all.records.find(r=>r.id==="source"),child=all.records.find(r=>r.id==="target");
+    assert.equal(parent.successor_id,"target");assert.equal(parent.successor_date,date(2));assert.equal(parent.followup_label,"Order awaited · listing fixed");assert.equal(child.predecessor_id,"source");assert.equal(child.reserved_listing,1);
+    // Cancel the already-linked future listing, leaving its own next date awaited.
+    const form=await f.form({id:"target",disposition:"cancelled",reason_code:"court_not_sitting",cancellation_reason:"Official cancellation"});delete form.outcome;
+    assert.equal((await f.post(form)).status,303);
+    all=await read(f,{matterId:"m",status:"all"});parent=all.records.find(r=>r.id==="source");child=all.records.find(r=>r.id==="target");
+    assert.equal(all.diagnostics.reserved_listing,0);assert.equal(all.counts["order-awaited"],0);assert.equal(all.counts["date-awaited"],1);
+    assert.equal(parent.followup_label,"Order awaited · listing resolved");assert.equal(child.operational_queue,"date-awaited");assert.equal(parent.operational_queue,null);
+  }finally{f.sql.close();}
+});
+test("HW-02B.4 terminal resolution and linked correction update read model without stale queue entries",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form())).status,303);
+    assert.equal((await read(f,{status:"date-awaited"})).total,1);
+    assert.equal((await f.actionPost("resolve-followup",await f.actionForm("resolve-followup"))).status,303);
+    assert.equal((await read(f,{status:"date-awaited"})).total,0);
+    assert.equal((await f.revisePost(await f.reviseForm())).status,303);
+    const page=await read(f,{matterId:"m",status:"all"}),parent=page.records.find(r=>r.id==="source");
+    assert.equal(parent.successor_date,date(5));assert.equal(parent.successor_time,"10:30");assert.equal(parent.followup_state,"recorded");
+    assert.equal(page.nextListing.id,"future");
+  }finally{f.sql.close();}
+});
+test("HW-02B.4 role and assignment scope, closed/archived history, reopen and empty matter",async()=>{
+  const f=fixture("associate");try{
+    assert.equal((await f.post(await f.form())).status,303);
+    const all=await read(f,{status:"all"});assert.ok(all.records.every(r=>r.matter_id==="m"));assert.equal(all.counts["date-awaited"],1);
+    assert.equal(await read(f,{matterId:"other",status:"all"}),null);assert.equal(await read(f,{matterId:"missing",status:"all"}),null);
+    f.sql.exec("UPDATE matters SET status='closed' WHERE id='m'");
+    let closed=await hearingMatterOverview(f.db,f.p,"m",{day:date(0)});assert.equal(closed.matter.status,"closed");assert.equal(closed.counts.date_awaited,0);assert.equal(closed.nextListing,null);
+    const history=await read(f,{matterId:"m",status:"all"});assert.equal(history.total,3);assert.ok(history.records.every(r=>r.operational_queue===null));
+    f.sql.exec("UPDATE matters SET status='archived' WHERE id='m'");assert.equal(await read(f,{matterId:"m",status:"all"}),null);
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m'");assert.equal((await read(f,{status:"date-awaited"})).total,1);
+    f.sql.exec("DELETE FROM matter_assignments");assert.equal((await read(f,{status:"all"})).total,0);
+    f.sql.exec("INSERT INTO matter_assignments VALUES('m','staff'); DELETE FROM staff_access_identities");assert.equal((await read(f,{status:"all"})).total,0);
+    for(const role of ["accounts","client"])await assert.rejects(hearingOperationalPage(f.db,{...f.p,role}));
+  }finally{f.sql.close();}
+  const o=fixture();try{
+    o.sql.exec("UPDATE matters SET status='archived' WHERE id='m'; INSERT INTO matters(id,matter_code,title) VALUES('empty','E','Empty matter')");
+    assert.equal((await read(o,{matterId:"m",status:"all"})).total,3);assert.equal((await read(o,{matterId:"m",status:"week"})).total,0);
+    const empty=await hearingMatterOverview(o.db,o.p,"empty",{day:date(0)});assert.equal(empty.matter.status,"active");assert.equal(empty.nextListing,null);assert.equal(empty.counts.upcoming,0);
+    o.sql.exec("UPDATE users SET status='suspended'");assert.equal((await read(o,{status:"all"})).total,0);
+  }finally{o.sql.close();}
+});
+test("HW-02B.4 bounded deterministic pagination and strict canonical query parsing",async()=>{
+  const f=fixture();try{
+    for(let i=0;i<52;i++)seedListing(f,"page-"+String(i).padStart(3,"0"),1,{time:i%2===0?"09:00":null});
+    const one=await read(f,{matterId:"m",status:"upcoming"}),two=await read(f,{matterId:"m",status:"upcoming",page:2}),three=await read(f,{matterId:"m",status:"upcoming",page:9999999});
+    assert.equal(one.total,54);assert.equal(one.pages,3);assert.equal(one.records.length,25);assert.equal(two.records.length,25);assert.equal(three.page,3);assert.equal(three.records.length,4);
+    const ids=[...one.records,...two.records,...three.records].map(r=>r.id);assert.equal(new Set(ids).size,54);assert.equal(ids[0],"page-000");assert.equal(ids.at(-1),"future");
+    const parse=q=>parseHearingOperationalQuery(new URL("https://portal-staging.chambersofak.in/office/hearings"+q));
+    assert.deepEqual(parse(""),{status:"week",matterId:null,page:1});
+    assert.deepEqual(parse("?status=overdue&matter_id=m&page=2"),{status:"overdue",matterId:"m",page:2});
+    for(const q of ["?status=__proto__","?status=all&status=week","?page=0","?page=01","?page=10000000","?matter_id=","?private_notes=yes","?matter_id=m&matter_id=other"])assert.equal(parse(q),null,q);
+    await assert.rejects(read(f,{status:"__proto__"}));await assert.rejects(read(f,{page:0}));await assert.rejects(read(f,{day:"2026-02-29"}));
+  }finally{f.sql.close();}
+});
+test("HW-02B.4 inconsistent current snapshot and malformed legacy combinations fail closed in operational queues",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form())).status,303);
+    f.sql.exec("UPDATE hearing_followups SET next_note='Unexpected alteration' WHERE source_hearing_id='source'");
+    seedListing(f,"invalid-status",-1,{status:"cancelled",disposition:"heard"});
+    f.sql.exec("INSERT INTO hearings(id,matter_id,hearing_date) VALUES('invalid-date','m','2026-02-30')");
+    const all=await read(f,{matterId:"m",status:"all"});
+    assert.equal(all.counts["date-awaited"],0);assert.equal(all.counts.overdue,0);assert.equal(all.diagnostics.inconsistent,3);
+    assert.equal(all.records.find(r=>r.id==="source").followup_state,"inconsistent");
+    assert.equal(all.records.find(r=>r.id==="invalid-status").listing_status,"inconsistent");
+    assert.equal(all.records.find(r=>r.id==="invalid-date").listing_status,"inconsistent");
+  }finally{f.sql.close();}
+});
+
+test("HW-02B.4 incomplete canonical snapshot does not qualify as an awaited action",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form())).status,303);
+    const before=await read(f,{matterId:"m",status:"date-awaited"});assert.equal(before.total,1);
+    f.sql.exec("UPDATE hearing_followup_history SET resulting_snapshot=json_remove(resulting_snapshot,'$.successor_time') WHERE source_hearing_id='source'");
+    const page=await read(f,{matterId:"m",status:"all"});
+    assert.equal(page.counts["date-awaited"],0);assert.equal(page.diagnostics.inconsistent,1);
+    assert.equal(page.records.find(r=>r.id==="source").followup_state,"inconsistent");
+  }finally{f.sql.close();}
+});
+test("HW-02B.4 impossible edge chronology or successor lifecycle is not projected as a valid link",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form({next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"}))).status,303);
+    const show=async()=>{const page=await read(f,{matterId:"m",status:"all"});return page.records.find(r=>r.id==="source");};
+    assert.equal((await show()).successor_id,"target");
+    f.sql.exec("UPDATE hearings SET status='cancelled',disposition='heard' WHERE id='target'");
+    assert.equal((await show()).followup_state,"inconsistent");assert.equal((await show()).successor_id,null);
+    f.sql.exec("UPDATE hearings SET status='scheduled',disposition=NULL WHERE id='target'");
+    assert.equal((await show()).followup_state,"recorded");
+    const earlier=date(-2);
+    f.sql.prepare("UPDATE hearings SET hearing_date=? WHERE id='target'").run(earlier);
+    f.sql.prepare("UPDATE hearing_followup_history SET resulting_snapshot=json_set(resulting_snapshot,'$.successor_date',?) WHERE source_hearing_id='source'").run(earlier);
+    assert.equal((await show()).followup_state,"inconsistent");
+    assert.equal((await show()).successor_id,null);
+    const invalid=await read(f,{matterId:"m",status:"all"});
+    assert.equal(invalid.records.find(r=>r.id==="target").predecessor_id,null);
   }finally{f.sql.close();}
 });
