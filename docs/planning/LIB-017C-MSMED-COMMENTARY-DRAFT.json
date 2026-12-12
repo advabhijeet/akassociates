@@ -1,0 +1,1659 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-expanded-commentary",
+  "preparedOn": "2026-12-13",
+  "sourceCommit": "d6581adfe92ff790615caf056d8efe1df751be94",
+  "parentInstrumentId": "lib-000010",
+  "nextCurrencyGate": "2026-12-15",
+  "sources": {
+    "transcription": "LIB-017C-MSMED-TRANSCRIPTION-DRAFT.json",
+    "inventory": "LIB-017C-MSMED-INVENTORY-DRAFT.json",
+    "commencement": "https://egazette.gov.in/WriteReadData/2026/277080.pdf"
+  },
+  "judicialAuthorities": {
+    "sonali": {
+      "title": "M/s Sonali Power Equipments Pvt. Ltd. v. Chairman, Maharashtra State Electricity Board, Mumbai & Ors.",
+      "citation": "2025 INSC 864",
+      "date": "2025-07-17",
+      "url": "https://api.sci.gov.in/supremecourt/2024/5361/5361_2024_7_1501_62435_Judgement_17-Jul-2025.pdf",
+      "pinpoint": "paras 39–43, 49–52; factual transition paras 3–3.2",
+      "finding": "Limitation does not bar conciliation of time-barred debts, but governs statutory arbitration under earlier section 18(3). Section 22 acknowledgment depends on circumstances.",
+      "verification": "Official extracted judgment and operative paragraphs inspected; screenshot failed; later treatment still to recheck."
+    },
+    "nbcc": {
+      "title": "NBCC (India) Ltd. v. State of West Bengal & Ors.",
+      "citation": "2025 INSC 54",
+      "date": "2025-01-10",
+      "url": "https://api.sci.gov.in/supremecourt/2022/24558/24558_2022_12_1501_58501_Judgement_10-Jan-2025.pdf",
+      "pinpoint": "paras 17–21, 29–30",
+      "finding": "Two-judge Bench expressed disagreement on treating earlier registration rulings as binding on the issue and referred the appeal to a three-judge Bench. Not final larger-Bench resolution.",
+      "verification": "Official PDF text and first-page screenshot inspected; no later disposition established in targeted search."
+    },
+    "tancem": {
+      "title": "M/s Tamil Nadu Cements Corporation Ltd. v. Micro and Small Enterprises Facilitation Council & Anr.",
+      "citation": "2025 INSC 91",
+      "date": "2025-01-22",
+      "url": "https://api.sci.gov.in/supremecourt/2023/3776/3776_2023_1_1501_58592_Judgement_22-Jan-2025.pdf",
+      "pinpoint": "paras 7–8, 19–20",
+      "finding": "Three-judge Bench referred writ maintainability, exceptions to alternative remedy and conciliator/arbitrator overlap to a five-judge Bench. Not a final resolution of these questions.",
+      "verification": "Official PDF text and first-page screenshot inspected; no later disposition established in targeted search."
+    },
+    "tirupati": {
+      "title": "M/s Tirupati Steels v. M/s Shubh Industrial Component & Anr.",
+      "citation": "2022 INSC 439",
+      "date": "2022-04-19",
+      "url": "https://www.supremecourtcases.com/tirupati-steels-v-shubh-industrial-component-and-another/",
+      "pinpoint": "Exact paragraph and official PDF pending",
+      "finding": "Secondary reproduction reports mandatory seventy-five percent deposit under earlier section 19; instalments may be permitted for undue hardship.",
+      "verification": "Discovery only; official judgment and pinpoints not independently obtained. Do not use as cleared public judgment reference."
+    }
+  },
+  "limitations": [
+    "Commentary drafted against indexed extraction, not certified exact statutory text. Source visual review remains pending.",
+    "All illustrations hypothetical; rates and dates in examples are assumptions, not current rate claims.",
+    "Judgment findings limited to inspected text. Later treatment and larger-Bench outcomes require current verification before release. Tirupati is secondary discovery only.",
+    "No mandatory case citation for an administrative provision without a relevant verified authority. No manufactured cases.",
+    "No actual public route, source approval, legal verification date, text hash or publication permission is created."
+  ],
+  "entries": [
+    {
+      "number": "1",
+      "heading": "Short title and commencement",
+      "chapter": 1,
+      "sourcePages": [
+        5
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The date an Act receives assent is not necessarily the date its provisions take effect. Establish commencement from the Gazette, and distinguish the original Act's start from later amendment dates.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Identifies the enactment by its short title; cite Act 27 of 2006 rather than confusing it with an amendment Act."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Delegates appointment of commencement dates to the Central Government. Different provisions may commence at different times, so the relevant provision and date must be identified."
+        }
+      ],
+      "illustrations": [
+        "An amendment receives assent in August but its commencement notice appoints October for some provisions and December for another. The August date alone does not make the latter provision operative."
+      ],
+      "related": [
+        "2",
+        "21",
+        "32"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Identify the original commencement notification and explain phased commencement separately."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Identify the original commencement notification and explain phased commencement separately."
+    },
+    {
+      "number": "2",
+      "heading": "Definitions",
+      "chapter": 1,
+      "sourcePages": [
+        5,
+        6
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "Definitions control eligibility and payment calculations throughout the statute. In a delayed-payment case, first establish the supplier's legal status, the relevant registration and the delivery or acceptance chronology. A timely written objection affects the acceptance date, not automatically the validity of the entire debt.",
+      "subsections": [
+        {
+          "label": "(a), (c)",
+          "explanation": "Distinguish the Advisory Committee under section 7 from the National Board under section 3; neither is the Council under section 20."
+        },
+        {
+          "label": "(b) and Explanation",
+          "explanation": "The appointed day follows expiry of fifteen days from acceptance or deemed acceptance. Actual delivery or rendering normally fixes acceptance; a written objection within fifteen days makes removal of that objection relevant. Deemed acceptance is the actual delivery or rendering date where no timely written objection is made."
+        },
+        {
+          "label": "(d), (e), (f)",
+          "explanation": "Buyer requires purchase or receipt for consideration from a supplier. Enterprise covers the described manufacturing and service establishments; goods excludes money and actionable claims. Classification and supplier eligibility are separate questions."
+        },
+        {
+          "label": "(da), (i), (l), (o)",
+          "explanation": "Identify the Development Commissioner and the specified statutory financial institutions; do not substitute a commercial bank or a local industry officer for those definitions."
+        },
+        {
+          "label": "(g), (h), (m)",
+          "explanation": "Medium, micro and small categories now refer to classification under section 7(1); apply the relevant notification for the date in issue."
+        },
+        {
+          "label": "(j), (k), (p)",
+          "explanation": "Notification means Gazette publication, prescribed refers to rules under this Act, and State Government includes the defined Union territory administrator."
+        },
+        {
+          "label": "(n)(i)–(iii)",
+          "explanation": "Supplier is narrower than enterprise: the principal definition refers to micro or small enterprises filing the section 8 memorandum, and includes the expressly enumerated corporations and qualifying bodies. Registration timing and access to section 18 need case-specific analysis."
+        }
+      ],
+      "illustrations": [
+        "Goods arrive on 1 June. A buyer records an acceptance objection in writing on 8 June and the supplier removes it on 12 June. The acceptance-date analysis should use the evidence of removal rather than mechanically taking invoice date. If no timely written objection exists, examine deemed acceptance on delivery."
+      ],
+      "related": [
+        "3",
+        "7",
+        "8",
+        "15",
+        "16",
+        "18"
+      ],
+      "judgmentIds": [
+        "nbcc"
+      ],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Explain each defined term; reconcile updated classification references and the Development Commissioner definition. Verify registration case law separately."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Explain each defined term; reconcile updated classification references and the Development Commissioner definition. Verify registration case law separately."
+    },
+    {
+      "number": "3",
+      "heading": "Establishment of Board",
+      "chapter": 2,
+      "sourcePages": [
+        6,
+        7,
+        8
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "The National Board is a policy-level institution, not the dispute-resolution Council. Its composition provides representation from government, industry and other stakeholders. The Member-Secretary designation must be read in its amended form.",
+      "subsections": [
+        {
+          "label": "(1)–(2)",
+          "explanation": "The Board is established through notification and has its head office at Delhi; it is distinct from State Facilitation Councils."
+        },
+        {
+          "label": "(3)(a)–(e)",
+          "explanation": "Ministerial leadership, State representatives, Parliament and Union territory representation provide governmental and regional participation."
+        },
+        {
+          "label": "(3)(f)–(k)",
+          "explanation": "The specified Central Secretaries, statutory financial institutions, banking association and RBI representative bring policy and financial expertise."
+        },
+        {
+          "label": "(3)(l)–(n)",
+          "explanation": "Industry associations, persons of eminence and trade unions contribute sectoral and labour representation. Preserve statutory minimum representation requirements."
+        },
+        {
+          "label": "(3)(o)",
+          "explanation": "The amended designation is Development Commissioner as ex officio Member-Secretary; compare earlier wording when considering an older appointment."
+        },
+        {
+          "label": "(4)–(5)",
+          "explanation": "Prescribed tenure and vacancy procedures apply; ex officio tenure follows the underlying office. Specified defects do not alone invalidate proceedings, subject to the merits qualification."
+        },
+        {
+          "label": "(6)–(9)",
+          "explanation": "Meeting frequency, participation without vote, specified invitations and parliamentary disqualification are independently addressed."
+        }
+      ],
+      "illustrations": [
+        "An industry representative invited for expert advice under subsection (7) can contribute to discussion on the referred subject but does not acquire a voting right merely by being invited."
+      ],
+      "related": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "20",
+        "29"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Explain membership, appointments, meetings, vacancies and participation; distinguish section 20 Council."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Explain membership, appointments, meetings, vacancies and participation; distinguish section 20 Council."
+    },
+    {
+      "number": "4",
+      "heading": "Removal of member from Board",
+      "chapter": 2,
+      "sourcePages": [
+        8
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "Removal of a Board member is subject to specified statutory grounds. The hearing safeguard is tied to particular grounds, so it should not be paraphrased as an unrestricted power or a uniform procedure.",
+      "subsections": [
+        {
+          "label": "(1)(a)–(b)",
+          "explanation": "Insolvency adjudication and the specified judicial declaration of unsoundness are separate grounds; mere allegations are not the same as the statutory conditions."
+        },
+        {
+          "label": "(1)(c)–(e)",
+          "explanation": "Refusal or incapacity to act, conviction involving moral turpitude in the Government's opinion, and abuse of office detrimental to public interest are specified grounds."
+        },
+        {
+          "label": "(2)",
+          "explanation": "The express reasonable opportunity of hearing applies to clauses (c)–(e). Other procedural or constitutional questions require separate assessment."
+        }
+      ],
+      "illustrations": [
+        "Before removing a Board member for alleged abuse of position, examine the grounds and whether a reasonable hearing was provided."
+      ],
+      "related": [
+        "3",
+        "5",
+        "6"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Check clauses (a)–(e) and scope of subsection (2)."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Check clauses (a)–(e) and scope of subsection (2)."
+    },
+    {
+      "number": "5",
+      "heading": "Functions of Board",
+      "chapter": 2,
+      "sourcePages": [
+        8
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The Board evaluates enterprise-development policy and advises government on improvements and funds. Its recommendations should not be confused with adjudication of individual invoices or an automatic entitlement to a scheme.",
+      "subsections": [
+        {
+          "label": "(a)",
+          "explanation": "Examine development factors and review the impact of government programmes."
+        },
+        {
+          "label": "(b)",
+          "explanation": "Make recommendations on the identified or referred matters; recommendation is not automatically an enforceable scheme entitlement."
+        },
+        {
+          "label": "(c)",
+          "explanation": "Advise the Central Government on use of statutory funds."
+        }
+      ],
+      "illustrations": [
+        "The Board may recommend improvements to cluster-development support; the recommendation alone does not sanction a particular enterprise's grant."
+      ],
+      "related": [
+        "3",
+        "9",
+        "12",
+        "14"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Link sections 9–14 and distinguish advisory role from binding scheme conditions."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Link sections 9–14 and distinguish advisory role from binding scheme conditions."
+    },
+    {
+      "number": "6",
+      "heading": "Powers and functions of Member-Secretary of Board",
+      "chapter": 2,
+      "sourcePages": [
+        8
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The office has prescribed administrative responsibilities; the Act does not itself enumerate every operational power. Read the applicable rules before asserting a specific authority.",
+      "subsections": [
+        {
+          "label": "Single provision",
+          "explanation": "Member-Secretary powers and functions derive from prescribed rules, subject to the Act. Identify the applicable rule rather than assuming unlimited delegated authority."
+        }
+      ],
+      "illustrations": [
+        "A claim that the Member-Secretary can approve expenditure requires the relevant rule or delegation, not section 6 alone."
+      ],
+      "related": [
+        "3",
+        "5",
+        "29"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Check rules made under section 29 and amended section 3 membership."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Check rules made under section 29 and amended section 3 membership."
+    },
+    {
+      "number": "7",
+      "heading": "Classification of enterprises",
+      "chapter": 3,
+      "sourcePages": [
+        9,
+        10
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "Classification determines which size category applies. Use the operative notified investment and turnover limits for the relevant date, not the obsolete figures in an older printed Act. Classification by itself does not establish eligibility for every remedy.",
+      "subsections": [
+        {
+          "label": "(1), (a)–(b)",
+          "explanation": "The amended classification mechanism uses both investment and turnover under notified limits; historic figures should not be copied as current thresholds."
+        },
+        {
+          "label": "Explanations 1–2",
+          "explanation": "Specified excluded investment costs and the reference to section 29B of the Industries (Development and Regulation) Act require separate attention."
+        },
+        {
+          "label": "(2)–(5)",
+          "explanation": "The Advisory Committee is constituted by notification; the Board's Member-Secretary also serves it. Recommendations precede classification and assist the Board on referred matters."
+        },
+        {
+          "label": "(6)–(8)",
+          "explanation": "Central and State Governments may seek advice on the identified matters; employment, investment, technology, entrepreneurship and international standards inform recommendations."
+        },
+        {
+          "label": "(9)",
+          "explanation": "Provides for variation of classification criteria and inclusion of specified enterprise categories. Actual classification still depends on applicable notified criteria."
+        }
+      ],
+      "illustrations": [
+        "An enterprise meets the investment ceiling for a category but exceeds its turnover ceiling. Both notified criteria must be examined; investment alone does not establish the classification."
+      ],
+      "related": [
+        "2",
+        "8",
+        "9",
+        "11"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Reconcile subsection (1) substitution, unchanged subsections, notifications and date-specific thresholds."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Reconcile subsection (1) substitution, unchanged subsections, notifications and date-specific thresholds."
+    },
+    {
+      "number": "8",
+      "heading": "Memorandum of micro, small and medium enterprises",
+      "chapter": 3,
+      "sourcePages": [
+        10
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "Registration supports access to benefits; voluntary registration does not mean registration conditions for a particular benefit can be ignored. A national registration and an optional State platform have distinct roles. For older transactions, identify the applicable registration framework at the relevant date.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Central Government must notify a national digital platform for free and voluntary filing, in prescribed form and manner, to enable Central benefits."
+        },
+        {
+          "label": "(2)",
+          "explanation": "State Government may notify a separate platform for applicable State benefits; it is not stated as universally mandatory."
+        },
+        {
+          "label": "Explanation",
+          "explanation": "States may also extend applicable scheme benefits to enterprises registered on the national platform. This does not equate all scheme conditions."
+        },
+        {
+          "label": "Registration timing",
+          "explanation": "The October substitution must be read with the retained supplier definition and savings. Earlier judicial disputes concern earlier wording; do not assume that voluntary filing settles retrospective eligibility."
+        }
+      ],
+      "illustrations": [
+        "A business obtains registration after its original supply contract. Record contract, registration, individual supply and reference dates; distinguish later transactions and applicable statutory versions before assessing Council jurisdiction."
+      ],
+      "related": [
+        "2",
+        "7",
+        "18",
+        "29",
+        "30"
+      ],
+      "judgmentIds": [
+        "nbcc"
+      ],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Review both substituted subsections, explanation and savings; supplier definition and registration timing authorities."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Review both substituted subsections, explanation and savings; supplier definition and registration timing authorities."
+    },
+    {
+      "number": "9",
+      "heading": "Measures for promotion and development",
+      "chapter": 4,
+      "sourcePages": [
+        10
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "This is the enabling basis for notified development programmes. Eligibility, funding and application processes depend on the implementing measure; the section alone is not a promise of a grant.",
+      "subsections": [
+        {
+          "label": "Enabling power",
+          "explanation": "Central Government may specify programmes, guidelines or instructions by notification to promote enterprise competitiveness."
+        },
+        {
+          "label": "Scope",
+          "explanation": "Skills, technology, marketing, infrastructure and clusters are listed mechanisms, particularly for micro and small enterprises. A scheme's own conditions govern actual eligibility."
+        }
+      ],
+      "illustrations": [
+        "A small unit requesting technology-upgradation assistance must identify the applicable notified programme and meet its conditions."
+      ],
+      "related": [
+        "5",
+        "10",
+        "12",
+        "13",
+        "14"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Distinguish statutory authority from scheme terms; link sections 12–14."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Distinguish statutory authority from scheme terms; link sections 12–14."
+    },
+    {
+      "number": "10",
+      "heading": "Credit facilities",
+      "chapter": 4,
+      "sourcePages": [
+        10
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "Credit policy aims to improve financing access. A particular loan remains governed by applicable RBI directions, eligibility, lender assessment and contract terms; the provision is not an unconditional right to credit.",
+      "subsections": [
+        {
+          "label": "Credit policy",
+          "explanation": "RBI guidelines or instructions govern progressive credit practices directed at timely financing, reducing sickness and competitiveness."
+        },
+        {
+          "label": "Application",
+          "explanation": "A lender's actual sanction remains subject to applicable directions, eligibility and assessment. The section does not specify a universal loan amount or interest rate."
+        }
+      ],
+      "illustrations": [
+        "An enterprise seeking working capital should identify the operative RBI direction and lender product rather than claim automatic sanction from section 10."
+      ],
+      "related": [
+        "7",
+        "9",
+        "11"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Verify applicable RBI directions before discussing specific lending products."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Verify applicable RBI directions before discussing specific lending products."
+    },
+    {
+      "number": "11",
+      "heading": "Procurement preference policy",
+      "chapter": 4,
+      "sourcePages": [
+        10
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "Public procurement preferences operate through applicable government orders. Their applicability depends on procurement category and policy conditions, not simply possession of an MSME certificate.",
+      "subsections": [
+        {
+          "label": "Policy power",
+          "explanation": "Central or State Government may notify procurement preference orders for micro and small enterprises."
+        },
+        {
+          "label": "Coverage",
+          "explanation": "Identify relevant purchasing authority, eligible goods/services and applicable order. Medium-enterprise status alone does not confer this preference."
+        }
+      ],
+      "illustrations": [
+        "For a government tender, verify the actual procurement policy, bidder's classification, tender requirements and any lawful exception before asserting preference."
+      ],
+      "related": [
+        "2",
+        "7",
+        "8",
+        "15A"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Identify operative procurement orders and distinguish micro/small preferences from medium-enterprise benefits."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Identify operative procurement orders and distinguish micro/small preferences from medium-enterprise benefits."
+    },
+    {
+      "number": "12",
+      "heading": "Funds",
+      "chapter": 4,
+      "sourcePages": [
+        10
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "This section authorises creation of designated funds. A statutory fund is distinct from the individual financial assistance distributed under a notified programme.",
+      "subsections": [
+        {
+          "label": "Fund creation",
+          "explanation": "One or more named funds are constituted by notification; the notification establishes the specific fund."
+        },
+        {
+          "label": "Credits",
+          "explanation": "Grants under section 13 are credited to those funds. Fund creation and individual entitlement are distinct."
+        }
+      ],
+      "illustrations": [
+        "A notified development fund may exist without every applicant being entitled to an allocation."
+      ],
+      "related": [
+        "9",
+        "13",
+        "14"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Check notifications establishing funds and relationship to sections 13–14."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Check notifications establishing funds and relationship to sections 13–14."
+    },
+    {
+      "number": "13",
+      "heading": "Grants by Central Government",
+      "chapter": 4,
+      "sourcePages": [
+        11
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "Government grants into statutory funds depend on parliamentary appropriation and executive allocation. The provision governs the funding mechanism rather than directly awarding money to each enterprise.",
+      "subsections": [
+        {
+          "label": "Appropriation",
+          "explanation": "Central grants into the fund require due parliamentary appropriation by law."
+        },
+        {
+          "label": "Allocation",
+          "explanation": "Government determines necessary sums for statutory purposes; this is not a direct promise of payment to an enterprise."
+        }
+      ],
+      "illustrations": [
+        "A budget allocation to a fund does not itself establish a particular beneficiary's sanctioned amount."
+      ],
+      "related": [
+        "12",
+        "14"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Explain appropriation versus individual scheme disbursement."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Explain appropriation versus individual scheme disbursement."
+    },
+    {
+      "number": "14",
+      "heading": "Administration and utilisation of Fund or Funds",
+      "chapter": 4,
+      "sourcePages": [
+        11
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "The administration and spending of statutory funds are limited by their legislative purpose and prescribed criteria. The 2026 amendment corrects the reference to section 9; do not reproduce the superseded cross-reference as operative wording.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Central Government administers the fund in the prescribed manner."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Utilisation is confined to section 9 measures; October amendment removes the obsolete subsection (1) reference."
+        },
+        {
+          "label": "(3)",
+          "explanation": "Government coordinates timely utilisation and release under prescribed criteria."
+        }
+      ],
+      "illustrations": [
+        "A proposed use outside the measures in section 9 requires separate legal authority; the general existence of a fund is insufficient."
+      ],
+      "related": [
+        "9",
+        "12",
+        "13",
+        "29"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Check amended subsection (2), administration and release rules."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Check amended subsection (2), administration and release rules."
+    },
+    {
+      "number": "15",
+      "heading": "Liability of buyer to make payment",
+      "chapter": 5,
+      "sourcePages": [
+        11
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The payment deadline depends on acceptance and a written agreement. The statutory ceiling is not a universal 45-day credit period; where there is no qualifying written agreement, the appointed-day rule applies. Evidence of acceptance and timely written objections matters.",
+      "subsections": [
+        {
+          "label": "Main rule",
+          "explanation": "Where a qualifying written agreement fixes the payment date, payment is due on or before it. Without such agreement, payment must occur before the appointed day."
+        },
+        {
+          "label": "Proviso",
+          "explanation": "A written payment period cannot exceed forty-five days from acceptance or deemed acceptance. This is a ceiling, not a default forty-five-day entitlement."
+        },
+        {
+          "label": "Application",
+          "explanation": "Establish supplier eligibility and acceptance evidence invoice by invoice. Distinguish the payment deadline from the interest start under section 16."
+        }
+      ],
+      "illustrations": [
+        "Assume accepted delivery and a valid written thirty-day payment term. The agreed due date governs, not a substituted forty-five-day term. With no written agreement, apply the fifteen-day appointed-day framework instead."
+      ],
+      "related": [
+        "2",
+        "8",
+        "16",
+        "17",
+        "18"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Use invoice example, section 2(b) and section 16; distinguish due date and interest start."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Use invoice example, section 2(b) and section 16; distinguish due date and interest start."
+    },
+    {
+      "number": "15A",
+      "heading": "Mandatory settlement of receivables through Trade Receivables Discounting System",
+      "chapter": 5,
+      "sourcePages": [
+        11
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "This is a distinct receivables-routing framework that can cover medium enterprises. It should not be read as enlarging Chapter V supplier eligibility for every delayed-payment remedy. Check which procuring entity is covered and whether the required implementing form and manner are in place.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Covered Central public sector enterprises must route invoice settlement through an RBI-authorised TReDS platform in the prescribed form and manner."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Other Central authorities, bodies or entities are covered through notification, not by blanket inference."
+        },
+        {
+          "label": "(3)",
+          "explanation": "State public sector enterprises and other State entities are covered when specified by State notification, with State-prescribed process."
+        },
+        {
+          "label": "Explanation",
+          "explanation": "TReDS facilitates financing or discounting trade receivables. Routing obligations and financing arrangements must not be conflated with a general debt waiver."
+        }
+      ],
+      "illustrations": [
+        "A Central public sector enterprise buys services from a medium enterprise. Examine section 15A routing and prescribed implementation independently of whether the supplier qualifies under section 2(n) for section 18."
+      ],
+      "related": [
+        "2",
+        "11",
+        "15",
+        "22A",
+        "29",
+        "30"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Central public sector enterprises versus notified other entities; State notifications; RBI-authorised platform; no universal private-buyer mandate."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Central public sector enterprises versus notified other entities; State notifications; RBI-authorised platform; no universal private-buyer mandate."
+    },
+    {
+      "number": "16",
+      "heading": "Date from which and rate at which interest is payable",
+      "chapter": 5,
+      "sourcePages": [
+        11
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "Compute statutory interest using monthly compounding and the relevant RBI bank rate, not the repo rate or a flat contractual percentage. Establish the applicable start date separately for each supply and account for actual payments.",
+      "subsections": [
+        {
+          "label": "Trigger",
+          "explanation": "Failure to pay as required by section 15 triggers statutory interest notwithstanding contrary agreement or law."
+        },
+        {
+          "label": "Rate",
+          "explanation": "Three times the RBI-notified bank rate, not the repo rate, with monthly rests."
+        },
+        {
+          "label": "Start date",
+          "explanation": "Appointed day or day immediately following the agreed date, as applicable. Verify principal, changing bank rates, dates and payments separately."
+        }
+      ],
+      "illustrations": [
+        "For illustration only, if the bank rate were constant at 6% annually, the statutory annual rate would be 18%. On ₹100,000 for one full monthly rest, assuming annual rate divided by twelve, interest is ₹1,500. Actual computation requires applicable rates and period convention."
+      ],
+      "related": [
+        "2",
+        "15",
+        "17",
+        "22",
+        "23"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Verify bank-rate history and calculation convention; distinguish example from legally binding computation."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Verify bank-rate history and calculation convention; distinguish example from legally binding computation."
+    },
+    {
+      "number": "17",
+      "heading": "Recovery of amount due",
+      "chapter": 5,
+      "sourcePages": [
+        11
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "This links the buyer's payment obligation to statutory interest. Recovery still requires proof of supply, amount, eligibility and applicable limitation. The provision is distinct from an enforcement mechanism for an existing award.",
+      "subsections": [
+        {
+          "label": "Payment liability",
+          "explanation": "The buyer is liable for the amount for qualifying supplies or services plus section 16 interest."
+        },
+        {
+          "label": "Proof and procedure",
+          "explanation": "Distinguish the substantive liability from the forum and enforcement process; account for disputed quantities, credits and payments."
+        }
+      ],
+      "illustrations": [
+        "A supplier claims ₹200,000 but a documented ₹30,000 credit has already been accepted. Establish the recoverable principal and calculate interest on the relevant outstanding amounts, not blindly on the gross invoice total."
+      ],
+      "related": [
+        "15",
+        "16",
+        "18",
+        "19"
+      ],
+      "judgmentIds": [
+        "sonali"
+      ],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Link sections 15,16,18; principal, interest, credits and disputed supplies."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Link sections 15,16,18; principal, interest, credits and disputed supplies."
+    },
+    {
+      "number": "18",
+      "heading": "Reference to Micro and Small Enterprises Facilitation Council",
+      "chapter": 5,
+      "sourcePages": [
+        11,
+        12
+      ],
+      "source": "dated-india-code",
+      "track": "mediation-dependent",
+      "explanation": "Under the earlier framework, a reference proceeds through conciliation and, if unsuccessful, arbitration. Keep the reference procedure, jurisdiction and decision deadline distinct from the proposed mediation-based changes. Do not replace operative wording solely because a later Act was enacted.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "The earlier wording permits any party to a dispute about section 17 amounts to make a reference. The supplier's eligibility, claim nature and territorial jurisdiction still require assessment."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Conciliation is the statutory first stage under earlier wording; distinguish settlement from adjudication and apply the incorporated conciliation provisions."
+        },
+        {
+          "label": "(3)",
+          "explanation": "Upon unsuccessful termination, arbitration follows by the Council or reference to an institution or centre, with the Arbitration Act applied through the statutory fiction."
+        },
+        {
+          "label": "(4)",
+          "explanation": "Earlier territorial formulation focuses on supplier located within jurisdiction and buyer anywhere in India; do not substitute the future registered-address wording."
+        },
+        {
+          "label": "(5)",
+          "explanation": "The earlier ninety-day reference deadline is distinct from the later staged deadlines and from any separate arbitral mandate issue."
+        },
+        {
+          "label": "Later versions",
+          "explanation": "Mediation Act section 62/Seventh Schedule substitutes section 18; 2026 amendment section 8 further changes that substituted text. The later deadlines, address rule and online mechanism must remain labelled as enacted alternatives until commencement is established."
+        }
+      ],
+      "illustrations": [
+        "A supplier approaches the Council for a stale debt. Under Sonali, voluntary conciliation may still be attempted, but a failed settlement does not make a time-barred claim arbitrable without limitation analysis."
+      ],
+      "related": [
+        "2",
+        "8",
+        "15",
+        "16",
+        "17",
+        "18A",
+        "19",
+        "20",
+        "21",
+        "22",
+        "24"
+      ],
+      "judgmentIds": [
+        "sonali",
+        "nbcc",
+        "tancem"
+      ],
+      "qualifications": [
+        "Earlier printed wording; later version and commencement reconciliation pending.",
+        "Recheck Mediation Act s62 and amendment s8 commencement, limitation, counterclaims, mandatory conciliation, forum and Supreme Court authorities."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Recheck Mediation Act s62 and amendment s8 commencement, limitation, counterclaims, mandatory conciliation, forum and Supreme Court authorities."
+    },
+    {
+      "number": "18A",
+      "heading": "Enforcement of mediated settlement agreements and arbitral awards",
+      "chapter": 5,
+      "sourcePages": [
+        4
+      ],
+      "source": "amendment-gazette",
+      "track": "uncommenced-dependent",
+      "explanation": "The enacted insertion proposes an additional recovery route through designated State authorities and recognition of the resulting debt under insolvency law. It must not be presented as an available remedy until commencement and prerequisites are established. Existing award-enforcement options remain a separate analysis.",
+      "subsections": [
+        {
+          "label": "(1) — enacted, commencement not established",
+          "explanation": "The proposed recovery mechanism permits State recovery as land revenue through the specified District Collector, Deputy Commissioner or notified authority where buyer assets are located."
+        },
+        {
+          "label": "(2) — enacted, commencement not established",
+          "explanation": "The determined amount is a legally enforceable debt liable to recognition under the IBC. This does not dispense with insolvency-law admission conditions."
+        },
+        {
+          "label": "Transition",
+          "explanation": "Do not represent the recovery mechanism as presently available without establishing commencement and applicable implementation."
+        }
+      ],
+      "illustrations": [
+        "If the provision becomes operative and the buyer's assets are in another district, identify the authorised recovery authority and territorial evidence before invoking the mechanism; existing enforcement law remains separately relevant."
+      ],
+      "related": [
+        "18",
+        "19",
+        "20",
+        "24"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Enacted insertion; commencement not established.",
+        "Recheck both commencement dependencies, notified authority, buyer asset location, IBC conditions; no automatic insolvency admission."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Recheck both commencement dependencies, notified authority, buyer asset location, IBC conditions; no automatic insolvency admission."
+    },
+    {
+      "number": "19",
+      "heading": "Application for setting aside decree, award or order",
+      "chapter": 5,
+      "sourcePages": [
+        12
+      ],
+      "source": "dated-india-code",
+      "track": "mediation-dependent",
+      "explanation": "The pre-deposit rule must be distinguished from the merits of a challenge and any separate stay of enforcement. The earlier wording permits court-directed release of part of the deposit; the later substitution introduces additional conditions that must not be treated as operative prematurely.",
+      "subsections": [
+        {
+          "label": "Earlier main provision",
+          "explanation": "A non-supplier challenger must deposit seventy-five percent of the amount under the decree, award or order in the manner directed by the court before entertainment of the setting-aside application."
+        },
+        {
+          "label": "Earlier proviso",
+          "explanation": "Pending disposal, court-directed release to supplier depends on reasonable percentage and conditions. Deposit, release and stay are different procedural questions."
+        },
+        {
+          "label": "2026 substituted (1)–(3)",
+          "explanation": "The enacted but commencement-dependent wording addresses deposit, minimum release after six months and supplier-address court jurisdiction. Do not import those requirements into earlier wording."
+        },
+        {
+          "label": "Challenge strategy",
+          "explanation": "Identify governing award challenge, statutory deposit and separate enforcement stay. Do not treat writ jurisdiction as conclusively barred or universally available."
+        }
+      ],
+      "illustrations": [
+        "For an award of ₹10 lakh, the earlier statutory pre-deposit is ₹7.5 lakh. Whether payment can be staged and what portion may be released or enforcement stayed depend on applicable law and orders, not arithmetic alone."
+      ],
+      "related": [
+        "18",
+        "18A",
+        "24"
+      ],
+      "judgmentIds": [
+        "tancem",
+        "tirupati"
+      ],
+      "qualifications": [
+        "Earlier printed wording; later version and commencement reconciliation pending.",
+        "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments."
+    },
+    {
+      "number": "20",
+      "heading": "Establishment of Micro and Small Enterprises Facilitation Council",
+      "chapter": 5,
+      "sourcePages": [
+        12
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "The substituted provision addresses State responsibility for the number, functioning and support of Councils. Actual territorial competence still depends on the relevant notification; a statutory amendment alone does not identify the competent local Council.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "State Government must notify adequate Councils in addition to existing Councils, specifying places, jurisdiction and areas."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Councils meet regularly according to State-prescribed intervals and procedure for timely disposal of references."
+        },
+        {
+          "label": "(3)",
+          "explanation": "State Government may provide physical infrastructure, digital systems and trained manpower."
+        }
+      ],
+      "illustrations": [
+        "A supplier with multiple establishments must identify the actual Council notification and applicable jurisdiction rule; a local office alone does not establish jurisdiction."
+      ],
+      "related": [
+        "18",
+        "21",
+        "30"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Check State establishment notifications, meeting rules and infrastructure provisions."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Check State establishment notifications, meeting rules and infrastructure provisions."
+    },
+    {
+      "number": "21",
+      "heading": "Composition of Micro and Small Enterprises Facilitation Council",
+      "chapter": 5,
+      "sourcePages": [
+        12,
+        13
+      ],
+      "source": "dated-india-code",
+      "track": "scheduled-december",
+      "explanation": "The earlier and substituted membership frameworks must be displayed as separate versions. The substitution is scheduled for 15 December 2026; as of 13 December it is not yet operative on the known notice. Actual appointments and transition require State-specific evidence.",
+      "subsections": [
+        {
+          "label": "Substituted (1) — scheduled",
+          "explanation": "Provides for three to five members; the substitution is appointed for 15 December 2026 under the known notice."
+        },
+        {
+          "label": "Substituted (2)(a)–(c) — scheduled",
+          "explanation": "The enacted membership includes an officer at least Joint Director as Chairperson, industry association representatives and at least one member from law."
+        },
+        {
+          "label": "Substituted (3) — scheduled",
+          "explanation": "State rules prescribe composition details, vacancy filling and procedure subject to statutory membership requirements."
+        },
+        {
+          "label": "Earlier framework and transition",
+          "explanation": "As at 13 December the older wording still requires separate verified transcription; do not apply the substituted membership test prematurely. Verify amendment section 17 savings and appointment notifications."
+        }
+      ],
+      "illustrations": [
+        "A Council constituted before the appointed date cannot be judged solely by the future membership wording. Examine the applicable earlier text, savings, appointment order and relevant procedural challenge."
+      ],
+      "related": [
+        "18",
+        "20",
+        "30"
+      ],
+      "judgmentIds": [
+        "tancem"
+      ],
+      "qualifications": [
+        "Substituted wording scheduled 15 December 2026; earlier wording pending.",
+        "Review original categories, new Joint Director chairperson threshold and law member, section 17 savings and State rules; recheck on 15 December."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Review original categories, new Joint Director chairperson threshold and law member, section 17 savings and State rules; recheck on 15 December."
+    },
+    {
+      "number": "22",
+      "heading": "Requirement to specify unpaid amount with interest in the annual statement of accounts",
+      "chapter": 5,
+      "sourcePages": [
+        13
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "Audited buyers must account for prescribed unpaid amounts and delayed-payment interest information. Disclosure is a compliance obligation distinct from payment itself. The figures should reconcile to the supplier ledger and interest computation.",
+      "subsections": [
+        {
+          "label": "Trigger",
+          "explanation": "Additional annual account disclosures apply to buyers required to have annual accounts audited under law."
+        },
+        {
+          "label": "(i)–(ii)",
+          "explanation": "Show unpaid principal and interest separately at year end and interest paid with payments beyond the appointed day."
+        },
+        {
+          "label": "(iii)–(v)",
+          "explanation": "Identify delayed-payment interest, accrued unpaid interest and further interest remaining due in subsequent years for section 23 treatment."
+        },
+        {
+          "label": "Limitation",
+          "explanation": "Disclosure is not invariably acknowledgment restarting limitation. Examine signed statement, timing and qualifications under the Limitation Act."
+        }
+      ],
+      "illustrations": [
+        "A buyer's signed balance sheet records an outstanding amount but an attached note disputes liability. Review both together before relying on it as acknowledgment; do not assume each annual disclosure revives a stale claim."
+      ],
+      "related": [
+        "16",
+        "17",
+        "18",
+        "23",
+        "27"
+      ],
+      "judgmentIds": [
+        "sonali"
+      ],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Explain each disclosure category; link section 27; distinguish separate reporting schemes."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Explain each disclosure category; link section 27; distinguish separate reporting schemes."
+    },
+    {
+      "number": "22A",
+      "heading": "Reporting of compliance",
+      "chapter": 5,
+      "sourcePages": [
+        13
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "This added reporting obligation concerns receivable routing under section 15A. Identify the covered entity, applicable form and reporting authority rather than assuming all businesses file an identical report.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Covered Central entities disclose invoices routed and settled through TReDS under section 15A(1)–(2), in Central-prescribed form and manner."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Covered State entities disclose corresponding details under section 15A(3) in State-prescribed form and manner."
+        },
+        {
+          "label": "Distinction",
+          "explanation": "This reporting mechanism is separate from audited buyer accounts under section 22; check notifications and rules before prescribing a reporting form."
+        }
+      ],
+      "illustrations": [
+        "A covered State entity should reconcile TReDS-routed and settled invoices to the applicable State report, not assume a section 22 annual statement substitutes for it."
+      ],
+      "related": [
+        "15A",
+        "22",
+        "29",
+        "30"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Check Central and State prescribed reporting and entity notifications; distinguish section 22 annual accounts."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Check Central and State prescribed reporting and entity notifications; distinguish section 22 annual accounts."
+    },
+    {
+      "number": "23",
+      "heading": "Interest not to be allowed as deduction from income",
+      "chapter": 5,
+      "sourcePages": [
+        13
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The statutory interest payment has a specific income-tax treatment. It should not be confused with the separate tax rules for deductibility of the principal amount payable to an enterprise.",
+      "subsections": [
+        {
+          "label": "Non-deductibility",
+          "explanation": "Statutory interest payable or paid by the buyer is excluded from deduction in computing income under the wording of this provision."
+        },
+        {
+          "label": "Scope and transition",
+          "explanation": "The provision concerns interest, not automatic treatment of the underlying purchase price. Verify the applicable income-tax enactment and savings for the assessment year before giving tax guidance."
+        }
+      ],
+      "illustrations": [
+        "A buyer pays ₹100,000 principal and ₹8,000 statutory delayed-payment interest. Section 23 addresses the ₹8,000; deductibility of the principal depends on separate tax law."
+      ],
+      "related": [
+        "16",
+        "22",
+        "24"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Explain scope of interest only; separately verify Income-tax Act and transition before discussing section 43B(h)."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Explain scope of interest only; separately verify Income-tax Act and transition before discussing section 43B(h)."
+    },
+    {
+      "number": "24",
+      "heading": "Overriding effect",
+      "chapter": 5,
+      "sourcePages": [
+        13
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The priority rule addresses conflicts with other law for the specified delayed-payment provisions. It is not a blanket exemption from every procedural or substantive law; identify the actual conflict and the scope of the override.",
+      "subsections": [
+        {
+          "label": "Override",
+          "explanation": "Sections 15 to 23 prevail over inconsistent provisions of other laws to the extent of the conflict; this is not an override of every provision of every statute."
+        },
+        {
+          "label": "Arbitration interaction",
+          "explanation": "The special statutory arbitration scheme may prevail where inconsistent with general arbitration law. Sonali specifically applies this reasoning to section 2(4) of the Arbitration Act and limitation."
+        }
+      ],
+      "illustrations": [
+        "A buyer invokes a general statutory-arbitration exclusion to argue limitation never applies. Sonali reconciles the conflict through the MSMED statutory fiction; the general exclusion cannot be applied mechanically."
+      ],
+      "related": [
+        "15",
+        "16",
+        "18",
+        "19",
+        "22",
+        "23"
+      ],
+      "judgmentIds": [
+        "sonali",
+        "tancem"
+      ],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Read precise covered sections, Arbitration Act interaction and case-specific conflict authorities."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Read precise covered sections, Arbitration Act interaction and case-specific conflict authorities."
+    },
+    {
+      "number": "25",
+      "heading": "Scheme for closure of business of micro, small and medium enterprises",
+      "chapter": 5,
+      "sourcePages": [
+        13
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "This enabling provision concerns a notified closure scheme. It is not a stand-alone insolvency or dissolution order, nor a guarantee that a particular closure process is available.",
+      "subsections": [
+        {
+          "label": "Enabling power",
+          "explanation": "The Central Government may notify a closure scheme within the statutory one-year window to facilitate closure of qualifying enterprises."
+        },
+        {
+          "label": "Exclusion",
+          "explanation": "The text excludes companies registered under the specified Companies Act; later company and insolvency legislation require independent analysis."
+        },
+        {
+          "label": "Practical effect",
+          "explanation": "Do not infer a currently available scheme, automatic discharge or winding-up procedure from the enabling text alone."
+        }
+      ],
+      "illustrations": [
+        "A proprietor planning closure must identify an actual applicable scheme and separately deal with liabilities, tax and registration requirements."
+      ],
+      "related": [
+        "7",
+        "8",
+        "31",
+        "32"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Verify any notified scheme, exclusions, later company/IBC framework."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Verify any notified scheme, exclusions, later company/IBC framework."
+    },
+    {
+      "number": "26",
+      "heading": "Appointment of Officers and other employees",
+      "chapter": 6,
+      "sourcePages": [
+        14
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The provision creates a mechanism for designated officers to carry out statutory work and obtain prescribed information. A request should be evaluated against the officer's authority and applicable form.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Central or State Government may appoint officers and employees and entrust statutory powers and functions."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Appointed officers may order prescribed information for purposes of the Act. Verify appointment, authority, form and scope before advising on compliance."
+        }
+      ],
+      "illustrations": [
+        "An enterprise receives an information order. Obtain the order and appointment authority, identify the prescribed form and deadline, and assess section 27 consequences."
+      ],
+      "related": [
+        "27",
+        "27A",
+        "29",
+        "30"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Verify appointments, information requirements and section 27 linkage."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Verify appointments, information requirements and section 27 linkage."
+    },
+    {
+      "number": "27",
+      "heading": "Penalty for contravention of section 8 or section 22 or section 26",
+      "chapter": 6,
+      "sourcePages": [
+        14
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "The amended enforcement framework distinguishes categories and repeat instances of non-compliance. It introduces warnings and graduated sanctions; not every breach attracts the same consequence. Check when the conduct occurred and whether a later increase is notified.",
+      "subsections": [
+        {
+          "label": "(1)(a)–(b)",
+          "explanation": "Wilful false registration information or non-compliance with section 26(2): warning at first instance; subsequent statutory penalty ₹1,000–₹50,000."
+        },
+        {
+          "label": "(2)(a)–(c)",
+          "explanation": "Section 22 buyer contravention: first warning, second penalty ₹10,000–₹50,000, third or later fine ₹50,000–₹1 lakh. Distinguish administrative penalty from punishable fine."
+        },
+        {
+          "label": "(3)",
+          "explanation": "The text provides periodic increase by ten percent of the minimum penalty after every three years from commencement of the 2026 amendment, as may be notified; do not assume an increase without checking the notification."
+        },
+        {
+          "label": "Temporal scope",
+          "explanation": "Identify date, repeat-instance evidence, applicable amendment/savings and adjudication process."
+        }
+      ],
+      "illustrations": [
+        "For a documented second section 22 contravention governed by the October amendment, the statutory penalty band is ₹10,000–₹50,000; a third contravention is addressed separately as a fine."
+      ],
+      "related": [
+        "8",
+        "22",
+        "26",
+        "27A",
+        "28"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Verify each amount and warning/penalty/fine distinction against enacted text; section 27A process and savings."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Verify each amount and warning/penalty/fine distinction against enacted text; section 27A process and savings."
+    },
+    {
+      "number": "27A",
+      "heading": "Adjudication of penalties",
+      "chapter": 6,
+      "sourcePages": [
+        14,
+        15
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "This establishes a statutory penalty-adjudication and appeal framework with hearing protections. The administrative appeal is distinct from challenging a Council award under section 19.",
+      "subsections": [
+        {
+          "label": "(1) and proviso",
+          "explanation": "Development Commissioner is to be appointed adjudicating officer; prescribed inquiry procedure and reasonable opportunity of hearing precede penalty."
+        },
+        {
+          "label": "(2)–(3)",
+          "explanation": "Aggrieved person may appeal to the specified Secretary within thirty days of receipt; sufficient cause can justify delayed admission."
+        },
+        {
+          "label": "(4)–(5)",
+          "explanation": "Appellate authority hears the party and passes appropriate order; statutory disposal period is sixty days from filing."
+        },
+        {
+          "label": "(6)",
+          "explanation": "Unpaid penalty under adjudicating or appellate order may be recovered as arrear of land revenue. Distinguish this operative penalty-recovery provision from commencement-dependent section 18A."
+        }
+      ],
+      "illustrations": [
+        "An enterprise receives an administrative penalty order and misses thirty days due to a documented serious impediment. The statutory appeal framework allows a sufficient-cause request; admission is not automatic."
+      ],
+      "related": [
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Verify designated officer, prescribed procedure, appeal time, condonation, disposal and recovery; distinguish fine under section 27."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Verify designated officer, prescribed procedure, appeal time, condonation, disposal and recovery; distinguish fine under section 27."
+    },
+    {
+      "number": "28",
+      "heading": "Jurisdiction of courts",
+      "chapter": 6,
+      "sourcePages": [
+        15
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The provision concerns the criminal-court jurisdiction specified in the statute. Do not use it as the general jurisdiction rule for commercial award challenges or penalty adjudication.",
+      "subsections": [
+        {
+          "label": "Criminal forum",
+          "explanation": "The statute specifies Metropolitan Magistrate or Magistrate of first class as the minimum rank to try punishable offences."
+        },
+        {
+          "label": "Scope",
+          "explanation": "It does not determine court jurisdiction for a section 34 award challenge or administrative penalty appeal. Verify procedural law and transition."
+        }
+      ],
+      "illustrations": [
+        "A third section 22 contravention alleged to be punishable with a fine raises a different forum question from the second-instance administrative penalty."
+      ],
+      "related": [
+        "19",
+        "27",
+        "27A"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Read with amended section 27 and section 27A; confirm exact court rank and applicable procedural transition."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Read with amended section 27 and section 27A; confirm exact court rank and applicable procedural transition."
+    },
+    {
+      "number": "29",
+      "heading": "Power to make rules",
+      "chapter": 6,
+      "sourcePages": [
+        15
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "Central rule-making supplies operational detail and parliamentary oversight. A cross-reference to a proposed provision does not by itself commence that provision. Identify actual rules and dates before describing a procedure as available.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Central Government may make rules by notification to carry out the Act."
+        },
+        {
+          "label": "(2)(a), (b), (ba)",
+          "explanation": "Rules address Board tenure/procedure, Member-Secretary functions and national registration filing."
+        },
+        {
+          "label": "(2)(c), (d), (da)–(dc)",
+          "explanation": "Rules cover fund administration/release, Central TReDS routing, online section 18 mechanism and Central reporting. Rule-making references do not commence an otherwise uncommenced provision."
+        },
+        {
+          "label": "(2)(e), (ea), (eb), (f)",
+          "explanation": "Rules address prescribed information, adjudication procedure, appeal form/manner and residual matters."
+        },
+        {
+          "label": "(3)",
+          "explanation": "Section 9 notifications and Central rules are laid before both Houses for specified thirty-day total; agreed modification or annulment preserves validity of prior acts as provided."
+        }
+      ],
+      "illustrations": [
+        "A proposed online arbitration procedure must be supported by operative section 18 provisions and applicable rules, not merely an inserted rule-making clause."
+      ],
+      "related": [
+        "6",
+        "8",
+        "9",
+        "14",
+        "15A",
+        "18",
+        "22A",
+        "26",
+        "27A",
+        "30"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated."
+    },
+    {
+      "number": "30",
+      "heading": "Power to make rules by State Government",
+      "chapter": 6,
+      "sourcePages": [
+        15,
+        16
+      ],
+      "source": "dated-india-code",
+      "track": "october",
+      "explanation": "State rules provide local procedural and administrative detail under the Central Act. A Council's practice must be checked against the applicable State rules and statutory commencement; one State's procedure is not necessarily universal.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "State Government may notify rules to carry out the Act."
+        },
+        {
+          "label": "(2)(a)–(b)",
+          "explanation": "Rules may prescribe State registration and TReDS routing."
+        },
+        {
+          "label": "(2)(c)–(d)",
+          "explanation": "Rules may regulate Council meeting procedure, composition and vacancies subject to the Act and operative version of section 21."
+        },
+        {
+          "label": "(2)(e)–(f)",
+          "explanation": "Rules may provide State compliance reporting and other prescribed matters."
+        },
+        {
+          "label": "(3)",
+          "explanation": "State rules are laid before the relevant legislative House or Houses."
+        }
+      ],
+      "illustrations": [
+        "A Bihar Council procedural requirement should be verified from Bihar's applicable rules and notifications; another State's rules cannot be transplanted without authority."
+      ],
+      "related": [
+        "8",
+        "15A",
+        "20",
+        "21",
+        "22A",
+        "29"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Verify substituted clauses, preserved other text, local rules and section 21 transition."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Verify substituted clauses, preserved other text, local rules and section 21 transition."
+    },
+    {
+      "number": "31",
+      "heading": "Power to remove difficulties",
+      "chapter": 6,
+      "sourcePages": [
+        16
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The removal-of-difficulties power is a limited transitional mechanism, not an unlimited power to rewrite an Act. Its original time restriction and any orders must be read exactly.",
+      "subsections": [
+        {
+          "label": "(1) and proviso",
+          "explanation": "Central Government may remove implementation difficulties by Gazette order consistent with the Act, subject to the original two-year time restriction."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Every order must be laid before each House of Parliament. This power is not a continuing general amendment power."
+        }
+      ],
+      "illustrations": [
+        "A difficulty arising many years later cannot justify invoking the original time-limited section 31 without separate authority."
+      ],
+      "related": [
+        "1",
+        "29",
+        "32"
+      ],
+      "judgmentIds": [],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Check time limit, consistency requirement and parliamentary laying."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Check time limit, consistency requirement and parliamentary laying."
+    },
+    {
+      "number": "32",
+      "heading": "Repeal of Act 32 of 1993",
+      "chapter": 6,
+      "sourcePages": [
+        16
+      ],
+      "source": "dated-india-code",
+      "track": "original",
+      "explanation": "The repeal replaces the earlier delayed-payment enactment while preserving specified prior steps under corresponding provisions. An older dispute may require a transition analysis rather than automatic application of the newest text.",
+      "subsections": [
+        {
+          "label": "(1)",
+          "explanation": "Repeals Act 32 of 1993, the prior delayed-payment statute."
+        },
+        {
+          "label": "(2)",
+          "explanation": "Prior acts or actions under the repealed enactment are deemed under corresponding provisions of the new Act, as specified."
+        },
+        {
+          "label": "Transition",
+          "explanation": "Distinguish original savings, later 2026 amendment savings and case-specific accrued rights; the saving does not automatically resolve limitation."
+        }
+      ],
+      "illustrations": [
+        "A reference initiated under the 1993 Act before repeal may continue through the corresponding statutory framework. Sonali records such a factual history; separate limitation and liability questions still arise."
+      ],
+      "related": [
+        "1",
+        "15",
+        "18",
+        "24",
+        "31"
+      ],
+      "judgmentIds": [
+        "sonali"
+      ],
+      "qualifications": [
+        "Printed October edition wording; confirm against Gazette and operative status.",
+        "Distinguish original repeal/savings from 2026 amendment section 17 and General Clauses Act."
+      ],
+      "editorialDecision": "pending",
+      "statutoryTextClearance": "pending",
+      "remainingReview": "Distinguish original repeal/savings from 2026 amendment section 17 and General Clauses Act."
+    }
+  ]
+}
