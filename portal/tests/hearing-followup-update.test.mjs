@@ -464,3 +464,32 @@ test("HW-02B.4 inconsistent current snapshot and malformed legacy combinations f
     assert.equal(all.records.find(r=>r.id==="invalid-date").listing_status,"inconsistent");
   }finally{f.sql.close();}
 });
+
+test("HW-02B.4 incomplete canonical snapshot does not qualify as an awaited action",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form())).status,303);
+    const before=await read(f,{matterId:"m",status:"date-awaited"});assert.equal(before.total,1);
+    f.sql.exec("UPDATE hearing_followup_history SET resulting_snapshot=json_remove(resulting_snapshot,'$.successor_time') WHERE source_hearing_id='source'");
+    const page=await read(f,{matterId:"m",status:"all"});
+    assert.equal(page.counts["date-awaited"],0);assert.equal(page.diagnostics.inconsistent,1);
+    assert.equal(page.records.find(r=>r.id==="source").followup_state,"inconsistent");
+  }finally{f.sql.close();}
+});
+test("HW-02B.4 impossible edge chronology or successor lifecycle is not projected as a valid link",async()=>{
+  const f=fixture();try{
+    assert.equal((await f.post(await f.form({next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"}))).status,303);
+    const show=async()=>{const page=await read(f,{matterId:"m",status:"all"});return page.records.find(r=>r.id==="source");};
+    assert.equal((await show()).successor_id,"target");
+    f.sql.exec("UPDATE hearings SET status='cancelled',disposition='heard' WHERE id='target'");
+    assert.equal((await show()).followup_state,"inconsistent");assert.equal((await show()).successor_id,null);
+    f.sql.exec("UPDATE hearings SET status='scheduled',disposition=NULL WHERE id='target'");
+    assert.equal((await show()).followup_state,"recorded");
+    const earlier=date(-2);
+    f.sql.prepare("UPDATE hearings SET hearing_date=? WHERE id='target'").run(earlier);
+    f.sql.prepare("UPDATE hearing_followup_history SET resulting_snapshot=json_set(resulting_snapshot,'$.successor_date',?) WHERE source_hearing_id='source'").run(earlier);
+    assert.equal((await show()).followup_state,"inconsistent");
+    assert.equal((await show()).successor_id,null);
+    const invalid=await read(f,{matterId:"m",status:"all"});
+    assert.equal(invalid.records.find(r=>r.id==="target").predecessor_id,null);
+  }finally{f.sql.close();}
+});
