@@ -26,6 +26,22 @@ jobs:
           AK_BUILD_TARGET: review
           AK_PROVISION_PREVIEW: '1'
         run: npm run build
+      - name: Install isolated browser test runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-save --package-lock=false playwright@1.51.1
+          node "$RUNNER_TEMP/cak-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Browser reader interaction
+        working-directory: astro-site
+        run: |
+          CAK_BROWSER_MODULE="$RUNNER_TEMP/cak-browser/node_modules/playwright/index.mjs" CAK_BROWSER_ARTIFACTS="$RUNNER_TEMP/cak-reader-screens" node scripts/test-provision-reader-browser.mjs
+      - name: Reader screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lib-017b-synthetic-reader-screens
+          path: ${{ runner.temp }}/cak-reader-screens
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Reject packaging synthetic review output
         working-directory: astro-site
         run: |
