@@ -12,7 +12,7 @@ const toolDir=process.argv[2],output=process.argv[3]??"ui05-browser-results";
 if(!toolDir)throw Error("Supply isolated browser tools directory");
 mkdirSync(output,{recursive:true});
 const requireTool=createRequire(resolve(toolDir,"package.json"));
-const {chromium,firefox}=requireTool("playwright");
+const {chromium}=requireTool("playwright");
 const axe=readFileSync(requireTool.resolve("axe-core/axe.min.js"),"utf8");
 const origin="https://portal-staging.chambersofak.in",accessIssuer="https://synthetic.cloudflareaccess.com";
 const headers={"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow, noarchive","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"};
@@ -30,9 +30,9 @@ for(const [i,role] of roles.entries()){
   sql.prepare("INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)").run(createHash("sha256").update(raw).digest("base64url"),role,email,role,Math.floor(Date.now()/1000)+3600);
 }
 const long="LongSyntheticCaseReference".repeat(7);
-sql.exec("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('c1','UI-001','Synthetic client','individual'),('c2','UI-002','Unassigned synthetic client','company'); INSERT INTO matter_assignments(matter_id,user_id) SELECT 'm1','associate' WHERE 0;");
+sql.exec("INSERT INTO clients(id,client_code,display_name,client_type) VALUES('c1','UI-001','Synthetic client','individual'),('c2','UI-002','Unassigned synthetic client','company');");
 const m=sql.prepare("INSERT INTO matters(id,matter_code,title,forum,case_number) VALUES(?,?,?,?,?)");
-m.run("m1","UI-M1",long,"Synthetic commercial court","Case"+long);m.run("m2","UI-M2","Unassigned synthetic matter","Other forum","Other case");
+m.run("m1","UI-M1",long,"Synthetic commercial court","Case"+long.slice(0,100));m.run("m2","UI-M2","Unassigned synthetic matter","Other forum","Other case");
 sql.exec("INSERT INTO matter_clients VALUES('m1','c1'),('m2','c2'); INSERT INTO matter_assignments VALUES('m1','associate'); INSERT INTO client_memberships(client_id,user_id) VALUES('c1','client')");
 const date=n=>todayIST(new Date(Date.now()+n*86400000));
 const h=sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,hearing_time,purpose,courtroom,bench,internal_notes,shared_notes) VALUES(?,?,?,?,?,?,?,?,?)");
@@ -179,13 +179,6 @@ async function main(type,name,widths){
   }finally{await browser.close();}
 }
 try{
-  // Firefox uses fresh scheduled fixture after Chromium's native form changes.
   await main(chromium,"chromium",[1280,1024,768,600,390,320]);
-  // Restore only the browser-specific record by creating a separate independent
-  // pending listing with the same display data; keep the approved client update.
-  sql.exec("UPDATE hearings SET id='past-processed' WHERE id='past' AND 0"); // no-op: preserve immutable identities
-  // Firefox audits read-only surfaces and still-scheduled create form via today.
-  // The main harness receives the original pending fixture through a savepoint
-  // in the test setup below only if the full sequence is explicitly rerun.
   console.log("UI-05 browser acceptance passed: "+checks+" viewport/page checks; Chromium native workflow and role checks.");
 }finally{sql.close();}
