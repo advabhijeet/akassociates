@@ -98,3 +98,13 @@ HW-02A: documentation-only PR, verify exact changed files and CI; Owner approves
 ## 7. Decisions requiring acceptance
 
 Proposed by assistant: retain existing status values and compatibility URLs; explicit legacy unknown, normalized follow-up tables, same-day confirmation, prospective cancellation exception, no automatic closure, separate independent listing tracks, conservative predecessor publication invalidation, Owner-only relationship correction and staged activation. These are design choices, not already implemented. Exact SQL, reserved-order resolution payload, conflict/candidate UX, D1 failure-injection coverage and rollback-compatible maintenance mode must be finalized and tested in HW-02B. Compact mobile filter selector remains unapproved. No DB, code or deployment changes in this PR.
+
+
+## HW-02B.1 — Additive schema implementation
+
+Migration `0017_hearing_followups.sql` implements the two private tables and supporting indexes without changing any legacy row, existing table definition, hearing status, or publication contract. It is deliberately inactive until the canonical service and UI are accepted.
+
+- The current row references a source-specific history revision; composite FKs bind both hearing endpoints to the same matter and bind history to the exact audit action/resource. A single root and non-forking predecessor chain constrain history identity. The successor partial unique index prevents multiple current predecessors.
+- History operations are `hearing.followup.update`, `enrich`, `resolve`, `correct`, and `successor-revision` under resource type `hearing`. Root update/enrichment and subsequent revisions have distinct structural checks; enrichment and non-root operations require a reason. Previous/resulting snapshots are JSON objects. Future service will capture full canonical snapshots rather than the minimal structural test fixtures.
+- SQL constrains allowed action/reason values, required/forbidden successor, self/cross-matter links, duplicate incoming edges, date-exception flag shape and text lengths. SQL does not by itself guarantee graph acyclicity, actual date order, reason/disposition compatibility, latest-tip selection, snapshot equality, actor identity, or append-only history against privileged direct SQL. These remain mandatory guarded service checks in HW-02B.2–4. The existing audit tables' constraints and client-publication behavior are not weakened.
+- Five Node SQLite schema tests, authenticated regression fixture at migration 0017, and populated Miniflare D1 upgrade/rollback cases cover the structural foundation. The D1 upgrade compares all pre-existing application table rows including prior draft/publication and financial rows. No remote migration is authorized in this increment.
