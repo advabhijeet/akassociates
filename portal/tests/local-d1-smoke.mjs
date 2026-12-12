@@ -1,8 +1,9 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
-import {followupUpdateToken,mutateFollowupUpdate,followupActionToken,mutateFollowupAction,reviseFollowupListing} from "../src/hearing-followup-update.mjs";
+import {followupUpdateToken,mutateFollowupUpdate,followupActionToken,mutateFollowupAction,reviseFollowupListing,editFollowupParticulars} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
+import {hearingWorkspaceV2} from "../src/hearing-workspace-v2.mjs";
 import {hearingOperationalPage,hearingMatterOverview} from "../src/hearing-operational-read.mjs";
 import {quotationToken,mutateQuotation} from "../src/quotation-mutations.mjs";
 import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
@@ -836,6 +837,44 @@ try{
     assert.equal((await read("date-awaited")).total,1);
     console.log("HW-02B.4 local D1 incomplete snapshot fail-closed rehearsal passed.");
     console.log("HW-02B.4 local D1 operational read passed: parallel queues, corrected successor, immutable reads, scope and matter lifecycle.");
+
+    // UI-02B.3B: render a real signed form and submit the exact hidden fields
+    // through the same engine that the authenticated route dispatches to.
+    const view=(q,principal=p)=>hearingWorkspaceV2(db,principal,new URL(origin+"/office/hearings"+q),raw);
+    function emitted(v,action){
+      const m=[...v.html.matchAll(/<form\b[^>]*action="([^"]+)"[^>]*>([\s\S]*?)<\/form>/g)].find(m=>m[1]==="/office/hearings/workflow/"+action);
+      assert.ok(m,"Expected form "+action);
+      return Object.fromEntries([...m[2].matchAll(/<input type="hidden" name="([^"]+)" value="([^"]*)">/g)].map(m=>[m[1],m[2]]));
+    }
+    const directory=await view("?matter_id="+mid+"&status=date-awaited");
+    assert.equal(directory.status,200);assert.match(directory.html,/Next Date Awaited/);assert.doesNotMatch(directory.html,/PRIVATE READ NOTE/);
+    const detail=await view("/detail?id="+waiting);assert.equal(detail.postForms,false);assert.match(detail.html,/Hearing particulars/);
+    const history=await view("/detail?id="+waiting+"&tab=history");assert.match(history.html,/Follow-up history/);assert.match(history.html,/Publication history/);assert.equal(history.postForms,false);
+    const resolveView=await view("/detail?id="+waiting+"&tab=proceedings&op=resolve-followup&next=date_fixed&mode=create");
+    const formFromUI={...emitted(resolveView,"resolve-followup"),fact_date:today,reason:"Verified synthetic communication",next_note:"",next_hearing_date:todayIST(new Date(Date.now()+9*86400000)),next_hearing_time:"",next_purpose:"UI-created listing",next_courtroom:"",next_bench:"",next_listing_type:""};
+    const beforeUI=await capture(names);
+    await run("CREATE TRIGGER synthetic_ui_fail BEFORE INSERT ON hearing_followup_history BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(terminalPost("resolve-followup",formFromUI));assert.deepEqual(await capture(names),beforeUI);
+    await run("DROP TRIGGER synthetic_ui_fail");
+    assert.equal((await terminalPost("resolve-followup",formFromUI)).status,303);
+    assert.match((await view("/detail?id="+waiting)).html,/Next linked listing/);
+    const metadata=await view("/detail?id="+tid+"&tab=proceedings&op=edit-particulars");
+    const metadataForm={...emitted(metadata,"edit-particulars"),purpose:"Updated synthetic purpose",courtroom:"Court 2",bench:"",listing_type:"Arguments",shared_notes:"",internal_notes:"",reason:"Correct particulars"};
+    const metadataPost=f=>editFollowupParticulars(db,p,access,raw,new Request(origin+"/office/hearings/workflow/edit-particulars",{method:"POST",headers:{Origin:origin,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f)}),origin,"edit-particulars");
+    const beforeMetadata=await capture(names);
+    await run("CREATE TRIGGER synthetic_ui_fail BEFORE INSERT ON hearing_revision_history BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(metadataPost(metadataForm));assert.deepEqual(await capture(names),beforeMetadata);
+    await run("DROP TRIGGER synthetic_ui_fail");
+    assert.equal((await metadataPost(metadataForm)).status,303);
+    assert.equal((await first("SELECT purpose FROM hearings WHERE id=?",tid)).purpose,"Updated synthetic purpose");
+    assert.deepEqual((await capture(names)).hearing_followups,beforeMetadata.hearing_followups);
+    await run("INSERT INTO matter_assignments(matter_id,user_id) VALUES(?,?)",mid,reader.userId);
+    const assocView=await view("/detail?id="+waiting,reader);assert.equal(assocView.status,200);assert.doesNotMatch(assocView.html,/PRIVATE READ NOTE|Owner-confidential notes|>History</);
+    assert.equal((await view("/detail?id="+waiting+"&tab=history",reader)).status,400);
+    await run("DELETE FROM matter_assignments WHERE matter_id=? AND user_id=?",mid,reader.userId);
+    assert.equal((await view("/detail?id="+waiting,reader)).status,404);
+    console.log("UI-02B.3B local D1 rendered-form acceptance passed: scoped tabs, signed resolution, metadata and rollback.");
+
 
 
 
