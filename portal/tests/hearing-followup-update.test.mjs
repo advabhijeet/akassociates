@@ -126,3 +126,67 @@ test("HW-02B.2 published source withdrawal preserves exact approval and stale dr
     assert.equal(f.get("SELECT status FROM matters WHERE id='m'").status,"active");
   }finally{f.sql.close();}
 });
+
+test("HW-02B.2 assigned Associate resolves a listing without modifying Owner notes; revoked and inactive scopes denied",async()=>{
+  const f=fixture("associate");try{
+    const unauthorized=await f.form({internal_notes:"Attempt to overwrite"});
+    assert.equal((await f.post(unauthorized)).status,400);
+    const request=await f.form({disposition:"adjourned",reason_code:"court_direction",outcome:"Procedural appearance only",shared_notes:"Shared office note"});
+    for(const status of ["closed","archived"]){
+      f.sql.prepare("UPDATE matters SET status=? WHERE id='m'").run(status);
+      const before=f.state();assert.equal((await f.post(request)).status,409);assert.deepEqual(f.state(),before);
+    }
+    f.sql.exec("UPDATE matters SET status='active' WHERE id='m'");
+    assert.equal((await f.post(request)).status,303);
+    const source=f.get("SELECT * FROM hearings WHERE id='source'");
+    assert.equal(source.internal_notes,"PRIVATE");assert.equal(source.shared_notes,"Shared office note");assert.equal(source.disposition,"adjourned");
+    assert.equal(f.get("SELECT reason_code FROM hearing_followups").reason_code,"court_direction");
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 current successor ownership prevents competing claims and back-links, while permitting forward chain",async()=>{
+  const f=fixture();try{
+    f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date) VALUES('parallel','m',?)").run(date(-1));
+    const link={next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"};
+    const forms=await Promise.all([f.form(link),f.form({...link,id:"parallel"})]);
+    const results=await Promise.all(forms.map(f.post));
+    assert.deepEqual(results.map(x=>x.status).sort(),[303,409]);
+    const winner=results.find(x=>x.status===303).id;
+    assert.equal(f.get("SELECT COUNT(*) n FROM hearing_followups WHERE successor_hearing_id='target'").n,1);
+    // Cancellation of the already-linked future listing is valid, but it cannot
+    // link back to its now-resolved predecessor or claim itself.
+    const cancellation={id:"target",disposition:"cancelled",reason_code:"court_not_sitting",cancellation_reason:"Official cancellation",next_kind:"date_fixed",successor_mode:"link",successor_revision:"initial"};
+    delete cancellation.outcome;
+    const cancelForm=async successor=>{const form=await f.form({...cancellation,successor_id:successor});delete form.outcome;return form;};
+    const before=f.state();
+    assert.equal((await f.post(await cancelForm(winner))).status,409);
+    assert.equal((await f.post(await cancelForm("target"))).status,400);
+    assert.deepEqual(f.state(),before);
+    const next=await cancelForm("future");
+    assert.equal((await f.post(next)).status,303);
+    assert.equal(f.get("SELECT successor_hearing_id FROM hearing_followups WHERE source_hearing_id='target'").successor_hearing_id,"future");
+    assert.equal(f.get("SELECT successor_hearing_id FROM hearing_followups WHERE source_hearing_id=?",winner).successor_hearing_id,"target");
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 target revision and duplicate candidate are rechecked within the atomic write",async()=>{
+  const f=fixture();try{
+    const link=await f.form({next_kind:"date_fixed",successor_mode:"link",successor_id:"target",successor_revision:"initial"});
+    f.before(()=>f.sql.prepare("UPDATE hearings SET revision=? WHERE id='target'").run(crypto.randomUUID()));
+    assert.equal((await f.post(link)).status,409);
+    const create=await f.form({next_kind:"date_fixed",successor_mode:"create",next_hearing_date:date(3),next_purpose:"Concurrent listing"});
+    f.before(()=>f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,purpose) VALUES('race','m',?,'Concurrent listing')").run(date(3)));
+    assert.equal((await f.post(create)).status,409);
+    assert.equal(f.get("SELECT status FROM hearings WHERE id='source'").status,"scheduled");
+    assert.equal(f.get("SELECT COUNT(*) n FROM audit_events").n,0);
+  }finally{f.sql.close();}
+});
+test("HW-02B.2 signed form rejects tampering and stale source revision without mutation",async()=>{
+  const f=fixture();try{
+    const form=await f.form();
+    const before=f.state();
+    assert.equal((await f.post({...form,id:"future"})).status,403);
+    assert.equal((await f.post({...form,matter_revision:crypto.randomUUID()})).status,403);
+    assert.deepEqual(f.state(),before);
+    f.sql.prepare("UPDATE hearings SET revision=? WHERE id='source'").run(crypto.randomUUID());
+    const stale=f.state();assert.equal((await f.post(form)).status,409);assert.deepEqual(f.state(),stale);
+  }finally{f.sql.close();}
+});
