@@ -42,15 +42,15 @@ const optionKeys=["op","disposition","next","mode","target","target_page","excep
 export function parseHearingV2Detail(url,owner){
   if(url.pathname!==DETAIL)return null;
   const q=url.searchParams,id=q.get("id");
-  const allowed=["id","tab",...optionKeys,...(owner?["history_page","publication_page"]:[])];
+  const allowed=["id","tab",...optionKeys,...(owner?["history_page","followup_page","publication_page"]:[])];
   if(!validId(id)||[...q.keys()].some(k=>!allowed.includes(k)||q.getAll(k).length!==1))return null;
-  const tab=q.get("tab")??(q.has("history_page")?"history":q.has("publication_page")?"client-updates":"overview");
-  if(!Object.hasOwn(tabNames,tab)||tab==="history"&&!owner||optionKeys.some(k=>q.has(k))&&tab!=="proceedings"||q.has("history_page")&&tab!=="history"||q.has("publication_page")&&!["client-updates","history"].includes(tab))return null;
-  for(const key of ["history_page","publication_page","target_page"])if(q.has(key)&&!validPage(q.get(key)))return null;
+  const tab=q.get("tab")??(q.has("history_page")||q.has("followup_page")||q.has("publication_page")?"history":"overview");
+  if(!Object.hasOwn(tabNames,tab)||tab==="history"&&!owner||optionKeys.some(k=>q.has(k))&&tab!=="proceedings"||["history_page","followup_page","publication_page"].some(k=>q.has(k))&&tab!=="history")return null;
+  for(const key of ["history_page","followup_page","publication_page","target_page"])if(q.has(key)&&!validPage(q.get(key)))return null;
   const opt=Object.fromEntries(optionKeys.filter(k=>q.has(k)).map(k=>[k,q.get(k)]));
-  if(opt.op&&!operations.includes(opt.op)||opt.disposition&&!Object.hasOwn(dispositions,opt.disposition)||opt.next&&!Object.hasOwn(kinds,opt.next)||opt.mode&&!["create","link","none"].includes(opt.mode)||opt.target&&!validId(opt.target)||q.has("target")&&!opt.target||opt.exception&&opt.exception!=="earlier"||opt.distinct&&opt.distinct!=="yes")return null;
+  if(Object.values(opt).some(v=>!v)||opt.op&&!operations.includes(opt.op)||opt.disposition&&!Object.hasOwn(dispositions,opt.disposition)||opt.next&&!Object.hasOwn(kinds,opt.next)||opt.mode&&!["create","link","none"].includes(opt.mode)||opt.target&&!validId(opt.target)||q.has("target")&&!opt.target||opt.exception&&opt.exception!=="earlier"||opt.distinct&&opt.distinct!=="yes")return null;
   if((opt.target||opt.target_page)&&opt.mode!=="link")return null;
-  return {id,tab,opt,historyPage:Number(q.get("history_page")??1),publicationPage:Number(q.get("publication_page")??1)};
+  return {id,tab,opt,historyPage:Number(q.get("history_page")??1),followupPage:Number(q.get("followup_page")??1),publicationPage:Number(q.get("publication_page")??1)};
 }
 function nav(data,make,label){
   return '<nav class="client-pagination" aria-label="'+esc(label)+'">'+(data.page>1?link(make(data.page-1),"Previous"):"")+'<span>Page '+data.page+' of '+data.pages+'</span>'+(data.page<data.pages?link(make(data.page+1),"Next"):"")+'</nav>';
@@ -63,7 +63,7 @@ async function detailRow(db,p,id){
   return stmt(db,"SELECT "+columns+",f.revision_audit_id followup_revision,f.reason_code,f.next_kind,f.next_note,f.successor_hearing_id,f.same_day_confirmed,f.earlier_date_reason,t.revision successor_revision,i.revision_audit_id incoming_revision,i.source_hearing_id incoming_id,i.earlier_date_reason incoming_earlier,i.same_day_confirmed incoming_same,ph.revision predecessor_revision,ph.hearing_date predecessor_date FROM hearings h JOIN matters m ON m.id=h.matter_id LEFT JOIN hearing_followups f ON f.source_hearing_id=h.id AND f.matter_id=m.id LEFT JOIN hearings t ON t.id=f.successor_hearing_id AND t.matter_id=m.id LEFT JOIN hearing_followups i ON i.successor_hearing_id=h.id AND i.matter_id=m.id LEFT JOIN hearings ph ON ph.id=i.source_hearing_id AND ph.matter_id=m.id WHERE h.id=? AND "+scope(p),[id,p.userId]).first();
 }
 function availableOperations(h,projection,owner){
-  if(h.matter_status!=="active"||projection.followup_state==="inconsistent"||projection.listing_status==="inconsistent")return [];
+  if(h.matter_status!=="active"||projection.followup_state==="inconsistent"||projection.listing_status==="inconsistent"||(h.incoming_id??null)!==projection.predecessor_id||(h.successor_hearing_id??null)!==projection.successor_id)return [];
   if(h.status==="scheduled")return ["update","revise-listing"];
   if(!h.followup_revision)return owner?["enrich-followup"]:[];
   const ops=[];
@@ -108,7 +108,7 @@ async function proceedings(db,p,raw,h,projection,opt,day){
     if(h.hearing_date<=day)inputs+=check("no_proceedings","No proceedings are being erased by this correction.",true);
     if(h.incoming_id){inputs+=check("same_day_confirmed","The corrected date is a distinct same-day listing.");if(opt.exception==="earlier"||h.incoming_earlier)inputs+=area("earlier_date_reason","Earlier-date cancellation exception",500,h.incoming_earlier??"",true);body+=note("The linked predecessor is revised in the same transaction.");}
     if(opt.distinct==="yes")inputs+=area("distinct_reason","Distinct listing justification",500,"",true);
-    body+=selection(h.id,active,"distinct",[["yes","Distinct-listing justification"]]);
+    body+=selection(h.id,active,"distinct",[["yes","Distinct-listing justification"]])+(opt.distinct?'<p>'+link(href(DETAIL,{id:h.id,tab:"proceedings",...Object.fromEntries(Object.entries(active).filter(([k])=>k!=="distinct"))}),"Remove distinct-listing justification")+'</p>':"");
     if(h.incoming_id&&owner)body+=selection(h.id,active,"exception",[["earlier","Earlier-date exception"]]);
     return {html:panel("Proceedings",body+post(op,hidden,inputs,"Save date / time correction")),postForms:true};
   }
@@ -132,7 +132,10 @@ async function proceedings(db,p,raw,h,projection,opt,day){
   const fr=root||enrich?"initial":h.followup_revision;
   const hidden={...base,followup_revision:fr,csrf:root?await followupUpdateToken(raw,h.id,h.revision,h.matter_revision):await followupActionToken(raw,op,h.id,h.revision,h.matter_revision,fr),disposition,next_kind:kind,...(mode?{successor_mode:mode}:{})};
   let inputs="";
-  if(disposition!=="heard")inputs+=select("reason_code","Reason classification",reasons[disposition],h.reason_code);
+  if(disposition!=="heard"){
+    if(op==="resolve-followup"){hidden.reason_code=h.reason_code;body+=note("Original reason: "+(reasons[disposition].find(([v])=>v===h.reason_code)?.[1]??"Recorded reason"));}
+    else inputs+=select("reason_code","Reason classification",reasons[disposition],h.reason_code);
+  }
   if(root)inputs+=area(disposition==="cancelled"?"cancellation_reason":"outcome",disposition==="cancelled"?"Cancellation reason":"Proceedings / outcome",disposition==="cancelled"?500:4000,"",true)+area("shared_notes","Shared internal notes",6000,h.shared_notes)+(owner?area("internal_notes","Owner-confidential notes",6000,h.internal_notes):"");
   else{
     inputs+=dateField("fact_date","Date of verified communication / fact (IST)",day)+area("reason","Reason and factual provenance",500,"",true);
@@ -152,13 +155,13 @@ async function proceedings(db,p,raw,h,projection,opt,day){
   }
   if(mode==="create"){
     inputs+=dateField("next_hearing_date","Next hearing date (IST)","")+timeField("next_hearing_time","")+["purpose","courtroom","bench","listing_type"].map(k=>textField("next_"+k,({purpose:"Purpose",courtroom:"Courtroom",bench:"Bench",listing_type:"Listing type"})[k],WORKFLOW_FIELDS[k])).join("");
-    body+=selection(h.id,active,"distinct",[["yes","Distinct-listing justification"]]);
+    body+=selection(h.id,active,"distinct",[["yes","Distinct-listing justification"]])+(opt.distinct?'<p>'+link(href(DETAIL,{id:h.id,tab:"proceedings",...Object.fromEntries(Object.entries(active).filter(([k])=>k!=="distinct"))}),"Remove distinct-listing justification")+'</p>':"");
     if(disposition==="cancelled")body+=selection(h.id,active,"exception",[["earlier","Earlier-date exception"]]);
   }
   if(mode==="create"||mode==="link")inputs+=chronologyFields(h,active,target,day);
   return {html:panel("Proceedings",body+post(op,hidden,inputs,operationLabels[op])),postForms:true};
 }
-async function historyView(db,p,h,q){
+async function historyView(db,p,raw,h,q,url){
   if(p.role!=="owner")return invalid();
   const base=" FROM hearing_revision_history r JOIN audit_events a ON a.id=r.audit_id JOIN hearings h ON h.id=r.hearing_id JOIN matters m ON m.id=h.matter_id WHERE r.hearing_id=? AND "+scope(p);
   const args=[h.id,p.userId],total=(await stmt(db,"SELECT COUNT(*) n"+base,args).first())?.n;
@@ -168,7 +171,21 @@ async function historyView(db,p,h,q){
   if(!Array.isArray(records))throw Error("History unavailable");
   const renderSnapshot=value=>value?'<pre class="hearing-text">'+esc(JSON.stringify(JSON.parse(value),null,2))+'</pre>':"<p>No prior snapshot.</p>";
   const html=panel("Confidential revision history",note("Owner only. Earlier records may have date/status history without a full snapshot.")+(records.length?records.map(x=>'<article><h3>'+esc(x.action)+" · "+esc(formatAuditIST(x.created_at))+' IST</h3><p>'+esc(x.actor_name??x.actor_email)+" · "+esc(x.reason)+'</p><details><summary>Previous and resulting record</summary><h4>Previous</h4>'+renderSnapshot(x.previous_snapshot)+'<h4>Resulting</h4>'+renderSnapshot(x.resulting_snapshot)+'</details></article>').join(""):note("No enhanced history recorded."))+nav({page,pages},n=>href(DETAIL,{id:h.id,tab:"history",history_page:n}),"Revision history pages"));
-  return {html,postForms:false};
+  const legacyBase=" FROM hearing_history r JOIN audit_events a ON a.id=r.audit_id JOIN hearings h ON h.id=r.hearing_id JOIN matters m ON m.id=h.matter_id WHERE r.hearing_id=? AND "+scope(p);
+  const followBase=" FROM hearing_followup_history r JOIN audit_events a ON a.id=r.audit_id JOIN hearings h ON h.id=r.source_hearing_id JOIN matters m ON m.id=h.matter_id WHERE r.source_hearing_id=? AND r.matter_id=m.id AND "+scope(p);
+  async function historyRows(base,columns,requested){
+    const n=(await stmt(db,"SELECT COUNT(*) n"+base,args).first())?.n;
+    if(!Number.isSafeInteger(n)||n<0)throw Error("History unavailable");
+    const pages=Math.max(1,Math.ceil(n/LIMIT)),page=Math.min(requested,pages),rows=(await stmt(db,"SELECT "+columns+base+" ORDER BY a.created_at DESC,r.audit_id DESC LIMIT ? OFFSET ?",[...args,LIMIT,(page-1)*LIMIT]).all())?.results;
+    if(!Array.isArray(rows))throw Error("History unavailable");
+    return {page,pages,rows};
+  }
+  const legacy=await historyRows(legacyBase,"a.action,a.created_at,r.previous_date,r.resulting_date,r.previous_status,r.resulting_status",q.historyPage);
+  const follow=await historyRows(followBase,"a.action,a.created_at,r.reason,r.actor_email,r.actor_name,r.previous_snapshot,r.resulting_snapshot",q.followupPage);
+  const legacyHtml=panel("Date and status history",legacy.rows.length?legacy.rows.map(x=>'<article><h3>'+esc(x.action)+" · "+esc(formatAuditIST(x.created_at))+' IST</h3>'+facts([["Previous",x.previous_date+" · "+x.previous_status],["Resulting",x.resulting_date+" · "+x.resulting_status]])+'</article>').join("")+nav(legacy,n=>href(DETAIL,{id:h.id,tab:"history",history_page:n}),"Date and status history pages"):note("No recorded changes."));
+  const followHtml=panel("Follow-up history",follow.rows.length?follow.rows.map(x=>'<article><h3>'+esc(x.action)+" · "+esc(formatAuditIST(x.created_at))+' IST</h3><p>'+esc(x.actor_name??x.actor_email)+" · "+esc(x.reason)+'</p><details><summary>Previous and resulting follow-up</summary>'+renderSnapshot(x.previous_snapshot)+renderSnapshot(x.resulting_snapshot)+'</details></article>').join("")+nav(follow,n=>href(DETAIL,{id:h.id,tab:"history",followup_page:n}),"Follow-up history pages"):note("No follow-up history recorded."));
+  const publication=await ownerPublicationSection(db,p,raw,h,url,q.publicationPage,{section:"history"});
+  return {html:legacyHtml+html+followHtml+publication.html,postForms:false};
 }
 export async function hearingWorkspaceV2(db,p,url,raw){
   if(!legal(p))throw Error("Legal staff required");
@@ -191,10 +208,10 @@ export async function hearingWorkspaceV2(db,p,url,raw){
     const links=(projection.predecessor_id?'<p>'+link(hearingV2Href(projection.predecessor_id),"Previous linked listing")+'</p>':"")+(projection.successor_id?'<p>'+link(hearingV2Href(projection.successor_id),"Next linked listing · "+projection.successor_date)+'</p>':"");
     view={html:panel("Hearing particulars",facts([["Courtroom",h.courtroom],["Bench",h.bench],["Listing type",h.listing_type],["Next action",projection.followup_label],["Shared notes",h.shared_notes],["Outcome",h.outcome],...(owner?[["Owner-confidential notes",h.internal_notes],["Cancellation reason",h.cancellation_reason]]:[])])+links),postForms:false};
   }else if(q.tab==="proceedings")view=await proceedings(db,p,raw,h,projection,q.opt,day);
-  else if(q.tab==="history")view=await historyView(db,p,h,q);
+  else if(q.tab==="history")view=await historyView(db,p,raw,h,q,url);
   else{
     const draft=await draftSection(db,p,raw,h);
-    const publication=owner?await ownerPublicationSection(db,p,raw,h,url,q.publicationPage):{html:"",postForms:false};
+    const publication=owner?await ownerPublicationSection(db,p,raw,h,url,q.publicationPage,{section:"controls"}):{html:"",postForms:false};
     view={html:publication.html+draft.html,postForms:publication.postForms||draft.postForms};
   }
   if(view.status&&view.status!==200)return view;
