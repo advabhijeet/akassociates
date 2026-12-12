@@ -780,6 +780,9 @@ try{
     await run("CREATE TRIGGER synthetic_followup_fail BEFORE INSERT ON hearing_publication_withdrawals BEGIN SELECT RAISE(IGNORE); END");
     await assert.rejects(revisePost(correction));assert.deepEqual(await capture(names),beforeCorrection);
     await run("DROP TRIGGER synthetic_followup_fail");
+    await run("CREATE TRIGGER synthetic_followup_fail BEFORE INSERT ON audit_events BEGIN SELECT RAISE(IGNORE); END");
+    await assert.rejects(revisePost(correction));assert.deepEqual(await capture(names),beforeCorrection);
+    await run("DROP TRIGGER synthetic_followup_fail");
     assert.equal((await revisePost(correction)).status,303);
     const corrected=await capture(names);
     assert.deepEqual(corrected.hearing_publications,beforeCorrection.hearing_publications);
