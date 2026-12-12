@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      AK_EXPECTED_RELEASE: 'cfc8dddeba8db9daef73352c1f71ca10cbce0bfb'
+      AK_EXPECTED_RELEASE: 'd937e00b75d29c139075e1eb8489452b8e65fe7c'
       AK_EXPECTED_MANIFEST: release-source/astro-site/dist-production/release-manifest.json
     steps:
       - uses: actions/checkout@v4
@@ -628,12 +628,12 @@ jobs:
             }
             checks.push({name:path,detail,pass:detail.status===200&&Object.entries(detail).filter(([k])=>k!=='status').every(([,v])=>v===true)});
           }
-          const report={release:expected.release,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',checks};
+          const report={release:expected.release,workerVersionReportedByOwner:'bff7fa98-4f6f-49d6-a71b-cf30fd1a4173',checks};
           writeFileSync('../../msme-m01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'MSME-M01 live audit failed');
           NODE
-      - name: LIB-015E verify six public instruments and withheld records (GET only)
+      - name: LIB-015F verify six public instruments and withheld records (GET only)
         working-directory: release-source/astro-site
         run: |
           node --input-type=module - <<'NODE'
@@ -673,7 +673,7 @@ jobs:
               if(r.id==='lib-000005')detail.relationship=!!querySelector(doc,'a[href="/library/delhi-high-court-e-filing-rules-2021.html"]');
               if(['lib-000010','lib-000011','lib-000012'].includes(r.id)){
                 detail.qualified=html.includes('15 December 2026')&&html.includes('Sections 8–10');
-                detail.linkOnly=!html.includes('data-library-pdf=');
+                detail.pdfScope=r.id==='lib-000012'?html.includes('data-library-pdf="17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260"'):!html.includes('data-library-pdf=');
                 const related=released.filter(other=>r.relations.some(rel=>rel.target===other.id)||other.relations.some(rel=>rel.target===r.id));
                 detail.relationships=related.every(other=>!!querySelector(doc,'a[href="/library/'+other.slug+'.html"]'));
               }
@@ -684,7 +684,7 @@ jobs:
             const [h,m,raw]=await Promise.all([get(path),get(path,'text/markdown'),get('/_ak-markdown'+path+'.md')]);
             checks.push({name:'Withheld route inaccessible: '+path,pass:h.status===404&&m.status===404&&raw.status===404&&/noindex/i.test(h.headers.get('x-robots-tag')||'')});
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'bff7fa98-4f6f-49d6-a71b-cf30fd1a4173',checks};
           writeFileSync('../../lib-013b-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));
           assert.ok(checks.every(c=>c.pass),'LIB-013B live audit failed');
@@ -724,7 +724,7 @@ jobs:
               checks.push({name:'Exact reciprocal Markdown '+p,pass:m.status===200&&/^text\/markdown\b/i.test(m.headers.get('content-type')||'')&&txt===readFileSync(root+'/_ak-markdown'+p+'.md','utf8')&&txt.includes(url)&&md.includes(origin+p)});
             }
           }
-          const report={release:manifest.release,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          const report={release:manifest.release,workerVersionReportedByOwner:'bff7fa98-4f6f-49d6-a71b-cf30fd1a4173',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../del-c01-live-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'DEL-C01 live audit failed');
           NODE
@@ -783,11 +783,70 @@ jobs:
             for(const p of ['/sitemap.xml','/feed.xml','/robots.txt','/release-manifest.json']){const r=await get(p);assert.equal(r.status,200);const body=await r.text();assert.equal(body,readFileSync(root+p,'utf8'));assert.ok(!body.includes(path));}
           });
           await test('Existing judgment PDFs remain byte-identical',async()=>{for(const p of ['/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf','/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf','/assets/judgments/2026-insc-303-sarfaesi-auction-sale.pdf']){const r=await get(p);assert.equal(r.status,200);assert.match(r.headers.get('content-type')||'',/^application\/pdf\b/i);assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(readFileSync(root+p)));}});
-          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'cc6eb8b3-eb57-4c19-92d9-301de7914e18',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'bff7fa98-4f6f-49d6-a71b-cf30fd1a4173',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
           writeFileSync('../../lib-014e-live-pdf-audit.json',JSON.stringify(report,null,2));
           console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'LIB-014E live PDF audit failed');
           NODE
-      - name: LIB-015E verify live six-record directory, MSMED pages and existing PDF download
+      - name: LIB-015F verify second live official PDF, exact bytes, headers and access guards
+        working-directory: release-source/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelector,querySelectorAll} from 'ultrahtml/selector';
+          const origin='https://chambersofak.in',root='dist-production',digest='17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260';
+          const detail='/library/msmed-amendment-act-2026-commencement-so-5575-e.html';
+          const path='/assets/docs/library/lib-000012/v1/commencement-gazette-'+digest+'.pdf';
+          const index='/_ak-library-pdf-index.json';
+          const filename='msmed-amendment-act-2026-commencement-so-5575-e.pdf';
+          const bytes=readFileSync(root+path),sha=b=>createHash('sha256').update(b).digest('hex');
+          assert.equal(bytes.length,401709);assert.equal(sha(bytes),digest);
+          const checks=[];
+          const get=(p,opts={})=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(30000),...opts,headers:{'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0',...opts.headers}});
+          async function test(name,fn){try{const detail=await fn();checks.push({name,pass:true,detail});}catch(e){checks.push({name,pass:false,error:String(e.message||e)});}}
+          function pdfHeaders(r){
+            assert.equal(r.status,200);
+            assert.match(r.headers.get('content-type')||'',/^application\/pdf\b/i);
+            assert.equal(r.headers.get('content-disposition'),'inline; filename="'+filename+'"');
+            assert.equal(r.headers.get('content-length'),'401709');
+            assert.equal(r.headers.get('link'),'<'+origin+detail+'>; rel="canonical"');
+            assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);
+            assert.equal(r.headers.get('cache-control'),'no-store');
+            assert.equal(r.headers.get('accept-ranges'),'none');
+            assert.equal(r.headers.get('x-content-type-options'),'nosniff');
+            assert.equal(r.headers.get('x-frame-options'),'DENY');
+            assert.equal(r.headers.get('content-security-policy'),"frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
+          }
+          for(const [label,headers] of [['normal GET',{}],['Markdown Accept',{Accept:'text/markdown'}],['Range fallback',{Range:'bytes=0-99'}]]){
+            await test(label,async()=>{const r=await get(path,{headers});pdfHeaders(r);const b=Buffer.from(await r.arrayBuffer());assert.deepEqual(b,bytes);return {status:r.status,sha256:sha(b),bytes:b.length,headers:Object.fromEntries(r.headers)};});
+          }
+          await test('HEAD exact headers and empty body',async()=>{const r=await get(path,{method:'HEAD'});pdfHeaders(r);assert.equal((await r.arrayBuffer()).byteLength,0);});
+          for(const p of [index,index+'?q=1','/%5fak-library-pdf-index.json','/_AK-LIBRARY-PDF-INDEX.JSON','/assets/docs/library','/assets/docs/library/unknown.pdf',path.replace(digest,'0'.repeat(64)),path+'?download=1',path.replace('/library/','/%6cibrary/'),path.replace('/library/','/LIBRARY/'),path.replace('/library/','//library/'),path.replace('/library/','/foo%2f..%2flibrary/'),'/library-pdf-source/private.pdf']){
+            await test('Blocked '+p,async()=>{const r=await get(p);assert.equal(r.status,404);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i);assert.match(r.headers.get('cache-control')||'',/no-store/i);if(r.body)await r.body.cancel();});
+          }
+          await test('POST not allowed',async()=>{const r=await get(path,{method:'POST'});assert.equal(r.status,405);assert.match(r.headers.get('allow')||'',/GET, HEAD/);});
+          await test('Canonical www redirect',async()=>{const r=await fetch('https://www.chambersofak.in'+path,{redirect:'manual',signal:AbortSignal.timeout(30000)});assert.equal(r.status,301);assert.equal(r.headers.get('location'),origin+path);if(r.body)await r.body.cancel();});
+          await test('Exact HTML and Markdown controls only on approved source',async()=>{
+            const h=await get(detail),m=await get(detail,{headers:{Accept:'text/markdown'}});
+            const html=await h.text(),md=await m.text(),doc=parse(html);
+            assert.equal(h.status,200);assert.equal(m.status,200);assert.equal(html,readFileSync(root+detail,'utf8'));assert.equal(md,readFileSync(root+'/_ak-markdown'+detail+'.md','utf8'));
+            const panels=querySelectorAll(doc,'[data-library-pdf]');assert.equal(panels.length,1);assert.equal(panels[0].attributes['data-library-pdf'],digest);
+            const links=querySelectorAll(panels[0],'a[href]');assert.equal(links.length,2);assert.ok(links.every(a=>a.attributes.href===path));assert.equal(links[0].attributes.target,'_blank');assert.equal(links[1].attributes.download,filename);
+            assert.ok(md.includes(origin+path));const record=JSON.parse(readFileSync('src/data/library-records.json','utf8')).find(r=>r.id==='lib-000012');assert.ok(record.versions.at(-1).sources.every(src=>!!querySelector(doc,'a[href="'+src.url+'"]')));
+            assert.doesNotMatch(h.headers.get('x-robots-tag')||'',/noindex|nofollow/i);
+          });
+          await test('No PDF controls on other library records',async()=>{for(const p of ['/legal-library.html','/library/delhi-high-court-e-filing-rules-2021.html','/library/delhi-e-filing-rule-3-4-amendment-2026.html','/library/msmed-act-2006.html','/library/msmed-amendment-act-2026.html']){const r=await get(p);assert.equal(r.status,200);assert.doesNotMatch(await r.text(),/data-library-pdf=/);}});
+          await test('Sitemap, RSS, robots and release unchanged in scope',async()=>{
+            for(const p of ['/sitemap.xml','/feed.xml','/robots.txt','/release-manifest.json']){const r=await get(p);assert.equal(r.status,200);const body=await r.text();assert.equal(body,readFileSync(root+p,'utf8'));assert.ok(!body.includes(path));}
+          });
+          await test('Existing judgment PDFs remain byte-identical',async()=>{for(const p of ['/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf','/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf','/assets/judgments/2026-insc-303-sarfaesi-auction-sale.pdf']){const r=await get(p);assert.equal(r.status,200);assert.match(r.headers.get('content-type')||'',/^application\/pdf\b/i);assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(readFileSync(root+p)));}});
+          const report={release:process.env.AK_EXPECTED_RELEASE,workerVersionReportedByOwner:'bff7fa98-4f6f-49d6-a71b-cf30fd1a4173',total:checks.length,passed:checks.filter(c=>c.pass).length,checks};
+          writeFileSync('../../lib-015f-live-pdf-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'LIB-015F live PDF audit failed');
+          NODE
+      - name: LIB-015F verify live six-record directory, MSMED pages and both PDF downloads
         working-directory: release-source/astro-site
         run: |
           npm install --no-save --package-lock=false playwright
@@ -834,10 +893,17 @@ jobs:
               assert.equal(await page.locator('[data-library-results] [data-library-record="lib-000012"]').count(),1);
               for(const slug of ['msmed-act-2006','msmed-amendment-act-2026','msmed-amendment-act-2026-commencement-so-5575-e']){
                 assert.equal((await page.goto(origin+'/library/'+slug+'.html')).status(),200);
-                assert.equal(await page.locator('[data-library-pdf]').count(),0);
+                assert.equal(await page.locator('[data-library-pdf]').count(),slug==='msmed-amendment-act-2026-commencement-so-5575-e'?1:0);
                 assert.equal(await page.locator('details.instrument-version[open]').count(),1);
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
                 await page.screenshot({path:'../../ui-evidence/'+slug+'-'+width+'.png'});
+                if(slug==='msmed-amendment-act-2026-commencement-so-5575-e'){
+                  const p=page.locator('.instrument-primary-files [data-library-pdf]');assert.equal(await p.count(),1);
+                  assert.ok(await p.locator('.instrument-pdf-actions a').evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>n.getBoundingClientRect().height>=44)));
+                  await p.scrollIntoViewIfNeeded();await page.screenshot({path:'../../ui-evidence/msmed-pdf-'+width+'.png'});
+                  const [d]=await Promise.all([page.waitForEvent('download',{timeout:30000}),p.getByRole('link',{name:/Download PDF/}).click()]);
+                  const b=readFileSync(await d.path());assert.equal(b.length,401709);assert.equal(createHash('sha256').update(b).digest('hex'),'17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260');assert.equal(d.suggestedFilename(),'msmed-amendment-act-2026-commencement-so-5575-e.pdf');
+                }
               }
               assert.equal((await page.goto(detail)).status(),200);
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
@@ -890,5 +956,6 @@ jobs:
             lib-013b-live-audit.json
             del-c01-live-audit.json
             lib-014e-live-pdf-audit.json
+            lib-015f-live-pdf-audit.json
             ui-evidence/
             sec-001-final-audit.json
