@@ -1,0 +1,1276 @@
+{
+  "schemaVersion": 1,
+  "mode": "editorial-review-only-not-production-registry",
+  "preparedOn": "2026-12-13",
+  "acceptedBase": "d5aebe756a0e5979c689e546a683aabccf8801bf",
+  "sourceCandidateCommit": "3c02bc30dc6f528206fd7403b7e1c92e49c798e5",
+  "policyCommit": "d228530e5f8f5f83c23c9528ca9bdea36e306459",
+  "nextCurrencyGate": "2026-12-15",
+  "records": [
+    {
+      "candidateKey": "principal",
+      "primarySourceId": "principal",
+      "proposedRecord": {
+        "slug": "arbitration-and-conciliation-act-1996",
+        "title": "Arbitration and Conciliation Act, 1996",
+        "type": "act",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Ministry of Law and Justice, Legislative Department",
+        "officialNumber": "Act 26 of 1996",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "act"
+        ],
+        "issuedOn": "1996-08-16",
+        "publishedInGazetteOn": null,
+        "overview": "Governs domestic and international commercial arbitration, foreign award enforcement and conciliation. The Act commenced on 22 August 1996.",
+        "limitations": "India Code edition cutoff and independent exact-byte match unverified. Contents incorrectly marks principal section 26 omitted; section 87 remains printed despite judicial invalidation. Bihar Act 20 of 2002 enacted omission of section 43(3); current territorial application under review. Further commencement of 2019 amendment sections 2, 3, 14 and 16 and Mediation Act sections 61 and 62 is not established. Not a certified current bare Act.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "principal",
+                "url": "https://www.indiacode.nic.in/bitstream/123456789/21922/1/the_arbitration_and_conciliation_act%2C_1996_act_no._26_of_1996.pdf",
+                "authority": "India Code",
+                "citation": "Act 26 of 1996; supplied consolidation, edition cutoff unverified",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Supplied 52-page consolidation; direct retrieval and authoritative edition cutoff unverified.",
+                "pages": 52,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "metadata",
+                "url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1978?view_type=browse",
+                "authority": "India Code",
+                "citation": "Act 26 of 1996; commencement metadata",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Act and commencement metadata; not the notification PDF.",
+                "pages": null,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "a2019",
+                "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 33 of 2019; Gazette Extraordinary II/1, No. 52, 9 August 2019",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Supplied signed Gazette; independent bytes and historical trust unverified.",
+                "pages": 9,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "a2021",
+                "url": "https://egazette.gov.in/WriteReadData/2021/225832.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 3 of 2021; Gazette Extraordinary II/1, No. 5, 11 March 2021",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Supplied signed Gazette; independent bytes and historical trust unverified.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "repeal",
+                "url": "https://egazette.gov.in/WriteReadData/2025/268699.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 37 of 2025; Gazette Extraordinary II/1, No. 61, 21 December 2025",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Signed revision valid; 11308 trailing unsigned bytes; independent match pending.",
+                "pages": 7,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "hcc",
+                "url": "https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf",
+                "authority": "Supreme Court of India",
+                "citation": "Hindustan Construction Company Ltd v Union of India, 27 November 2019",
+                "kind": "court-order",
+                "language": "English",
+                "edition": "Official acquisition; operative paragraphs reviewed.",
+                "pages": 95,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "interplay",
+                "url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+                "authority": "Supreme Court of India",
+                "citation": "In Re Interplay Between Arbitration Agreements and the Stamp Act, 13 December 2023",
+                "kind": "court-order",
+                "language": "English",
+                "edition": "Official acquisition; s11(6A) status as of judgment.",
+                "pages": 155,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "mediation",
+                "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+                "authority": "Department of Legal Affairs",
+                "citation": "S.O. 4384(E), 9 October 2023; Mediation Act commencement",
+                "kind": "gazette",
+                "language": "Hindi and English",
+                "edition": "Existing published notification; ss61/62 not appointed.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "bihar2002",
+                "url": "https://vidhansabha.bihar.gov.in/pdf/enected%20bill/gudget2002/20102.pdf",
+                "authority": "Bihar Vidhan Sabha; Government of Bihar, Law Department",
+                "citation": "Bihar Act 20 of 2002; Bihar Gazette Extraordinary, Patna No. 546, 9 December 2002",
+                "kind": "gazette",
+                "language": "Hindi and English",
+                "edition": "Official State repository; historical scan inspected; independent exact bytes pending.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "verification-pending",
+              "scope": "Principal Act commenced 22 August 1996. The supplied consolidation is not certified as a complete operative text; read with later amendments, commencement notifications and applicable judgments.",
+              "asOf": null,
+              "evidence": [
+                "principal",
+                "metadata",
+                "hcc",
+                "bihar2002"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "Principal Act"
+                ],
+                "effectiveOn": "1996-08-22",
+                "sourceIds": [
+                  "metadata",
+                  "principal"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [],
+        "dependencies": [
+          {
+            "type": "article",
+            "href": "/updates/arbitration-notice-before-claim.html",
+            "provisions": [
+              "Sections 3, 21, 43"
+            ],
+            "reviewReason": "Review service and limitation."
+          },
+          {
+            "type": "article",
+            "href": "/updates/arbitration-clause-checklist.html",
+            "provisions": [
+              "Sections 7, 11, 12"
+            ],
+            "reviewReason": "Review appointment law."
+          },
+          {
+            "type": "article",
+            "href": "/updates/section-9-arbitration-interim-relief.html",
+            "provisions": [
+              "Sections 9, 17, 21"
+            ],
+            "reviewReason": "Check relief windows."
+          },
+          {
+            "type": "article",
+            "href": "/updates/section-34-arbitration-award-challenge.html",
+            "provisions": [
+              "Sections 31, 33, 34, 36"
+            ],
+            "reviewReason": "Complete award challenge review."
+          },
+          {
+            "type": "article",
+            "href": "/updates/section-34-arbitration-limitation-3-months-30-days.html",
+            "provisions": [
+              "Sections 33, 34"
+            ],
+            "reviewReason": "Check qualifying request and limitation."
+          },
+          {
+            "type": "article",
+            "href": "/updates/section-34-partially-reasoned-award-challenge.html",
+            "provisions": [
+              "Sections 31, 33, 34, 37"
+            ],
+            "reviewReason": "Preserve limited modification qualification."
+          },
+          {
+            "type": "article",
+            "href": "/updates/msme-limitation-period-section-18-conciliation-arbitration.html",
+            "provisions": [
+              "Sections 21, 43"
+            ],
+            "reviewReason": "Review MSMED interaction."
+          },
+          {
+            "type": "article",
+            "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+            "provisions": [
+              "Sections 34, 36"
+            ],
+            "reviewReason": "Recheck 15 December dependencies."
+          }
+        ]
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Keep edition cutoff unknown; do not use as unqualified operative transcription. Recheck subsequent amendments and 15 December dependencies.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    },
+    {
+      "candidateKey": "a2015",
+      "primarySourceId": "a2015",
+      "proposedRecord": {
+        "slug": "arbitration-and-conciliation-amendment-act-2015",
+        "title": "Arbitration and Conciliation (Amendment) Act, 2015",
+        "type": "amendment",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Ministry of Law and Justice, Legislative Department",
+        "officialNumber": "Act 3 of 2016",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "amendment"
+        ],
+        "issuedOn": "2015-12-31",
+        "publishedInGazetteOn": "2016-01-01",
+        "overview": "Historical amendment of appointment, interim protection, proceedings, award challenge and enforcement. Assent 31 December 2015; Gazette 1 January 2016; deemed commencement 23 October 2015.",
+        "limitations": "Repeal does not automatically reverse incorporated amendments. Section 26 of the 2015 amendment concerns transition, distinct from principal section 26. Its purported deletion was invalidated in Hindustan Construction Company; application of savings and transition requires case-specific analysis. Official archive corroborates supplied PRS reproduction; exact bytes not matched.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "a2015",
+                "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+                "authority": "India Code",
+                "citation": "Act 3 of 2016; repealed Act archive",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Government archive corroborates unsigned PRS reproduction; exact bytes not matched.",
+                "pages": 15,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "repeal",
+                "url": "https://egazette.gov.in/WriteReadData/2025/268699.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 37 of 2025; Gazette Extraordinary II/1, No. 61, 21 December 2025",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Signed revision valid; 11308 trailing unsigned bytes; independent match pending.",
+                "pages": 7,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "gca",
+                "url": "https://www.indiacode.nic.in/bitstream/123456789/2328/1/189710.pdf",
+                "authority": "India Code",
+                "citation": "General Clauses Act, 1897, sections 5, 6, 6A",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Sections 5,6,6A reviewed; not independently fingerprinted here.",
+                "pages": null,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "hcc",
+                "url": "https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf",
+                "authority": "Supreme Court of India",
+                "citation": "Hindustan Construction Company Ltd v Union of India, 27 November 2019",
+                "kind": "court-order",
+                "language": "English",
+                "edition": "Official acquisition; operative paragraphs reviewed.",
+                "pages": 95,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "repealed",
+              "scope": "Repealed by Act 37 of 2025, subject to savings and continuing effect of incorporated amendments where applicable.",
+              "asOf": null,
+              "evidence": [
+                "a2015",
+                "repeal",
+                "gca",
+                "hcc"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "Amendment Act"
+                ],
+                "effectiveOn": "2015-10-23",
+                "sourceIds": [
+                  "a2015"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": "amends",
+            "targetCandidateKey": "principal",
+            "provisions": [
+              "Sections 2, 7–9, 11, 11A, 12, 14, 17, 23–25, 28, 29A, 29B, 31, 31A, 34, 36, 37, 47, 48, 56, 57; Fourth to Seventh Schedules"
+            ],
+            "effectiveOn": "2015-10-23",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "a2015"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "type": "article",
+            "href": "/updates/section-34-arbitration-award-challenge.html",
+            "provisions": [
+              "Sections 34, 36 and amendment section 26"
+            ],
+            "reviewReason": "Review transition."
+          }
+        ]
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Use government archive, not PRS as issuing authority. Include repeal/savings and HCC caveat.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    },
+    {
+      "candidateKey": "a2019",
+      "primarySourceId": "a2019",
+      "proposedRecord": {
+        "slug": "arbitration-and-conciliation-amendment-act-2019",
+        "title": "Arbitration and Conciliation (Amendment) Act, 2019",
+        "type": "amendment",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Ministry of Law and Justice, Legislative Department",
+        "officialNumber": "Act 33 of 2019",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "amendment"
+        ],
+        "issuedOn": "2019-08-09",
+        "publishedInGazetteOn": "2019-08-09",
+        "overview": "Amends interim relief, pleadings, mandate, award challenge, confidentiality and institutional arbitration framework. Different provisions have distinct appointed commencement dates.",
+        "limitations": "Enactment does not equal commencement. Section 87 insertion and deletion of 2015 amendment section 26 were invalidated by the Supreme Court. 2021 amendment substitutes section 43J and omits Eighth Schedule. Part IA commencement alone does not establish Council constitution. Supplied signed Gazette bytes verified cryptographically; historical certificate trust and independent retrieval unverified.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "a2019",
+                "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 33 of 2019; Gazette Extraordinary II/1, No. 52, 9 August 2019",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Supplied signed Gazette; independent bytes and historical trust unverified.",
+                "pages": 9,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "n2019ministry",
+                "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/b8e47bba6c2bc7ab732f9db99e0a0eb3.pdf",
+                "authority": "Department of Legal Affairs",
+                "citation": "S.O. 3154(E); Gazette Extraordinary II/3(ii), No. 2887, 30 August 2019",
+                "kind": "gazette",
+                "language": "Hindi and English",
+                "edition": "Ministry reproduction; English rendering matches earlier copy; embedded signature absent; independent exact bytes pending.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "pib",
+                "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=192992",
+                "authority": "Press Information Bureau",
+                "citation": "Enforcement of various provisions of the Arbitration and Conciliation (Amendment) Act, 2019; 4 September 2019",
+                "kind": "official-guidance",
+                "language": "English",
+                "edition": "English PIB release opened 13 December 2026; corroborates appointed scope, not a Gazette substitute.",
+                "pages": null,
+                "accessedOn": "2026-12-13"
+              },
+              {
+                "id": "n2023",
+                "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/0dfa60281b29241dc24ced1526f11b1c.pdf",
+                "authority": "Department of Legal Affairs",
+                "citation": "S.O. 4486(E); Gazette Extraordinary II/3(ii), No. 4315, 12 October 2023",
+                "kind": "gazette",
+                "language": "Hindi and English",
+                "edition": "Exact ministry bytes match; valid signature; expired certificate and 12 QPDF warnings.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "a2021",
+                "url": "https://egazette.gov.in/WriteReadData/2021/225832.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 3 of 2021; Gazette Extraordinary II/1, No. 5, 11 March 2021",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Supplied signed Gazette; independent bytes and historical trust unverified.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "hcc",
+                "url": "https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf",
+                "authority": "Supreme Court of India",
+                "citation": "Hindustan Construction Company Ltd v Union of India, 27 November 2019",
+                "kind": "court-order",
+                "language": "English",
+                "edition": "Official acquisition; operative paragraphs reviewed.",
+                "pages": 95,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "interplay",
+                "url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+                "authority": "Supreme Court of India",
+                "citation": "In Re Interplay Between Arbitration Agreements and the Stamp Act, 13 December 2023",
+                "kind": "court-order",
+                "language": "English",
+                "edition": "Official acquisition; s11(6A) status as of judgment.",
+                "pages": 155,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "verification-pending",
+              "scope": "Phased commencement. Sections 1, 4–9, 11–13 and 15 appointed for 30 August 2019; section 10 for 12 October 2023. Sections 13 and 15 judicially invalidated. Further commencement of sections 2, 3, 14 and 16 not established.",
+              "asOf": null,
+              "evidence": [
+                "a2019",
+                "n2019ministry",
+                "n2023",
+                "hcc",
+                "a2021"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "Amendment sections 1, 4–9, 11, 12"
+                ],
+                "effectiveOn": "2019-08-30",
+                "sourceIds": [
+                  "n2019ministry",
+                  "pib"
+                ]
+              },
+              {
+                "provisions": [
+                  "Amendment sections 13, 15"
+                ],
+                "effectiveOn": "2019-08-30",
+                "sourceIds": [
+                  "n2019ministry",
+                  "pib",
+                  "hcc"
+                ]
+              },
+              {
+                "provisions": [
+                  "Amendment section 10"
+                ],
+                "effectiveOn": "2023-10-12",
+                "sourceIds": [
+                  "n2023"
+                ]
+              },
+              {
+                "provisions": [
+                  "Amendment sections 2, 3, 14, 16"
+                ],
+                "effectiveOn": null,
+                "sourceIds": [
+                  "a2019",
+                  "n2019ministry",
+                  "n2023"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": "amends",
+            "targetCandidateKey": "principal",
+            "provisions": [
+              "Sections 17, 23, 29A, 34, 37, 42A, 42B, 45, 50"
+            ],
+            "effectiveOn": "2019-08-30",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "a2019",
+              "n2019ministry"
+            ]
+          },
+          {
+            "type": "amends",
+            "targetCandidateKey": "principal",
+            "provisions": [
+              "Part IA sections 43A–43M"
+            ],
+            "effectiveOn": "2023-10-12",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "a2019",
+              "n2023"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "type": "article",
+            "href": "/updates/section-9-arbitration-interim-relief.html",
+            "provisions": [
+              "Section 17"
+            ],
+            "reviewReason": "Review post-award tribunal relief exclusion."
+          },
+          {
+            "type": "article",
+            "href": "/updates/section-34-arbitration-award-challenge.html",
+            "provisions": [
+              "Section 34(2)(a)"
+            ],
+            "reviewReason": "Review record standard."
+          }
+        ]
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Preserve appointed dates separately from operative effect; check later notices before any categorical claim.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    },
+    {
+      "candidateKey": "a2021",
+      "primarySourceId": "a2021",
+      "proposedRecord": {
+        "slug": "arbitration-and-conciliation-amendment-act-2021",
+        "title": "Arbitration and Conciliation (Amendment) Act, 2021",
+        "type": "amendment",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Ministry of Law and Justice, Legislative Department",
+        "officialNumber": "Act 3 of 2021",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "amendment"
+        ],
+        "issuedOn": "2021-03-11",
+        "publishedInGazetteOn": "2021-03-11",
+        "overview": "Introduces unconditional stay pending a section 34 challenge where the court is prima facie satisfied that the underlying agreement or contract, or making of the award, was induced or effected by fraud or corruption. Substitutes section 43J and omits Eighth Schedule.",
+        "limitations": "General deemed date 4 November 2020; section 36(3) insertion retrospective from 23 October 2015. No automatic stay merely on challenge. Read section 43J with Part IA commencement. Repeal does not automatically reverse incorporated amendments. Signed supplied bytes valid; historical trust and independent byte retrieval unverified.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "a2021",
+                "url": "https://egazette.gov.in/WriteReadData/2021/225832.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 3 of 2021; Gazette Extraordinary II/1, No. 5, 11 March 2021",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Supplied signed Gazette; independent bytes and historical trust unverified.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "n2023",
+                "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/0dfa60281b29241dc24ced1526f11b1c.pdf",
+                "authority": "Department of Legal Affairs",
+                "citation": "S.O. 4486(E); Gazette Extraordinary II/3(ii), No. 4315, 12 October 2023",
+                "kind": "gazette",
+                "language": "Hindi and English",
+                "edition": "Exact ministry bytes match; valid signature; expired certificate and 12 QPDF warnings.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "repeal",
+                "url": "https://egazette.gov.in/WriteReadData/2025/268699.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 37 of 2025; Gazette Extraordinary II/1, No. 61, 21 December 2025",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Signed revision valid; 11308 trailing unsigned bytes; independent match pending.",
+                "pages": 7,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "gca",
+                "url": "https://www.indiacode.nic.in/bitstream/123456789/2328/1/189710.pdf",
+                "authority": "India Code",
+                "citation": "General Clauses Act, 1897, sections 5, 6, 6A",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Sections 5,6,6A reviewed; not independently fingerprinted here.",
+                "pages": null,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "repealed",
+              "scope": "Repealed by Act 37 of 2025, subject to savings and continuing incorporated amendments where applicable.",
+              "asOf": null,
+              "evidence": [
+                "a2021",
+                "repeal",
+                "gca"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "General commencement"
+                ],
+                "effectiveOn": "2020-11-04",
+                "sourceIds": [
+                  "a2021"
+                ]
+              },
+              {
+                "provisions": [
+                  "Amendment section 2"
+                ],
+                "effectiveOn": "2015-10-23",
+                "sourceIds": [
+                  "a2021"
+                ]
+              },
+              {
+                "provisions": [
+                  "Amendment sections 3, 4"
+                ],
+                "effectiveOn": "2020-11-04",
+                "sourceIds": [
+                  "a2021",
+                  "n2023"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": "amends",
+            "targetCandidateKey": "principal",
+            "provisions": [
+              "Section 36(3)"
+            ],
+            "effectiveOn": "2015-10-23",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "a2021"
+            ]
+          },
+          {
+            "type": "amends",
+            "targetCandidateKey": "principal",
+            "provisions": [
+              "Section 43J and Eighth Schedule"
+            ],
+            "effectiveOn": "2020-11-04",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "a2021",
+              "n2023"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "type": "article",
+            "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+            "provisions": [
+              "Section 36(3)"
+            ],
+            "reviewReason": "Review separate stay and deposit."
+          }
+        ]
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Distinguish general deemed date from retrospective s36(3) proviso and later repeal.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    },
+    {
+      "candidateKey": "n1996",
+      "primarySourceId": "archive1996",
+      "proposedRecord": {
+        "slug": "arbitration-and-conciliation-act-1996-commencement-gsr-375-e",
+        "title": "Arbitration and Conciliation Act, 1996 — Commencement Notification G.S.R. 375(E)",
+        "type": "notification",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Department of Legal Affairs, Ministry of Law and Justice",
+        "officialNumber": "G.S.R. 375(E)",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "notification"
+        ],
+        "issuedOn": "1996-08-22",
+        "publishedInGazetteOn": "1996-08-22",
+        "overview": "G.S.R. 375(E), issued under section 1(3) of Act 26 of 1996, appoints 22 August 1996 as commencement. Gazette Extraordinary, Part II, Section 3(i), issue 267, Department of Legal Affairs.",
+        "limitations": "Owner reports retrieval via eGazette archive search; independent archive access unsuccessful. India Code metadata corroborates number and date. Search by Gazette particulars above. No stable direct PDF URL; archive entry point is not a PDF. Unsigned historical scan, blank second page.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "archive1996",
+                "url": "https://egazette.gov.in/",
+                "authority": "Government of India, eGazette archive",
+                "citation": "G.S.R. 375(E); Extraordinary II/3(i), No. 267, 22 August 1996; search entry point",
+                "kind": "official-guidance",
+                "language": "Archive search",
+                "edition": "Archive search only; owner-reported retrieval; precise Gazette particulars; independent retrieval failed.",
+                "pages": null,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "metadata",
+                "url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1978?view_type=browse",
+                "authority": "India Code",
+                "citation": "Act 26 of 1996; commencement metadata",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Act and commencement metadata; not the notification PDF.",
+                "pages": null,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "principal",
+                "url": "https://www.indiacode.nic.in/bitstream/123456789/21922/1/the_arbitration_and_conciliation_act%2C_1996_act_no._26_of_1996.pdf",
+                "authority": "India Code",
+                "citation": "Act 26 of 1996; supplied consolidation, edition cutoff unverified",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Supplied 52-page consolidation; direct retrieval and authoritative edition cutoff unverified.",
+                "pages": 52,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "historical",
+              "scope": "Historical notification appointing 22 August 1996 as commencement of the principal Act.",
+              "asOf": null,
+              "evidence": [
+                "metadata",
+                "archive1996"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "Principal Act"
+                ],
+                "effectiveOn": "1996-08-22",
+                "sourceIds": [
+                  "metadata",
+                  "principal"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": "commences",
+            "targetCandidateKey": "principal",
+            "provisions": [
+              "Principal Act"
+            ],
+            "effectiveOn": "1996-08-22",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "metadata",
+              "principal"
+            ]
+          }
+        ],
+        "dependencies": []
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Use archive link plus exact search particulars; do not imply a direct download or independent matching.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    },
+    {
+      "candidateKey": "n2019",
+      "primarySourceId": "n2019ministry",
+      "proposedRecord": {
+        "slug": "arbitration-amendment-act-2019-commencement-so-3154-e",
+        "title": "Arbitration Amendment Act, 2019 — Commencement Notification S.O. 3154(E)",
+        "type": "notification",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Department of Legal Affairs, Ministry of Law and Justice",
+        "officialNumber": "S.O. 3154(E)",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "notification"
+        ],
+        "issuedOn": "2019-08-30",
+        "publishedInGazetteOn": "2019-08-30",
+        "overview": "S.O. 3154(E), 30 August 2019, appoints sections 1, 4–9, 11–13 and 15 of Act 33 of 2019. Gazette Extraordinary Part II, Section 3(ii), issue 2887.",
+        "limitations": "Preferred Ministry reproduction has visible signature appearance but no embedded signature. Its English page matched the rendering of earlier copy whose embedded signature was invalid. Ministry text and PIB corroborate scope; independent exact-byte match pending. No authenticated-binary or hosting claim.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "n2019ministry",
+                "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/b8e47bba6c2bc7ab732f9db99e0a0eb3.pdf",
+                "authority": "Department of Legal Affairs",
+                "citation": "S.O. 3154(E); Gazette Extraordinary II/3(ii), No. 2887, 30 August 2019",
+                "kind": "gazette",
+                "language": "Hindi and English",
+                "edition": "Ministry reproduction; English rendering matches earlier copy; embedded signature absent; independent exact bytes pending.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "pib",
+                "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=192992",
+                "authority": "Press Information Bureau",
+                "citation": "Enforcement of various provisions of the Arbitration and Conciliation (Amendment) Act, 2019; 4 September 2019",
+                "kind": "official-guidance",
+                "language": "English",
+                "edition": "English PIB release opened 13 December 2026; corroborates appointed scope, not a Gazette substitute.",
+                "pages": null,
+                "accessedOn": "2026-12-13"
+              },
+              {
+                "id": "hcc",
+                "url": "https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf",
+                "authority": "Supreme Court of India",
+                "citation": "Hindustan Construction Company Ltd v Union of India, 27 November 2019",
+                "kind": "court-order",
+                "language": "English",
+                "edition": "Official acquisition; operative paragraphs reviewed.",
+                "pages": 95,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "historical",
+              "scope": "Historical notification appointing amendment sections 1, 4–9, 11–13 and 15 for 30 August 2019; sections 13 and 15 subsequently invalidated.",
+              "asOf": null,
+              "evidence": [
+                "n2019ministry",
+                "pib",
+                "hcc"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "Amendment sections 1, 4–9, 11–13, 15"
+                ],
+                "effectiveOn": "2019-08-30",
+                "sourceIds": [
+                  "n2019ministry",
+                  "pib",
+                  "hcc"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": "commences",
+            "targetCandidateKey": "a2019",
+            "provisions": [
+              "Amendment sections 1, 4–9, 11–13, 15"
+            ],
+            "effectiveOn": "2019-08-30",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "n2019ministry",
+              "pib"
+            ]
+          }
+        ],
+        "dependencies": []
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Prefer Ministry locator; disclose distinction from older invalid-signature file; no authenticated-binary claim.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    },
+    {
+      "candidateKey": "n2023",
+      "primarySourceId": "n2023",
+      "proposedRecord": {
+        "slug": "arbitration-amendment-act-2019-commencement-so-4486-e",
+        "title": "Arbitration Amendment Act, 2019 — Commencement Notification S.O. 4486(E)",
+        "type": "notification",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Department of Legal Affairs, Ministry of Law and Justice",
+        "officialNumber": "S.O. 4486(E)",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "notification"
+        ],
+        "issuedOn": "2023-10-12",
+        "publishedInGazetteOn": "2023-10-12",
+        "overview": "S.O. 4486(E) appoints 12 October 2023 for section 10 introducing Part IA concerning Arbitration Council of India. Gazette Extraordinary Part II, Section 3(ii), issue 4315.",
+        "limitations": "Independently retrieved Ministry bytes match supplied PDF. Signature cryptographically valid; historical certificate trust unverified and QPDF reported 12 warnings. Does not establish Council constitution or operation, or appoint other amendment sections. No hosting approval.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "n2023",
+                "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/0dfa60281b29241dc24ced1526f11b1c.pdf",
+                "authority": "Department of Legal Affairs",
+                "citation": "S.O. 4486(E); Gazette Extraordinary II/3(ii), No. 4315, 12 October 2023",
+                "kind": "gazette",
+                "language": "Hindi and English",
+                "edition": "Exact ministry bytes match; valid signature; expired certificate and 12 QPDF warnings.",
+                "pages": 2,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "a2019",
+                "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 33 of 2019; Gazette Extraordinary II/1, No. 52, 9 August 2019",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Supplied signed Gazette; independent bytes and historical trust unverified.",
+                "pages": 9,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "historical",
+              "scope": "Historical notification appointing 12 October 2023 for section 10 of Act 33 of 2019 only.",
+              "asOf": null,
+              "evidence": [
+                "n2023",
+                "a2019"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "Amendment section 10"
+                ],
+                "effectiveOn": "2023-10-12",
+                "sourceIds": [
+                  "n2023"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": "commences",
+            "targetCandidateKey": "a2019",
+            "provisions": [
+              "Amendment section 10"
+            ],
+            "effectiveOn": "2023-10-12",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "n2023"
+            ]
+          }
+        ],
+        "dependencies": []
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Separate link-only reference from QPDF/signature review for hosting.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    },
+    {
+      "candidateKey": "repeal",
+      "primarySourceId": "repeal",
+      "proposedRecord": {
+        "slug": "repealing-and-amending-act-2025",
+        "title": "Repealing and Amending Act, 2025",
+        "type": "act",
+        "jurisdiction": {
+          "country": "India",
+          "region": "India",
+          "forum": null
+        },
+        "authority": "Ministry of Law and Justice, Legislative Department",
+        "officialNumber": "Act 37 of 2025",
+        "subjects": [
+          "arbitration",
+          "commercial-litigation"
+        ],
+        "tags": [
+          "Arbitration",
+          "act"
+        ],
+        "issuedOn": "2025-12-20",
+        "publishedInGazetteOn": "2025-12-21",
+        "overview": "Repeals scheduled Acts including Acts 3 of 2016 and 3 of 2021, with specified savings. Also amends other statutes including postal-service wording in General Clauses Act and specified CPC provisions.",
+        "limitations": "Read section 4 savings with General Clauses Act. Repeal does not automatically reverse incorporated amendments. Gazette published 21 December 2025. Signed revision verifies, but file includes unsigned trailing revision; rendered pages and extracted text match signed revision. Stray Bill wording in extraction not authoritative; independent official-byte match pending. No blanket prohibition on registered post inferred.",
+        "attribution": "Original editorial summary by Chambers of AK; official legislative and judicial sources identified below.",
+        "versions": [
+          {
+            "number": 1,
+            "asOf": null,
+            "acquiredOn": "2026-12-12",
+            "verifiedOn": null,
+            "reviewOn": null,
+            "changeNote": "Initial qualified link-only reference, subject to individual clearance.",
+            "sources": [
+              {
+                "id": "repeal",
+                "url": "https://egazette.gov.in/WriteReadData/2025/268699.pdf",
+                "authority": "Ministry of Law and Justice, Legislative Department",
+                "citation": "Act 37 of 2025; Gazette Extraordinary II/1, No. 61, 21 December 2025",
+                "kind": "gazette",
+                "language": "English",
+                "edition": "Signed revision valid; 11308 trailing unsigned bytes; independent match pending.",
+                "pages": 7,
+                "accessedOn": "2026-12-12"
+              },
+              {
+                "id": "gca",
+                "url": "https://www.indiacode.nic.in/bitstream/123456789/2328/1/189710.pdf",
+                "authority": "India Code",
+                "citation": "General Clauses Act, 1897, sections 5, 6, 6A",
+                "kind": "official-text",
+                "language": "English",
+                "edition": "Sections 5,6,6A reviewed; not independently fingerprinted here.",
+                "pages": null,
+                "accessedOn": "2026-12-12"
+              }
+            ],
+            "status": {
+              "state": "verification-pending",
+              "scope": "Act 37 of 2025 repeals scheduled enactments; assent 20 December 2025, no special commencement clause; default rule under General Clauses Act section 5.",
+              "asOf": null,
+              "evidence": [
+                "repeal",
+                "gca"
+              ]
+            },
+            "effectiveDates": [
+              {
+                "provisions": [
+                  "Act"
+                ],
+                "effectiveOn": "2025-12-20",
+                "sourceIds": [
+                  "repeal",
+                  "gca"
+                ]
+              }
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "type": "repeals",
+            "targetCandidateKey": "a2015",
+            "provisions": [
+              "First Schedule subject to section 4 savings"
+            ],
+            "effectiveOn": "2025-12-20",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "repeal",
+              "gca"
+            ]
+          },
+          {
+            "type": "repeals",
+            "targetCandidateKey": "a2021",
+            "provisions": [
+              "First Schedule subject to section 4 savings"
+            ],
+            "effectiveOn": "2025-12-20",
+            "sourceVersion": 1,
+            "sourceIds": [
+              "repeal",
+              "gca"
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "type": "article",
+            "href": "/updates/arbitration-notice-before-claim.html",
+            "provisions": [
+              "General Clauses Act section 27 and CPC service changes"
+            ],
+            "reviewReason": "Review postal references; distinguish arbitration service."
+          }
+        ]
+      },
+      "editorialReview": {
+        "decision": "pending",
+        "recommendation": "conditional-link-only",
+        "requiredCheck": "Require rendered enacted text, not raw extraction, for repeal/savings and postal-service claims; corroborate before approval.",
+        "hosting": "not-approved",
+        "transcription": "not-approved"
+      }
+    }
+  ],
+  "withheld": [
+    {
+      "candidateKey": "bihar2002",
+      "title": "Arbitration and Conciliation (Bihar Amendment) Act, 1999",
+      "reason": "Original text establishes omission throughout Bihar as enacted; later legislative history and territorial applicability not certified. Do not infer repeal of Limitation Act application."
+    }
+  ],
+  "promotionRequirements": [
+    "Recheck 15 December legal-currency gate and source-specific rights; resolve or explicitly withhold material issues.",
+    "Approve exact public wording and each instrument individually.",
+    "Allocate unused public IDs only after approval; map relationships, set actual verified/review/status dates, clearance and editorial fields.",
+    "Run existing production schema/history validation, manifest and scoped release checks before deployment.",
+    "No hosting, transcription approval, article edits, indexing or deployment in this package."
+  ],
+  "validation": {
+    "records": 8,
+    "sourceReferences": 34,
+    "distinctSourceLocators": 15,
+    "relationships": 10,
+    "commencementEntries": 13,
+    "dependencyReferences": 13,
+    "scope": "Draft structural checks; not production schema validation."
+  }
+}
