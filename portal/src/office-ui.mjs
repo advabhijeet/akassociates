@@ -17,9 +17,9 @@ export function displayINR(value){
 }
 
 const tones=Object.freeze({
-  "Active":"positive","Approved":"positive","Completed":"positive","Registered":"positive","Mapped":"positive","Linked":"positive","Recorded — active":"positive",
+  "Active":"positive","Approved":"positive","Completed":"positive","Heard":"positive","Disposed":"positive","Registered":"positive","Mapped":"positive","Linked":"positive","Recorded — active":"positive",
   "Scheduled":"info","Invited":"info","Draft":"neutral","Not registered":"neutral","Closed":"neutral","Archived":"neutral","Ended":"neutral","Withdrawn":"neutral","Cancelled":"neutral",
-  "Pending verification":"warning","Incomplete":"warning","Adjourned":"warning","Recorded — future start":"info","Recorded — term elapsed":"warning","Draft — validity elapsed":"warning","Approved — validity elapsed":"warning","Suspended":"warning"
+  "Pending verification":"warning","Incomplete":"warning","Adjourned":"warning","Pending Update":"warning","Next Date Awaited":"warning","Order Awaited":"warning","Recorded — future start":"info","Recorded — term elapsed":"warning","Draft — validity elapsed":"warning","Approved — validity elapsed":"warning","Suspended":"warning"
 });
 // The caller supplies a display label, not HTML. Only fixed class names are emitted.
 export function statusPill(label){
@@ -143,6 +143,9 @@ export const officeComponentCSS=`
 /* UI-02B.3A: grouped hearing schedule and consolidated matter overview. */
 .main .hearing-filters{margin-bottom:16px}
 .main .hearing-day{margin:16px 0}
+.main pre.hearing-text{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 system-ui,sans-serif;background:#f6f5f1;border:1px solid var(--line);border-radius:6px;padding:12px}
+.main .record-tabs[aria-label="Hearing detail sections"]{margin-bottom:8px}
+.main .client-edit textarea,.main .client-edit select{min-width:0}
 .main .hearing-day .hearing-day-heading{margin:0 0 10px;color:var(--muted);font-size:14px}
 .main .hearing-table th:first-child,.main .hearing-table td:first-child{width:30%;white-space:normal}
 .main .hearing-table td{overflow-wrap:anywhere}
