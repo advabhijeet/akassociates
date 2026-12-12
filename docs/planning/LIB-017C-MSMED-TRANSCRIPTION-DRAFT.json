@@ -15,7 +15,8 @@
     "Section 21 candidate is substituted text printed ahead of scheduled commencement, not operative as of 13 December. Earlier version needs complete verified transcription from original Act before release.",
     "Section 18A text derives from enacted amendment only; no assertion of commencement. Sections 18 and 19 use earlier wording in October consolidation; Mediation Act Seventh Schedule and Act 16 of 2026 sections 8–10 need separate versions and currency review.",
     "S.2 citation of Industries (Development and Regulation) Act appears as 65 of 1951 in October edition, versus 55 of 1951 in older India Code extraction; preserve source wording pending Gazette check. S.3 source spellings midium, fileds, delcared need visual comparison, not silent correction.",
-    "Second-pass cleanup removed residual amendment apparatus in section 3(3)(o) (closing bracket) and section 7(1) (superscript footnote number after heading). Source excerpts retained unchanged."
+    "Second-pass cleanup removed residual amendment apparatus in section 3(3)(o) (closing bracket) and section 7(1) (superscript footnote number after heading). Source excerpts retained unchanged.",
+    "Separate enacted alternatives added for Mediation Act Seventh Schedule section 18 and Act 16 of 2026 section 19. Seventh Schedule substitutes section 18 only, not section 19. Section 18 2026 amendment instructions recorded separately; final alternative consolidation not yet composed. Earlier section 21 source locator recorded; no invented text."
   ],
   "reorderedLines": [
     {
@@ -419,7 +420,37 @@
       "source": "dated-india-code",
       "editorialDecision": "pending",
       "exactTextState": "extracted-draft-not-cleared",
-      "versionQualification": "Earlier printed wording; later version and commencement reconciliation pending."
+      "versionQualification": "Earlier printed wording; later version and commencement reconciliation pending.",
+      "alternativeVersions": [
+        {
+          "label": "Mediation Act 2023, section 62 read with Seventh Schedule — enacted substitution",
+          "source": "Mediation Act, 2023 - Gazette.pdf",
+          "officialUrl": "https://egazette.gov.in/WriteReadData/2023/248775.pdf",
+          "sourcePages": [
+            26
+          ],
+          "sourceExcerpt": "\"18. Reference to Micro and Small Enterprises Facilitation Council.—(1)\n     Notwithstanding anything contained in any other law for the time being in force, any\n     party to a dispute may, with regard to any amount due under section 17, make a\n     reference to the Micro and Small Enterprises Facilitation Council.\n           (2) On receipt of a reference under sub-section (1), the Council shall either\n     conduct mediation itself or refer the matter to any mediation service provider as provided\n     under the Mediation Act, 2023.\n          (3) The conduct of mediation under this section shall be as per the provisions of\n     the Mediation Act, 2023.\n             (4) Where the mediation initiated under sub-section (3) is not successful and\n     stands terminated without any settlement between the parties, the Council shall either\n     itself take up the dispute for arbitration or refer it to any institution or centre providing\n     alternative dispute resolution services for such arbitration and the provisions of the\n     Arbitration and Conciliation Act, 1996 (26 of 1996), shall, then apply to the\n     dispute as if the arbitration was in pursuance of an arbitration agreement referred to in\n     sub-section (1) of section 7 of that Act.\n           (5) Notwithstanding anything contained in any other law for the time being in\n     force, the Micro and Small Enterprises Facilitation Council or the centre providing\n     alternative dispute resolution services shall have jurisdiction to act as an Arbitrator or\n     mediator under this section in a dispute between the supplier located within its\n     jurisdiction and a buyer located anywhere in India.\"",
+          "normalizedCandidate": "18. Reference to Micro and Small Enterprises Facilitation Council.—(1) Notwithstanding anything contained in any other law for the time being in force, any party to a dispute may, with regard to any amount due under section 17, make a reference to the Micro and Small Enterprises Facilitation Council.\n\n(2) On receipt of a reference under sub-section (1), the Council shall either conduct mediation itself or refer the matter to any mediation service provider as provided under the Mediation Act, 2023.\n\n(3) The conduct of mediation under this section shall be as per the provisions of the Mediation Act, 2023.\n\n(4) Where the mediation initiated under sub-section (3) is not successful and stands terminated without any settlement between the parties, the Council shall either itself take up the dispute for arbitration or refer it to any institution or centre providing alternative dispute resolution services for such arbitration and the provisions of the Arbitration and Conciliation Act, 1996 (26 of 1996), shall, then apply to the dispute as if the arbitration was in pursuance of an arbitration agreement referred to in sub-section (1) of section 7 of that Act.\n\n(5) Notwithstanding anything contained in any other law for the time being in force, the Micro and Small Enterprises Facilitation Council or the centre providing alternative dispute resolution services shall have jurisdiction to act as an Arbitrator or mediator under this section in a dispute between the supplier located within its jurisdiction and a buyer located anywhere in India.",
+          "status": "draft; commencement not established"
+        },
+        {
+          "label": "2026 Amendment Act section 8 — amendments to the Mediation Act substitution",
+          "source": "Act 16 of 2026, user-supplied Gazette",
+          "sourcePages": [
+            3,
+            4
+          ],
+          "status": "enacted amendment instructions; no operative consolidation yet",
+          "instructions": [
+            "Add the exception for mediation completion time to subsection (3).",
+            "Insert subsection (3A) prescribing ninety days from first appearance.",
+            "Insert thirty-day period from termination of mediation into subsection (4).",
+            "Insert subsection (4A) prescribing ninety days from completion of pleadings for award.",
+            "Replace subsection (5) and insert subsections (6), (7) and Explanation concerning territorial jurisdiction and online mechanisms."
+          ],
+          "remainingReview": "Compose exact alternative from two enacted sources, verify each operation visually and separately establish commencement; do not replace original section 18 prematurely."
+        }
+      ]
     },
     {
       "number": "18A",
@@ -455,7 +486,20 @@
       "source": "dated-india-code",
       "editorialDecision": "pending",
       "exactTextState": "extracted-draft-not-cleared",
-      "versionQualification": "Earlier printed wording; later version and commencement reconciliation pending."
+      "versionQualification": "Earlier printed wording; later version and commencement reconciliation pending.",
+      "alternativeVersions": [
+        {
+          "label": "2026 Amendment Act section 10 — enacted substitution",
+          "source": "Act 16 of 2026, user-supplied Gazette",
+          "sourcePages": [
+            4,
+            5
+          ],
+          "sourceExcerpt": "Application for                  “19. (1) No application for setting aside any decree, award, other order\nsetting aside               or mediated settlement agreement made under section 18 shall be entertained\ndecree, award or\nmediated\n                            by any court unless the applicant (not being a supplier) has mandatorily\nsettlement                  deposited with it seventy-five per cent. of the amount in terms of the award or\nagreement.                  the mediated settlement agreement, as the case may be.\n                (2) Pending disposal of the application to set aside the decree, award,\n          other order or mediated settlement agreement, as the case may be, the court\n          shall order that such percentage of the amount deposited shall be paid to the\n          supplier, as it considers reasonable under the circumstances of the case:\n                Provided that if the application has been pending for more than six months, the\n          court shall order to pay to the supplier a sum equivalent to at least fifty per cent. of\n          the amount awarded from the amount deposited by the applicant.\n                (3) The application under sub-section (1) shall be filed within the\n          jurisdiction of the court where official address of the supplier is located as\n          referred to in section 8.”.",
+          "normalizedCandidate": "19. Application for setting aside decree, award or mediated settlement agreement.—(1) No application for setting aside any decree, award, other order or mediated settlement agreement made under section 18 shall be entertained by any court unless the applicant (not being a supplier) has mandatorily deposited with it seventy-five per cent. of the amount in terms of the award or the mediated settlement agreement, as the case may be.\n\n(2) Pending disposal of the application to set aside the decree, award, other order or mediated settlement agreement, as the case may be, the court shall order that such percentage of the amount deposited shall be paid to the supplier, as it considers reasonable under the circumstances of the case:\n\nProvided that if the application has been pending for more than six months, the court shall order to pay to the supplier a sum equivalent to at least fifty per cent. of the amount awarded from the amount deposited by the applicant.\n\n(3) The application under sub-section (1) shall be filed within the jurisdiction of the court where official address of the supplier is located as referred to in section 8.",
+          "status": "draft; commencement not established"
+        }
+      ]
     },
     {
       "number": "20",
@@ -492,7 +536,19 @@
       "source": "dated-india-code",
       "editorialDecision": "pending",
       "exactTextState": "extracted-draft-not-cleared",
-      "versionQualification": "Substituted wording scheduled 15 December 2026; earlier wording pending."
+      "versionQualification": "Substituted wording scheduled 15 December 2026; earlier wording pending.",
+      "alternativeVersions": [
+        {
+          "label": "Earlier section 21",
+          "officialUrl": "https://www.indiacode.nic.in/bitstream/123456789/5872/1/a2006-27.pdf",
+          "sourcePages": [
+            10,
+            11
+          ],
+          "status": "source located; complete transcription pending original PDF visual review",
+          "normalizedCandidate": null
+        }
+      ]
     },
     {
       "number": "22",
