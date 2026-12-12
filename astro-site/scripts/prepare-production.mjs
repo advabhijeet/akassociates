@@ -8,6 +8,7 @@ import {loadLibraryRelease} from '../src/data/library-release.mjs';
 import {validatePdfBuildInputs,packageLibraryPdfs} from '../src/data/library-pdf-release.mjs';
 validatePdfBuildInputs();
 const src=resolve('dist'),out=resolve('dist-production'),origin='https://chambersofak.in';
+assert.ok(!(await readdir(src)).some(x=>x==='annotated-reader-preview.html'||x==='annotated-reader-preview'),'Synthetic provision preview must not be packaged');
 const release=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.match(release,/^[a-f0-9]{40}$/);
 const sitemap=await readFile(resolve(src,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,urls.length);
