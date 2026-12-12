@@ -259,8 +259,8 @@ async function mutateCommand(db,p,access,raw,request,origin,action){
     audit(withdrawal,"hearing.invalidate-publication",c.id);
     add("INSERT INTO hearing_publication_withdrawals(audit_id,hearing_id,publication_id,reason) SELECT ?,?,?,? WHERE "+gate,[withdrawal,c.id,prior.publication_id,"Automatically withdrawn after hearing lifecycle revision; fresh approval required.",...g]);
   }
-  // Mandatory in-transaction assertion. A NOT NULL failure rolls back the
-  // entire D1 batch, including source revision and every audit/history row.
+  // Mandatory in-transaction assertion. An invalid JSON expression raises before
+  // an audit INSERT trigger can suppress the sentinel. The entire batch rolls back.
   const checks=[],args=[];
   const check=(sql,a)=>{checks.push("NOT EXISTS ("+sql+")");args.push(...a);};
   check("SELECT 1 FROM hearings WHERE id=? AND matter_id=? AND revision=? AND status=? AND disposition IS ? AND published_at IS NULL AND published_by IS NULL AND "+changeKeys.filter(k=>!["status","disposition"].includes(k)).map(k=>k+" IS ?").join(" AND "),[c.id,matter,op,c.changes.status,c.changes.disposition,...changeKeys.filter(k=>!["status","disposition"].includes(k)).map(k=>c.changes[k])]);
@@ -287,7 +287,7 @@ async function mutateCommand(db,p,access,raw,request,origin,action){
   let group=[],bound=[];
   // checks currently have variable bindings; count literal placeholders.
   let pos=0;
-  const flush=()=>{if(group.length)add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT NULL,?,'hearing.followup-integrity','hearing',? WHERE "+gate+" AND ("+group.join(" OR ")+")",[p.userId,c.id,...g,...bound]);group=[];bound=[];};
+  const flush=()=>{if(group.length)add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT json('invalid hearing integrity assertion'),?,'hearing.followup-integrity','hearing',? WHERE "+gate+" AND ("+group.join(" OR ")+")",[p.userId,c.id,...g,...bound]);group=[];bound=[];};
   for(const sql of checks){const n=(sql.match(/\?/g)||[]).length;if(bound.length+n>80)flush();group.push(sql);bound.push(...args.slice(pos,pos+n));pos+=n;}
   flush();
   const results=await db.batch(writes),counts=results?.map(r=>r?.meta?.changes);
@@ -339,7 +339,7 @@ export async function reviseFollowupListing(db,p,access,raw,request,origin){
     const unchangedDate=date===h.hearing_date;
     if(same!==(date===parent.hearing_date)||!!earlier!==(date<parent.hearing_date))return {status:400};
     if(date<parent.hearing_date&&!(unchangedDate&&link.earlier_date_reason===earlier)&&(!owner||parent.status!=="cancelled"||parent.hearing_date<=today||date<today))return {status:400};
-    next={...old,successor_date:date,successor_time:time,same_day_confirmed:same?1:0,earlier_date_reason:earlier,past_confirmed:date<today,action_reason:reason,fact_date:today,...(distinct?{distinct_reason:distinct}:{})};
+    next={...old,successor_date:date,successor_time:time,same_day_confirmed:same?1:0,earlier_date_reason:earlier,past_confirmed:date<today,successor_correction_date:today,successor_correction_reason:reason,successor_correction_distinct_reason:distinct};
     parentCondition=" AND EXISTS (SELECT 1 FROM hearing_followups f JOIN hearing_followup_history v ON v.audit_id=f.revision_audit_id JOIN hearings p ON p.id=f.source_hearing_id AND p.matter_id=f.matter_id WHERE f.successor_hearing_id=hearings.id AND f.matter_id=hearings.matter_id AND f.revision_audit_id=? AND v.resulting_snapshot=? AND p.revision=? AND p.hearing_date=? AND p.status=? AND p.disposition IS ? AND p.published_at IS ? AND p.published_by IS ? AND f.reason_code IS ? AND f.next_kind=? AND f.next_note IS ? AND f.same_day_confirmed=? AND f.earlier_date_reason IS ? AND NOT EXISTS (SELECT 1 FROM hearing_followup_history n WHERE n.previous_revision_audit_id=v.audit_id))";
     pa=[fr,link.resulting_snapshot,pr,parent.hearing_date,parent.status,parent.disposition,parent.published_at,parent.published_by,link.reason_code,link.next_kind,link.next_note,link.same_day_confirmed,link.earlier_date_reason];
   }else{
@@ -354,7 +354,7 @@ export async function reviseFollowupListing(db,p,access,raw,request,origin){
   const checks=[],assertRow=(sql,args)=>checks.push([sql,args]);
   const audit=(aid,act,target)=>{add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT ?,?,?,'hearing',? WHERE "+gate,[aid,p.userId,act,target,...g]);assertRow("SELECT 1 FROM audit_events WHERE id=? AND actor_id=? AND action=? AND resource_type='hearing' AND resource_id=?",[aid,p.userId,act,target]);};
   const history=(aid,row,after,oldF,newF)=>{
-    const before=snapshot(row,oldF),result=snapshot(after,newF);
+    const before=snapshot(row,oldF),result=row.id===id?JSON.stringify({...JSON.parse(snapshot(after,newF)),listing_correction:{no_proceedings_confirmed:f.has("no_proceedings"),distinct_reason:distinct,correction_date:today}}):snapshot(after,newF);
     add("INSERT INTO hearing_history(audit_id,hearing_id,previous_date,previous_status,resulting_date,resulting_status) SELECT ?,?,?,?,?,? WHERE "+gate,[aid,row.id,row.hearing_date,row.status,after.hearing_date,after.status,...g]);
     add("INSERT INTO hearing_revision_history(audit_id,hearing_id,previous_snapshot,resulting_snapshot,actor_email,actor_name,reason) SELECT ?,?,?,?,u.email,u.display_name,? FROM users u WHERE u.id=? AND "+gate,[aid,row.id,before,result,reason,p.userId,...g]);
     assertRow("SELECT 1 FROM hearing_history WHERE audit_id=? AND hearing_id=? AND previous_date=? AND previous_status=? AND resulting_date=? AND resulting_status=?",[aid,row.id,row.hearing_date,row.status,after.hearing_date,after.status]);
@@ -378,10 +378,10 @@ export async function reviseFollowupListing(db,p,access,raw,request,origin){
     add("UPDATE hearing_followups SET revision_audit_id=?,same_day_confirmed=?,earlier_date_reason=? WHERE source_hearing_id=? AND revision_audit_id=? AND "+gate,[parentAudit,next.same_day_confirmed,earlier,parent.id,fr,...g]);
     assertRow("SELECT 1 FROM hearings WHERE id=? AND matter_id=? AND revision=? AND status=? AND disposition IS ? AND published_at IS NULL AND published_by IS NULL",[parent.id,h.matter_id,parentOp,parent.status,parent.disposition]);
     assertRow("SELECT 1 FROM hearing_followup_history WHERE audit_id=? AND source_hearing_id=? AND previous_revision_audit_id=? AND previous_snapshot=? AND resulting_snapshot=? AND reason=?",[parentAudit,parent.id,fr,link.resulting_snapshot,full,reason]);
-    assertRow("SELECT 1 FROM hearing_followups WHERE source_hearing_id=? AND matter_id=? AND revision_audit_id=? AND successor_hearing_id=? AND same_day_confirmed=? AND earlier_date_reason IS ?",[parent.id,h.matter_id,parentAudit,id,next.same_day_confirmed,earlier]);
+    assertRow("SELECT 1 FROM hearing_followups WHERE source_hearing_id=? AND matter_id=? AND revision_audit_id=? AND successor_hearing_id=? AND same_day_confirmed=? AND earlier_date_reason IS ? AND reason_code IS ? AND next_kind=? AND next_note IS ?",[parent.id,h.matter_id,parentAudit,id,next.same_day_confirmed,earlier,link.reason_code,link.next_kind,link.next_note]);
   }
   const expected=writes.length;
-  for(const [sql,args] of checks)add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT NULL,?,'hearing.followup-integrity','hearing',? WHERE "+gate+" AND NOT EXISTS ("+sql+")",[p.userId,id,...g,...args]);
+  for(const [sql,args] of checks)add("INSERT INTO audit_events(id,actor_id,action,resource_type,resource_id) SELECT json('invalid hearing integrity assertion'),?,'hearing.followup-integrity','hearing',? WHERE "+gate+" AND NOT EXISTS ("+sql+")",[p.userId,id,...g,...args]);
   const counts=(await db.batch(writes))?.map(r=>r?.meta?.changes);
   if(counts?.length===writes.length&&counts.every(n=>n===0))return {status:409};
   if(counts?.length===writes.length&&counts.slice(0,expected).every(n=>n===1)&&counts.slice(expected).every(n=>n===0))return {status:303,id,matterId:h.matter_id};
