@@ -182,7 +182,12 @@ export const officeComponentCSS=`
   .main .summary-cards .card{padding:12px;min-height:0}
   .main .client-edit button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
-@media(max-width:360px){.main .summary-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){
+  .main .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .main .summary-cards .card{padding:9px;gap:3px}
+  .main .summary-cards .card .muted{font-size:12px;line-height:1.35}
+  .main .summary-cards .card a{font-size:12px;line-height:1.35;min-height:44px}
+}
 @media print{
   .main form,.main .primary-action,.main .secondary-action,.main .danger-action,.main .client-pagination,.main .hearing-selection,.main .hearing-selection-label,.main .record-tabs{display:none!important}
   .main .panel,.main .card{break-inside:auto;box-shadow:none}
