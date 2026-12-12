@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-not-production-registry",
+  "reviewAsOf": "2026-12-12",
+  "acceptedBase": "d5aebe756a0e5979c689e546a683aabccf8801bf",
+  "nextCurrencyGate": "2026-12-15",
+  "sources": {
+    "principal": {
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/21922/1/the_arbitration_and_conciliation_act%2C_1996_act_no._26_of_1996.pdf",
+      "kind": "official-text",
+      "evidence": "Supplied 52-page consolidation; direct retrieval and authoritative edition cutoff unverified."
+    },
+    "metadata": {
+      "url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1978?view_type=browse",
+      "kind": "official-text",
+      "evidence": "Act and commencement metadata; not the notification PDF."
+    },
+    "a2015": {
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "kind": "official-text",
+      "evidence": "Government archive corroborates unsigned PRS reproduction; exact bytes not matched."
+    },
+    "a2019": {
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf",
+      "kind": "gazette",
+      "evidence": "Supplied signed Gazette; independent bytes and historical trust unverified."
+    },
+    "a2021": {
+      "url": "https://egazette.gov.in/WriteReadData/2021/225832.pdf",
+      "kind": "gazette",
+      "evidence": "Supplied signed Gazette; independent bytes and historical trust unverified."
+    },
+    "n2019": {
+      "url": "https://egazette.gov.in/WriteReadData/2019/211902.pdf",
+      "kind": "gazette",
+      "evidence": "Supplied signature invalid; independent TLS retrieval failed."
+    },
+    "pib": {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1584067&lang=2&reg=48",
+      "kind": "official-guidance",
+      "evidence": "Corroborates commencement, not a substitute for Gazette."
+    },
+    "n2023": {
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/0dfa60281b29241dc24ced1526f11b1c.pdf",
+      "kind": "gazette",
+      "evidence": "Exact ministry bytes match; valid signature; expired certificate and 12 QPDF warnings."
+    },
+    "repeal": {
+      "url": "https://egazette.gov.in/WriteReadData/2025/268699.pdf",
+      "kind": "gazette",
+      "evidence": "Signed revision valid; 11308 trailing unsigned bytes; independent match pending."
+    },
+    "gca": {
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2328/1/189710.pdf",
+      "kind": "official-text",
+      "evidence": "Sections 5,6,6A reviewed; not independently fingerprinted here."
+    },
+    "hcc": {
+      "url": "https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf",
+      "kind": "court-order",
+      "evidence": "Official acquisition; operative paragraphs reviewed."
+    },
+    "interplay": {
+      "url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+      "kind": "court-order",
+      "evidence": "Official acquisition; s11(6A) status as of judgment."
+    },
+    "mediation": {
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+      "kind": "gazette",
+      "evidence": "Existing published notification; ss61/62 not appointed."
+    }
+  },
+  "candidates": [
+    {
+      "key": "principal",
+      "slug": "arbitration-and-conciliation-act-1996",
+      "title": "Arbitration and Conciliation Act, 1996",
+      "type": "act",
+      "officialNumber": "Act 26 of 1996",
+      "issuedOn": "1996-08-16",
+      "publishedInGazetteOn": null,
+      "authority": "Ministry of Law and Justice, Legislative Department",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "act"
+      ],
+      "proposedStatus": "verification-pending",
+      "sourceIds": [
+        "principal",
+        "metadata",
+        "a2019",
+        "a2021",
+        "repeal",
+        "hcc",
+        "interplay",
+        "mediation"
+      ],
+      "overview": "Principal framework for arbitration, foreign award enforcement and conciliation.",
+      "limitations": "Consolidation not certified current; erroneous contents entry for principal s26, invalidated s87 still printed; Bihar s43(3) and Mediation transition unresolved.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "Principal Act"
+          ],
+          "effectiveOn": "1996-08-22",
+          "sourceIds": [
+            "metadata",
+            "principal"
+          ],
+          "qualification": "Owner scan corroborates date; direct scan source unknown."
+        }
+      ],
+      "relations": [],
+      "dependencies": [
+        {
+          "type": "article",
+          "href": "/updates/arbitration-notice-before-claim.html",
+          "provisions": [
+            "Sections 3, 21, 43"
+          ],
+          "reviewReason": "Review service and limitation."
+        },
+        {
+          "type": "article",
+          "href": "/updates/arbitration-clause-checklist.html",
+          "provisions": [
+            "Sections 7, 11, 12"
+          ],
+          "reviewReason": "Review appointment law."
+        },
+        {
+          "type": "article",
+          "href": "/updates/section-9-arbitration-interim-relief.html",
+          "provisions": [
+            "Sections 9, 17, 21"
+          ],
+          "reviewReason": "Check relief windows."
+        },
+        {
+          "type": "article",
+          "href": "/updates/section-34-arbitration-award-challenge.html",
+          "provisions": [
+            "Sections 31, 33, 34, 36"
+          ],
+          "reviewReason": "Complete award challenge review."
+        },
+        {
+          "type": "article",
+          "href": "/updates/section-34-arbitration-limitation-3-months-30-days.html",
+          "provisions": [
+            "Sections 33, 34"
+          ],
+          "reviewReason": "Check qualifying request and limitation."
+        },
+        {
+          "type": "article",
+          "href": "/updates/section-34-partially-reasoned-award-challenge.html",
+          "provisions": [
+            "Sections 31, 33, 34, 37"
+          ],
+          "reviewReason": "Preserve limited modification qualification."
+        },
+        {
+          "type": "article",
+          "href": "/updates/msme-limitation-period-section-18-conciliation-arbitration.html",
+          "provisions": [
+            "Sections 21, 43"
+          ],
+          "reviewReason": "Review MSMED interaction."
+        },
+        {
+          "type": "article",
+          "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+          "provisions": [
+            "Sections 34, 36"
+          ],
+          "reviewReason": "Recheck 15 December dependencies."
+        }
+      ],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    },
+    {
+      "key": "a2015",
+      "slug": "arbitration-and-conciliation-amendment-act-2015",
+      "title": "Arbitration and Conciliation (Amendment) Act, 2015",
+      "type": "amendment",
+      "officialNumber": "Act 3 of 2016",
+      "issuedOn": "2015-12-31",
+      "publishedInGazetteOn": "2016-01-01",
+      "authority": "Ministry of Law and Justice, Legislative Department",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "amendment"
+      ],
+      "proposedStatus": "repealed",
+      "sourceIds": [
+        "a2015",
+        "repeal",
+        "gca",
+        "hcc"
+      ],
+      "overview": "Historical amendment affecting appointment, relief, award timelines, challenge and enforcement.",
+      "limitations": "Repealed in 2025 subject to savings; incorporated amendments not automatically reversed. Amendment s26 transitional application requires separate analysis; deletion invalidated in HCC.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "Amendment Act"
+          ],
+          "effectiveOn": "2015-10-23",
+          "sourceIds": [
+            "a2015"
+          ],
+          "qualification": "Deemed commencement; transitional rules apply."
+        }
+      ],
+      "relations": [
+        {
+          "type": "amends",
+          "target": "principal",
+          "provisions": [
+            "Sections 2, 7–9, 11, 11A, 12, 14, 17, 23–25, 28, 29A, 29B, 31, 31A, 34, 36, 37, 47, 48, 56, 57; Fourth to Seventh Schedules"
+          ],
+          "effectiveOn": "2015-10-23",
+          "sourceIds": [
+            "a2015"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "type": "article",
+          "href": "/updates/section-34-arbitration-award-challenge.html",
+          "provisions": [
+            "Sections 34, 36 and amendment section 26"
+          ],
+          "reviewReason": "Review transition."
+        }
+      ],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    },
+    {
+      "key": "a2019",
+      "slug": "arbitration-and-conciliation-amendment-act-2019",
+      "title": "Arbitration and Conciliation (Amendment) Act, 2019",
+      "type": "amendment",
+      "officialNumber": "Act 33 of 2019",
+      "issuedOn": "2019-08-09",
+      "publishedInGazetteOn": "2019-08-09",
+      "authority": "Ministry of Law and Justice, Legislative Department",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "amendment"
+      ],
+      "proposedStatus": "verification-pending",
+      "sourceIds": [
+        "a2019",
+        "n2019",
+        "pib",
+        "n2023",
+        "a2021",
+        "hcc",
+        "interplay"
+      ],
+      "overview": "Staged amendment of pleading timelines, mandate, challenge, and institutional framework.",
+      "limitations": "Further commencement of ss2,3,14,16 not established; ss13,15 invalidated. Section 14 subject to 2021 omission; Part IA commencement does not establish Council constitution.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "Amendment sections 1, 4–9, 11, 12"
+          ],
+          "effectiveOn": "2019-08-30",
+          "sourceIds": [
+            "n2019",
+            "pib"
+          ],
+          "qualification": "Appointed date."
+        },
+        {
+          "provisions": [
+            "Amendment sections 13, 15"
+          ],
+          "effectiveOn": "2019-08-30",
+          "sourceIds": [
+            "n2019",
+            "pib",
+            "hcc"
+          ],
+          "qualification": "Purported retrospective effect from 2015-10-23; judicially invalidated."
+        },
+        {
+          "provisions": [
+            "Amendment section 10"
+          ],
+          "effectiveOn": "2023-10-12",
+          "sourceIds": [
+            "n2023"
+          ],
+          "qualification": "Part IA only."
+        },
+        {
+          "provisions": [
+            "Amendment sections 2, 3, 14, 16"
+          ],
+          "effectiveOn": null,
+          "sourceIds": [
+            "a2019",
+            "n2019",
+            "n2023"
+          ],
+          "qualification": "No further notice located; not a conclusive negative."
+        }
+      ],
+      "relations": [
+        {
+          "type": "amends",
+          "target": "principal",
+          "provisions": [
+            "Sections 17, 23, 29A, 34, 37, 42A, 42B, 45, 50"
+          ],
+          "effectiveOn": "2019-08-30",
+          "sourceIds": [
+            "a2019",
+            "n2019"
+          ]
+        },
+        {
+          "type": "amends",
+          "target": "principal",
+          "provisions": [
+            "Part IA sections 43A–43M"
+          ],
+          "effectiveOn": "2023-10-12",
+          "sourceIds": [
+            "a2019",
+            "n2023"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "type": "article",
+          "href": "/updates/section-9-arbitration-interim-relief.html",
+          "provisions": [
+            "Section 17"
+          ],
+          "reviewReason": "Review post-award tribunal relief exclusion."
+        },
+        {
+          "type": "article",
+          "href": "/updates/section-34-arbitration-award-challenge.html",
+          "provisions": [
+            "Section 34(2)(a)"
+          ],
+          "reviewReason": "Review record standard."
+        }
+      ],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    },
+    {
+      "key": "a2021",
+      "slug": "arbitration-and-conciliation-amendment-act-2021",
+      "title": "Arbitration and Conciliation (Amendment) Act, 2021",
+      "type": "amendment",
+      "officialNumber": "Act 3 of 2021",
+      "issuedOn": "2021-03-11",
+      "publishedInGazetteOn": "2021-03-11",
+      "authority": "Ministry of Law and Justice, Legislative Department",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "amendment"
+      ],
+      "proposedStatus": "repealed",
+      "sourceIds": [
+        "a2021",
+        "n2023",
+        "repeal",
+        "gca"
+      ],
+      "overview": "Fraud/corruption stay proviso, accreditation substitution and Eighth Schedule omission.",
+      "limitations": "Repealed in 2025 subject to savings. Prima facie satisfaction required; no automatic stay merely on filing. Read section 43J with Part IA commencement.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "General commencement"
+          ],
+          "effectiveOn": "2020-11-04",
+          "sourceIds": [
+            "a2021"
+          ],
+          "qualification": "Save as otherwise provided."
+        },
+        {
+          "provisions": [
+            "Amendment section 2"
+          ],
+          "effectiveOn": "2015-10-23",
+          "sourceIds": [
+            "a2021"
+          ],
+          "qualification": "Retrospective section 36(3) proviso."
+        },
+        {
+          "provisions": [
+            "Amendment sections 3, 4"
+          ],
+          "effectiveOn": "2020-11-04",
+          "sourceIds": [
+            "a2021",
+            "n2023"
+          ],
+          "qualification": "Read with Part IA commencement."
+        }
+      ],
+      "relations": [
+        {
+          "type": "amends",
+          "target": "principal",
+          "provisions": [
+            "Section 36(3)"
+          ],
+          "effectiveOn": "2015-10-23",
+          "sourceIds": [
+            "a2021"
+          ]
+        },
+        {
+          "type": "amends",
+          "target": "principal",
+          "provisions": [
+            "Section 43J and Eighth Schedule"
+          ],
+          "effectiveOn": "2020-11-04",
+          "sourceIds": [
+            "a2021",
+            "n2023"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "type": "article",
+          "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+          "provisions": [
+            "Section 36(3)"
+          ],
+          "reviewReason": "Review separate stay and deposit."
+        }
+      ],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    },
+    {
+      "key": "n1996",
+      "slug": "arbitration-and-conciliation-act-1996-commencement-gsr-375-e",
+      "title": "Arbitration and Conciliation Act, 1996 — Commencement Notification G.S.R. 375(E)",
+      "type": "notification",
+      "officialNumber": "G.S.R. 375(E)",
+      "issuedOn": "1996-08-22",
+      "publishedInGazetteOn": "1996-08-22",
+      "authority": "Department of Legal Affairs, Ministry of Law and Justice",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "notification"
+      ],
+      "proposedStatus": "verification-pending",
+      "sourceIds": [
+        "metadata",
+        "principal"
+      ],
+      "overview": "Appoints 22 August 1996 under section 1(3).",
+      "limitations": "Historical scan unsigned; exact official download and byte match unknown. Metadata not direct Gazette download.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "Principal Act"
+          ],
+          "effectiveOn": "1996-08-22",
+          "sourceIds": [
+            "metadata",
+            "principal"
+          ],
+          "qualification": "Owner scan inspected."
+        }
+      ],
+      "relations": [
+        {
+          "type": "commences",
+          "target": "principal",
+          "provisions": [
+            "Principal Act"
+          ],
+          "effectiveOn": "1996-08-22",
+          "sourceIds": [
+            "metadata",
+            "principal"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    },
+    {
+      "key": "n2019",
+      "slug": "arbitration-amendment-act-2019-commencement-so-3154-e",
+      "title": "Arbitration Amendment Act, 2019 — Commencement Notification S.O. 3154(E)",
+      "type": "notification",
+      "officialNumber": "S.O. 3154(E)",
+      "issuedOn": "2019-08-30",
+      "publishedInGazetteOn": "2019-08-30",
+      "authority": "Department of Legal Affairs, Ministry of Law and Justice",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "notification"
+      ],
+      "proposedStatus": "verification-pending",
+      "sourceIds": [
+        "n2019",
+        "pib",
+        "hcc"
+      ],
+      "overview": "Appoints commencement for selected amendment sections.",
+      "limitations": "Invalid supplied signature; independent retrieval failed. PIB corroboration; alternate official copy needed.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "Amendment sections 1, 4–9, 11–13, 15"
+          ],
+          "effectiveOn": "2019-08-30",
+          "sourceIds": [
+            "n2019",
+            "pib",
+            "hcc"
+          ],
+          "qualification": "Sections 13 and 15 subsequently invalidated."
+        }
+      ],
+      "relations": [
+        {
+          "type": "commences",
+          "target": "a2019",
+          "provisions": [
+            "Amendment sections 1, 4–9, 11–13, 15"
+          ],
+          "effectiveOn": "2019-08-30",
+          "sourceIds": [
+            "n2019",
+            "pib"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    },
+    {
+      "key": "n2023",
+      "slug": "arbitration-amendment-act-2019-commencement-so-4486-e",
+      "title": "Arbitration Amendment Act, 2019 — Commencement Notification S.O. 4486(E)",
+      "type": "notification",
+      "officialNumber": "S.O. 4486(E)",
+      "issuedOn": "2023-10-12",
+      "publishedInGazetteOn": "2023-10-12",
+      "authority": "Department of Legal Affairs, Ministry of Law and Justice",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "notification"
+      ],
+      "proposedStatus": "verification-pending",
+      "sourceIds": [
+        "n2023",
+        "a2019"
+      ],
+      "overview": "Commences section 10 of the 2019 amendment.",
+      "limitations": "Official bytes match; historical certificate trust and 12 QPDF warnings outstanding. Does not establish actual Council constitution.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "Amendment section 10"
+          ],
+          "effectiveOn": "2023-10-12",
+          "sourceIds": [
+            "n2023"
+          ],
+          "qualification": "Part IA only."
+        }
+      ],
+      "relations": [
+        {
+          "type": "commences",
+          "target": "a2019",
+          "provisions": [
+            "Amendment section 10"
+          ],
+          "effectiveOn": "2023-10-12",
+          "sourceIds": [
+            "n2023"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    },
+    {
+      "key": "repeal",
+      "slug": "repealing-and-amending-act-2025",
+      "title": "Repealing and Amending Act, 2025",
+      "type": "act",
+      "officialNumber": "Act 37 of 2025",
+      "issuedOn": "2025-12-20",
+      "publishedInGazetteOn": "2025-12-21",
+      "authority": "Ministry of Law and Justice, Legislative Department",
+      "jurisdiction": {
+        "country": "India",
+        "region": "India",
+        "forum": null
+      },
+      "subjects": [
+        "arbitration",
+        "commercial-litigation"
+      ],
+      "tags": [
+        "Arbitration",
+        "act"
+      ],
+      "proposedStatus": "verification-pending",
+      "sourceIds": [
+        "repeal",
+        "gca"
+      ],
+      "overview": "Repeals scheduled enactments including 2015 and 2021 amendments; savings and changes to other statutes.",
+      "limitations": "Unsigned trailing revision; overlapping extracted Bill wording; independent official bytes pending. No automatic reversal of incorporated amendments or universal postal method prohibition.",
+      "effectiveDates": [
+        {
+          "provisions": [
+            "Act"
+          ],
+          "effectiveOn": "2025-12-20",
+          "sourceIds": [
+            "repeal",
+            "gca"
+          ],
+          "qualification": "Default assent-date rule, GCA section 5."
+        }
+      ],
+      "relations": [
+        {
+          "type": "repeals",
+          "target": "a2015",
+          "provisions": [
+            "First Schedule subject to section 4 savings"
+          ],
+          "effectiveOn": "2025-12-20",
+          "sourceIds": [
+            "repeal",
+            "gca"
+          ]
+        },
+        {
+          "type": "repeals",
+          "target": "a2021",
+          "provisions": [
+            "First Schedule subject to section 4 savings"
+          ],
+          "effectiveOn": "2025-12-20",
+          "sourceIds": [
+            "repeal",
+            "gca"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "type": "article",
+          "href": "/updates/arbitration-notice-before-claim.html",
+          "provisions": [
+            "General Clauses Act section 27 and CPC service changes"
+          ],
+          "reviewReason": "Review postal references; distinguish arbitration service."
+        }
+      ],
+      "proposedPublication": "link-only",
+      "editorialDecision": "pending",
+      "hostingDecision": "not-approved"
+    }
+  ],
+  "withheld": [
+    "Bihar Act 20 of 2002: original State Gazette and territorial status unverified",
+    "2024 draft Bill: enactment not established"
+  ],
+  "existingDependencies": [
+    "lib-000007",
+    "lib-000008",
+    "lib-000010",
+    "lib-000011",
+    "lib-000012"
+  ],
+  "unresolvedRoutes": [
+    "Section 11 appointment guide",
+    "Section 29A mandate extension guide",
+    "Section 33 correction guide"
+  ],
+  "restrictions": [
+    "No public ID allocation, approval dates, registry or release changes",
+    "No PDF hosting, article edits, indexing or deployment",
+    "No automatic promotion; retain 15 December gate"
+  ]
+}
