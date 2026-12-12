@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import {followupUpdateToken,mutateFollowupUpdate,followupActionToken,mutateFollowupAction,reviseFollowupListing} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
+import {hearingOperationalPage,hearingMatterOverview} from "../src/hearing-operational-read.mjs";
 import {quotationToken,mutateQuotation} from "../src/quotation-mutations.mjs";
 import {feeArrangementToken,mutateFeeArrangement} from "../src/fee-arrangement-mutations.mjs";
 import {billingProfileToken,mutateBillingProfile} from "../src/billing-profile-mutations.mjs";
@@ -792,6 +793,40 @@ try{
     assert.equal((await first("SELECT COUNT(*) n FROM hearing_publication_withdrawals WHERE publication_id=?",repub)).n,1);
     assert.equal((await revisePost(correction)).status,409);assert.deepEqual(await capture(names),corrected);
     console.log("HW-02B.3 local D1 terminal resolution and linked correction passed, including atomic predecessor withdrawal and rollback.");
+
+    // HW-02B.4: exercise the exact read model against the populated, mutated
+    // local D1 fixture. Independent tracks and administrative lifecycle remain distinct.
+    const past=todayIST(new Date(Date.now()-2*86400000)),waiting="hw04-engine-waiting",pending="hw04-engine-pending",orderWaiting="hw04-engine-order";
+    await run("INSERT INTO hearings(id,matter_id,hearing_date,internal_notes) VALUES(?,?,?,'PRIVATE READ NOTE'),(?,?,?,NULL),(?,?,?,NULL)",waiting,mid,past,pending,mid,past,orderWaiting,mid,past);
+    const pendingDate={csrf:await followupUpdateToken(raw,waiting,"initial","initial"),id:waiting,revision:"initial",matter_revision:"initial",followup_revision:"initial",disposition:"heard",outcome:"Verified proceedings",next_kind:"date_awaited"};
+    const pendingOrder={...pendingDate,id:orderWaiting,csrf:await followupUpdateToken(raw,orderWaiting,"initial","initial"),next_kind:"order_awaited",successor_mode:"none",next_note:"PRIVATE RESERVED NOTE"};
+    assert.equal((await post(pendingDate)).status,303);assert.equal((await post(pendingOrder)).status,303);
+    const readBase={matterId:mid,day:today},read=(status,principal=p)=>hearingOperationalPage(db,principal,{...readBase,status});
+    const readBefore=await capture(names),overview=await hearingMatterOverview(db,p,mid,{day:today}),all=await read("all");
+    assert.equal(overview.counts.pending_update,1);assert.equal(overview.counts.date_awaited,1);assert.equal(overview.counts.order_awaited,1);assert.equal(overview.counts.disposed,1);assert.equal(overview.counts.upcoming,2);
+    assert.equal(all.total,8);assert.equal(all.counts.heard,4);assert.equal(all.counts.adjourned,1);
+    assert.deepEqual((await read("overdue")).records,(await read("pending-update")).records);
+    assert.deepEqual((await read("date-awaited")).records.map(x=>x.id),[waiting]);
+    assert.deepEqual((await read("order-awaited")).records.map(x=>x.id),[orderWaiting]);
+    assert.equal(all.records.find(x=>x.id===publishedSource).successor_date,revisedDate);
+    assert.equal(all.records.find(x=>x.id===publishedSource).followup_state,"recorded");
+    assert.ok(!JSON.stringify(all).includes("PRIVATE READ NOTE"));assert.ok(!JSON.stringify(all).includes("PRIVATE RESERVED NOTE"));assert.ok(!JSON.stringify(all).includes("resulting_snapshot"));assert.deepEqual(await capture(names),readBefore);
+    const reader={userId:"hw04-reader",role:"associate",status:"active",email:"hw04-reader@example.test"};
+    await run("INSERT INTO users(id,issuer,subject,email,role,status) VALUES(?,?,?,?,?,?)",reader.userId,"synthetic",reader.userId,reader.email,reader.role,reader.status);
+    await run("INSERT INTO staff_access_identities(user_id,issuer,subject) VALUES(?,?,?)",reader.userId,"synthetic",reader.userId);
+    assert.equal(await read("all",reader),null);
+    await run("INSERT INTO matter_assignments(matter_id,user_id) VALUES(?,?)",mid,reader.userId);
+    assert.equal((await read("all",reader)).total,8);
+    await run("UPDATE matters SET status='closed' WHERE id=?",mid);
+    assert.equal((await read("all",reader)).total,8);assert.equal((await read("date-awaited",reader)).total,0);
+    await run("UPDATE matters SET status='archived' WHERE id=?",mid);
+    assert.equal(await read("all",reader),null);assert.equal((await read("all")).total,8);
+    await run("UPDATE matters SET status='active' WHERE id=?",mid);
+    assert.equal((await read("order-awaited",reader)).total,1);
+    await run("DELETE FROM matter_assignments WHERE matter_id=? AND user_id=?",mid,reader.userId);
+    assert.equal(await read("all",reader),null);
+    console.log("HW-02B.4 local D1 operational read passed: parallel queues, corrected successor, immutable reads, scope and matter lifecycle.");
+
 
 
   }
