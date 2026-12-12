@@ -57,8 +57,8 @@ function matterInfo(m,owner){
   return '<section class="panel"><h2>Case information</h2><dl class="record-facts">'+details+'</dl><p class="module-note">'+(owner?"":"Assigned matter. ")+'Case and CNR values are recorded metadata, not court-verified.'+(owner?"":" Closed matters are read-only.")+'</p></section>';
 }
 function matterOverview(m,owner,total,upcoming){
-  const actions='<section class="panel"><div class="record-summary-links"><a class="secondary-action" href="'+escape(tabHref(m.id,"hearings"))+'">View hearings</a>'+(m.status==="active"?'<a class="primary-action" href="'+escape(href("/office/hearings/new",{matter_id:m.id}))+'">Schedule hearing</a>':"")+'</div></section>';
-  return summaryCards([[owner?"Associated clients":"Associated active clients",total,tabHref(m.id,"clients")],["Next scheduled hearing",upcoming[0]?.hearing_date??"None scheduled",tabHref(m.id,"hearings")]])+matterUpcomingPanel(upcoming,{nextOnly:true})+actions+matterInfo(m,owner);
+  const actions='<div class="record-summary-links"><a class="secondary-action" href="'+escape(tabHref(m.id,"hearings"))+'">View hearings</a>'+(m.status==="active"?'<a class="primary-action" href="'+escape(href("/office/hearings/new",{matter_id:m.id}))+'">Schedule hearing</a>':"")+'</div>';
+  return '<div class="matter-overview-grid">'+summaryCards([[owner?"Associated clients":"Associated active clients",total,tabHref(m.id,"clients")]])+matterUpcomingPanel(upcoming,{nextOnly:true,actions})+'</div>'+matterInfo(m,owner);
 }
 const listHref=(status,page)=>href(BASE,{...(status!=="active"?{status}:{}),...(page>1?{page:String(page)}:{})});
 async function count(db,sql,args){

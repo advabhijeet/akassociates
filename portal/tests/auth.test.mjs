@@ -1871,3 +1871,47 @@ test("UI-02B.2B client overview counts only associated matters and eligible sche
     assert.equal(f.sql.prepare("SELECT COUNT(*) AS n FROM audit_events").get().n,0);
   }finally{f.sql.close();}
 });
+
+
+test("UI-02B.3A hearing directory counts, dates, grouping and filters remain within authorized scope",async()=>{
+  const f=fixture();try{
+    workspaceRecords(f);
+    const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);
+    const offset=n=>{const d=new Date(today+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+    f.sql.exec("UPDATE hearings SET hearing_time='14:00',courtroom='Court <A>',bench='Single & bench' WHERE id='h1'");
+    f.sql.exec("INSERT INTO matters(id,matter_code,title,status) VALUES('closed-h','MAT-CH','Closed hearing matter','closed'),('archived-h','MAT-AH','Archived hearing matter','archived'); INSERT INTO matter_assignments VALUES('closed-h','staff'),('archived-h','staff')");
+    const insert=f.sql.prepare("INSERT INTO hearings(id,matter_id,hearing_date,hearing_time,purpose,internal_notes,status) VALUES(?,?,?,?,?,?,?)");
+    for(const [id,m,date,time,purpose,status] of [["early","m1",today,"09:00","Morning listing","scheduled"],["late","m1",today,null,"Time unrecorded","scheduled"],["overdue","m1",offset(-1),null,"Past scheduled listing","scheduled"],["six","m1",offset(6),"11:30","Six-day listing","scheduled"],["seven","m1",offset(7),"11:30","Seven-day listing","scheduled"],["done","m1",today,"12:00","Completed listing","completed"],["cancel","m1",today,"12:00","Cancelled listing","cancelled"],["closed","closed-h",today,null,"Closed listing","scheduled"],["archived","archived-h",today,null,"Archived listing","scheduled"]])insert.run(id,m,date,time,purpose,"PRIVATE DIRECTORY NOTE",status);
+    const login=await f.login("office","staff"),opts={headers:{Cookie:login.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const get=async(path)=>{const r=await f.req(path,opts);assert.equal(r.status,200,path);assert.match(r.headers.get("content-security-policy"),/form-action 'none'/);return r.text();};
+    const base="/office/hearings", scoped=base+"?matter_id=m1";
+    const summary=(html,label,n)=>assert.ok(html.includes(label+'</span><strong class="summary-value">'+n+'</strong>'),label+" "+n);
+    const global=await get(base);
+    summary(global,"Today",4);summary(global,"Next 7 days",5);summary(global,"Overdue",1);summary(global,"Upcoming",6);
+    const current=await get(scoped+"&status=today");
+    summary(current,"Today",3);summary(current,"Next 7 days",4);summary(current,"Overdue",1);summary(current,"Upcoming",5);
+    assert.match(current,/aria-current="page">Today/);assert.match(current,/3 hearings/);assert.match(current,/9:00 AM IST/);assert.match(current,/2:00 PM IST/);
+    assert.ok(current.indexOf("Morning listing")<current.indexOf("Assigned hearing"));assert.ok(current.indexOf("Assigned hearing")<current.indexOf("Time unrecorded"));
+    assert.match(current,/Court &lt;A&gt;/);assert.match(current,/Single &amp; bench/);
+    assert.equal(current.match(/href="\/office\/hearings\/detail\?id=h1"/g)?.length,2);
+    assert.doesNotMatch(current,/Unassigned hearing|Past scheduled listing|Six-day listing|Seven-day listing|Completed listing|Cancelled listing|Closed listing|Archived listing|PRIVATE DIRECTORY NOTE|PRIVATE INTERNAL NOTE|name="csrf"/);
+    assert.match(await get(scoped+"&status=week"),/Six-day listing/);assert.doesNotMatch(await get(scoped+"&status=week"),/Seven-day listing/);
+    assert.match(await get(scoped+"&status=upcoming"),/Seven-day listing/);
+    assert.match(await get(scoped+"&status=overdue"),/Past scheduled listing/);
+    assert.match(await get(scoped+"&status=completed"),/Completed listing/);
+    assert.match(await get(scoped+"&status=cancelled"),/Cancelled listing/);
+    assert.match(await get(base+"?status=all"),/Archived listing/);
+    for(let i=0;i<26;i++)insert.run("page-"+i,"m1",offset(8+i),null,"Page listing "+i,"PRIVATE DIRECTORY NOTE","scheduled");
+    const page=await get(scoped+"&status=upcoming&page=2");assert.match(page,/Page 2 of 2/);assert.match(page,/matter_id=m1&amp;status=upcoming/);
+    f.sql.exec("UPDATE users SET role='associate' WHERE id='staff'");
+    const associate=await f.login("office","staff"),ao={headers:{Cookie:associate.cookie,"Cf-Access-Jwt-Assertion":"valid"}};
+    const ar=await f.req(base+"?status=all",ao);assert.equal(ar.status,200);const ah=await ar.text();
+    summary(ah,"Today",3);summary(ah,"Next 7 days",4);summary(ah,"Overdue",1);summary(ah,"Upcoming",31);
+    assert.doesNotMatch(ah,/Unassigned hearing|Unassigned private matter|Archived listing|PRIVATE DIRECTORY NOTE/);
+    assert.equal((await f.req(base+"?matter_id=m2&status=today",ao)).status,404);
+    const closed=await f.req(base+"?matter_id=closed-h&status=all",ao);assert.equal(closed.status,200);const ch=await closed.text();summary(ch,"Today",0);assert.match(ch,/Closed listing/);
+    assert.equal((await f.req(base+"?matter_id=archived-h&status=all",ao)).status,404);
+    assert.equal((await f.req(base+"?status=today&status=week",ao)).status,400);
+    assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM audit_events").get().n,0);
+  }finally{f.sql.close();}
+});

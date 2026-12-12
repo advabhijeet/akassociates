@@ -1,3 +1,4 @@
+import {formatCivilDate} from "./display-time.mjs";
 import {officeComponentCSS} from "./office-ui.mjs";
 import {BILLING_BASE,BILLING_DETAIL,isBillingPage,billingView} from "./billing-directory.mjs";
 import {canPerformBillingAction} from "./billing-policy.mjs";
@@ -206,7 +207,7 @@ const table=(records,columns,empty)=>records.length?
   '<div class="table-wrap"><table><thead><tr>'+columns.map(([label])=>'<th scope="col">'+label+'</th>').join("")+
   '</tr></thead><tbody>'+records.map(r=>'<tr>'+columns.map(([,key,render])=>'<td>'+(render?render(r):escape(r[key]))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':
   '<p class="empty">'+empty+'</p>';
-const hearingColumns=[["Date","hearing_date",r=>'<a href="'+escape(hearingDetailHref(r.id))+'">'+escape(r.hearing_date)+'</a>'],["Matter","title"],["Forum","forum"],["Purpose","purpose"]];
+const hearingColumns=[["Date","hearing_date",r=>'<a href="'+escape(hearingDetailHref(r.id))+'">'+escape(formatCivilDate(r.hearing_date))+'</a>'],["Matter","title"],["Forum","forum"],["Purpose","purpose"]];
 const card=(title,n,path)=>'<section class="card"><a href="'+path+'">'+title+'</a><strong class="number">'+formatNumber(n)+'</strong></section>';
 function content(p,path,data){
   if(path==="/office/account")return '<section class="panel"><h2>Session and access</h2><dl class="detail"><dt>Role</dt><dd>'+roleLabel(p)+'</dd><dt>Environment</dt><dd>Private staging</dd><dt>Session</dt><dd>Authenticated staff session</dd></dl><p class="module-note">Use Sign out to end the portal session. Cloudflare Access sign-out is a separate action.</p></section>';
