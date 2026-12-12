@@ -10,6 +10,8 @@ import {ONBOARDING_DETAIL,isOnboardingPage,onboardingView} from "./onboarding-di
 import {STAFF_DETAIL,isStaffPage,staffView} from "./staff-directory.mjs";
 import {canAccessOffice} from "./access-policy.mjs";
 import {HEARING_DETAIL,HEARING_NEW,hearingView,hearingDetailHref} from "./hearing-directory.mjs";
+import {hearingWorkspaceV2} from "./hearing-workspace-v2.mjs";
+import {hearingOperationalPage} from "./hearing-operational-read.mjs";
 import {OWNER_CLIENT_DETAIL,OWNER_CLIENT_NEW,ownerClientView} from "./client-directory.mjs";
 import {OWNER_MATTER_DETAIL,OWNER_MATTER_NEW,ownerMatterView,associateMatterView,matterDetailHref} from "./matter-directory.mjs";
 
@@ -53,7 +55,7 @@ function scope(p){
   };
 }
 const LIMIT=25;
-async function load(db,p,path){
+async function load(db,p,path,cfg){
   if(!legalRole(p)||path==="/office/account")return {};
   const s=scope(p);
   const matterBase=" FROM matters m WHERE m.status='active'"+s.matter;
@@ -62,6 +64,10 @@ async function load(db,p,path){
   const hearingBase=" FROM hearings h JOIN matters m ON m.id=h.matter_id WHERE m.status='active' AND h.status='scheduled' AND h.hearing_date>=? AND h.hearing_date<?"+s.matter;
   const upcomingArgs=[today,end,...s.args];
   if(path==="/office"){
+    if(cfg?.hearingWorkflowV2){
+      const [clients,matters,read]=await Promise.all([count(db,"SELECT COUNT(*) AS n"+clientBase,s.args),count(db,"SELECT COUNT(*) AS n"+matterBase,s.args),hearingOperationalPage(db,p,{status:"week"})]);
+      return {clients,matters,hearings:read.total,upcoming:read.records.slice(0,8),hearingCounts:read.counts};
+    }
     const [clients,matters,hearings,upcoming]=await Promise.all([
       count(db,"SELECT COUNT(*) AS n"+clientBase,s.args),
       count(db,"SELECT COUNT(*) AS n"+matterBase,s.args),
@@ -212,7 +218,7 @@ const card=(title,n,path)=>'<section class="card"><a href="'+path+'">'+title+'</
 function content(p,path,data){
   if(path==="/office/account")return '<section class="panel"><h2>Session and access</h2><dl class="detail"><dt>Role</dt><dd>'+roleLabel(p)+'</dd><dt>Environment</dt><dd>Private staging</dd><dt>Session</dt><dd>Authenticated staff session</dd></dl><p class="module-note">Use Sign out to end the portal session. Cloudflare Access sign-out is a separate action.</p></section>';
   if(!legalRole(p))return '<section class="panel"><h2>Accounts workspace</h2><p class="module-note">Billing profiles are available in the Billing workspace. Legal matter details are not available to this role.</p></section>';
-  if(path==="/office")return '<div class="cards">'+card("Active clients",data.clients,p.role==="associate"?"/office/clients?status=active":"/office/clients")+card("Active matters",data.matters,"/office/matters")+card("Hearings in next 7 days",data.hearings,"/office/hearings")+'</div><section class="panel"><div class="panel-head"><h2>Upcoming hearings</h2><a href="/office/hearings">View hearings</a></div>'+table(data.upcoming,hearingColumns,"No hearings in the next seven days.")+'</section><section class="panel"><h2>Practice management</h2><p class="module-note">' +(p.role==="owner"?"Client and matter registration, staff assignments and hearing management are available.":"Your assigned active and closed matters and related clients are available. Active case details support limited edits.")+'</p></section>';
+  if(path==="/office")return '<div class="cards">'+card("Active clients",data.clients,p.role==="associate"?"/office/clients?status=active":"/office/clients")+card("Active matters",data.matters,"/office/matters")+card("Hearings in next 7 days",data.hearings,"/office/hearings")+(data.hearingCounts?card("Pending Update",data.hearingCounts.overdue,"/office/hearings?status=overdue")+card("Next Date Awaited",data.hearingCounts["date-awaited"],"/office/hearings?status=date-awaited")+card("Order Awaited",data.hearingCounts["order-awaited"],"/office/hearings?status=order-awaited"):"")+'</div><section class="panel"><div class="panel-head"><h2>Upcoming hearings</h2><a href="/office/hearings">View hearings</a></div>'+table(data.upcoming,hearingColumns,"No hearings in the next seven days.")+'</section><section class="panel"><h2>Practice management</h2><p class="module-note">' +(p.role==="owner"?"Client and matter registration, staff assignments and hearing management are available.":"Your assigned active and closed matters and related clients are available. Active case details support limited edits.")+'</p></section>';
   const columns=path==="/office/clients"?[["Client code","client_code"],["Client name","display_name"],["Type","client_type"]]:path==="/office/matters"?[["Matter code","matter_code",r=>'<a href="'+escape(matterDetailHref(r.id))+'">'+escape(r.matter_code)+'</a>'],["Title","title"],["Case number","case_number"],["Forum","forum"],["Stage","stage"]]:hearingColumns;
   const empty=path==="/office/clients"?"No active clients in your scope.":path==="/office/matters"?"No active matters in your scope.":"No hearings in the next seven days.";
   return '<section class="panel"><div class="panel-head"><h2>'+pages.get(path)+'</h2><span class="muted">'+formatNumber(data.total)+' records</span></div>'+table(data.records,columns,empty)+'<p class="module-note">Showing '+formatNumber(data.records.length)+' of '+formatNumber(data.total)+' records. '+(data.total>LIMIT?"This release shows only the first 25; search and pagination are planned. ":"")+'Read-only directory.</p></section>';
@@ -226,8 +232,8 @@ export async function officePage(db,p,path,headers,url=new URL(path,"https://por
   const hearingPage=path==="/office/hearings"||path===HEARING_DETAIL||path===HEARING_NEW;
   const onboardingPage=isOnboardingPage(path),staffPage=isStaffPage(path)||onboardingPage;
   const billingPage=isBillingPage(path)||isFeePage(path)||isQuotePage(path);
-  const view=isQuotePage(path)?await quotationView(db,p,url,raw,privateQuery):isFeePage(path)?await feeView(db,p,url,raw,privateQuery):billingPage?await billingView(db,p,url,raw,privateQuery):onboardingPage?await onboardingView(db,p,url,raw,cfg):staffPage?await staffView(db,p,url,raw,privateQuery):hearingPage?await hearingView(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery):associateDetail?await associateMatterView(db,p,url,raw):associateList?await associateDirectory(db,p,url,privateQuery):null;
-  const data=view?null:await load(db,p,path);
+  const view=isQuotePage(path)?await quotationView(db,p,url,raw,privateQuery):isFeePage(path)?await feeView(db,p,url,raw,privateQuery):billingPage?await billingView(db,p,url,raw,privateQuery):onboardingPage?await onboardingView(db,p,url,raw,cfg):staffPage?await staffView(db,p,url,raw,privateQuery):hearingPage?await (cfg?.hearingWorkflowV2?hearingWorkspaceV2:hearingView)(db,p,url,raw):ownerDirectory?await ownerClientView(db,p,url,raw,privateQuery):ownerMatters?await ownerMatterView(db,p,url,raw,privateQuery,cfg):associateDetail?await associateMatterView(db,p,url,raw,cfg):associateList?await associateDirectory(db,p,url,privateQuery):null;
+  const data=view?null:await load(db,p,path,cfg);
   const title=pages.get(path),legal=legalRole(p);
   const intro=billingPage?"Manage billing details within your authorised financial scope.":path==="/office"?(p.role==="owner"?"Firm-wide overview of active clients, matters and upcoming hearings.":p.role==="associate"?"Overview of active matters assigned to you.":"Your restricted accounts workspace."):path==="/office/account"?"Your current staff session.":path==="/office/hearings"?"Hearing schedule and history within your authorised scope." :ownerDirectory?"Client records within your authorised owner scope." :ownerMatters?"Matter records within your authorised owner scope.":associateDetail?"Assigned matter within your authorised scope.":"Active records within your authorised scope.";
   const body='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+' | Chambers of AK</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="sidebar"><input type="checkbox" id="sidebar-collapsed" class="sidebar-control" aria-label="Collapse sidebar"><input type="checkbox" id="mobile-menu-open" class="sidebar-control" aria-label="Navigation menu" aria-controls="office-navigation" autocomplete="off"><div class="sidebar-header"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="sidebar-toggle" for="sidebar-collapsed" title="Toggle sidebar">'+icon("menu")+'</label><label class="mobile-menu-toggle" for="mobile-menu-open" title="Open navigation">'+icon("hamburger")+'</label></div><label class="mobile-backdrop" for="mobile-menu-open" aria-hidden="true"></label><div id="office-navigation" class="sidebar-content"><div class="mobile-drawer-head"><span class="sidebar-wordmark">Chambers <b>of</b> AK</span><label class="mobile-drawer-close" for="mobile-menu-open" title="Close navigation">'+icon("close")+'</label></div>'+navigation(p,path)+'</div></aside><div class="workspace"><header class="topbar"><span>Office / '+escape(title)+'</span><span class="environment">Private staging · Synthetic data only</span></header><main id="main" class="main"><div class="intro"><div><h1>'+escape(view?.recordTitle??title)+'</h1><p class="muted">'+intro+'</p></div></div>'+(view?view.html:content(p,path,data))+'<footer class="foot">Chambers of AK · Private workspace</footer></main></div></div><script>'+sidebarPreference+'</script></body></html>';
