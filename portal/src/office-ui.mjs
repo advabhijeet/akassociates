@@ -155,4 +155,42 @@ export const officeComponentCSS=`
 .main .matter-overview-grid>.cards{grid-template-columns:minmax(0,1fr)}
 @media(max-width:850px){.main .matter-overview-grid{grid-template-columns:minmax(0,1fr);gap:12px}.main .matter-overview-grid>.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.main .hearing-card-meta{grid-template-columns:1fr}}
+/* UI-05: reflow, focus, explicit selection and print. */
+.main .panel,.main .card,.main .client-edit,.main .detail{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.main .detail{grid-template-columns:minmax(0,130px) minmax(0,1fr)}
+.main .client-edit label,.main .client-filter label{min-width:0;overflow-wrap:anywhere}
+.main .client-edit input:not([type=hidden]):not([type=checkbox]),.main .client-edit select,.main .client-edit textarea{min-width:0;max-width:100%;font-size:16px}
+.main .client-edit .matter-option{min-height:44px;align-items:center}
+.main .client-edit .matter-option input[type=checkbox]{min-height:24px;min-width:24px;flex:0 0 24px;margin:0}
+.main .record-card-head{flex-wrap:wrap;align-items:flex-start}
+.main .record-card-head .record-identity{flex:1 1 140px}
+.main .hearing-status{display:grid;gap:4px;min-width:0;max-width:100%;justify-items:start}
+.main .record-card-head .status-pill{flex-shrink:1;white-space:normal}
+.main .summary-entry .status-pill{flex-shrink:1}
+.main .hearing-filters,.main .record-tabs[aria-label="Hearing detail sections"],.main .hearing-selection{flex-wrap:wrap;gap:4px 12px;overflow:visible}
+.main .hearing-selection a,.main .hearing-filters a{border:1px solid var(--ui-control-line);border-radius:var(--ui-control-radius);padding:8px 10px;white-space:normal;overflow-wrap:anywhere}
+.main .hearing-selection a[aria-current=page],.main .hearing-filters a[aria-current=page]{border:2px solid var(--ui-link);padding:7px 9px;background:#f3eee3}
+.main .hearing-selection-label{margin-top:16px;font-weight:600;font-size:14px}
+.main .hearing-selection{margin-top:6px;margin-bottom:12px}
+.main .panel>h2,.main .panel h3,.main .panel h4,.main .record-name{overflow-wrap:anywhere}
+.main .client-pagination a{display:inline-flex;align-items:center;min-height:44px}
+.main details>summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--ui-link);font-weight:600}
+.main details>summary:focus-visible,.main a:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.main .summary-cards .card a{min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){
+  .main .detail{grid-template-columns:minmax(0,1fr)}
+  .main .summary-cards .card{padding:12px;min-height:0}
+  .main .client-edit button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:360px){.main .summary-cards{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  .main form,.main .primary-action,.main .secondary-action,.main .danger-action,.main .client-pagination,.main .hearing-selection,.main .hearing-selection-label,.main .record-tabs{display:none!important}
+  .main .panel,.main .card{break-inside:auto;box-shadow:none}
+  .main .table-wrap{overflow:visible;border:0}
+  .main .directory-table{table-layout:fixed}
+  .main .directory-table th,.main .directory-table td{white-space:normal;overflow-wrap:anywhere;padding:5px;font-size:10pt}
+  .main .directory-table thead{display:table-header-group}
+  .main .directory-table tr{break-inside:avoid}
+  .main .hearing-text{overflow-wrap:anywhere}
+}
 `;
