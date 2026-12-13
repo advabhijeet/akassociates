@@ -30,6 +30,7 @@
     "PORTAL_AUTH_ENABLED": "false",
     "PORTAL_STAFF_ACCESS_ENABLED": "false",
     "PORTAL_HEARING_WORKFLOW_V2": "false",
+    "PORTAL_MAINTENANCE_MODE": "false",
     "PORTAL_AUTH_DIAGNOSTICS": "false",
     "PORTAL_ORIGIN": "https://portal-staging.chambersofak.in",
     "AUTH0_DOMAIN": "chambersofak-staging.jp.auth0.com",
