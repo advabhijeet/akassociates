@@ -17,7 +17,7 @@ function json(body, status, extra = {}) {
 // Missing flag preserves compatibility with pre-maintenance local environments.
 // An unexpected supplied value fails closed rather than reopening the Portal.
 function maintenanceActive(env) {
-  const value = env.PORTAL_MAINTENANCE_MODE;
+  const value = env?.PORTAL_MAINTENANCE_MODE;
   return value !== undefined && value !== "false";
 }
 
