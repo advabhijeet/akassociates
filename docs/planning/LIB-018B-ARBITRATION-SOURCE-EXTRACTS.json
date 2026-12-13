@@ -2176,9 +2176,9 @@
           "date": "2022-08-30",
           "officialUrl": "https://api.sci.gov.in/supremecourt/2021/28254/28254_2021_2_1501_37867_Judgement_30-Aug-2022.pdf",
           "secondaryLocator": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year%3D2022/english/2022_10_660_826_EN.pdf",
-          "pinpoint": "Majority paras 141–142 and 158(iii)–(v); separate opinion para 48 (printed SCR p823, verify paragraph in authoritative copy).",
-          "finding": "Majority records agreed fee Rs 19,87,500 for sum in dispute Rs 20 crore and overall Rs 30 lakh ceiling; separate opinion applies 0.75% to excess over Rs 10 crore in fifth band (also prints an inconsistent base figure). Do not present a formal correction or binding holding on the fifth-band typo without full source and later-treatment review.",
-          "verification": "Search and reproduced judgment text inspected; direct official PDF and mirror screenshot requests failed. Discovery and provisional interpretation only."
+          "pinpoint": "Majority paras 141–142 (PDF p120) and 158(iii)–(v) (pp132–133).",
+          "finding": "Majority table at p120 visibly uses Rs 10 crore as the fifth-band excess threshold; para142 records agreed fee Rs 19,87,500 at Rs 20 crore. Para158(iii)–(v) holds claim/counterclaim calculated separately when Fourth Schedule applies, Rs30 lakh ceiling inclusive of base and variable amounts per individual arbitrator, and 25% addition for sole arbitrator. The fifth-band table is corroboration, not a formal statutory corrigendum or a contested holding specifically on that typo.",
+          "verification": "User-supplied full 205-page judgment opened; rendered p120 visually inspected; pp132–133 text read. SHA256 781983828ae4fbe7e86c17483963081fe15a833a1c137d27aa7cc75187be7fad. Subsequent treatment and official binary match remain pending."
         }
       ]
     },
@@ -2567,5 +2567,39 @@
       "Fourth Schedule table p46 and 2015 Amendment Act p11 both show fifth-band threshold as one crore. Preserve wording and record interpretation separately."
     ],
     "scope": "Targeted visual comparison only, not full transcription verification."
+  },
+  "territorialSourceRecheck": {
+    "date": "2026-12-13",
+    "ladakh": {
+      "notification": "S.O. 3774(E), 23 October 2020",
+      "gazetteIdentifier": "CG-DL-E-23102020-222695",
+      "pages": [
+        49,
+        50,
+        51
+      ],
+      "sha256": "909688165620c57987544dbb5a1fa4aef420b6399ea995e4c2e7291216c8b669",
+      "findings": [
+        "Section 1(1) omission of proviso and Explanation is an additional territorial adaptation candidate.",
+        "Sections 8A/8B inserted; section 8A(3) prints Part II whereas 8B(3) prints Part III. Preserve the source discrepancy.",
+        "Section 29A(1) substituted with entry-upon-reference timing and section 29A(4) second/third provisos omitted.",
+        "Section 34(2A) inserted as printed; section 34(3) six months and sixty days. No current applicability conclusion."
+      ]
+    },
+    "jammuAndKashmir": {
+      "notification": "S.O.1123(E), 18 March 2020",
+      "status": "incomplete supplied PDF, only printed pp34,62; relevant Arbitration Act schedule absent",
+      "sha256": "d263d7d5289edea3a4ad356fbc3db02d05568f83ac833760468f0c34e40b84b5",
+      "otherUpload": "S.O.1229(E), 31 March 2020, Adaptation of State Laws, not the requested Central Laws order."
+    },
+    "hcc": {
+      "sha256": "de5788e48fe5a992741479bafc165811795a8e5b8022e1c9d4b6895d36c377a4",
+      "finding": "Full supplied 95-page judgment opened; para51 on pp61–62 strikes deletion of 2015 amendment section 26 and insertion of principal Act section 87 under Article 14. National section 26 distinct."
+    },
+    "mediation": {
+      "sha256": "2ab4a2e74b0a6d8c74af2b370546b9f6780a66940b4eb68d40c90b6cb234d3fc",
+      "finding": "Sixth Schedule p25 confirmed; supplied S.O.4384(E) p2 does not commence s61 or s62. Later commencement search remains necessary."
+    },
+    "clearance": "pending"
   }
 }
