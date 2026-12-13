@@ -39,9 +39,14 @@ const rows=Array.from({length:36},(_,i)=>{
   const s2={...s,version:2,text:s.text+'\n\n(2) Synthetic second version.'};s2.textSha256=textDigest(s2.text);
   row.snapshots.push(s2);row.commentaries.push({...c,version:2,statutoryVersion:2,statutorySha256:s2.textSha256,explanation:'Synthetic revised commentary.'});
  }
+ if(i===1){
+  Object.assign(s,{status:'operative',effectiveFrom:'2006-10-02'});
+  const alternative={...s,version:2,status:'awaiting-commencement',effectiveFrom:null,text:s.text+'\n\nSynthetic enacted alternative.'};alternative.textSha256=textDigest(alternative.text);
+  row.snapshots.push(alternative);row.primaryStatutoryVersion=1;
+ }
  return row;
 });
-const approval={schemaVersion:1,enabled:true,records:rows.map(r=>({provision:identity(r.number),statutoryVersion:r.snapshots.at(-1).version,commentaryVersion:r.commentaries.at(-1).version,provisionSha256:recordDigest(r),parentVersion:pv.number,parentSha256:recordDigest(p),approvedOn:day}))};
+const approval={schemaVersion:1,enabled:true,records:rows.map(r=>({provision:identity(r.number),statutoryVersion:r.primaryStatutoryVersion??r.snapshots.at(-1).version,commentaryVersion:r.commentaries.at(-1).version,provisionSha256:recordDigest(r),parentVersion:pv.number,parentSha256:recordDigest(p),approvedOn:day}))};
 const inv={instrumentId:p.id,parentSha256:recordDigest(p),verifiedOn:day,reviewOn:review,evidence:[source],entries:rows.map(r=>({...identity(r.number),disposition:'text'}))};
 const catalog={schemaVersion:1,inventories:[{inventory:inv,sha256:recordDigest(inv),approvedOn:day}]};
 assert.equal(resolveCompleteProvisionRelease(rows,approval,catalog,reg,rel,day).orderedRecords.length,36);
@@ -58,7 +63,7 @@ for(const [i,r] of rows.entries()){
  assert.ok(parent.includes('href="'+href+'"'),'Missing parent navigation');
  assert.match(html,/data-library-mode="public"/);assert.doesNotMatch(html,/data-provision-preview|data-msmed-draft/);
  assert.equal(querySelectorAll(doc,'[data-provision-item]').length,36);
- assert.equal(text(querySelector(doc,'[data-statutory-text]')),r.snapshots.at(-1).text);
+ assert.equal(text(querySelector(doc,'[data-statutory-text]')),r.snapshots[(r.primaryStatutoryVersion??r.snapshots.length)-1].text);
  assert.equal(querySelectorAll(doc,'#legal-status pre.statute-block').length,r.snapshots.length-1);
  const md=await readFile(resolve(out,'.'+markdownPath(href)),'utf8');
  for(const s of r.snapshots)assert.ok(md.includes('~~~\n'+s.text+'\n~~~'),'Exact wording not preserved in Markdown');
