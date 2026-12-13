@@ -425,7 +425,19 @@
         "Printed court-appointment regime retained; 2019 institutional appointment substitution and commencement unresolved."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "core",
+          "explanation": "Assess equality of participation and whether appointment is unilateral or compulsory selection from an interested party's panel. The prospective direction in CORE is confined to three-member tribunals; do not treat it as a blanket retrospective validation of sole appointments.",
+          "clearance": "pending later-treatment and editorial review"
+        },
+        {
+          "authorityId": "krish",
+          "explanation": "Assess the Article 137 period for the appointment application separately from claim limitation. Accord and satisfaction is generally a tribunal issue.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -490,7 +502,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "core",
+          "explanation": "Distinguish equality of appointment, justifiable doubts, statutory ineligibility and express post-dispute waiver. Contractual consent before a dispute is not equivalent to a qualifying post-dispute waiver.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -631,7 +650,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "krish",
+          "explanation": "The tribunal ordinarily examines factual defences including accord and satisfaction and substantive claim limitation. Do not confuse the court's own appointment-application limitation inquiry with tribunal jurisdiction.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -704,7 +730,14 @@
         "Printed 'this case' retained without correcting to 'his case'; check original Gazette."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "core",
+          "explanation": "The principle of equal treatment extends to the appointment stage, not only conduct of the hearing.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1255,7 +1288,14 @@
         "Printed p20 retains Explanation referring to clause (a) after substituted subsection (8). Supplied 2015 Amendment Act p8 section 16(ii) substitutes subsection (8) with a single sentence referring to section 31A. Do not silently remove or certify the retained Explanation; check original amendment and consolidation."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "gayatri",
+          "explanation": "Post-award interest is a distinct category within the limited judicial modification jurisdiction recognised by the Constitution Bench; no general re-determination of pre-award quantum follows.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1362,7 +1402,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "gayatri",
+          "explanation": "Distinguish tribunal correction and additional-award jurisdiction from limited court correction under sections 34 and 37; neither permits a general merits appeal.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1410,7 +1457,19 @@
         "National provision and territorial modifications remain separate; current interpretation and amendments pending."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "gayatri",
+          "explanation": "Severance, manifest facial correction and limited post-award interest modification are recognised by the majority. Do not plead a general right to enhancement or merits reappraisal. Article 142 belongs to the Supreme Court.",
+          "clearance": "pending later-treatment and editorial review"
+        },
+        {
+          "authorityId": "biharNotice",
+          "explanation": "Prior notice under subsection (5) is directory; nevertheless seek compliance where practicable, and never delay filing beyond subsection (3) on the assumption notice is a condition precedent.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1525,7 +1584,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "gayatri",
+          "explanation": "Limited modification powers operate under sections 34 and 37; the appellate court is not a regular merits appellate tribunal.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1793,7 +1859,14 @@
         "Bihar variant separate; subsection (3) retained in national candidate."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "krish",
+          "explanation": "Compute limitation for substantive claims separately from Article 137 for an appointment application. A timely appointment application does not automatically save a stale claim.",
+          "clearance": "pending later-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -2244,6 +2317,45 @@
   "limitations": [
     "Original explanatory drafts based on supplied transcription candidates; not certified legal currency. Subsection guides are grouped, not exhaustive line-by-line commentary.",
     "All illustrations hypothetical. Judicial authority research and pinpoints to be reviewed separately; no invented citations.",
-    "No registry or release enablement."
-  ]
+    "No registry or release enablement.",
+    "13 Dec: four official judgments' relevant text reviewed; Gayatri conclusion visually checked; CORE title screenshot checked; other requested screenshots failed. No comprehensive subsequent-treatment clearance."
+  ],
+  "judicialAuthorities": {
+    "gayatri": {
+      "title": "Gayatri Balasamy v. ISG Novasoft Technologies Ltd.",
+      "citation": "2025 INSC 605",
+      "date": "2025-04-30",
+      "url": "https://api.sci.gov.in/supremecourt/2021/20788/20788_2021_1_1501_61506_Judgement_30-Apr-2025.pdf",
+      "pinpoint": "Majority paras 77–79, 84–85, printed pp36–37 for conclusion",
+      "finding": "Limited modification under sections 34 and 37 includes severance, facial clerical or computational correction and appropriate post-award interest adjustment. Article 142 is a distinct Supreme Court power. No merits rehearing or general enhancement jurisdiction.",
+      "verification": "Official PDF text opened and conclusion pages 36–37 visually inspected on 13 Dec 2026; majority signatures checked. Dissent and subsequent treatment remain to be systematically reviewed."
+    },
+    "core": {
+      "title": "Central Organisation for Railway Electrification v. ECI SPIC SMO MCML (JV)",
+      "citation": "2024 INSC 857",
+      "date": "2024-11-08",
+      "url": "https://api.sci.gov.in/supremecourt/2019/28531/28531_2019_1_1502_57055_Judgement_08-Nov-2024.pdf",
+      "pinpoint": "Majority paras 168–169, printed pp110–112",
+      "finding": "Equality extends to appointment; PSU panels may exist but compulsory selection from a unilaterally curated panel is unequal. Prospective direction specifically concerns three-member tribunals appointed after the judgment; TRF and Perkins sole-arbitrator principles upheld. Express post-dispute waiver principle discussed.",
+      "verification": "Official PDF text retrieved via indexed locator; title screenshot inspected, conclusion-page screenshot failed. Separate opinions and later treatment pending."
+    },
+    "krish": {
+      "title": "SBI General Insurance Co. Ltd. v. Krish Spinning",
+      "citation": "2024 INSC 532",
+      "date": "2024-07-18",
+      "url": "https://api.sci.gov.in/supremecourt/2024/6361/6361_2024_1_1501_53650_Judgement_18-Jul-2024.pdf",
+      "pinpoint": "Paras 122–125, 126–133, especially 128–129 and 133",
+      "finding": "Accord and satisfaction ordinarily belongs to tribunal; referral court checks Article 137 limitation of the section 11(6) application, distinct from limitation of substantive claims. No intricate merits or evidentiary inquiry into claims at appointment stage.",
+      "verification": "Official indexed PDF text and cited paragraphs opened; screenshot request failed. Later decisions to be reviewed."
+    },
+    "biharNotice": {
+      "title": "State of Bihar v. Bihar Rajya Bhumi Vikas Bank Samiti",
+      "citation": "Civil Appeal 7314 of 2018; (2018) 9 SCC 472",
+      "date": "2018-07-30",
+      "url": "https://api.sci.gov.in/supremecourt/2017/2720/2720_2017_Order_30-Jul-2018.pdf",
+      "pinpoint": "Paras 20, 26–29",
+      "finding": "Section 34(5) notice requirement directory; non-compliance does not itself defeat petition. Court emphasises expedition, not rejection on procedural grounds. Distinguish section 34(3) limitation.",
+      "verification": "Official indexed PDF text retrieved and operative conclusion reviewed; screenshot request failed. Subsequent treatment pending."
+    }
+  }
 }
