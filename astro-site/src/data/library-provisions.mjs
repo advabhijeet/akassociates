@@ -191,6 +191,8 @@ export function resolveCompleteProvisionRelease(input,approvalInput,inventoryInp
    if(s.verifiedOn>day||c.verifiedOn>day||ap.approvedOn>day||s.reviewOn<day||c.reviewOn<day||s.status==='operative'&&s.effectiveUntil&&s.effectiveUntil<=day||s.status==='awaiting-commencement'&&s.effectiveFrom&&s.effectiveFrom<=day)fail('provision outside current review window '+k);
    for(const v of r.snapshots){
     if(v.verifiedOn>day)fail('future statutory verification');
+    if(v.status==='verification-pending')fail('unresolved statutory alternative cannot be released');
+    if(s.status==='awaiting-commencement'&&v.version<s.version&&v.status==='operative'&&v.effectiveFrom<=day&&(!v.effectiveUntil||v.effectiveUntil>day))fail('awaiting-commencement version cannot displace operative wording');
     if(v.version>s.version&&(v.reviewOn<day||v.effectiveFrom&&v.effectiveFrom<=day))fail('alternative version requires commencement review');
    }
    seen.add(k);orderedRecords.push(r);
