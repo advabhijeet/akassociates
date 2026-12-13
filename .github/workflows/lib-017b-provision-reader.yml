@@ -91,3 +91,21 @@ jobs:
       - name: Production regression with provision feature disabled
         working-directory: astro-site
         run: npm run build:production
+      - name: Enabled complete-edition packaging in disposable worktree
+        if: github.ref == 'refs/heads/docs/lib-017c-msmed-inventory'
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d "$RUNNER_TEMP/cak-enabled.XXXXXX")"
+          cleanup() {
+            cd "$GITHUB_WORKSPACE"
+            git worktree remove --force "$scratch" || true
+            rm -rf "$scratch"
+          }
+          trap cleanup EXIT
+          git worktree add --detach "$scratch" HEAD
+          cd "$scratch/astro-site"
+          npm ci
+          AK_EPHEMERAL_PROVISION_TEST=1 node scripts/test-enabled-provision-build.mjs
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code -- astro-site/src/data/library-provisions.json astro-site/src/data/library-provisions-release.json astro-site/src/data/library-provision-inventory.json
