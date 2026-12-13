@@ -24,7 +24,7 @@
     },
     {
       "name": "LIB-017C-MSMED-COMMENTARY-DRAFT.json",
-      "blobSha": "c0625fd26cb2f68356945a7f78e418241ddaf697"
+      "blobSha": "4bfdb5b4e8a38d0b641c32d6d451455f26288bf0"
     },
     {
       "name": "LIB-017C.4-MSMED-VERIFICATION.json",
@@ -446,5 +446,42 @@
     "source": "https://www.indiacode.nic.in/bitstream/123456789/1367/1/a195714.pdf",
     "pinpoint": "printed page 37; PDF index 36",
     "status": "official text and rendered page inspected; proposed conditional text-only basis, owner/editorial approval pending; no PDF hosting clearance"
+  },
+  "preGateUpdate": {
+    "date": "2026-12-13",
+    "commentaryCommit": "aad7ef153a703618b4deea8406c65925d74b9adb",
+    "officialSourcesReviewed": [
+      "RBI TReDS Directions 23 June 2026, official HTML",
+      "PIB release 2283195, 10 July 2026, official HTML",
+      "Earlier India Code Act 27 of 2006, printed page 8 rendered"
+    ],
+    "sourceBlockers": [
+      "October India Code consolidation direct retrieval unsuccessful; project index lacks authorized raw-byte access.",
+      "2026 amending Act and commencement notice also lack authorized raw-byte access in current workspace.",
+      "June TReDS Gazette locator inaccessible; corroborative official Ministry release and indexed reproduction only."
+    ],
+    "requiredFiles": [
+      {
+        "title": "India Code MSMED Act, 2006 as on 15 October 2026",
+        "previousFilename": "A2006-27.pdf",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content"
+      },
+      {
+        "title": "MSMED (Amendment) Act, 2026, Act 16",
+        "previousFilename": "275448.pdf",
+        "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf"
+      },
+      {
+        "title": "Commencement notification S.O. 5575(E)",
+        "previousFilename": "277080.pdf",
+        "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf"
+      },
+      {
+        "title": "TReDS settlement instructions S.O. 3507(E) (additional dependency)",
+        "previousFilename": "273996.pdf",
+        "url": "https://egazette.gov.in/WriteReadData/2026/273996.pdf"
+      }
+    ],
+    "releaseDecision": "blocked; no approval or enabling of public registry; repeat currency review on or after 15 December"
   }
 }
