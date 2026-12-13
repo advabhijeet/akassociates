@@ -66,11 +66,22 @@ const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slu
 const input=document.querySelector<HTMLInputElement>('#provision-search');
 const count=document.querySelector('#provision-results');
 const items=[...document.querySelectorAll<HTMLElement>('[data-provision-item]')];
+const list=document.querySelector<HTMLElement>('#provision-list');
+function revealCurrent(){
+ const current=list?.querySelector<HTMLElement>('[aria-current="page"]');
+ if(!list||!current||current.hidden||!list.clientHeight)return;
+ const item=current.getBoundingClientRect(),viewport=list.getBoundingClientRect();
+ if(item.top<viewport.top||item.bottom>viewport.bottom)
+  list.scrollTop+=item.top-viewport.top-(list.clientHeight-item.height)/2;
+}
+requestAnimationFrame(revealCurrent);
+list?.closest('details')?.addEventListener('toggle',()=>requestAnimationFrame(revealCurrent));
 input?.addEventListener('input',()=>{
  const q=input.value.trim().toLocaleLowerCase();
  let visible=0;
  for(const a of items){a.hidden=!(a.dataset.search??'').toLocaleLowerCase().includes(q);if(!a.hidden)visible++;}
  if(count)count.textContent=visible+' available';
+ if(!q)revealCurrent();
 });
 </script>
 <style>
