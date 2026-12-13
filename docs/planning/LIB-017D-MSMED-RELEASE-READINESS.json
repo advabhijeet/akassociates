@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "mode": "release-readiness-only-no-approval",
+  "preparedOn": "2026-12-13",
+  "parentInstrumentId": "lib-000010",
+  "technicalValidation": {
+    "commit": "b16e71284c6375d67a75e23954445a807b3a90b6",
+    "run": 49064331824,
+    "conclusion": "success",
+    "schemaTests": 46,
+    "completeDraftPages": 36,
+    "syntheticEnabledCanonicals": 155,
+    "syntheticEnabledMarkdown": 120,
+    "productionDeployment": false
+  },
+  "sourceDrafts": [
+    {
+      "name": "LIB-017C-MSMED-INVENTORY-DRAFT.json",
+      "blobSha": "b4eacb34e8ee7d794e28b120d3aa7cbec3c98269"
+    },
+    {
+      "name": "LIB-017C-MSMED-TRANSCRIPTION-DRAFT.json",
+      "blobSha": "3c0d91f5a88bffbcd1dfe11b7835b99ad7ed356b"
+    },
+    {
+      "name": "LIB-017C-MSMED-COMMENTARY-DRAFT.json",
+      "blobSha": "c0625fd26cb2f68356945a7f78e418241ddaf697"
+    },
+    {
+      "name": "LIB-017C.4-MSMED-VERIFICATION.json",
+      "blobSha": "b4e7347a784986fd735f6b4049e6e3d3878da014"
+    }
+  ],
+  "newVersionSelectionTests": "pending latest CI",
+  "legalCurrencyGate": "2026-12-15",
+  "releaseEnabled": false,
+  "requiredBeforeRelease": [
+    "Inspect complete official rendered source and reconcile all draft text with exact source wording, including amendments and earlier versions.",
+    "Record separate transcription/republication permission or statutory legal basis; existing parent decision is link-only and does not itself clear transcription.",
+    "On or after 15 December, review later commencement notices, Mediation Act dependency, section 21 transition, judicial developments and implementing rules. Update accepted parent review and digest only after approval.",
+    "For each section select operative or explicitly nonoperative main version, retain other verified enacted variants with appropriate status. Reconcile commentary to selected wording; avoid claims of future operation.",
+    "Approve independently reviewed full Act inventory and each exact provision record and commentary digest. Do not approve merely from this readiness register.",
+    "Build actual approved content in isolated workspace, compare canonical URLs and HTML/Markdown wording, manually inspect screenshots, and obtain release/deployment approval."
+  ],
+  "records": [
+    {
+      "number": "1",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "2",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "3",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "4",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "5",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "6",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "7",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "8",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "9",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "10",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "11",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "12",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "13",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "14",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "15",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "15A",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "16",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "17",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "18",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Earlier wording candidate; confirm commencement dependencies",
+      "publicRelease": false
+    },
+    {
+      "number": "18A",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Enacted insertion candidate; confirm commencement and explicitly label status",
+      "publicRelease": false
+    },
+    {
+      "number": "19",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Earlier wording candidate; confirm commencement dependencies",
+      "publicRelease": false
+    },
+    {
+      "number": "20",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "21",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Resolve applicable earlier/substituted wording at 15 December gate",
+      "publicRelease": false
+    },
+    {
+      "number": "22",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "22A",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "23",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "24",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "25",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "26",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "27",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "27A",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "28",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "29",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "30",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "31",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    },
+    {
+      "number": "32",
+      "textCandidate": true,
+      "commentaryDraft": true,
+      "sourceVisualClearance": "pending",
+      "legalCurrencyClearance": "pending",
+      "transcriptionPermission": "pending",
+      "editorialApproval": "pending",
+      "primaryVersionDecision": "Confirm current operative status and selected text",
+      "publicRelease": false
+    }
+  ]
+}
