@@ -54,3 +54,7 @@ The authenticated /office route renders the staff dashboard. /api/office/session
 
 ## P03B client management (candidate)
 Owner directory, detail, registration, editing, archive and restore are implemented on the feature branch, pending local D1 migration and live synthetic staging acceptance. Remote staging remains on P03A until explicitly deployed. See [CLIENT-MANAGEMENT.md](CLIENT-MANAGEMENT.md) for scope, security and release gates.
+
+## HW-02C.1 controlled maintenance and recovery (candidate)
+
+See [HW-02C-MAINTENANCE-RECOVERY.md](HW-02C-MAINTENANCE-RECOVERY.md) for the maintenance gate, quiescence requirements, recovery baseline and separately authorized release sequence. Earlier deployment instructions are historical and do not authorize a new deployment or migration.
