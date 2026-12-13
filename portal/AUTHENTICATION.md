@@ -246,8 +246,7 @@ The permanent wrangler.jsonc explicitly binds the independent account,
 database, Access organisation and application audience.
 
 Authentication, staff Access, diagnostics and Google Drive remain
-disabled by default in the committed configuration. The approved
-staging activation command remains unchanged.
+disabled by default in the committed configuration. The authentication-only staging activation command above is historical. For HW-02C and later, follow [the maintenance and recovery runbook](HW-02C-MAINTENANCE-RECOVERY.md); explicitly review maintenance and hearing V2 flags before any deployment. No deployment is authorized by this documentation.
 
 Verified: independent account ownership, Worker inventory, remote
 database schema, no pending migrations, required secret names,

@@ -14,10 +14,18 @@ function json(body, status, extra = {}) {
   return new Response(JSON.stringify(body), {status, headers: {...headers, ...extra}});
 }
 
+// Missing flag preserves compatibility with pre-maintenance local environments.
+// An unexpected supplied value fails closed rather than reopening the Portal.
+function maintenanceActive(env) {
+  const value = env?.PORTAL_MAINTENANCE_MODE;
+  return value !== undefined && value !== "false";
+}
+
 export default {
   async scheduled(_controller, env) {
     // No credentials or identity data in scheduled logs. Reject on failure so
     // the platform reports the failed invocation. Only the staging DB is bound.
+    if (maintenanceActive(env)) return;
     await cleanupExpired(env.DB);
   },
   async fetch(request, env) {
@@ -25,6 +33,11 @@ export default {
     if (path === "/health") {
       if (request.method !== "GET") return json({error: "Method not allowed"}, 405, {Allow: "GET"});
       return json({status: "ok", stage: "foundation"}, 200);
+    }
+    // Before authentication, rate limits, sessions, provider calls or D1 work.
+    // Applies to every non-health path and method, including logout/callbacks.
+    if (maintenanceActive(env)) {
+      return json({error: "Portal temporarily unavailable"}, 503, {"Retry-After": "300"});
     }
     const authenticated = await handleAuth(request, env, json, headers);
     if (authenticated) return authenticated;
