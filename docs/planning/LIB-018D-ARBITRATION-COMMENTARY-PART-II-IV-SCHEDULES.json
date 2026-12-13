@@ -1,0 +1,1808 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-first-pass-original-commentary",
+  "preparedOn": "2026-12-13",
+  "transcriptionBlobSha": "293564667f575452c6bd504e1661788ddf5e0b5f",
+  "entries": [
+    {
+      "kind": "section",
+      "number": "44",
+      "territory": "india",
+      "heading": "Definition",
+      "part": "II",
+      "sourcePages": [
+        29
+      ],
+      "explanation": "A New York Convention foreign award is defined by commercial subject matter, date, written convention agreement and notified reciprocal territory. Foreign nationality alone is insufficient.",
+      "subsectionGuide": "Definition and clauses (a)–(b); First Schedule convention.",
+      "illustrations": [
+        "An award made outside India requires proof of the relevant notified territory and Convention conditions before using Chapter I."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "45"
+        },
+        {
+          "kind": "section",
+          "number": "47"
+        },
+        {
+          "kind": "section",
+          "number": "48"
+        },
+        {
+          "kind": "section",
+          "number": "52"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "45",
+      "territory": "india",
+      "heading": "Power of judicial authority to refer parties to arbitration",
+      "part": "II",
+      "sourcePages": [
+        29
+      ],
+      "explanation": "A judicial authority seized of a matter covered by section 44 agreement must refer on a qualifying request unless it prima facie finds the agreement null and void, inoperative or incapable of performance. Distinguish this from section 8.",
+      "subsectionGuide": "Referral gateway and limited prima facie exception.",
+      "illustrations": [
+        "If an Indian suit concerns a qualifying foreign arbitration clause, examine section 45 rather than automatically applying the domestic referral provision."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "7"
+        },
+        {
+          "kind": "section",
+          "number": "8"
+        },
+        {
+          "kind": "section",
+          "number": "44"
+        },
+        {
+          "kind": "section",
+          "number": "50"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "46",
+      "territory": "india",
+      "heading": "When foreign award binding",
+      "part": "II",
+      "sourcePages": [
+        29
+      ],
+      "explanation": "A qualifying foreign award enforceable under Chapter I is binding between the persons as specified and may be relied upon by way of defence, set-off or otherwise in Indian proceedings.",
+      "subsectionGuide": "Binding effect and references to enforcement.",
+      "illustrations": [
+        "A party may invoke an enforceable foreign award defensively in a subsequent dispute, not only pursue execution."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "44"
+        },
+        {
+          "kind": "section",
+          "number": "48"
+        },
+        {
+          "kind": "section",
+          "number": "49"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "47",
+      "territory": "india",
+      "heading": "Evidence",
+      "part": "II",
+      "sourcePages": [
+        30
+      ],
+      "explanation": "The enforcement applicant must produce the specified award, arbitration agreement and proof of foreign-award character, with qualifying translations where necessary. The explanation identifies the relevant High Court.",
+      "subsectionGuide": "(1) documents; (2) translation; Explanation: court.",
+      "illustrations": [
+        "For a foreign-language award, collect authenticated documents and a translation satisfying the statutory requirements before filing."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "44"
+        },
+        {
+          "kind": "section",
+          "number": "48"
+        },
+        {
+          "kind": "section",
+          "number": "49"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "48",
+      "territory": "india",
+      "heading": "Conditions for enforcement of foreign awards",
+      "part": "II",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "explanation": "Recognition and enforcement may be refused only on the specified grounds. Distinguish grounds to be proved by the resisting party from non-arbitrability and public policy assessed by the court. The public-policy test does not permit merits review.",
+      "subsectionGuide": "(1)(a)–(e) incapacity, validity, notice, scope, procedure and binding status; (2) court grounds and explanations; (3) adjournment and security.",
+      "illustrations": [
+        "If a foreign challenge is pending, the enforcing court may consider adjournment and suitable security; pending challenge is not an automatic stay under this provision."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "47"
+        },
+        {
+          "kind": "section",
+          "number": "49"
+        },
+        {
+          "kind": "section",
+          "number": "50"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "49",
+      "territory": "india",
+      "heading": "Enforcement of foreign awards",
+      "part": "II",
+      "sourcePages": [
+        31
+      ],
+      "explanation": "Once the court is satisfied that the foreign award is enforceable under Chapter I, it is deemed a decree of that court. This is distinct from the domestic enforcement route in section 36.",
+      "subsectionGuide": "Single deemed-decree mechanism following enforceability determination.",
+      "illustrations": [
+        "After the court finds the award enforceable, pursue the applicable execution process against available assets."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "47"
+        },
+        {
+          "kind": "section",
+          "number": "48"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "50",
+      "territory": "india",
+      "heading": "Appealable orders",
+      "part": "II",
+      "sourcePages": [
+        31
+      ],
+      "explanation": "Chapter I permits appeals against the specified refusal orders, not every order under Part II. A second appeal is barred without affecting Supreme Court rights.",
+      "subsectionGuide": "(1)(a)–(b) refusal to refer or enforce; (2) second appeal restriction.",
+      "illustrations": [
+        "An order refusing enforcement and an order allowing enforcement do not have the same statutory appellate route."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "45"
+        },
+        {
+          "kind": "section",
+          "number": "48"
+        },
+        {
+          "kind": "section",
+          "number": "49"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "51",
+      "territory": "india",
+      "heading": "Saving",
+      "part": "II",
+      "sourcePages": [
+        31
+      ],
+      "explanation": "The saving preserves rights to enforce or avail of an award in India that would have existed without Chapter I. It does not itself create an alternative substantive right.",
+      "subsectionGuide": "Single saving provision.",
+      "illustrations": [
+        "If a party invokes a pre-existing route, identify its independent legal basis and whether it survives."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "46"
+        },
+        {
+          "kind": "section",
+          "number": "49"
+        },
+        {
+          "kind": "section",
+          "number": "52"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "52",
+      "territory": "india",
+      "heading": "Chapter II not to apply",
+      "part": "II",
+      "sourcePages": [
+        31
+      ],
+      "explanation": "Chapter II does not apply to foreign awards to which Chapter I applies. The two treaty regimes must not be combined into a single set of requirements.",
+      "subsectionGuide": "Single exclusion rule.",
+      "illustrations": [
+        "For a New York Convention award, do not add Geneva Convention finality conditions solely because they also appear in Part II."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "44"
+        },
+        {
+          "kind": "section",
+          "number": "53"
+        },
+        {
+          "kind": "section",
+          "number": "57"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "53",
+      "territory": "india",
+      "heading": "Interpretation",
+      "part": "II",
+      "sourcePages": [
+        31
+      ],
+      "explanation": "The Geneva Convention foreign-award definition depends on commercial subject matter, post-July 1924 date, Protocol agreement, notified parties and territories, and the statutory finality qualification.",
+      "subsectionGuide": "Clauses (a)–(c) and concluding finality rule.",
+      "illustrations": [
+        "Identify treaty coverage and notifications before classifying an old foreign award under Chapter II."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "52"
+        },
+        {
+          "kind": "section",
+          "number": "54"
+        },
+        {
+          "kind": "section",
+          "number": "57"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "54",
+      "territory": "india",
+      "heading": "Power of judicial authority to refer parties to arbitration",
+      "part": "II",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "explanation": "The court referral power under the Geneva Protocol regime concerns the specified agreement and contracting-party conditions. Its wording and exclusions must be applied independently of section 45.",
+      "subsectionGuide": "Referral framework for Chapter II agreements; verify exact predicates.",
+      "illustrations": [
+        "A party relying on a Geneva Protocol clause should establish the section 53 connection before requesting referral."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "53"
+        },
+        {
+          "kind": "section",
+          "number": "55"
+        },
+        {
+          "kind": "section",
+          "number": "59"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "55",
+      "territory": "india",
+      "heading": "Foreign awards when binding",
+      "part": "II",
+      "sourcePages": [
+        32
+      ],
+      "explanation": "A foreign award enforceable under Chapter II binds the specified persons and may be relied on by way of defence, set-off or otherwise. It does not eliminate the need to establish enforceability.",
+      "subsectionGuide": "Binding effect and references to enforcement.",
+      "illustrations": [
+        "A party raising a Geneva award as a defence must establish that it falls within the chapter."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "53"
+        },
+        {
+          "kind": "section",
+          "number": "57"
+        },
+        {
+          "kind": "section",
+          "number": "58"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "56",
+      "territory": "india",
+      "heading": "Evidence",
+      "part": "II",
+      "sourcePages": [
+        32
+      ],
+      "explanation": "A Chapter II enforcement applicant must supply the authenticated award and evidence required to establish finality and treaty conditions. Translation and court identification are separate requirements.",
+      "subsectionGuide": "(1) evidentiary documents; (2) translation; Explanation: court.",
+      "illustrations": [
+        "Obtain evidence that the award is final in the country of origin rather than rely on the award document alone."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "53"
+        },
+        {
+          "kind": "section",
+          "number": "57"
+        },
+        {
+          "kind": "section",
+          "number": "58"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "57",
+      "territory": "india",
+      "heading": "Conditions for enforcement of foreign awards",
+      "part": "II",
+      "sourcePages": [
+        32,
+        33
+      ],
+      "explanation": "The Geneva regime imposes affirmative enforceability conditions and specified refusal grounds, including finality and public policy. Additional contest grounds may support refusal or adjournment under subsection (3).",
+      "subsectionGuide": "(1)(a)–(e) affirmative conditions and explanations; (2) mandatory refusal grounds and proviso; (3) other validity grounds.",
+      "illustrations": [
+        "Where the award has been annulled at origin, assess the express Chapter II refusal rule; do not substitute the New York Convention test."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "53"
+        },
+        {
+          "kind": "section",
+          "number": "56"
+        },
+        {
+          "kind": "section",
+          "number": "58"
+        },
+        {
+          "kind": "section",
+          "number": "59"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "58",
+      "territory": "india",
+      "heading": "Enforcement of foreign awards",
+      "part": "II",
+      "sourcePages": [
+        33
+      ],
+      "explanation": "A Chapter II award becomes a deemed decree of the enforcing court once the court is satisfied of enforceability.",
+      "subsectionGuide": "Single deemed-decree rule.",
+      "illustrations": [
+        "Establish enforceability under section 57 before seeking execution under the resulting decree."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "56"
+        },
+        {
+          "kind": "section",
+          "number": "57"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "59",
+      "territory": "india",
+      "heading": "Appealable orders",
+      "part": "II",
+      "sourcePages": [
+        33
+      ],
+      "explanation": "The Geneva chapter provides appeals from specified refusals of referral or enforcement and excludes a second appeal subject to Supreme Court rights.",
+      "subsectionGuide": "(1)(a)–(b) refusal orders; (2) second appeal restriction.",
+      "illustrations": [
+        "Before appealing a Geneva enforcement order, identify whether it is one of the enumerated refusal orders."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "54"
+        },
+        {
+          "kind": "section",
+          "number": "57"
+        },
+        {
+          "kind": "section",
+          "number": "58"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "60",
+      "territory": "india",
+      "heading": "Savings",
+      "part": "II",
+      "sourcePages": [
+        33
+      ],
+      "explanation": "The saving preserves independent rights of enforcing or availing of an award that would have existed without Chapter II.",
+      "subsectionGuide": "Single saving clause.",
+      "illustrations": [
+        "A party asserting a pre-existing right must prove that route rather than treat section 60 itself as an execution provision."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "55"
+        },
+        {
+          "kind": "section",
+          "number": "58"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "61",
+      "territory": "india",
+      "heading": "Application and scope",
+      "part": "III",
+      "sourcePages": [
+        33
+      ],
+      "explanation": "The printed Part III applies to conciliation of legal disputes subject to agreement, other laws and statutory non-conciliability. The Mediation Act enacts a replacement of Part III, requiring separate commencement and savings review.",
+      "subsectionGuide": "(1) scope and exclusions; (2) matters not capable of conciliation.",
+      "illustrations": [
+        "Before initiating conciliation, determine the applicable statutory version and whether special law excludes settlement of the subject matter."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "62"
+        },
+        {
+          "kind": "section",
+          "number": "67"
+        },
+        {
+          "kind": "section",
+          "number": "73"
+        }
+      ],
+      "qualifications": [
+        "Enacted Mediation Act replacement of Part III requires separate version.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "62",
+      "territory": "india",
+      "heading": "Commencement of conciliation proceedings",
+      "part": "III",
+      "sourcePages": [
+        33
+      ],
+      "explanation": "Under the earlier printed text, conciliation begins on written acceptance of a written invitation. Rejection or absence of a reply within the specified period affects whether proceedings commence. The enacted Mediation Act savings provision is a distinct version.",
+      "subsectionGuide": "(1) invitation; (2) written acceptance; (3) rejection; (4) absence of reply and election to treat as rejection.",
+      "illustrations": [
+        "A unilateral invitation is not itself commencement of consensual conciliation under the earlier text."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "61"
+        },
+        {
+          "kind": "section",
+          "number": "63"
+        },
+        {
+          "kind": "section",
+          "number": "76"
+        }
+      ],
+      "qualifications": [
+        "Enacted Mediation Act savings provision requires separate version.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "63",
+      "territory": "india",
+      "heading": "Number of conciliators",
+      "part": "III",
+      "sourcePages": [
+        33
+      ],
+      "explanation": "One conciliator is the default unless the parties agree to two or three; multiple conciliators should generally act jointly.",
+      "subsectionGuide": "(1) number; (2) joint functioning.",
+      "illustrations": [
+        "Two parties may agree to a panel of conciliators, but should arrange joint conduct rather than separate competing processes."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "64"
+        },
+        {
+          "kind": "section",
+          "number": "67"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "64",
+      "territory": "india",
+      "heading": "Appointment of conciliators",
+      "part": "III",
+      "sourcePages": [
+        33,
+        34
+      ],
+      "explanation": "Appointment depends on the agreed number of conciliators. Parties may seek suitable institutional assistance or authorise appointment, with independence and nationality considerations as specified.",
+      "subsectionGuide": "(1) appointment mechanisms for one, two or three; (2) institutional assistance and suitability.",
+      "illustrations": [
+        "A neutral institution may assist in finding a mutually acceptable conciliator; confirm the parties' authorisation."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "63"
+        },
+        {
+          "kind": "section",
+          "number": "67"
+        },
+        {
+          "kind": "section",
+          "number": "68"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "65",
+      "territory": "india",
+      "heading": "Submission of statements to conciliator",
+      "part": "III",
+      "sourcePages": [
+        34
+      ],
+      "explanation": "Conciliation statements identify the dispute, issues and supporting information. Copies must be supplied to the other party as specified; the conciliator may request further information.",
+      "subsectionGuide": "(1) brief statement; (2) detailed statement and documents; (3) additional information; Explanation: reference to conciliator.",
+      "illustrations": [
+        "A concise account of unpaid invoices and objections can help identify settlement issues, without treating the statement as a binding arbitral pleading."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "67"
+        },
+        {
+          "kind": "section",
+          "number": "70"
+        },
+        {
+          "kind": "section",
+          "number": "71"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "66",
+      "territory": "india",
+      "heading": "Conciliator not bound by certain enactments",
+      "part": "III",
+      "sourcePages": [
+        34
+      ],
+      "explanation": "The conciliator is not bound by the specified civil procedure and evidence enactments. The flexibility facilitates consensual resolution rather than adjudication of rights.",
+      "subsectionGuide": "Single procedural-flexibility rule.",
+      "illustrations": [
+        "Parties may discuss informal account reconciliations without requiring every document to be tendered as courtroom evidence."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "65"
+        },
+        {
+          "kind": "section",
+          "number": "67"
+        },
+        {
+          "kind": "section",
+          "number": "81"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "67",
+      "territory": "india",
+      "heading": "Role of conciliator",
+      "part": "III",
+      "sourcePages": [
+        34
+      ],
+      "explanation": "The conciliator assists settlement independently and impartially, guided by fairness, rights, trade usages and circumstances. Procedural flexibility and settlement proposals do not confer adjudicatory power.",
+      "subsectionGuide": "(1) assistance; (2) guiding principles; (3) conduct; (4) proposals.",
+      "illustrations": [
+        "A conciliator may propose an instalment plan without imposing it as a binding adjudication."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "69"
+        },
+        {
+          "kind": "section",
+          "number": "72"
+        },
+        {
+          "kind": "section",
+          "number": "73"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "68",
+      "territory": "india",
+      "heading": "Administrative assistance",
+      "part": "III",
+      "sourcePages": [
+        34
+      ],
+      "explanation": "The parties, or the conciliator with their consent, may arrange administrative assistance for the process.",
+      "subsectionGuide": "Single enabling provision.",
+      "illustrations": [
+        "A service provider may schedule meetings and circulate agreed documents without becoming the conciliator."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "64"
+        },
+        {
+          "kind": "section",
+          "number": "69"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "69",
+      "territory": "india",
+      "heading": "Communication between conciliator and parties",
+      "part": "III",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "explanation": "The conciliator may communicate jointly or separately, orally or in writing. Unless agreed, the place of meetings is determined after consultation with parties and consideration of circumstances.",
+      "subsectionGuide": "(1) joint/separate communication; (2) place of meetings.",
+      "illustrations": [
+        "Separate settlement meetings may be arranged, subject to the information-disclosure and confidentiality rules."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "70"
+        },
+        {
+          "kind": "section",
+          "number": "75"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "70",
+      "territory": "india",
+      "heading": "Disclosure of information",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "Factual information received from one party is ordinarily disclosed in substance so the other can respond. The specific confidentiality condition in the proviso is an exception.",
+      "subsectionGuide": "Main disclosure rule and confidentiality proviso.",
+      "illustrations": [
+        "If a party expressly supplies information on condition of confidentiality, the conciliator must handle it under the proviso rather than circulate it automatically."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "69"
+        },
+        {
+          "kind": "section",
+          "number": "75"
+        },
+        {
+          "kind": "section",
+          "number": "81"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "71",
+      "territory": "india",
+      "heading": "Co-operation of parties with conciliator",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "Good-faith cooperation includes endeavouring to comply with requests for materials, evidence and meetings. Cooperation is not an obligation to accept a settlement.",
+      "subsectionGuide": "Single cooperation duty.",
+      "illustrations": [
+        "A party may provide requested account statements while declining the proposed settlement amount."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "65"
+        },
+        {
+          "kind": "section",
+          "number": "67"
+        },
+        {
+          "kind": "section",
+          "number": "72"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "72",
+      "territory": "india",
+      "heading": "Suggestions by parties for settlement of dispute",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "Each party may suggest settlement terms on its own initiative or at the conciliator's invitation. A proposal is not itself a concluded agreement.",
+      "subsectionGuide": "Single party-proposal rule.",
+      "illustrations": [
+        "A buyer may propose staged payments without that proposal automatically becoming enforceable."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "67"
+        },
+        {
+          "kind": "section",
+          "number": "73"
+        },
+        {
+          "kind": "section",
+          "number": "81"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "73",
+      "territory": "india",
+      "heading": "Settlement agreement",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "The conciliator may formulate and reformulate possible settlement terms. A written signed agreement becomes final and binding as specified; authentication and delivery are separate requirements.",
+      "subsectionGuide": "(1) formulation and observations; (2) written agreement; (3) binding effect; (4) authentication and copies.",
+      "illustrations": [
+        "Record all payment dates, default provisions and signatures in the concluded written agreement, rather than rely on oral consensus alone."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "74"
+        },
+        {
+          "kind": "section",
+          "number": "75"
+        },
+        {
+          "kind": "section",
+          "number": "76"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "74",
+      "territory": "india",
+      "heading": "Status and effect of settlement agreement",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "The earlier statutory settlement agreement has the same status and effect as an agreed-terms arbitral award under section 30. Establish compliance with section 73 and applicable transitional law first.",
+      "subsectionGuide": "Single legal-effect provision.",
+      "illustrations": [
+        "If a properly concluded settlement is breached, examine its statutory enforcement status rather than assume every informal compromise is an award."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "30"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "73"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "75",
+      "territory": "india",
+      "heading": "Confidentiality",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "Conciliation matters and the settlement agreement remain confidential subject to disclosure needed for implementation or enforcement. Distinguish this from the narrower evidentiary restrictions in section 81.",
+      "subsectionGuide": "Single confidentiality rule and exception.",
+      "illustrations": [
+        "A settlement agreement may be disclosed as necessary for enforcement without publishing unrelated private discussions."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "70"
+        },
+        {
+          "kind": "section",
+          "number": "74"
+        },
+        {
+          "kind": "section",
+          "number": "81"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "76",
+      "territory": "india",
+      "heading": "Termination of conciliation proceedings",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "Conciliation may terminate through signed settlement, conciliator declaration, joint party declaration or unilateral party declaration in the specified manner. Termination date depends on the relevant event.",
+      "subsectionGuide": "Clauses (a)–(d) termination events and dates.",
+      "illustrations": [
+        "When negotiations fail, preserve the written termination record before invoking a subsequent remedy."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "62"
+        },
+        {
+          "kind": "section",
+          "number": "73"
+        },
+        {
+          "kind": "section",
+          "number": "77"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "77",
+      "territory": "india",
+      "heading": "Resort to arbitral or judicial proceedings",
+      "part": "III",
+      "sourcePages": [
+        35
+      ],
+      "explanation": "Parties should not initiate parallel arbitral or judicial proceedings concerning the dispute during conciliation, except where necessary in a party's opinion to preserve rights. Limitation consequences need separate assessment.",
+      "subsectionGuide": "Main restraint and rights-preservation exception.",
+      "illustrations": [
+        "A party facing an approaching deadline should assess whether a protective proceeding is necessary rather than assume conciliation suspends limitation."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43"
+        },
+        {
+          "kind": "section",
+          "number": "76"
+        },
+        {
+          "kind": "section",
+          "number": "81"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "78",
+      "territory": "india",
+      "heading": "Costs",
+      "part": "III",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "explanation": "At termination the conciliator fixes reasonable costs and gives written notice. The enumerated cost categories and allocation rule distinguish common costs from a party's own expenses.",
+      "subsectionGuide": "(1) fixing costs; (2) categories; (3) allocation.",
+      "illustrations": [
+        "If no different allocation is agreed, distinguish shared conciliation costs from each party's independent legal expenses."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "79"
+        },
+        {
+          "kind": "section",
+          "number": "73"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "79",
+      "territory": "india",
+      "heading": "Deposits",
+      "part": "III",
+      "sourcePages": [
+        36
+      ],
+      "explanation": "Equal advance deposits and supplementary deposits may be directed. Non-payment can lead to suspension or termination after the specified process; the conciliator accounts for deposits and refunds unspent balances.",
+      "subsectionGuide": "(1) advance; (2) supplementary; (3) non-payment; (4) accounts and refund.",
+      "illustrations": [
+        "If both parties fail to fund the process, check the statutory notice and period before treating conciliation as terminated."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "76"
+        },
+        {
+          "kind": "section",
+          "number": "78"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "80",
+      "territory": "india",
+      "heading": "Role of conciliator in other proceedings",
+      "part": "III",
+      "sourcePages": [
+        36
+      ],
+      "explanation": "Unless otherwise agreed, the conciliator cannot act as arbitrator, representative or counsel in the relevant dispute, nor be presented as witness by the parties. Special statutory arbitration schemes require separate conflict analysis.",
+      "subsectionGuide": "Clauses (a)–(b) role and witness restrictions.",
+      "illustrations": [
+        "After failed ordinary conciliation, appoint an independent arbitrator unless the applicable law and agreement permit another course."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "67"
+        },
+        {
+          "kind": "section",
+          "number": "81"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "81",
+      "territory": "india",
+      "heading": "Admissibility of evidence in other proceedings",
+      "part": "III",
+      "sourcePages": [
+        36
+      ],
+      "explanation": "The specified settlement views, admissions, conciliator proposals and indications of willingness are excluded as evidence in arbitral or judicial proceedings. Distinguish settlement material from independent underlying evidence.",
+      "subsectionGuide": "Clauses (a)–(d) protected categories.",
+      "illustrations": [
+        "An admission made for settlement purposes should not automatically be tendered in arbitration; independently existing invoices may require a separate evidentiary analysis."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "70"
+        },
+        {
+          "kind": "section",
+          "number": "72"
+        },
+        {
+          "kind": "section",
+          "number": "75"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "82",
+      "territory": "india",
+      "heading": "Power of High Court to make rules",
+      "part": "IV",
+      "sourcePages": [
+        36
+      ],
+      "explanation": "High Courts may make rules consistent with the Act governing proceedings before courts. Court-specific filing and procedural requirements must be checked against the applicable rules.",
+      "subsectionGuide": "Single High Court rule-making power.",
+      "illustrations": [
+        "Before filing a section 34 application, verify local High Court arbitration rules and applicable court procedure."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "2"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "84"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "83",
+      "territory": "india",
+      "heading": "Removal of difficulties",
+      "part": "IV",
+      "sourcePages": [
+        36
+      ],
+      "explanation": "The removal-of-difficulties power is confined by consistency with the Act and the original statutory time limit. Orders must be laid before Parliament as prescribed.",
+      "subsectionGuide": "(1) enabling power and time limit; (2) parliamentary laying.",
+      "illustrations": [
+        "A later administrative difficulty cannot itself justify a fresh order under an expired original enabling period."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "84"
+        },
+        {
+          "kind": "section",
+          "number": "85"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "84",
+      "territory": "india",
+      "heading": "Power to make rules",
+      "part": "IV",
+      "sourcePages": [
+        37
+      ],
+      "explanation": "Central Government may issue rules by Gazette notification to carry out the Act. Parliamentary laying, modification and annulment preserve earlier acts as specified.",
+      "subsectionGuide": "(1) rule-making; (2) laying and effect of parliamentary action.",
+      "illustrations": [
+        "Verify the final notified rule and amendments before relying on a draft regulation."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "11A"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        },
+        {
+          "kind": "section",
+          "number": "82"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "85",
+      "territory": "india",
+      "heading": "Repeal and savings",
+      "part": "IV",
+      "sourcePages": [
+        37
+      ],
+      "explanation": "The Act repeals the earlier arbitration and foreign-award enactments while preserving specified pre-commencement proceedings and consistent instruments. Original savings differ from later amendment transition rules.",
+      "subsectionGuide": "(1) repeals; (2)(a) earlier proceedings; (2)(b) instruments and actions.",
+      "illustrations": [
+        "For a proceeding commenced under the 1940 Act, examine commencement and any party agreement before choosing the procedural regime."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "1"
+        },
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "86"
+        },
+        {
+          "kind": "section",
+          "number": "87"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "86",
+      "territory": "india",
+      "heading": "Repeal and saving",
+      "part": "IV",
+      "sourcePages": [
+        37
+      ],
+      "explanation": "The Third Ordinance is repealed, but specified orders, rules, schemes and actions are deemed under corresponding provisions of the Act.",
+      "subsectionGuide": "(1) repeal; (2) saving.",
+      "illustrations": [
+        "An action taken during the ordinance period should be tested against the corresponding provision and statutory saving."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "85"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "87",
+      "territory": "india",
+      "heading": "Effect of arbitral and related court proceedings commenced prior to 23rd October, 2015",
+      "part": "IV",
+      "sourcePages": [
+        37
+      ],
+      "explanation": "The printed 2019 insertion is not to be treated as operative: the supplied Hindustan Construction Company judgment strikes the insertion and deletion of section 26 of the 2015 Amendment Act. Actual temporal applicability requires case-specific review.",
+      "subsectionGuide": "Printed clauses (a)–(b) historical text only; judicial invalidation and amendment savings separate.",
+      "illustrations": [
+        "For an arbitration begun before October 2015, analyse applicable transition law rather than rely on the invalidated provision."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "85"
+        }
+      ],
+      "qualifications": [
+        "Printed provision retained as judicially invalidated candidate, not operative law."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "I",
+      "territory": "india",
+      "heading": "First Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "explanation": "The New York Convention supplies the treaty framework for recognition and enforcement of foreign awards and written arbitration agreements. Its national implementation is in Chapter I of Part II; verify notified reciprocity and the applicable statutory procedure.",
+      "subsectionGuide": "Articles I–VII: scope, agreements, recognition, proof, refusal, adjournment/security and more favourable rights; remaining articles: treaty administration.",
+      "illustrations": [
+        "An award creditor should identify the Convention jurisdiction, agreement, authenticated award and applicable enforcement forum."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "44"
+        },
+        {
+          "kind": "section",
+          "number": "45"
+        },
+        {
+          "kind": "section",
+          "number": "47"
+        },
+        {
+          "kind": "section",
+          "number": "48"
+        },
+        {
+          "kind": "section",
+          "number": "49"
+        }
+      ],
+      "qualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "II",
+      "territory": "india",
+      "heading": "Second Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        43
+      ],
+      "explanation": "The Geneva Protocol concerns recognition of arbitration agreements and related obligations. It forms part of the separate Geneva Convention regime under Chapter II, not an additional condition for every New York Convention award.",
+      "subsectionGuide": "Protocol provisions on recognition, procedure, execution, court referral and treaty administration.",
+      "illustrations": [
+        "Check whether the agreement actually falls within the Protocol before applying the chapter's referral mechanism."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "52"
+        },
+        {
+          "kind": "section",
+          "number": "53"
+        },
+        {
+          "kind": "section",
+          "number": "54"
+        }
+      ],
+      "qualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "III",
+      "territory": "india",
+      "heading": "Third Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        44,
+        45
+      ],
+      "explanation": "The Geneva Convention addresses execution of foreign awards subject to treaty conditions, including finality and grounds for refusal. Its national implementation is separate from Chapter I.",
+      "subsectionGuide": "Articles on enforcement conditions, refusal, evidentiary requirements and treaty administration.",
+      "illustrations": [
+        "For a qualifying Geneva award, obtain evidence of finality and other required documents rather than apply the New York Convention checklist alone."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "53"
+        },
+        {
+          "kind": "section",
+          "number": "56"
+        },
+        {
+          "kind": "section",
+          "number": "57"
+        },
+        {
+          "kind": "section",
+          "number": "58"
+        }
+      ],
+      "qualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "IV",
+      "territory": "india",
+      "heading": "Fourth Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        46
+      ],
+      "explanation": "The model fee table has six bands, a ceiling and an additional sole-arbitrator amount. The printed fifth-band formula has a threshold discrepancy; preserve the source table and separately explain the Supreme Court's treatment. Applicability depends on the statutory framework and fee agreement.",
+      "subsectionGuide": "Six fee bands; note concerning sole arbitrator; distinguish model fee from deposits and final costs.",
+      "illustrations": [
+        "At ₹20 crore, the majority table in Afcons gives ₹19,87,500 using the ten-crore threshold; the supplied statutory print has a different threshold. Do not present this as a legislative corrigendum."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "11A"
+        },
+        {
+          "kind": "section",
+          "number": "31A"
+        },
+        {
+          "kind": "section",
+          "number": "38"
+        },
+        {
+          "kind": "section",
+          "number": "39"
+        }
+      ],
+      "qualifications": [
+        "Verify all table cells and typography; support structured rendering and Markdown without changing printed fee formula."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "V",
+      "territory": "india",
+      "heading": "Fifth Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        47,
+        48
+      ],
+      "explanation": "The Fifth Schedule lists circumstances giving rise to justifiable doubts about independence or impartiality. Assess actual relationships, prior involvement, interests and other circumstances; distinguish challenge grounds from Seventh Schedule ineligibility.",
+      "subsectionGuide": "Grouped grounds, explanations and section 12 disclosure/challenge connection.",
+      "illustrations": [
+        "A repeat appointment or previous professional connection should be examined against the relevant listed circumstance, not treated automatically as identical to Seventh Schedule ineligibility."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "13"
+        },
+        {
+          "kind": "section",
+          "number": "14"
+        }
+      ],
+      "qualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "VI",
+      "territory": "india",
+      "heading": "Sixth Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        49
+      ],
+      "explanation": "The Sixth Schedule provides a disclosure form addressing identity, experience, ongoing arbitrations, circumstances relevant to impartiality and ability to devote time. It supports assessment before and during appointment.",
+      "subsectionGuide": "Form fields and two substantive disclosure categories.",
+      "illustrations": [
+        "Ask a prospective arbitrator to disclose ongoing commitments and relationships before appointment; retain the completed disclosure."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "29A"
+        }
+      ],
+      "qualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "VII",
+      "territory": "india",
+      "heading": "Seventh Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        50
+      ],
+      "explanation": "The Seventh Schedule identifies relationships relevant to statutory ineligibility under section 12(5). Distinguish this consequence and its express post-dispute written waiver from ordinary justifiable-doubt challenges.",
+      "subsectionGuide": "Relationship with parties/counsel, dispute involvement, interests and explanations.",
+      "illustrations": [
+        "If an arbitrator has a listed relationship, examine statutory ineligibility before considering waiver or continuing proceedings."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "13"
+        },
+        {
+          "kind": "section",
+          "number": "14"
+        }
+      ],
+      "qualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "VIII",
+      "territory": "india",
+      "heading": "Eighth Schedule",
+      "part": "Schedules",
+      "sourcePages": [
+        51
+      ],
+      "explanation": "The supplied source marks this Schedule omitted by the 2021 amendment with effect from 4 November 2020. It must be displayed as an omission record, not an operative eligibility list. Current accreditation norms depend on section 43J and applicable regulations.",
+      "subsectionGuide": "Omission notice; prior schedule history and replacement accreditation framework.",
+      "illustrations": [
+        "Do not reject a candidate solely by applying the omitted Eighth Schedule without checking applicable current law."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43J"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        }
+      ],
+      "qualifications": [
+        "Verify omission and date against 2021 Act; editorial notice is not statutory wording."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    }
+  ],
+  "limitations": [
+    "Original explanation drafts derived from supplied text; grouped subsection guides not full clause-by-clause annotation. Treaty notification, legal currency and judicial interpretation require separate review.",
+    "All examples hypothetical. Section 87 and Schedule VIII explicitly nonoperative candidates. No legal clearance or public release."
+  ]
+}
