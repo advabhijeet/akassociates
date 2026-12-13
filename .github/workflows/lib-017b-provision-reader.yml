@@ -1,7 +1,7 @@
 name: LIB-017B isolated reader and regression validation
 on:
   push:
-    branches: [dev/lib-017b-provision-reader]
+    branches: [dev/lib-017b-provision-reader, docs/lib-017c-msmed-inventory]
 permissions:
   contents: read
 jobs:
