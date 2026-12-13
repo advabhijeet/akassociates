@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-uploaded-source-recheck",
+  "reviewedOn": "2026-12-13",
+  "files": [
+    {
+      "filename": "MSMED Act, 2006, consolidated as on 15 October 2026.pdf",
+      "pages": 18,
+      "bytes": 416436,
+      "sha256": "7714f89ddfa6f51fdae3b6d6702824a3b1bdad4997c145681a7a74a7a610f5ac",
+      "finding": "35 provision candidates corroborated via independent coordinate-ordered extraction after excluding whitespace and amendment markers. Includes substituted s21 before its scheduled commencement."
+    },
+    {
+      "filename": "MSMED (Amendment) Act, 2026 — Act 16 of 2026.pdf",
+      "pages": 8,
+      "bytes": 500505,
+      "sha256": "ddff2df33262f2396eba7d27a713bd1dfa67b2893c78384bb590c3dcbcdc5063",
+      "finding": "Gazette 13 Aug 2026; printed p4 visually inspected: section 18A candidate agrees with enacted s9, including printed grammar. Sections 8–10 remain separately commencement-dependent. First page extraction contains overlapping bill text not visible on rendered first page; use visual text."
+    },
+    {
+      "filename": "Commencement Notification — S.O. 5575(E).pdf",
+      "pages": 2,
+      "bytes": 401709,
+      "sha256": "17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260",
+      "finding": "English p2: amendment sections 2–7,11,13–17 appointed 15 Oct 2026; s12 appointed 15 Dec 2026; ss8–10 not appointed by this notice."
+    },
+    {
+      "filename": "TReDS settlement notification — S.O. 3507(E).pdf",
+      "pages": 2,
+      "bytes": 646655,
+      "sha256": "e8e3864375f9b545bbab5ccc0040d95450ede52c76f39e91483a4548615e59ef",
+      "finding": "English p2 clauses i–iii and para 2: routing mandatory for operating CPSEs; financing optional; disclosures and auditor certificate; effective on Gazette publication. Masthead 30 June; Gazette identifier and signature date 2 July; verify actual publication date before certifying precise commencement."
+    },
+    {
+      "filename": "Original commencement notification — S.O. 1154(E), 2006.pdf",
+      "pages": 1,
+      "bytes": 198667,
+      "sha256": "6043248fe6a6af3926b1e4647942f9e35a4f8ab0323f85ae673e1925e8510da7",
+      "finding": "Scanned Gazette issue 771 dated 21 July; notification dated 18 July appoints 2 October 2006; visual source read."
+    },
+    {
+      "filename": "Mediation Act, 2023 — Act 32 of 2023.pdf",
+      "pages": 30,
+      "bytes": 193131,
+      "sha256": "2ab4a2e74b0a6d8c74af2b370546b9f6780a66940b4eb68d40c90b6cb234d3fc",
+      "finding": "pp25–26 Sixth/Seventh Schedules; substitution of Arbitration Act ss61–81 by ss61–62 and changes s43D; MSMED s18 substituted."
+    },
+    {
+      "filename": "Commencement notification dated 9 October 2023 — S.O. 4384(E).pdf",
+      "pages": 2,
+      "bytes": 908739,
+      "sha256": "e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e",
+      "finding": "English p2: ss61 and 62 not among enumerated provisions. Later commencement must be reviewed."
+    },
+    {
+      "filename": "ONGC Ltd. v. Afcons Gunanusa JV.pdf",
+      "pages": 205,
+      "bytes": 1828283,
+      "sha256": "781983828ae4fbe7e86c17483963081fe15a833a1c137d27aa7cc75187be7fad",
+      "finding": "Majority p120 para141 table uses ten crore threshold in fifth band, para142 records agreed fee 19,87,500 at 20 crore; para158(iii)–(v) pp132–133 separate claim/counterclaim when Fourth Schedule applicable, ceiling 30 lakh per arbitrator, sole arbitrator additional 25%. Not a formal legislative corrigendum."
+    },
+    {
+      "filename": "Hindustan Construction Company Ltd. v. Union of India.pdf",
+      "pages": 95,
+      "bytes": 614737,
+      "sha256": "de5788e48fe5a992741479bafc165811795a8e5b8022e1c9d4b6895d36c377a4",
+      "finding": "Paras 51–52 pp61–62 confirm section 87 insertion and deletion of 2015 Amendment Act s26 struck down under Article 14. Distinguish principal Act s26."
+    },
+    {
+      "filename": "S.O. 3774(E), dated 23 October 2020.pdf",
+      "pages": 208,
+      "bytes": 3108542,
+      "sha256": "909688165620c57987544dbb5a1fa4aef420b6399ea995e4c2e7291216c8b669",
+      "finding": "Ladakh order pp49–51; s1(1) proviso and explanation omitted; inserts 8A/8B; s29A changes; s34 changes including six months and sixty-day condonation period. S8A(3) prints Part II, unlike s8B(3) Part III. Do not silently correct; current territorial applicability pending."
+    },
+    {
+      "filename": "S.O. 1123(E), dated 18 March 2020.pdf",
+      "pages": 2,
+      "bytes": 362565,
+      "sha256": "d263d7d5289edea3a4ad356fbc3db02d05568f83ac833760468f0c34e40b84b5",
+      "finding": "Incomplete excerpt: printed pp34 and62 only; missing Arbitration Act adaptation schedule. Need full Gazette issue 1016 dated 18 March 2020 or relevant contiguous pages."
+    },
+    {
+      "filename": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020.pdf",
+      "pages": 94,
+      "bytes": 2087055,
+      "sha256": "2f0d0d47dfe2a0974e7e899e22c37c1b0b2842e8b93c6a703d85ed0b261d1e03",
+      "finding": "Misnamed: actual S.O.1229(E), 31 March 2020, Adaptation of State Laws Order. Not replacement for S.O.1123(E). Retain as separate context."
+    }
+  ],
+  "comparison": {
+    "method": "Fresh PyMuPDF extraction sorted by horizontal text-line coordinates; diagonal watermark excluded, footnotes and chapter headings separated, amendment brackets/numbers and whitespace removed before length and FNV-1a comparison against 35 existing candidates; all matched. This is a diagnostic normalized comparison, not cryptographic exact-text verification. Section 18A separately checked against rendered amending Gazette p4.",
+    "matched": 35,
+    "mismatched": 0,
+    "section18A": "visually corroborated against Gazette p4; heading taken from marginal note; final clearance pending."
+  },
+  "limitations": [
+    "Hashes identify supplied bytes only, not independent official download matches or validated embedded signatures.",
+    "Targeted visual and text comparison, not full visual audit of every word, current legal status or source approval.",
+    "All source bytes received locally; do not commit PDF binaries or claim persistent access in later sessions. Keep publication disabled until 15 Dec currency gate, individual approvals and real-content build.",
+    "Jammu and Kashmir full Central Laws order still missing; not a blocker for national MSMED edition."
+  ]
+}
