@@ -19,7 +19,8 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
-const entries=previewEntries(),sample=entries.find(x=>x.record.number==='15');
+const {draftPreview,draftEntries}=await import('../src/previews/msmed-draft-preview.mjs');
+const entries=draftPreview?draftEntries():previewEntries(),sample=entries.find(x=>x.record.number==='15');
 let browser;
 try{
  browser=await chromium.launch({headless:true});
@@ -42,7 +43,7 @@ try{
   assert.equal(await page.locator('#provision-list [aria-current="page"]').textContent(),sample.label);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
   const search=page.locator('#provision-search');
-  await search.fill('payment');
+  await search.fill(draftPreview?'liability of buyer to make payment':'payment');
   assert.equal(await page.locator('#provision-list [data-provision-item]:not([hidden])').count(),1);
   assert.equal(await page.locator('#provision-results').textContent(),'1 available');
   await search.fill('15A');
@@ -50,13 +51,22 @@ try{
   await search.fill('not-found-query');
   assert.equal(await page.locator('#provision-results').textContent(),'0 available');
   await search.fill('');
-  assert.equal(await page.locator('#provision-results').textContent(),'4 available');
+  assert.equal(await page.locator('#provision-results').textContent(),entries.length+' available');
   await page.screenshot({path:resolve(out,'reader-'+width+'.png'),fullPage:true});
   await page.locator('#provision-list [data-provision-item]').filter({hasText:/^Section 15A$/}).click();
   await page.waitForURL(origin+entries.find(x=>x.record.number==='15A').href);
   assert.match(await page.locator('h1').textContent(),/Section 15A/);
   await page.locator('.provision-pager a').filter({hasText:/Previous|← Section 15$/}).click();
   await page.waitForURL(origin+sample.href);
+  if(draftPreview){
+   await page.goto(origin+entries.find(x=>x.record.number==='18').href,{waitUntil:'load'});
+   assert.match(await page.locator('[data-msmed-draft] .provision-notice').first().textContent(),/not approved statutory text/);
+   await page.locator('#legal-status summary').first().click();
+   const alternatives=page.locator('#legal-status pre.statute-block');
+   assert.equal(await alternatives.count(),2);
+   assert.equal(await alternatives.first().evaluate(el=>getComputedStyle(el).fontStyle),'italic');
+   await page.screenshot({path:resolve(out,'versions-'+width+'.png'),fullPage:true});
+  }
   await page.close();
   console.log('LIB-017B.2 browser: '+width+'px exact wording, compact sidebar, search, navigation and overflow checks passed.');
  }
