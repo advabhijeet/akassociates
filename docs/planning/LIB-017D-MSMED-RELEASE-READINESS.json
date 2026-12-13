@@ -4,10 +4,10 @@
   "preparedOn": "2026-12-13",
   "parentInstrumentId": "lib-000010",
   "technicalValidation": {
-    "commit": "b16e71284c6375d67a75e23954445a807b3a90b6",
-    "run": 49064331824,
+    "commit": "ae133acba2afd6919ec46a4f22f356a884848ae4",
+    "run": 49065303753,
     "conclusion": "success",
-    "schemaTests": 46,
+    "schemaTests": 51,
     "completeDraftPages": 36,
     "syntheticEnabledCanonicals": 155,
     "syntheticEnabledMarkdown": 120,
@@ -31,12 +31,12 @@
       "blobSha": "b4e7347a784986fd735f6b4049e6e3d3878da014"
     }
   ],
-  "newVersionSelectionTests": "pending latest CI",
+  "newVersionSelectionTests": "passed (51/51 schema/inventory tests; enabled packaging and browser checks passed)",
   "legalCurrencyGate": "2026-12-15",
   "releaseEnabled": false,
   "requiredBeforeRelease": [
     "Inspect complete official rendered source and reconcile all draft text with exact source wording, including amendments and earlier versions.",
-    "Record separate transcription/republication permission or statutory legal basis; existing parent decision is link-only and does not itself clear transcription.",
+    "Approve the documented conditional statutory basis for annotated text only (LIB-017D.1); verify original commentary is included on every HTML/Markdown page. Existing link-only source decision remains unchanged; no PDF-hosting permission.",
     "On or after 15 December, review later commencement notices, Mediation Act dependency, section 21 transition, judicial developments and implementing rules. Update accepted parent review and digest only after approval.",
     "For each section select operative or explicitly nonoperative main version, retain other verified enacted variants with appropriate status. Reconcile commentary to selected wording; avoid claims of future operation.",
     "Approve independently reviewed full Act inventory and each exact provision record and commentary digest. Do not approve merely from this readiness register.",
@@ -49,7 +49,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -60,7 +60,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -71,7 +71,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -82,7 +82,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -93,7 +93,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -104,7 +104,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -115,7 +115,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -126,7 +126,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -137,7 +137,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -148,7 +148,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -159,7 +159,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -170,7 +170,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -181,7 +181,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -192,7 +192,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -203,7 +203,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -214,7 +214,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -225,7 +225,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -236,7 +236,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -247,7 +247,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Earlier wording candidate; confirm commencement dependencies",
       "publicRelease": false
@@ -258,7 +258,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Enacted insertion candidate; confirm commencement and explicitly label status",
       "publicRelease": false
@@ -269,7 +269,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Earlier wording candidate; confirm commencement dependencies",
       "publicRelease": false
@@ -280,7 +280,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -291,7 +291,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Resolve applicable earlier/substituted wording at 15 December gate",
       "publicRelease": false
@@ -302,7 +302,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -313,7 +313,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -324,7 +324,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -335,7 +335,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -346,7 +346,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -357,7 +357,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -368,7 +368,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -379,7 +379,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -390,7 +390,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -401,7 +401,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -412,7 +412,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -423,7 +423,7 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
@@ -434,10 +434,17 @@
       "commentaryDraft": true,
       "sourceVisualClearance": "pending",
       "legalCurrencyClearance": "pending",
-      "transcriptionPermission": "pending",
+      "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Confirm current operative status and selected text",
       "publicRelease": false
     }
-  ]
+  ],
+  "rightsReview": {
+    "document": "LIB-017D.1-ANNOTATED-TEXT-RIGHTS.md",
+    "basis": "Copyright Act 1957 section 52(1)(q)(ii)",
+    "source": "https://www.indiacode.nic.in/bitstream/123456789/1367/1/a195714.pdf",
+    "pinpoint": "printed page 37; PDF index 36",
+    "status": "official text and rendered page inspected; proposed conditional text-only basis, owner/editorial approval pending; no PDF hosting clearance"
+  }
 }
