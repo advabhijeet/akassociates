@@ -64,7 +64,8 @@
     "No mandatory case citation for an administrative provision without a relevant verified authority. No manufactured cases.",
     "No actual public route, source approval, legal verification date, text hash or publication permission is created.",
     "13 Dec: Tirupati Steels official judgment text verified; previous secondary-only locator superseded. Later-treatment search found 20 Jan 2026 tag order in TANCEM reference, not final larger-Bench determination. No blanket certification of legal currency.",
-    "13 Dec targeted dependency review: RBI official HTML and PIB release opened; direct June 2026 Gazette inaccessible. Regulatory references are research-only, not certified implementing rules or release clearance. Section 19 future-release denominator clarified using existing enacted-text draft. Earlier section 8 rendered p8 inspected; no certification of October wording."
+    "13 Dec targeted dependency review: RBI official HTML and PIB release opened; direct June 2026 Gazette inaccessible. Regulatory references are research-only, not certified implementing rules or release clearance. Section 19 future-release denominator clarified using existing enacted-text draft. Earlier section 8 rendered p8 inspected; no certification of October wording.",
+    "13 December pre-gate reader selection: earlier section 21 commentary ordered before the scheduled substitute; final post-gate editorial revision required before publication."
   ],
   "entries": [
     {
@@ -1084,8 +1085,20 @@
       ],
       "source": "dated-india-code",
       "track": "scheduled-december",
-      "explanation": "The earlier and substituted membership frameworks must be displayed as separate versions. The substitution is scheduled for 15 December 2026; as of 13 December it is not yet operative on the known notice. Actual appointments and transition require State-specific evidence.",
+      "explanation": "For the 13 December 2026 review edition, the earlier composition framework is the main candidate. The known commencement notice appoints 15 December 2026 for the substituted section. Distinguish the two texts and review the saving provision and State-specific appointment notifications before assessing a particular Council.",
       "subsections": [
+        {
+          "label": "Earlier (1)(i)–(iv)",
+          "explanation": "The earlier framework prescribes three to five members chosen from the listed categories. The Director of Industries or qualifying equivalent officer is included under clause (i); industry associations, financial institutions or persons with specified expertise feature in the other categories. Preserve the statutory conjunctions and assess actual appointments against the applicable version."
+        },
+        {
+          "label": "Earlier (2)",
+          "explanation": "The person appointed under clause (i) of subsection (1) is the Chairperson."
+        },
+        {
+          "label": "Earlier (3)",
+          "explanation": "State rules prescribe composition details, vacancies and procedure."
+        },
         {
           "label": "Substituted (1) — scheduled",
           "explanation": "Provides for three to five members; the substitution is appointed for 15 December 2026 under the known notice."
@@ -1099,8 +1112,8 @@
           "explanation": "State rules prescribe composition details, vacancy filling and procedure subject to statutory membership requirements."
         },
         {
-          "label": "Earlier framework and transition",
-          "explanation": "Earlier subsection (1) requires three to five members from the specified categories, with the Director of Industries or qualifying equivalent officer under clause (i) as Chairperson by subsection (2); subsection (3) delegates composition details, vacancies and procedure to State rules. A separate law member is not mandatory in the same terms as the substituted wording. Earlier text recovered from rendered India Code pages 10–11. Check amendment section 17 savings and appointment notifications before assessing any particular Council."
+          "label": "Transition and savings",
+          "explanation": "The earlier framework does not mandate a separate law member in the same terms as the substitution. Verify amendment section 17 savings, State rules and individual appointment notifications; neither automatic removal nor automatic continuation is asserted."
         }
       ],
       "illustrations": [
@@ -1115,7 +1128,7 @@
         "tancem"
       ],
       "qualifications": [
-        "Substituted wording scheduled 15 December 2026; earlier wording pending.",
+        "Earlier wording recovered and visually checked against India Code printed pages 10–11; the substitution is scheduled for 15 December 2026. Final commencement and transition clearance remain pending.",
         "Review original categories, new Joint Director chairperson threshold and law member, section 17 savings and State rules; recheck on 15 December."
       ],
       "editorialDecision": "pending",
