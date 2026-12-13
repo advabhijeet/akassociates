@@ -46,7 +46,8 @@ const commentary=z.object({
  evidence:refs,verifiedOn:date,reviewOn:date
 }).strict();
 export const provisionSchema=identity.extend({
- snapshots:z.array(snapshot).min(1),commentaries:z.array(commentary).min(1)
+ snapshots:z.array(snapshot).min(1),commentaries:z.array(commentary).min(1),
+ primaryStatutoryVersion:positive.optional()
 }).strict();
 const approval=z.object({
  provision:identity,statutoryVersion:positive,commentaryVersion:positive,
@@ -55,6 +56,9 @@ const approval=z.object({
 const manifest=z.object({schemaVersion:z.literal(1),enabled:z.boolean(),records:z.array(approval)}).strict();
 export const provisionKey=r=>[r.instrumentId,r.kind,r.number,r.territory].join(':');
 export const textDigest=s=>createHash('sha256').update(s,'utf8').digest('hex');
+// Explicit main version permits newer enacted alternatives without displacing current law.
+export const primarySnapshot=r=>r.snapshots[(r.primaryStatutoryVersion??r.snapshots.length)-1];
+export const primaryCommentary=r=>r.commentaries.findLast(c=>c.statutoryVersion===primarySnapshot(r)?.version);
 const unique=xs=>new Set(xs).size===xs.length;
 function checkPrivate(v){
  if(typeof v==='string'&&/(?:CAK-LR-|CAK-DT-|libfile_|file_000000|chatgpt\.com\/library|drive\.google\.com|sandbox:|\/mnt\/data\/|[A-Za-z]:\\Users\\)/i.test(v))fail('private reference marker');
@@ -96,6 +100,9 @@ function validateRows(input,parents){
    verifyRefs(s.sourceEvidence,parents,s.verifiedOn);
    verifyRefs(s.legalEvidence,parents,s.verifiedOn);
   }
+  const main=primarySnapshot(r);
+  if(!main)fail('unknown primary statutory version');
+  if(main.version<r.snapshots.length&&(main.status!=='operative'||r.snapshots.slice(main.version).some(v=>v.status!=='awaiting-commencement')))fail('older primary requires operative text and only awaiting-commencement alternatives');
   for(const [i,c] of r.commentaries.entries()){
    const s=r.snapshots[c.statutoryVersion-1];
    if(c.version!==i+1||i&&c.verifiedOn<r.commentaries[i-1].verifiedOn)fail('invalid commentary history');
@@ -140,9 +147,9 @@ export function resolveProvisionRelease(input,approvalInput,registry,release){
  const approved=new Map(a.records.map(x=>[provisionKey(x.provision),x]));
  if(approved.size!==a.records.length)fail('duplicate provision approval');
  for(const r of rows){
-  const x=approved.get(provisionKey(r)),p=parents.get(r.instrumentId),s=r.snapshots.at(-1),c=r.commentaries.at(-1);
+  const x=approved.get(provisionKey(r)),p=parents.get(r.instrumentId),s=primarySnapshot(r),c=primaryCommentary(r);
   if(!x||x.parentVersion!==p.versions.at(-1).number||x.parentSha256!==recordDigest(p))fail('missing or stale parent approval');
-  if(x.provisionSha256!==recordDigest(r)||x.statutoryVersion!==s.version||x.commentaryVersion!==c.version||c.statutoryVersion!==s.version)fail('missing or stale provision approval');
+  if(!c||x.provisionSha256!==recordDigest(r)||x.statutoryVersion!==s.version||x.commentaryVersion!==c.version||c.statutoryVersion!==s.version)fail('missing or stale provision approval');
   if(s.status==='verification-pending')fail('unresolved statutory status cannot be released');
   if(x.approvedOn<s.verifiedOn||x.approvedOn<c.verifiedOn||x.approvedOn<p.clearance.approvedOn||x.approvedOn>s.reviewOn||x.approvedOn>c.reviewOn)fail('approval outside verification/review window');
  }
@@ -179,9 +186,13 @@ export function resolveCompleteProvisionRelease(input,approvalInput,inventoryInp
   for(const e of inv.entries){
    const k=provisionKey(e),r=byKey.get(k);
    if(e.instrumentId!==inv.instrumentId||seen.has(k)||!r)fail('missing, duplicate or foreign expected provision '+k);
-   const s=r.snapshots.at(-1),c=r.commentaries.at(-1),ap=approvalInput.records.find(x=>provisionKey(x.provision)===k);
+   const s=primarySnapshot(r),c=primaryCommentary(r),ap=approvalInput.records.find(x=>provisionKey(x.provision)===k);
    if((e.disposition==='omission')!==(s.status==='omitted'))fail('inventory disposition mismatch '+k);
    if(s.verifiedOn>day||c.verifiedOn>day||ap.approvedOn>day||s.reviewOn<day||c.reviewOn<day||s.status==='operative'&&s.effectiveUntil&&s.effectiveUntil<=day||s.status==='awaiting-commencement'&&s.effectiveFrom&&s.effectiveFrom<=day)fail('provision outside current review window '+k);
+   for(const v of r.snapshots){
+    if(v.verifiedOn>day)fail('future statutory verification');
+    if(v.version>s.version&&(v.reviewOn<day||v.effectiveFrom&&v.effectiveFrom<=day))fail('alternative version requires commencement review');
+   }
    seen.add(k);orderedRecords.push(r);
   }
  }
