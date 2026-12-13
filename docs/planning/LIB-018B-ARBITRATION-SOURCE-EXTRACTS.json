@@ -2129,7 +2129,58 @@
         46
       ],
       "sourceExcerpt": "                                               1\n                                                [THE FOURTH SCHEDULE\n                                                   [See section 11(14)]\n\n\nSum in dispute                                            Model fee\n\nUp to Rs. 5,00,000                                        Rs. 45,000\n\nAbove Rs. 5,00,000 and up to Rs. 20,00,000                Rs. 45,000 plus 3.5 per cent. of the claim amount\n                                                          over and above Rs. 5,00,000\n\nAbove Rs. 20,00,000 and up to Rs. 1,00,00,000             Rs. 97,500 plus 3 per cent. of the claim amount\n                                                          over and above Rs. 20,00,000\n\nAbove Rs. 1,00,00,000 and up to                           Rs. 3,37,500 plus 1 per cent. of the claim amount\nRs. 10,00,00,000                                          over and above Rs. 1,00,00,000\n\n\nAbove Rs. 10,00,00,000 and up to                          Rs. 12,37,500 plus 0.75 per cent. of the claim\nRs. 20,00,00,000                                          amount over and above Rs. 1,00,00,000\n\n\nAbove Rs. 20,00,00,000                                    Rs. 19,87,500 plus 0.5 per cent. of the claim\n                                                          amount over and above Rs. 20,00,00,000 with a\n                                                          ceiling of Rs. 30,00,000\n\nNote:—In the event, the arbitral tribunal is a sole arbitrator, he shall be entitled to an additional amount of\ntwenty-five per cent. on the fee payable as per the table set out above.",
-      "remainingReview": "Verify each fee-table cell against rendered source and preserve row/column associations."
+      "remainingReview": "Verify each fee-table cell against rendered source and preserve row/column associations.",
+      "structuredTableDraft": {
+        "sourcePages": [
+          46
+        ],
+        "sourceVisualReview": "Principal supplied PDF p46 and supplied 2015 Amendment Act p11 rendered and visually inspected on 13 December 2026; values transcribed as printed, no legal correction silently applied.",
+        "columns": [
+          "Sum in dispute",
+          "Model fee"
+        ],
+        "rows": [
+          [
+            "Up to Rs. 5,00,000",
+            "Rs. 45,000"
+          ],
+          [
+            "Above Rs. 5,00,000 and up to Rs. 20,00,000",
+            "Rs. 45,000 plus 3.5 per cent. of the claim amount over and above Rs. 5,00,000"
+          ],
+          [
+            "Above Rs. 20,00,000 and up to Rs. 1,00,00,000",
+            "Rs. 97,500 plus 3 per cent. of the claim amount over and above Rs. 20,00,000"
+          ],
+          [
+            "Above Rs. 1,00,00,000 and up to Rs. 10,00,00,000",
+            "Rs. 3,37,500 plus 1 per cent. of the claim amount over and above Rs. 1,00,00,000"
+          ],
+          [
+            "Above Rs. 10,00,00,000 and up to Rs. 20,00,00,000",
+            "Rs. 12,37,500 plus 0.75 per cent. of the claim amount over and above Rs. 1,00,00,000"
+          ],
+          [
+            "Above Rs. 20,00,00,000",
+            "Rs. 19,87,500 plus 0.5 per cent. of the claim amount over and above Rs. 20,00,00,000 with a ceiling of Rs. 30,00,000"
+          ]
+        ],
+        "note": "In the event, the arbitral tribunal is a sole arbitrator, he shall be entitled to an additional amount of twenty-five per cent. on the fee payable as per the table set out above.",
+        "discrepancy": "Fifth row prints one crore as the excess-amount threshold in both supplied documents despite the ten-crore lower band boundary. At the twenty-crore upper boundary the printed formula gives Rs. 26,62,500 rather than the sixth-row base Rs. 19,87,500. Using a ten-crore threshold gives continuity. This arithmetic is an editorial diagnostic, not an authoritative statutory correction.",
+        "clearance": "pending"
+      },
+      "judicialResearch": [
+        {
+          "title": "Oil and Natural Gas Corporation Ltd. v. Afcons Gunanusa JV",
+          "citation": "2022 INSC 884; [2022] 10 SCR 660",
+          "date": "2022-08-30",
+          "officialUrl": "https://api.sci.gov.in/supremecourt/2021/28254/28254_2021_2_1501_37867_Judgement_30-Aug-2022.pdf",
+          "secondaryLocator": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year%3D2022/english/2022_10_660_826_EN.pdf",
+          "pinpoint": "Majority paras 141–142 and 158(iii)–(v); separate opinion para 48 (printed SCR p823, verify paragraph in authoritative copy).",
+          "finding": "Majority records agreed fee Rs 19,87,500 for sum in dispute Rs 20 crore and overall Rs 30 lakh ceiling; separate opinion applies 0.75% to excess over Rs 10 crore in fifth band (also prints an inconsistent base figure). Do not present a formal correction or binding holding on the fifth-band typo without full source and later-treatment review.",
+          "verification": "Search and reproduced judgment text inspected; direct official PDF and mirror screenshot requests failed. Discovery and provisional interpretation only."
+        }
+      ]
     },
     {
       "kind": "schedule",
@@ -2211,7 +2262,24 @@
       ],
       "sourceExcerpt": "                                       STATE AMENDMENT\nJammu and Kashmir and Ladakh (UTs).—\nInsertion of section 8A and section 8B.—After section 8, insert the following sections, namely:–\n         “8A. Power of the court, seized of petitions under sections 9 or 11 of the Act, to refer the\n     dispute to Mediation or Conciliation.—(1) If during the pendency of petitions under sections 9 or\n     11 of the Act, it appears to the court, that there exists elements of a settlement which may be\n     acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of\n     their disputes, to,-\n             (a) mediation; or\n             (b) conciliation.\n          (2) The procedure for reference of a dispute to mediation is as under–\n              (a) where a dispute has been referred for resolution by recourse to mediation, the procedure\n          framed under that Act shall apply;\n              (b) in case of a successful resolution of the dispute, the Mediator shall immediately forward\n          the mediated settlement to the referral court;\n              (c) on receipt of the mediated settlement, the referral court shall independently apply its\n          judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary,\n          entered into without coercion, undue influence, fraud or misrepresentation and that there is no\n          other legal impediment in accepting the same;\n              (d) the court shall record a statement on oath of the parties, or their authorised\n          representatives, affirming the mediated settlement as well as a clear undertaking of the parties to\n          abide by the terms of the settlement;\n\n\n        (e) if satisfied, the court shall pass an order in terms of the settlement;\n        (f) if the main petition, in which the reference was made is pending, it shall be disposed of by\n    the referral court in terms thereof;\n         (g) if the main petition, in which the reference was made stands disposed of, the mediated\n    settlement and the matter shall be listed before the referral court, which shall pass orders in\n    accordance with clauses (iii), (iv) and (v);\n       (h) such a mediated settlement, shall have the same status and effect as an arbitral award and\n    may be enforced in the manner specified under section 36 of the Act.\n     (3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall\napply as if the conciliation proceedings were initiated by the parties under the relevant provision of\nthis Act.\n     8B. Power of the court, seized of matters under sections 34 or 37 of the Act, to refer the\ndispute to Mediation or Conciliation.—(1) If during the pendency of a petition under section 34 or\nan appeal under section 37 of the Act, it appears to the court, that there exists elements of a settlement\nwhich may be acceptable to the parties, the court may, with the consent of parties, refer the parties,\nfor resolution of their disputes, to:–\n        (a) mediation; or\n         (b) conciliation.\n      (2) The procedure for reference of a dispute to mediation is as under:-\n          (a) where a dispute has been referred for resolution by recourse to mediation, the procedure\n      framed under the Act shall apply;\n          (b) in case of a successful resolution of the dispute, the Mediator shall immediately forward\n      the mediated settlement to the referral court;\n          (c) on receipt of the mediated settlement, the referral court shall independently apply its\n      judicial mind and record a satisfaction that the mediated settlement is genuine, lawful,\n      voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that\n      there is no other legal impediment in accepting the same;\n           (d) the court shall record a statement on oath of the parties, or their authorized\n      representatives, affirming the mediated settlement, a clear undertaking of the parties to abide by\n      the terms of the settlement as well as statement to the above effect;\n          (e) if satisfied, the court shall pass an order in terms of the settlement;\n          (f) if the main petition, in which the reference was made is pending, it shall be disposed of\n      by the referral court in terms thereof;\n           (g) if the main petition, in which the reference was made stands disposed of, the mediated\n      settlement and the matter shall be listed before the referral court, which shall pass orders in\n      accordance with clauses (iii), (iv) and (v);\n          (h) such a mediated settlement, shall have the status of a modified arbitral award and may\n      be enforced in the manner specified under section 36 of the Act.\n     (3) With respect to reference of a dispute to conciliation, the provisions of Part III of the Act,\nshall apply as if the conciliation proceedings were initiated by the parties under the relevant provision\nof this Act.”\n\n\n\n[Vide the Jammu and Kashmir Reorganization (Adaptation of Central Laws) Order, 2020, notification\nNo. S.O. 1123(E) dated (18-3-2020) and Vide Union Territory of Ladakh Reorganisation (Adaptation of\nCentral Laws) Order, 2020, notification No. S.O.3774(E), dated (23-10-2020).]",
       "clearance": "pending",
-      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording."
+      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording.",
+      "candidateIdentities": [
+        {
+          "number": "8A",
+          "territories": [
+            "jammu-and-kashmir",
+            "ladakh"
+          ]
+        },
+        {
+          "number": "8B",
+          "territories": [
+            "jammu-and-kashmir",
+            "ladakh"
+          ]
+        }
+      ],
+      "identityDecision": "Research candidates only; no regional publication or confirmed territorial currency."
     },
     {
       "afterSection": "29A",
@@ -2220,7 +2288,17 @@
       ],
       "sourceExcerpt": "                               STATE AMENDMENT\nJammu and Kashmir and Ladakh (UTs).—\n  Amendment of sections 29A.—\n     (a) for sub-section (1), the following sub-section shall be substituted, namely:––\n         “(1) The award shall be made within a period of twelve months from the date the arbitral tribunal\n     enters upon the reference.\n         Explanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have\n     entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may\n     be, have received notice, in writing, of their appointment.”;\n       (b) in sub-section (4), omit second and third provisos.\n[Vide the Jammu and Kashmir Reorganization (Adaptation of Central Laws) Order, 2020, notification\nNo. S.O. 1123(E) dated (18-3-2020) and Vide Union Territory of Ladakh Reorganisation (Adaptation of\nCentral Laws) Order, 2020, notification No. S.O. 3774(E), dated (23-10-2020).]",
       "clearance": "pending",
-      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording."
+      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording.",
+      "candidateIdentities": [
+        {
+          "number": "29A",
+          "territories": [
+            "jammu-and-kashmir",
+            "ladakh"
+          ]
+        }
+      ],
+      "identityDecision": "Research candidates only; no regional publication or confirmed territorial currency."
     },
     {
       "afterSection": "34",
@@ -2229,7 +2307,17 @@
       ],
       "sourceExcerpt": "                               STATE AMENDMENT\nJammu and Kashmir and Ladakh (UTs).\nAmendment of section 34.—\n\n(i) after sub-section (2), insert the following sub-section, namely:—\n\n          “(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is\n     vitiated by patent illegality appearing on the face of the award:\n\n          Provided that an award shall not be set aside merely on the ground of an erroneous application of\n     the law or by re-appreciation of evidence.”;\n\n(ii) in sub-section (3),—\n\n          (i) for “three months” substitute, “six months”;\n\n         (ii) in proviso thereto, for, “three months” and “thirty days” substitute respectively “six months”\n     and “sixty days”.\n\n[Vide the Jammu and Kashmir Reorganization (Adaptation of Central Laws) Order, 2020, notification\nNo. S.O. 1123(E) dated (18-3-2020) and Vide Union Territory of Ladakh Reorganisation (Adaptation of\nCentral Laws) Order, 2020, notification No. S.O. 3774(E), dated (23-10-2020).]",
       "clearance": "pending",
-      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording."
+      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording.",
+      "candidateIdentities": [
+        {
+          "number": "34",
+          "territories": [
+            "jammu-and-kashmir",
+            "ladakh"
+          ]
+        }
+      ],
+      "identityDecision": "Research candidates only; no regional publication or confirmed territorial currency."
     },
     {
       "afterSection": "43",
@@ -2238,7 +2326,16 @@
       ],
       "sourceExcerpt": "                                                  STATE AMENDMENT\n     Bihar.—\n    Omission of sub-section (3) of Section-43 of the Arbitration and Conciliation Act, 1996.—Sub.\nby Section-3 of the Section 43 of the said Act shall be omitted.\n\n[Vide Bihar Act 20 of 2002, s. 2]",
       "clearance": "pending",
-      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording."
+      "note": "Printed territorial amendment block; separate from national provision, verify current legal applicability and exact wording.",
+      "candidateIdentities": [
+        {
+          "number": "43",
+          "territories": [
+            "bihar"
+          ]
+        }
+      ],
+      "identityDecision": "Research candidates only; no regional publication or confirmed territorial currency."
     }
   ],
   "structure": [
@@ -2451,6 +2548,24 @@
     "Indexed extraction not proof of exact typography or clean verbatim transcription. Source PDF locally available; full word-level and rendered-page comparison required.",
     "National and territorial wording not merged. Jammu and Kashmir/Ladakh sections 8A/8B and adaptations to sections 29A and 34 are supplemental research candidates; Bihar section 43(3) omission separate.",
     "Section 87 printed but judicial invalidation flagged; Eighth Schedule explicit omission record. No public IDs, verification dates, editorial approvals or release enablement.",
-    "Schedule IV must be checked as a two-column table. Standalone numeric editorial markers adjacent to section boundaries removed from end of excerpts; inspect original source to attribute."
-  ]
+    "Schedule IV must be checked as a two-column table. Standalone numeric editorial markers adjacent to section boundaries removed from end of excerpts; inspect original source to attribute.",
+    "Fourth Schedule structured draft now preserves printed cells and records arithmetic anomaly; actual reader support for structured statutory table needs design/verification before publication."
+  ],
+  "visualReview": {
+    "date": "2026-12-13",
+    "principalPages": [
+      16,
+      26,
+      46
+    ],
+    "amendment2015Pages": [
+      11
+    ],
+    "findings": [
+      "Section 26 expert appointed by arbitral tribunal visible in body p16 despite contents omission.",
+      "Page 26 distinguishes national section 43 and Bihar amendment; Part IA heading immediately follows.",
+      "Fourth Schedule table p46 and 2015 Amendment Act p11 both show fifth-band threshold as one crore. Preserve wording and record interpretation separately."
+    ],
+    "scope": "Targeted visual comparison only, not full transcription verification."
+  }
 }
