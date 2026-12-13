@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-commentary-coverage-and-territorial-draft",
+  "preparedOn": "2026-12-13",
+  "sources": [
+    {
+      "path": "LIB-018A-ARBITRATION-INVENTORY-DRAFT.json",
+      "blobSha": "71d80d2b6a87fe583b51befc6a2b9fbbcfd00299"
+    },
+    {
+      "path": "LIB-018B-ARBITRATION-SOURCE-EXTRACTS.json",
+      "blobSha": "0465c16599c40dab5db4034007967a8a9f418b29"
+    },
+    {
+      "path": "LIB-018C-ARBITRATION-TRANSCRIPTION-DRAFT.json",
+      "blobSha": "293564667f575452c6bd504e1661788ddf5e0b5f"
+    },
+    {
+      "path": "LIB-018D-ARBITRATION-COMMENTARY-PART-I-IA.json",
+      "blobSha": "2facd882423a43d9edf7dec3b60d37e856a4b0e1"
+    },
+    {
+      "path": "LIB-018D-ARBITRATION-COMMENTARY-PART-II-IV-SCHEDULES.json",
+      "blobSha": "8a34a543a93ba654bf596f250cb68b06d55f60d2"
+    }
+  ],
+  "nationalCoverage": {
+    "sections": 106,
+    "schedules": 8,
+    "entries": 114,
+    "illustrations": 114,
+    "groupedSubsectionGuides": 114,
+    "crossReferences": 365,
+    "allPending": true
+  },
+  "territorial": [
+    {
+      "kind": "territorial-variant",
+      "number": "43",
+      "territory": "bihar",
+      "status": "pending",
+      "notes": "Bihar Act 20 of 2002, separate regional variant candidate; review current applicability and source. Not counted in national entries.",
+      "explanation": "The Bihar amendment omits subsection (3), concerning contractual time-bar relief. It does not omit the entire limitation section; subsections (1), (2) and (4) remain separate questions. Verify the amendment's territorial application and subsequent history.",
+      "subsectionGuide": "Omission of subsection (3); relationship to retained limitation and exclusion provisions.",
+      "illustrations": [
+        "For a Bihar arbitration involving a contractual time-bar clause, verify applicability of the State amendment before invoking national subsection (3)."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "jammu-and-kashmir",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Omit proviso and Explanation of subsection (1). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation instruments omit the proviso and Explanation as specified. The supplied principal consolidation merges the omission into its main text; do not infer a nationwide amendment from that presentation.",
+      "subsectionGuide": "Compare the exact subsection designation in the Gazette with the principal Act and any later territorial changes.",
+      "illustrations": [
+        "When determining territorial extent, cite the applicable adaptation order rather than rely on a combined edition."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "2"
+        },
+        {
+          "kind": "section",
+          "number": "43"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part II reference in subsection (3) requires review. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation provides for consensual referral to mediation or conciliation while a section 9 or 11 petition is pending. The court reviews the mediated settlement for legality and voluntariness, records sworn affirmation and undertakings, and passes the prescribed order. The mediated settlement has the stated award effect.",
+      "subsectionGuide": "(1) consent and referral; (2)(a)–(h) procedure and enforcement; (3) printed Part II reference. Printed clause references (iii)–(v) in clause (g) do not match the lettering; preserve both anomalies pending interpretation.",
+      "illustrations": [
+        "If parties settle during an interim-measures petition, verify the applicable territorial adaptation, record consent and obtain the prescribed judicial order."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "9"
+        },
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part III reference in subsection (3). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation permits consensual settlement reference during a setting-aside petition or appeal. Court review, sworn affirmation and undertakings precede the prescribed order. The text describes the mediated settlement as a modified arbitral award, distinct from section 8A wording.",
+      "subsectionGuide": "(1) consent and referral; (2)(a)–(h) procedure, modified award and enforcement; (3) Part III reference. Printed clause (g) cross-references require reconciliation.",
+      "illustrations": [
+        "During a section 34 challenge, a negotiated settlement could be processed through the applicable adaptation if its requirements and continuing legal effect are established."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Substitute subsection (1) with twelve months from entering upon reference; omit second and third provisos to subsection (4). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation substitutes a twelve-month award period measured from entering upon the reference, with written appointment notice as the defined trigger, and omits the specified second and third provisos to subsection (4). Do not transplant the national pleadings-completion clock into this variant.",
+      "subsectionGuide": "Substituted subsection (1) and Explanation; omitted provisos to subsection (4); check interaction with retained subsections and later amendments.",
+      "illustrations": [
+        "Preserve the written appointment notice and calculate the deadline under the actually applicable version; obtain extension advice before expiry."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "23"
+        },
+        {
+          "kind": "section",
+          "number": "29B"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "jammu-and-kashmir",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Adapt subsection (2A) and limitation under subsection (3); six months and sixty days as printed. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation prints a patent-illegality insertion and changes the three-month period and thirty-day proviso to six months and sixty days. Verify how the insertion interacts with national subsection (2A), subsequent law and the applicable territorial regime; do not treat these periods as nationwide.",
+      "subsectionGuide": "Inserted subsection (2A) and proviso; substituted periods in subsection (3) and its proviso.",
+      "illustrations": [
+        "For a territorial challenge, verify the applicable seat, statutory version, signed award receipt and any qualifying section 33 request before calculating limitation."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "33"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "ladakh",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Omit proviso and Explanation of subsection (1). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation instruments omit the proviso and Explanation as specified. The supplied principal consolidation merges the omission into its main text; do not infer a nationwide amendment from that presentation.",
+      "subsectionGuide": "Compare the exact subsection designation in the Gazette with the principal Act and any later territorial changes.",
+      "illustrations": [
+        "When determining territorial extent, cite the applicable adaptation order rather than rely on a combined edition."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "2"
+        },
+        {
+          "kind": "section",
+          "number": "43"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part II reference in subsection (3) requires review. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation provides for consensual referral to mediation or conciliation while a section 9 or 11 petition is pending. The court reviews the mediated settlement for legality and voluntariness, records sworn affirmation and undertakings, and passes the prescribed order. The mediated settlement has the stated award effect.",
+      "subsectionGuide": "(1) consent and referral; (2)(a)–(h) procedure and enforcement; (3) printed Part II reference. Printed clause references (iii)–(v) in clause (g) do not match the lettering; preserve both anomalies pending interpretation.",
+      "illustrations": [
+        "If parties settle during an interim-measures petition, verify the applicable territorial adaptation, record consent and obtain the prescribed judicial order."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "9"
+        },
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part III reference in subsection (3). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation permits consensual settlement reference during a setting-aside petition or appeal. Court review, sworn affirmation and undertakings precede the prescribed order. The text describes the mediated settlement as a modified arbitral award, distinct from section 8A wording.",
+      "subsectionGuide": "(1) consent and referral; (2)(a)–(h) procedure, modified award and enforcement; (3) Part III reference. Printed clause (g) cross-references require reconciliation.",
+      "illustrations": [
+        "During a section 34 challenge, a negotiated settlement could be processed through the applicable adaptation if its requirements and continuing legal effect are established."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "ladakh",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Substitute subsection (1) with twelve months from entering upon reference; omit second and third provisos to subsection (4). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation substitutes a twelve-month award period measured from entering upon the reference, with written appointment notice as the defined trigger, and omits the specified second and third provisos to subsection (4). Do not transplant the national pleadings-completion clock into this variant.",
+      "subsectionGuide": "Substituted subsection (1) and Explanation; omitted provisos to subsection (4); check interaction with retained subsections and later amendments.",
+      "illustrations": [
+        "Preserve the written appointment notice and calculate the deadline under the actually applicable version; obtain extension advice before expiry."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "23"
+        },
+        {
+          "kind": "section",
+          "number": "29B"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "ladakh",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Adapt subsection (2A) and limitation under subsection (3); six months and sixty days as printed. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "explanation": "The adaptation prints a patent-illegality insertion and changes the three-month period and thirty-day proviso to six months and sixty days. Verify how the insertion interacts with national subsection (2A), subsequent law and the applicable territorial regime; do not treat these periods as nationwide.",
+      "subsectionGuide": "Inserted subsection (2A) and proviso; substituted periods in subsection (3) and its proviso.",
+      "illustrations": [
+        "For a territorial challenge, verify the applicable seat, statutory version, signed award receipt and any qualifying section 33 request before calculating limitation."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "33"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualification": "Source adaptation explained as printed; no conclusion on present territorial applicability, savings or later legislation.",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    }
+  ],
+  "authorityLeads": [
+    {
+      "title": "Oil and Natural Gas Corporation Ltd. v. Afcons Gunanusa JV",
+      "sections": [
+        "11",
+        "31A",
+        "38",
+        "39"
+      ],
+      "schedules": [
+        "IV"
+      ],
+      "citation": "2022 INSC 884; [2022] 10 SCR 660",
+      "date": "2022-08-30",
+      "officialUrl": "https://api.sci.gov.in/supremecourt/2021/28254/28254_2021_2_1501_37867_Judgement_30-Aug-2022.pdf",
+      "secondaryLocator": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year%3D2022/english/2022_10_660_826_EN.pdf",
+      "pinpoint": "Majority paras 141–142 (PDF p120) and 158(iii)–(v) (pp132–133).",
+      "finding": "Majority table at p120 visibly uses Rs 10 crore as the fifth-band excess threshold; para142 records agreed fee Rs 19,87,500 at Rs 20 crore. Para158(iii)–(v) holds claim/counterclaim calculated separately when Fourth Schedule applies, Rs30 lakh ceiling inclusive of base and variable amounts per individual arbitrator, and 25% addition for sole arbitrator. The fifth-band table is corroboration, not a formal statutory corrigendum or a contested holding specifically on that typo.",
+      "verification": "User-supplied full 205-page judgment opened; rendered p120 visually inspected; pp132–133 text read. SHA256 781983828ae4fbe7e86c17483963081fe15a833a1c137d27aa7cc75187be7fad. Subsequent treatment and official binary match remain pending.",
+      "status": "previous supplied-source review; later treatment pending"
+    },
+    {
+      "title": "Hindustan Construction Company Ltd. v. Union of India",
+      "sections": [
+        "36",
+        "85",
+        "87"
+      ],
+      "officialUrl": "https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf",
+      "pinpoint": "para 51, supplied PDF pp61–62",
+      "finding": "Full supplied 95-page judgment opened; para51 on pp61–62 strikes deletion of 2015 amendment section 26 and insertion of principal Act section 87 under Article 14. National section 26 distinct.",
+      "status": "previous supplied-source review; later treatment pending"
+    },
+    {
+      "title": "Gayatri Balasamy v. ISG Novasoft Technologies Ltd.",
+      "citation": "2025 INSC 605",
+      "date": "2025-04-30",
+      "sections": [
+        "33",
+        "34",
+        "37"
+      ],
+      "officialUrl": "https://api.sci.gov.in/supremecourt/2021/20788/20788_2021_1_1501_61506_Judgement_30-Apr-2025.pdf",
+      "officialIndex": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2025",
+      "researchQuestion": "Constitution Bench scope of limited modification under sections 34/37; distinguish majority and dissent, severability, clerical errors, interest and merits review.",
+      "status": "official locator and court summary index located; full judgment and pinpoints pending"
+    },
+    {
+      "title": "Central Organisation for Railway Electrification v. ECI SPIC SMO MCML (JV)",
+      "date": "2024-11-08",
+      "sections": [
+        "11",
+        "12",
+        "18"
+      ],
+      "officialUrl": "https://api.sci.gov.in/supremecourt/2019/28531/28531_2019_1_1502_57055_Judgement_08-Nov-2024.pdf",
+      "researchQuestion": "Constitution Bench unilateral appointment, equality and prospective application; distinguish 2019 decision.",
+      "status": "official locator located; full judgment and pinpoints pending"
+    },
+    {
+      "title": "SBI General Insurance Co. Ltd. v. Krish Spinning",
+      "citation": "2024 INSC 532",
+      "sections": [
+        "11",
+        "16",
+        "43"
+      ],
+      "officialSubsequentOrder": "https://api.sci.gov.in/supremecourt/2024/19510/19510_2024_11_21_61227_Order_30-Apr-2025.pdf",
+      "researchQuestion": "Referral-stage scope, accord and satisfaction, distinction between limitation for appointment application and underlying claim.",
+      "status": "official later order indexed excerpt located; primary judgment locator and pinpoints pending"
+    }
+  ],
+  "limitations": [
+    "Territorial explanations based on adaptation instructions already recorded from supplied sources, not clean regional statutory consolidations or verified present operation.",
+    "National commentary is first pass; grouped subsection guides require expansion into individual explanations, judgment pinpoints, source and currency checks. Case discovery records are not certified holdings.",
+    "No statutory publication, public registry changes or legal clearance."
+  ]
+}
