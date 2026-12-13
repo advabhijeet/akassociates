@@ -1,24 +1,24 @@
 ---
 import {presentationEvidence,provisionLabel} from '../data/library-provision-navigation.mjs';
-const {entry,parents,preview=false}=Astro.props;
+const {entry,parents,preview=false,editorialDraft=false}=Astro.props;
 const {parent,record,snapshot:s,commentary:c,previous,next,siblings,related}=entry;
 const labels={'operative':'Operative','historical':'Historical text','awaiting-commencement':'Awaiting commencement','judicially-invalidated':'Judicially invalidated','repealed':'Repealed','omitted':'Omitted','verification-pending':'Verification pending'};
 const date=d=>d??'Not established';
 const sources=refs=>refs.map(e=>presentationEvidence(e,parents));
 const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slug+'.html#annotated-provisions';
 ---
-<div class="provision-reader" data-provision-reader data-library-mode={preview?undefined:process.env.AK_BUILD_TARGET==='production'?'public':'published-only'} data-provision-preview={preview?'true':undefined}>
+<div class="provision-reader" data-provision-reader data-library-mode={preview?undefined:process.env.AK_BUILD_TARGET==='production'?'public':'published-only'} data-msmed-draft={editorialDraft?'true':undefined} data-provision-preview={preview?'true':undefined}>
  <header class="provision-mast">
   <div class="wrap">
    <nav aria-label="Breadcrumb" class="provision-crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-library.html">Legal Library</a><span aria-hidden="true">/</span><a href={parentHref}>{parent.title}</a></nav>
    <p class="eyebrow">Annotated statutory reference · {record.territory==='india'?'India':record.territory}</p>
    <h1>{entry.label} — {s.heading}</h1>
    <p>{parent.title} · {parent.officialNumber}</p>
-   <p class="provision-status">{labels[s.status]} · Verified <time datetime={s.verifiedOn}>{s.verifiedOn}</time></p>
+   <p class="provision-status">{labels[s.status]} {editorialDraft?'· Draft only — not cleared':<>· Verified <time datetime={s.verifiedOn}>{s.verifiedOn}</time></>}</p>
   </div>
  </header>
  <div class="wrap provision-content">
-  {preview&&<p class="provision-notice" role="note"><strong>Development preview — synthetic test text only.</strong> Not an actual statute. This page must not be deployed or indexed.</p>}
+  {preview&&<p class="provision-notice" role="note"><strong>{editorialDraft?'Editorial draft — not approved statutory text.':'Development preview — synthetic test text only.'}</strong> {editorialDraft?'All wording and commentary require final verification. Do not rely on this as current law.':'Not an actual statute.'} This page must not be deployed or indexed.</p>}
   <div class="provision-layout">
    <aside class="provision-sidebar">
     <details open>
@@ -49,7 +49,8 @@ const parentHref=preview?'/annotated-reader-preview.html':'/library/'+parent.slu
      {c.qualifications.length>0&&<><h3>Qualifications</h3><ul>{c.qualifications.map(x=><li>{x}</li>)}</ul></>}
     </section>
     {c.judgments.length>0&&<section id="judgments"><p class="eyebrow">03 / Judicial interpretation</p><h2>Relevant judgments</h2>{c.judgments.map(j=>{const e=presentationEvidence(j.source,parents);return <div><h3>{j.title}</h3><p class="provision-text">{j.holding}</p><a href={e.url} rel="external">{e.title} · {e.pinpoint}</a></div>})}</section>}
-    <section id="legal-status"><h2>Legal status &amp; version history</h2><dl class="provision-facts"><div><dt>Effective from</dt><dd>{date(s.effectiveFrom)}</dd></div><div><dt>Effective until (exclusive)</dt><dd>{s.effectiveUntil??'No end date recorded'}</dd></div><div><dt>Text verified</dt><dd>{s.verifiedOn}</dd></div><div><dt>Commentary verified</dt><dd>{c.verifiedOn}</dd></div><div><dt>Next review</dt><dd>{[s.reviewOn,c.reviewOn].sort()[0]}</dd></div></dl>
+    <section id="legal-status"><h2>Legal status &amp; version history</h2><dl class="provision-facts"><div><dt>Effective from</dt><dd>{date(s.effectiveFrom)}</dd></div><div><dt>Effective until (exclusive)</dt><dd>{s.effectiveUntil??'No end date recorded'}</dd></div><div><dt>Text verified</dt><dd>{s.verifiedOn??'Pending'}</dd></div><div><dt>Commentary verified</dt><dd>{c.verifiedOn??'Pending'}</dd></div><div><dt>Next review</dt><dd>{editorialDraft?'15 December 2026 gate':[s.reviewOn,c.reviewOn].sort()[0]}</dd></div></dl>
+     {editorialDraft&&record.draftAlternatives?.length>0&&<details><summary>Other enacted or earlier wording — review drafts</summary>{record.draftAlternatives.map(v=><div><h3>{v.label}</h3><p>{v.status}</p>{v.text&&<pre class="statute-block" lang="en"><span>{v.text}</span></pre>}</div>)}</details>}
      {record.snapshots.length>1&&<details><summary>Earlier statutory versions (historical reference)</summary>{record.snapshots.slice(0,-1).reverse().map(v=><div><h3>Version {v.version} — {labels[v.status]}</h3><p>{v.statusNote} · {date(v.effectiveFrom)} to {date(v.effectiveUntil)}</p><pre class="statute-block" lang={v.language}><span>{v.text}</span></pre><ul>{sources(v.sourceEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul></div>)}</details>}
     </section>
     <section id="sources"><h2>Sources and verification</h2><h3>Legal status evidence</h3><ul class="provision-evidence">{sources(s.legalEvidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul><h3>Commentary references</h3><ul class="provision-evidence">{sources(c.evidence).map(e=><li><a href={e.url} rel="external">{e.title}</a> · {e.pinpoint}</li>)}</ul><details><summary>Text fingerprint and commentary version</summary><p class="provision-hash">SHA-256: {s.textSha256}</p><p>Commentary version {c.version}, bound to statutory version {c.statutoryVersion}.</p></details></section>
