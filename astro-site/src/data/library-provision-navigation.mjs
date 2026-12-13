@@ -1,4 +1,4 @@
-import {provisionKey} from './library-provisions.mjs';
+import {provisionKey,primarySnapshot,primaryCommentary} from './library-provisions.mjs';
 // Build-time presentation mapping; caller supplies only validated released rows.
 export const provisionLabel=r=>r.kind[0].toUpperCase()+r.kind.slice(1)+' '+r.number;
 export const provisionPath=(r,parent)=>'/library/'+parent.slug+'/'+r.kind+'-'+r.number.toLowerCase()+(r.territory==='india'?'':'--'+r.territory)+'.html';
@@ -11,7 +11,7 @@ export function provisionNavigation(rows,parents,pathFor=provisionPath,preserveO
   const key=provisionKey(r),href=pathFor(r,p);
   if(seen.has(href)||keys.has(key))throw Error('Duplicate provision route or identity');
   seen.add(href);keys.add(key);
-  return {key,record:r,parent:p,href,label:provisionLabel(r),snapshot:r.snapshots.at(-1),commentary:r.commentaries.at(-1)};
+  return {key,record:r,parent:p,href,label:provisionLabel(r),snapshot:primarySnapshot(r),commentary:primaryCommentary(r)};
  });
  if(!preserveOrder)result.sort((a,b)=>cmp.compare(a.parent.slug,b.parent.slug)||cmp.compare(a.record.territory,b.record.territory)||cmp.compare(a.record.kind,b.record.kind)||cmp.compare(a.record.number,b.record.number));
  const byKey=new Map(result.map(x=>[x.key,x]));
