@@ -1,6 +1,7 @@
 // Local-only D1 acceptance. Uses the Miniflare bundled with the explicitly
 // installed Wrangler toolchain, not a Cloudflare account or the staging DB.
 import assert from "node:assert/strict";
+import worker from "../src/worker.mjs";
 import {followupUpdateToken,mutateFollowupUpdate,followupActionToken,mutateFollowupAction,reviseFollowupListing,editFollowupParticulars} from "../src/hearing-followup-update.mjs";
 import {todayIST} from "../src/hearing-mutations.mjs";
 import {hearingWorkspaceV2} from "../src/hearing-workspace-v2.mjs";
@@ -937,6 +938,29 @@ try{
 
 
   }
+  // HW-02C.1: actual isolated D1; maintenance must preserve even expired
+  // sessions until normal scheduled cleanup resumes.
+  const maintenanceHash="synthetic-maintenance-expired-session";
+  await run("INSERT INTO portal_sessions(token_hash,user_id,email,role,expires_at) VALUES(?,?,?,?,?)",
+    maintenanceHash,p.userId,p.email,p.role,1);
+  const maintenanceEnv={DB:db,PORTAL_MAINTENANCE_MODE:"true",PORTAL_AUTH_ENABLED:"true",PORTAL_STAFF_ACCESS_ENABLED:"true"};
+  const snapshot=async()=>Object.fromEntries(await Promise.all(
+    ["portal_sessions","auth_attempts","auth_rate_windows","audit_events","hearings","hearing_followups"].map(async name=>
+      [name,(await db.prepare("SELECT * FROM "+name).all()).results.map(row=>JSON.stringify(row)).sort()])));
+  const maintenanceBefore=await snapshot();
+  for(const [path,method] of [["/login","GET"],["/auth/callback","GET"],["/logout","POST"],
+    ["/office","GET"],["/office/hearings/workflow/update","POST"],["/api/client/session","GET"]]){
+    const response=await worker.fetch(new Request(origin+path,{method}),maintenanceEnv);
+    assert.equal(response.status,503);
+    assert.equal(response.headers.get("retry-after"),"300");
+  }
+  assert.equal((await worker.fetch(new Request(origin+"/health"),maintenanceEnv)).status,200);
+  await worker.scheduled({},maintenanceEnv);
+  assert.deepEqual(await snapshot(),maintenanceBefore);
+  assert.ok(await first("SELECT token_hash FROM portal_sessions WHERE token_hash=?",maintenanceHash));
+  await worker.scheduled({},{...maintenanceEnv,PORTAL_MAINTENANCE_MODE:"false"});
+  assert.equal(await first("SELECT token_hash FROM portal_sessions WHERE token_hash=?",maintenanceHash),null);
+  console.log("HW-02C.1 local D1 maintenance acceptance passed: writes blocked, scheduled cleanup paused and resumed.");
   const fk=await db.prepare("PRAGMA foreign_key_check").all();
   assert.deepEqual(fk.results,[]);
   console.log("Local D1 acceptance passed: additive migration preserves existing data; create/edit/archive/restore, replay, concurrent writes, dependency guard, atomic audit rollback, revoked session and foreign keys.");
