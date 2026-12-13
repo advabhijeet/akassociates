@@ -15,6 +15,23 @@ const index=await readFile(new URL('annotated-reader-preview.html',root),'utf8')
 assert.match(index,/data-provision-preview="true"/);
 assert.equal(entries.length,draftPreview?36:4);
 if(!draftPreview)assert.deepEqual(entries.map(e=>e.record.number),['1','2','15','15A']);
+if(draftPreview){
+ const byNumber=n=>entries.find(e=>e.record.number===n);
+ const s21=byNumber('21');
+ assert.match(s21.snapshot.text,/Director of Industries/);
+ assert.doesNotMatch(s21.snapshot.text,/Joint Director/);
+ assert.match(s21.snapshot.statusNote,/Review snapshot 2026-12-13/);
+ assert.equal(s21.record.draftAlternatives.length,1);
+ assert.match(s21.record.draftAlternatives[0].text,/Joint Director/);
+ assert.match(s21.record.draftAlternatives[0].status,/2026-12-15/);
+ assert.match(byNumber('18').snapshot.text,/conduct conciliation/);
+ assert.equal(byNumber('18').record.draftAlternatives.length,2);
+ assert.equal(byNumber('19').record.draftAlternatives.length,1);
+ assert.match(byNumber('18A').snapshot.statusNote,/Do not describe as available remedy/);
+ assert.equal(entries.reduce((n,e)=>n+1+e.record.draftAlternatives.length,0),40);
+ assert.ok(entries.every(e=>e.snapshot.status==='verification-pending'&&e.snapshot.verifiedOn===null));
+}
+
 for(const e of entries){
  assert.ok(index.includes('href="'+e.href+'"'));
  const html=await readFile(new URL(e.href.slice(1),root),'utf8'),doc=parse(html);
