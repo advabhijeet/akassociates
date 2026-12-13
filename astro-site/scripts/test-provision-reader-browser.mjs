@@ -29,6 +29,15 @@ try{
   await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
   const response=await page.goto(origin+sample.href,{waitUntil:'load'});assert.equal(response.status(),200);
   assert.equal(await page.locator('[data-statutory-text]').textContent(),sample.snapshot.text);
+  const styling=await page.evaluate(()=>{
+   const pre=document.querySelector('[data-statutory-text]'),block=pre.closest('.statute-block'),commentary=document.querySelector('#explanation .provision-text');
+   return {font:getComputedStyle(pre).fontStyle,commentaryFont:getComputedStyle(commentary).fontStyle,indent:parseFloat(getComputedStyle(block).marginInlineStart),blockWidth:block.getBoundingClientRect().width,sectionWidth:block.closest('section').getBoundingClientRect().width};
+  });
+  assert.equal(styling.font,'italic','Statutory wording must be italic');
+  assert.equal(styling.commentaryFont,'normal','Commentary must remain regular');
+  assert.ok(styling.indent>0&&styling.indent<=24,'Responsive statutory indentation');
+  assert.ok(styling.blockWidth<=styling.sectionWidth-styling.indent+1,'Indented statutory block overflow');
+  console.log('LIB-017 reader typography '+width+'px: italic, regular commentary, indentation '+styling.indent+'px');
   assert.deepEqual(await page.locator('#provision-list [data-provision-item]').allTextContents(),entries.map(e=>e.label));
   assert.equal(await page.locator('#provision-list [aria-current="page"]').textContent(),sample.label);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
