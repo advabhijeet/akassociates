@@ -6,6 +6,7 @@ const preview=process.env.AK_BUILD_TARGET!=='production';
 const release=loadLibraryRelease();
 const provisions=loadCompleteProvisionRelease();
 const provisionPreview=process.env.AK_PROVISION_PREVIEW==='1';
+if(process.env.AK_MSMED_DRAFT_PREVIEW==='1'&&(!provisionPreview||process.env.AK_BUILD_TARGET!=='review'))throw Error('MSMED draft requires isolated review target');
 if(provisionPreview&&process.env.AK_BUILD_TARGET!=='review')throw Error('Provision preview requires isolated review target');
 export default defineConfig({
  site:'https://chambersofak.in',output:'static',trailingSlash:'never',build:{format:'file'},
