@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProvisionReader from '../components/ProvisionReader.astro';
 import {previewEntries,previewParents} from './provision-fixtures.mjs';
+import {draftPreview,draftEntries,draftParents} from './msmed-draft-preview.mjs';
 export function getStaticPaths(){
  if(process.env.AK_PROVISION_PREVIEW!=='1'||process.env.AK_BUILD_TARGET==='production')return [];
- return previewEntries().map(entry=>({params:{section:entry.record.number.toLowerCase()},props:{entry}}));
+ return (draftPreview?draftEntries():previewEntries()).map(entry=>({params:{section:entry.record.number.toLowerCase()},props:{entry}}));
 }
 const {entry}=Astro.props;
 ---
-<BaseLayout title={entry.label+' — Synthetic reader preview | Chambers of AK'} description="Development-only annotated provision reader demonstration. No actual statutory text.">
- <ProvisionReader entry={entry} parents={previewParents} preview={true}/>
+<BaseLayout title={entry.label+' — '+(draftPreview?'MSMED editorial draft':'Synthetic reader preview')+' | Chambers of AK'} description="Isolated editorial review. Not approved for publication.">
+ <ProvisionReader entry={entry} parents={draftPreview?draftParents:previewParents} preview={true} editorialDraft={draftPreview}/>
 </BaseLayout>
