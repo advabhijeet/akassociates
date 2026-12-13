@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-targeted-verification-not-final-clearance",
+  "reviewedOn": "2026-12-13",
+  "transcriptionCommit": "0a74f025642db46decaa9c5ac21e73c5f59db9ad",
+  "commentaryCommit": "b1e3b7e9fed041482887ae4f17bda2756f443c5f",
+  "nextGate": "2026-12-15",
+  "sources": {
+    "earlier": "https://www.indiacode.nic.in/bitstream/123456789/5872/1/a2006-27.pdf",
+    "originalCommencement": "https://www.msme.gov.in/static/uploads/2025/06/48fda498186666c2e9749f7076355ac3.pdf",
+    "amendmentOfficial": "https://egazette.gov.in/WriteReadData/2026/275448.pdf",
+    "amendmentCorroboration": "https://prsindia.org/files/bills_acts/acts_parliament/2026/Micro_Small_and_Medium_Enterprises_Development_%28A%29_Act_2026.pdf",
+    "commencement": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+    "industryAct": "https://www.indiacode.nic.in/indiacode/handle/123456789/2118?view_type=browse",
+    "nabardAct": "https://www.indiacode.nic.in/handle/123456789/1670?view_type=search",
+    "tirupati": "https://api.sci.gov.in/supremecourt/2019/26106/26106_2019_12_1505_35076_Judgement_19-Apr-2022.pdf",
+    "tancemLater": "https://api.sci.gov.in/supremecourt/2024/51994/51994_2024_12_21_67596_Order_20-Jan-2026.pdf"
+  },
+  "limitations": [
+    "October India Code PDF URL inaccessible; indexed text only. Earlier India Code printed pages 9–11 inspected; attempts at pages 4–6 and 12–13 failed. No full word-for-word visual verification of all 36.",
+    "PRS indexed enacted amendment text corroborates owner extraction; screenshots failed; no independent official binary match. 2026 notification direct Gazette retrieval failed; retain known supplied indexed text and search corroboration. Negative searches not conclusive. No final 15 December gate before date.",
+    "Tirupati official PDF text retrieved; screenshots failed. TANCEM later order page 2 visual checked. No definitive later larger-Bench judgment identified; no categorical assertion none exists.",
+    "Complete current edition and rights clearance remain pending. No real content in public registry. Browser validation is separate."
+  ],
+  "records": [
+    {
+      "number": "1",
+      "track": "original",
+      "sourcePages": [
+        5
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Original commencement notification S.O. 1154(E), 18 July 2006, published 21 July, appoints 2 October 2006. Official Ministry text reopened.",
+      "outstanding": "Identify the original commencement notification and explain phased commencement separately.",
+      "clearance": "pending"
+    },
+    {
+      "number": "2",
+      "track": "october",
+      "sourcePages": [
+        5,
+        6
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier edition prints 55 of 1951 and 51 of 1981; October edition prints 65 and 61, consistent with official identifiers of referenced Acts. Preserve edition-specific text; original Gazette/errata not checked.",
+      "outstanding": "Explain each defined term; reconcile updated classification references and the Development Commissioner definition. Verify registration case law separately.",
+      "clearance": "pending"
+    },
+    {
+      "number": "3",
+      "track": "october",
+      "sourcePages": [
+        6,
+        7,
+        8
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier indexed edition also contains midium, fileds, delcared; do not silently correct source wording.",
+      "outstanding": "Explain membership, appointments, meetings, vacancies and participation; distinguish section 20 Council.",
+      "clearance": "pending"
+    },
+    {
+      "number": "4",
+      "track": "original",
+      "sourcePages": [
+        8
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Check clauses (a)–(e) and scope of subsection (2).",
+      "clearance": "pending"
+    },
+    {
+      "number": "5",
+      "track": "original",
+      "sourcePages": [
+        8
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Link sections 9–14 and distinguish advisory role from binding scheme conditions.",
+      "clearance": "pending"
+    },
+    {
+      "number": "6",
+      "track": "original",
+      "sourcePages": [
+        8
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Check rules made under section 29 and amended section 3 membership.",
+      "clearance": "pending"
+    },
+    {
+      "number": "7",
+      "track": "october",
+      "sourcePages": [
+        9,
+        10
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Reconcile subsection (1) substitution, unchanged subsections, notifications and date-specific thresholds.",
+      "clearance": "pending"
+    },
+    {
+      "number": "8",
+      "track": "october",
+      "sourcePages": [
+        10
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Review both substituted subsections, explanation and savings; supplier definition and registration timing authorities.",
+      "clearance": "pending"
+    },
+    {
+      "number": "9",
+      "track": "original",
+      "sourcePages": [
+        10
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Distinguish statutory authority from scheme terms; link sections 12–14.",
+      "clearance": "pending"
+    },
+    {
+      "number": "10",
+      "track": "original",
+      "sourcePages": [
+        10
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Verify applicable RBI directions before discussing specific lending products.",
+      "clearance": "pending"
+    },
+    {
+      "number": "11",
+      "track": "original",
+      "sourcePages": [
+        10
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Identify operative procurement orders and distinguish micro/small preferences from medium-enterprise benefits.",
+      "clearance": "pending"
+    },
+    {
+      "number": "12",
+      "track": "original",
+      "sourcePages": [
+        10
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Check notifications establishing funds and relationship to sections 13–14.",
+      "clearance": "pending"
+    },
+    {
+      "number": "13",
+      "track": "original",
+      "sourcePages": [
+        11
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Explain appropriation versus individual scheme disbursement.",
+      "clearance": "pending"
+    },
+    {
+      "number": "14",
+      "track": "october",
+      "sourcePages": [
+        11
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier rendered text contains subsection (1) of section 9; amendment section 6 deletes those words.",
+      "outstanding": "Check amended subsection (2), administration and release rules.",
+      "clearance": "pending"
+    },
+    {
+      "number": "15",
+      "track": "original",
+      "sourcePages": [
+        11
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Use invoice example, section 2(b) and section 16; distinguish due date and interest start.",
+      "clearance": "pending"
+    },
+    {
+      "number": "15A",
+      "track": "october",
+      "sourcePages": [
+        11
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Central public sector enterprises versus notified other entities; State notifications; RBI-authorised platform; no universal private-buyer mandate.",
+      "clearance": "pending"
+    },
+    {
+      "number": "16",
+      "track": "original",
+      "sourcePages": [
+        11
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Verify bank-rate history and calculation convention; distinguish example from legally binding computation.",
+      "clearance": "pending"
+    },
+    {
+      "number": "17",
+      "track": "original",
+      "sourcePages": [
+        11
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Link sections 15,16,18; principal, interest, credits and disputed supplies.",
+      "clearance": "pending"
+    },
+    {
+      "number": "18",
+      "track": "mediation-dependent",
+      "sourcePages": [
+        11,
+        12
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier rendered text corroborates five subsections. Mediation substitution and 2026 editorial consolidation distinct. No further commencement identified in targeted search.",
+      "outstanding": "Recheck Mediation Act s62 and amendment s8 commencement, limitation, counterclaims, mandatory conciliation, forum and Supreme Court authorities.",
+      "clearance": "pending"
+    },
+    {
+      "number": "18A",
+      "track": "uncommenced-dependent",
+      "sourcePages": [
+        4
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Enacted insertion; not appointed by SO 5575(E); verify separately before asserting availability.",
+      "outstanding": "Recheck both commencement dependencies, notified authority, buyer asset location, IBC conditions; no automatic insolvency admission.",
+      "clearance": "pending"
+    },
+    {
+      "number": "19",
+      "track": "mediation-dependent",
+      "sourcePages": [
+        12
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier rendered text corroborates deposit and release proviso; Act 16 section 10 substitutes different text. Tirupati primary judgment text located.",
+      "outstanding": "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments.",
+      "clearance": "pending"
+    },
+    {
+      "number": "20",
+      "track": "october",
+      "sourcePages": [
+        12
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier rendered text and enacted substitution distinguished.",
+      "outstanding": "Check State establishment notifications, meeting rules and infrastructure provisions.",
+      "clearance": "pending"
+    },
+    {
+      "number": "21",
+      "track": "scheduled-december",
+      "sourcePages": [
+        12,
+        13
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier version transcribed from rendered pages 10–11. 2026 substituted version scheduled 15 December; savings section 17 in force from October; effect on appointments case-specific.",
+      "outstanding": "Earlier wording recovered; verify transition, actual appointments and scheduled commencement on 15 December.",
+      "clearance": "pending"
+    },
+    {
+      "number": "22",
+      "track": "original",
+      "sourcePages": [
+        13
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Explain each disclosure category; link section 27; distinguish separate reporting schemes.",
+      "clearance": "pending"
+    },
+    {
+      "number": "22A",
+      "track": "october",
+      "sourcePages": [
+        13
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Check Central and State prescribed reporting and entity notifications; distinguish section 22 annual accounts.",
+      "clearance": "pending"
+    },
+    {
+      "number": "23",
+      "track": "original",
+      "sourcePages": [
+        13
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Explain scope of interest only; separately verify Income-tax Act and transition before discussing section 43B(h).",
+      "clearance": "pending"
+    },
+    {
+      "number": "24",
+      "track": "original",
+      "sourcePages": [
+        13
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Read precise covered sections, Arbitration Act interaction and case-specific conflict authorities.",
+      "clearance": "pending"
+    },
+    {
+      "number": "25",
+      "track": "original",
+      "sourcePages": [
+        13
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Verify any notified scheme, exclusions, later company/IBC framework.",
+      "clearance": "pending"
+    },
+    {
+      "number": "26",
+      "track": "original",
+      "sourcePages": [
+        14
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Verify appointments, information requirements and section 27 linkage.",
+      "clearance": "pending"
+    },
+    {
+      "number": "27",
+      "track": "october",
+      "sourcePages": [
+        14
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier India Code printed source page inspected; not verification of October edition.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Earlier rendered text confirms old fine regime; new sections 27 and 27A distinguish warning, penalty and fine.",
+      "outstanding": "Verify each amount and warning/penalty/fine distinction against enacted text; section 27A process and savings.",
+      "clearance": "pending"
+    },
+    {
+      "number": "27A",
+      "track": "october",
+      "sourcePages": [
+        14,
+        15
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Verify designated officer, prescribed procedure, appeal time, condonation, disposal and recovery; distinguish fine under section 27.",
+      "clearance": "pending"
+    },
+    {
+      "number": "28",
+      "track": "original",
+      "sourcePages": [
+        15
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Read with amended section 27 and section 27A; confirm exact court rank and applicable procedural transition.",
+      "clearance": "pending"
+    },
+    {
+      "number": "29",
+      "track": "october",
+      "sourcePages": [
+        15
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Amendment section 15 inserts rule powers; cross-reference to section 18(7) does not commence it.",
+      "outstanding": "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated.",
+      "clearance": "pending"
+    },
+    {
+      "number": "30",
+      "track": "october",
+      "sourcePages": [
+        15,
+        16
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "Relevant enacted amendment text checked against indexed Gazette reproduction; visual comparison pending.",
+      "finding": "Amendment section 16 substitutes former clauses (a) and (b) with (a)–(f); section 21 reference does not accelerate commencement.",
+      "outstanding": "Verify substituted clauses, preserved other text, local rules and section 21 transition.",
+      "clearance": "pending"
+    },
+    {
+      "number": "31",
+      "track": "original",
+      "sourcePages": [
+        16
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Existing draft and commentary track retained; no new specific discrepancy identified in targeted review.",
+      "outstanding": "Check time limit, consistency requirement and parliamentary laying.",
+      "clearance": "pending"
+    },
+    {
+      "number": "32",
+      "track": "original",
+      "sourcePages": [
+        16
+      ],
+      "textCandidatePresent": true,
+      "commentaryPresent": true,
+      "earlierSourceRendering": "Earlier rendering not independently inspected in this pass.",
+      "amendmentCheck": "No direct amendment identified in reviewed Act 16 of 2026; subsequent currency still to confirm.",
+      "finding": "Original saving distinct from 2026 amendment section 17; latter preserves earlier actions/notifications only insofar as consistent, until revoked.",
+      "outstanding": "Distinguish original repeal/savings from 2026 amendment section 17 and General Clauses Act.",
+      "clearance": "pending"
+    }
+  ]
+}
