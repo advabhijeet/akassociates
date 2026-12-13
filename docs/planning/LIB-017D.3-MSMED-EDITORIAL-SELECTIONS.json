@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": 1,
+  "mode": "editorial-candidate-selection-not-release",
+  "asOf": "2026-12-13",
+  "nextGate": "2026-12-15",
+  "parentInstrumentId": "lib-000010",
+  "sources": [
+    {
+      "name": "LIB-017C-MSMED-INVENTORY-DRAFT.json",
+      "blobSha": "b4eacb34e8ee7d794e28b120d3aa7cbec3c98269"
+    },
+    {
+      "name": "LIB-017C-MSMED-TRANSCRIPTION-DRAFT.json",
+      "blobSha": "1269ed24c295c2f134bc5be9542b7f44b790d3c9"
+    },
+    {
+      "name": "LIB-017C-MSMED-COMMENTARY-DRAFT.json",
+      "blobSha": "c1ebe04a600c0431768d56c885b02bfe321d4d1f"
+    },
+    {
+      "name": "LIB-017D.2-UPLOADED-SOURCE-RECHECK.json",
+      "blobSha": "15078a4b355c273b114e37429841b2d16cb8fa98"
+    }
+  ],
+  "sourceAudit": {
+    "renderedConsolidationPages": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "earlierSection21Pages": [
+      10,
+      11
+    ],
+    "earlierSection21Url": "https://www.indiacode.nic.in/bitstream/123456789/5872/1/a2006-27.pdf",
+    "findings": [
+      "All 12 statutory-body pages inspected in current turn; prior normalized comparison for 35 entries and amendment-body checks support candidates. This is layout/targeted wording review, not manual word-for-word certification.",
+      "Section 3 printed spellings midium, fileds, delcared retained; do not silently change source.",
+      "Section 7 marginal Act-number references treated as apparatus, original edition candidate retained.",
+      "Prior source fingerprint register identifies supplied binaries only; independent official-byte authenticity not certified."
+    ],
+    "preGateSearch": "13 December targeted public search for further MSMED amendment commencement and Mediation sections 61–62 did not establish further commencement; this is not exhaustive legal clearance."
+  },
+  "releaseEnabled": false,
+  "records": [
+    {
+      "number": "1",
+      "chapter": 1,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            5
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Identify the original commencement notification and explain phased commencement separately.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "2",
+      "chapter": 1,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            5,
+            6
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Explain each defined term; reconcile updated classification references and the Development Commissioner definition. Verify registration case law separately.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "3",
+      "chapter": 2,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            6,
+            7,
+            8
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Explain membership, appointments, meetings, vacancies and participation; distinguish section 20 Council.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "4",
+      "chapter": 2,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            8
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Check clauses (a)–(e) and scope of subsection (2).",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "5",
+      "chapter": 2,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            8
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Link sections 9–14 and distinguish advisory role from binding scheme conditions.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "6",
+      "chapter": 2,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            8
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Check rules made under section 29 and amended section 3 membership.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "7",
+      "chapter": 3,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "Editorial consolidation: India Code and Act 16 of 2026",
+          "sourcePages": [
+            9,
+            10
+          ],
+          "extraSource": "Act 16 of 2026, printed page 2, marginal citations",
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "All relevant consolidated pages visually inspected; Gazette main-column marginal citation reconciliation recorded.",
+      "commentaryReview": "Reconcile subsection (1) substitution, unchanged subsections, notifications and date-specific thresholds.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "8",
+      "chapter": 3,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            10
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Review both substituted subsections, explanation and savings; supplier definition and registration timing authorities.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "9",
+      "chapter": 4,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            10
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Distinguish statutory authority from scheme terms; link sections 12–14.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "10",
+      "chapter": 4,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            10
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Verify applicable RBI directions before discussing specific lending products.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "11",
+      "chapter": 4,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            10
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Identify operative procurement orders and distinguish micro/small preferences from medium-enterprise benefits.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "12",
+      "chapter": 4,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            10
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Check notifications establishing funds and relationship to sections 13–14.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "13",
+      "chapter": 4,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            11
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Explain appropriation versus individual scheme disbursement.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "14",
+      "chapter": 4,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            11
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Check amended subsection (2), administration and release rules.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "15",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            11
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Use invoice example, section 2(b) and section 16; distinguish due date and interest start.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "15A",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            11
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Central public sector enterprises versus notified other entities; State notifications; RBI-authorised platform; no universal private-buyer mandate.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "16",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            11
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Verify bank-rate history and calculation convention; distinguish example from legally binding computation.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "17",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            11
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Link sections 15,16,18; principal, interest, credits and disputed supplies.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "18",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            11,
+            12
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        },
+        {
+          "selector": "alternative:0",
+          "label": "Mediation Act 2023, section 62 read with Seventh Schedule — enacted substitution",
+          "statusCandidate": "awaiting-commencement",
+          "commencementCandidate": null,
+          "source": "Mediation Act Seventh Schedule",
+          "sourcePages": [
+            26
+          ],
+          "editorialApproval": "pending"
+        },
+        {
+          "selector": "alternative:1",
+          "label": "2026 Amendment Act section 8 — amendments to the Mediation Act substitution",
+          "statusCandidate": "awaiting-commencement",
+          "commencementCandidate": null,
+          "source": "Mediation Act Seventh Schedule and Act 16 of 2026",
+          "sourcePages": [
+            3,
+            4
+          ],
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Retain earlier wording; subsequent amendment commencement not established.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Recheck Mediation Act s62 and amendment s8 commencement, limitation, counterclaims, mandatory conciliation, forum and Supreme Court authorities.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "18A",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Enacted insertion",
+          "statusCandidate": "awaiting-commencement",
+          "commencementCandidate": null,
+          "source": "Act 16 of 2026",
+          "sourcePages": [
+            4
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "awaiting-commencement",
+      "selectionBasis": "Enacted insertion only; no earlier substantive text. Do not describe as available remedy.",
+      "sourceReview": "Amendment Gazette p4 visually corroborated and normalized body matched.",
+      "commentaryReview": "Recheck both commencement dependencies, notified authority, buyer asset location, IBC conditions; no automatic insolvency admission.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "19",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            12
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        },
+        {
+          "selector": "alternative:0",
+          "label": "2026 Amendment Act section 10 — enacted substitution",
+          "statusCandidate": "awaiting-commencement",
+          "commencementCandidate": null,
+          "source": "Act 16 of 2026",
+          "sourcePages": [
+            4,
+            5
+          ],
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Retain earlier wording; subsequent amendment commencement not established.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "20",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            12
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Check State establishment notifications, meeting rules and infrastructure provisions.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "21",
+      "chapter": 5,
+      "selector": "alternative:0",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Scheduled substitution",
+          "statusCandidate": "awaiting-commencement",
+          "commencementCandidate": "2026-12-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            12,
+            13
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        },
+        {
+          "selector": "alternative:0",
+          "label": "Earlier section 21",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "Earlier India Code",
+          "sourcePages": [
+            10,
+            11
+          ],
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier India Code pp10–11 visually rechecked; known substitution date is 15 Dec, not reached at snapshot date.",
+      "sourceReview": "Both earlier rendered source pages and amended consolidation pages checked; Gazette substitution normalized match.",
+      "commentaryReview": "Earlier wording recovered; verify transition, actual appointments and scheduled commencement on 15 December.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "22",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            13
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Explain each disclosure category; link section 27; distinguish separate reporting schemes.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "22A",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            13
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Check Central and State prescribed reporting and entity notifications; distinguish section 22 annual accounts.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "23",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            13
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Explain scope of interest only; separately verify Income-tax Act and transition before discussing section 43B(h).",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "24",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            13
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Read precise covered sections, Arbitration Act interaction and case-specific conflict authorities.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "25",
+      "chapter": 5,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            13
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Verify any notified scheme, exclusions, later company/IBC framework.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "26",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            14
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Verify appointments, information requirements and section 27 linkage.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "27",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            14
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Verify each amount and warning/penalty/fine distinction against enacted text; section 27A process and savings.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "27A",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            14,
+            15
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Verify designated officer, prescribed procedure, appeal time, condonation, disposal and recovery; distinguish fine under section 27.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "28",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            15
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Read with amended section 27 and section 27A; confirm exact court rank and applicable procedural transition.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "29",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            15
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "30",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2026-10-15",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            15,
+            16
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Known S.O.5575(E) commences corresponding amendment on 15 October 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Verify substituted clauses, preserved other text, local rules and section 21 transition.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "31",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            16
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Check time limit, consistency requirement and parliamentary laying.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "number": "32",
+      "chapter": 6,
+      "selector": "primary",
+      "versions": [
+        {
+          "selector": "primary",
+          "label": "Consolidated provision",
+          "statusCandidate": "operative",
+          "commencementCandidate": "2006-10-02",
+          "source": "India Code October 2026",
+          "sourcePages": [
+            16
+          ],
+          "extraSource": null,
+          "editorialApproval": "pending"
+        }
+      ],
+      "selectedStatusCandidate": "operative",
+      "selectionBasis": "Earlier text candidate; no direct change identified in reviewed Act 16 of 2026.",
+      "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
+      "commentaryReview": "Distinguish original repeal/savings from 2026 amendment section 17 and General Clauses Act.",
+      "legalCurrencyClearance": "pending",
+      "editorialApproval": "pending",
+      "publicRelease": false
+    }
+  ]
+}
