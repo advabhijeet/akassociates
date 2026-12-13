@@ -20,7 +20,7 @@
     },
     {
       "name": "LIB-017C-MSMED-TRANSCRIPTION-DRAFT.json",
-      "blobSha": "3c0d91f5a88bffbcd1dfe11b7835b99ad7ed356b"
+      "blobSha": "1269ed24c295c2f134bc5be9542b7f44b790d3c9"
     },
     {
       "name": "LIB-017C-MSMED-COMMENTARY-DRAFT.json",
@@ -113,7 +113,7 @@
       "number": "7",
       "textCandidate": true,
       "commentaryDraft": true,
-      "sourceVisualClearance": "Normalized source comparison matched; final visual clearance pending",
+      "sourceVisualClearance": "Gazette marginal citation discrepancy reconciled; final clearance pending",
       "legalCurrencyClearance": "pending",
       "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
@@ -493,5 +493,22 @@
     "section18A": "corroborated by rendered amendment p4",
     "status": "raw source access blocker resolved in current session; final review and approvals pending",
     "supersedes": "preGateUpdate.sourceBlockers and requiredFiles for current source availability; no independent official-byte or signature certification"
+  },
+  "amendmentReconciliation": {
+    "date": "2026-12-13",
+    "transcriptionCommit": "598625216beb0c3acdeaa45c97228495a7e4f166",
+    "method": "Independent extraction of main text columns from supplied Gazette Act 16 of 2026 pp2–7 and Mediation Act p26; normalized body length and FNV-1a comparison, excluding whitespace and enclosing amendment quotes. Section 7(1) discrepancy checked visually on Gazette p2.",
+    "initialMatched": 11,
+    "checkedBlocks": 12,
+    "section7": "Both 65 of 1951 citations printed in right margin; preserve original consolidation candidate separately, use Gazette body in revised editorial candidate.",
+    "reconciledMatched": 12,
+    "otherAmendments": [
+      "Section 2 inserted clause (da), omitted classification subclause references and addition in (j) consistent with instructions.",
+      "Section 3(3)(o) substituted designation present.",
+      "Section 14(2) deleted subsection reference absent.",
+      "Section 29(2) new clauses (ba), (da)–(dc), (ea)–(eb) present; retained preceding text still requires independent original-source check.",
+      "Section 30(2)(a)–(f) consistent with replacement instruction, including clause (f) on Gazette p8."
+    ],
+    "qualification": "Normalized comparison and targeted visual inspection are not final exact visual certification; final currency and editorial approvals pending."
   }
 }
