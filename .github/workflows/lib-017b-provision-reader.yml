@@ -54,6 +54,40 @@ jobs:
           AK_PROVISION_PREVIEW: '1'
         run: |
           if npx astro build; then exit 1; fi
+      - name: Complete MSMED draft review build
+        working-directory: astro-site
+        env:
+          AK_BUILD_TARGET: review
+          AK_PROVISION_PREVIEW: '1'
+          AK_MSMED_DRAFT_PREVIEW: '1'
+        run: npm run build
+      - name: Complete draft browser checks
+        working-directory: astro-site
+        env:
+          AK_BUILD_TARGET: review
+          AK_PROVISION_PREVIEW: '1'
+          AK_MSMED_DRAFT_PREVIEW: '1'
+        run: CAK_BROWSER_MODULE="$RUNNER_TEMP/cak-browser/node_modules/playwright/index.mjs" CAK_BROWSER_ARTIFACTS="$RUNNER_TEMP/cak-msmed-draft" node scripts/test-provision-reader-browser.mjs
+      - name: Draft screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lib-017c-msmed-draft-screens
+          path: ${{ runner.temp }}/cak-msmed-draft
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Reject complete draft packaging
+        working-directory: astro-site
+        run: |
+          if node scripts/prepare-worker-preview.mjs; then exit 1; fi
+          if node scripts/prepare-production.mjs; then exit 1; fi
+      - name: Reject standalone draft flag
+        working-directory: astro-site
+        env:
+          AK_BUILD_TARGET: production
+          AK_MSMED_DRAFT_PREVIEW: '1'
+        run: |
+          if npx astro build; then exit 1; fi
       - name: Production regression with provision feature disabled
         working-directory: astro-site
         run: npm run build:production
