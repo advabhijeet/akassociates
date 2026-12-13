@@ -52,6 +52,14 @@ try{
   assert.equal(await page.locator('#provision-results').textContent(),'0 available');
   await search.fill('');
   assert.equal(await page.locator('#provision-results').textContent(),entries.length+' available');
+  const activeInView=()=>page.evaluate(()=>{
+   const list=document.querySelector('#provision-list'),item=list.querySelector('[aria-current="page"]');
+   const a=item.getBoundingClientRect(),b=list.getBoundingClientRect();
+   return a.top>=b.top-1&&a.bottom<=b.bottom+1;
+  });
+  assert.ok(await activeInView(),'Active section outside sidebar viewport at '+width);
+  if(draftPreview)assert.ok(await page.locator('#provision-list').evaluate(el=>el.scrollTop>0),'Long list should scroll to selected section');
+
   await page.screenshot({path:resolve(out,'reader-'+width+'.png'),fullPage:true});
   await page.locator('#provision-list [data-provision-item]').filter({hasText:/^Section 15A$/}).click();
   await page.waitForURL(origin+entries.find(x=>x.record.number==='15A').href);
