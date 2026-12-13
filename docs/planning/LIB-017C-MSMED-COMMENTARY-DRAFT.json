@@ -27,7 +27,7 @@
       "url": "https://api.sci.gov.in/supremecourt/2022/24558/24558_2022_12_1501_58501_Judgement_10-Jan-2025.pdf",
       "pinpoint": "paras 17–21, 29–30",
       "finding": "Two-judge Bench expressed disagreement on treating earlier registration rulings as binding on the issue and referred the appeal to a three-judge Bench. Not final larger-Bench resolution.",
-      "verification": "Official PDF text and first-page screenshot inspected; no later disposition established in targeted search."
+      "verification": "Official PDF text and first-page screenshot inspected; no later disposition established in targeted search. Repeat targeted search 13 December 2026 found no final larger-Bench ruling; this negative search is not conclusive."
     },
     "tancem": {
       "title": "M/s Tamil Nadu Cements Corporation Ltd. v. Micro and Small Enterprises Facilitation Council & Anr.",
@@ -36,16 +36,25 @@
       "url": "https://api.sci.gov.in/supremecourt/2023/3776/3776_2023_1_1501_58592_Judgement_22-Jan-2025.pdf",
       "pinpoint": "paras 7–8, 19–20",
       "finding": "Three-judge Bench referred writ maintainability, exceptions to alternative remedy and conciliator/arbitrator overlap to a five-judge Bench. Not a final resolution of these questions.",
-      "verification": "Official PDF text and first-page screenshot inspected; no later disposition established in targeted search."
+      "verification": "Official PDF text and first-page screenshot inspected; no later disposition established in targeted search.",
+      "laterTreatment": [
+        {
+          "date": "2026-01-20",
+          "case": "SLP(C) 30830/2024",
+          "url": "https://api.sci.gov.in/supremecourt/2024/51994/51994_2024_12_21_67596_Order_20-Jan-2026.pdf",
+          "pinpoint": "pp1–2",
+          "finding": "Supreme Court records that the conciliator/arbitrator issue awaited larger-Bench resolution and tags the petition with CA 1016/2025; p2 screenshot inspected. Not a final decision."
+        }
+      ]
     },
     "tirupati": {
       "title": "M/s Tirupati Steels v. M/s Shubh Industrial Component & Anr.",
-      "citation": "2022 INSC 439",
+      "citation": "Civil Appeal No. 2941 of 2022, decided 19 April 2022",
       "date": "2022-04-19",
-      "url": "https://www.supremecourtcases.com/tirupati-steels-v-shubh-industrial-component-and-another/",
-      "pinpoint": "Exact paragraph and official PDF pending",
-      "finding": "Secondary reproduction reports mandatory seventy-five percent deposit under earlier section 19; instalments may be permitted for undue hardship.",
-      "verification": "Discovery only; official judgment and pinpoints not independently obtained. Do not use as cleared public judgment reference."
+      "url": "https://api.sci.gov.in/supremecourt/2019/26106/26106_2019_12_1505_35076_Judgement_19-Apr-2022.pdf",
+      "pinpoint": "paras 4–6 (para 4 discusses instalments; paras 5–6 mandatory deposit and consequences)",
+      "finding": "Mandatory 75% pre-deposit under earlier section 19; the court may permit instalments in cases of demonstrated undue hardship. The decision rejects treating deposit as optional and permits execution to continue if deposit is not made.",
+      "verification": "Official Supreme Court PDF text opened 13 December 2026; operative paragraphs inspected. Screenshot requests for pp5–6 failed. Neutral citation not independently verified; use civil appeal number. Publication clearance pending."
     }
   },
   "limitations": [
@@ -53,7 +62,8 @@
     "All illustrations hypothetical; rates and dates in examples are assumptions, not current rate claims.",
     "Judgment findings limited to inspected text. Later treatment and larger-Bench outcomes require current verification before release. Tirupati is secondary discovery only.",
     "No mandatory case citation for an administrative provision without a relevant verified authority. No manufactured cases.",
-    "No actual public route, source approval, legal verification date, text hash or publication permission is created."
+    "No actual public route, source approval, legal verification date, text hash or publication permission is created.",
+    "13 Dec: Tirupati Steels official judgment text verified; previous secondary-only locator superseded. Later-treatment search found 20 Jan 2026 tag order in TANCEM reference, not final larger-Bench determination. No blanket certification of legal currency."
   ],
   "entries": [
     {
@@ -970,7 +980,7 @@
         },
         {
           "label": "Challenge strategy",
-          "explanation": "Identify governing award challenge, statutory deposit and separate enforcement stay. Do not treat writ jurisdiction as conclusively barred or universally available."
+          "explanation": "Identify governing award challenge, statutory deposit and separate enforcement stay. Do not treat writ jurisdiction as conclusively barred or universally available. Tirupati Steels (CA 2941/2022, paras 4–6) confirms the mandatory deposit and discretion to permit instalments for demonstrated undue hardship; instalments are not waiver."
         }
       ],
       "illustrations": [
@@ -1060,7 +1070,7 @@
         },
         {
           "label": "Earlier framework and transition",
-          "explanation": "As at 13 December the older wording still requires separate verified transcription; do not apply the substituted membership test prematurely. Verify amendment section 17 savings and appointment notifications."
+          "explanation": "Earlier subsection (1) requires three to five members from the specified categories, with the Director of Industries or qualifying equivalent officer under clause (i) as Chairperson by subsection (2); subsection (3) delegates composition details, vacancies and procedure to State rules. A separate law member is not mandatory in the same terms as the substituted wording. Earlier text recovered from rendered India Code pages 10–11. Check amendment section 17 savings and appointment notifications before assessing any particular Council."
         }
       ],
       "illustrations": [
@@ -1080,7 +1090,7 @@
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Review original categories, new Joint Director chairperson threshold and law member, section 17 savings and State rules; recheck on 15 December."
+      "remainingReview": "Earlier wording recovered; verify transition, actual appointments and scheduled commencement on 15 December."
     },
     {
       "number": "22",
