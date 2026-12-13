@@ -8,11 +8,13 @@ import {parse} from 'ultrahtml';
 import {querySelector,querySelectorAll} from 'ultrahtml/selector';
 import {decodeHTML} from 'entities';
 import {previewEntries} from '../src/previews/provision-fixtures.mjs';
-const root=new URL('../dist/',import.meta.url),entries=previewEntries();
+import {draftPreview,draftEntries} from '../src/previews/msmed-draft-preview.mjs';
+const root=new URL('../dist/',import.meta.url),entries=draftPreview?draftEntries():previewEntries();
 const text=n=>n?.value!==undefined?decodeHTML(n.value):(n?.children||[]).map(text).join('');
 const index=await readFile(new URL('annotated-reader-preview.html',root),'utf8');
 assert.match(index,/data-provision-preview="true"/);
-assert.deepEqual(entries.map(e=>e.record.number),['1','2','15','15A']);
+assert.equal(entries.length,draftPreview?36:4);
+if(!draftPreview)assert.deepEqual(entries.map(e=>e.record.number),['1','2','15','15A']);
 for(const e of entries){
  assert.ok(index.includes('href="'+e.href+'"'));
  const html=await readFile(new URL(e.href.slice(1),root),'utf8'),doc=parse(html);
@@ -21,7 +23,8 @@ for(const e of entries){
  assert.doesNotMatch(html,/rel="canonical"/);
  assert.equal(text(querySelector(doc,'[data-statutory-text]')),e.snapshot.text);
  assert.equal(querySelectorAll(doc,'h1').length,1);
- assert.equal(querySelectorAll(doc,'[data-provision-item]').length,4);
+ assert.equal(querySelectorAll(doc,'[data-provision-item]').length,entries.length);
+ if(draftPreview){assert.match(html,/data-msmed-draft="true"/);assert.match(html,/Editorial draft — not approved statutory text/);assert.doesNotMatch(html,/· Verified <time/);assert.equal(querySelectorAll(doc,'#legal-status pre.statute-block').length,e.record.draftAlternatives.filter(v=>v.text).length);}
  assert.deepEqual(querySelectorAll(doc,'[data-provision-item]').map(n=>text(n).trim()),entries.map(p=>p.label),'Sidebar must show section numbers only');
  assert.equal(querySelectorAll(doc,'[aria-current="page"]').length,1);
  for(const n of querySelectorAll(doc,'a[href]')){
@@ -32,7 +35,7 @@ for(const e of entries){
  if(e.previous)assert.ok(html.includes('href="'+e.previous.href+'"'));
  if(e.next)assert.ok(html.includes('href="'+e.next.href+'"'));
 }
-console.log('LIB-017B.1: four synthetic provision pages, exact text, ordering, links, noindex, and preview isolation verified.');
+console.log('LIB-017 reader: '+entries.length+' review pages, exact candidate text, ordering, links, noindex and isolation verified.');
 
 // Exercise nested Markdown and worker negotiation entirely in an ephemeral
 // directory/mock asset binding. No synthetic public release is built.
