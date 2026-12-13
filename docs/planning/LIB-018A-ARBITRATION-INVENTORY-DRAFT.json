@@ -1531,11 +1531,162 @@
       "kind": "appendix",
       "status": "pending",
       "notes": "Supplied p52 reproduces 2015 Amendment Act sections 1,26,27. Separate source/context, not another principal Act section or schedule."
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "jammu-and-kashmir",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Omit proviso and Explanation of subsection (1). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part II reference in subsection (3) requires review. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part III reference in subsection (3). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Substitute subsection (1) with twelve months from entering upon reference; omit second and third provisos to subsection (4). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "jammu-and-kashmir",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "status": "pending",
+      "notes": "Adapt subsection (2A) and limitation under subsection (3); six months and sixty days as printed. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "ladakh",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Omit proviso and Explanation of subsection (1). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part II reference in subsection (3) requires review. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Consensual mediation or conciliation; printed Part III reference in subsection (3). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "ladakh",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Substitute subsection (1) with twelve months from entering upon reference; omit second and third provisos to subsection (4). Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "ladakh",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "status": "pending",
+      "notes": "Adapt subsection (2A) and limitation under subsection (3); six months and sixty days as printed. Current applicability, later enactments and savings require separate review; not national wording.",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending"
     }
   ],
   "limitations": [
     "Only arrangement pages 1–4 visually checked; body extraction targeted, not full source verification. Online corroboration PDF screenshots failed. Source SHA256 identifies supplied binary, not independent official byte match.",
     "106 section identities and eight schedule identities are a preliminary coverage count from supplied edition, not a certified count of operative provisions. Include omitted and judicially invalidated entries; subsequent enacted changes may alter final inventory.",
-    "No draft statutory wording or editorial approval, public IDs, registry changes, or release enablement. Final legal currency review on or after 15 December remains separate."
+    "No draft statutory wording or editorial approval, public IDs, registry changes, or release enablement. Final legal currency review on or after 15 December remains separate.",
+    "13 Dec 2026: the 67-page Jammu and Kashmir Central Laws Order and full Ladakh Order have been received. Supplemental territorial inventory now identifies eleven candidates (five each for J&K and Ladakh, one Bihar), in addition to 114 national section/schedule identities. No territorial currency or release approval."
   ]
 }
