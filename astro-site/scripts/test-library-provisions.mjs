@@ -78,3 +78,17 @@ test('inventory tampering rejected',()=>{const r=fixture(),i=catalog([r]);i.inve
 test('stale inventory or parent review rejects release',()=>{const r=fixture(),i=catalog([r]);assert.throws(()=>complete([r],batchApproval([r]),i,'2099-12-31'),/review window/);});
 test('omitted provisions require explicit omission representation and inventory entry',()=>{const r=fixture();r.snapshots[0].status='omitted';assert.throws(()=>validate([r]),/omission notice/);r.snapshots[0].representation='omission-notice';assert.equal(complete([r],batchApproval([r]),catalog([r])).orderedRecords.length,1);const i=catalog([r]);i.inventories[0].inventory.entries[0].disposition='text';i.inventories[0].sha256=recordDigest(i.inventories[0].inventory);assert.throws(()=>complete([r],batchApproval([r]),i),/disposition mismatch/);});
 test('disabled release rejects approved Act inventory',()=>{assert.throws(()=>complete([],{schemaVersion:1,enabled:false,records:[]},catalog([fixture()])),/disabled release/);});
+
+function withFuture(){
+ const r=fixture();
+ Object.assign(r.snapshots[0],{status:'operative',effectiveFrom:'2006-10-02'});
+ const s={...structuredClone(r.snapshots[0]),version:2,status:'awaiting-commencement',effectiveFrom:null,text:'Synthetic enacted alternative.'};s.textSha256=textDigest(s.text);
+ r.snapshots.push(s);r.primaryStatutoryVersion=1;
+ return r;
+}
+const selectedApproval=r=>{const a=approval(r);a.records[0].statutoryVersion=r.primaryStatutoryVersion??r.snapshots.length;return a;};
+test('operative main wording survives newer enacted alternative',()=>{const r=withFuture();const resolved=complete([r],selectedApproval(r),catalog([r]));assert.equal(resolved.orderedRecords[0].primaryStatutoryVersion,1);});
+test('uncommenced alternative cannot replace operative main wording',()=>{const r=withFuture();delete r.primaryStatutoryVersion;const s=r.snapshots[1];r.commentaries.push({...structuredClone(r.commentaries[0]),version:2,statutoryVersion:2,statutorySha256:s.textSha256});assert.throws(()=>complete([r],approval(r),catalog([r])),/cannot displace operative/);});
+test('older primary cannot hide a newer operative version',()=>{const r=withFuture();Object.assign(r.snapshots[1],{status:'operative',effectiveFrom:'2006-10-02'});assert.throws(()=>validate([r]),/older primary/);});
+test('scheduled alternative on effective date requires review',()=>{const r=withFuture();r.snapshots[1].effectiveFrom=asOf;assert.throws(()=>complete([r],selectedApproval(r),catalog([r])),/alternative version requires commencement review/);});
+test('unknown primary version rejected',()=>{const r=withFuture();r.primaryStatutoryVersion=3;assert.throws(()=>validate([r]),/unknown primary statutory version/);});
