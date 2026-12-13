@@ -63,7 +63,8 @@
     "Judgment findings limited to inspected text. Later treatment and larger-Bench outcomes require current verification before release. Tirupati is secondary discovery only.",
     "No mandatory case citation for an administrative provision without a relevant verified authority. No manufactured cases.",
     "No actual public route, source approval, legal verification date, text hash or publication permission is created.",
-    "13 Dec: Tirupati Steels official judgment text verified; previous secondary-only locator superseded. Later-treatment search found 20 Jan 2026 tag order in TANCEM reference, not final larger-Bench determination. No blanket certification of legal currency."
+    "13 Dec: Tirupati Steels official judgment text verified; previous secondary-only locator superseded. Later-treatment search found 20 Jan 2026 tag order in TANCEM reference, not final larger-Bench determination. No blanket certification of legal currency.",
+    "13 Dec targeted dependency review: RBI official HTML and PIB release opened; direct June 2026 Gazette inaccessible. Regulatory references are research-only, not certified implementing rules or release clearance. Section 19 future-release denominator clarified using existing enacted-text draft. Earlier section 8 rendered p8 inspected; no certification of October wording."
   ],
   "entries": [
     {
@@ -438,7 +439,8 @@
       ],
       "qualifications": [
         "Printed October edition wording; confirm against Gazette and operative status.",
-        "Review both substituted subsections, explanation and savings; supplier definition and registration timing authorities."
+        "Review both substituted subsections, explanation and savings; supplier definition and registration timing authorities.",
+        "Earlier section 8 (official India Code printed p8 rendered on 13 December 2026) had a different memorandum framework distinguishing micro/small enterprises and medium enterprises providing services or manufacturing, with separate filing authorities and transitional provisions. Earlier case law must be interpreted against the version applicable to the transaction."
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
@@ -462,6 +464,10 @@
         {
           "label": "Scope",
           "explanation": "Skills, technology, marketing, infrastructure and clusters are listed mechanisms, particularly for micro and small enterprises. A scheme's own conditions govern actual eligibility."
+        },
+        {
+          "label": "TReDS settlement instructions",
+          "explanation": "The June 2026 CPSE settlement instructions were issued under section 9 read with section 10, before insertion of section 15A. Review their continuing effect and consistency under the 2026 Amendment Act saving provision."
         }
       ],
       "illustrations": [
@@ -481,7 +487,12 @@
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Distinguish statutory authority from scheme terms; link sections 12–14."
+      "remainingReview": "Distinguish statutory authority from scheme terms; link sections 12–14.",
+      "regulatorySourceIds": [
+        "rbi",
+        "pib",
+        "notice"
+      ]
     },
     {
       "number": "10",
@@ -501,6 +512,10 @@
         {
           "label": "Application",
           "explanation": "A lender's actual sanction remains subject to applicable directions, eligibility and assessment. The section does not specify a universal loan amount or interest rate."
+        },
+        {
+          "label": "RBI TReDS directions",
+          "explanation": "The RBI issued a consolidated TReDS framework on 23 June 2026 under the Payment and Settlement Systems Act, 2007. Distinguish RBI platform regulation from the MSMED Act obligation imposed on particular buyers. Check later amendments and applicable operational requirements."
         }
       ],
       "illustrations": [
@@ -518,7 +533,12 @@
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Verify applicable RBI directions before discussing specific lending products."
+      "remainingReview": "Verify applicable RBI directions before discussing specific lending products.",
+      "regulatorySourceIds": [
+        "rbi",
+        "pib",
+        "notice"
+      ]
     },
     {
       "number": "11",
@@ -742,6 +762,10 @@
         {
           "label": "Explanation",
           "explanation": "TReDS facilitates financing or discounting trade receivables. Routing obligations and financing arrangements must not be conflated with a general debt waiver."
+        },
+        {
+          "label": "Pre-existing Central instructions",
+          "explanation": "The Ministry's June 2026 notification predates section 15A and concerns operating CPSEs. Mandatory routing of invoices is distinct from requiring the supplier to discount them. The RBI's June 2026 Directions separately govern authorised platforms. Check the surviving effect of the earlier instructions under the saving provision and any later prescribed form and manner."
         }
       ],
       "illustrations": [
@@ -762,7 +786,12 @@
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Central public sector enterprises versus notified other entities; State notifications; RBI-authorised platform; no universal private-buyer mandate."
+      "remainingReview": "Central public sector enterprises versus notified other entities; State notifications; RBI-authorised platform; no universal private-buyer mandate.",
+      "regulatorySourceIds": [
+        "rbi",
+        "pib",
+        "notice"
+      ]
     },
     {
       "number": "16",
@@ -976,7 +1005,7 @@
         },
         {
           "label": "2026 substituted (1)–(3)",
-          "explanation": "The enacted but commencement-dependent wording addresses deposit, minimum release after six months and supplier-address court jurisdiction. Do not import those requirements into earlier wording."
+          "explanation": "The enacted but commencement-dependent wording requires the non-supplier applicant's 75% deposit; the proviso to substituted subsection (2) would require release from the deposit of at least 50% of the amount awarded when the setting-aside application has been pending for more than six months. The denominator is the awarded amount, not the deposited amount. Subsection (3) introduces a supplier-address court jurisdiction rule. None of these new conditions should be imported into the earlier wording until commencement is established."
         },
         {
           "label": "Challenge strategy",
@@ -997,7 +1026,8 @@
       ],
       "qualifications": [
         "Earlier printed wording; later version and commencement reconciliation pending.",
-        "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments."
+        "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments.",
+        "Future-version illustration only: on an award of ₹10 lakh, 50% of the awarded amount is ₹5 lakh, not ₹3.75 lakh (half of the ₹7.5 lakh deposit). This does not establish present entitlement."
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
@@ -1163,6 +1193,10 @@
         {
           "label": "Distinction",
           "explanation": "This reporting mechanism is separate from audited buyer accounts under section 22; check notifications and rules before prescribing a reporting form."
+        },
+        {
+          "label": "Earlier CPSE disclosure regime",
+          "explanation": "The June 2026 Ministry notification, corroborated by the July PIB release, describes CPSE invoice disclosure and statutory auditor certification requirements. Keep that regime distinct from later section 22A and verify the applicable reporting requirements and savings before asserting an operative form."
         }
       ],
       "illustrations": [
@@ -1181,7 +1215,12 @@
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Check Central and State prescribed reporting and entity notifications; distinguish section 22 annual accounts."
+      "remainingReview": "Check Central and State prescribed reporting and entity notifications; distinguish section 22 annual accounts.",
+      "regulatorySourceIds": [
+        "rbi",
+        "pib",
+        "notice"
+      ]
     },
     {
       "number": "23",
@@ -1524,11 +1563,17 @@
       "judgmentIds": [],
       "qualifications": [
         "Printed October edition wording; confirm against Gazette and operative status.",
-        "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated."
+        "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated.",
+        "RBI platform directions issued under the Payment and Settlement Systems Act are not, merely by their existence, rules made under section 29 of the MSMED Act."
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated."
+      "remainingReview": "Reconcile inserted clauses (ba), (da)–(dc), (ea)–(eb); section 18(7) remains separately gated.",
+      "regulatorySourceIds": [
+        "rbi",
+        "pib",
+        "notice"
+      ]
     },
     {
       "number": "30",
@@ -1577,11 +1622,15 @@
       "judgmentIds": [],
       "qualifications": [
         "Printed October edition wording; confirm against Gazette and operative status.",
-        "Verify substituted clauses, preserved other text, local rules and section 21 transition."
+        "Verify substituted clauses, preserved other text, local rules and section 21 transition.",
+        "The Central CPSE instructions do not automatically establish a State-specific routing mandate under section 15A(3); identify the relevant State notification."
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Verify substituted clauses, preserved other text, local rules and section 21 transition."
+      "remainingReview": "Verify substituted clauses, preserved other text, local rules and section 21 transition.",
+      "regulatorySourceIds": [
+        "notice"
+      ]
     },
     {
       "number": "31",
@@ -1665,5 +1714,31 @@
       "statutoryTextClearance": "pending",
       "remainingReview": "Distinguish original repeal/savings from 2026 amendment section 17 and General Clauses Act."
     }
-  ]
+  ],
+  "regulatoryResearch": {
+    "rbi": {
+      "title": "Reserve Bank of India (Trade Receivables Discounting System) Directions, 2026",
+      "date": "2026-06-23",
+      "identifier": "RBI/DPSS/2026-27/406; CO.DPSS.POLC.No.S257/02-01-010/2026-27",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13526",
+      "pinpoint": "Covering communication; Chapter I paragraphs 1–3; Chapters III–IV for operational detail",
+      "verification": "Official HTML opened on 13 December 2026; immediately effective under paragraph 1; issued under Payment and Settlement Systems Act sections 18 and 10(2). Later treatment to check at final gate."
+    },
+    "pib": {
+      "title": "Ministry of MSME: Faster Payments, Stronger MSME — Government Mandates TReDS for Settlement of All MSME Invoices by Central Public Sector Enterprises",
+      "date": "2026-07-10",
+      "identifier": "PIB release 2283195",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2283195&lang=1&reg=48",
+      "pinpoint": "Mandatory settlement; transparency and accountability; supplier financing option",
+      "verification": "Official release opened on 13 December 2026. Corroborates Ministry notification dated 30 June 2026, but does not replace Gazette wording."
+    },
+    "notice": {
+      "title": "S.O. 3507(E) — TReDS settlement instructions under MSMED Act sections 9 and 10",
+      "date": "2026-06-30",
+      "identifier": "CG-DL-E-02072026-273996",
+      "url": "https://egazette.gov.in/WriteReadData/2026/273996.pdf",
+      "corroboration": "https://www.gazettetracker.com/g/CG-DL-E-02072026-273996",
+      "verification": "Gazette locator direct retrieval failed; indexed reproduction and PIB release corroborate routing mandate, optional invoice financing, reporting and auditor certification. Confirm full Gazette, effective date, savings, and later instruments before clearance."
+    }
+  }
 }
