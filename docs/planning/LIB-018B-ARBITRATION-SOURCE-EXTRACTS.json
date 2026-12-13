@@ -2549,7 +2549,8 @@
     "National and territorial wording not merged. Jammu and Kashmir/Ladakh sections 8A/8B and adaptations to sections 29A and 34 are supplemental research candidates; Bihar section 43(3) omission separate.",
     "Section 87 printed but judicial invalidation flagged; Eighth Schedule explicit omission record. No public IDs, verification dates, editorial approvals or release enablement.",
     "Schedule IV must be checked as a two-column table. Standalone numeric editorial markers adjacent to section boundaries removed from end of excerpts; inspect original source to attribute.",
-    "Fourth Schedule structured draft now preserves printed cells and records arithmetic anomaly; actual reader support for structured statutory table needs design/verification before publication."
+    "Fourth Schedule structured draft now preserves printed cells and records arithmetic anomaly; actual reader support for structured statutory table needs design/verification before publication.",
+    "13 December: complete S.O.1123(E) now received; earlier incomplete source superseded for research. Section 1 territorial adaptation candidate identified for both J&K and Ladakh. Do not merge into national text."
   ],
   "visualReview": {
     "date": "2026-12-13",
@@ -2588,9 +2589,24 @@
     },
     "jammuAndKashmir": {
       "notification": "S.O.1123(E), 18 March 2020",
-      "status": "incomplete supplied PDF, only printed pp34,62; relevant Arbitration Act schedule absent",
-      "sha256": "d263d7d5289edea3a4ad356fbc3db02d05568f83ac833760468f0c34e40b84b5",
-      "otherUpload": "S.O.1229(E), 31 March 2020, Adaptation of State Laws, not the requested Central Laws order."
+      "status": "Complete supplied 67-page Gazette received; English pages 34–37 extracted, pages 35–37 visually inspected; territorial currency pending",
+      "sha256": "3d0d5c462e64299f7194f5365537eeb0079afdb585a3f9e1dd9a6ceaae0323b3",
+      "otherUpload": "S.O.1229(E), 31 March 2020, Adaptation of State Laws, not the requested Central Laws order.",
+      "filename": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020(1).pdf",
+      "gazetteIdentifier": "CG-DL-E-18032020-218770",
+      "issue": 1016,
+      "pages": 67,
+      "bytes": 2323975,
+      "pinpoint": "Paragraphs 1–6, p34; Schedule entry 4, pp35–37",
+      "findings": [
+        "Paragraph 1(2) provides immediate commencement. Paragraphs 5 and 6 contain savings.",
+        "Section 1(1): omit proviso and Explanation.",
+        "Sections 8A and 8B inserted for consensual mediation or conciliation references during proceedings under sections 9/11 and 34/37 respectively.",
+        "Section 8A(3) prints Part II; section 8B(3) prints Part III. Subsections 8A(2)(g) and 8B(2)(g) refer to clauses (iii), (iv), (v) although preceding clauses use letters. Preserve printed text and flag cross-reference discrepancies.",
+        "Section 29A(1): twelve months from entering upon reference, defined by written notice of appointment; omit second and third provisos to subsection (4).",
+        "Section 34: insertion of subsection (2A) as printed; subsection (3) six months and proviso sixty days."
+      ],
+      "limitations": "Supplied binary fingerprint only, official-byte match and signature validation not performed. No determination of continuing applicability or superseding legislation."
     },
     "hcc": {
       "sha256": "de5788e48fe5a992741479bafc165811795a8e5b8022e1c9d4b6895d36c377a4",
@@ -2600,6 +2616,6 @@
       "sha256": "2ab4a2e74b0a6d8c74af2b370546b9f6780a66940b4eb68d40c90b6cb234d3fc",
       "finding": "Sixth Schedule p25 confirmed; supplied S.O.4384(E) p2 does not commence s61 or s62. Later commencement search remains necessary."
     },
-    "clearance": "pending"
+    "clearance": "pending legal currency and editorial clearance"
   }
 }
