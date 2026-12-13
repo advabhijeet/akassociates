@@ -1,0 +1,2249 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-first-pass-original-commentary",
+  "preparedOn": "2026-12-13",
+  "transcriptionBlobSha": "293564667f575452c6bd504e1661788ddf5e0b5f",
+  "entries": [
+    {
+      "kind": "section",
+      "number": "1",
+      "territory": "india",
+      "heading": "Short title, extent and commencement",
+      "part": "Preliminary",
+      "sourcePages": [
+        5
+      ],
+      "explanation": "Identify the Act, territorial extent and commencement separately. The supplied text incorporates a territorial omission and cannot alone certify the national extent clause. The commencement notification is distinct from assent.",
+      "subsectionGuide": "(1) short title; (2) territorial extent and omitted apparatus; (3) commencement by notification.",
+      "illustrations": [
+        "For an arbitration involving Ladakh, check the adaptation order and its continuing effect, rather than infer the applicable wording from the national heading."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "2"
+        },
+        {
+          "kind": "section",
+          "number": "43"
+        },
+        {
+          "kind": "section",
+          "number": "85"
+        }
+      ],
+      "qualifications": [
+        "Printed p5 incorporates territorial omission of proviso and Explanation in subsection (2), despite territorial footnote. National extent/adaptation history must be reconstructed from original Act and subsequent instruments; this candidate is not certified national wording. Omission symbols retained."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "2",
+      "territory": "india",
+      "heading": "Definitions",
+      "part": "I",
+      "sourcePages": [
+        5,
+        6,
+        7
+      ],
+      "explanation": "The definitions control Part I, including the court, arbitration agreement, award and international commercial arbitration. Distinguish the juridical place of arbitration from nationality of parties, and apply the foreign-seat proviso only within its stated conditions.",
+      "subsectionGuide": "(1) definitions including court and international commercial arbitration; (2) territorial reach and specified foreign-seat exceptions; (3) non-arbitrable disputes under other law; (4)–(9) statutory arbitration, incorporated rules and interpretation.",
+      "illustrations": [
+        "An award arising from an India-seated international commercial arbitration is not automatically a foreign award; assess the relevant statutory definition."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "7"
+        },
+        {
+          "kind": "section",
+          "number": "9"
+        },
+        {
+          "kind": "section",
+          "number": "20"
+        },
+        {
+          "kind": "section",
+          "number": "28"
+        },
+        {
+          "kind": "section",
+          "number": "44"
+        }
+      ],
+      "qualifications": [
+        "Preserve the omission of 'a company or' separately; verify 2019 enacted alternatives and commencement."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "3",
+      "territory": "india",
+      "heading": "Receipt of written communications",
+      "part": "I",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "The deemed-receipt framework is subject to party agreement. Where ordinary delivery locations cannot be found after reasonable inquiry, the specified recorded attempt to the last known address becomes relevant. Judicial proceedings are excluded.",
+      "subsectionGuide": "(1) delivery and fallback methods; (2) date of receipt; (3) judicial communications excluded.",
+      "illustrations": [
+        "Keep the returned envelope, tracking record and evidence of address inquiries when invoking arbitration; do not assume a judicial summons follows the same rule."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "43"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "4",
+      "territory": "india",
+      "heading": "Waiver of right to object",
+      "part": "I",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "A party who knows of breach of a derogable provision or contractual procedural requirement and proceeds without timely objection may waive that objection. Mandatory statutory protections require separate analysis.",
+      "subsectionGuide": "Knowledge, derogability, continued participation and failure to object within the stipulated or reasonable time are cumulative considerations.",
+      "illustrations": [
+        "A party participating without objection to an agreed procedural variation may face waiver; distinguish statutory ineligibility under section 12(5)."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "13"
+        },
+        {
+          "kind": "section",
+          "number": "16"
+        },
+        {
+          "kind": "section",
+          "number": "19"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "5",
+      "territory": "india",
+      "heading": "Extent of judicial intervention",
+      "part": "I",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "Judicial intervention in matters governed by Part I is limited to statutory gateways. It does not abolish the court functions expressly provided elsewhere or determine every constitutional-remedy question.",
+      "subsectionGuide": "Identify the applicable gateway rather than invoke general supervisory jurisdiction.",
+      "illustrations": [
+        "A party seeking asset preservation should identify section 9, not ask a civil court to supervise routine arbitral case management."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "8"
+        },
+        {
+          "kind": "section",
+          "number": "9"
+        },
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "27"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "6",
+      "territory": "india",
+      "heading": "Administrative assistance",
+      "part": "I",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "The parties, or the tribunal with their consent, may arrange suitable administrative assistance. Assistance supports proceedings without transferring adjudicatory responsibility.",
+      "subsectionGuide": "Consent and suitability are the key conditions.",
+      "illustrations": [
+        "An institution may administer hearings and document circulation while the appointed tribunal decides the merits."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "19"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "7",
+      "territory": "india",
+      "heading": "Arbitration agreement",
+      "part": "I",
+      "sourcePages": [
+        7,
+        8
+      ],
+      "explanation": "An arbitration agreement concerns disputes arising from a defined legal relationship. It must be in writing, but the statutory writing requirement can be satisfied by specified exchanges, undisputed pleadings or qualifying incorporation by reference.",
+      "subsectionGuide": "(1) scope; (2) clause or separate agreement; (3) writing; (4) recognised forms; (5) incorporation by reference.",
+      "illustrations": [
+        "If a purchase order refers to general conditions, examine whether the reference makes the arbitration clause part of the written contract."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "8"
+        },
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "16"
+        },
+        {
+          "kind": "section",
+          "number": "45"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "8",
+      "territory": "india",
+      "heading": "Power to refer parties to arbitration where there is an arbitration agreement",
+      "part": "I",
+      "sourcePages": [
+        8
+      ],
+      "explanation": "The judicial authority must assess the arbitration referral request within the statutory timing and prima facie validity framework. Document production and continuation of arbitration while the request is pending are separate issues.",
+      "subsectionGuide": "(1) referral and first substantive statement timing; (2) agreement or certified copy and document-production proviso; (3) parallel arbitral progress.",
+      "illustrations": [
+        "A defendant seeking referral should raise it before the relevant substantive submission and secure the agreement or explain why the opposing party holds it."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "7"
+        },
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "16"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "9",
+      "territory": "india",
+      "heading": "Interim measures, etc., by Court",
+      "part": "I",
+      "sourcePages": [
+        10
+      ],
+      "explanation": "Court interim protection can precede or accompany arbitration or follow the award before enforcement. Once the tribunal is constituted, the court ordinarily requires a finding that the section 17 remedy may not be efficacious.",
+      "subsectionGuide": "(1) categories of protective orders; (2) ninety-day commencement requirement or further time allowed; (3) post-constitution restraint.",
+      "illustrations": [
+        "A supplier fears disposal of disputed goods before a tribunal exists; seek a narrowly tailored preservation order and track commencement requirements."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "17"
+        },
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "10",
+      "territory": "india",
+      "heading": "Number of arbitrators",
+      "part": "I",
+      "sourcePages": [
+        10
+      ],
+      "explanation": "Parties may choose the number of arbitrators subject to the statutory odd-number requirement; absent determination, a sole arbitrator is the default. Consequences of an irregular constitution require separate judicial analysis.",
+      "subsectionGuide": "(1) party autonomy and statutory restriction; (2) default sole arbitrator.",
+      "illustrations": [
+        "A contract silent on tribunal size ordinarily begins with the sole-arbitrator rule, not a three-member panel."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "29"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "11",
+      "territory": "india",
+      "heading": "Appointment of arbitrators",
+      "part": "I",
+      "sourcePages": [
+        10,
+        11,
+        12
+      ],
+      "explanation": "The supplied version preserves the court-based appointment mechanism. Examine the agreed procedure, default events, appropriate court and independence safeguards. Do not assume the enacted 2019 institutional substitution has commenced.",
+      "subsectionGuide": "(1) nationality; (2)–(6) agreed and default procedures; (6A) examination scope in printed version; (7)–(14) finality, disclosure, nationality, schemes, jurisdiction, expedition and fees.",
+      "illustrations": [
+        "After a valid appointment request fails, establish receipt, contractual procedure, appropriate court and limitation for the appointment application separately from limitation of claims."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "7"
+        },
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "14"
+        },
+        {
+          "kind": "section",
+          "number": "15"
+        },
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "43"
+        },
+        {
+          "kind": "section",
+          "number": "11A"
+        }
+      ],
+      "qualifications": [
+        "Printed court-appointment regime retained; 2019 institutional appointment substitution and commencement unresolved."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "11A",
+      "territory": "india",
+      "heading": "Power of Central Government to amend Fourth Schedule",
+      "part": "I",
+      "sourcePages": [
+        12
+      ],
+      "explanation": "Central Government may amend the Fourth Schedule by Gazette notification, subject to the specified parliamentary procedure. A proposed fee schedule is not effective merely because it is circulated.",
+      "subsectionGuide": "(1) notification power; (2) laying and modification procedure.",
+      "illustrations": [
+        "Before applying a model fee table, verify whether a valid amending notification has changed it."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "84"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "12",
+      "territory": "india",
+      "heading": "Grounds for challenge",
+      "part": "I",
+      "sourcePages": [
+        12,
+        13
+      ],
+      "explanation": "Disclosure of circumstances affecting independence, impartiality or ability to devote time is distinct from challenge grounds and statutory ineligibility. The Fifth, Sixth and Seventh Schedules perform different functions.",
+      "subsectionGuide": "(1) disclosure; (2) continuing disclosure; (3) challenge grounds; (4) restrictions on challenge by appointing party; (5) ineligibility and express post-dispute written waiver.",
+      "illustrations": [
+        "A proposed arbitrator has an ongoing relationship with one party; inspect disclosure, Fifth Schedule and Seventh Schedule independently before appointment."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "13"
+        },
+        {
+          "kind": "section",
+          "number": "14"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "13",
+      "territory": "india",
+      "heading": "Challenge procedure",
+      "part": "I",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "The agreed challenge procedure prevails within statutory limits. The default challenge is submitted in writing within fifteen days of the relevant knowledge. An unsuccessful challenge ordinarily proceeds to an award and subsequent section 34 challenge.",
+      "subsectionGuide": "(1) agreed procedure; (2) default time and reasons; (3) tribunal decision unless withdrawal or agreement; (4)–(6) continued proceedings, setting aside and fees.",
+      "illustrations": [
+        "Document when the conflict became known and distinguish a section 13 challenge from a section 14 mandate issue."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "14"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "14",
+      "territory": "india",
+      "heading": "Failure or impossibility to act",
+      "part": "I",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "Mandate termination concerns legal or factual inability, undue delay and withdrawal or agreement as specified. A controversy on the stated grounds may be referred to court under subsection (2).",
+      "subsectionGuide": "(1) grounds and substitution; (2) court decision on controversy; (3) withdrawal not admission.",
+      "illustrations": [
+        "If an arbitrator becomes legally ineligible, identify the appropriate mandate remedy rather than automatically wait for a final award."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "13"
+        },
+        {
+          "kind": "section",
+          "number": "15"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "15",
+      "territory": "india",
+      "heading": "Termination of mandate and substitution of arbitrator",
+      "part": "I",
+      "sourcePages": [
+        13,
+        14
+      ],
+      "explanation": "A terminated mandate ordinarily leads to replacement under the rules applicable to the original appointment. Earlier hearings may be repeated at the tribunal's discretion unless otherwise agreed; composition change does not alone invalidate earlier orders.",
+      "subsectionGuide": "(1) additional termination events; (2) replacement procedure; (3) hearings; (4) continuity of orders.",
+      "illustrations": [
+        "When a member resigns, verify the original appointment procedure and obtain procedural directions on whether evidence must be reheard."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "14"
+        },
+        {
+          "kind": "section",
+          "number": "29"
+        },
+        {
+          "kind": "section",
+          "number": "32"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "16",
+      "territory": "india",
+      "heading": "Competence of arbitral tribunal to rule on its jurisdiction",
+      "part": "I",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "The tribunal may determine its jurisdiction and the arbitration clause is treated as independent of the contract. Timely objections to jurisdiction or excess of authority are required; rejection and acceptance lead to different challenge routes.",
+      "subsectionGuide": "(1) competence and separability; (2)–(4) timing and late objections; (5) continuation after rejection; (6) section 34 recourse.",
+      "illustrations": [
+        "If the tribunal rejects a jurisdiction objection and makes an award, consider section 34; if it accepts the specified plea, inspect section 37(2)(a)."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "7"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "17",
+      "territory": "india",
+      "heading": "Interim measures ordered by arbitral tribunal",
+      "part": "I",
+      "sourcePages": [
+        14,
+        15
+      ],
+      "explanation": "The tribunal may grant specified interim protective measures during proceedings. Its order is enforceable as a court order under the stated mechanism. The printed omission of post-award words must be read with the 2019 amendment.",
+      "subsectionGuide": "(1) measures and power; (2) enforceability subject to appeal.",
+      "illustrations": [
+        "Where a tribunal is functioning, seek security or preservation from it when efficacious; distinguish enforcement of its order from an appeal."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "9"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "Omitted words indicated by stars in source; punctuation spacing only normalized. Confirm 2019 amendment."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "18",
+      "territory": "india",
+      "heading": "Equal treatment of parties",
+      "part": "I",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Equal treatment and a full opportunity to present the case constrain arbitral procedural discretion. The source's unusual phrase 'this case' is retained pending original-source checking.",
+      "subsectionGuide": "Single substantive safeguard; read with hearing and evidence rules.",
+      "illustrations": [
+        "If one party submits a decisive expert report, provide the other party a fair opportunity to respond."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "19"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        },
+        {
+          "kind": "section",
+          "number": "26"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualifications": [
+        "Printed 'this case' retained without correcting to 'his case'; check original Gazette."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "19",
+      "territory": "india",
+      "heading": "Determination of rules of procedure",
+      "part": "I",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "The tribunal is not bound by the specified procedural and evidence statutes in the manner of a civil court. Party-agreed procedure and tribunal discretion remain subject to Part I and fairness.",
+      "subsectionGuide": "(1) procedural flexibility; (2) agreed procedure; (3) default discretion; (4) evidence assessment.",
+      "illustrations": [
+        "A tribunal may adopt a document-production protocol rather than mechanically reproduce civil discovery, but cannot deny a fair hearing."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "18"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        },
+        {
+          "kind": "section",
+          "number": "27"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "20",
+      "territory": "india",
+      "heading": "Place of arbitration",
+      "part": "I",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Parties may agree on the place of arbitration; failing agreement, the tribunal determines it. Meetings elsewhere are separately permitted. Distinguish juridical seat from hearing venue through contract and applicable case law.",
+      "subsectionGuide": "(1) agreement; (2) tribunal determination; (3) other meeting locations.",
+      "illustrations": [
+        "A Delhi-seated arbitration may hold a witness hearing in Patna without necessarily changing the seat."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "2"
+        },
+        {
+          "kind": "section",
+          "number": "28"
+        },
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "42"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "21",
+      "territory": "india",
+      "heading": "Commencement of arbitral proceedings",
+      "part": "I",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Unless otherwise agreed, proceedings for a particular dispute commence upon receipt of the request to refer that dispute to arbitration. Distinguish dispatch, receipt, appointment and pleadings completion.",
+      "subsectionGuide": "Single commencement rule; connect service and limitation.",
+      "illustrations": [
+        "Retain evidence of the date the respondent received the notice, and identify the disputes included in it."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "3"
+        },
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "29A"
+        },
+        {
+          "kind": "section",
+          "number": "43"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "22",
+      "territory": "india",
+      "heading": "Language",
+      "part": "I",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Parties may choose the language; otherwise the tribunal determines it. The choice ordinarily governs written statements, hearings and awards, with translation directions available.",
+      "subsectionGuide": "(1) agreement; (2) default; (3) scope; (4) translations.",
+      "illustrations": [
+        "If invoices are in Hindi but the proceeding is in English, obtain directions on translations rather than assume original documents are inadmissible."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "19"
+        },
+        {
+          "kind": "section",
+          "number": "23"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "23",
+      "territory": "india",
+      "heading": "Statements of claim and defence",
+      "part": "I",
+      "sourcePages": [
+        15,
+        16
+      ],
+      "explanation": "Pleadings define the factual claim, issues, relief and defence. Counterclaims and set-off must fall within the agreement. The printed six-month pleadings deadline connects to section 29A.",
+      "subsectionGuide": "(1) statements and relief; (2) documentary support; (2A) counterclaim/set-off; (3) amendment; (4) completion deadline.",
+      "illustrations": [
+        "A contractor pleads unpaid bills and the employer counterclaims for delay; identify each claim, supporting records and scope of submission."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "7"
+        },
+        {
+          "kind": "section",
+          "number": "16"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        },
+        {
+          "kind": "section",
+          "number": "25"
+        },
+        {
+          "kind": "section",
+          "number": "29A"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "24",
+      "territory": "india",
+      "heading": "Hearings and written proceedings",
+      "part": "I",
+      "sourcePages": [
+        16
+      ],
+      "explanation": "The tribunal determines oral or document-only proceedings unless otherwise agreed, subject to hearing requests and statutory safeguards. Notice and exchange of material preserve adversarial fairness.",
+      "subsectionGuide": "(1) hearings, day-to-day effort and adjournment provisos; (2) notice; (3) communication of material.",
+      "illustrations": [
+        "A party asking for cross-examination should explain its relevance and preserve the request and procedural ruling."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "18"
+        },
+        {
+          "kind": "section",
+          "number": "19"
+        },
+        {
+          "kind": "section",
+          "number": "25"
+        },
+        {
+          "kind": "section",
+          "number": "26"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "25",
+      "territory": "india",
+      "heading": "Default of a party",
+      "part": "I",
+      "sourcePages": [
+        16
+      ],
+      "explanation": "Unexcused defaults have different consequences: claim non-submission may terminate proceedings, defence non-submission is not itself admission and absence may permit a decision on available evidence.",
+      "subsectionGuide": "Clauses (a)–(c) separately govern claim, defence and hearing/evidence default.",
+      "illustrations": [
+        "A respondent's absence does not dispense with the claimant's proof of contractual entitlement and quantum."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "23"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        },
+        {
+          "kind": "section",
+          "number": "32"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "26",
+      "territory": "india",
+      "heading": "Expert appointed by arbitral tribunal",
+      "part": "I",
+      "sourcePages": [
+        16
+      ],
+      "explanation": "The body text authorises tribunal-appointed experts and access to relevant information. Parties may question the expert and examine supporting materials in the circumstances specified. This is not the 2015 amending Act's section 26.",
+      "subsectionGuide": "(1) appointment and information; (2) participation and questioning; (3) examination of supporting material.",
+      "illustrations": [
+        "For a disputed quantity survey, request a defined expert mandate and opportunity to test the report."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "18"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        },
+        {
+          "kind": "section",
+          "number": "27"
+        }
+      ],
+      "qualifications": [
+        "Contents marks omitted, but body p16 contains substantive expert provision; preserve body wording."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "27",
+      "territory": "india",
+      "heading": "Court assistance in taking evidence",
+      "part": "I",
+      "sourcePages": [
+        16,
+        17
+      ],
+      "explanation": "The tribunal or a party with its approval may seek court assistance in taking evidence. The application identifies parties, dispute and evidence. Court processes and consequences of non-compliance are specified.",
+      "subsectionGuide": "(1) standing and approval; (2) particulars; (3)–(6) court powers, process and compliance.",
+      "illustrations": [
+        "If a third-party custodian will not produce relevant records voluntarily, seek tribunal approval before a court evidence application."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "19"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        },
+        {
+          "kind": "section",
+          "number": "26"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "28",
+      "territory": "india",
+      "heading": "Rules applicable to substance of dispute",
+      "part": "I",
+      "sourcePages": [
+        17
+      ],
+      "explanation": "The applicable substantive law differs between India-seated domestic and international commercial arbitration. Equity-based decision requires express authority; contract terms and trade usages must be considered.",
+      "subsectionGuide": "(1)(a) domestic law; (1)(b) international commercial choice; (2) ex aequo et bono; (3) contract and usages.",
+      "illustrations": [
+        "A tribunal cannot disregard contractual pricing solely because it considers a different price fair without statutory or contractual justification."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "2"
+        },
+        {
+          "kind": "section",
+          "number": "20"
+        },
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "29",
+      "territory": "india",
+      "heading": "Decision making by panel of arbitrators",
+      "part": "I",
+      "sourcePages": [
+        17
+      ],
+      "explanation": "A multi-member tribunal ordinarily decides by majority of all members. Procedural matters may be decided by the presiding arbitrator if authorised.",
+      "subsectionGuide": "(1) majority; (2) procedural authority.",
+      "illustrations": [
+        "A three-member tribunal may authorise its chair to settle routine scheduling, while substantive findings follow majority decision-making."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "10"
+        },
+        {
+          "kind": "section",
+          "number": "19"
+        },
+        {
+          "kind": "section",
+          "number": "31"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "29A",
+      "territory": "india",
+      "heading": "Time limit for arbitral award",
+      "part": "I",
+      "sourcePages": [
+        17,
+        18
+      ],
+      "explanation": "The printed national version distinguishes domestic award timing from the endeavour applicable to international commercial arbitration. Consent extension and court extension are distinct, with potential mandate, fee and substitution consequences.",
+      "subsectionGuide": "(1) completion-of-pleadings clock and international proviso; (2) incentive; (3) consent extension; (4)–(9) court extension, pending application, fees, substitution and disposal.",
+      "illustrations": [
+        "Maintain a chronology of appointment notice, pleadings completion, consent extension and court application; do not import the territorial entering-upon-reference clock."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "23"
+        },
+        {
+          "kind": "section",
+          "number": "29B"
+        },
+        {
+          "kind": "section",
+          "number": "32"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "29B",
+      "territory": "india",
+      "heading": "Fast track procedure",
+      "part": "I",
+      "sourcePages": [
+        18,
+        19
+      ],
+      "explanation": "Parties may agree in writing before or at appointment to the statutory fast-track procedure. Document-based adjudication is the norm, subject to the specified oral hearing exceptions and accelerated award timing.",
+      "subsectionGuide": "(1)–(2) consent and sole arbitrator option; (3) procedure; (4)–(6) six-month award, extension and fees.",
+      "illustrations": [
+        "A straightforward invoice dispute may suit a written fast-track agreement, but contested oral evidence may require a hearing under the statutory exceptions."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "19"
+        },
+        {
+          "kind": "section",
+          "number": "24"
+        },
+        {
+          "kind": "section",
+          "number": "29A"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "30",
+      "territory": "india",
+      "heading": "Settlement",
+      "part": "I",
+      "sourcePages": [
+        19
+      ],
+      "explanation": "Settlement is compatible with arbitration. With consent, settlement methods may be used; a settlement may be recorded as an award on agreed terms if requested and not objected to by the tribunal.",
+      "subsectionGuide": "(1) settlement encouragement; (2) termination and agreed award; (3) form; (4) status and effect.",
+      "illustrations": [
+        "A negotiated payment schedule can be recorded in an agreed-terms award if statutory requirements are met."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "32"
+        },
+        {
+          "kind": "section",
+          "number": "73"
+        },
+        {
+          "kind": "section",
+          "number": "74"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "31",
+      "territory": "india",
+      "heading": "Form and contents of arbitral award",
+      "part": "I",
+      "sourcePages": [
+        19,
+        20
+      ],
+      "explanation": "The award must satisfy writing, signature, reasons where required, date, place and delivery requirements. Interest and costs have separate rules. The supplied costs Explanation is a source discrepancy requiring reconciliation.",
+      "subsectionGuide": "(1)–(2) signatures; (3) reasons; (4) date/place; (5) signed copy; (6) interim award; (7) interest; (8) costs.",
+      "illustrations": [
+        "Record receipt of the signed award; distinguish pre-award and post-award interest and the independent costs decision."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "30"
+        },
+        {
+          "kind": "section",
+          "number": "31A"
+        },
+        {
+          "kind": "section",
+          "number": "33"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        }
+      ],
+      "qualifications": [
+        "Printed p20 retains Explanation referring to clause (a) after substituted subsection (8). Supplied 2015 Amendment Act p8 section 16(ii) substitutes subsection (8) with a single sentence referring to section 31A. Do not silently remove or certify the retained Explanation; check original amendment and consolidation."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "31A",
+      "territory": "india",
+      "heading": "Regime for costs",
+      "part": "I",
+      "sourcePages": [
+        20,
+        21
+      ],
+      "explanation": "Costs may be fixed by the court or tribunal, generally following the event unless reasons support a different order. Conduct, partial success, frivolous counterclaims and settlement offers are relevant statutory considerations.",
+      "subsectionGuide": "(1) costs and definition; (2) general rule; (3) relevant circumstances; (4) forms of order; (5) post-dispute costs agreement requirement.",
+      "illustrations": [
+        "A claimant succeeds on liability but fails on several inflated heads; the costs decision may reflect partial success and conduct."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "38"
+        },
+        {
+          "kind": "section",
+          "number": "39"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "32",
+      "territory": "india",
+      "heading": "Termination of proceedings",
+      "part": "I",
+      "sourcePages": [
+        21
+      ],
+      "explanation": "The final award or statutory termination order ends proceedings. Withdrawal, agreed termination or unnecessary/impossible continuation are distinct grounds, with a respondent-interest exception to withdrawal.",
+      "subsectionGuide": "(1) modes; (2) grounds; (3) mandate subject to sections 33 and 34(4).",
+      "illustrations": [
+        "If a claimant withdraws, examine any respondent interest in final settlement before terminating the reference."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "25"
+        },
+        {
+          "kind": "section",
+          "number": "30"
+        },
+        {
+          "kind": "section",
+          "number": "33"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "33",
+      "territory": "india",
+      "heading": "Correction and interpretation of award; additional award",
+      "part": "I",
+      "sourcePages": [
+        21
+      ],
+      "explanation": "Correction of computational, clerical or similar errors, agreed interpretation and additional awards for omitted claims are limited remedies, not general merits review.",
+      "subsectionGuide": "(1) party request and notice; (2) decision period; (3) own-initiative correction; (4)–(5) additional award; (6) extension; (7) form.",
+      "illustrations": [
+        "If an award omits a pleaded claim entirely, assess the additional-award procedure rather than seek a substantive reconsideration of a decided claim."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "32"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "34",
+      "territory": "india",
+      "heading": "Application for setting aside arbitral awards",
+      "part": "I",
+      "sourcePages": [
+        21,
+        22,
+        23
+      ],
+      "explanation": "Setting aside is a statutory supervisory remedy, not a merits appeal. Distinguish party-proved grounds, court grounds, domestic patent illegality, limitation and adjournment to permit curative action. Current modification jurisprudence must be checked separately.",
+      "subsectionGuide": "(1) exclusive recourse; (2) grounds and public policy; (2A) patent illegality; (3) limitation; (4) curative adjournment; (5)–(6) notice and disposal.",
+      "illustrations": [
+        "A losing party alleging an erroneous interpretation should identify an actual statutory ground and calculate time from receipt or disposal of a qualifying section 33 request, not from dissatisfaction with the result."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "16"
+        },
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "33"
+        },
+        {
+          "kind": "section",
+          "number": "35"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "National provision and territorial modifications remain separate; current interpretation and amendments pending."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "35",
+      "territory": "india",
+      "heading": "Finality of arbitral awards",
+      "part": "I",
+      "sourcePages": [
+        23
+      ],
+      "explanation": "An award is final and binding on the parties and persons claiming under them, subject to Part I. Finality does not dispense with statutory challenge or enforcement requirements.",
+      "subsectionGuide": "Single rule of binding effect.",
+      "illustrations": [
+        "A successor claiming through a party may be bound, subject to the applicable legal relationship and challenge provisions."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "40"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "36",
+      "territory": "india",
+      "heading": "Enforcement",
+      "part": "I",
+      "sourcePages": [
+        23,
+        24
+      ],
+      "explanation": "An award becomes enforceable as a decree under the prescribed framework; filing a section 34 application does not itself stay enforcement. The 2021 proviso addresses unconditional stay on the stated prima facie fraud/corruption findings.",
+      "subsectionGuide": "(1) enforcement; (2) separate stay application; (3) conditions, money-award considerations and fraud/corruption proviso.",
+      "illustrations": [
+        "A judgment debtor files section 34 but obtains no stay: distinguish the pending challenge from enforceability and any separate stay order."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "35"
+        },
+        {
+          "kind": "section",
+          "number": "37"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "37",
+      "territory": "india",
+      "heading": "Appealable orders",
+      "part": "I",
+      "sourcePages": [
+        24
+      ],
+      "explanation": "Appeals lie only from the enumerated court and tribunal orders. No second appeal lies under the section, while Supreme Court rights are preserved. Determine limitation and scope separately.",
+      "subsectionGuide": "(1) listed court orders; (2) specified tribunal orders; (3) second appeal restriction.",
+      "illustrations": [
+        "A tribunal's rejection of a jurisdiction objection is not equivalent to acceptance of that objection for section 37 purposes."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "8"
+        },
+        {
+          "kind": "section",
+          "number": "9"
+        },
+        {
+          "kind": "section",
+          "number": "16"
+        },
+        {
+          "kind": "section",
+          "number": "17"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "38",
+      "territory": "india",
+      "heading": "Deposits",
+      "part": "I",
+      "sourcePages": [
+        24
+      ],
+      "explanation": "Deposits fund anticipated arbitral costs. Separate deposits for claim and counterclaim may be fixed, and one party may pay another's share. Non-payment can lead to suspension or termination of the relevant claim.",
+      "subsectionGuide": "(1) advance and separate deposits; (2) shares and default; (3) accounting and refund.",
+      "illustrations": [
+        "If the respondent declines its share, the claimant may pay it to keep its claim proceeding; distinguish deposit from final allocation of costs."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "31A"
+        },
+        {
+          "kind": "section",
+          "number": "39"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "39",
+      "territory": "india",
+      "heading": "Lien on arbitral award and deposits as to costs",
+      "part": "I",
+      "sourcePages": [
+        25
+      ],
+      "explanation": "The tribunal's lien for unpaid costs is subject to agreement and statutory court intervention. The court can direct delivery upon deposit into court and determine reasonable costs, subject to the written-fee-agreement restriction.",
+      "subsectionGuide": "(1) lien; (2) court delivery/payment; (3) eligibility and hearing; (4) insufficient costs provision.",
+      "illustrations": [
+        "If an award is withheld for disputed fees, examine the written fee agreement before choosing the statutory court route."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31A"
+        },
+        {
+          "kind": "section",
+          "number": "38"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "40",
+      "territory": "india",
+      "heading": "Arbitration agreement not to be discharged by death of party thereto",
+      "part": "I",
+      "sourcePages": [
+        25
+      ],
+      "explanation": "Death does not automatically discharge the arbitration agreement; legal representatives may enforce it or be bound, and the arbitrator's mandate is not ended merely by death of the appointing party. Rights extinguished by death remain excluded.",
+      "subsectionGuide": "(1) survival; (2) mandate; (3) rights extinguished by death.",
+      "illustrations": [
+        "Where a contractor dies, determine whether the underlying claim survives and identify legal representatives before continuing."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "15"
+        },
+        {
+          "kind": "section",
+          "number": "35"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "41",
+      "territory": "india",
+      "heading": "Provisions in case of insolvency",
+      "part": "I",
+      "sourcePages": [
+        25
+      ],
+      "explanation": "The printed insolvency framework addresses adoption of contracts by receivers and judicial reference of matters connected with insolvency proceedings. Modern insolvency legislation and moratorium/arbitrability questions require independent review.",
+      "subsectionGuide": "(1) adopted contract; (2) judicial reference; (3) receiver definition.",
+      "illustrations": [
+        "Before pursuing arbitration against an insolvent company, check the applicable insolvency regime and moratorium, not only the historic receiver provision."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "7"
+        },
+        {
+          "kind": "section",
+          "number": "16"
+        },
+        {
+          "kind": "section",
+          "number": "43"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "42",
+      "territory": "india",
+      "heading": "Jurisdiction",
+      "part": "I",
+      "sourcePages": [
+        25
+      ],
+      "explanation": "Once a competent court receives a qualifying Part I application concerning the arbitration agreement, the section centralises specified subsequent applications. Whether the first application qualifies and the court was competent require judicial analysis.",
+      "subsectionGuide": "Single jurisdiction-concentration rule.",
+      "illustrations": [
+        "Identify the earlier court proceeding and its statutory basis before choosing a court for a later challenge."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "2"
+        },
+        {
+          "kind": "section",
+          "number": "9"
+        },
+        {
+          "kind": "section",
+          "number": "11"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "42A",
+      "territory": "india",
+      "heading": "Confidentiality of information",
+      "part": "I",
+      "sourcePages": [
+        25
+      ],
+      "explanation": "The printed confidentiality duty binds arbitrators, institutions and parties, with the stated award-disclosure exception for implementation and enforcement. Do not infer unrestricted publication of proceedings or confidential awards.",
+      "subsectionGuide": "Single confidentiality rule; examine interaction with mandatory disclosure and depository provisions.",
+      "illustrations": [
+        "A party relying on an award for execution should disclose only what the applicable process requires; unrelated public circulation is a different question."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "31"
+        },
+        {
+          "kind": "section",
+          "number": "36"
+        },
+        {
+          "kind": "section",
+          "number": "43K"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "42B",
+      "territory": "india",
+      "heading": "Protection of action taken in good faith",
+      "part": "I",
+      "sourcePages": [
+        25
+      ],
+      "explanation": "Protection is confined to acts done or intended in good faith under the Act, rules or regulations. It is not blanket immunity for every act or a bar to statutory challenge.",
+      "subsectionGuide": "Single good-faith protection.",
+      "illustrations": [
+        "An allegation of bias should be addressed through the applicable challenge framework, not treated as resolved by the immunity clause."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "13"
+        },
+        {
+          "kind": "section",
+          "number": "14"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43",
+      "territory": "india",
+      "heading": "Limitations",
+      "part": "I",
+      "sourcePages": [
+        26
+      ],
+      "explanation": "The Limitation Act applies to arbitration, with commencement linked to section 21. The section also addresses contractual time bars and exclusion of time after setting aside. Bihar's subsection (3) omission is a separate variant.",
+      "subsectionGuide": "(1) application; (2) commencement; (3) contractual time-bar relief; (4) exclusion after setting aside.",
+      "illustrations": [
+        "Calculate limitation for each claim and prove notice receipt; for a Bihar-specific issue verify whether the territorial omission applies."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "21"
+        },
+        {
+          "kind": "section",
+          "number": "34"
+        },
+        {
+          "kind": "section",
+          "number": "85"
+        }
+      ],
+      "qualifications": [
+        "Bihar variant separate; subsection (3) retained in national candidate."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43A",
+      "territory": "india",
+      "heading": "Definitions",
+      "part": "IA",
+      "sourcePages": [
+        26
+      ],
+      "explanation": "The definitions identify the Council, Chairperson and members for Part IA; they do not redefine courts or arbitral tribunals.",
+      "subsectionGuide": "Clauses (a)–(c) institutional definitions.",
+      "illustrations": [
+        "Distinguish the Council from a private arbitration institution."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43B"
+        },
+        {
+          "kind": "section",
+          "number": "43C"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43B",
+      "territory": "india",
+      "heading": "Establishment and incorporation of Arbitration Council of India",
+      "part": "IA",
+      "sourcePages": [
+        26
+      ],
+      "explanation": "The Council is established by Gazette notification as a body corporate with property, contract and litigation capacity. Head office and additional offices have separate statutory conditions.",
+      "subsectionGuide": "(1) establishment; (2) corporate capacity; (3) head office; (4) additional offices.",
+      "illustrations": [
+        "A claim about Council existence or a local office needs the actual establishment or approval instrument."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43A"
+        },
+        {
+          "kind": "section",
+          "number": "43C"
+        },
+        {
+          "kind": "section",
+          "number": "43M"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43C",
+      "territory": "india",
+      "heading": "Composition of Council",
+      "part": "IA",
+      "sourcePages": [
+        26,
+        27
+      ],
+      "explanation": "Composition includes judicial or expert leadership, practitioners, academics, government nominees, industry representation and CEO. Tenure, age limits and service conditions are separately prescribed.",
+      "subsectionGuide": "(1) member categories; (2) tenure and age; (3)–(4) remuneration and allowances.",
+      "illustrations": [
+        "Check the appointment notification and category before assessing a member's eligibility."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43B"
+        },
+        {
+          "kind": "section",
+          "number": "43F"
+        },
+        {
+          "kind": "section",
+          "number": "43G"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43D",
+      "territory": "india",
+      "heading": "Duties and functions of Council",
+      "part": "IA",
+      "sourcePages": [
+        27,
+        28
+      ],
+      "explanation": "Council policy and professional-standard functions include grading, accreditation, training, institutional development and award depository. Mediation Act changes require separate commencement analysis.",
+      "subsectionGuide": "(1) general duty; (2)(a)–(l) specific functions.",
+      "illustrations": [
+        "A grading recommendation does not itself appoint an arbitrator in a particular dispute."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43-I"
+        },
+        {
+          "kind": "section",
+          "number": "43J"
+        },
+        {
+          "kind": "section",
+          "number": "43K"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43E",
+      "territory": "india",
+      "heading": "Vacancies, etc., not to invalidate proceedings of Council",
+      "part": "IA",
+      "sourcePages": [
+        28
+      ],
+      "explanation": "Specified vacancies, appointment defects or procedural irregularities do not alone invalidate Council acts; the merits qualification limits the procedural protection.",
+      "subsectionGuide": "Clauses (a)–(c) validity safeguards.",
+      "illustrations": [
+        "A vacancy on the Council does not automatically nullify every institutional decision."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43C"
+        },
+        {
+          "kind": "section",
+          "number": "43G"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43F",
+      "territory": "india",
+      "heading": "Resignation of Members",
+      "part": "IA",
+      "sourcePages": [
+        28
+      ],
+      "explanation": "Resignation is by written notice to Central Government. For Chairperson and full-time members the statutory holdover ends at the earliest applicable event unless earlier release is permitted.",
+      "subsectionGuide": "Main clause and holdover proviso.",
+      "illustrations": [
+        "A resignation letter does not necessarily end a full-time member's tenure immediately."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43C"
+        },
+        {
+          "kind": "section",
+          "number": "43G"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43G",
+      "territory": "india",
+      "heading": "Removal of Member",
+      "part": "IA",
+      "sourcePages": [
+        28
+      ],
+      "explanation": "Removal grounds include insolvency, prohibited paid employment, conviction, prejudicial interests, abuse and incapacity. The specified interests and abuse grounds require Supreme Court inquiry on reference.",
+      "subsectionGuide": "(1)(a)–(f) grounds; (2) special inquiry safeguard.",
+      "illustrations": [
+        "An alleged financial conflict must be tested against the specific removal ground and required procedure."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43C"
+        },
+        {
+          "kind": "section",
+          "number": "43F"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43H",
+      "territory": "india",
+      "heading": "Appointment of experts and constitution of Committees thereof",
+      "part": "IA",
+      "sourcePages": [
+        28
+      ],
+      "explanation": "Council may appoint experts and committees under regulatory terms; expert assistance is different from tribunal-appointed experts under section 26.",
+      "subsectionGuide": "Single enabling provision.",
+      "illustrations": [
+        "A committee may assist with grading criteria without deciding a party's arbitration."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "26"
+        },
+        {
+          "kind": "section",
+          "number": "43D"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43-I",
+      "territory": "india",
+      "heading": "General norms for grading of arbitral institutions",
+      "part": "IA",
+      "sourcePages": [
+        28
+      ],
+      "explanation": "Institutional grading uses infrastructure, quality of arbitrators, performance and disposal timing under regulations. It is not automatic from an institution's own publicity.",
+      "subsectionGuide": "Single grading mandate.",
+      "illustrations": [
+        "Verify the relevant regulatory grading and actual designation before relying on it in a contract."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43D"
+        },
+        {
+          "kind": "section",
+          "number": "43J"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43J",
+      "territory": "india",
+      "heading": "Norms for accreditation of arbitrators",
+      "part": "IA",
+      "sourcePages": [
+        29
+      ],
+      "explanation": "The 2021 substituted provision delegates qualifications, experience and accreditation norms to regulations. The omitted Eighth Schedule must not be applied as current qualification text merely because older editions reproduce it.",
+      "subsectionGuide": "Single regulation-dependent provision.",
+      "illustrations": [
+        "A proposed arbitrator's accreditation requires checking actual regulations rather than importing the omitted Schedule."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "12"
+        },
+        {
+          "kind": "section",
+          "number": "43D"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        }
+      ],
+      "qualifications": [
+        "2021 substitution and Part IA commencement require distinct review.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43K",
+      "territory": "india",
+      "heading": "Depository of awards",
+      "part": "IA",
+      "sourcePages": [
+        29
+      ],
+      "explanation": "Electronic depository of awards and related records is governed by regulations. This is not blanket authority to publish private arbitral awards online.",
+      "subsectionGuide": "Single depository mandate.",
+      "illustrations": [
+        "Before accessing or publishing an award from a depository, check access rules and confidentiality."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "42A"
+        },
+        {
+          "kind": "section",
+          "number": "43D"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43L",
+      "territory": "india",
+      "heading": "Power to make regulations by Council",
+      "part": "IA",
+      "sourcePages": [
+        29
+      ],
+      "explanation": "Council regulations require consultation with Central Government and consistency with the Act and rules. Distinguish Council regulations from Central Government rules.",
+      "subsectionGuide": "Single delegated regulation power.",
+      "illustrations": [
+        "A proposed professional standard needs an operative regulation, not merely a draft consultation."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43D"
+        },
+        {
+          "kind": "section",
+          "number": "43J"
+        },
+        {
+          "kind": "section",
+          "number": "84"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43M",
+      "territory": "india",
+      "heading": "Chief Executive Officer",
+      "part": "IA",
+      "sourcePages": [
+        29
+      ],
+      "explanation": "CEO administers the Council and performs regulated functions. Qualifications, appointment, service conditions and secretariat staffing are prescribed by government.",
+      "subsectionGuide": "(1) administration; (2) CEO conditions; (3) functions; (4)–(5) secretariat and staff.",
+      "illustrations": [
+        "Verify the applicable delegation before attributing a particular decision to the CEO."
+      ],
+      "related": [
+        {
+          "kind": "section",
+          "number": "43B"
+        },
+        {
+          "kind": "section",
+          "number": "43C"
+        },
+        {
+          "kind": "section",
+          "number": "43L"
+        }
+      ],
+      "qualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialApproval": "pending",
+      "publicRelease": false
+    }
+  ],
+  "limitations": [
+    "Original explanatory drafts based on supplied transcription candidates; not certified legal currency. Subsection guides are grouped, not exhaustive line-by-line commentary.",
+    "All illustrations hypothetical. Judicial authority research and pinpoints to be reviewed separately; no invented citations.",
+    "No registry or release enablement."
+  ]
+}
