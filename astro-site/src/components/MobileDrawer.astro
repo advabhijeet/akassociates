@@ -1,11 +1,12 @@
 ---
-import { navigation, legacy } from '../data/site';
+import { legacy } from '../data/site';
+import { publicNavigation, showLibraryInNavigation } from '../data/public-navigation';
 ---
 <div class="mobile-drawer-control">
   <button class="menu-trigger" type="button" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false" data-drawer-open>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg><span>Menu</span>
   </button>
-  <noscript><a class="no-script-menu" href="/#practice">Practice</a> <a class="no-script-menu" href="/#insights">Insights</a></noscript>
+  <noscript><a class="no-script-menu" href="/#practice">Practice</a> <a class="no-script-menu" href="/#insights">Insights</a>{showLibraryInNavigation && <a class="no-script-menu" href="/legal-library.html">Library</a>}</noscript>
 </div>
 <dialog id="mobile-drawer" class="mobile-drawer" aria-labelledby="drawer-title" data-mobile-drawer>
   <div class="drawer-shell">
@@ -16,7 +17,7 @@ import { navigation, legacy } from '../data/site';
     <div class="drawer-content">
       <p id="drawer-title" class="drawer-label">Navigation</p>
       <nav aria-label="Mobile navigation">
-        {navigation.map(([label,href],i)=><a href={href.startsWith('#')?'/'+href:href}><span class="nav-number">{String(i+1).padStart(2,'0')}</span><span class="nav-label">{label}</span><span class="nav-arrow" aria-hidden="true">↗</span></a>)}
+        {publicNavigation.map(([label,href],i)=><a href={href.startsWith('#')?'/'+href:href}><span class="nav-number">{String(i+1).padStart(2,'0')}</span><span class="nav-label">{label}</span><span class="nav-arrow" aria-hidden="true">↗</span></a>)}
       </nav>
       <div class="drawer-secondary"><a href={legacy('disclaimer.html')}>Disclaimer</a><a href={legacy('privacy-policy.html')}>Privacy policy</a></div>
     </div>
