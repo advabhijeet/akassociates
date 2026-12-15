@@ -65,7 +65,8 @@
     "No actual public route, source approval, legal verification date, text hash or publication permission is created.",
     "13 Dec: Tirupati Steels official judgment text verified; previous secondary-only locator superseded. Later-treatment search found 20 Jan 2026 tag order in TANCEM reference, not final larger-Bench determination. No blanket certification of legal currency.",
     "13 Dec targeted dependency review: RBI official HTML and PIB release opened; direct June 2026 Gazette inaccessible. Regulatory references are research-only, not certified implementing rules or release clearance. Section 19 future-release denominator clarified using existing enacted-text draft. Earlier section 8 rendered p8 inspected; no certification of October wording.",
-    "13 December pre-gate reader selection: earlier section 21 commentary ordered before the scheduled substitute; final post-gate editorial revision required before publication."
+    "13 December pre-gate reader selection: earlier section 21 commentary ordered before the scheduled substitute; final post-gate editorial revision required before publication.",
+    "15 Dec 2026: scheduled section 21 substitution becomes the main review candidate under supplied S.O. 5575(E); prior text remains historical. No public clearance. Other commentary tracks remain subject to their outstanding review."
   ],
   "entries": [
     {
@@ -1085,31 +1086,31 @@
       ],
       "source": "dated-india-code",
       "track": "scheduled-december",
-      "explanation": "For the 13 December 2026 review edition, the earlier composition framework is the main candidate. The known commencement notice appoints 15 December 2026 for the substituted section. Distinguish the two texts and review the saving provision and State-specific appointment notifications before assessing a particular Council.",
+      "explanation": "From 15 December 2026, the substituted composition framework is the main review candidate under S.O. 5575(E), dated 12 October 2026. It changes the membership criteria while retaining the three-to-five-member structure. Check applicable savings, State rules and individual appointment notifications before assessing an existing Council.",
       "subsections": [
         {
-          "label": "Earlier (1)(i)–(iv)",
-          "explanation": "The earlier framework prescribes three to five members chosen from the listed categories. The Director of Industries or qualifying equivalent officer is included under clause (i); industry associations, financial institutions or persons with specified expertise feature in the other categories. Preserve the statutory conjunctions and assess actual appointments against the applicable version."
+          "label": "Substituted (1)",
+          "explanation": "Provides for three to five members; the substitution takes effect on 15 December 2026 under the known notice."
         },
         {
-          "label": "Earlier (2)",
-          "explanation": "The person appointed under clause (i) of subsection (1) is the Chairperson."
-        },
-        {
-          "label": "Earlier (3)",
-          "explanation": "State rules prescribe composition details, vacancies and procedure."
-        },
-        {
-          "label": "Substituted (1) — scheduled",
-          "explanation": "Provides for three to five members; the substitution is appointed for 15 December 2026 under the known notice."
-        },
-        {
-          "label": "Substituted (2)(a)–(c) — scheduled",
+          "label": "Substituted (2)(a)–(c)",
           "explanation": "The enacted membership includes an officer at least Joint Director as Chairperson, industry association representatives and at least one member from law."
         },
         {
-          "label": "Substituted (3) — scheduled",
+          "label": "Substituted (3)",
           "explanation": "State rules prescribe composition details, vacancy filling and procedure subject to statutory membership requirements."
+        },
+        {
+          "label": "Earlier (1)(i)–(iv) — historical",
+          "explanation": "The earlier framework prescribes three to five members chosen from the listed categories. The Director of Industries or qualifying equivalent officer is included under clause (i); industry associations, financial institutions or persons with specified expertise feature in the other categories. Preserve the statutory conjunctions and assess actual appointments against the applicable version."
+        },
+        {
+          "label": "Earlier (2) — historical",
+          "explanation": "The person appointed under clause (i) of subsection (1) is the Chairperson."
+        },
+        {
+          "label": "Earlier (3) — historical",
+          "explanation": "State rules prescribe composition details, vacancies and procedure."
         },
         {
           "label": "Transition and savings",
@@ -1117,7 +1118,7 @@
         }
       ],
       "illustrations": [
-        "A Council constituted before the appointed date cannot be judged solely by the future membership wording. Examine the applicable earlier text, savings, appointment order and relevant procedural challenge."
+        "A Council constituted before 15 December 2026 should not automatically be treated as invalid merely because the composition provision has changed. Examine the saving clause, relevant State rules, actual appointment order and the applicable procedural context."
       ],
       "related": [
         "18",
@@ -1128,12 +1129,12 @@
         "tancem"
       ],
       "qualifications": [
-        "Earlier wording recovered and visually checked against India Code printed pages 10–11; the substitution is scheduled for 15 December 2026. Final commencement and transition clearance remain pending.",
-        "Review original categories, new Joint Director chairperson threshold and law member, section 17 savings and State rules; recheck on 15 December."
+        "S.O. 5575(E), clause (b), appoints 15 December 2026 for amendment section 12. The date has arrived; targeted search on 15 December did not establish a superseding instrument. Negative search is not exhaustive.",
+        "Earlier wording preserved as historical reference, without deciding continuing effect of particular appointments. Amendment section 17 savings, State rules and individual appointment notifications require case-specific review."
       ],
       "editorialDecision": "pending",
       "statutoryTextClearance": "pending",
-      "remainingReview": "Earlier wording recovered; verify transition, actual appointments and scheduled commencement on 15 December."
+      "remainingReview": "Verify State-specific transition and actual appointments; complete editorial approval and independent exact-text certification."
     },
     {
       "number": "22",
