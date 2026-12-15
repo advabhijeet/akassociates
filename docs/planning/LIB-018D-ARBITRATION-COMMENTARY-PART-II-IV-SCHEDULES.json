@@ -181,7 +181,19 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "gemini",
+          "explanation": "Distinguish denial of fair hearing from inadequate reasons in the completed award. Do not import section 34(2A) patent illegality into section 48.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "vijayClarification",
+          "explanation": "When discussing Campos Brothers as an illustration of a wholly omitted material issue, note the January 2025 clarification and verify later appellate outcome before relying on that decision.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -253,7 +265,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "gemini",
+          "explanation": "The statutory appellate route for refusal of enforcement differs from domestic section 37; the Supreme Court's exceptional constitutional jurisdiction does not provide an ordinary appeal from recognition.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1803,6 +1822,27 @@
   ],
   "limitations": [
     "Original explanation drafts derived from supplied text; grouped subsection guides not full clause-by-clause annotation. Treaty notification, legal currency and judicial interpretation require separate review.",
-    "All examples hypothetical. Section 87 and Schedule VIII explicitly nonoperative candidates. No legal clearance or public release."
-  ]
+    "All examples hypothetical. Section 87 and Schedule VIII explicitly nonoperative candidates. No legal clearance or public release.",
+    "15 December: Gemini Bay judgment and Vijay Karia clarification order text inspected, but screenshot retrieval failed. Full primary Vijay Karia 2020 judgment still requires retrieval; no exhaustive later-treatment review."
+  ],
+  "judicialAuthorities": {
+    "gemini": {
+      "title": "Gemini Bay Transcription Pvt. Ltd. v. Integrated Sales Service Ltd. & Anr.",
+      "citation": "Civil Appeal Nos. 8343–8344 of 2018 and connected appeals",
+      "date": "2021-08-10",
+      "url": "https://api.sci.gov.in/supremecourt/2017/7585/7585_2017_32_1501_29152_Judgement_10-Aug-2021.pdf",
+      "pinpoint": "Paras 41, 63–65, printed pp40–41, 62–64",
+      "finding": "Section 48 enforcement objections are confined to narrow statutory grounds. Deficient reasoning alone is not a denial of hearing under section 48(1)(b); the latter concerns procedural opportunity before the award. The decision discusses Vijay Karia on pro-enforcement policy and the distinct appellate scheme.",
+      "verification": "Official indexed judgment text inspected; screenshot attempt failed; wider non-signatory issues and later treatment pending."
+    },
+    "vijayClarification": {
+      "title": "Vijay Karia & Ors. v. Prysmian Cavi E Sistemi SRL & Ors. — clarification order",
+      "date": "2025-01-21",
+      "citation": "M.A. Diary No. 54060/2023 in Civil Appeal No. 1544/2020",
+      "url": "https://api.sci.gov.in/supremecourt/2023/54060/54060_2023_6_1_58737_Order_21-Jan-2025.pdf",
+      "pinpoint": "Paras 4–6",
+      "finding": "Delhi High Court Division Bench could independently decide the pending Campos Brothers intra-court appeal without being influenced by the earlier Supreme Court judgment's consideration of the Single Judge decision. Do not treat the earlier reference as conclusive approval of that decision.",
+      "verification": "Official indexed order text inspected; screenshot attempt failed. Check subsequent disposition separately; not a general change to section 48."
+    }
+  }
 }
