@@ -80,7 +80,19 @@
         "Preserve the omission of 'a company or' separately; verify 2019 enacted alternatives and commencement."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "jagdeep",
+          "explanation": "Identify the competent section 2(1)(e) court for domestic mandate-extension applications, taking account of commercial-court allocation; the ICA limb differs.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "rash",
+          "explanation": "Supervisory jurisdiction follows the juridical seat rather than the mere hearing venue. The judgment itself concerns the earlier J&K statute.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -194,7 +206,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "dushyant",
+          "explanation": "Judicial restraint is not absolute where a referral would cover demonstrably non-arbitrable statutory disputes or a non-existent dispute. The case is fact-specific.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -263,7 +282,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "stamping",
+          "explanation": "Non-stamping affects admissibility, not existence or validity of the arbitration agreement; cure the stamping defect in the appropriate process.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -301,7 +327,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "stamping",
+          "explanation": "A stamping objection alone is not a ground for the referral court to decline section 8 reference; tribunal addresses stamping.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -436,6 +469,21 @@
           "authorityId": "krish",
           "explanation": "Assess the Article 137 period for the appointment application separately from claim limitation. Accord and satisfaction is generally a tribunal issue.",
           "clearance": "pending later-treatment and editorial review"
+        },
+        {
+          "authorityId": "stamping",
+          "explanation": "The referral court examines prima facie existence; stamping is left to the tribunal.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "dushyant",
+          "explanation": "Exclusive statutory adjudication and an artificially asserted dispute may defeat referral in exceptional cases. Do not conflate this with a factual merits defence.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "jagdeep",
+          "explanation": "Appointment by the High Court under section 11 does not make it the automatic forum for subsequent domestic section 29A extension.",
+          "clearance": "pending subsequent-treatment and editorial review"
         }
       ]
     },
@@ -656,6 +704,11 @@
           "authorityId": "krish",
           "explanation": "The tribunal ordinarily examines factual defences including accord and satisfaction and substantive claim limitation. Do not confuse the court's own appointment-application limitation inquiry with tribunal jurisdiction.",
           "clearance": "pending later-treatment and editorial review"
+        },
+        {
+          "authorityId": "stamping",
+          "explanation": "The separable arbitration agreement and competence-competence principle support tribunal determination of stamping objections; statutory stamping requirements still apply.",
+          "clearance": "pending subsequent-treatment and editorial review"
         }
       ]
     },
@@ -809,7 +862,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "rash",
+          "explanation": "Distinguish agreed seat from venue and recital in award. The specific case concerned the former J&K 1997 Act; its discussion of national seat precedents is useful but not an adjudication of the 2020 adaptation.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1172,7 +1232,24 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "rohan",
+          "explanation": "A post-expiry extension request can be entertained; sufficient cause and conditions remain necessary. The contrary Patna High Court approach is specifically discussed.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "jagdeep",
+          "explanation": "For domestic cases, identify the competent court under section 2(1)(e) and commercial jurisdiction rather than automatically returning to the section 11 appointing court.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "velusamy",
+          "explanation": "Even an award made outside mandate does not bar an extension application. That award is ineffective and unenforceable; if extension is granted the tribunal resumes from expiry stage and must conclude within the allowed time.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1468,6 +1545,11 @@
           "authorityId": "biharNotice",
           "explanation": "Prior notice under subsection (5) is directory; nevertheless seek compliance where practicable, and never delay filing beyond subsection (3) on the assumption notice is a condition precedent.",
           "clearance": "pending later-treatment and editorial review"
+        },
+        {
+          "authorityId": "rash",
+          "explanation": "An award rendered at a convenient venue does not alone confer challenge jurisdiction there where the juridical seat is fixed. Check applicable statute and court competence.",
+          "clearance": "pending subsequent-treatment and editorial review"
         }
       ]
     },
@@ -1542,7 +1624,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "velusamy",
+          "explanation": "An award made after expiry of mandate is ineffective and unenforceable. Do not proceed on the assumption that a pending or even allowed extension request automatically validates it.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1757,7 +1846,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "jagdeep",
+          "explanation": "Section 11 appointment does not trigger section 42 exclusive jurisdiction merely by being the first application. Identify an actual competent court and qualifying earlier application.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -2318,7 +2414,8 @@
     "Original explanatory drafts based on supplied transcription candidates; not certified legal currency. Subsection guides are grouped, not exhaustive line-by-line commentary.",
     "All illustrations hypothetical. Judicial authority research and pinpoints to be reviewed separately; no invented citations.",
     "No registry or release enablement.",
-    "13 Dec: four official judgments' relevant text reviewed; Gayatri conclusion visually checked; CORE title screenshot checked; other requested screenshots failed. No comprehensive subsequent-treatment clearance."
+    "13 Dec: four official judgments' relevant text reviewed; Gayatri conclusion visually checked; CORE title screenshot checked; other requested screenshots failed. No comprehensive subsequent-treatment clearance.",
+    "15 Dec 2026: six additional official judgment texts examined, rendered pages for Jagdeep Chowgule, C Velusamy and Rash Builders inspected; other screenshots failed. Original BGS SGS Soma and Vidya Drolia primary copies not independently verified this pass. No exhaustive current-law certification."
   ],
   "judicialAuthorities": {
     "gayatri": {
@@ -2356,6 +2453,60 @@
       "pinpoint": "Paras 20, 26–29",
       "finding": "Section 34(5) notice requirement directory; non-compliance does not itself defeat petition. Court emphasises expedition, not rejection on procedural grounds. Distinguish section 34(3) limitation.",
       "verification": "Official indexed PDF text retrieved and operative conclusion reviewed; screenshot request failed. Subsequent treatment pending."
+    },
+    "stamping": {
+      "title": "In Re: Interplay between Arbitration Agreements under the Arbitration and Conciliation Act, 1996 and the Indian Stamp Act, 1899",
+      "citation": "Curative Petition (C) No. 44 of 2023 and connected matter",
+      "date": "2023-12-13",
+      "url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+      "pinpoint": "Principal opinion paras 217–218 and 224, printed p129; concurring opinion para 42",
+      "finding": "Seven-judge Bench distinguishes inadmissibility for deficient stamping from validity. Defect is curable, and stamping objections belong to tribunal rather than the section 8/11 referral inquiry. NN Global 2 and SMS Tea Estates overruled; Garware Wall Ropes paras 22 and 29 overruled to specified extent.",
+      "verification": "Official indexed judgment text and conclusion opened 15 Dec 2026; screenshot attempts failed. Subsequent treatment pending."
+    },
+    "rohan": {
+      "title": "Rohan Builders (India) Private Limited v. Berger Paints India Limited",
+      "citation": "2024 INSC 686",
+      "date": "2024-09-12",
+      "url": "https://api.sci.gov.in/supremecourt/2023/41496/41496_2023_2_1501_55557_Judgement_12-Sep-2024.pdf",
+      "pinpoint": "Paras 2–3, 7, 17–19, particularly para 19, printed p15",
+      "finding": "An extension application under section 29A(4) read with (5) is maintainable after expiry of the initial or consensually extended period. Sufficient cause remains essential. Contrary approach of Patna High Court in South Bihar Power Distribution Company v Bhagalpur Electricity Distribution Company is identified and not accepted.",
+      "verification": "Official indexed judgment text opened 15 Dec 2026; screenshot attempts failed. Later treatment by C Velusamy recorded separately."
+    },
+    "jagdeep": {
+      "title": "Jagdeep Chowgule v. Sheela Chowgule & Ors.",
+      "citation": "2026 INSC 92",
+      "date": "2026-01-29",
+      "url": "https://api.sci.gov.in/supremecourt/2024/55611/55611_2024_6_1501_68028_Judgement_29-Jan-2026.pdf",
+      "pinpoint": "Section 29A analysis pp15–16; paras 25–27, pp25–27",
+      "finding": "For the domestic arbitration at issue, extension jurisdiction vests in the court under section 2(1)(e), not automatically the superior court that appointed the arbitrator under section 11. Section 29A(6) substitution is consequential; section 42 does not attach to a section 11 application merely because it preceded extension. Commercial Court restored; assess separate ICA definition and applicable commercial jurisdiction.",
+      "verification": "Official judgment text and rendered p15 inspected 15 Dec 2026; p16 screenshot failed. Subsequent treatment pending."
+    },
+    "velusamy": {
+      "title": "C. Velusamy v. K. Indhera",
+      "citation": "2026 INSC 112",
+      "date": "2026-02-03",
+      "url": "https://api.sci.gov.in/supremecourt/2025/8522/8522_2025_6_1501_67912_Judgement_03-Feb-2026.pdf",
+      "pinpoint": "Paras 21–24, particularly para 23, printed p27",
+      "finding": "Extension application remains maintainable after expiry even where an award has been made without mandate. Such award is ineffective and unenforceable; extension is discretionary on sufficient cause with possible terms, costs, fee reduction and substitution. If extended, tribunal resumes from stage of expiry and concludes within the granted period. Do not equate maintainability with automatic validation of the invalid award.",
+      "verification": "Official judgment text and rendered p27 inspected 15 Dec 2026. Subsequent treatment pending."
+    },
+    "rash": {
+      "title": "J&K Economic Reconstruction Agency v. Rash Builders India Private Limited",
+      "citation": "2026 INSC 368",
+      "date": "2026-04-15",
+      "url": "https://api.sci.gov.in/supremecourt/2025/44792/44792_2025_6_1501_70119_Judgement_15-Apr-2026.pdf",
+      "pinpoint": "Paras 14–18, 19–25; printed pp6–13",
+      "finding": "In a proceeding under the former J&K Arbitration and Conciliation Act, 1997, the agreed Srinagar seat controlled supervisory jurisdiction despite Delhi hearings and award. Seat cannot be changed merely by venue or recital in award. Court restates national seat jurisprudence including Indus Mobile and BGS SGS Soma. Do not treat decision as ruling on the continuing operation of the 2020 territorial adaptations.",
+      "verification": "Official judgment text and rendered p9 inspected 15 Dec 2026. Primary BGS judgment and subsequent treatment still require separate review."
+    },
+    "dushyant": {
+      "title": "Dushyant Janbandhu v. M/s Hyundai AutoEver India Pvt. Ltd.",
+      "citation": "2024 INSC 966",
+      "date": "2024-12-11",
+      "url": "https://api.sci.gov.in/supremecourt/2023/34174/34174_2023_12_1501_57759_Judgement_11-Dec-2024.pdf",
+      "pinpoint": "Paras 14–18, printed pp7–9; para 15 reproduces Vidya Drolia para 76",
+      "finding": "On the specific facts, wage and termination disputes within exclusive statutory forums were non-arbitrable and purported non-disclosure dispute did not exist. Court applied Vidya Drolia's fourfold test and dismissed abusive section 11 petition. Distinguish current labour-law framework and do not generalize to all employment contracts.",
+      "verification": "Official judgment text and conclusion opened 15 Dec 2026; screenshot unsuccessful. Original Vidya Drolia judgment and later treatment remain to be checked independently."
     }
   }
 }
