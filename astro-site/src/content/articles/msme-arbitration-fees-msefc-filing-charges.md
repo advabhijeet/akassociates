@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Arbitration Fees", "Fourth Schedule", "Bihar", "Section 31A", "Section 38", "Section 19", "ODR"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-15T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-arbitration-fees-msefc-filing-charges.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-arbitration-fees-msefc-filing-charges-640.jpg"
 imageAlt: "MSME Arbitration Fees and MSEFC Filing Charges, with a watercolour court building, fee checklist, legal books, calculator, rupee coins and scales of justice"
@@ -21,7 +21,7 @@ There is no single nationwide fee for an MSME delayed-payment reference. A suppl
 
 Bihar's Micro and Small Enterprises Facilitation Council (Amendment) Rules, 2026, published on 29 October 2026, introduce a processing fee benchmarked to the Fourth Schedule of the Arbitration and Conciliation Act, 1996. This is a significant change from the historical 2007 fee rule. The actual demand, competent Council, applicable commencement provisions and subsequent fee notifications need to be checked before payment.
 
-This guide is reviewed as of 1 December 2026. Its calculations explain the statutory model, not a quotation of the fee payable in every Council or institutional arbitration.
+This guide is reviewed as of 1 December 2026. The section 12 commencement position was updated on 15 December 2026; its calculations explain the statutory model, not a quotation of the fee payable in every Council or institutional arbitration.
 
 ## What are the different costs of an MSME reference?
 
@@ -66,7 +66,7 @@ Equally, Rule 14 describes a processing fee, not an appointment of a sole arbitr
 
 ### Commencement and implementation
 
-The 2026 Bihar rules refer to provisions of the amended principal Act and mediation framework. Central notification S.O. 5575(E), dated 12 October 2026, commenced specified sections of the MSMED Amendment Act, 2026 from 15 October 2026 and scheduled section 12 (Council composition) for 15 December 2026. Sections 8–10 of the amending Act, including changes to dispute resolution, enforcement and award challenges, were not commenced by that notification.
+The 2026 Bihar rules refer to provisions of the amended principal Act and mediation framework. Central notification S.O. 5575(E), dated 12 October 2026, commenced specified sections of the MSMED Amendment Act, 2026 from 15 October 2026 and commenced section 12 (Council composition) on 15 December 2026. Sections 8–10 of the amending Act, including changes to dispute resolution, enforcement and award challenges, were not commenced by that notification.
 
 The State rules' own commencement language is distinct from the commencement of the central amendments. Check whether a particular provision is compatible with the operative parent legislation, any later notifications and the constitution of the competent Council. Do not infer that all District Council processes or amended mediation provisions are operational simply because the State instrument has been published. No later central commencement notification for sections 8–10, subsequent Bihar fee revision or actual Council payment demand implementing Rule 14 has been independently established in this review.
 

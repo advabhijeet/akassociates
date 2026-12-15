@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Writ Petition", "Article 226", "Article 227", "Section 18", "Section 19", "Section 34", "Jurisdiction", "Case Law"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-15T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-writ-petition-against-msefc-proceedings.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-writ-petition-against-msefc-proceedings-640.jpg"
 imageAlt: "Writ Petition Against MSEFC Proceedings, with a watercolour depiction of a High Court, legal books, writ petition, arbitral award and scales of justice"
@@ -23,7 +23,7 @@ In *India Glycols Ltd. v. Micro and Small Enterprises Facilitation Council*, dec
 
 In *Tamil Nadu Cements Corporation Ltd. v. Micro and Small Enterprises Facilitation Council*, 2025 INSC 91, decided on 22 January 2025, the Supreme Court referred questions about the scope of constitutional review and the Council's dual role to a five-judge Bench. That reference has not itself overruled *India Glycols*.
 
-This guide is reviewed as of 1 December 2026. A final larger-Bench determination has not been verified in the sources reviewed. Check current Supreme Court orders and binding territorial precedent before choosing a remedy.
+The substantive case-law review date is 1 December 2026; the section 12 commencement position was updated on 15 December 2026. A final larger-Bench determination has not been verified in the sources reviewed. Check current Supreme Court orders and binding territorial precedent before choosing a remedy.
 
 ## Identify the impugned action first
 
@@ -169,7 +169,7 @@ Consider the applicable statutory timetable, actual stage, reasons for delay, re
 
 ## The 2026 statutory transition
 
-The MSMED Amendment Act, 2026 provides for phased commencement. Under S.O. 5575(E), dated 12 October 2026, specified provisions commenced on 15 October 2026, and section 12 of the amending Act is scheduled for 15 December 2026. Sections 8–10 of the amending Act, concerning dispute resolution, enforcement and substituted Section 19, were not commenced by that notification.
+The MSMED Amendment Act, 2026 provides for phased commencement. Under S.O. 5575(E), dated 12 October 2026, specified provisions commenced on 15 October 2026, and section 12 of the amending Act (Council composition) commenced on 15 December 2026. Sections 8–10 of the amending Act, concerning dispute resolution, enforcement and substituted Section 19, were not commenced by that notification.
 
 No later commencement instrument for those provisions has been independently verified for this draft. Check current Gazette notifications, the Mediation Act commencement position and applicable State rules. The existing statutory remedies discussed above should not be confused with enacted but unverified future procedures. See the [2026 amendment guide](/updates/msmed-amendment-act-2026.html).
 
