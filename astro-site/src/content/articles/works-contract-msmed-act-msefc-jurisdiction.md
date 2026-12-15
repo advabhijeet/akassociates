@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Works Contracts", "Section 18", "Jurisdiction", "Construction Contracts", "Arbitration", "Case Law"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-15T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-works-contract-msmed-act-msefc-jurisdiction.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-works-contract-msmed-act-msefc-jurisdiction-640.jpg"
 imageAlt: "Works Contracts Under the MSMED Act, with a watercolour construction site, architectural plans, work order, legal books and scales of justice"
@@ -23,7 +23,7 @@ High Courts have adopted conflicting interpretations. The Bombay and Orissa High
 
 In *Interarch Building Solutions Ltd. v. Agrima Roof and Facade Systems*, 2026:DHC:10533, dated 27 November 2026, the Delhi High Court expressly acknowledged the divergence and referred to the pending Supreme Court controversy. It left jurisdictional and merits questions open for adjudication by the arbitral tribunal.
 
-The review date of this guide is 1 December 2026. A final Supreme Court ruling settling the works-contract issue has not been verified in the sources reviewed. Check the latest orders and applicable territorial precedent before choosing a forum.
+The substantive works-contract review date is 1 December 2026; the section 12 commencement position was updated on 15 December 2026. A final Supreme Court ruling settling the works-contract issue has not been verified in the sources reviewed. Check the latest orders and applicable territorial precedent before choosing a forum.
 
 ## What makes a contract a works contract?
 
@@ -165,7 +165,7 @@ Avoid pursuing inconsistent parallel relief without assessing the effect of pend
 
 ## The 2026 transition and Bihar context
 
-S.O. 5575(E), dated 12 October 2026, commenced specified provisions of the MSMED Amendment Act, 2026 on 15 October 2026 and scheduled its section 12 for 15 December 2026. Sections 8–10 of the amending Act, concerning dispute resolution, enforcement and award challenges, are not commenced by that notification. No later commencement of those sections has been established in the sources reviewed for this guide.
+S.O. 5575(E), dated 12 October 2026, commenced specified provisions of the MSMED Amendment Act, 2026 on 15 October 2026 and commenced its section 12 (Council composition) on 15 December 2026. Sections 8–10 of the amending Act, concerning dispute resolution, enforcement and award challenges, are not commenced by that notification. No later commencement of those sections has been established in the sources reviewed for this guide.
 
 The Bihar Gazette published amended Facilitation Council rules on 29 October 2026. Their operation must be read with the effective provisions of the principal Act and applicable commencement instruments. Changes in Council structure or filing procedure do not by themselves settle the works-contract coverage controversy.
 
