@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-part-ia-reconciliation",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "7de57cff86486898aec0dd493d763cb2f4d246c8",
+  "transcriptionBlobSha": "293564667f575452c6bd504e1661788ddf5e0b5f",
+  "commentaryBlobSha": "a461eed08650e79ecbeb457cca5a237391bf2437",
+  "records": [
+    {
+      "number": "43A",
+      "territory": "india",
+      "gazettePage": 4,
+      "consolidationPages": [
+        26
+      ],
+      "finding": "Three definitions agree; preserve heading/body separation and source typography.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain existing implementation qualification",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43B",
+      "territory": "india",
+      "gazettePage": 4,
+      "consolidationPages": [
+        26
+      ],
+      "finding": "Four subsections agree; statutory mandate to establish by separate notification is not proof of establishment.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43C",
+      "territory": "india",
+      "gazettePage": "4–5",
+      "consolidationPages": [
+        26,
+        27
+      ],
+      "finding": "Seven membership categories, tenure, age ceilings and delegated service terms agree; dash/italic presentation differs.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43D",
+      "territory": "india",
+      "gazettePage": 5,
+      "consolidationPages": [
+        27,
+        28
+      ],
+      "finding": "General duty and twelve enumerated powers agree; do not imply these functions are being performed.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43E",
+      "territory": "india",
+      "gazettePage": 6,
+      "consolidationPages": [
+        28
+      ],
+      "finding": "Three limited grounds of non-invalidity agree; no blanket validation of Council decisions.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain existing implementation qualification",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43F",
+      "territory": "india",
+      "gazettePage": 6,
+      "consolidationPages": [
+        28
+      ],
+      "finding": "Resignation and continuation proviso agree.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain existing implementation qualification",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43G",
+      "territory": "india",
+      "gazettePage": 6,
+      "consolidationPages": [
+        28
+      ],
+      "finding": "Six removal grounds and special Supreme Court inquiry for clauses (d) and (e) agree.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain existing implementation qualification",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43H",
+      "territory": "india",
+      "gazettePage": 6,
+      "consolidationPages": [
+        28
+      ],
+      "finding": "Expert and committee authority agrees, including unusual printed comma.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain existing implementation qualification",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43-I",
+      "territory": "india",
+      "gazettePage": 6,
+      "consolidationPages": [
+        28
+      ],
+      "finding": "Grading criteria agree; preserve hyphen in statutory identifier, avoid duplicate 43I record.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43J",
+      "territory": "india",
+      "gazettePage": 6,
+      "consolidationPages": [
+        29
+      ],
+      "finding": "2019 wording differs by deliberate 2021 substitution; current draft agrees with 2021 section 3; retain earlier version as enacted historical, not established as operative.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43K",
+      "territory": "india",
+      "gazettePage": 6,
+      "consolidationPages": [
+        29
+      ],
+      "finding": "Electronic award depository mandate agrees; no evidence of actual public depository access.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43L",
+      "territory": "india",
+      "gazettePage": 7,
+      "consolidationPages": [
+        29
+      ],
+      "finding": "Regulation-making power and consultation requirement agree.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "43M",
+      "territory": "india",
+      "gazettePage": 7,
+      "consolidationPages": [
+        29
+      ],
+      "finding": "Five subsections agree; distinguish CEO/secretariat prescriptions from proof of appointments.",
+      "textComparison": "manual extracted-text comparison; no material lexical discrepancy identified in selected version",
+      "commentaryAction": "retain explicit implementation caveat; add dated parliamentary evidence during editorial reconciliation",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf?v=20261118093950#page=4",
+      "pinpoint": "Act 33 of 2019, s10, printed pp4–7",
+      "verification": "extracted official text read; all four screenshot attempts failed"
+    },
+    {
+      "id": "2021",
+      "url": "https://judicialacademy.nic.in/sites/default/files/THE%20ARBITRATION%20AND%20CONCILIATION%20%28AMENDMENT%29%20ACT%2C%202021.pdf",
+      "pinpoint": "Act 3 of 2021, ss1(2),3,4, pp1–2",
+      "verification": "official institutional reproduction extracted; page 2 screenshot failed"
+    },
+    {
+      "id": "commencement",
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/0dfa60281b29241dc24ced1526f11b1c.pdf",
+      "pinpoint": "S.O. 4486(E), p2",
+      "verification": "official text retrieved; screenshot failed"
+    },
+    {
+      "id": "rs119",
+      "url": "https://sansad.in/getFile/annex/270/AU119_GsN94A.pdf?source=pqars",
+      "pinpoint": "29 January 2026, answer (d), final page",
+      "verification": "official extracted text; screenshot failed"
+    },
+    {
+      "id": "ls1223",
+      "url": "https://sansad.in/getFile/loksabhaquestions/annex/187/AU1223_4eBX84.pdf?source=pqals",
+      "pinpoint": "6 February 2026, answer (a) and (b), PDF p2",
+      "verification": "official extracted text plus rendered page 2 independently inspected"
+    }
+  ],
+  "versionDecision": {
+    "partIA": "2019 s10 commenced 12 October 2023 under S.O. 4486(E)",
+    "section43J": "2021 s3 substitution deemed effective 4 November 2020; Part IA commenced later. Original 2019 s43J is an enacted historical variant; do not infer operation before replacement. Eighth Schedule omitted by 2021 s4; its original commencement not established.",
+    "repeal": "retain LIB-018E.4 savings analysis; no automatic revival of original s43J"
+  },
+  "implementation": {
+    "datedEvidence": "Rajya Sabha 29 January 2026 confirms not established; Lok Sabha 6 February 2026 confirms not constituted. Latter answer also distinguishes IIAC, which is a separate established body.",
+    "currentStatus": "Targeted searches on 16 December did not locate a subsequent s43B establishment notification, constitution order, grading list or accreditation regulations. Negative search is not conclusive; current status unresolved beyond dated evidence.",
+    "section11": "No inference of commencement of 2019 s3 from Part IA commencement or existence of service rules."
+  },
+  "subordinateInstrumentLeads": [
+    {
+      "number": "G.S.R. 527(E)",
+      "date": "2022-07-09",
+      "parent": "43C(3)",
+      "url": "https://www.thc.nic.in/Central%20Governmental%20Rules/Arbitration%20Council%20of%20India%28Terms%20and%20Conditions%20and%20Salary%20and%20Allowances%20payable%20to%20chairperson%20and%20members%29%20Rules%2C2022.pdf",
+      "finding": "Chairperson/member service conditions; notification and rule 1 read from judicial-hosted reproduction; screenshot failed"
+    },
+    {
+      "number": "G.S.R. 528(E)",
+      "date": "2022-07-09",
+      "parent": "43M(2)",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=528_english_aci.pdf&type=rule",
+      "finding": "CEO qualifications and service; notification and rule 1 read; screenshot failed"
+    },
+    {
+      "title": "Arbitration Council of India (Travelling and other Allowances Payable to Part-time Members) Rules, 2022",
+      "parent": "43C(4)",
+      "finding": "indexed secondary reproduction only; primary instrument and notification number not verified here"
+    },
+    {
+      "number": "G.S.R. 530(E)",
+      "date": "2022-07-09",
+      "parent": "43M(4)–(5)",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=530_english_aci.pdf&type=rule",
+      "finding": "secretariat staffing/service rules; notification and rule 1 read; screenshot failed; full schedule audit pending"
+    }
+  ],
+  "limitations": [
+    "Three retrieved rules bear notification date 9 July 2022 and publication-date commencement clauses. Pre-commencement rule-making and actual legal operation require separate analysis (including General Clauses Act s22); do not infer operation from publication alone.",
+    "No comprehensive subordinate-law, subsequent Gazette or judicial citator audit; no official binary match or statutory page visual clearance.",
+    "No original transcription or commentary mutation, no approval or release. Complete rendered source audit and final editorial clearance separately."
+  ],
+  "checks": {
+    "transcriptionEntries": 13,
+    "commentaryEntries": 13,
+    "uniqueMatchingIdentities": 13,
+    "materialLexicalCorrectionsProposed": 0,
+    "publicRelease": false
+  }
+}
