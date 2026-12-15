@@ -24,7 +24,7 @@
     },
     {
       "name": "LIB-017C-MSMED-COMMENTARY-DRAFT.json",
-      "blobSha": "c1ebe04a600c0431768d56c885b02bfe321d4d1f"
+      "blobSha": "2b142598f2a27667b803ac6db432f6a85be02004"
     },
     {
       "name": "LIB-017C.4-MSMED-VERIFICATION.json",
@@ -37,7 +37,7 @@
   "requiredBeforeRelease": [
     "Finish independent word-for-word and editorial clearance of all selected texts; all statutory-body consolidation pages 5–16 have been visually inspected for layout, boundaries and selected wording. Normalized comparisons and targeted amendment checks passed, subject to recorded source formatting and edition differences.",
     "Approve the documented conditional statutory basis for annotated text only (LIB-017D.1); verify original commentary is included on every HTML/Markdown page. Existing link-only source decision remains unchanged; no PDF-hosting permission.",
-    "On or after 15 December, review later commencement notices, Mediation Act dependency, section 21 transition, judicial developments and implementing rules. Update accepted parent review and digest only after approval.",
+    "Targeted commencement gate performed 15 December; complete wider currency review including implementing rules, judicial developments and State transition instruments. Refresh approved parent instrument and digest only through authorized release.",
     "For each section select operative or explicitly nonoperative main version, retain other verified enacted variants with appropriate status. Reconcile commentary to selected wording; avoid claims of future operation.",
     "Approve independently reviewed full Act inventory and each exact provision record and commentary digest. Do not approve merely from this readiness register.",
     "Build actual approved content in isolated workspace, compare canonical URLs and HTML/Markdown wording, manually inspect screenshots, and obtain release/deployment approval."
@@ -246,7 +246,7 @@
       "textCandidate": true,
       "commentaryDraft": true,
       "sourceVisualClearance": "Source layout and selected wording inspected; normalized comparison matched; final clearance pending",
-      "legalCurrencyClearance": "pending",
+      "legalCurrencyClearance": "No further commencement established by targeted 15 December search; wider legal clearance pending",
       "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Earlier wording candidate; confirm commencement dependencies",
@@ -257,7 +257,7 @@
       "textCandidate": true,
       "commentaryDraft": true,
       "sourceVisualClearance": "Rendered Gazette p4 corroborates text; final clearance pending",
-      "legalCurrencyClearance": "pending",
+      "legalCurrencyClearance": "No further commencement established by targeted 15 December search; wider legal clearance pending",
       "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Enacted insertion only, awaiting commencement candidate; no assertion of availability.",
@@ -268,7 +268,7 @@
       "textCandidate": true,
       "commentaryDraft": true,
       "sourceVisualClearance": "Source layout and selected wording inspected; normalized comparison matched; final clearance pending",
-      "legalCurrencyClearance": "pending",
+      "legalCurrencyClearance": "No further commencement established by targeted 15 December search; wider legal clearance pending",
       "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
       "primaryVersionDecision": "Earlier wording candidate; confirm commencement dependencies",
@@ -290,10 +290,10 @@
       "textCandidate": true,
       "commentaryDraft": true,
       "sourceVisualClearance": "Earlier pages 10–11 re-inspected; consolidation pp12–13 inspected; final clearance pending",
-      "legalCurrencyClearance": "pending",
+      "legalCurrencyClearance": "Targeted commencement review complete; wider legal clearance pending",
       "transcriptionPermission": "statutory basis identified; final text-only approval pending",
       "editorialApproval": "pending",
-      "primaryVersionDecision": "Earlier version selected for dated 13 December review; switch to substituted version only after 15 December gate confirms status and commentary.",
+      "primaryVersionDecision": "Substituted wording selected from 15 December under known notice; earlier text historical. State-specific transition unresolved.",
       "publicRelease": false
     },
     {
@@ -513,8 +513,8 @@
   },
   "editorialSelections": {
     "document": "LIB-017D.3-MSMED-EDITORIAL-SELECTIONS.json",
-    "commit": "4be37e11b4fa2d14bcddd980cc2af73599c610c7",
-    "asOf": "2026-12-13",
+    "commit": "0579db3e2a5f49cef2d2605c1db358ea2876c3cd",
+    "asOf": "2026-12-15",
     "entries": 36,
     "versionCandidates": 40,
     "operativeCandidates": 35,
@@ -533,6 +533,40 @@
       15,
       16
     ],
-    "status": "review-only; source layout and targeted wording inspected, earlier Section 21 main text, later version separate; no exact-text or legal clearance certified"
+    "status": "Substituted section 21 main review candidate from notified date; earlier version historical; final legal and editorial clearance pending."
+  },
+  "commencementGateReview": {
+    "date": "2026-12-15",
+    "scope": "targeted commencement check, not comprehensive legal currency approval",
+    "sources": [
+      {
+        "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+        "pinpoint": "S.O.5575(E), clause (b), supplied English p2 re-read",
+        "result": "amendment s12 commenced 15 December 2026; ss8–10 not included"
+      },
+      {
+        "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+        "pinpoint": "S.O.4384(E), English p2",
+        "result": "ss61–62 not included in notified provisions"
+      },
+      {
+        "url": "https://www.legalaffairs.gov.in/acts-rules-policies/new-delhi-international-arbitration-centre",
+        "result": "Ministry index lists 9 October 2023 enforcement notification"
+      },
+      {
+        "url": "https://gazettetracker.com/commencements/act/micro-small-and-medium-enterprises-development-amendment-act-2026",
+        "result": "Secondary index confirms two effective dates in same notice"
+      },
+      {
+        "url": "https://www.gazettetracker.com/commencements/act/mediation-act-2023",
+        "result": "Secondary index lists 9 October 2023 commencement notification"
+      }
+    ],
+    "finding": "Targeted searches on 15 December did not establish superseding Section 21 commencement or further commencement of MSMED amendment ss8–10 or Mediation Act ss61–62. Direct official Gazette retrieval failed; supplied source text reopened. No exhaustive negative conclusion.",
+    "remaining": [
+      "Verify subsequent judicial developments, implementing rules and State transition instruments; review the parent instrument's legal currency and digest.",
+      "Independent exact-text clearance, text-only rights approval, individual editorial approvals and actual approved-content validation."
+    ],
+    "releaseEnabled": false
   }
 }
