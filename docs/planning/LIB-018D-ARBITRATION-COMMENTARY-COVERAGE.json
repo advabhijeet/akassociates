@@ -17,7 +17,7 @@
     },
     {
       "path": "LIB-018D-ARBITRATION-COMMENTARY-PART-I-IA.json",
-      "blobSha": "2facd882423a43d9edf7dec3b60d37e856a4b0e1"
+      "blobSha": "0c69b2765dfc93ce300d80fae7f6ad34969c3aee"
     },
     {
       "path": "LIB-018D-ARBITRATION-COMMENTARY-PART-II-IV-SCHEDULES.json",
@@ -506,5 +506,50 @@
     "Territorial explanations based on adaptation instructions already recorded from supplied sources, not clean regional statutory consolidations or verified present operation.",
     "National commentary is first pass; grouped subsection guides require expansion into individual explanations, judgment pinpoints, source and currency checks. Case discovery records are not certified holdings.",
     "No statutory publication, public registry changes or legal clearance."
-  ]
+  ],
+  "judicialReview": {
+    "reviewedOn": "2026-12-15",
+    "commentaryCommit": "f2286c6094ba0cafc396e5dc9a76b3d9ef53e7d2",
+    "annotatedSections": [
+      "2",
+      "5",
+      "7",
+      "8",
+      "11",
+      "12",
+      "16",
+      "18",
+      "20",
+      "29A",
+      "31",
+      "33",
+      "34",
+      "36",
+      "37",
+      "42",
+      "43"
+    ],
+    "authorities": [
+      "gayatri",
+      "core",
+      "krish",
+      "biharNotice",
+      "stamping",
+      "rohan",
+      "jagdeep",
+      "velusamy",
+      "rash",
+      "dushyant"
+    ],
+    "newAuthorities": [
+      "stamping",
+      "rohan",
+      "jagdeep",
+      "velusamy",
+      "rash",
+      "dushyant"
+    ],
+    "status": "targeted judicial verification; not final clearance",
+    "remaining": "Primary BGS SGS Soma and Vidya Drolia, award reasoning and patent illegality, remission, foreign-award enforcement, subsequent treatment and comprehensive amendment reconciliation."
+  }
 }
