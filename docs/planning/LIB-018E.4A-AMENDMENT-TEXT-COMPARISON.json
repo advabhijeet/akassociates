@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-proposed-correction-overlay",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "dac2c7980e2c1799670902170188a0b1d28c4e7d",
+  "transcriptionPath": "docs/planning/LIB-018C-ARBITRATION-TRANSCRIPTION-DRAFT.json",
+  "transcriptionBlobSha": "293564667f575452c6bd504e1661788ddf5e0b5f",
+  "sources": [
+    {
+      "id": "act-2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf?v=20261118093950",
+      "locator": "Act 33 of 2019, printed pp3,4,7",
+      "verification": "indexed official extracted PDF text retrieved; screenshots failed; no independent byte match"
+    },
+    {
+      "id": "commencement-2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/211902.pdf",
+      "locator": "S.O. 3154(E), p2",
+      "verification": "official extracted PDF text retrieved; screenshot failed"
+    },
+    {
+      "id": "act-2021",
+      "url": "https://judicialacademy.nic.in/sites/default/files/THE%20ARBITRATION%20AND%20CONCILIATION%20%28AMENDMENT%29%20ACT%2C%202021.pdf",
+      "locator": "Act 3 of 2021, pp1–2",
+      "verification": "official institutional reproduction extracted PDF text retrieved; screenshots failed; corroborated by Parliament assent copy"
+    },
+    {
+      "id": "parliament-2021",
+      "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Arbitration-3%20of%202021.pdf?source=legislation",
+      "locator": "assented bill, Act 3 of 2021",
+      "verification": "extracted text only"
+    },
+    {
+      "id": "consolidation-alternative",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile#page=26",
+      "locator": "p26 s37(3)",
+      "verification": "indexed extracted text; distinct edition; no rendered or byte comparison"
+    }
+  ],
+  "records": [
+    {
+      "kind": "section",
+      "number": "17",
+      "amendment": "2019 s4",
+      "statutoryDate": "2019-08-30",
+      "finding": "Deletion of post-award interim-measures phrase present; editorial omission marker flagged.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "23",
+      "amendment": "2019 s5",
+      "statutoryDate": "2019-08-30",
+      "finding": "Subsection (4) six-month pleadings clock and written appointment notice trigger match; comma discrepancy.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "29A",
+      "amendment": "2019 s6",
+      "statutoryDate": "2019-08-30",
+      "finding": "Domestic and international commercial distinction, both additional provisos in subsection (4) present; two wording/punctuation differences in subsection (1).",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "34",
+      "amendment": "2019 s7",
+      "statutoryDate": "2019-08-30",
+      "finding": "Arbitral record standard in subsection (2)(a) present. Remaining pre-existing wording and case law not cleared.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "37",
+      "amendment": "2019 s8",
+      "statutoryDate": "2019-08-30",
+      "finding": "Non obstante opening present. Separate spacing discrepancy in unchanged subsection (3).",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "42A",
+      "amendment": "2019 s9",
+      "statutoryDate": "2019-08-30",
+      "finding": "Confidentiality exception retained; material word discrepancy.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "42B",
+      "amendment": "2019 s9",
+      "statutoryDate": "2019-08-30",
+      "finding": "Inserted good-faith protection matches extracted Gazette wording after heading/layout normalization.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "45",
+      "amendment": "2019 s11",
+      "statutoryDate": "2019-08-30",
+      "finding": "Prima facie referral standard present.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "50",
+      "amendment": "2019 s12",
+      "statutoryDate": "2019-08-30",
+      "finding": "Non obstante opening present.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "36",
+      "amendment": "2021 s2",
+      "statutoryDate": "2015-10-23",
+      "finding": "Fraud/corruption proviso and explanation present. Capitalization discrepancy; parenthesized Act citation from consolidation needs editorial treatment. No stay from mere filing.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "section",
+      "number": "43J",
+      "amendment": "2021 s3",
+      "statutoryDate": "2020-11-04",
+      "finding": "Substituted accreditation rule wording matches extracted Gazette; date is statutory deemed date, not proof Part IA operated before 2023-10-12.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    },
+    {
+      "kind": "schedule",
+      "number": "VIII",
+      "amendment": "2021 s4",
+      "statutoryDate": "2020-11-04",
+      "finding": "Omission notice consistent; not statutory text. 2019 insertion commencement not established.",
+      "clearance": "targeted extracted-text comparison only",
+      "publicRelease": false
+    }
+  ],
+  "changes": [
+    {
+      "number": "17",
+      "before": "during the arbitral proceedings ***, apply",
+      "after": "during the arbitral proceedings, apply",
+      "evidence": "2019 s4, Gazette p3; stars are editorial omission marker, not enacted surviving words; preserve deletion history separately",
+      "disposition": "proposed editorial normalization; punctuation join requires visual check",
+      "matchCount": 1,
+      "approved": false,
+      "applied": false
+    },
+    {
+      "number": "23",
+      "before": "received notice, in writing of their appointment",
+      "after": "received notice, in writing, of their appointment",
+      "evidence": "2019 s5, Gazette p3",
+      "disposition": "proposed enacted-text correction",
+      "matchCount": 1,
+      "approved": false,
+      "applied": false
+    },
+    {
+      "number": "29A",
+      "before": "sub-section (4) of section 23:\n\nProvided",
+      "after": "sub-section (4) of section 23.\n\nProvided",
+      "evidence": "2019 s6(a), Gazette p3",
+      "disposition": "proposed enacted-text correction",
+      "matchCount": 1,
+      "approved": false,
+      "applied": false
+    },
+    {
+      "number": "29A",
+      "before": "endeavor may be made",
+      "after": "endeavour may be made",
+      "evidence": "2019 s6(a), Gazette p3",
+      "disposition": "proposed enacted-text correction",
+      "matchCount": 1,
+      "approved": false,
+      "applied": false
+    },
+    {
+      "number": "37",
+      "before": "affect or takeaway any right",
+      "after": "affect or take away any right",
+      "evidence": "alternate India Code consolidation p26; not amended by 2019 s8",
+      "disposition": "corroborated discrepancy; original 1996 text check pending",
+      "matchCount": 1,
+      "approved": false,
+      "applied": false
+    },
+    {
+      "number": "42A",
+      "before": "maintain confidentially",
+      "after": "maintain confidentiality",
+      "evidence": "2019 s9, Gazette p4",
+      "disposition": "proposed enacted-text correction",
+      "matchCount": 1,
+      "approved": false,
+      "applied": false
+    },
+    {
+      "number": "36",
+      "before": "a Prima facie case",
+      "after": "a prima facie case",
+      "evidence": "2021 s2, Gazette p1",
+      "disposition": "proposed enacted-text correction",
+      "matchCount": 1,
+      "approved": false,
+      "applied": false
+    }
+  ],
+  "checks": {
+    "recordsReviewed": 12,
+    "proposedCorrections": 7,
+    "uniqueLiteralMatches": true,
+    "actualDraftMutation": false,
+    "visualClearance": false,
+    "editorialApproval": false,
+    "productionRelease": false
+  },
+  "remaining": [
+    "Render and inspect all relevant original and consolidation pages; compare 1996 s37(3) and 2015 s17 substitution.",
+    "Resolve Section 1 national extent reconstruction, Part IA complete text and regional variants, Fourth Schedule anomalies, enacted but unverified commencement variants and later legislative/judicial currency.",
+    "Keep parent source and original transcription immutable in this pass; apply overlay only after documented review. Reconcile commentary and build only after required approvals."
+  ]
+}
