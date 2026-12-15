@@ -4,8 +4,8 @@
   "preparedOn": "2026-12-13",
   "parentInstrumentId": "lib-000010",
   "technicalValidation": {
-    "commit": "ae133acba2afd6919ec46a4f22f356a884848ae4",
-    "run": 49065303753,
+    "commit": "5cb55bb62f192937ffaf799ad8f509ca10c97ae6",
+    "run": 49594719755,
     "conclusion": "success",
     "schemaTests": 51,
     "completeDraftPages": 36,
@@ -568,5 +568,21 @@
       "Independent exact-text clearance, text-only rights approval, individual editorial approvals and actual approved-content validation."
     ],
     "releaseEnabled": false
+  },
+  "postGateValidation": {
+    "reviewedOn": "2026-12-15",
+    "run": 49594719755,
+    "job": 152721441353,
+    "conclusion": "success",
+    "checks": [
+      "51/51 tests",
+      "36 review pages",
+      "Section 21 main/historical selection",
+      "browser interaction",
+      "draft packaging rejection",
+      "119 canonical/75 article production regression",
+      "155 canonical/75 article synthetic enabled fixture"
+    ],
+    "limitation": "Actual approved content has not undergone an enabled production build. Accepted parent reviewOn is 2026-12-15; refresh parent only after substantive legal-currency and editorial review. No new clearance or release enablement."
   }
 }
