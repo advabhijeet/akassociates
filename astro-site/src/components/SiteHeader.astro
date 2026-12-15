@@ -1,8 +1,8 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import MobileDrawer from './MobileDrawer.astro';
-import {navigation} from '../data/site';
-const links=navigation.filter(([label])=>label!=='Home');
+import {publicNavigation} from '../data/public-navigation';
+const links=publicNavigation.filter(([label])=>label!=='Home');
 ---
 <header class="site-header">
 <div class="mast"><div class="wrap mast-row"><span>Independent legal chambers · Patna, Bihar</span><span>Patna High Court · Bihar courts &amp; forums</span></div></div>
