@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-schedule-reconciliation",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "79cbbf5743e94d3bc8584ccaf6adc745f0a479ca",
+  "transcriptionBlobSha": "293564667f575452c6bd504e1661788ddf5e0b5f",
+  "commentaryBlobSha": "6fced9472b083fe229ba4b0afa631f80ef653667",
+  "sources": [
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/11799/1/the_arbitration_and_conciliation_act%2C_1996.pdf",
+      "pinpoint": "appended Act 3 of 2016 s25, Gazette pp11–15, PDF pp56–60",
+      "verification": "official extracted text; four screenshot attempts failed"
+    },
+    {
+      "id": "2018",
+      "url": "https://taxguru.in/corporate-law/govt-amends-fourth-schedule-arbitration-conciliation-act-1996.html",
+      "pinpoint": "S.O. 5674(E), 12 November 2018, substituted Schedule and para 2",
+      "verification": "secondary reproduction; original Gazette not acquired"
+    },
+    {
+      "id": "2018-corroboration",
+      "url": "https://thc.nic.in/Central%20Governmental%20Acts/Arbitration%20and%20Conciliation%20Act%2C%201996.pdf#page=81",
+      "pinpoint": "printed p65 footnotes 1–2",
+      "verification": "court-hosted indexed consolidation corroborates instrument and deemed date but table still displays old figure; not exact source for substitution"
+    },
+    {
+      "id": "2021",
+      "url": "https://judicialacademy.nic.in/sites/default/files/THE%20ARBITRATION%20AND%20CONCILIATION%20%28AMENDMENT%29%20ACT%2C%202021.pdf#page=2",
+      "pinpoint": "Act 3 of 2021 s4",
+      "verification": "official institutional extracted text; visual clearance pending"
+    },
+    {
+      "id": "NY",
+      "url": "https://uncitral.un.org/en/texts/arbitration/conventions/foreign_arbitral_awards",
+      "verification": "official treaty framework; complete wording comparison pending"
+    },
+    {
+      "id": "ONGC",
+      "url": "https://api.sci.gov.in/supremecourt/2021/28254/28254_2021_2_1501_37867_Judgement_30-Aug-2022.pdf",
+      "pinpoint": "majority paras141–142,158(iii)–(v); earlier LIB-018D supplied-source review",
+      "verification": "direct fetch failed this pass; earlier recorded review not repeated"
+    }
+  ],
+  "records": [
+    {
+      "number": "I",
+      "finding": "New York Convention framework corroborated; Articles I–XVI and typography require full comparison. Article VII(2) qualifies Geneva regime between States bound by New York Convention.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "II",
+      "finding": "Geneva Protocol; Article 7applies spacing candidate requires source comparison.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "III",
+      "finding": "Geneva Convention; verify eleven articles, exact wording and separate application regime.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "IV",
+      "finding": "2018 substitution identified; preserve 2015 original as historical. 2019 s16 cross-reference commencement unestablished.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "V",
+      "finding": "All 34 consecutively numbered grounds present; item 11 spacing defect detected by strict enumeration. Distinguish challenge guidance from ineligibility.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "VI",
+      "finding": "Three fused words confirmed against extracted 2015 Gazette; propose whitespace fixes.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "VII",
+      "finding": "All 19 consecutively numbered grounds present; verify explanations and editorial bracket; s12(5) express written post-dispute waiver distinguished.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "number": "VIII",
+      "finding": "2021 s4 omission effective 4 Nov 2020; not an operative eligibility list; 2019 insertion commencement unestablished.",
+      "visualClearance": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "fourthSchedule": {
+    "historicalVersion": "2015 amendment s25; original table unchanged",
+    "proposedSelectedVersion": "S.O. 5674(E) substituted table; qualified pending original Gazette",
+    "deemedEffective": "2015-10-23",
+    "notificationDate": "2018-11-12",
+    "changes": [
+      "Add serial-number column in new version only.",
+      "Fifth band excess threshold Rs 10 crore instead of Rs 1 crore.",
+      "Retain section 11(14) cross-reference pending commencement evidence for 2019 s16."
+    ],
+    "modelBands": [
+      {
+        "upper": 500000,
+        "base": 45000,
+        "excessOver": 0,
+        "rate": 0
+      },
+      {
+        "upper": 2000000,
+        "base": 45000,
+        "excessOver": 500000,
+        "rate": 0.035
+      },
+      {
+        "upper": 10000000,
+        "base": 97500,
+        "excessOver": 2000000,
+        "rate": 0.03
+      },
+      {
+        "upper": 100000000,
+        "base": 337500,
+        "excessOver": 10000000,
+        "rate": 0.01
+      },
+      {
+        "upper": 200000000,
+        "base": 1237500,
+        "excessOver": 100000000,
+        "rate": 0.0075
+      },
+      {
+        "upper": null,
+        "base": 1987500,
+        "excessOver": 200000000,
+        "rate": 0.005
+      }
+    ],
+    "ceiling": 3000000,
+    "soleMultiplier": 1.25,
+    "arithmeticFixtures": [
+      {
+        "sumInDispute": 500000,
+        "modelFee": 45000,
+        "soleArbitrator": 56250
+      },
+      {
+        "sumInDispute": 2000000,
+        "modelFee": 97500,
+        "soleArbitrator": 121875
+      },
+      {
+        "sumInDispute": 10000000,
+        "modelFee": 337500,
+        "soleArbitrator": 421875
+      },
+      {
+        "sumInDispute": 100000000,
+        "modelFee": 1237500,
+        "soleArbitrator": 1546875
+      },
+      {
+        "sumInDispute": 150000000,
+        "modelFee": 1612500,
+        "soleArbitrator": 2015625
+      },
+      {
+        "sumInDispute": 200000000,
+        "modelFee": 1987500,
+        "soleArbitrator": 2484375
+      },
+      {
+        "sumInDispute": 402500000,
+        "modelFee": 3000000,
+        "soleArbitrator": 3750000
+      },
+      {
+        "sumInDispute": 500000000,
+        "modelFee": 3000000,
+        "soleArbitrator": 3750000
+      }
+    ],
+    "scope": "Illustrative only where Fourth Schedule applies; agreement, institutional and High Court rules, separate claim/counterclaim treatment under ONGC require legal review. No calculator deployed."
+  },
+  "proposedSpacingCorrections": [
+    {
+      "number": "V",
+      "before": "11.The",
+      "after": "11. The",
+      "matchCount": 1,
+      "applied": false
+    },
+    {
+      "number": "VI",
+      "before": "ORINTEREST",
+      "after": "OR INTEREST",
+      "matchCount": 1,
+      "applied": false
+    },
+    {
+      "number": "VI",
+      "before": "INDISPUTE",
+      "after": "IN DISPUTE",
+      "matchCount": 1,
+      "applied": false
+    },
+    {
+      "number": "VI",
+      "before": "YOURINDEPENDENCE",
+      "after": "YOUR INDEPENDENCE",
+      "matchCount": 1,
+      "applied": false
+    }
+  ],
+  "dependencyNote": "Existing public MSME arbitration fees article already identifies S.O. 5674(E) in indexed excerpt; accepted source not audited here. Add notification to LIB-016 source-intake queue, no publication approval.",
+  "checks": {
+    "scheduleTranscriptions": 8,
+    "scheduleCommentaries": 8,
+    "fifthNumberedGrounds": 34,
+    "seventhNumberedGrounds": 19,
+    "uniqueSpacingMatches": 4,
+    "arithmeticFixtures": 8,
+    "originalDraftModified": false,
+    "productionRelease": false
+  },
+  "remaining": [
+    "Acquire exact S.O. 5674(E) official Gazette; verify para 2, serial column, note, all cells visually, later history and s11A laying evidence if available.",
+    "Complete rendered word-by-word comparison of schedules, original 2019 Eighth Schedule and treaty sources.",
+    "Reconcile commentary, rights and versions; no approvals or publication from this register."
+  ]
+}
