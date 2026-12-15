@@ -17,11 +17,11 @@
     },
     {
       "path": "LIB-018D-ARBITRATION-COMMENTARY-PART-I-IA.json",
-      "blobSha": "0c69b2765dfc93ce300d80fae7f6ad34969c3aee"
+      "blobSha": "a461eed08650e79ecbeb457cca5a237391bf2437"
     },
     {
       "path": "LIB-018D-ARBITRATION-COMMENTARY-PART-II-IV-SCHEDULES.json",
-      "blobSha": "8a34a543a93ba654bf596f250cb68b06d55f60d2"
+      "blobSha": "6fced9472b083fe229ba4b0afa631f80ef653667"
     }
   ],
   "nationalCoverage": {
@@ -509,7 +509,7 @@
   ],
   "judicialReview": {
     "reviewedOn": "2026-12-15",
-    "commentaryCommit": "f2286c6094ba0cafc396e5dc9a76b3d9ef53e7d2",
+    "commentaryCommit": "ef71cd5b8a89cb8a1c60a803465ed7322616bcde",
     "annotatedSections": [
       "2",
       "5",
@@ -520,14 +520,18 @@
       "16",
       "18",
       "20",
+      "28",
       "29A",
       "31",
+      "32",
       "33",
       "34",
       "36",
       "37",
       "42",
-      "43"
+      "43",
+      "48",
+      "50"
     ],
     "authorities": [
       "gayatri",
@@ -539,17 +543,41 @@
       "jagdeep",
       "velusamy",
       "rash",
-      "dushyant"
+      "dushyant",
+      "ssangyong",
+      "ipay",
+      "dmrc",
+      "gemini",
+      "vijayClarification"
     ],
     "newAuthorities": [
-      "stamping",
-      "rohan",
-      "jagdeep",
-      "velusamy",
-      "rash",
-      "dushyant"
+      "ssangyong",
+      "ipay",
+      "dmrc",
+      "gemini",
+      "vijayClarification"
     ],
-    "status": "targeted judicial verification; not final clearance",
-    "remaining": "Primary BGS SGS Soma and Vidya Drolia, award reasoning and patent illegality, remission, foreign-award enforcement, subsequent treatment and comprehensive amendment reconciliation."
+    "status": "targeted review; no final clearance",
+    "remaining": "Verify full Dhanalakshmi judgment, Dyna and Vijay Karia primary judgments, BGS and Vidya Drolia, enforcement and stay cases, later treatment and statutory amendment reconciliation.",
+    "phase": "LIB-018E.3 targeted review",
+    "researchLeads": [
+      {
+        "title": "Dhanalakshmi Srinivasan Charitable and Educational Trust v. Consolidated Construction Consortium Ltd.",
+        "citation": "2026 INSC 1314 (secondary source; confirm from full judgment)",
+        "date": "2026-12-04",
+        "url": "https://api.sci.gov.in/supremecourt/2026/18589/18589_2026_6_1502_76783_Judgement_04-Dec-2026.pdf",
+        "sections": [
+          "11",
+          "16",
+          "21",
+          "34",
+          "37",
+          "43"
+        ],
+        "pinpoint": "Indexed official pp10–11; reported disposition paras 25–26",
+        "researchQuestion": "Distinguish limitation of appointment application from claim limitation; assess specific consent-based limited remission on omitted limitation issue and reconcile with I-Pay and Gayatri. Do not convert consent-based disposition into a general power to decide missing findings.",
+        "verification": "Official indexed excerpts pp10–11 accessed; full official PDF unavailable. Secondary reports identify name, citation and disposition. Research only; no verified holding or publication clearance."
+      }
+    ]
   }
 }
