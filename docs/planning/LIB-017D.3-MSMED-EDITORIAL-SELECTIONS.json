@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "editorial-candidate-selection-not-release",
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-15",
   "nextGate": "2026-12-15",
   "parentInstrumentId": "lib-000010",
   "sources": [
@@ -15,7 +15,7 @@
     },
     {
       "name": "LIB-017C-MSMED-COMMENTARY-DRAFT.json",
-      "blobSha": "c1ebe04a600c0431768d56c885b02bfe321d4d1f"
+      "blobSha": "2b142598f2a27667b803ac6db432f6a85be02004"
     },
     {
       "name": "LIB-017D.2-UPLOADED-SOURCE-RECHECK.json",
@@ -48,7 +48,8 @@
       "Section 7 marginal Act-number references treated as apparatus, original edition candidate retained.",
       "Prior source fingerprint register identifies supplied binaries only; independent official-byte authenticity not certified."
     ],
-    "preGateSearch": "13 December targeted public search for further MSMED amendment commencement and Mediation sections 61–62 did not establish further commencement; this is not exhaustive legal clearance."
+    "preGateSearch": "13 December targeted public search for further MSMED amendment commencement and Mediation sections 61–62 did not establish further commencement; this is not exhaustive legal clearance.",
+    "gateSearch": "15 December 2026: supplied S.O. 5575(E) and S.O. 4384(E) English p2 reopened; targeted Gazette and ministry search, plus independent commencement indexes, did not establish later commencement of amendment ss8–10 or Mediation ss61–62. Direct Gazette opening unavailable; negative search not exhaustive. No final approval."
   },
   "releaseEnabled": false,
   "records": [
@@ -567,7 +568,7 @@
         }
       ],
       "selectedStatusCandidate": "operative",
-      "selectionBasis": "Retain earlier wording; subsequent amendment commencement not established.",
+      "selectionBasis": "Retain earlier wording; subsequent amendment commencement not established. Targeted 15 December search did not establish further commencement.",
       "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
       "commentaryReview": "Recheck Mediation Act s62 and amendment s8 commencement, limitation, counterclaims, mandatory conciliation, forum and Supreme Court authorities.",
       "legalCurrencyClearance": "pending",
@@ -593,7 +594,7 @@
         }
       ],
       "selectedStatusCandidate": "awaiting-commencement",
-      "selectionBasis": "Enacted insertion only; no earlier substantive text. Do not describe as available remedy.",
+      "selectionBasis": "Enacted insertion only; no earlier substantive text. Do not describe as available remedy. Targeted 15 December search did not establish further commencement.",
       "sourceReview": "Amendment Gazette p4 visually corroborated and normalized body matched.",
       "commentaryReview": "Recheck both commencement dependencies, notified authority, buyer asset location, IBC conditions; no automatic insolvency admission.",
       "legalCurrencyClearance": "pending",
@@ -631,7 +632,7 @@
         }
       ],
       "selectedStatusCandidate": "operative",
-      "selectionBasis": "Retain earlier wording; subsequent amendment commencement not established.",
+      "selectionBasis": "Retain earlier wording; subsequent amendment commencement not established. Targeted 15 December search did not establish further commencement.",
       "sourceReview": "Consolidation pp5–16 visually inspected for layout, section boundaries and selected wording, with prior normalized text comparison; not a certified verbatim audit.",
       "commentaryReview": "Review 75% deposit, release, instalment discretion authorities, Section 34/36 and later forum/release amendments.",
       "legalCurrencyClearance": "pending",
@@ -667,12 +668,12 @@
     {
       "number": "21",
       "chapter": 5,
-      "selector": "alternative:0",
+      "selector": "primary",
       "versions": [
         {
           "selector": "primary",
-          "label": "Scheduled substitution",
-          "statusCandidate": "awaiting-commencement",
+          "label": "Substituted section 21",
+          "statusCandidate": "operative",
           "commencementCandidate": "2026-12-15",
           "source": "India Code October 2026",
           "sourcePages": [
@@ -684,21 +685,22 @@
         },
         {
           "selector": "alternative:0",
-          "label": "Earlier section 21",
-          "statusCandidate": "operative",
+          "label": "Earlier section 21 — historical",
+          "statusCandidate": "historical",
           "commencementCandidate": "2006-10-02",
           "source": "Earlier India Code",
           "sourcePages": [
             10,
             11
           ],
-          "editorialApproval": "pending"
+          "editorialApproval": "pending",
+          "effectiveUntilCandidate": "2026-12-15"
         }
       ],
       "selectedStatusCandidate": "operative",
-      "selectionBasis": "Earlier India Code pp10–11 visually rechecked; known substitution date is 15 Dec, not reached at snapshot date.",
+      "selectionBasis": "S.O. 5575(E), clause (b), appoints 15 December 2026 for amendment section 12. The date has arrived; no superseding instrument identified in targeted search. Earlier wording retained historically; actual appointment transition subject to savings and applicable State law.",
       "sourceReview": "Both earlier rendered source pages and amended consolidation pages checked; Gazette substitution normalized match.",
-      "commentaryReview": "Earlier wording recovered; verify transition, actual appointments and scheduled commencement on 15 December.",
+      "commentaryReview": "Verify State-specific transition and actual appointments; final editorial clearance pending.",
       "legalCurrencyClearance": "pending",
       "editorialApproval": "pending",
       "publicRelease": false
@@ -1043,5 +1045,9 @@
       "editorialApproval": "pending",
       "publicRelease": false
     }
-  ]
+  ],
+  "previousSnapshot": {
+    "asOf": "2026-12-13",
+    "blobSha": "7f8c8fd68ff7ffc305fadded41836110cc0f2744"
+  }
 }
