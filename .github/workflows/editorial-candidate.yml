@@ -1,0 +1,147 @@
+name: Editorial exact-candidate validation
+
+on:
+  pull_request:
+    branches: [astro-migration]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - 'ci/editorial-validate/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: editorial-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.head_ref, 'editorial/') ||
+      github.head_ref == 'infra/ed-infra-001-editorial-ci'))
+    name: Editorial candidate (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Resolve exact candidate
+        id: target
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            target="$PR_HEAD"
+          else
+            target="${GITHUB_REF_NAME#ci/editorial-validate/}"
+          fi
+          if [[ ! "$target" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'Expected a full candidate SHA' >&2
+            exit 1
+          fi
+          echo "sha=$target" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify candidate and editorial-only changes
+        env:
+          TARGET: ${{ steps.target.outputs.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            base="$PR_BASE"
+          else
+            base="$(git rev-parse refs/remotes/origin/astro-migration)"
+          fi
+          git merge-base --is-ancestor "$base" HEAD
+          git diff --check "$base" HEAD
+          git diff --name-only --no-renames -z "$base" HEAD > "$RUNNER_TEMP/editorial-paths"
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              CHANGELOG.md|sitemap.xml|feed.xml|updates/*.html|practice/*.html|services/*.html|assets/data/insights-registry.json|assets/img/citadel/*|astro-site/src/content/articles/*.md|astro-site/public/assets/img/citadel/*|.github/workflows/editorial-candidate.yml) ;;
+              *) echo "Outside editorial scope: $path" >&2; exit 1 ;;
+            esac
+          done < "$RUNNER_TEMP/editorial-paths"
+          printf 'Base: %s\nCandidate: %s\n' "$base" "$TARGET"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Install locked dependencies
+        working-directory: astro-site
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v22.23.4
+          npm ci --no-audit --no-fund
+      - name: Build and verify exact release
+        working-directory: astro-site
+        env:
+          TARGET: ${{ steps.target.outputs.sha }}
+        run: |
+          set -euo pipefail
+          npm run build:production
+          node --input-type=module -e "import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs'; const m=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8')); assert.equal(m.release,process.env.TARGET); console.log('Exact candidate release:',m.release)"
+          node scripts/test-production.mjs
+          npm run test:seo
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-emailjs.mjs
+      - name: Install browser validation tooling
+        working-directory: astro-site
+        run: |
+          set -euo pipefail
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            if ! node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close();"; then
+              sudo apt-get update -o Acquire::Retries=3
+              npx playwright install-deps chromium
+              node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close();"
+            fi
+          fi
+      - name: Production browser regression
+        working-directory: astro-site
+        run: node scripts/test-production-browser.mjs
+      - name: Lighthouse on local preview (Linux)
+        if: runner.os == 'Linux'
+        working-directory: astro-site
+        env:
+          AK_LIGHTHOUSE_LOCAL: '1'
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(node --input-type=module -e "import {chromium} from 'playwright'; console.log(chromium.executablePath())")"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/editorial-lighthouse-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ >/dev/null
+          node scripts/lighthouse-staging.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-evidence-${{ runner.os }}-${{ steps.target.outputs.sha }}
+          path: |
+            astro-site/dist-production/release-manifest.json
+            astro-site/qa-lighthouse/
+          if-no-files-found: warn
+      - name: Verify tracked files unchanged
+        if: always()
+        run: git diff --exit-code
+
+# Validation only. No credentials for deployments, no release promotion,
+# no IndexNow or search submission, and no pull_request_target.
