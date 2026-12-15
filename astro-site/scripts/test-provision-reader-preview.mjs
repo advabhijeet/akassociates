@@ -18,11 +18,12 @@ if(!draftPreview)assert.deepEqual(entries.map(e=>e.record.number),['1','2','15',
 if(draftPreview){
  const byNumber=n=>entries.find(e=>e.record.number===n);
  const s21=byNumber('21');
- assert.match(s21.snapshot.text,/Director of Industries/);
- assert.doesNotMatch(s21.snapshot.text,/Joint Director/);
- assert.match(s21.snapshot.statusNote,/Review snapshot 2026-12-13/);
+ assert.match(s21.snapshot.text,/Joint Director/);
+ assert.doesNotMatch(s21.snapshot.text,/Director of Industries/);
+ assert.match(s21.snapshot.statusNote,/Review snapshot 2026-12-15/);
  assert.equal(s21.record.draftAlternatives.length,1);
- assert.match(s21.record.draftAlternatives[0].text,/Joint Director/);
+ assert.match(s21.record.draftAlternatives[0].text,/Director of Industries/);
+ assert.match(s21.record.draftAlternatives[0].status,/Historical version/);
  assert.match(s21.record.draftAlternatives[0].status,/2026-12-15/);
  assert.match(byNumber('18').snapshot.text,/conduct conciliation/);
  assert.equal(byNumber('18').record.draftAlternatives.length,2);
