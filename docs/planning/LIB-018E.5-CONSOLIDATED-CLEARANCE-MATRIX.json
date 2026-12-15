@@ -1,0 +1,3769 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-consolidated-clearance-matrix",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "f3b35efe5824c6a0ccab9f3a29cf5d63985ad57d",
+  "inputs": {
+    "inventory": {
+      "path": "docs/planning/LIB-018A-ARBITRATION-INVENTORY-DRAFT.json",
+      "blobSha": "71d80d2b6a87fe583b51befc6a2b9fbbcfd00299"
+    },
+    "transcription": {
+      "path": "docs/planning/LIB-018C-ARBITRATION-TRANSCRIPTION-DRAFT.json",
+      "blobSha": "293564667f575452c6bd504e1661788ddf5e0b5f"
+    },
+    "commentaryI": {
+      "path": "docs/planning/LIB-018D-ARBITRATION-COMMENTARY-PART-I-IA.json",
+      "blobSha": "a461eed08650e79ecbeb457cca5a237391bf2437"
+    },
+    "commentaryII": {
+      "path": "docs/planning/LIB-018D-ARBITRATION-COMMENTARY-PART-II-IV-SCHEDULES.json",
+      "blobSha": "6fced9472b083fe229ba4b0afa631f80ef653667"
+    },
+    "coverage": {
+      "path": "docs/planning/LIB-018D-ARBITRATION-COMMENTARY-COVERAGE.json",
+      "blobSha": "40f0a4a4c8cc0e15e319dae54d8d9b496fa9c2c4"
+    },
+    "A": {
+      "path": "docs/planning/LIB-018E.4A-AMENDMENT-TEXT-COMPARISON.json",
+      "blobSha": "c39ff0d2bc6da97b05709caf4abbb515d0724a29"
+    },
+    "B": {
+      "path": "docs/planning/LIB-018E.4B-PART-IA-RECONCILIATION.json",
+      "blobSha": "623783180ad77a3009bced4fa8426b5be32a1053"
+    },
+    "C": {
+      "path": "docs/planning/LIB-018E.4C-TERRITORIAL-RECONCILIATION.md",
+      "blobSha": "56768431b46fa1a47b5dd86078aa6c38cabaad9b"
+    },
+    "D": {
+      "path": "docs/planning/LIB-018E.4D-SCHEDULE-RECONCILIATION.json",
+      "blobSha": "551dc3199d85afb83333cdf3f22075757eac906f"
+    }
+  },
+  "policy": "Complete independently verified Act inventory and all included entries cleared before first public edition. MSMED first. No approval from this matrix; eligible means available for internal review, not safe to publish.",
+  "freshEvidence": [
+    {
+      "url": "https://www.arbitrationindia.com/pdf/acact2015.pdf#page=8",
+      "finding": "Gazette reproduction s16(ii) substitutes whole s31(8); s17 inserts s31A; screenshot attempt failed."
+    },
+    {
+      "url": "https://api.sci.gov.in/pdfdate/index1.php?dno=282542021&dt=2022-08-30&filename=supremecourt%2F2021%2F28254%2F28254_2021_2_1501_37867_Judgement_30-Aug-2022.pdf#page=157",
+      "finding": "Official ONGC judgment extracted text, separate opinion para16 and footnote22 distinguish pre-substitution Explanation; majority also describes current s31(8). Screenshot attempt failed; no subsequent-treatment clearance."
+    },
+    {
+      "url": "https://taxguru.in/corporate-law/govt-amends-fourth-schedule-arbitration-conciliation-act-1996.html",
+      "finding": "Secondary reproduction again corroborates S.O. 5674(E); official exact Gazette not acquired."
+    }
+  ],
+  "corrections": [
+    {
+      "kind": "section",
+      "number": "17",
+      "before": "during the arbitral proceedings ***, apply",
+      "after": "during the arbitral proceedings, apply",
+      "evidence": "2019 s4, Gazette p3; stars are editorial omission marker, not enacted surviving words; preserve deletion history separately",
+      "from": "A",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "section",
+      "number": "23",
+      "before": "received notice, in writing of their appointment",
+      "after": "received notice, in writing, of their appointment",
+      "evidence": "2019 s5, Gazette p3",
+      "from": "A",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "section",
+      "number": "29A",
+      "before": "sub-section (4) of section 23:\n\nProvided",
+      "after": "sub-section (4) of section 23.\n\nProvided",
+      "evidence": "2019 s6(a), Gazette p3",
+      "from": "A",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "section",
+      "number": "29A",
+      "before": "endeavor may be made",
+      "after": "endeavour may be made",
+      "evidence": "2019 s6(a), Gazette p3",
+      "from": "A",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "section",
+      "number": "37",
+      "before": "affect or takeaway any right",
+      "after": "affect or take away any right",
+      "evidence": "alternate India Code consolidation p26; not amended by 2019 s8",
+      "from": "A",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "section",
+      "number": "42A",
+      "before": "maintain confidentially",
+      "after": "maintain confidentiality",
+      "evidence": "2019 s9, Gazette p4",
+      "from": "A",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "section",
+      "number": "36",
+      "before": "a Prima facie case",
+      "after": "a prima facie case",
+      "evidence": "2021 s2, Gazette p1",
+      "from": "A",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "schedule",
+      "number": "V",
+      "before": "11.The",
+      "after": "11. The",
+      "evidence": "D: spacing only",
+      "from": "D",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "schedule",
+      "number": "VI",
+      "before": "ORINTEREST",
+      "after": "OR INTEREST",
+      "evidence": "D: spacing only",
+      "from": "D",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "schedule",
+      "number": "VI",
+      "before": "INDISPUTE",
+      "after": "IN DISPUTE",
+      "evidence": "D: spacing only",
+      "from": "D",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "schedule",
+      "number": "VI",
+      "before": "YOURINDEPENDENCE",
+      "after": "YOUR INDEPENDENCE",
+      "evidence": "D: spacing only",
+      "from": "D",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "kind": "section",
+      "number": "31",
+      "before": "\n\nExplanation.—For the purpose of clause (a), “costs” means reasonable costs relating to—\n\n(i) the fees and expenses of the arbitrators and witnesses,\n\n(ii) legal fees and expenses,\n\n(iii) any administration fees of the institution supervising the arbitration, and\n\n(iv) any other expenses incurred in connection with the arbitral proceedings and the arbitral award.",
+      "after": "",
+      "evidence": "Act 3 of 2016 s16(ii), Gazette p8; ONGC v Afcons 2022, separate opinion para16 and footnote22 reproduce old/new distinction; majority also describes current s31(8) and s31A. Keep historical text separately; do not remove s31(7)(b) interest Explanation.",
+      "from": "E.5",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "entries": [
+    {
+      "kind": "section",
+      "number": "1",
+      "territory": "india",
+      "part": "Preliminary",
+      "heading": "Short title, extent and commencement",
+      "sourcePages": [
+        5
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "C"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Printed p5 incorporates territorial omission of proviso and Explanation in subsection (2), despite territorial footnote. National extent/adaptation history must be reconstructed from original Act and subsequent instruments; this candidate is not certified national wording. Omission symbols retained.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Printed p5 incorporates territorial omission of proviso and Explanation in subsection (2), despite territorial footnote. National extent/adaptation history must be reconstructed from original Act and subsequent instruments; this candidate is not certified national wording. Omission symbols retained."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "2",
+      "territory": "india",
+      "part": "I",
+      "heading": "Definitions",
+      "sourcePages": [
+        5,
+        6,
+        7
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Preserve the omission of 'a company or' separately; verify 2019 enacted alternatives and commencement.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Preserve the omission of 'a company or' separately; verify 2019 enacted alternatives and commencement."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "3",
+      "territory": "india",
+      "part": "I",
+      "heading": "Receipt of written communications",
+      "sourcePages": [
+        7
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "4",
+      "territory": "india",
+      "part": "I",
+      "heading": "Waiver of right to object",
+      "sourcePages": [
+        7
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "5",
+      "territory": "india",
+      "part": "I",
+      "heading": "Extent of judicial intervention",
+      "sourcePages": [
+        7
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "6",
+      "territory": "india",
+      "part": "I",
+      "heading": "Administrative assistance",
+      "sourcePages": [
+        7
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "7",
+      "territory": "india",
+      "part": "I",
+      "heading": "Arbitration agreement",
+      "sourcePages": [
+        7,
+        8
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "8",
+      "territory": "india",
+      "part": "I",
+      "heading": "Power to refer parties to arbitration where there is an arbitration agreement",
+      "sourcePages": [
+        8
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "9",
+      "territory": "india",
+      "part": "I",
+      "heading": "Interim measures, etc., by Court",
+      "sourcePages": [
+        10
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "10",
+      "territory": "india",
+      "part": "I",
+      "heading": "Number of arbitrators",
+      "sourcePages": [
+        10
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "11",
+      "territory": "india",
+      "part": "I",
+      "heading": "Appointment of arbitrators",
+      "sourcePages": [
+        10,
+        11,
+        12
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Printed court-appointment regime retained; 2019 institutional appointment substitution and commencement unresolved.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Printed court-appointment regime retained; 2019 institutional appointment substitution and commencement unresolved."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "11A",
+      "territory": "india",
+      "part": "I",
+      "heading": "Power of Central Government to amend Fourth Schedule",
+      "sourcePages": [
+        12
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "12",
+      "territory": "india",
+      "part": "I",
+      "heading": "Grounds for challenge",
+      "sourcePages": [
+        12,
+        13
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "13",
+      "territory": "india",
+      "part": "I",
+      "heading": "Challenge procedure",
+      "sourcePages": [
+        13
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "14",
+      "territory": "india",
+      "part": "I",
+      "heading": "Failure or impossibility to act",
+      "sourcePages": [
+        13
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "15",
+      "territory": "india",
+      "part": "I",
+      "heading": "Termination of mandate and substitution of arbitrator",
+      "sourcePages": [
+        13,
+        14
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "16",
+      "territory": "india",
+      "part": "I",
+      "heading": "Competence of arbitral tribunal to rule on its jurisdiction",
+      "sourcePages": [
+        14
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "17",
+      "territory": "india",
+      "part": "I",
+      "heading": "Interim measures ordered by arbitral tribunal",
+      "sourcePages": [
+        14,
+        15
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [
+        1
+      ],
+      "sourceSpecificReview": "Omitted words indicated by stars in source; punctuation spacing only normalized. Confirm 2019 amendment.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Omitted words indicated by stars in source; punctuation spacing only normalized. Confirm 2019 amendment."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "18",
+      "territory": "india",
+      "part": "I",
+      "heading": "Equal treatment of parties",
+      "sourcePages": [
+        15
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Printed 'this case' retained without correcting to 'his case'; check original Gazette.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Printed 'this case' retained without correcting to 'his case'; check original Gazette."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "19",
+      "territory": "india",
+      "part": "I",
+      "heading": "Determination of rules of procedure",
+      "sourcePages": [
+        15
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "20",
+      "territory": "india",
+      "part": "I",
+      "heading": "Place of arbitration",
+      "sourcePages": [
+        15
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "21",
+      "territory": "india",
+      "part": "I",
+      "heading": "Commencement of arbitral proceedings",
+      "sourcePages": [
+        15
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "22",
+      "territory": "india",
+      "part": "I",
+      "heading": "Language",
+      "sourcePages": [
+        15
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "23",
+      "territory": "india",
+      "part": "I",
+      "heading": "Statements of claim and defence",
+      "sourcePages": [
+        15,
+        16
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [
+        2
+      ],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "24",
+      "territory": "india",
+      "part": "I",
+      "heading": "Hearings and written proceedings",
+      "sourcePages": [
+        16
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "25",
+      "territory": "india",
+      "part": "I",
+      "heading": "Default of a party",
+      "sourcePages": [
+        16
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "26",
+      "territory": "india",
+      "part": "I",
+      "heading": "Expert appointed by arbitral tribunal",
+      "sourcePages": [
+        16
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Contents marks omitted, but body p16 contains substantive expert provision; preserve body wording.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Contents marks omitted, but body p16 contains substantive expert provision; preserve body wording."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "27",
+      "territory": "india",
+      "part": "I",
+      "heading": "Court assistance in taking evidence",
+      "sourcePages": [
+        16,
+        17
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "28",
+      "territory": "india",
+      "part": "I",
+      "heading": "Rules applicable to substance of dispute",
+      "sourcePages": [
+        17
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "29",
+      "territory": "india",
+      "part": "I",
+      "heading": "Decision making by panel of arbitrators",
+      "sourcePages": [
+        17
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "29A",
+      "territory": "india",
+      "part": "I",
+      "heading": "Time limit for arbitral award",
+      "sourcePages": [
+        17,
+        18
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [
+        3,
+        4
+      ],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "29B",
+      "territory": "india",
+      "part": "I",
+      "heading": "Fast track procedure",
+      "sourcePages": [
+        18,
+        19
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "30",
+      "territory": "india",
+      "part": "I",
+      "heading": "Settlement",
+      "sourcePages": [
+        19
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "31",
+      "territory": "india",
+      "part": "I",
+      "heading": "Form and contents of arbitral award",
+      "sourcePages": [
+        19,
+        20
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [
+        12
+      ],
+      "sourceSpecificReview": "Printed p20 retains Explanation referring to clause (a) after substituted subsection (8). Supplied 2015 Amendment Act p8 section 16(ii) substitutes subsection (8) with a single sentence referring to section 31A. Do not silently remove or certify the retained Explanation; check original amendment and consolidation.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Printed p20 retains Explanation referring to clause (a) after substituted subsection (8). Supplied 2015 Amendment Act p8 section 16(ii) substitutes subsection (8) with a single sentence referring to section 31A. Do not silently remove or certify the retained Explanation; check original amendment and consolidation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "31A",
+      "territory": "india",
+      "part": "I",
+      "heading": "Regime for costs",
+      "sourcePages": [
+        20,
+        21
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "32",
+      "territory": "india",
+      "part": "I",
+      "heading": "Termination of proceedings",
+      "sourcePages": [
+        21
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "33",
+      "territory": "india",
+      "part": "I",
+      "heading": "Correction and interpretation of award; additional award",
+      "sourcePages": [
+        21
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "34",
+      "territory": "india",
+      "part": "I",
+      "heading": "Application for setting aside arbitral awards",
+      "sourcePages": [
+        21,
+        22,
+        23
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "National provision and territorial modifications remain separate; current interpretation and amendments pending.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "National provision and territorial modifications remain separate; current interpretation and amendments pending."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "35",
+      "territory": "india",
+      "part": "I",
+      "heading": "Finality of arbitral awards",
+      "sourcePages": [
+        23
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "36",
+      "territory": "india",
+      "part": "I",
+      "heading": "Enforcement",
+      "sourcePages": [
+        23,
+        24
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [
+        7
+      ],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "37",
+      "territory": "india",
+      "part": "I",
+      "heading": "Appealable orders",
+      "sourcePages": [
+        24
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [
+        5
+      ],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "38",
+      "territory": "india",
+      "part": "I",
+      "heading": "Deposits",
+      "sourcePages": [
+        24
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "39",
+      "territory": "india",
+      "part": "I",
+      "heading": "Lien on arbitral award and deposits as to costs",
+      "sourcePages": [
+        25
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "40",
+      "territory": "india",
+      "part": "I",
+      "heading": "Arbitration agreement not to be discharged by death of party thereto",
+      "sourcePages": [
+        25
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "41",
+      "territory": "india",
+      "part": "I",
+      "heading": "Provisions in case of insolvency",
+      "sourcePages": [
+        25
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "42",
+      "territory": "india",
+      "part": "I",
+      "heading": "Jurisdiction",
+      "sourcePages": [
+        25
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "42A",
+      "territory": "india",
+      "part": "I",
+      "heading": "Confidentiality of information",
+      "sourcePages": [
+        25
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [
+        6
+      ],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "42B",
+      "territory": "india",
+      "part": "I",
+      "heading": "Protection of action taken in good faith",
+      "sourcePages": [
+        25
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43",
+      "territory": "india",
+      "part": "I",
+      "heading": "Limitations",
+      "sourcePages": [
+        26
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "C"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Bihar variant separate; subsection (3) retained in national candidate.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Bihar variant separate; subsection (3) retained in national candidate."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43A",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Definitions",
+      "sourcePages": [
+        26
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43B",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Establishment and incorporation of Arbitration Council of India",
+      "sourcePages": [
+        26
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43C",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Composition of Council",
+      "sourcePages": [
+        26,
+        27
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43D",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Duties and functions of Council",
+      "sourcePages": [
+        27,
+        28
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43E",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Vacancies, etc., not to invalidate proceedings of Council",
+      "sourcePages": [
+        28
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43F",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Resignation of Members",
+      "sourcePages": [
+        28
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43G",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Removal of Member",
+      "sourcePages": [
+        28
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43H",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Appointment of experts and constitution of Committees thereof",
+      "sourcePages": [
+        28
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43-I",
+      "territory": "india",
+      "part": "IA",
+      "heading": "General norms for grading of arbitral institutions",
+      "sourcePages": [
+        28
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43J",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Norms for accreditation of arbitrators",
+      "sourcePages": [
+        29
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A",
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "2021 substitution and Part IA commencement require distinct review.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "2021 substitution and Part IA commencement require distinct review.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43K",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Depository of awards",
+      "sourcePages": [
+        29
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43L",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Power to make regulations by Council",
+      "sourcePages": [
+        29
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "43M",
+      "territory": "india",
+      "part": "IA",
+      "heading": "Chief Executive Officer",
+      "sourcePages": [
+        29
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "B"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Part IA commencement, Council establishment and applicable regulations must be verified independently."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Council implementation and rules not certified; retain dated qualifications"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "44",
+      "territory": "india",
+      "part": "II",
+      "heading": "Definition",
+      "sourcePages": [
+        29
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "45",
+      "territory": "india",
+      "part": "II",
+      "heading": "Power of judicial authority to refer parties to arbitration",
+      "sourcePages": [
+        29
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "46",
+      "territory": "india",
+      "part": "II",
+      "heading": "When foreign award binding",
+      "sourcePages": [
+        29
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "47",
+      "territory": "india",
+      "part": "II",
+      "heading": "Evidence",
+      "sourcePages": [
+        30
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "48",
+      "territory": "india",
+      "part": "II",
+      "heading": "Conditions for enforcement of foreign awards",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "49",
+      "territory": "india",
+      "part": "II",
+      "heading": "Enforcement of foreign awards",
+      "sourcePages": [
+        31
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "50",
+      "territory": "india",
+      "part": "II",
+      "heading": "Appealable orders",
+      "sourcePages": [
+        31
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "A"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "51",
+      "territory": "india",
+      "part": "II",
+      "heading": "Saving",
+      "sourcePages": [
+        31
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "52",
+      "territory": "india",
+      "part": "II",
+      "heading": "Chapter II not to apply",
+      "sourcePages": [
+        31
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "53",
+      "territory": "india",
+      "part": "II",
+      "heading": "Interpretation",
+      "sourcePages": [
+        31
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "54",
+      "territory": "india",
+      "part": "II",
+      "heading": "Power of judicial authority to refer parties to arbitration",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "55",
+      "territory": "india",
+      "part": "II",
+      "heading": "Foreign awards when binding",
+      "sourcePages": [
+        32
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "56",
+      "territory": "india",
+      "part": "II",
+      "heading": "Evidence",
+      "sourcePages": [
+        32
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "57",
+      "territory": "india",
+      "part": "II",
+      "heading": "Conditions for enforcement of foreign awards",
+      "sourcePages": [
+        32,
+        33
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "58",
+      "territory": "india",
+      "part": "II",
+      "heading": "Enforcement of foreign awards",
+      "sourcePages": [
+        33
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "59",
+      "territory": "india",
+      "part": "II",
+      "heading": "Appealable orders",
+      "sourcePages": [
+        33
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "60",
+      "territory": "india",
+      "part": "II",
+      "heading": "Savings",
+      "sourcePages": [
+        33
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "61",
+      "territory": "india",
+      "part": "III",
+      "heading": "Application and scope",
+      "sourcePages": [
+        33
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Enacted Mediation Act replacement of Part III requires separate version.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Enacted Mediation Act replacement of Part III requires separate version.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "62",
+      "territory": "india",
+      "part": "III",
+      "heading": "Commencement of conciliation proceedings",
+      "sourcePages": [
+        33
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Enacted Mediation Act savings provision requires separate version.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Enacted Mediation Act savings provision requires separate version.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "63",
+      "territory": "india",
+      "part": "III",
+      "heading": "Number of conciliators",
+      "sourcePages": [
+        33
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "64",
+      "territory": "india",
+      "part": "III",
+      "heading": "Appointment of conciliators",
+      "sourcePages": [
+        33,
+        34
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "65",
+      "territory": "india",
+      "part": "III",
+      "heading": "Submission of statements to conciliator",
+      "sourcePages": [
+        34
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "66",
+      "territory": "india",
+      "part": "III",
+      "heading": "Conciliator not bound by certain enactments",
+      "sourcePages": [
+        34
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "67",
+      "territory": "india",
+      "part": "III",
+      "heading": "Role of conciliator",
+      "sourcePages": [
+        34
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "68",
+      "territory": "india",
+      "part": "III",
+      "heading": "Administrative assistance",
+      "sourcePages": [
+        34
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "69",
+      "territory": "india",
+      "part": "III",
+      "heading": "Communication between conciliator and parties",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "70",
+      "territory": "india",
+      "part": "III",
+      "heading": "Disclosure of information",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "71",
+      "territory": "india",
+      "part": "III",
+      "heading": "Co-operation of parties with conciliator",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "72",
+      "territory": "india",
+      "part": "III",
+      "heading": "Suggestions by parties for settlement of dispute",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "73",
+      "territory": "india",
+      "part": "III",
+      "heading": "Settlement agreement",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "74",
+      "territory": "india",
+      "part": "III",
+      "heading": "Status and effect of settlement agreement",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "75",
+      "territory": "india",
+      "part": "III",
+      "heading": "Confidentiality",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "76",
+      "territory": "india",
+      "part": "III",
+      "heading": "Termination of conciliation proceedings",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "77",
+      "territory": "india",
+      "part": "III",
+      "heading": "Resort to arbitral or judicial proceedings",
+      "sourcePages": [
+        35
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "78",
+      "territory": "india",
+      "part": "III",
+      "heading": "Costs",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "79",
+      "territory": "india",
+      "part": "III",
+      "heading": "Deposits",
+      "sourcePages": [
+        36
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "80",
+      "territory": "india",
+      "part": "III",
+      "heading": "Role of conciliator in other proceedings",
+      "sourcePages": [
+        36
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "81",
+      "territory": "india",
+      "part": "III",
+      "heading": "Admissibility of evidence in other proceedings",
+      "sourcePages": [
+        36
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+        "Earlier printed Part III; Mediation Act section 61/Sixth Schedule commencement and transitional application require separate confirmation."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "82",
+      "territory": "india",
+      "part": "IV",
+      "heading": "Power of High Court to make rules",
+      "sourcePages": [
+        36
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "83",
+      "territory": "india",
+      "part": "IV",
+      "heading": "Removal of difficulties",
+      "sourcePages": [
+        36
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "84",
+      "territory": "india",
+      "part": "IV",
+      "heading": "Power to make rules",
+      "sourcePages": [
+        37
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "85",
+      "territory": "india",
+      "part": "IV",
+      "heading": "Repeal and savings",
+      "sourcePages": [
+        37
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "86",
+      "territory": "india",
+      "part": "IV",
+      "heading": "Repeal and saving",
+      "sourcePages": [
+        37
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "section",
+      "number": "87",
+      "territory": "india",
+      "part": "IV",
+      "heading": "Effect of arbitral and related court proceedings commenced prior to 23rd October, 2015",
+      "sourcePages": [
+        37
+      ],
+      "statusCandidate": "judicially-invalidated",
+      "reconciliationRefs": [],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Printed provision retained as judicially invalidated candidate, not operative law.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Printed provision retained as judicially invalidated candidate, not operative law."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved",
+        "historical judicially invalidated record only"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "I",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "First Schedule",
+      "sourcePages": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "D"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Verify layout, numbering and wording against rendered source and amendment history.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "II",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "Second Schedule",
+      "sourcePages": [
+        43
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "D"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Verify layout, numbering and wording against rendered source and amendment history.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "III",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "Third Schedule",
+      "sourcePages": [
+        44,
+        45
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "D"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Verify layout, numbering and wording against rendered source and amendment history.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "IV",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "Fourth Schedule",
+      "sourcePages": [
+        46
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "D"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Verify all table cells and typography; support structured rendering and Markdown without changing printed fee formula.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify all table cells and typography; support structured rendering and Markdown without changing printed fee formula."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "acquire original S.O. 5674(E), verify substituted table and preserve original historical version"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "V",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "Fifth Schedule",
+      "sourcePages": [
+        47,
+        48
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "D"
+      ],
+      "proposedCorrectionIds": [
+        8
+      ],
+      "sourceSpecificReview": "Verify layout, numbering and wording against rendered source and amendment history.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "VI",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "Sixth Schedule",
+      "sourcePages": [
+        49
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "D"
+      ],
+      "proposedCorrectionIds": [
+        9,
+        10,
+        11
+      ],
+      "sourceSpecificReview": "Verify layout, numbering and wording against rendered source and amendment history.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "VII",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "Seventh Schedule",
+      "sourcePages": [
+        50
+      ],
+      "statusCandidate": "verification-pending",
+      "reconciliationRefs": [
+        "D"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Verify layout, numbering and wording against rendered source and amendment history.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify layout, numbering and wording against rendered source and amendment history."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval"
+      ]
+    },
+    {
+      "kind": "schedule",
+      "number": "VIII",
+      "territory": "india",
+      "part": "Schedules",
+      "heading": "Eighth Schedule",
+      "sourcePages": [
+        51
+      ],
+      "statusCandidate": "omitted",
+      "reconciliationRefs": [
+        "A",
+        "D"
+      ],
+      "proposedCorrectionIds": [],
+      "sourceSpecificReview": "Verify omission and date against 2021 Act; editorial notice is not statutory wording.",
+      "commentaryPresent": true,
+      "commentaryQualifications": [
+        "Verify omission and date against 2021 Act; editorial notice is not statutory wording."
+      ],
+      "editorialReviewEligible": true,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "omission record only; original insertion commencement unresolved"
+      ]
+    }
+  ],
+  "territorial": [
+    {
+      "kind": "territorial-variant",
+      "number": "43",
+      "territory": "bihar",
+      "statusCandidate": "pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "jammu-and-kashmir",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "jammu-and-kashmir",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "ladakh",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "ladakh",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "ladakh",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ]
+    }
+  ],
+  "judicialReviewOutstanding": "Verify full Dhanalakshmi judgment, Dyna and Vijay Karia primary judgments, BGS and Vidya Drolia, enforcement and stay cases, later treatment and statutory amendment reconciliation.",
+  "workQueue": [
+    {
+      "priority": 1,
+      "task": "MSMED LIB-017D full clearance before any annotated public edition; 36 draft records, actual approved build and owner release remain outstanding."
+    },
+    {
+      "priority": 2,
+      "task": "Obtain exact primary Gazette S.O. 5674(E), original principal Act and relevant amendment scans; perform full rendered statutory comparison, resolve national s1, 2019 and Mediation commencement, and all territorial candidates."
+    },
+    {
+      "priority": 3,
+      "task": "Verify and apply overlay in a separate candidate, with before/after provenance, explicit historical snapshots and commentary reconciliation; no silent corrections."
+    },
+    {
+      "priority": 4,
+      "task": "Complete substantive commentary review, subsequent judicial treatment, authority pinpoints, rights and exact-digest approvals; then independent build with parent release gate."
+    }
+  ],
+  "checks": {
+    "nationalIdentities": 114,
+    "nationalSections": 106,
+    "nationalSchedules": 8,
+    "nationalCommentaryMatches": 114,
+    "territorialIdentities": 11,
+    "territorialCommentaryMatches": 11,
+    "uniqueCorrectionTargets": 12,
+    "sourcePinsConsistent": true,
+    "approvedRecords": 0,
+    "publicRecords": 0,
+    "sourceMutation": false
+  },
+  "releaseEnabled": false
+}
