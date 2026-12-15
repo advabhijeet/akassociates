@@ -1163,7 +1163,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "ssangyong",
+          "explanation": "Contractual interpretation is ordinarily for the tribunal; distinguish an impossible construction or excess of jurisdiction from another plausible reading.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1371,6 +1378,16 @@
           "authorityId": "gayatri",
           "explanation": "Post-award interest is a distinct category within the limited judicial modification jurisdiction recognised by the Constitution Bench; no general re-determination of pre-award quantum follows.",
           "clearance": "pending later-treatment and editorial review"
+        },
+        {
+          "authorityId": "ssangyong",
+          "explanation": "Failure to give reasons when section 31(3) requires them can constitute patent illegality in a non-ICA award.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "gayatri",
+          "explanation": "Majority paras 64–65, printed pp28–29, reiterate Dyna Technologies on adequate and intelligible reasons and I-Pay on curability. Assess reasons in the context of the actual issues, not by length alone.",
+          "clearance": "pending subsequent-treatment and editorial review"
         }
       ]
     },
@@ -1445,7 +1462,14 @@
         "Inspect rendered pages and separate inline amendment markers from statutory wording; verify amendment chronology and operative status. Do not publish raw extract."
       ],
       "editorialApproval": "pending",
-      "publicRelease": false
+      "publicRelease": false,
+      "judicialCommentary": [
+        {
+          "authorityId": "ipay",
+          "explanation": "Section 34(4) concerns a limited opportunity to cure an existing award during a pending challenge, not an unrestricted revival of the terminated reference.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        }
+      ]
     },
     {
       "kind": "section",
@@ -1549,6 +1573,26 @@
         {
           "authorityId": "rash",
           "explanation": "An award rendered at a convenient venue does not alone confer challenge jurisdiction there where the juridical seat is fixed. Check applicable statute and court competence.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "ssangyong",
+          "explanation": "Separate the narrow public-policy ground from section 34(2A); identify the statutory ground and material defect rather than ask the court to reassess evidence.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "ipay",
+          "explanation": "If seeking adjournment, identify existing findings and the curable gap. A missing substantive determination is not necessarily a curable reasoning defect.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "gayatri",
+          "explanation": "Majority paras 64–65 require a fact-sensitive and judicious curability assessment, without authorising reconsideration of previous conclusions. Dyna Technologies and I-Pay must be read together.",
+          "clearance": "pending subsequent-treatment and editorial review"
+        },
+        {
+          "authorityId": "dmrc",
+          "explanation": "The exceptional curative result is not a routine appeal or a general enlargement of section 34.",
           "clearance": "pending subsequent-treatment and editorial review"
         }
       ]
@@ -1679,6 +1723,11 @@
           "authorityId": "gayatri",
           "explanation": "Limited modification powers operate under sections 34 and 37; the appellate court is not a regular merits appellate tribunal.",
           "clearance": "pending later-treatment and editorial review"
+        },
+        {
+          "authorityId": "dmrc",
+          "explanation": "Section 37 review remains constrained by section 34; the exceptional constitutional jurisdiction of the Supreme Court does not create an extra statutory appellate stage.",
+          "clearance": "pending subsequent-treatment and editorial review"
         }
       ]
     },
@@ -2415,7 +2464,8 @@
     "All illustrations hypothetical. Judicial authority research and pinpoints to be reviewed separately; no invented citations.",
     "No registry or release enablement.",
     "13 Dec: four official judgments' relevant text reviewed; Gayatri conclusion visually checked; CORE title screenshot checked; other requested screenshots failed. No comprehensive subsequent-treatment clearance.",
-    "15 Dec 2026: six additional official judgment texts examined, rendered pages for Jagdeep Chowgule, C Velusamy and Rash Builders inspected; other screenshots failed. Original BGS SGS Soma and Vidya Drolia primary copies not independently verified this pass. No exhaustive current-law certification."
+    "15 Dec 2026: six additional official judgment texts examined, rendered pages for Jagdeep Chowgule, C Velusamy and Rash Builders inspected; other screenshots failed. Original BGS SGS Soma and Vidya Drolia primary copies not independently verified this pass. No exhaustive current-law certification.",
+    "15 December: three additional primary judgment texts examined; Gayatri majority p28 rendered screenshot inspected. Screenshots of Ssangyong, I-Pay and DMRC unavailable. December 2026 Dhanalakshmi decision recorded as unverified research lead, not final annotation. Subsequent treatment and exact statutory reconciliation remain pending."
   ],
   "judicialAuthorities": {
     "gayatri": {
@@ -2425,7 +2475,8 @@
       "url": "https://api.sci.gov.in/supremecourt/2021/20788/20788_2021_1_1501_61506_Judgement_30-Apr-2025.pdf",
       "pinpoint": "Majority paras 77–79, 84–85, printed pp36–37 for conclusion",
       "finding": "Limited modification under sections 34 and 37 includes severance, facial clerical or computational correction and appropriate post-award interest adjustment. Article 142 is a distinct Supreme Court power. No merits rehearing or general enhancement jurisdiction.",
-      "verification": "Official PDF text opened and conclusion pages 36–37 visually inspected on 13 Dec 2026; majority signatures checked. Dissent and subsequent treatment remain to be systematically reviewed."
+      "verification": "Official PDF text opened and conclusion pages 36–37 visually inspected on 13 Dec 2026; majority signatures checked. Dissent and subsequent treatment remain to be systematically reviewed.",
+      "additionalPinpoint": "Majority paras 64–65, printed pp28–29, concerning section 34(4); rendered p28 successfully inspected in this review."
     },
     "core": {
       "title": "Central Organisation for Railway Electrification v. ECI SPIC SMO MCML (JV)",
@@ -2507,6 +2558,52 @@
       "pinpoint": "Paras 14–18, printed pp7–9; para 15 reproduces Vidya Drolia para 76",
       "finding": "On the specific facts, wage and termination disputes within exclusive statutory forums were non-arbitrable and purported non-disclosure dispute did not exist. Court applied Vidya Drolia's fourfold test and dismissed abusive section 11 petition. Distinguish current labour-law framework and do not generalize to all employment contracts.",
       "verification": "Official judgment text and conclusion opened 15 Dec 2026; screenshot unsuccessful. Original Vidya Drolia judgment and later treatment remain to be checked independently."
+    },
+    "ssangyong": {
+      "title": "Ssangyong Engineering & Construction Co. Ltd. v. National Highways Authority of India",
+      "citation": "(2019) 15 SCC 131; Civil Appeal No. 4779 of 2019",
+      "date": "2019-05-08",
+      "url": "https://www.api.sci.gov.in/supremecourt/2017/19190/19190_2017_Judgement_08-May-2019.pdf",
+      "pinpoint": "Official PDF printed pp39–43 (paragraphs 23–31 in retrieved copy; verify numbering against reporter before publication)",
+      "finding": "Post-2015 public policy does not encompass a general merits review or the expanded judicial-approach test. Patent illegality under section 34(2A) is a distinct ground for non-ICA awards; material defects may include absence of legally required reasons, an impossible interpretation or findings without evidence or ignoring vital evidence. Mere legal error and reappreciation of evidence are excluded.",
+      "verification": "Official indexed judgment text inspected; screenshot attempt failed. Paragraph numbering differs from reported citations in later judgments; use printed pages until reconciled."
+    },
+    "ipay": {
+      "title": "I-Pay Clearing Services Private Limited v. ICICI Bank Limited",
+      "citation": "(2022) 3 SCC 121; Civil Appeal No. 7 of 2022",
+      "date": "2022-01-03",
+      "url": "https://api.sci.gov.in/supremecourt/2019/35452/35452_2019_42_1501_32278_Judgement_03-Jan-2022.pdf",
+      "pinpoint": "Official PDF paras 19–22, printed pp17–21",
+      "finding": "Section 34(4) is discretionary on a party's request. Distinguish gaps in reasoning supporting an existing finding from absence of a finding on a contentious issue; no general authority to reconsider merits or cure a missing finding by supplying reasons.",
+      "verification": "Official indexed judgment text inspected; screenshot attempt failed. Read with Gayatri Balasamy majority paras 64–65."
+    },
+    "dmrc": {
+      "title": "Delhi Metro Rail Corporation Ltd. v. Delhi Airport Metro Express Pvt. Ltd.",
+      "citation": "2024 INSC 292",
+      "date": "2024-04-10",
+      "url": "https://api.sci.gov.in/supremecourt/2022/23751/23751_2022_1_1501_52296_Judgement_10-Apr-2024.pdf",
+      "pinpoint": "Paras 36–42 and 68–70, printed pp19–24, 37–38",
+      "finding": "Restates narrow patent-illegality review and limits on section 37 interference. In exceptional curative jurisdiction the Supreme Court restored the Division Bench result after finding grave miscarriage of justice; expressly cautions against treating curative review as an ordinary additional appeal.",
+      "verification": "Official indexed judgment text inspected; screenshot attempt failed; not a general enlargement of statutory challenge powers."
     }
-  }
+  },
+  "researchLeads": [
+    {
+      "title": "Dhanalakshmi Srinivasan Charitable and Educational Trust v. Consolidated Construction Consortium Ltd.",
+      "citation": "2026 INSC 1314 (secondary source; confirm from full judgment)",
+      "date": "2026-12-04",
+      "url": "https://api.sci.gov.in/supremecourt/2026/18589/18589_2026_6_1502_76783_Judgement_04-Dec-2026.pdf",
+      "sections": [
+        "11",
+        "16",
+        "21",
+        "34",
+        "37",
+        "43"
+      ],
+      "pinpoint": "Indexed official pp10–11; reported disposition paras 25–26",
+      "researchQuestion": "Distinguish limitation of appointment application from claim limitation; assess specific consent-based limited remission on omitted limitation issue and reconcile with I-Pay and Gayatri. Do not convert consent-based disposition into a general power to decide missing findings.",
+      "verification": "Official indexed excerpts pp10–11 accessed; full official PDF unavailable. Secondary reports identify name, citation and disposition. Research only; no verified holding or publication clearance."
+    }
+  ]
 }
