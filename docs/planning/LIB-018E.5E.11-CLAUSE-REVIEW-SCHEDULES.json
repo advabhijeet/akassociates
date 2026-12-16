@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "588600fc92fbc2d5f4085769c4a48f49ce4e0be7",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.10-CLAUSE-REVIEW-PART-IV.json",
+      "blobSha": "4cec5c20a5fbbd74145a10fda6fd372d3c7957d9"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    },
+    "fourth": {
+      "path": "docs/planning/LIB-018E.5B-FOURTH-SCHEDULE-SUPPLIED-SOURCE.json",
+      "blobSha": "ccdba53d59a5a1d60c721fb37e230aee395f9610"
+    },
+    "priorSchedules": {
+      "path": "docs/planning/LIB-018E.4D-SCHEDULE-RECONCILIATION.json",
+      "blobSha": "551dc3199d85afb83333cdf3f22075757eac906f"
+    }
+  },
+  "reviewScope": "All eight national schedules; original supplied 1996 PDF and supplied 2018 Gazette SHA-256 matched pinned intake. Original rendered pp28–36 and 2018 rendered pp2–3 inspected locally at 150 dpi. Amendment Schedules V–VIII checked through extracted legislative text, with failed screenshots recorded. No OCR rerun.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "verification": "All nine rendered pages inspected; existing extraction used as supporting evidence, not automatic import."
+    },
+    {
+      "id": "fourth",
+      "filename": "192864.pdf",
+      "sha256": "412e3ca95b11981b6067ac74756701e14747ee68b41eba435e1011ef97750bd0",
+      "pages": [
+        2,
+        3
+      ],
+      "verification": "Both English rendered pages inspected. Exact structured table equality with pinned versionCandidate checked."
+    },
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "pinpoint": "Act 3 of 2016 s25, printed pp11–15",
+      "verification": "Official extracted text checked, screenshots pp12–15 failed."
+    },
+    {
+      "id": "2019",
+      "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Arbitration%20and%20Conciliation%20Act%2C%201996..pdf",
+      "pinpoint": "Appended Act 33 of 2019 ss14,16, printed pp7–9, PDF pp52–54",
+      "verification": "Court-hosted extracted text checked; direct Gazette open and screenshots failed."
+    },
+    {
+      "id": "2021",
+      "url": "https://prsindia.org/files/bills_acts/acts_parliament/2021/Arbitration%20and%20Conciliation%20%28Amendment%29%20Act%2C%202021.pdf",
+      "pinpoint": "Act 3 of 2021 ss1(2),3,4, pp1–2",
+      "verification": "Extracted Gazette reproduction checked; screenshot p2 failed; direct Gazette open failed."
+    }
+  ],
+  "records": [
+    {
+      "identity": "schedule:india:I",
+      "originalPages": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "consolidationPages": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "textReviewStatus": "corrections-proposed",
+      "finding": "All sixteen articles present and reviewed against rendered original; five corrections proposed. Original Article XI(a) prints 'with respect of'; Article XVI(2) prints article XIII, even though international treaty version may differ. Preserve original anomalies as printed, investigate authoritative treaty separately; no silent harmonization. Minor punctuation and line-wrap conventions still open.",
+      "commentaryReview": "Explain convention agreement, reciprocity/commercial reservations, documentary proof, refusal and adjournment/security, saving and displacement of Geneva instruments under Article VII(2); Indian notification register still pending.",
+      "proposedCorrectionIds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:II",
+      "originalPages": [
+        32,
+        33
+      ],
+      "consolidationPages": [
+        43
+      ],
+      "textReviewStatus": "corrections-proposed",
+      "finding": "All eight numbered paragraphs reviewed against rendered original; two corrections proposed. Existing Article 7 spacing fix retained. Comma after 'as soon' in para6 and hyphen typography require clearer source if material.",
+      "commentaryReview": "Keep Protocol distinct; paragraph 4 referral and preserved judicial competence; treaty status/territorial register separate.",
+      "proposedCorrectionIds": [
+        6,
+        7
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:III",
+      "originalPages": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "consolidationPages": [
+        44,
+        45
+      ],
+      "textReviewStatus": "corrections-proposed",
+      "finding": "All eleven articles reviewed against rendered original; six corrections proposed. Article 10 prints 'applied' rather than 'applies'; preserve enacted anomaly and annotate separately. Capitalization, punctuation and article formatting normalization pending.",
+      "commentaryReview": "Distinguish finality and affirmative enforcement conditions, refusal/adjournment, authenticated evidence and territorial/temporal treaty requirements.",
+      "proposedCorrectionIds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:IV",
+      "originalPages": [],
+      "consolidationPages": [
+        46
+      ],
+      "textReviewStatus": "selected-table-visually-matched",
+      "finding": "Supplied 2018 Gazette pp2–3 directly rechecked, six bands, three columns, note, retrospective date, and explanatory memorandum. Candidate table identical to pinned intake. Original 2015 version preserved separately; 2019 s16 enacted cross-reference amendment commencement not established.",
+      "commentaryReview": "Model fees only where applicable; distinguish claim/counterclaim, agreement, High Court rules, ceiling and sole arbitrator addition; no public calculator clearance.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:V",
+      "originalPages": [],
+      "consolidationPages": [
+        47,
+        48
+      ],
+      "textReviewStatus": "extracted-text-matched",
+      "finding": "2015 s25 pp11–13 extracted text compared; all 34 numbered grounds and three explanations present. No additional lexical patch identified; earlier item 11 spacing fix retained. Rendered amendment unavailable.",
+      "commentaryReview": "Justifiable doubts, disclosure and challenge under ss12–13; distinguish statutory ineligibility and actual facts.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:VI",
+      "originalPages": [],
+      "consolidationPages": [
+        49
+      ],
+      "textReviewStatus": "extracted-text-matched",
+      "finding": "2015 s25 pp13–14 extracted text matches six form fields after earlier whitespace repairs. Preserve original twelve-month disclosure wording without substituting later s29A timing.",
+      "commentaryReview": "Disclosure form is a separate practical instrument; distinguish disclosed time availability from award deadline and continuing duty under s12(2).",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:VII",
+      "originalPages": [],
+      "consolidationPages": [
+        50
+      ],
+      "textReviewStatus": "extracted-text-correction-proposed",
+      "finding": "2015 s25 pp14–15 extracted text compared; all 19 grounds and three explanations present. Closing bracket not part of schedule body; proposed removal, rendered confirmation pending.",
+      "commentaryReview": "Section 12(5) ineligibility despite prior agreement; express written waiver after dispute arises; distinguish fifth schedule challenges and subsequent case law.",
+      "proposedCorrectionIds": [
+        14
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:VIII",
+      "originalPages": [],
+      "consolidationPages": [
+        51
+      ],
+      "textReviewStatus": "omitted-historical-source-lead-reviewed",
+      "finding": "2019 s14 printed pp7–8 extracted text reviewed: nine qualification categories and eight general norms. 2021 s4 omission verified in extracted text; deemed effective 4 Nov 2020. Commencement of original insertion not established. Candidate retains null operative text and editorial omission notice. Historical full transcription still pending rendered review.",
+      "commentaryReview": "Do not publish historical qualification list as current requirements; distinguish s43J substituted regulation-making regime and Council implementation.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "kind": "schedule",
+      "number": "I",
+      "field": "normalizedCandidate",
+      "before": "unless in finds",
+      "after": "unless it finds",
+      "basis": "Original p28, Article II(3); rendered wording.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "kind": "schedule",
+      "number": "I",
+      "field": "normalizedCandidate",
+      "before": "inoperative\nof incapable",
+      "after": "inoperative\nor incapable",
+      "basis": "Original p28, Article II(3); rendered wording.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "kind": "schedule",
+      "number": "I",
+      "field": "normalizedCandidate",
+      "before": "any right the may have",
+      "after": "any right he may have",
+      "basis": "Original p30, Article VII(1); rendered wording.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 4,
+      "kind": "schedule",
+      "number": "I",
+      "field": "normalizedCandidate",
+      "before": "Awards of1927",
+      "after": "Awards of 1927",
+      "basis": "Original p30, Article VII(2); spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 5,
+      "kind": "schedule",
+      "number": "I",
+      "field": "normalizedCandidate",
+      "before": "ARTICLE 1X",
+      "after": "ARTICLE IX",
+      "basis": "Original p30; Roman numeral heading.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 6,
+      "kind": "schedule",
+      "number": "II",
+      "field": "normalizedCandidate",
+      "before": "Article I applies",
+      "after": "Article 1 applies",
+      "basis": "Original p33, paragraph 4; rendered heading and extracted Arabic 1; paragraphs 1–8 numbered in Arabic.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 7,
+      "kind": "schedule",
+      "number": "II",
+      "field": "normalizedCandidate",
+      "before": "under mentioned territories",
+      "after": "undermentioned territories",
+      "basis": "Original p33, paragraph 8; word spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 8,
+      "kind": "schedule",
+      "number": "III",
+      "field": "normalizedCandidate",
+      "before": "an agreement whether relating to existing",
+      "after": "an agreement, whether relating to existing",
+      "basis": "Original p33, Article 1(1); visible comma.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 9,
+      "kind": "schedule",
+      "number": "III",
+      "field": "normalizedCandidate",
+      "before": "September 24th,1923",
+      "after": "September 24th, 1923",
+      "basis": "Original pp33–34, Article 1(1); word spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 10,
+      "kind": "schedule",
+      "number": "III",
+      "field": "normalizedCandidate",
+      "before": "there is aground",
+      "after": "there is a ground",
+      "basis": "Original p34, Article 3; word spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 11,
+      "kind": "schedule",
+      "number": "III",
+      "field": "normalizedCandidate",
+      "before": "of 1923 on Arbitration Clauses, shall have been ratified.",
+      "after": "of 1923 on Arbitration Clauses, shall be ratified.",
+      "basis": "Original p35, Article 7, first paragraph; rendered wording.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 12,
+      "kind": "schedule",
+      "number": "III",
+      "field": "normalizedCandidate",
+      "before": "certified to be inconformity",
+      "after": "certified to be in conformity",
+      "basis": "Original p35, Article 9; spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 13,
+      "kind": "schedule",
+      "number": "III",
+      "field": "normalizedCandidate",
+      "before": "General of the League of Nations of every Member",
+      "after": "General of the League of Nations to every Member",
+      "basis": "Original p36, Article 11; rendered wording.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 14,
+      "kind": "schedule",
+      "number": "VII",
+      "field": "normalizedCandidate",
+      "before": "above.]",
+      "after": "above.",
+      "basis": "2015 Act s25, Gazette p15; extracted text shows closing amendment quotation rather than bracket in schedule. Rendered confirmation pending.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "checks": {
+    "nationalReviewed": 8,
+    "cumulativeNationalReviewed": 114,
+    "nationalSectionsReviewed": 106,
+    "nationalSchedulesReviewed": 8,
+    "structuralCounts": {
+      "firstArticleHeadings": 16,
+      "secondParagraphs": 8,
+      "thirdArticleHeadings": 11,
+      "fifthGrounds": 34,
+      "seventhGrounds": 19
+    },
+    "proposedCorrections": 14,
+    "cumulativeNewCorrections": 60,
+    "uniqueTargets": true,
+    "tableRows": 6,
+    "tableMatchesPinnedIntake": true,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "National initial clause-by-clause research review complete, not final visual or legal clearance. Rendered amendments, punctuation, authoritative treaty comparison, original Eighth Schedule historical transcription and later currency remain open.",
+    "Assemble and validate consolidated correction overlay in isolated candidate; preserve historical fields and null operative fields. No silent rewrite of enacted anomalies.",
+    "Wider territorial and reciprocal territory notification audit, commentary, rights, legal currency, and exact-digest approvals remain required. MSMED-first policy unchanged."
+  ],
+  "releaseEnabled": false
+}
