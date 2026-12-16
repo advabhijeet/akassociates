@@ -1,0 +1,100 @@
+name: ED-002 live production audit
+on:
+  push:
+    branches: [ci/ed-002-live-audit]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a1e7179f1b424eabc4f894592a127ed9eeaa2e4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild exact deployed release
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Read-only live content and discovery audit
+        working-directory: astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile,mkdir} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const origin='https://chambersofak.in';
+          const sha='5a1e7179f1b424eabc4f894592a127ed9eeaa2e4';
+          const root='dist-production';
+          const manifest=JSON.parse(await readFile(root+'/release-manifest.json','utf8'));
+          assert.equal(manifest.release,sha);
+          assert.equal(Object.keys(manifest.urls).length,120);
+          const amended=['/updates/women-reservation-delimitation-act-2026.html'];
+          const rows=[];
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          async function check(name,fn){
+            for(let i=0;i<3;i++){
+              try{await fn();rows.push({name,pass:true});console.log('PASS '+name);return;}
+              catch(e){if(i===2){rows.push({name,pass:false,error:String(e)});console.error('FAIL '+name+' '+e);}else await new Promise(r=>setTimeout(r,1500));}
+            }
+          }
+          async function get(path,headers={}){
+            const r=await fetch(new URL(path,origin),{redirect:'manual',headers,signal:AbortSignal.timeout(25000)});
+            assert.equal(r.status,200,path);
+            return r;
+          }
+          await check('Exact public release manifest',async()=>{
+            assert.deepEqual(await (await get('/release-manifest.json')).json(),manifest);
+          });
+          const urls=Object.entries(manifest.urls);
+          for(let i=0;i<urls.length;i+=8)await Promise.all(urls.slice(i,i+8).map(([url,expected])=>check('Canonical '+url,async()=>{
+            const r=await get(url);
+            assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex/i);
+            const html=await r.text();
+            assert.equal(hash(html),expected,'Canonical HTML hash');
+            assert.ok(html.includes('href="'+url+'"'));
+            assert.ok(html.includes('name="robots" content="index,follow"'));
+          })));
+          for(const path of [...amended,'/','/legal-updates.html'])await check('Editorial Markdown '+path,async()=>{
+            assert.ok(manifest.urls[origin+path]);
+            const r=await get(path,{Accept:'text/markdown'});
+            assert.match(r.headers.get('content-type')||'',/text\/markdown/i);
+            const expected=await readFile(root+'/_ak-markdown'+(path==='/'?'/index.html':path)+'.md');
+            assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(expected));
+          });
+          for(const path of ['/sitemap.xml','/feed.xml','/robots.txt'])await check('Discovery '+path,async()=>{
+            const actual=Buffer.from(await (await get(path)).arrayBuffer());
+            assert.equal(hash(actual),hash(await readFile(root+path)));
+          });
+          await check('Private Markdown path inaccessible',async()=>{
+            const r=await fetch(origin+'/_ak-markdown/updates/women-reservation-delimitation-act-2026.html.md',{redirect:'manual',signal:AbortSignal.timeout(20000)});
+            assert.equal(r.status,404);
+          });
+          const images=[
+            ['/assets/img/citadel/citadel-thumb-women-reservation-delimitation-act-2026.jpg','bf85c044f28dffe838786d31ffd50222d6017fcdc0b6174880adbcbd4bcbc485'],
+            ['/assets/img/citadel/cards/citadel-thumb-women-reservation-delimitation-act-2026-640.jpg','1b7b5c323485143acb4504434a947230c1af2fee8505594ba61a658256592b84']
+          ];
+          for(const [path,sha256] of images)await check('Approved artwork '+path,async()=>{
+            assert.equal(hash(await readFile(root+path)),sha256);
+            const r=await get(path);
+            assert.match(r.headers.get('content-type')||'',/image\/jpeg/i);
+            assert.equal(hash(Buffer.from(await r.arrayBuffer())),sha256);
+          });
+          assert.equal(rows.length,130);
+          await mkdir('qa-ed002',{recursive:true});
+          await writeFile('qa-ed002/results.json',JSON.stringify({release:sha,total:rows.length,failed:rows.filter(r=>!r.pass),rows},null,2));
+          await writeFile('qa-ed002/indexnow-scope.json',JSON.stringify(amended.map(p=>origin+p),null,2));
+          console.log('Summary: '+rows.filter(r=>r.pass).length+'/'+rows.length+' passed; no deployment or indexing.');
+          assert.ok(rows.every(r=>r.pass),'Live audit failures');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ed002-live-audit
+          path: astro-site/qa-ed002/
+          if-no-files-found: warn
