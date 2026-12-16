@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-consolidated-territorial-transcription",
+  "preparedOn": "2026-12-16",
+  "baseCommit": "f8913391501f31b0cca5e515d1b084f2f2b3c57e",
+  "inputs": {
+    "national": {
+      "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+      "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae"
+    },
+    "territorialResearch": {
+      "path": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+      "blobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664"
+    },
+    "batch1": {
+      "path": "docs/planning/LIB-018E.5H.1-TERRITORIAL-TRANSCRIPTION-BIHAR-UP.json",
+      "blobSha": "f22238e9c6978917243d6e286b68b4547d5cb98e"
+    },
+    "batch2": {
+      "path": "docs/planning/LIB-018E.5H.2-TERRITORIAL-TRANSCRIPTION-JAMMU-KASHMIR.json",
+      "blobSha": "a484573bdf301290dea50b95658cea3e65df39d6"
+    },
+    "batch3": {
+      "path": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+      "blobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2"
+    }
+  },
+  "scope": "Mechanical consolidation of the three pinned transcription batches and prior audit findings; no new external legal or visual verification. Preserve the national baseline separately by reference. Complete candidate denotes structural text completeness only, not accuracy certification, current operation or approval.",
+  "policy": {
+    "national": "Never apply territorial patches to the national file. Preserve 114 national identities including omitted and historical records.",
+    "territorial": "Each territory and provision is a separate identity even where substantive overlays are identical. Inserted sections anchor to the national section 8 and territory-specific 8A, not nonexistent national 8A/8B.",
+    "sources": "Batch source refs are preserved in their original fields and resolved using scoped provenance refs. Historic audit sources are carried forward with their limitations; no upgrade of verification status.",
+    "release": "All legal currency, editorial review eligibility, editorial approval and public release flags remain false. No public IDs, registry edits, deployment or indexing. MSMED-first release policy retained."
+  },
+  "nationalBaseline": {
+    "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+    "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+    "records": 114,
+    "correctionApplications": 74,
+    "sections": 106,
+    "schedules": 8,
+    "identityField": "entries[].sourceRef.identity",
+    "combinedIdentityCount": 126
+  },
+  "sourceCatalogue": [
+    {
+      "scopedId": "research:B1:bihar",
+      "inputPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+      "inputBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+      "source": {
+        "id": "B1:bihar",
+        "url": "https://www.legitquest.com/act/arbitration-and-conciliation-bihar-amendment-act-1999/22B4",
+        "pinpoint": "ss1–2 and publication footnote",
+        "verification": "Secondary text corroborates prior acquired Bihar Gazette; original not reopened this pass. India Code also corroborates.",
+        "originalId": "bihar",
+        "batch": 1
+      }
+    },
+    {
+      "scopedId": "research:B1:consolidation",
+      "inputPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+      "inputBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+      "source": {
+        "id": "B1:consolidation",
+        "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile",
+        "verification": "Official extracted text; state amendment headings identify Bihar and J&K/Ladakh. Search for Uttar Pradesh returns no match. Screenshot p28 failed. Not a complete territorial register.",
+        "originalId": "consolidation",
+        "batch": 1
+      }
+    },
+    {
+      "scopedId": "research:B1:jk",
+      "inputPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+      "inputBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+      "source": {
+        "id": "B1:jk",
+        "url": "https://insolvencylawacademy.com/wp-content/uploads/2022/09/The-Jammu-and-Kashmir-Reorganisation-Adaptation-of-Central-Laws-Order-2020.pdf",
+        "pinpoint": "printed pp34–37, para1(2),3,5,6 and Schedule item4",
+        "verification": "Extracted Gazette reproduction checked, screenshots pp35–37 failed. Direct official Gazette retrieval failed; previous supplied-source evidence retained.",
+        "originalId": "jk",
+        "batch": 1
+      }
+    },
+    {
+      "scopedId": "research:B1:ladakh",
+      "inputPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+      "inputBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+      "source": {
+        "id": "B1:ladakh",
+        "url": "https://indiacode.ecourtsindia.com/rules/union-territory-of-ladakh-reorganisation-adaptation-of-central-state-21a8405e/",
+        "pinpoint": "S.O.3774(E), 23 Oct 2020",
+        "verification": "Indexed secondary text lead and official consolidated footnotes corroborate identity; direct full text and official Gazette not retrievable in this pass.",
+        "originalId": "ladakh",
+        "batch": 1
+      }
+    },
+    {
+      "scopedId": "research:B1:up",
+      "inputPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+      "inputBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+      "source": {
+        "id": "B1:up",
+        "url": "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1970/1970UP14.pdf#page=13",
+        "pinpoint": "PDF p13, printed p3, U.P. Gazette Extraordinary 19 Dec 2019, s4",
+        "verification": "Rendered English Gazette reproduction independently inspected; official binary not independently matched.",
+        "originalId": "up",
+        "batch": 1
+      }
+    },
+    {
+      "scopedId": "research:B1:up-gca",
+      "inputPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+      "inputBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+      "source": {
+        "id": "B1:up-gca",
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/15732/3/EUP1904.pdf",
+        "pinpoint": "s5(1)(b), English PDF p18",
+        "verification": "Official extracted wording checked; screenshot failed.",
+        "originalId": "up-gca",
+        "batch": 1
+      }
+    },
+    {
+      "scopedId": "H1:up-gazette",
+      "inputPath": "docs/planning/LIB-018E.5H.1-TERRITORIAL-TRANSCRIPTION-BIHAR-UP.json",
+      "inputBlobSha": "f22238e9c6978917243d6e286b68b4547d5cb98e",
+      "source": {
+        "id": "up-gazette",
+        "url": "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1970/1970UP14.pdf",
+        "pinpoint": "PDF pp13–14, printed pp3–4, Gazette Extraordinary 19 Dec 2019, No.2209(2)/LXXIX-V-1-19-1(ka)-9-2019",
+        "verification": "Both rendered pages directly inspected in current pass; English section 4 and statement of objects and reasons. PRS-hosted Gazette reproduction, not independently authenticated original binary."
+      }
+    },
+    {
+      "scopedId": "H1:up-secondary",
+      "inputPath": "docs/planning/LIB-018E.5H.1-TERRITORIAL-TRANSCRIPTION-BIHAR-UP.json",
+      "inputBlobSha": "f22238e9c6978917243d6e286b68b4547d5cb98e",
+      "source": {
+        "id": "up-secondary",
+        "url": "https://www.legitquest.com/act/the-civil-laws-uttar-pradesh-amendment-act-2019/1057A",
+        "verification": "Indexed secondary text includes 'to the decide'; rejected as transcription discrepancy against rendered Gazette 'to decide'."
+      }
+    },
+    {
+      "scopedId": "H1:bihar-secondary",
+      "inputPath": "docs/planning/LIB-018E.5H.1-TERRITORIAL-TRANSCRIPTION-BIHAR-UP.json",
+      "inputBlobSha": "f22238e9c6978917243d6e286b68b4547d5cb98e",
+      "source": {
+        "id": "bihar-secondary",
+        "url": "https://www.legitquest.com/act/arbitration-and-conciliation-bihar-amendment-act-1999/22B4",
+        "pinpoint": "ss1–2 and publication footnote",
+        "verification": "Secondary full HTML read; omission and commencement corroborated. Exact original Gazette not retrieved in current pass despite public and available-file search."
+      }
+    },
+    {
+      "scopedId": "H1:india-code",
+      "inputPath": "docs/planning/LIB-018E.5H.1-TERRITORIAL-TRANSCRIPTION-BIHAR-UP.json",
+      "inputBlobSha": "f22238e9c6978917243d6e286b68b4547d5cb98e",
+      "source": {
+        "id": "india-code",
+        "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile#page=28",
+        "pinpoint": "printed p28, State amendment following s43",
+        "verification": "Official extracted text read; screenshot of relevant page failed. Nearby p27 screenshot succeeded but does not verify s43."
+      }
+    },
+    {
+      "scopedId": "H2:jk-gazette",
+      "inputPath": "docs/planning/LIB-018E.5H.2-TERRITORIAL-TRANSCRIPTION-JAMMU-KASHMIR.json",
+      "inputBlobSha": "a484573bdf301290dea50b95658cea3e65df39d6",
+      "source": {
+        "id": "jk-gazette",
+        "filename": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020(1).pdf",
+        "gazetteIdentifier": "CG-DL-E-18032020-218770",
+        "issue": 1016,
+        "pages": 67,
+        "pinpoint": "printed pp34–37, paragraph 1(2), paragraphs 3–6, Schedule entry 4",
+        "previouslyRecordedSha256": "3d0d5c462e64299f7194f5365537eeb0079afdb585a3f9e1dd9a6ceaae0323b3",
+        "previousVisualEvidenceCommit": "631d079",
+        "officialUrl": "https://egazette.gov.in/WriteReadData/2020/218770.pdf",
+        "verification": "Complete supplied PDF recovered from Library and pp34–37 extracted directly in current pass; previous rendered pp35–37 verification recorded at 631d079. Current page-image retrieval and raw-byte materialization failed; independent official retrieval failed. No current SHA-256 or signature verification. Distinct 94-page S.O.1229(E) source rejected."
+      }
+    },
+    {
+      "scopedId": "H3:ladakh-gazette",
+      "inputPath": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+      "inputBlobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2",
+      "source": {
+        "id": "ladakh-gazette",
+        "filename": "S.O. 3774(E), dated 23 October 2020.pdf",
+        "gazetteIdentifier": "CG-DL-E-23102020-222695",
+        "issue": 3346,
+        "pages": 208,
+        "pinpoint": "printed pp47–51, paragraphs 1(2), 3–6, Schedule entry 3; s8A p49; s8B pp49–50; s29A p50; s34 pp50–51",
+        "officialUrl": "https://egazette.gov.in/WriteReadData/2020/222695.pdf",
+        "indiaCodeUrl": "https://upload.indiacode.nic.in/showfile?actid=AC_LDK_189_1412_00001_00001_1609842350488&filename=adaptation_of_state_laws_with_respect_to_ut_of_ladakh.pdf&type=order",
+        "verification": "Supplied 208-page PDF recovered and pp47–51 extracted directly. Official eGazette indexed metadata and India Code extracted English opening corroborate identity and immediate commencement. Direct eGazette open and three India Code page screenshots failed; supplied raw-byte materialization failed. No independent current visual or SHA-256/signature verification. S.O.3775(E) concerns State Laws and is not the instrument used."
+      }
+    }
+  ],
+  "records": [
+    {
+      "identity": "territorial-variant:bihar:43",
+      "kind": "territorial-variant",
+      "territory": "bihar",
+      "number": "43",
+      "baseIdentity": "section:india:43",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "bihar-secondary",
+        "india-code"
+      ],
+      "operation": {
+        "type": "omit",
+        "start": 295,
+        "end": 880,
+        "before": "\n\n(3) Where an arbitration agreement to submit future disputes to arbitration provides that any claim to which the agreement applies shall be barred unless some step to commence arbitral proceedings is taken within a time fixed by the agreement, and a dispute arises to which the agreement applies, the Court, if it is of opinion that in the circumstances of the case undue hardship would otherwise be caused, and notwithstanding that the time so fixed has expired, may on such terms, if any, as the justice of the case may require, extend the time for such period as it thinks proper.",
+        "after": "",
+        "exactMatchCount": 1
+      },
+      "regionalTextCandidate": "43. Limitations.—(1) The Limitation Act, 1963 (36 of 1963), shall apply to arbitrations as it applies to proceedings in court.\n\n(2) For the purposes of this section and the Limitation Act, 1963 (36 of 1963), an arbitration shall be deemed to have commenced on the date referred to in section 21.\n\n(4) Where the Court orders that an arbitral award be set aside, the period between the commencement of the arbitration and the date of the order of the Court shall be excluded in computing the time prescribed by the Limitation Act, 1963 (36 of 1963), for the commencement of the proceedings (including arbitration) with respect to the dispute so submitted.",
+      "instrument": "Arbitration and Conciliation (Bihar Amendment) Act, 1999 (Bihar Act 20 of 2002), s2",
+      "commencementCandidate": "2002-12-09",
+      "commencementEvidence": "s1(c) and Gazette publication footnote in secondary text; original Gazette not independently reopened",
+      "textStatus": "provisional omission overlay; original Gazette visual clearance pending",
+      "commentaryCandidate": "Section 43(3), the specific power to extend an agreement-fixed time to commence proceedings in case of undue hardship, is omitted in the Bihar variant. Subsections (1), (2) and (4) remain; do not infer removal of statutory limitation, Section 34(3), or all rights to extension under other legislation. Territorial and temporal applicability must be established independently.",
+      "remainingGates": [
+        "Retrieve original Bihar Gazette and verify assent, commencement, exact amendment and later history; examine Article 254 and case-specific applicability, successor-State boundaries, special-law limitation and MSMED interplay."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H1",
+        "inputPath": "docs/planning/LIB-018E.5H.1-TERRITORIAL-TRANSCRIPTION-BIHAR-UP.json",
+        "inputBlobSha": "f22238e9c6978917243d6e286b68b4547d5cb98e",
+        "sourceRefs": [
+          "H1:bihar-secondary",
+          "H1:india-code"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:bihar",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Omission of subsection 43(3) only, numbering (4) remains. Short title 1999, Act number/year 20 of 2002, publication 9 Dec 2002; s1(c) commencement on publication corroborated. Jharkhand successor applicability not inferred.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Omission of subsection 43(3) only, numbering (4) remains. Short title 1999, Act number/year 20 of 2002, publication 9 Dec 2002; s1(c) commencement on publication corroborated. Jharkhand successor applicability not inferred.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "national-text-patch",
+        "appliedOperations": 1,
+        "forwardCandidateMatch": true,
+        "reverseReconstruction": true,
+        "nonOverlappingUniqueTargets": true
+      }
+    },
+    {
+      "identity": "territorial-variant:uttar-pradesh:2",
+      "kind": "territorial-variant",
+      "territory": "uttar-pradesh",
+      "number": "2",
+      "baseIdentity": "section:india:2",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "up-gazette"
+      ],
+      "operation": {
+        "type": "replace",
+        "start": 378,
+        "end": 1286,
+        "before": "(e) “Court” means—\n\n(i) in the case of an arbitration other than international commercial arbitration, the principal Civil Court of original jurisdiction in a district, and includes the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of a suit, but does not include any Civil Court of a grade inferior to such principal Civil Court, or any Court of Small Causes;\n\n(ii) in the case of international commercial arbitration, the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of a suit, and in other cases, a High Court having jurisdiction to hear appeals from decrees of courts subordinate to that High Court;",
+        "after": "(e) 'Court' means the principal Civil Court of original jurisdiction in a district, which shall include the court of the Additional District Judge where so assigned by the District Judge and includes the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of suit, or any Court of Small Causes.",
+        "exactMatchCount": 1
+      },
+      "regionalTextCandidate": "2. Definitions.—(1) In this Part, unless the context otherwise requires,—\n\n(a) “arbitration” means any arbitration whether or not administered by permanent arbitral institution;\n\n(b) “arbitration agreement” means an agreement referred to in section 7;\n\n(c) “arbitral award” includes an interim award;\n\n(d) “arbitral tribunal” means a sole arbitrator or a panel of arbitrators;\n\n(e) 'Court' means the principal Civil Court of original jurisdiction in a district, which shall include the court of the Additional District Judge where so assigned by the District Judge and includes the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of suit, or any Court of Small Causes.\n\n(f) “international commercial arbitration” means an arbitration relating to disputes arising out of legal relationships, whether contractual or not, considered as commercial under the law in force in India and where at least one of the parties is—\n\n(i) an individual who is a national of, or habitually resident in, any country other than India; or\n\n(ii) a body corporate which is incorporated in any country other than India; or\n\n(iii) an association or a body of individuals whose central management and control is exercised in any country other than India; or\n\n(iv) the Government of a foreign country;\n\n(g) “legal representative” means a person who in law represents the estate of a deceased person, and includes any person who intermeddles with the estate of the deceased, and, where a party acts in a representative character, the person on whom the estate devolves on the death of the party so acting;\n\n(h) “party” means a party to an arbitration agreement.\n\n(2) This Part shall apply where the place of arbitration is in India:\n\nProvided that subject to an agreement to the contrary, the provisions of sections 9, 27 and clause (a) of sub-section (1) and sub-section (3) of section 37 shall also apply to international commercial arbitration, even if the place of arbitration is outside India, and an arbitral award made or to be made in such place is enforceable and recognised under the provisions of Part II of this Act.\n\n(3) This Part shall not affect any other law for the time being in force by virtue of which certain disputes may not be submitted to arbitration.\n\n(4) This Part except sub-section (1) of section 40, sections 41 and 43 shall apply to every arbitration under any other enactment for the time being in force, as if the arbitration were pursuant to an arbitration agreement and as if that other enactment were an arbitration agreement, except in so far as the provisions of this Part are inconsistent with that other enactment or with any rules made thereunder.\n\n(5) Subject to the provisions of sub-section (4), and save in so far as is otherwise provided by any law for the time being in force or in any agreement in force between India and any other country or countries, this Part shall apply to all arbitrations and to all proceedings relating thereto.\n\n(6) Where this Part, except section 28, leaves the parties free to determine a certain issue, that freedom shall include the right of the parties to authorise any person including an institution, to determine that issue.\n\n(7) An arbitral award made under this Part shall be considered as a domestic award.\n\n(8) Where this Part—\n\n(a) refers to the fact that the parties have agreed or that they may agree, or\n\n(b) in any other way refers to an agreement of the parties, that agreement shall include any arbitration rules referred to in that agreement.\n\n(9) Where this Part, other than clause (a) of section 25 or clause (a) of sub-section (2) of section 32, refers to a claim, it shall also apply to a counterclaim, and where it refers to a defence, it shall also apply to a defence to that counterclaim.",
+      "instrument": "Civil Laws (Uttar Pradesh Amendment) Act, 2019 (U.P. Act 16 of 2019), s4",
+      "presidentialAssent": "2019-11-29",
+      "publicationDate": "2019-12-19",
+      "commencementCandidate": "2019-12-19",
+      "commencementEvidence": "Earlier register cites U.P. General Clauses Act 1904 s5(1)(b); not independently rechecked this pass.",
+      "textStatus": "replacement clause visually transcribed from Gazette reproduction; legal operation and primary binary clearance pending",
+      "normalization": "Line wraps collapsed; outer amendment quotation excluded; internal straight single quotes and terminal full stop retained from rendered source. No insertion of 'a' before suit or 'to the decide' from secondary transcription.",
+      "commentaryCandidate": "The State amendment substitutes the entire clause, expressly including an Additional District Judge assigned the matter by the District Judge. The enacted wording also ends with a reference to a Court of Small Causes and does not retain the national domestic/international split. Do not infer universal jurisdiction of such courts or transfer international commercial arbitration jurisdiction from the High Court without resolving statutory conflict, applicable Commercial Courts Act provisions, subsequent law and binding judicial treatment.",
+      "remainingGates": [
+        "Exact official Gazette binary and Hindi/English reconciliation; commencement, Article 254, subsequent parliamentary legislation and case law; verify actual court designation, assignment, international arbitration and territorial/temporal scope."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H1",
+        "inputPath": "docs/planning/LIB-018E.5H.1-TERRITORIAL-TRANSCRIPTION-BIHAR-UP.json",
+        "inputBlobSha": "f22238e9c6978917243d6e286b68b4547d5cb98e",
+        "sourceRefs": [
+          "H1:up-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:up",
+          "research:B1:up-gca"
+        ],
+        "priorAuditFinding": "Rendered Gazette includes assigned Additional District Judge and ends with Small Causes Court language. Preserve full substituted clause as a separate future transcription, do not blend national domestic/ICA limbs. Article 254, later parliamentary law and Commercial Courts Act require review.",
+        "priorStatusCandidate": "source-corroborated research candidate, promoted from lead"
+      },
+      "auditFinding": "Rendered Gazette includes assigned Additional District Judge and ends with Small Causes Court language. Preserve full substituted clause as a separate future transcription, do not blend national domestic/ICA limbs. Article 254, later parliamentary law and Commercial Courts Act require review.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "national-text-patch",
+        "appliedOperations": 1,
+        "forwardCandidateMatch": true,
+        "reverseReconstruction": true,
+        "nonOverlappingUniqueTargets": true
+      }
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:1",
+      "kind": "territorial-variant",
+      "territory": "jammu-and-kashmir",
+      "number": "1",
+      "baseIdentity": "section:india:1",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "jk-gazette"
+      ],
+      "instrument": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 1123(E), Schedule entry 4",
+      "commencementCandidate": "2020-03-18",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p34: immediate effect; savings in paragraphs 5 and 6.",
+      "sourcePages": [
+        35
+      ],
+      "operation": {
+        "type": "withheld",
+        "instruction": "In sub-section (1), omit the proviso and Explanation.",
+        "reason": "Printed sub-section (1) has no such proviso or Explanation; historical material was under (2), whose national reconstruction remains unresolved."
+      },
+      "regionalTextCandidate": null,
+      "textStatus": "source instruction transcribed; no clean regional text",
+      "commentaryCandidate": "Do not silently change subsection (1) to (2), or infer a reconstructed extent clause; Fifth Schedule to Reorganisation Act separately addresses proviso under (2).",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve national s1 and printed cross-reference through primary instruments and any authoritative correction."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Short title, extent and commencement",
+      "readiness": "withheld",
+      "provenance": {
+        "batch": "H2",
+        "inputPath": "docs/planning/LIB-018E.5H.2-TERRITORIAL-TRANSCRIPTION-JAMMU-KASHMIR.json",
+        "inputBlobSha": "a484573bdf301290dea50b95658cea3e65df39d6",
+        "sourceRefs": [
+          "H2:jk-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:jk",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "no-applied-operation",
+        "appliedOperations": 0,
+        "reverseReconstruction": null
+      }
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:8A",
+      "kind": "territorial-variant",
+      "territory": "jammu-and-kashmir",
+      "number": "8A",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "jk-gazette"
+      ],
+      "instrument": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 1123(E), Schedule entry 4",
+      "commencementCandidate": "2020-03-18",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p34: immediate effect; savings in paragraphs 5 and 6.",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "section:india:8",
+        "placement": "after section 8",
+        "before": null,
+        "after": "8A. Power of the court, seized of petitions under sections 9 or 11 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of petitions under sections 9 or 11 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to,-\n\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under–\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under that Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act."
+      },
+      "regionalTextCandidate": "8A. Power of the court, seized of petitions under sections 9 or 11 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of petitions under sections 9 or 11 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to,-\n\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under–\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under that Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "textStatus": "standalone extracted Gazette transcription; visual recheck pending",
+      "commentaryCandidate": "Consensual referral in pending sections 9/11 matters, judicial scrutiny and recorded undertaking; mediated settlement treated as an award for section 36. Printed references to clauses (iii), (iv), (v) and Part II retained without repair.",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve clause (2)(g) numbering, Part II reference in (3), mediation procedure and Mediation Act commencement/interplay."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H2",
+        "inputPath": "docs/planning/LIB-018E.5H.2-TERRITORIAL-TRANSCRIPTION-JAMMU-KASHMIR.json",
+        "inputBlobSha": "a484573bdf301290dea50b95658cea3e65df39d6",
+        "sourceRefs": [
+          "H2:jk-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:jk",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Consensual referral in pending ss9/11 matters. Clause (2)(g) refers to Roman-numbered clauses despite lettered list; (3) refers to Part II despite conciliation in Part III. Preserve printed anomalies and seek authority/corrigendum.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Consensual referral in pending ss9/11 matters. Clause (2)(g) refers to Roman-numbered clauses despite lettered list; (3) refers to Part II despite conciliation in Part III. Preserve printed anomalies and seek authority/corrigendum.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "standalone-insertion",
+        "appliedOperations": 0,
+        "anchorIdentity": "section:india:8",
+        "reverseReconstruction": null,
+        "standaloneTextMatch": true
+      }
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:8B",
+      "kind": "territorial-variant",
+      "territory": "jammu-and-kashmir",
+      "number": "8B",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "jk-gazette"
+      ],
+      "instrument": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 1123(E), Schedule entry 4",
+      "commencementCandidate": "2020-03-18",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p34: immediate effect; savings in paragraphs 5 and 6.",
+      "sourcePages": [
+        36,
+        37
+      ],
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "territorial-variant:jammu-and-kashmir:8A",
+        "placement": "after section 8A",
+        "before": null,
+        "after": "8B. Power of the court, seized of matters under sections 34 or 37 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to:–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under the Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorized representatives, affirming the mediated settlement, a clear undertaking of the parties to abide by the terms of the settlement as well as statement to the above effect;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of the Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act."
+      },
+      "regionalTextCandidate": "8B. Power of the court, seized of matters under sections 34 or 37 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to:–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under the Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorized representatives, affirming the mediated settlement, a clear undertaking of the parties to abide by the terms of the settlement as well as statement to the above effect;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of the Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "textStatus": "standalone extracted Gazette transcription; visual recheck pending",
+      "commentaryCandidate": "Consensual referral during pending section 34 petition or section 37 appeal; settlement has status of a modified award. This is not a general power to modify an award; printed clause numbering preserved.",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve clause (2)(g) numbering, Mediation Act interplay and section 34/37 judicial limits."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H2",
+        "inputPath": "docs/planning/LIB-018E.5H.2-TERRITORIAL-TRANSCRIPTION-JAMMU-KASHMIR.json",
+        "inputBlobSha": "a484573bdf301290dea50b95658cea3e65df39d6",
+        "sourceRefs": [
+          "H2:jk-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:jk",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Consensual referral in pending ss34/37 matters; mediated settlement treated as modified award. Clause (2)(g) cross-reference anomaly; (3) expressly refers to Part III. Do not import 8A wording or general modification doctrine.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Consensual referral in pending ss34/37 matters; mediated settlement treated as modified award. Clause (2)(g) cross-reference anomaly; (3) expressly refers to Part III. Do not import 8A wording or general modification doctrine.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "standalone-insertion",
+        "appliedOperations": 0,
+        "anchorIdentity": "territorial-variant:jammu-and-kashmir:8A",
+        "reverseReconstruction": null,
+        "standaloneTextMatch": true
+      }
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:29A",
+      "kind": "territorial-variant",
+      "territory": "jammu-and-kashmir",
+      "number": "29A",
+      "baseIdentity": "section:india:29A",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "jk-gazette"
+      ],
+      "instrument": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 1123(E), Schedule entry 4",
+      "commencementCandidate": "2020-03-18",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p34: immediate effect; savings in paragraphs 5 and 6.",
+      "sourcePages": [
+        37
+      ],
+      "operations": [
+        {
+          "type": "replace",
+          "start": 37,
+          "end": 541,
+          "before": "(1) The award in matters other than international commercial arbitration shall be made by the arbitral tribunal within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\nProvided that the award in the matter of international commercial arbitration may be made as expeditiously as possible and endeavour may be made to dispose of the matter within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.",
+          "after": "(1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.",
+          "exactMatchCount": 1
+        },
+        {
+          "type": "omit",
+          "start": 1497,
+          "end": 1771,
+          "before": "\n\nProvided further that where an application under sub-section (5) is pending, the mandate of the arbitrator shall continue till the disposal of the said application:\n\nProvided also that the arbitrator shall be given an opportunity of being heard before the fees is reduced.",
+          "after": "",
+          "exactMatchCount": 1
+        }
+      ],
+      "regionalTextCandidate": "29A. Time limit for arbitral award.— (1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.\n\n(2) If the award is made within a period of six months from the date the arbitral tribunal enters upon the reference, the arbitral tribunal shall be entitled to receive such amount of additional fees as the parties may agree.\n\n(3) The parties may, by consent, extend the period specified in sub-section (1) for making award for a further period not exceeding six months.\n\n(4) If the award is not made within the period specified in sub-section (1) or the extended period specified under sub-section (3), the mandate of the arbitrator(s) shall terminate unless the Court has, either prior to or after the expiry of the period so specified, extended the period:\n\nProvided that while extending the period under this sub-section, if the Court finds that the proceedings have been delayed for the reasons attributable to the arbitral tribunal, then, it may order reduction of fees of arbitrator(s) by not exceeding five per cent. for each month of such delay.\n\n(5) The extension of period referred to in sub-section (4) may be on the application of any of the parties and may be granted only for sufficient cause and on such terms and conditions as may be imposed by the Court.\n\n(6) While extending the period referred to in sub-section (4), it shall be open to the Court to substitute one or all of the arbitrators and if one or all of the arbitrators are substituted, the arbitral proceedings shall continue from the stage already reached and on the basis of the evidence and material already on record, and the arbitrator(s) appointed under this section shall be deemed to have received the said evidence and material.\n\n(7) In the event of arbitrator(s) being appointed under this section, the arbitral tribunal thus reconstituted shall be deemed to be in continuation of the previously appointed arbitral tribunal.\n\n(8) It shall be open to the Court to impose actual or exemplary costs upon any of the parties under this section.\n\n(9) An application filed under sub-section (5) shall be disposed of by the Court as expeditiously as possible and endeavour shall be made to dispose of the matter within a period of sixty days from the date of service of notice on the opposite party.",
+      "textStatus": "reversible regional overlay; extracted Gazette recheck; visual clearance pending",
+      "commentaryCandidate": "The adapted clock is twelve months from entry upon reference, defined by receipt of written appointment notice. National ICA endeavour proviso is not retained in the replacement; second and third provisos to (4) omitted, first retained. Do not infer removal of independent procedural safeguards or decide later applicability.",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Check temporal and territorial jurisdiction, later amendments and extension jurisprudence."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Time limit for arbitral award",
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H2",
+        "inputPath": "docs/planning/LIB-018E.5H.2-TERRITORIAL-TRANSCRIPTION-JAMMU-KASHMIR.json",
+        "inputBlobSha": "a484573bdf301290dea50b95658cea3e65df39d6",
+        "sourceRefs": [
+          "H2:jk-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:jk",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "national-text-patch",
+        "appliedOperations": 2,
+        "forwardCandidateMatch": true,
+        "reverseReconstruction": true,
+        "nonOverlappingUniqueTargets": true
+      }
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:34",
+      "kind": "territorial-variant",
+      "territory": "jammu-and-kashmir",
+      "number": "34",
+      "baseIdentity": "section:india:34",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "jk-gazette"
+      ],
+      "instrument": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 1123(E), Schedule entry 4",
+      "commencementCandidate": "2020-03-18",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p34: immediate effect; savings in paragraphs 5 and 6.",
+      "sourcePages": [
+        37
+      ],
+      "operations": [
+        {
+          "type": "replace",
+          "start": 2777,
+          "end": 3336,
+          "before": "(3) An application for setting aside may not be made after three months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of three months it may entertain the application within a further period of thirty days, but not thereafter.",
+          "after": "(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.",
+          "exactMatchCount": 1
+        }
+      ],
+      "unappliedInsertion": {
+        "type": "insert",
+        "anchor": "after sub-section (2)",
+        "text": "(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.",
+        "reason": "National candidate already contains (2A); adaptation directs insertion, not substitution. No silent replacement or duplicate-numbered consolidation."
+      },
+      "regionalTextCandidate": null,
+      "partialRegionalTextCandidate": "34. Application for setting aside arbitral award.—(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).\n\n(2) An arbitral award may be set aside by the Court only if—\n\n(a) the party making the application establishes on the basis of the record of the arbitral tribunal that—\n\n(i) a party was under some incapacity, or\n\n(ii) the arbitration agreement is not valid under the law to which the parties have subjected it or, failing any indication thereon, under the law for the time being in force; or\n\n(iii) the party making the application was not given proper notice of the appointment of an arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or\n\n(iv) the arbitral award deals with a dispute not contemplated by or not falling within the terms of the submission to arbitration, or it contains decisions on matters beyond the scope of the submission to arbitration:\n\nProvided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, only that part of the arbitral award which contains decisions on matters not submitted to arbitration may be set aside; or\n\n(v) the composition of the arbitral tribunal or the arbitral procedure was not in accordance with the agreement of the parties, unless such agreement was in conflict with a provision of this Part from which the parties cannot derogate, or, failing such agreement, was not in accordance with this Part; or\n\n(b) the Court finds that—\n\n(i) the subject-matter of the dispute is not capable of settlement by arbitration under the law for the time being in force, or\n\n(ii) the arbitral award is in conflict with the public policy of India.\n\nExplanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the public policy of India, only if,—\n\n(i) the making of the award was induced or affected by fraud or corruption or was in violation of section 75 or section 81; or\n\n(ii) it is in contravention with the fundamental policy of Indian law; or\n\n(iii) it is in conflict with the most basic notions of morality or justice.\n\nExplanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.\n\n(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.\n\n(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.\n\n(4) On receipt of an application under sub-section (1), the Court may, where it is appropriate and it is so requested by a party, adjourn the proceedings for a period of time determined by it in order to give the arbitral tribunal an opportunity to resume the arbitral proceedings or to take such other action as in the opinion of arbitral tribunal will eliminate the grounds for setting aside the arbitral award.\n\n(5) An application under this section shall be filed by a party only after issuing a prior notice to the other party and such application shall be accompanied by an affidavit by the applicant endorsing compliance with the said requirement.\n\n(6) An application under this section shall be disposed of expeditiously, and in any event, within a period of one year from the date on which the notice referred to in sub-section (5) is served upon the other party.",
+      "partialCandidateScope": "Only subsection (3) replacements applied to unchanged national candidate; not a clean regional section, national (2A) retained solely for reversible partial overlay.",
+      "textStatus": "partial reversible limitation overlay; distinct insertion transcription; full consolidation withheld",
+      "commentaryCandidate": "Adaptation prints six months and further sixty days on sufficient cause, retaining the outer bar and section 33 trigger. The inserted patent-illegality text lacks national ICA exclusion; do not infer ICA application or silently replace national (2A).",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve competing (2A) wording and legal operation; assess seat, temporal applicability, savings, limitation and judicial authority."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Application for setting aside arbitral award",
+      "readiness": "partial-candidate",
+      "provenance": {
+        "batch": "H2",
+        "inputPath": "docs/planning/LIB-018E.5H.2-TERRITORIAL-TRANSCRIPTION-JAMMU-KASHMIR.json",
+        "inputBlobSha": "a484573bdf301290dea50b95658cea3e65df39d6",
+        "sourceRefs": [
+          "H2:jk-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:jk",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "national-text-patch",
+        "appliedOperations": 1,
+        "forwardCandidateMatch": true,
+        "reverseReconstruction": true,
+        "nonOverlappingUniqueTargets": true
+      }
+    },
+    {
+      "identity": "territorial-variant:ladakh:1",
+      "kind": "territorial-variant",
+      "territory": "ladakh",
+      "number": "1",
+      "baseIdentity": "section:india:1",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "ladakh-gazette"
+      ],
+      "instrument": "Union Territory of Ladakh Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 3774(E), Schedule entry 3",
+      "commencementCandidate": "2020-10-23",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p47: immediate effect; paragraphs 5–6, p48, savings.",
+      "sourcePages": [
+        49
+      ],
+      "operation": {
+        "type": "withheld",
+        "instruction": "In sub-section (1), omit the proviso and Explanation.",
+        "reason": "National (1) has neither; historical material under (2) and national extent reconstruction remain unresolved."
+      },
+      "regionalTextCandidate": null,
+      "textStatus": "instruction transcribed; regional consolidation withheld",
+      "commentaryCandidate": "Do not silently relocate the omission or resolve national extent. Reorganisation Act Fifth Schedule separately addresses proviso under (2).",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Resolve printed reference and national s1 before regional reconstruction."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Short title, extent and commencement",
+      "readiness": "withheld",
+      "provenance": {
+        "batch": "H3",
+        "inputPath": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+        "inputBlobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2",
+        "sourceRefs": [
+          "H3:ladakh-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:ladakh",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "no-applied-operation",
+        "appliedOperations": 0,
+        "reverseReconstruction": null
+      }
+    },
+    {
+      "identity": "territorial-variant:ladakh:8A",
+      "kind": "territorial-variant",
+      "territory": "ladakh",
+      "number": "8A",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "ladakh-gazette"
+      ],
+      "instrument": "Union Territory of Ladakh Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 3774(E), Schedule entry 3",
+      "commencementCandidate": "2020-10-23",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p47: immediate effect; paragraphs 5–6, p48, savings.",
+      "sourcePages": [
+        49
+      ],
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "section:india:8",
+        "placement": "after section 8",
+        "before": null,
+        "after": "8A. Power of Court, seized of petition under section 9 or section 11 to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of petition under section 9 or 11, it appears to the Court, that there exists elements of a settlement which may be acceptable to the parties, the Court may, with the consent of parties, refer the parties, for resolution of their disputes, to.-\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e); and\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act."
+      },
+      "regionalTextCandidate": "8A. Power of Court, seized of petition under section 9 or section 11 to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of petition under section 9 or 11, it appears to the Court, that there exists elements of a settlement which may be acceptable to the parties, the Court may, with the consent of parties, refer the parties, for resolution of their disputes, to.-\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e); and\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "textStatus": "independent supplied Gazette extraction; rendered review pending",
+      "commentaryCandidate": "Consensual referral in pending sections 9/11 matters; settlement status and enforcement under s36. Clause (2)(g) correctly refers to lettered clauses (c), (d), (e) in this instrument, unlike J&K. Part II reference in (3) remains as printed. Do not assume that reference is corrected or current.",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Resolve Part II cross-reference, mediation procedure and Mediation Act commencement/interplay."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H3",
+        "inputPath": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+        "inputBlobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2",
+        "sourceRefs": [
+          "H3:ladakh-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:ladakh",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Consensual referral in pending ss9/11 matters. Clause (2)(g) refers to Roman-numbered clauses despite lettered list; (3) refers to Part II despite conciliation in Part III. Preserve printed anomalies and seek authority/corrigendum.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Consensual referral in pending sections 9/11 matters. Clause (2)(g) refers to clauses (c), (d) and (e), not Roman numerals. Subsection (3) still prints Part II despite conciliation in Part III. Preserve the actual Ladakh wording; seek authority/corrigendum for the Part II reference.",
+      "auditFindingCorrected": true,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "standalone-insertion",
+        "appliedOperations": 0,
+        "anchorIdentity": "section:india:8",
+        "reverseReconstruction": null,
+        "standaloneTextMatch": true
+      }
+    },
+    {
+      "identity": "territorial-variant:ladakh:8B",
+      "kind": "territorial-variant",
+      "territory": "ladakh",
+      "number": "8B",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "ladakh-gazette"
+      ],
+      "instrument": "Union Territory of Ladakh Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 3774(E), Schedule entry 3",
+      "commencementCandidate": "2020-10-23",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p47: immediate effect; paragraphs 5–6, p48, savings.",
+      "sourcePages": [
+        49,
+        50
+      ],
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "territorial-variant:ladakh:8A",
+        "placement": "after section 8A",
+        "before": null,
+        "after": "8B. Power of Court, seized of matters under section 34 or section 37, to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37, it appears to the Court, that there exist elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral Court;\n(c) on receipt of the mediated settlement, the referral Court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of this Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act"
+      },
+      "regionalTextCandidate": "8B. Power of Court, seized of matters under section 34 or section 37, to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37, it appears to the Court, that there exist elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral Court;\n(c) on receipt of the mediated settlement, the referral Court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of this Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act",
+      "textStatus": "independent supplied Gazette extraction; rendered review pending",
+      "commentaryCandidate": "Consensual referral during pending s34 petition or s37 appeal. Clause (2)(g) correctly references (c), (d), (e). Unlike J&K, (2)(d) has no additional statement-to-the-above-effect wording. Settlement status is modified award; not a general modification power.",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Verify Mediation Act interplay and limits of s34/37 judicial powers."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H3",
+        "inputPath": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+        "inputBlobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2",
+        "sourceRefs": [
+          "H3:ladakh-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:ladakh",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Consensual referral in pending ss34/37 matters; mediated settlement treated as modified award. Clause (2)(g) cross-reference anomaly; (3) expressly refers to Part III. Do not import 8A wording or general modification doctrine.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Consensual referral in pending sections 34/37 matters; mediated settlement has status of a modified arbitral award. Clause (2)(g) refers to clauses (c), (d) and (e), not Roman numerals; subsection (3) refers to Part III. Subsection (2)(d) lacks the additional statement wording printed in J&K. Do not import J&K or section 8A wording or infer a general modification power.",
+      "auditFindingCorrected": true,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "standalone-insertion",
+        "appliedOperations": 0,
+        "anchorIdentity": "territorial-variant:ladakh:8A",
+        "reverseReconstruction": null,
+        "standaloneTextMatch": true
+      }
+    },
+    {
+      "identity": "territorial-variant:ladakh:29A",
+      "kind": "territorial-variant",
+      "territory": "ladakh",
+      "number": "29A",
+      "baseIdentity": "section:india:29A",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "ladakh-gazette"
+      ],
+      "instrument": "Union Territory of Ladakh Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 3774(E), Schedule entry 3",
+      "commencementCandidate": "2020-10-23",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p47: immediate effect; paragraphs 5–6, p48, savings.",
+      "sourcePages": [
+        50
+      ],
+      "operations": [
+        {
+          "type": "replace",
+          "start": 37,
+          "end": 541,
+          "before": "(1) The award in matters other than international commercial arbitration shall be made by the arbitral tribunal within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\nProvided that the award in the matter of international commercial arbitration may be made as expeditiously as possible and endeavour may be made to dispose of the matter within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.",
+          "after": "(1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.",
+          "exactMatchCount": 1
+        },
+        {
+          "type": "omit",
+          "start": 1497,
+          "end": 1771,
+          "before": "\n\nProvided further that where an application under sub-section (5) is pending, the mandate of the arbitrator shall continue till the disposal of the said application:\n\nProvided also that the arbitrator shall be given an opportunity of being heard before the fees is reduced.",
+          "after": "",
+          "exactMatchCount": 1
+        }
+      ],
+      "regionalTextCandidate": "29A. Time limit for arbitral award.— (1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.\n\n(2) If the award is made within a period of six months from the date the arbitral tribunal enters upon the reference, the arbitral tribunal shall be entitled to receive such amount of additional fees as the parties may agree.\n\n(3) The parties may, by consent, extend the period specified in sub-section (1) for making award for a further period not exceeding six months.\n\n(4) If the award is not made within the period specified in sub-section (1) or the extended period specified under sub-section (3), the mandate of the arbitrator(s) shall terminate unless the Court has, either prior to or after the expiry of the period so specified, extended the period:\n\nProvided that while extending the period under this sub-section, if the Court finds that the proceedings have been delayed for the reasons attributable to the arbitral tribunal, then, it may order reduction of fees of arbitrator(s) by not exceeding five per cent. for each month of such delay.\n\n(5) The extension of period referred to in sub-section (4) may be on the application of any of the parties and may be granted only for sufficient cause and on such terms and conditions as may be imposed by the Court.\n\n(6) While extending the period referred to in sub-section (4), it shall be open to the Court to substitute one or all of the arbitrators and if one or all of the arbitrators are substituted, the arbitral proceedings shall continue from the stage already reached and on the basis of the evidence and material already on record, and the arbitrator(s) appointed under this section shall be deemed to have received the said evidence and material.\n\n(7) In the event of arbitrator(s) being appointed under this section, the arbitral tribunal thus reconstituted shall be deemed to be in continuation of the previously appointed arbitral tribunal.\n\n(8) It shall be open to the Court to impose actual or exemplary costs upon any of the parties under this section.\n\n(9) An application filed under sub-section (5) shall be disposed of by the Court as expeditiously as possible and endeavour shall be made to dispose of the matter within a period of sixty days from the date of service of notice on the opposite party.",
+      "textStatus": "independently transcribed reversible overlay; rendered review pending",
+      "commentaryCandidate": "Twelve months from entering upon reference as defined by written appointment notice. National ICA proviso to (1) removed by substitution and second and third provisos to (4) omitted; first retained. Do not infer removal of independent safeguards or continuing applicability.",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Check extension jurisprudence and case-specific temporal and territorial scope."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Time limit for arbitral award",
+      "readiness": "complete-candidate",
+      "provenance": {
+        "batch": "H3",
+        "inputPath": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+        "inputBlobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2",
+        "sourceRefs": [
+          "H3:ladakh-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:ladakh",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "national-text-patch",
+        "appliedOperations": 2,
+        "forwardCandidateMatch": true,
+        "reverseReconstruction": true,
+        "nonOverlappingUniqueTargets": true
+      }
+    },
+    {
+      "identity": "territorial-variant:ladakh:34",
+      "kind": "territorial-variant",
+      "territory": "ladakh",
+      "number": "34",
+      "baseIdentity": "section:india:34",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "ladakh-gazette"
+      ],
+      "instrument": "Union Territory of Ladakh Reorganisation (Adaptation of Central Laws) Order, 2020, S.O. 3774(E), Schedule entry 3",
+      "commencementCandidate": "2020-10-23",
+      "commencementEvidence": "Paragraphs 1(2) and 3, printed p47: immediate effect; paragraphs 5–6, p48, savings.",
+      "sourcePages": [
+        50,
+        51
+      ],
+      "operations": [
+        {
+          "type": "replace",
+          "start": 2777,
+          "end": 3336,
+          "before": "(3) An application for setting aside may not be made after three months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of three months it may entertain the application within a further period of thirty days, but not thereafter.",
+          "after": "(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.",
+          "exactMatchCount": 1
+        }
+      ],
+      "unappliedInsertion": {
+        "type": "insert",
+        "anchor": "after sub-section (2)",
+        "text": "(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.",
+        "reason": "National text already has (2A); literal insertion risks duplicate numbering; no silent replacement."
+      },
+      "regionalTextCandidate": null,
+      "partialRegionalTextCandidate": "34. Application for setting aside arbitral award.—(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).\n\n(2) An arbitral award may be set aside by the Court only if—\n\n(a) the party making the application establishes on the basis of the record of the arbitral tribunal that—\n\n(i) a party was under some incapacity, or\n\n(ii) the arbitration agreement is not valid under the law to which the parties have subjected it or, failing any indication thereon, under the law for the time being in force; or\n\n(iii) the party making the application was not given proper notice of the appointment of an arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or\n\n(iv) the arbitral award deals with a dispute not contemplated by or not falling within the terms of the submission to arbitration, or it contains decisions on matters beyond the scope of the submission to arbitration:\n\nProvided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, only that part of the arbitral award which contains decisions on matters not submitted to arbitration may be set aside; or\n\n(v) the composition of the arbitral tribunal or the arbitral procedure was not in accordance with the agreement of the parties, unless such agreement was in conflict with a provision of this Part from which the parties cannot derogate, or, failing such agreement, was not in accordance with this Part; or\n\n(b) the Court finds that—\n\n(i) the subject-matter of the dispute is not capable of settlement by arbitration under the law for the time being in force, or\n\n(ii) the arbitral award is in conflict with the public policy of India.\n\nExplanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the public policy of India, only if,—\n\n(i) the making of the award was induced or affected by fraud or corruption or was in violation of section 75 or section 81; or\n\n(ii) it is in contravention with the fundamental policy of Indian law; or\n\n(iii) it is in conflict with the most basic notions of morality or justice.\n\nExplanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.\n\n(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.\n\n(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.\n\n(4) On receipt of an application under sub-section (1), the Court may, where it is appropriate and it is so requested by a party, adjourn the proceedings for a period of time determined by it in order to give the arbitral tribunal an opportunity to resume the arbitral proceedings or to take such other action as in the opinion of arbitral tribunal will eliminate the grounds for setting aside the arbitral award.\n\n(5) An application under this section shall be filed by a party only after issuing a prior notice to the other party and such application shall be accompanied by an affidavit by the applicant endorsing compliance with the said requirement.\n\n(6) An application under this section shall be disposed of expeditiously, and in any event, within a period of one year from the date on which the notice referred to in sub-section (5) is served upon the other party.",
+      "partialCandidateScope": "Only subsection (3) replacements applied; national (2A) retained solely as reversible partial candidate, not a complete regional text.",
+      "textStatus": "partial reversible limitation overlay and separate insertion; consolidation withheld",
+      "commentaryCandidate": "Six months and discretionary further sixty days on sufficient cause, outer bar retained; separate patent illegality insertion lacks national ICA exclusion, but does not establish applicability to ICA without reconciliation.",
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Resolve duplicate (2A), applicable jurisdiction, savings and limitation authority."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "heading": "Application for setting aside arbitral award",
+      "readiness": "partial-candidate",
+      "provenance": {
+        "batch": "H3",
+        "inputPath": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+        "inputBlobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2",
+        "sourceRefs": [
+          "H3:ladakh-gazette"
+        ],
+        "priorAuditPath": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "priorAuditBlobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+        "priorAuditSourceRefs": [
+          "research:B1:ladakh",
+          "research:B1:consolidation"
+        ],
+        "priorAuditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+        "priorStatusCandidate": "pending",
+        "priorRemainingGates": [
+          "clean territorial consolidation from exact adaptation text",
+          "current territorial operation, savings and later history",
+          "resolve printed anomalies without silently correcting source",
+          "independent visual, rights and editorial review"
+        ]
+      },
+      "auditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+      "auditFindingCorrected": false,
+      "editorialReviewEligible": false,
+      "validation": {
+        "type": "national-text-patch",
+        "appliedOperations": 1,
+        "forwardCandidateMatch": true,
+        "reverseReconstruction": true,
+        "nonOverlappingUniqueTargets": true
+      }
+    }
+  ],
+  "correctionRegister": [
+    {
+      "supersedes": {
+        "path": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+        "identities": [
+          "territorial-variant:ladakh:8A",
+          "territorial-variant:ladakh:8B"
+        ],
+        "field": "auditFinding"
+      },
+      "finding": "Earlier register incorrectly imported Roman numeral cross-reference discrepancy from J&K. S.O.3774(E), pp49–50, expressly references clauses (c), (d) and (e) in both (2)(g). Historical register retained unchanged. Part II issue in s8A(3) remains.",
+      "correctedAuditFindings": {
+        "territorial-variant:ladakh:8A": "Consensual referral in pending sections 9/11 matters. Clause (2)(g) refers to clauses (c), (d) and (e), not Roman numerals. Subsection (3) still prints Part II despite conciliation in Part III. Preserve the actual Ladakh wording; seek authority/corrigendum for the Part II reference.",
+        "territorial-variant:ladakh:8B": "Consensual referral in pending sections 34/37 matters; mediated settlement has status of a modified arbitral award. Clause (2)(g) refers to clauses (c), (d) and (e), not Roman numerals; subsection (3) refers to Part III. Subsection (2)(d) lacks the additional statement wording printed in J&K. Do not import J&K or section 8A wording or infer a general modification power."
+      },
+      "evidence": {
+        "path": "docs/planning/LIB-018E.5H.3-TERRITORIAL-TRANSCRIPTION-LADAKH.json",
+        "blobSha": "8ea5a392e19b02fc06e10d62667382f36733e9f2",
+        "sourceRef": "H3:ladakh-gazette"
+      },
+      "disposition": "Supersedes only the identified finding in this new register; historical source files unchanged."
+    }
+  ],
+  "territorialComparison": [
+    {
+      "number": "1",
+      "finding": "Same printed subsection (1) omission instruction; same unresolved consolidation."
+    },
+    {
+      "number": "8A",
+      "finding": "Different heading, singular petition, capitalization, procedure under this Act, lettered cross-references and conjunction; section 36 without 'of the Act'; Part II retained."
+    },
+    {
+      "number": "8B",
+      "finding": "Different heading, capitalization, procedure under this Act, authorised spelling, shorter undertaking, lettered cross-references, section 36 without 'of the Act'; Part III retained."
+    },
+    {
+      "number": "29A",
+      "finding": "Independently read replacement and omissions match J&K substantive operations."
+    },
+    {
+      "number": "34",
+      "finding": "Independently read insertion and limitation replacements match J&K substantive operations; unresolved competing (2A) retained."
+    }
+  ],
+  "territorySummary": [
+    {
+      "territory": "bihar",
+      "records": 1,
+      "complete": 1,
+      "partial": 0,
+      "withheld": 0,
+      "approved": 0,
+      "public": 0
+    },
+    {
+      "territory": "uttar-pradesh",
+      "records": 1,
+      "complete": 1,
+      "partial": 0,
+      "withheld": 0,
+      "approved": 0,
+      "public": 0
+    },
+    {
+      "territory": "jammu-and-kashmir",
+      "records": 5,
+      "complete": 3,
+      "partial": 1,
+      "withheld": 1,
+      "approved": 0,
+      "public": 0
+    },
+    {
+      "territory": "ladakh",
+      "records": 5,
+      "complete": 3,
+      "partial": 1,
+      "withheld": 1,
+      "approved": 0,
+      "public": 0
+    }
+  ],
+  "unresolvedRegister": [
+    {
+      "id": "T-01",
+      "identities": [
+        "territorial-variant:jammu-and-kashmir:1",
+        "territorial-variant:ladakh:1"
+      ],
+      "nationalDependencies": [
+        "section:india:1"
+      ],
+      "issue": "Printed omission instruction references subsection (1), while historical proviso/Explanation under (2); national extent reconstruction unresolved.",
+      "disposition": "No regional text candidate; obtain authoritative sources/corrigenda and reconcile Fifth Schedule independently."
+    },
+    {
+      "id": "T-02",
+      "identities": [
+        "territorial-variant:jammu-and-kashmir:8A",
+        "territorial-variant:jammu-and-kashmir:8B"
+      ],
+      "issue": "Roman cross-references in J&K subsections (2)(g); Ladakh lettered references are not a correction to J&K.",
+      "disposition": "Preserve distinct printed text; seek official correction or binding authority."
+    },
+    {
+      "id": "T-03",
+      "identities": [
+        "territorial-variant:jammu-and-kashmir:8A",
+        "territorial-variant:ladakh:8A"
+      ],
+      "issue": "Part II reference for conciliation in both 8A(3).",
+      "disposition": "Preserve as printed; verify legal treatment, no silent change to Part III."
+    },
+    {
+      "id": "T-04",
+      "identities": [
+        "territorial-variant:jammu-and-kashmir:8A",
+        "territorial-variant:jammu-and-kashmir:8B",
+        "territorial-variant:ladakh:8A",
+        "territorial-variant:ladakh:8B"
+      ],
+      "issue": "Mediation Act commencement, procedure and settlement enforcement; scope of modified award.",
+      "disposition": "Verify applicable provisions, transition and judicial treatment; no general modification power inferred."
+    },
+    {
+      "id": "T-05",
+      "identities": [
+        "territorial-variant:jammu-and-kashmir:29A",
+        "territorial-variant:ladakh:29A"
+      ],
+      "issue": "Appointment-based time limit and deleted provisos; current operation and procedural safeguards.",
+      "disposition": "Verify later law, savings, territorial/temporal scope and extension jurisprudence."
+    },
+    {
+      "id": "T-06",
+      "identities": [
+        "territorial-variant:jammu-and-kashmir:34",
+        "territorial-variant:ladakh:34"
+      ],
+      "nationalDependencies": [
+        "section:india:34"
+      ],
+      "issue": "Separate inserted subsection (2A) conflicts with existing national numbering; adaptation limitation differs.",
+      "disposition": "Keep partial (3) overlay and unapplied insertion separately; no automatic ICA or limitation applicability conclusion."
+    },
+    {
+      "id": "T-07",
+      "identities": [
+        "territorial-variant:bihar:43"
+      ],
+      "issue": "Original Gazette, commencement, assent, later history, Article 254 and successor scope unresolved.",
+      "disposition": "Provisional omission only; no current operation certification."
+    },
+    {
+      "id": "T-08",
+      "identities": [
+        "territorial-variant:uttar-pradesh:2"
+      ],
+      "issue": "Exact primary binary, Hindi/English reconciliation, commencement, Article 254, court assignment and Commercial Courts Act/ICA issues.",
+      "disposition": "Rendered reproduction candidate only; do not infer universal forum."
+    },
+    {
+      "id": "T-09",
+      "identities": [
+        "territorial-variant:bihar:43",
+        "territorial-variant:uttar-pradesh:2",
+        "territorial-variant:jammu-and-kashmir:1",
+        "territorial-variant:jammu-and-kashmir:8A",
+        "territorial-variant:jammu-and-kashmir:8B",
+        "territorial-variant:jammu-and-kashmir:29A",
+        "territorial-variant:jammu-and-kashmir:34",
+        "territorial-variant:ladakh:1",
+        "territorial-variant:ladakh:8A",
+        "territorial-variant:ladakh:8B",
+        "territorial-variant:ladakh:29A",
+        "territorial-variant:ladakh:34"
+      ],
+      "issue": "Independent primary-source/visual and rights verification, current legal operation, original commentary, judicial authority and exact-digest approval remain pending.",
+      "disposition": "All public release flags false; preserve record-specific remaining gates."
+    }
+  ],
+  "priorResearchDependencies": {
+    "path": "docs/planning/LIB-018E.5G.7-CONSOLIDATED-TERRITORIAL-RESEARCH-REGISTER.json",
+    "blobSha": "d05fbcba9825327c28d737c41c2deacfe3da8664",
+    "jurisdictions": 36,
+    "individualFirstPassRecords": 32,
+    "independentInstrumentLeads": 56,
+    "sourceRecords": 84,
+    "judicialFindings": 4,
+    "dependencyNotes": 13,
+    "absenceCertified": 0,
+    "priorityQueue": [
+      {
+        "priority": 1,
+        "scope": "12 direct territorial variants and national section 1",
+        "action": "Reconcile exact Bihar, UP, J&K and Ladakh legislative texts, dates, savings, anomalies, applicable forum and judicial treatment."
+      },
+      {
+        "priority": 2,
+        "scope": "Historic, repealed, invalidated, withdrawn and draft instruments",
+        "action": "Keep separate version/status records; obtain exact instruments and authoritative decisions or withdrawal notices. Never label operative merely because listed."
+      },
+      {
+        "priority": 3,
+        "scope": "Local court, appointment and fee rules",
+        "action": "Verify originals, later amendments, territorial scope and court jurisdiction before any practitioner-facing filing/fee guide."
+      },
+      {
+        "priority": 4,
+        "scope": "Special statutory regimes and other jurisdiction dependencies",
+        "action": "Separate instruments, acquire parent Acts and amendments, reconcile conflict rules and MSMED dependencies."
+      }
+    ],
+    "acquisitionDependencies": [
+      {
+        "title": "Bihar Public Works Contracts Disputes Arbitration Tribunal Act, 2008",
+        "reason": "Parent Act mentioned in B2 special-regime review, not a separate one of the 56 original leads.",
+        "sourceRefs": [
+          "B2:bihar-sc"
+        ],
+        "status": "acquire original and current consolidated Act"
+      },
+      {
+        "title": "Chhattisgarh Madhyastham Adhikaran amendments 2005, 2017, 2019",
+        "reason": "Grouped parent-and-amendments lead; split only after exact individual instrument acquisition.",
+        "sourceRefs": [
+          "B2:chhattisgarh"
+        ],
+        "status": "acquire individual Gazettes"
+      },
+      {
+        "title": "Odisha notification No.954 of 8 October 2014 and 2016/2017 changes",
+        "reason": "Referenced by handbook and restoration notice, not separately enumerated in the 56.",
+        "sourceRefs": [
+          "B4:od-index",
+          "B4:od-2024"
+        ],
+        "status": "acquire originals"
+      }
+    ],
+    "scope": "Referenced, not folded into statutory inventory. No exhaustive Gazette negative certification."
+  },
+  "checks": {
+    "nationalRecords": 114,
+    "nationalSectionRecords": 106,
+    "nationalScheduleRecords": 8,
+    "territorialRecords": 12,
+    "combinedUniqueIdentities": 126,
+    "territorialInventoryParity": true,
+    "distinctNationalAnchors": 6,
+    "completeRegionalCandidates": 8,
+    "partialRegionalCandidates": 2,
+    "withheldRegionalConsolidations": 2,
+    "patchRecords": 6,
+    "reversibleOperations": 8,
+    "standaloneInsertions": 4,
+    "withheldInstructions": 2,
+    "unappliedInsertions": 2,
+    "exactForwardAndReverseReconstruction": true,
+    "uniqueNonOverlappingOperationTargets": true,
+    "scopedSourceRecords": 12,
+    "unresolvedSourceRefs": 0,
+    "correctedAuditFindings": 2,
+    "unreviewedTerritorialIdentities": 0,
+    "section87OperativeNull": true,
+    "eighthScheduleOperativeNull": true,
+    "legalCurrencyCleared": 0,
+    "editorialReviewEligible": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Acquire and authenticate primary sources, resolve national section 1 and both UT section 1/34 consolidation gates; preserve all distinct source and legislative variants.",
+    "Complete legal currency, commencement (including Mediation and 2019 amendments), reciprocal notification register and judicial/commentary review. No source or legal certainty upgrade in this pass.",
+    "Verify territorial court/special-regime dependencies and wider 36-jurisdiction research, rights and independent exact-digest approval; MSMED-first release order retained."
+  ],
+  "releaseEnabled": false
+}
