@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-territorial-sections-8A-8B-reconciliation",
+  "preparedOn": "2026-12-16",
+  "baseCommit": "566425f09b33dbaf8844b639584328d92f66e493",
+  "inputs": {
+    "national": {
+      "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+      "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae"
+    },
+    "territorial": {
+      "path": "docs/planning/LIB-018E.5H.4-CONSOLIDATED-TERRITORIAL-TRANSCRIPTION-REGISTER.json",
+      "blobSha": "a03e53c59963bd92a3989ef1c274c1bde41c5c00"
+    },
+    "section29A": {
+      "path": "docs/planning/LIB-018E.5I.3-TERRITORIAL-SECTION-29A-RECONCILIATION.json",
+      "blobSha": "0dd3a29425047520646e3f50976d3c937da8517f"
+    }
+  },
+  "scope": "Independent territorial source recheck, provision-specific Mediation Act commencement review, and judicial/procedural dependency research. No national 8A or 8B invented; no operative text promotion.",
+  "sources": [
+    {
+      "id": "jk",
+      "filename": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020(1).pdf",
+      "pinpoint": "S.O.1123(E), Schedule entry 4 item 2, pp35–37",
+      "verification": "Reopened exact supplied English extracts for both sections; roman references and Part II/III confirmed separately. No fresh visual or original-byte authentication."
+    },
+    {
+      "id": "ladakh",
+      "filename": "S.O. 3774(E), dated 23 October 2020.pdf",
+      "pinpoint": "S.O.3774(E), Schedule entry 3, pp49–50",
+      "verification": "Reopened exact supplied English extracts; lettered references, 'and' in 8A(g), different undertaking in 8B and Part II/III confirmed. No fresh visual or original-byte authentication."
+    },
+    {
+      "id": "mediation-act",
+      "url": "https://egazette.gov.in/WriteReadData/2023/248775.pdf",
+      "title": "Mediation Act 2023, Act 32 of 2023",
+      "pinpoint": "s1(3), ss3,7,15,19,27–28,55–57,61–62; Sixth Schedule p25; Seventh Schedule p26",
+      "verification": "Official Gazette extracted text read; rendered p25 visually verified, confirming enacted Sixth Schedule. Other provisions extracted only. Distinguish enactment and commencement."
+    },
+    {
+      "id": "commencement",
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+      "title": "S.O.4384(E), 9 October 2023",
+      "pinpoint": "p2 English notification, CG-DL-E-09102023-249277",
+      "verification": "Official ministry-hosted complete English text read; screenshot failed. Lists ss1,3,26,31–38,45–47,50–54,56–57. No later commencement of ss55,61,62 verified in targeted search; not exhaustive."
+    },
+    {
+      "id": "ministry-index",
+      "url": "https://legalaffairs.gov.in/acts-rules-policies/new-delhi-international-arbitration-centre",
+      "pinpoint": "Mediation Act and notification of enforcement dated 09.10.2023",
+      "verification": "Official indexed results corroborate commencement notice listing, not complete negative certification."
+    },
+    {
+      "id": "gayatri",
+      "url": "https://api.sci.gov.in/supremecourt/2021/20788/20788_2021_1_1501_61506_Judgement_30-Apr-2025.pdf",
+      "title": "Gayatri Balasamy v M/s ISG Novasoft Technologies Limited",
+      "citation": "2025 INSC 605",
+      "caseNumber": "C.A. Nos.6178–6179/2025 and connected matters",
+      "decisionDate": "2025-04-30",
+      "pinpoint": "Majority paras 33–36,46,73–80,82–85; dissent concluding answers",
+      "verification": "Official judgment extracted text directly read including majority para85 and post-award settlement para80; screenshot failed. Four-to-one majority, not direct ruling on UT provisions."
+    },
+    {
+      "id": "sci-summary",
+      "url": "https://www.sci.gov.in/landmark-judgment-summaries/?judgment_year=2025",
+      "pinpoint": "30 April 2025, entry 7",
+      "verification": "Official Court summary corroborates majority/dissent distinction, not substituted for judgment."
+    },
+    {
+      "id": "local-rules",
+      "url": "https://jkhighcourt.nic.in/upload/notices/noti_1542_10032020.pdf",
+      "title": "Jammu and Kashmir Mediation and Conciliation Rules, 2019",
+      "pinpoint": "p1, enabling powers including s82, Rule 1 scope and Rules 2–5",
+      "verification": "Official court text read, screenshot failed. Historical rules title 2019; notification filename 10 March 2020, handwritten date not independently rendered. District scope not automatically extended to Ladakh without authority."
+    },
+    {
+      "id": "panel-2026",
+      "url": "https://jkhighcourt.nic.in/upload/notices/noti_2044_02112026_n.pdf",
+      "title": "High Court mediator-panel notification No.2044/Med/Imv (as extracted)",
+      "pinpoint": "p1, express reliance on 2019 Rules",
+      "verification": "Official court extraction corroborates continuing administrative reliance; filename suggests 2 November 2026, handwritten date extraction conflicts (02-01-2026). Screenshot failed; exact date withheld. Not proof of all provisions' current territorial validity."
+    },
+    {
+      "id": "local-newsletter",
+      "url": "https://www.jkhighcourt.nic.in/upload/notices/eNewsletter%20April%202020.pdf",
+      "pinpoint": "April 2020 SJA newsletter pp24–25, adaptation reproduction",
+      "verification": "Indexed court-hosted excerpt corroborates J&K wording; not separate enactment, not fresh full visual review."
+    }
+  ],
+  "records": [
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:8A",
+      "territory": "jammu-and-kashmir",
+      "number": "8A",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "jk",
+        "mediation-act",
+        "commencement",
+        "gayatri",
+        "local-rules",
+        "panel-2026"
+      ],
+      "adaptationEffectiveFrom": "2020-03-18",
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "section:india:8",
+        "placement": "after section 8",
+        "before": null,
+        "after": "8A. Power of the court, seized of petitions under sections 9 or 11 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of petitions under sections 9 or 11 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to,-\n\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under–\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under that Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act."
+      },
+      "regionalTextCandidate": "8A. Power of the court, seized of petitions under sections 9 or 11 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of petitions under sections 9 or 11 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to,-\n\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under–\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under that Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "candidateStatus": "Fresh supplied extracted text compared with pinned territorial insertion; exact normalized candidate retained, not operative text certification.",
+      "printedReferences": {
+        "subsection2g": "(iii), (iv) and (v)",
+        "subsection3": "Part II"
+      },
+      "comparisonOnlyOperations": [
+        {
+          "type": "comparison-only-replace",
+          "start": 1763,
+          "end": 1790,
+          "before": "clauses (iii), (iv) and (v)",
+          "after": "clauses (c), (d) and (e)",
+          "exactMatchCount": 1
+        },
+        {
+          "type": "comparison-only-replace",
+          "start": 2035,
+          "end": 2054,
+          "before": "Part II of this Act",
+          "after": "Part III of this Act",
+          "exactMatchCount": 1
+        }
+      ],
+      "comparisonOnlyCandidate": "8A. Power of the court, seized of petitions under sections 9 or 11 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of petitions under sections 9 or 11 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to,-\n\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under–\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under that Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (c), (d) and (e);\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "comparisonStatus": "Hypothetical cross-reference repair for editorial comparison only; not applied to any statutory text, no corrigendum or authority verified.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve clause (2)(g) numbering, Part II reference in (3), mediation procedure and Mediation Act commencement/interplay.",
+        "Verify territorial application and procedural rule versions, government-party authority, lawful consent, enforcement timing and interaction with future commencement of Mediation Act ss55,61 and 62. No automatic enforcement or substantive merits-review power."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:8B",
+      "territory": "jammu-and-kashmir",
+      "number": "8B",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "jk",
+        "mediation-act",
+        "commencement",
+        "gayatri",
+        "local-rules",
+        "panel-2026"
+      ],
+      "adaptationEffectiveFrom": "2020-03-18",
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "territorial-variant:jammu-and-kashmir:8A",
+        "placement": "after section 8A",
+        "before": null,
+        "after": "8B. Power of the court, seized of matters under sections 34 or 37 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to:–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under the Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorized representatives, affirming the mediated settlement, a clear undertaking of the parties to abide by the terms of the settlement as well as statement to the above effect;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of the Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act."
+      },
+      "regionalTextCandidate": "8B. Power of the court, seized of matters under sections 34 or 37 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to:–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under the Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorized representatives, affirming the mediated settlement, a clear undertaking of the parties to abide by the terms of the settlement as well as statement to the above effect;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (iii), (iv) and (v);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of the Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "candidateStatus": "Fresh supplied extracted text compared with pinned territorial insertion; exact normalized candidate retained, not operative text certification.",
+      "printedReferences": {
+        "subsection2g": "(iii), (iv) and (v)",
+        "subsection3": "Part III"
+      },
+      "comparisonOnlyOperations": [
+        {
+          "type": "comparison-only-replace",
+          "start": 1817,
+          "end": 1844,
+          "before": "clauses (iii), (iv) and (v)",
+          "after": "clauses (c), (d) and (e)",
+          "exactMatchCount": 1
+        }
+      ],
+      "comparisonOnlyCandidate": "8B. Power of the court, seized of matters under sections 34 or 37 of the Act, to refer the dispute to Mediation or Conciliation.—\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37 of the Act, it appears to the court, that there exists elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to:–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation is as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under the Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the court shall record a statement on oath of the parties, or their authorized representatives, affirming the mediated settlement, a clear undertaking of the parties to abide by the terms of the settlement as well as statement to the above effect;\n(e) if satisfied, the court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral court, which shall pass orders in accordance with clauses (c), (d) and (e);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36 of the Act.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of the Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "comparisonStatus": "Hypothetical cross-reference repair for editorial comparison only; not applied to any statutory text, no corrigendum or authority verified.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve clause (2)(g) numbering, Mediation Act interplay and section 34/37 judicial limits.",
+        "Verify territorial application and procedural rule versions, government-party authority, lawful consent, enforcement timing and interaction with future commencement of Mediation Act ss55,61 and 62. No automatic enforcement or substantive merits-review power."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:8A",
+      "territory": "ladakh",
+      "number": "8A",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "ladakh",
+        "mediation-act",
+        "commencement",
+        "gayatri",
+        "local-rules",
+        "panel-2026"
+      ],
+      "adaptationEffectiveFrom": "2020-10-23",
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "section:india:8",
+        "placement": "after section 8",
+        "before": null,
+        "after": "8A. Power of Court, seized of petition under section 9 or section 11 to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of petition under section 9 or 11, it appears to the Court, that there exists elements of a settlement which may be acceptable to the parties, the Court may, with the consent of parties, refer the parties, for resolution of their disputes, to.-\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e); and\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act."
+      },
+      "regionalTextCandidate": "8A. Power of Court, seized of petition under section 9 or section 11 to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of petition under section 9 or 11, it appears to the Court, that there exists elements of a settlement which may be acceptable to the parties, the Court may, with the consent of parties, refer the parties, for resolution of their disputes, to.-\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e); and\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part II of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "candidateStatus": "Fresh supplied extracted text compared with pinned territorial insertion; exact normalized candidate retained, not operative text certification.",
+      "printedReferences": {
+        "subsection2g": "(c), (d) and (e)",
+        "subsection3": "Part II"
+      },
+      "comparisonOnlyOperations": [
+        {
+          "type": "comparison-only-replace",
+          "start": 2003,
+          "end": 2022,
+          "before": "Part II of this Act",
+          "after": "Part III of this Act",
+          "exactMatchCount": 1
+        }
+      ],
+      "comparisonOnlyCandidate": "8A. Power of Court, seized of petition under section 9 or section 11 to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of petition under section 9 or 11, it appears to the Court, that there exists elements of a settlement which may be acceptable to the parties, the Court may, with the consent of parties, refer the parties, for resolution of their disputes, to.-\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral court;\n(c) on receipt of the mediated settlement, the referral court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e); and\n(h) such a mediated settlement, shall have the same status and effect as an arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of this Act shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act.",
+      "comparisonStatus": "Hypothetical cross-reference repair for editorial comparison only; not applied to any statutory text, no corrigendum or authority verified.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Resolve Part II cross-reference, mediation procedure and Mediation Act commencement/interplay.",
+        "Verify territorial application and procedural rule versions, government-party authority, lawful consent, enforcement timing and interaction with future commencement of Mediation Act ss55,61 and 62. No automatic enforcement or substantive merits-review power."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:8B",
+      "territory": "ladakh",
+      "number": "8B",
+      "baseIdentity": "section:india:8",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "ladakh",
+        "mediation-act",
+        "commencement",
+        "gayatri",
+        "local-rules",
+        "panel-2026"
+      ],
+      "adaptationEffectiveFrom": "2020-10-23",
+      "operation": {
+        "type": "insert-section",
+        "anchorIdentity": "territorial-variant:ladakh:8A",
+        "placement": "after section 8A",
+        "before": null,
+        "after": "8B. Power of Court, seized of matters under section 34 or section 37, to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37, it appears to the Court, that there exist elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral Court;\n(c) on receipt of the mediated settlement, the referral Court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of this Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act"
+      },
+      "regionalTextCandidate": "8B. Power of Court, seized of matters under section 34 or section 37, to refer dispute to mediation or conciliation.\n\n(1) If during the pendency of a petition under section 34 or an appeal under section 37, it appears to the Court, that there exist elements of a settlement which may be acceptable to the parties, the court may, with the consent of parties, refer the parties, for resolution of their disputes, to–\n(a) mediation; or\n(b) conciliation.\n\n(2) The procedure for reference of a dispute to mediation shall be as under:-\n(a) where a dispute has been referred for resolution by recourse to mediation, the procedure framed under this Act shall apply;\n(b) in case of a successful resolution of the dispute, the Mediator shall immediately forward the mediated settlement to the referral Court;\n(c) on receipt of the mediated settlement, the referral Court shall independently apply its judicial mind and record a satisfaction that the mediated settlement is genuine, lawful, voluntary, entered into without coercion, undue influence, fraud or misrepresentation and that there is no other legal impediment in accepting the same;\n(d) the Court shall record a statement on oath of the parties, or their authorised representatives, affirming the mediated settlement as well as a clear undertaking of the parties to abide by the terms of the settlement;\n(e) if satisfied, the Court shall pass an order in terms of the settlement;\n(f) if the main petition, in which the reference was made is pending, it shall be disposed of by the referral Court in terms thereof;\n(g) if the main petition, in which the reference was made stands disposed of, the mediated settlement and the matter shall be listed before the referral Court, which shall pass orders in accordance with clauses (c), (d) and (e);\n(h) such a mediated settlement, shall have the status of a modified arbitral award and may be enforced in the manner specified under section 36.\n\n(3) With respect to reference of a dispute to conciliation, the provisions of Part III of this Act, shall apply as if the conciliation proceedings were initiated by the parties under the relevant provision of this Act",
+      "candidateStatus": "Fresh supplied extracted text compared with pinned territorial insertion; exact normalized candidate retained, not operative text certification.",
+      "printedReferences": {
+        "subsection2g": "(c), (d) and (e)",
+        "subsection3": "Part III"
+      },
+      "comparisonOnlyOperations": [],
+      "comparisonOnlyCandidate": null,
+      "comparisonStatus": "No hypothetical reference repair required; other legal and source gates remain.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Verify Mediation Act interplay and limits of s34/37 judicial powers.",
+        "Verify territorial application and procedural rule versions, government-party authority, lawful consent, enforcement timing and interaction with future commencement of Mediation Act ss55,61 and 62. No automatic enforcement or substantive merits-review power."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "commencementRegister": {
+    "instrument": "S.O.4384(E), 9 October 2023",
+    "sourceRefs": [
+      "mediation-act",
+      "commencement",
+      "ministry-index"
+    ],
+    "notifiedSections": [
+      1,
+      3,
+      26,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      45,
+      46,
+      47,
+      50,
+      51,
+      52,
+      53,
+      54,
+      56,
+      57
+    ],
+    "monitoredSections": [
+      {
+        "section": 3,
+        "in4384": true,
+        "status": "commenced by verified notice"
+      },
+      {
+        "section": 7,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      },
+      {
+        "section": 15,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      },
+      {
+        "section": 19,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      },
+      {
+        "section": 27,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      },
+      {
+        "section": 28,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      },
+      {
+        "section": 55,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      },
+      {
+        "section": 56,
+        "in4384": true,
+        "status": "commenced by verified notice"
+      },
+      {
+        "section": 57,
+        "in4384": true,
+        "status": "commenced by verified notice"
+      },
+      {
+        "section": 61,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      },
+      {
+        "section": 62,
+        "in4384": false,
+        "status": "not included; no subsequent commencement verified in this targeted review"
+      }
+    ],
+    "rule": "Section 1(3) allows staggered commencement. Definition in commenced s3 does not itself activate uncommenced enforcement, overriding or consequential amendments. Later commencement not exhaustively excluded.",
+    "sixthSchedule": {
+      "status": "enacted; commencement not independently verified",
+      "changes": [
+        "Remove specified mediation/conciliation wording from s43D",
+        "Replace ss61–81 with new ss61–62, construing conciliation as mediation and saving earlier conciliation proceedings"
+      ],
+      "operativeTreatment": "Retain existing national Part III records and historical versions; do not activate scheduled replacements; reconcile s43D's separate commencement gate.",
+      "visualEvidence": "Official Gazette printed p25 rendered and inspected"
+    },
+    "seventhSchedule": {
+      "status": "enacted; commencement not independently verified",
+      "changes": "Replace MSMED s18; mediation then statutory arbitration following failure",
+      "operativeTreatment": "Retain existing MSMED reference/conciliation regime pending verified commencement of Mediation Act s62."
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "issueIds": [
+        "T-02"
+      ],
+      "status": "source-confirmed anomaly",
+      "finding": "J&K 8A(2)(g) and 8B(2)(g) use Roman references despite lettered clauses. Ladakh explicitly uses lettered clauses (c),(d),(e), with 'and' following (g) in 8A; not a corrective instrument for J&K. No authoritative corrigendum verified.",
+      "sourceRefs": [
+        "jk",
+        "ladakh"
+      ]
+    },
+    {
+      "id": "F2",
+      "issueIds": [
+        "T-03"
+      ],
+      "status": "source-confirmed anomaly",
+      "finding": "Both 8A(3) refer to Part II (foreign awards), both 8B(3) refer to Part III (conciliation). Preserve printed text. Part III is the contextual comparator only, not selected as a statutory correction.",
+      "sourceRefs": [
+        "jk",
+        "ladakh"
+      ]
+    },
+    {
+      "id": "F3",
+      "issueIds": [
+        "T-04"
+      ],
+      "status": "source-supported",
+      "finding": "Both provisions require consent, referral of disputes with potential settlement, mediator's report, independent judicial scrutiny of genuine lawful voluntary terms free of coercion, undue influence, fraud or misrepresentation, sworn affirmation and undertaking, and order if satisfied. J&K 8B(d) has additional statement wording; Ladakh does not. Pending/disposed main petition routes distinguished. Section 8A(h) equates mediated settlement with an award; 8B(h) confers modified-award status. Both expressly refer to s36, not unconditional immediate enforcement.",
+      "sourceRefs": [
+        "jk",
+        "ladakh"
+      ]
+    },
+    {
+      "id": "F4",
+      "issueIds": [
+        "T-04"
+      ],
+      "status": "partial commencement corroborated",
+      "finding": "S.O.4384(E) excludes ss7,15,19,27,28,55,61,62; includes ss3,56,57. Section 57 preserves existing court-annexed rules until applicable regulations under s15(1), including pending mediations under its proviso. Do not treat new enforcement, override or Part III replacement as operative without further notified commencement; no exhaustive negative certificate.",
+      "sourceRefs": [
+        "mediation-act",
+        "commencement"
+      ]
+    },
+    {
+      "id": "F5",
+      "issueIds": [
+        "T-04"
+      ],
+      "status": "judicially corroborated national distinction",
+      "finding": "Gayatri Balasamy majority para85 allows limited severance, facial clerical/computational/typographical correction and fact-justified post-award interest modification; Article142 only Supreme Court, cautiously, not merits rewriting. Para80 separately permits verifiable lawful post-award settlements under Order XXIII CPC. Dissent disagrees on modification but accepts severance. Territorial 8B consensual mechanism is distinct from contested adjudication and not a general enhancement power; judgment not direct interpretation of 8A/8B.",
+      "sourceRefs": [
+        "gayatri",
+        "sci-summary"
+      ]
+    },
+    {
+      "id": "F6",
+      "issueIds": [
+        "T-04"
+      ],
+      "status": "procedural dependency",
+      "finding": "2019 High Court mediation rules invoke s82 and CPC powers; 2026-indexed panel notification relies on them. Exact notification date ambiguous in extraction; no assumption of identical territorial or current scope. Acquire original and later amendments; reconcile s57 and applicable procedures before practitioner guidance.",
+      "sourceRefs": [
+        "local-rules",
+        "panel-2026"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "identities": [
+        "section:india:8",
+        "section:india:9",
+        "section:india:11",
+        "section:india:34",
+        "section:india:37"
+      ],
+      "issue": "Territorial referral during specified pending proceedings distinct from national s8 referral to arbitration; neither confers general national mediation jurisdiction."
+    },
+    {
+      "identities": [
+        "section:india:30",
+        "section:india:31",
+        "section:india:36",
+        "section:india:73",
+        "section:india:74"
+      ],
+      "issue": "Distinguish tribunal consent award, Part III signed and authenticated conciliation settlement, territorial court-approved mediated settlement and future Mediation Act decree-equivalent enforcement. Section36 stay and execution mechanics, exact instrument and timing require review."
+    },
+    {
+      "identities": [
+        "section:india:43D",
+        "section:india:61",
+        "section:india:62",
+        "section:india:63",
+        "section:india:64",
+        "section:india:65",
+        "section:india:66",
+        "section:india:67",
+        "section:india:68",
+        "section:india:69",
+        "section:india:70",
+        "section:india:71",
+        "section:india:72",
+        "section:india:73",
+        "section:india:74",
+        "section:india:75",
+        "section:india:76",
+        "section:india:77",
+        "section:india:78",
+        "section:india:79",
+        "section:india:80",
+        "section:india:81"
+      ],
+      "issue": "Sixth Schedule changes not activated in research; keep existing Part III and historical candidates."
+    },
+    {
+      "external": "MSMED s18 / Mediation Act s62 / Seventh Schedule",
+      "issue": "No substitution of statutory conciliation procedure absent verified commencement."
+    },
+    {
+      "external": "CPC s89, Order XXIII; Mediation Act ss55–59; local rules 2019",
+      "issue": "Consent, transition, procedural authority, government settlement approvals; separate from enactment and current judicial limits."
+    }
+  ],
+  "searchLimitations": [
+    "Targeted searches did not locate direct authoritative interpretation of UT cross-references, corrective instrument, or later commencement of ss55,61,62. Not exhaustive; no complete negative certification.",
+    "Fresh supplied Gazette text extracts only. Official Mediation Act Sixth Schedule rendered p25 verified; screenshots of commencement notice, Supreme Court judgment and High Court rules/panel failed. Independent binary authentication pending.",
+    "Panel notification filename and handwritten extracted date conflict, exact issuance date withheld. No comprehensive subsequent case treatment, rights or legal-currency review; full CI not run."
+  ],
+  "checks": {
+    "nationalRecordsUnmodified": 114,
+    "territorialRecordsUnmodified": 12,
+    "reviewedIdentities": 4,
+    "sourceRecords": 10,
+    "standaloneInsertionAnchorsVerified": 4,
+    "printedRomanAnomalies": 2,
+    "printedPartIIAnomalies": 2,
+    "comparisonOnlyOperations": 4,
+    "exactReverseReconstruction": true,
+    "national8A8BCreated": 0,
+    "mediationCommencementSectionsVerified": 21,
+    "sixthScheduleRenderedVerified": true,
+    "selectedOperativeCandidates": 0,
+    "legalCurrencyCleared": 0,
+    "editorialReviewEligible": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "T-02 and T-03 source discrepancies confirmed but no legal correction selected; T-04 partial commencement and judicial distinction supported, current territorial procedure and enforcement remain qualified.",
+    "Next proposed milestone LIB-018E.5I.5 — Bihar s43(3) and Uttar Pradesh s2 territorial amendment reconciliation (T-07/T-08), source authentication and forum/Article254 analysis.",
+    "No publication, deployment, public IDs, registry or indexing; MSMED-first policy retained."
+  ],
+  "releaseEnabled": false
+}
