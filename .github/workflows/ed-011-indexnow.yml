@@ -1,0 +1,77 @@
+name: ED-011 approved scoped IndexNow notification
+on:
+  push:
+    branches: [ci/ed-011-indexnow]
+    paths:
+      - '.github/workflows/ed-011-indexnow.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ed-011-indexnow
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: df0536eb9f0feab510a4d04bb637f80cc69d95c5
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5b35948d6f7b60986eb674e7efb459dc53b057cc
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build previous verified live release and exact deployed release
+        run: |
+          set -euo pipefail
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Verify exact editorial diff and prepare scoped dry run
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          mkdir -p qa-ed011-indexnow
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const old=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json','utf8'));
+          const current=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(old.release,'df0536eb9f0feab510a4d04bb637f80cc69d95c5');
+          assert.equal(current.release,'5b35948d6f7b60986eb674e7efb459dc53b057cc');
+          assert.equal(Object.keys(old.urls).length,119);
+          assert.deepEqual(Object.keys(current.urls).sort(),Object.keys(old.urls).sort());
+          const scope=[
+            '/updates/msme-interest-calculation-documents-caution-points.html',
+            '/updates/section-16-msmed-act-compound-interest.html'
+          ].map(p=>'https://chambersofak.in'+p);
+          assert.equal(scope.length,2);
+          assert.equal(new Set(scope).size,2);
+          const changed=Object.keys(current.urls).filter(u=>current.urls[u]!==old.urls[u]);
+          assert.deepEqual(changed.sort(),scope.slice().sort(),'Unexpected canonical diff');
+          writeFileSync('qa-ed011-indexnow/scope.json',JSON.stringify(scope,null,2));
+          console.log('Approved substantive URLs: '+scope.length+'; changed canonical hashes: '+changed.length+'; no additions/removals.');
+          NODE
+          node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope qa-ed011-indexnow/scope.json | tee qa-ed011-indexnow/dry-run.json
+      - name: Send approved notification exactly once after live rechecks
+        if: github.run_attempt == 1
+        working-directory: candidate/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope qa-ed011-indexnow/scope.json --send | tee qa-ed011-indexnow/submission.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ed011-indexnow-evidence
+          path: candidate/astro-site/qa-ed011-indexnow/
+          if-no-files-found: warn
+# One-off operator-approved submission. No deployment, no initial full-site submission,
+# no repeat notification on workflow rerun. Never push additional changes to trigger a repeat send.
