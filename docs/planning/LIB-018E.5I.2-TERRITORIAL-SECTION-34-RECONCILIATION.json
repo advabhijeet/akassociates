@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-territorial-section-34-reconciliation",
+  "preparedOn": "2026-12-16",
+  "baseCommit": "f70556f1dd14ec7f4a11ae8abfa23856c7f989de",
+  "inputs": {
+    "national": {
+      "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+      "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae"
+    },
+    "territorial": {
+      "path": "docs/planning/LIB-018E.5H.4-CONSOLIDATED-TERRITORIAL-TRANSCRIPTION-REGISTER.json",
+      "blobSha": "a03e53c59963bd92a3989ef1c274c1bde41c5c00"
+    },
+    "section1": {
+      "path": "docs/planning/LIB-018E.5I.1-SECTION-1-TERRITORIAL-EXTENT-RECONCILIATION.json",
+      "blobSha": "7bd7eccd2b953c2a5570c98eaebe6542c1fbc0c6"
+    }
+  },
+  "scope": "Targeted s34 review; no public text or national/territorial baseline change. Source-level limitation supported; judicial applicability and exact consolidated (2A) remain separate.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "pinpoint": "p15, original s34(2) and (3)",
+      "verification": "Supplied Gazette extraction reopened. Original public policy Explanation and three months plus thirty days; no (2A). OCR defects include apparent subsection (5) in s34(1), not silently corrected; no original full-text reconstruction attempted."
+    },
+    {
+      "id": "2015-amendment",
+      "filename": "the-arbitration-and-conciliation-(amendment)-act,-2015.pdf",
+      "pinpoint": "p9, s18(I)–(III), Act 3 of 2016",
+      "verification": "Supplied Gazette extraction reopened; distinct national (2A) and Explanations verified against later consolidated text. Effective date 23 October 2015 per consolidated footnote; commencement/case-specific transition clearance separate."
+    },
+    {
+      "id": "consolidation",
+      "filename": "the_arbitration_and_conciliation_act,_1996_act_no._26_of_1996.pdf",
+      "pinpoint": "pp22–23, s34, footnotes and separate State Amendment",
+      "verification": "Supplied extraction reopened; national (2A) and regional insertion presented separately; 2019 s7 change to s34(2)(a) annotated effective 30 August 2019. No independent Gazette verification of 2019 amendment in this pass."
+    },
+    {
+      "id": "jk",
+      "filename": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020(1).pdf",
+      "pinpoint": "p37, Schedule entry 4 item 4; S.O.1123(E), 18 March 2020",
+      "verification": "Fresh supplied text extraction; insertion and limitation wording independently compared, prior visual review only, no fresh original-byte authentication."
+    },
+    {
+      "id": "ladakh",
+      "filename": "S.O. 3774(E), dated 23 October 2020.pdf",
+      "pinpoint": "pp50–51, Schedule entry 3, s34",
+      "verification": "Fresh supplied text extraction; distinct Ladakh order independently compared, visual and binary authentication pending."
+    },
+    {
+      "id": "abdul-salam",
+      "title": "Chief Engineer PW(R&B) Department and another v M/s Abdul Salam Mir",
+      "court": "High Court of Jammu & Kashmir and Ladakh at Srinagar (virtual mode)",
+      "caseNumber": "Arb P. No. 03/2025",
+      "decisionDate": "2025-04-02",
+      "url": "https://www.livelaw.in/pdf_upload/chiefengineerpwrbdepartmentandvsmsabdulsalammiron2april2025-594188.pdf",
+      "pinpoint": "paras 4–5, 8–9, 15–21",
+      "verification": "Full judicial order text accessible from reproduced PDF; screenshot attempts failed and official judgment copy not retrieved. Reportable interlocutory order on limitation, not final award challenge merits. No independent subsequent treatment check completed."
+    },
+    {
+      "id": "ratnam",
+      "title": "Ratnam Sudesh Iyer v Jackie Kakubhai Shroff",
+      "court": "Supreme Court of India",
+      "caseNumber": "Civil Appeal 6112/2021",
+      "decisionDate": "2021-11-10",
+      "url": "https://api.sci.gov.in/supremecourt/2021/16311/16311_2021_6_1502_31232_Judgement_10-Nov-2021.pdf",
+      "pinpoint": "paras 16–19",
+      "verification": "Official PDF text read; rendered screenshot failed. Interprets national (2A), not 2020 UT insertion."
+    },
+    {
+      "id": "navigant",
+      "title": "Dakshin Haryana Bijli Vitran Nigam Ltd v Navigant Technologies Pvt Ltd",
+      "court": "Supreme Court of India",
+      "caseNumber": "Civil Appeal 791/2021",
+      "decisionDate": "2021-03-02",
+      "url": "https://api.sci.gov.in/supremecourt/2020/17590/17590_2020_43_1501_26606_Judgement_02-Mar-2021.pdf",
+      "pinpoint": "discussion of s31(5), s33, s34(3), points (xvi)–(xix), pp18–20",
+      "verification": "Official PDF extracted text read; rendered screenshot failed. Signed delivery and national outer bar; discusses Popular Construction and Simplex."
+    }
+  ],
+  "chronology": [
+    {
+      "date": "1996-08-16",
+      "event": "Original Act; subsection (3) three months plus thirty days; no (2A)",
+      "sourceRefs": [
+        "original"
+      ]
+    },
+    {
+      "date": "2015-10-23",
+      "event": "National s34 changes under s18 of Act 3 of 2016 effective per consolidated footnotes",
+      "sourceRefs": [
+        "2015-amendment",
+        "consolidation"
+      ]
+    },
+    {
+      "date": "2019-08-30",
+      "event": "National s34(2)(a) evidentiary change per consolidated footnote",
+      "sourceRefs": [
+        "consolidation"
+      ]
+    },
+    {
+      "date": "2019-10-31",
+      "event": "General territorial extension per pinned I.1; case-specific transition remains separate",
+      "inputRef": "section1"
+    },
+    {
+      "date": "2020-03-18",
+      "event": "J&K s34 adaptation",
+      "sourceRefs": [
+        "jk"
+      ]
+    },
+    {
+      "date": "2020-10-23",
+      "event": "Ladakh s34 adaptation",
+      "sourceRefs": [
+        "ladakh"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:34",
+      "territory": "india",
+      "number": "34",
+      "baseIdentity": "section:india:34",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "priorCandidate": "34. Application for setting aside arbitral award.—(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).\n\n(2) An arbitral award may be set aside by the Court only if—\n\n(a) the party making the application establishes on the basis of the record of the arbitral tribunal that—\n\n(i) a party was under some incapacity, or\n\n(ii) the arbitration agreement is not valid under the law to which the parties have subjected it or, failing any indication thereon, under the law for the time being in force; or\n\n(iii) the party making the application was not given proper notice of the appointment of an arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or\n\n(iv) the arbitral award deals with a dispute not contemplated by or not falling within the terms of the submission to arbitration, or it contains decisions on matters beyond the scope of the submission to arbitration:\n\nProvided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, only that part of the arbitral award which contains decisions on matters not submitted to arbitration may be set aside; or\n\n(v) the composition of the arbitral tribunal or the arbitral procedure was not in accordance with the agreement of the parties, unless such agreement was in conflict with a provision of this Part from which the parties cannot derogate, or, failing such agreement, was not in accordance with this Part; or\n\n(b) the Court finds that—\n\n(i) the subject-matter of the dispute is not capable of settlement by arbitration under the law for the time being in force, or\n\n(ii) the arbitral award is in conflict with the public policy of India.\n\nExplanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the public policy of India, only if,—\n\n(i) the making of the award was induced or affected by fraud or corruption or was in violation of section 75 or section 81; or\n\n(ii) it is in contravention with the fundamental policy of Indian law; or\n\n(iii) it is in conflict with the most basic notions of morality or justice.\n\nExplanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.\n\n(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.\n\n(3) An application for setting aside may not be made after three months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of three months it may entertain the application within a further period of thirty days, but not thereafter.\n\n(4) On receipt of an application under sub-section (1), the Court may, where it is appropriate and it is so requested by a party, adjourn the proceedings for a period of time determined by it in order to give the arbitral tribunal an opportunity to resume the arbitral proceedings or to take such other action as in the opinion of arbitral tribunal will eliminate the grounds for setting aside the arbitral award.\n\n(5) An application under this section shall be filed by a party only after issuing a prior notice to the other party and such application shall be accompanied by an affidavit by the applicant endorsing compliance with the said requirement.\n\n(6) An application under this section shall be disposed of expeditiously, and in any event, within a period of one year from the date on which the notice referred to in sub-section (5) is served upon the other party.",
+      "nationalSubsection2A": "(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.",
+      "nationalSubsection3": "(3) An application for setting aside may not be made after three months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of three months it may entertain the application within a further period of thirty days, but not thereafter.",
+      "sourceRefs": [
+        "original",
+        "2015-amendment",
+        "consolidation",
+        "ratnam",
+        "navigant"
+      ],
+      "finding": "Original subsection (3) uses three months and further thirty days. National subsection (2A), inserted by s18(II) of Act 3 of 2016, expressly excludes international commercial arbitrations; separate public policy grounds survive subject to limits. Section 34(2)(a) 2019 evidentiary amendment noted from consolidation only.",
+      "candidateStatus": "Pinned national research text retained; no new national operation.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "Original s34(1) extraction OCR anomaly and rendered source check; 2019 amendment exact primary text, transitional operation, current judicial treatment and later amendments."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:34",
+      "territory": "jammu-and-kashmir",
+      "number": "34",
+      "baseIdentity": "section:india:34",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "original",
+        "2015-amendment",
+        "consolidation",
+        "jk",
+        "ratnam",
+        "navigant",
+        "abdul-salam"
+      ],
+      "adaptationEffectiveFrom": "2020-03-18",
+      "limitationOperation": {
+        "type": "replace",
+        "start": 2777,
+        "end": 3336,
+        "before": "(3) An application for setting aside may not be made after three months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of three months it may entertain the application within a further period of thirty days, but not thereafter.",
+        "after": "(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.",
+        "exactMatchCount": 1
+      },
+      "partialRegionalTextCandidate": "34. Application for setting aside arbitral award.—(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).\n\n(2) An arbitral award may be set aside by the Court only if—\n\n(a) the party making the application establishes on the basis of the record of the arbitral tribunal that—\n\n(i) a party was under some incapacity, or\n\n(ii) the arbitration agreement is not valid under the law to which the parties have subjected it or, failing any indication thereon, under the law for the time being in force; or\n\n(iii) the party making the application was not given proper notice of the appointment of an arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or\n\n(iv) the arbitral award deals with a dispute not contemplated by or not falling within the terms of the submission to arbitration, or it contains decisions on matters beyond the scope of the submission to arbitration:\n\nProvided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, only that part of the arbitral award which contains decisions on matters not submitted to arbitration may be set aside; or\n\n(v) the composition of the arbitral tribunal or the arbitral procedure was not in accordance with the agreement of the parties, unless such agreement was in conflict with a provision of this Part from which the parties cannot derogate, or, failing such agreement, was not in accordance with this Part; or\n\n(b) the Court finds that—\n\n(i) the subject-matter of the dispute is not capable of settlement by arbitration under the law for the time being in force, or\n\n(ii) the arbitral award is in conflict with the public policy of India.\n\nExplanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the public policy of India, only if,—\n\n(i) the making of the award was induced or affected by fraud or corruption or was in violation of section 75 or section 81; or\n\n(ii) it is in contravention with the fundamental policy of Indian law; or\n\n(iii) it is in conflict with the most basic notions of morality or justice.\n\nExplanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.\n\n(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.\n\n(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.\n\n(4) On receipt of an application under sub-section (1), the Court may, where it is appropriate and it is so requested by a party, adjourn the proceedings for a period of time determined by it in order to give the arbitral tribunal an opportunity to resume the arbitral proceedings or to take such other action as in the opinion of arbitral tribunal will eliminate the grounds for setting aside the arbitral award.\n\n(5) An application under this section shall be filed by a party only after issuing a prior notice to the other party and such application shall be accompanied by an affidavit by the applicant endorsing compliance with the said requirement.\n\n(6) An application under this section shall be disposed of expeditiously, and in any event, within a period of one year from the date on which the notice referred to in sub-section (5) is served upon the other party.",
+      "partialCandidateScope": "Only subsection (3) applied; national (2A) remains solely for mechanical anchoring, not a finding that it governs the region.",
+      "limitationEvidenceStatus": "Supported by Gazette and reportable 2025 local court order, subject to source and subsequent-treatment checks.",
+      "unappliedInsertion": {
+        "type": "insert",
+        "anchor": "after sub-section (2)",
+        "text": "(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.",
+        "reason": "National candidate already contains (2A); adaptation directs insertion, not substitution. No silent replacement or duplicate-numbered consolidation."
+      },
+      "comparisonOnlyOperation": {
+        "type": "replace",
+        "start": 2395,
+        "end": 2775,
+        "before": "(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.",
+        "after": "(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.",
+        "exactMatchCount": 1
+      },
+      "alternativeSingle2ACandidate": "34. Application for setting aside arbitral award.—(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).\n\n(2) An arbitral award may be set aside by the Court only if—\n\n(a) the party making the application establishes on the basis of the record of the arbitral tribunal that—\n\n(i) a party was under some incapacity, or\n\n(ii) the arbitration agreement is not valid under the law to which the parties have subjected it or, failing any indication thereon, under the law for the time being in force; or\n\n(iii) the party making the application was not given proper notice of the appointment of an arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or\n\n(iv) the arbitral award deals with a dispute not contemplated by or not falling within the terms of the submission to arbitration, or it contains decisions on matters beyond the scope of the submission to arbitration:\n\nProvided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, only that part of the arbitral award which contains decisions on matters not submitted to arbitration may be set aside; or\n\n(v) the composition of the arbitral tribunal or the arbitral procedure was not in accordance with the agreement of the parties, unless such agreement was in conflict with a provision of this Part from which the parties cannot derogate, or, failing such agreement, was not in accordance with this Part; or\n\n(b) the Court finds that—\n\n(i) the subject-matter of the dispute is not capable of settlement by arbitration under the law for the time being in force, or\n\n(ii) the arbitral award is in conflict with the public policy of India.\n\nExplanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the public policy of India, only if,—\n\n(i) the making of the award was induced or affected by fraud or corruption or was in violation of section 75 or section 81; or\n\n(ii) it is in contravention with the fundamental policy of Indian law; or\n\n(iii) it is in conflict with the most basic notions of morality or justice.\n\nExplanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.\n\n(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.\n\n(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.\n\n(4) On receipt of an application under sub-section (1), the Court may, where it is appropriate and it is so requested by a party, adjourn the proceedings for a period of time determined by it in order to give the arbitral tribunal an opportunity to resume the arbitral proceedings or to take such other action as in the opinion of arbitral tribunal will eliminate the grounds for setting aside the arbitral award.\n\n(5) An application under this section shall be filed by a party only after issuing a prior notice to the other party and such application shall be accompanied by an affidavit by the applicant endorsing compliance with the said requirement.\n\n(6) An application under this section shall be disposed of expeditiously, and in any event, within a period of one year from the date on which the notice referred to in sub-section (5) is served upon the other party.",
+      "alternativeStatus": "Hypothetical contextual substitution, not the literal instruction, not selected as law. A literal insertion would duplicate subsection (2A); preserve both source texts and avoid silently selecting either. Section 97 judicial construction and any competent correction require separate authority.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve competing (2A) wording and legal operation; assess seat, temporal applicability, savings, limitation and judicial authority.",
+        "No direct ruling located on ICA exclusion or duplicated subsection (2A); verify subsequent amendments/corrigenda, competent authority and case-specific seat, forum, transition and savings.",
+        "No final limitation calculator release: calendar months, signed delivery, valid s33 disposal, sufficient cause, applicable exclusion rules and territorial choice require separate verification."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:34",
+      "territory": "ladakh",
+      "number": "34",
+      "baseIdentity": "section:india:34",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "original",
+        "2015-amendment",
+        "consolidation",
+        "ladakh",
+        "ratnam",
+        "navigant"
+      ],
+      "adaptationEffectiveFrom": "2020-10-23",
+      "limitationOperation": {
+        "type": "replace",
+        "start": 2777,
+        "end": 3336,
+        "before": "(3) An application for setting aside may not be made after three months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of three months it may entertain the application within a further period of thirty days, but not thereafter.",
+        "after": "(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.",
+        "exactMatchCount": 1
+      },
+      "partialRegionalTextCandidate": "34. Application for setting aside arbitral award.—(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).\n\n(2) An arbitral award may be set aside by the Court only if—\n\n(a) the party making the application establishes on the basis of the record of the arbitral tribunal that—\n\n(i) a party was under some incapacity, or\n\n(ii) the arbitration agreement is not valid under the law to which the parties have subjected it or, failing any indication thereon, under the law for the time being in force; or\n\n(iii) the party making the application was not given proper notice of the appointment of an arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or\n\n(iv) the arbitral award deals with a dispute not contemplated by or not falling within the terms of the submission to arbitration, or it contains decisions on matters beyond the scope of the submission to arbitration:\n\nProvided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, only that part of the arbitral award which contains decisions on matters not submitted to arbitration may be set aside; or\n\n(v) the composition of the arbitral tribunal or the arbitral procedure was not in accordance with the agreement of the parties, unless such agreement was in conflict with a provision of this Part from which the parties cannot derogate, or, failing such agreement, was not in accordance with this Part; or\n\n(b) the Court finds that—\n\n(i) the subject-matter of the dispute is not capable of settlement by arbitration under the law for the time being in force, or\n\n(ii) the arbitral award is in conflict with the public policy of India.\n\nExplanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the public policy of India, only if,—\n\n(i) the making of the award was induced or affected by fraud or corruption or was in violation of section 75 or section 81; or\n\n(ii) it is in contravention with the fundamental policy of Indian law; or\n\n(iii) it is in conflict with the most basic notions of morality or justice.\n\nExplanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.\n\n(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.\n\n(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.\n\n(4) On receipt of an application under sub-section (1), the Court may, where it is appropriate and it is so requested by a party, adjourn the proceedings for a period of time determined by it in order to give the arbitral tribunal an opportunity to resume the arbitral proceedings or to take such other action as in the opinion of arbitral tribunal will eliminate the grounds for setting aside the arbitral award.\n\n(5) An application under this section shall be filed by a party only after issuing a prior notice to the other party and such application shall be accompanied by an affidavit by the applicant endorsing compliance with the said requirement.\n\n(6) An application under this section shall be disposed of expeditiously, and in any event, within a period of one year from the date on which the notice referred to in sub-section (5) is served upon the other party.",
+      "partialCandidateScope": "Only subsection (3) applied; national (2A) remains solely for mechanical anchoring, not a finding that it governs the region.",
+      "limitationEvidenceStatus": "Independently supported by Ladakh Gazette; no directly applicable Ladakh decision verified in this pass. J&K judgment is not a Ladakh-specific holding.",
+      "unappliedInsertion": {
+        "type": "insert",
+        "anchor": "after sub-section (2)",
+        "text": "(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.",
+        "reason": "National text already has (2A); literal insertion risks duplicate numbering; no silent replacement."
+      },
+      "comparisonOnlyOperation": {
+        "type": "replace",
+        "start": 2395,
+        "end": 2775,
+        "before": "(2A) An arbitral award arising out of arbitrations other than international commercial arbitrations, may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by reappreciation of evidence.",
+        "after": "(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.",
+        "exactMatchCount": 1
+      },
+      "alternativeSingle2ACandidate": "34. Application for setting aside arbitral award.—(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3).\n\n(2) An arbitral award may be set aside by the Court only if—\n\n(a) the party making the application establishes on the basis of the record of the arbitral tribunal that—\n\n(i) a party was under some incapacity, or\n\n(ii) the arbitration agreement is not valid under the law to which the parties have subjected it or, failing any indication thereon, under the law for the time being in force; or\n\n(iii) the party making the application was not given proper notice of the appointment of an arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or\n\n(iv) the arbitral award deals with a dispute not contemplated by or not falling within the terms of the submission to arbitration, or it contains decisions on matters beyond the scope of the submission to arbitration:\n\nProvided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, only that part of the arbitral award which contains decisions on matters not submitted to arbitration may be set aside; or\n\n(v) the composition of the arbitral tribunal or the arbitral procedure was not in accordance with the agreement of the parties, unless such agreement was in conflict with a provision of this Part from which the parties cannot derogate, or, failing such agreement, was not in accordance with this Part; or\n\n(b) the Court finds that—\n\n(i) the subject-matter of the dispute is not capable of settlement by arbitration under the law for the time being in force, or\n\n(ii) the arbitral award is in conflict with the public policy of India.\n\nExplanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the public policy of India, only if,—\n\n(i) the making of the award was induced or affected by fraud or corruption or was in violation of section 75 or section 81; or\n\n(ii) it is in contravention with the fundamental policy of Indian law; or\n\n(iii) it is in conflict with the most basic notions of morality or justice.\n\nExplanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.\n\n(2A) An arbitral award may also be set aside by the Court, if the Court finds that the award is vitiated by patent illegality appearing on the face of the award:\n\nProvided that an award shall not be set aside merely on the ground of an erroneous application of the law or by re-appreciation of evidence.\n\n(3) An application for setting aside may not be made after six months have elapsed from the date on which the party making that application had received the arbitral award or, if a request had been made under section 33, from the date on which that request had been disposed of by the arbitral tribunal:\n\nProvided that if the Court is satisfied that the applicant was prevented by sufficient cause from making the application within the said period of six months it may entertain the application within a further period of sixty days, but not thereafter.\n\n(4) On receipt of an application under sub-section (1), the Court may, where it is appropriate and it is so requested by a party, adjourn the proceedings for a period of time determined by it in order to give the arbitral tribunal an opportunity to resume the arbitral proceedings or to take such other action as in the opinion of arbitral tribunal will eliminate the grounds for setting aside the arbitral award.\n\n(5) An application under this section shall be filed by a party only after issuing a prior notice to the other party and such application shall be accompanied by an affidavit by the applicant endorsing compliance with the said requirement.\n\n(6) An application under this section shall be disposed of expeditiously, and in any event, within a period of one year from the date on which the notice referred to in sub-section (5) is served upon the other party.",
+      "alternativeStatus": "Hypothetical contextual substitution, not the literal instruction, not selected as law. A literal insertion would duplicate subsection (2A); preserve both source texts and avoid silently selecting either. Section 97 judicial construction and any competent correction require separate authority.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Resolve duplicate (2A), applicable jurisdiction, savings and limitation authority.",
+        "No direct ruling located on ICA exclusion or duplicated subsection (2A); verify subsequent amendments/corrigenda, competent authority and case-specific seat, forum, transition and savings.",
+        "No final limitation calculator release: calendar months, signed delivery, valid s33 disposal, sufficient cause, applicable exclusion rules and territorial choice require separate verification."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "source-supported",
+      "finding": "Both orders independently substitute six months in s34(3) and proviso, sixty days in proviso. Sufficient cause and final bar remain. Six calendar months plus sixty days is not automatically eight calendar months.",
+      "sourceRefs": [
+        "jk",
+        "ladakh"
+      ]
+    },
+    {
+      "id": "F2",
+      "status": "judicially-corroborated-JK",
+      "finding": "Abdul Salam Mir paras 9,17,20–21 recognises local six months plus 60 days and valid signed award delivery. Award 1 March 2024, balance fee paid 17 October 2024, delivered 18 October 2024, challenge 4 February 2025 held within ordinary six months. Limitation objection overruled; merits not decided. Court notes former J&K 1997 Act has same duration; does not resolve choice of regime for all pending matters.",
+      "sourceRefs": [
+        "abdul-salam"
+      ]
+    },
+    {
+      "id": "F3",
+      "status": "unresolved",
+      "finding": "Both UT orders direct insertion of (2A) after (2), not substitution. The existing national subsection already occupies that number. Regional words omit ICA exclusion and spell re-appreciation differently. Cannot conclude automatic applicability to ICA or repeal of national restriction; no direct authoritative ruling/corrigendum verified.",
+      "sourceRefs": [
+        "2015-amendment",
+        "jk",
+        "ladakh",
+        "consolidation",
+        "ratnam"
+      ]
+    },
+    {
+      "id": "F4",
+      "status": "qualified",
+      "finding": "Signed delivery under s31(5) or disposal of valid s33 request supplies statutory trigger; sufficient cause condition and outer bar preserved. National Popular Construction doctrine excludes s5 condonation beyond express window; distinguish statutory exclusions and case-specific exceptions from extension. Do not use award date or venue alone.",
+      "sourceRefs": [
+        "navigant",
+        "abdul-salam",
+        "consolidation"
+      ]
+    },
+    {
+      "id": "F5",
+      "status": "qualified",
+      "finding": "Adaptation applies only where appropriate regional statutory regime governs. No inference from party address, project site, court location alone or common High Court; foreign-seated award enforcement is distinct from setting aside under Part I. Savings and temporal regime must be assessed.",
+      "sourceRefs": [
+        "jk",
+        "ladakh",
+        "ratnam",
+        "abdul-salam"
+      ]
+    }
+  ],
+  "judicialRegister": [
+    {
+      "sourceRef": "abdul-salam",
+      "relevance": "Direct J&K limitation; s31(5),39; not Ladakh/ICA ruling or comprehensive current law clearance."
+    },
+    {
+      "sourceRef": "ratnam",
+      "relevance": "National ICA exclusion; not territorial insertion."
+    },
+    {
+      "sourceRef": "navigant",
+      "relevance": "National delivery, s33 and outer bar; not a territorial duration judgment."
+    }
+  ],
+  "searchLimitations": [
+    "Targeted searches found no verified direct authority resolving UT (2A) insertion collision or ICA ground; no Ladakh-specific limitation decision independently verified; negative search not exhaustive.",
+    "Reopened five supplied statutory sources as text. Judicial PDF screenshot attempts failed; official High Court copy not acquired, no independent later appellate treatment confirmed. No fresh Gazette byte/visual authentication.",
+    "2019 primary amendment, original s34(1) OCR and other national text issues not independently cleared. Full CI not run."
+  ],
+  "checks": {
+    "nationalRecordsUnmodified": 114,
+    "territorialRecordsUnmodified": 12,
+    "reviewedIdentities": 3,
+    "sourceRecords": 8,
+    "independentTerritorialLimitationTranscriptions": 2,
+    "limitationOperations": 2,
+    "comparisonOnlyOperations": 2,
+    "exactForwardAndReverseReconstruction": true,
+    "jkJudicialCorroboration": true,
+    "ladakhDirectJudicialCorroboration": false,
+    "selectedOperativeCandidates": 0,
+    "legalCurrencyCleared": 0,
+    "editorialReviewEligible": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "T-06 limitation wording supported; J&K judicial corroboration recorded. Competing subsection (2A), Ladakh case law, current legal operation, transition and authority remain open.",
+    "Next targeted review: LIB-018E.5I.3 — territorial Section 29A and appointment-based time limit (T-05); retain separate commencement and extension jurisprudence.",
+    "No release, deployment, indexing, public IDs or registry changes. MSMED-first policy retained."
+  ],
+  "releaseEnabled": false
+}
