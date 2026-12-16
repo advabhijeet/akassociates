@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "ef36e93501ed8ba0c733dc4685b00638e6e098f6",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.5-CLAUSE-REVIEW-SECTIONS-26-33.json",
+      "blobSha": "c997bdbd9a4bddab60762c4f58de2f75abacd18f"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  },
+  "reviewScope": "National sections 34–43 including 42A and 42B. Original supplied PDF SHA-256 verified; pages 14–18 rendered locally at 170 dpi, relevant pages 15–18 inspected. No fresh OCR.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "verification": "Four substantive rendered pages directly inspected; p16 s36 scan visibly incomplete."
+    },
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "pinpoint": "Act 3 of 2016 ss18–20, printed pp9–10",
+      "verification": "Official extracted text retrieved; both screenshots failed."
+    },
+    {
+      "id": "2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf?v=20261118093950",
+      "pinpoint": "Act 33 of 2019 ss7–9, printed pp3–4",
+      "verification": "Official indexed extracted text retrieved; both screenshots failed."
+    },
+    {
+      "id": "2019commencement",
+      "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=192992",
+      "pinpoint": "30 August 2019 commencement",
+      "verification": "Official press-release corroboration; previous pinned notification retained."
+    },
+    {
+      "id": "2021",
+      "url": "https://egazette.gov.in/WriteReadData/2021/225832.pdf",
+      "pinpoint": "Act 3 of 2021 s2, printed pp1–2",
+      "verification": "Official extracted text retrieved; both screenshots failed. Marginal reference 3 of 2016 is separate apparatus."
+    },
+    {
+      "id": "jagdeep",
+      "url": "https://api.sci.gov.in/supremecourt/2024/55611/55611_2024_6_1501_68028_Judgement_29-Jan-2026.pdf",
+      "pinpoint": "Jagdeep Chowgule v Sheela Chowgule, 2026 INSC 92, paras25–27, pp25–27",
+      "verification": "Official judgment extracted passages read, p26 rendered inspected. Reproduction of older s29A at para11 must not displace current legislative version. No exhaustive subsequent-treatment check."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:34",
+      "originalPages": [
+        15,
+        16
+      ],
+      "consolidationPages": [
+        21,
+        22,
+        23
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original s34(1), grounds (2)(a)(i)–(v), (b)(i)–(ii), (3) and (4) visually compared. Act 3 of 2016 s18 and Act 33 of 2019 s7 extracted text corroborate new explanations, (2A), (5),(6) and record-based threshold. Keep original public-policy Explanation as historical; no silent change to s34(4) 'opinion of arbitral tribunal'.",
+      "commentaryReview": "Three months from statutory receipt or disposal of valid s33 request, further 30 days for sufficient cause but not thereafter. Distinguish s34(5) prior-notice requirement and directory judicial interpretation; s34(6) one-year statutory wording distinct from actual disposal. Retain limited modification jurisprudence and case-specific s34(4) curability. No new final case clearance.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:35",
+      "originalPages": [
+        16
+      ],
+      "consolidationPages": [
+        23
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Full section visually matches.",
+      "commentaryReview": "Finality subject to Part I; not a bar to statutory challenge or enforcement.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:36",
+      "originalPages": [
+        16
+      ],
+      "consolidationPages": [
+        23,
+        24
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original p16 visibly missing a passage between 'under' and 'award shall be enforced'; do not reconstruct historical text from scan alone. 2015 s19 and 2021 s2 extracted text corroborate selected substituted sections; lower-case prima facie and 'effected' confirmed. Original marginal Act number citations treated as editorial presentation issue. 2021 clause (b) ends with comma and fraud/corruption condition follows both (a),(b) as separate continuation; preserve logical structure.",
+      "commentaryReview": "Challenge alone does not stay enforcement; distinguish ordinary conditional stay and mandatory unconditional stay after specified prima facie finding. 2021 insertion deemed from 23 October 2015; explanation states temporal reach. Keep HCC savings and enforcement forum issues separately.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:37",
+      "originalPages": [
+        16
+      ],
+      "consolidationPages": [
+        24
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original (2),(3) visually matched including 'take away'. 2015 s20 replaces (1)(a),(b) with three appeal grounds; 2019 s8 adds opening non obstante. Extracted text corroborates. Full rendered amendment review pending.",
+      "commentaryReview": "Exhaustive statutory appeal routes: refusal under s8; grant/refusal under s9; setting aside/refusal under s34; acceptance of s16 plea or grant/refusal under s17. No second appeal under section; Supreme Court rights preserved. Distinguish section 36 stay from listed orders and consider appellate limitation separately.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:38",
+      "originalPages": [
+        16,
+        17
+      ],
+      "consolidationPages": [
+        24
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All three subsections and provisos visually match; preserve counter-claim hyphen.",
+      "commentaryReview": "Separate advance deposits from tribunal fees and final allocation; nonpayment consequences apply to relevant claim/counterclaim; accounting/refund obligation.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:39",
+      "originalPages": [
+        17
+      ],
+      "consolidationPages": [
+        25
+      ],
+      "textReviewStatus": "punctuation-unresolved",
+      "finding": "All four subsections visually match in wording. Original subsection (1) appears to end with colon rather than candidate full stop; verify against cleaner reproduction before proposing typography correction.",
+      "commentaryReview": "Court-directed delivery on deposit and reasonable-cost assessment; written agreement bar in (3), hearing right and (4) costs question.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:40",
+      "originalPages": [
+        17
+      ],
+      "consolidationPages": [
+        25
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All three subsections visually compared. Original s40(1) clearly uses 'be enforceable'; candidate contains corrupt fused words.",
+      "commentaryReview": "Distinguish survival of arbitration agreement, legal representative and statutory extinction of underlying cause of action. s2(1)(g) dependency; no assumption that all rights survive.",
+      "proposedCorrectionIds": [
+        1
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:41",
+      "originalPages": [
+        17
+      ],
+      "consolidationPages": [
+        25
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All three subsections visually compared; original 'thereout' is one word.",
+      "commentaryReview": "Receiver-adopted contract and judicial referral connected with insolvency; separate IBC 2016 moratorium, insolvency arbitrability and overriding-law review; no blanket assumption of survival or reference.",
+      "proposedCorrectionIds": [
+        2
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:42",
+      "originalPages": [
+        17,
+        18
+      ],
+      "consolidationPages": [
+        25
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Full sentence visually compared across page break.",
+      "commentaryReview": "Jagdeep Chowgule, 2026 INSC 92, paras25–27 confirms s11 appointment alone does not trigger s42 first-instance jurisdiction; competent s2(1)(e) court and qualifying prior application must be identified. Separate execution forum under s36 and seat jurisprudence.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:42A",
+      "originalPages": [],
+      "consolidationPages": [
+        25
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "2019 s9 extracted p4 establishes 'contained in any other law' and confidentiality; latter already corrected in E.5C. Rendered Gazette unavailable.",
+      "commentaryReview": "Confidentiality duty and limited award disclosure exception; no blanket public circulation permission. Further contextual judicial review.",
+      "proposedCorrectionIds": [
+        3
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:42B",
+      "originalPages": [],
+      "consolidationPages": [
+        25
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "2019 s9 extracted p4 matches candidate; visual verification outstanding.",
+      "commentaryReview": "Good-faith protection confined to statutory acts; does not eliminate challenge mechanisms.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43",
+      "originalPages": [
+        18
+      ],
+      "consolidationPages": [
+        26
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All four subsections visually compared; original national s43(3) present. Marginal Limitation Act reference is editorial presentation issue.",
+      "commentaryReview": "Separate claim limitation, s21 commencement, appointment limitation, contractual time bars under (3) and exclusion of time after set-aside under (4). Bihar deletion remains separate; UP court-definition lead and territorial currency unresolved.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "number": "40",
+      "before": "shall in such event been forceable",
+      "after": "shall in such event be enforceable",
+      "basis": "Original 1996 Gazette rendered p17, s40(1)",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "number": "41",
+      "before": "any dispute arising there out",
+      "after": "any dispute arising thereout",
+      "basis": "Original 1996 Gazette rendered p17, s41(1)",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "number": "42A",
+      "before": "Notwithstanding anything contained by any other law",
+      "after": "Notwithstanding anything contained in any other law",
+      "basis": "2019 Act s9, Gazette p4 extracted text; rendered verification pending",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "dependencyNotes": [
+    {
+      "affected": [
+        "36"
+      ],
+      "finding": "Historical scan missing passage; acquire corroborating original authoritative edition before verbatim historical clearance."
+    },
+    {
+      "affected": [
+        "34",
+        "36"
+      ],
+      "finding": "Retain distinct enacted 'affected' and 'effected' rather than harmonizing; fraud/corruption and threshold differ."
+    },
+    {
+      "affected": [
+        "41"
+      ],
+      "finding": "IBC s14 moratorium and arbitrability review remain open; no fresh insolvency holding certified."
+    },
+    {
+      "affected": [
+        "42",
+        "29A",
+        "11"
+      ],
+      "finding": "Jagdeep pinpoint strengthened; statutory appointment jurisdiction and later competent court jurisdiction separate. No general execution-forum conclusion from this judgment."
+    }
+  ],
+  "checks": {
+    "nationalReviewed": 12,
+    "cumulativeNationalReviewed": 49,
+    "wordingMatched": 4,
+    "proposedCorrections": 3,
+    "cumulativeNewCorrections": 28,
+    "uniqueTargets": true,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Full rendered amendment verification, s39 punctuation and original historical s36 source defect; subsequent legal currency and judicial review.",
+    "Apply proposed overlay only in separate candidate; retain independent approval and rights gates.",
+    "Continue Part IA sections 43A–43M, then Part II; wider State amendment audit remains pending."
+  ],
+  "releaseEnabled": false
+}
