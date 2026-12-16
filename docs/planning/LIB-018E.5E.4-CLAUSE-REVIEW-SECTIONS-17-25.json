@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "7e50ebf9aad2be19c5502568ea9bf91123bc0428",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.3-CLAUSE-REVIEW-SECTIONS-8-16.json",
+      "blobSha": "907c2fa5de487399f776ddd383060028cc358745"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  },
+  "reviewScope": "National sections 17–25. Original Gazette pages 9–11 rendered locally at 190 dpi and inspected; binary SHA-256 matched original intake. No fresh OCR.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        9,
+        10,
+        11
+      ],
+      "verification": "All three rendered pages inspected."
+    },
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "pinpoint": "Act 3 of 2016 ss10–13, printed pp5–6",
+      "verification": "Official extracted text read; both screenshot attempts failed."
+    },
+    {
+      "id": "2019",
+      "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Arbitration%20and%20Conciliation%20Act%2C%201996..pdf",
+      "pinpoint": "Appended 2019 Act ss4–5, printed p3, PDF p48",
+      "verification": "Court-hosted Gazette extracted text read; screenshot failed. Direct eGazette retrieval failed."
+    },
+    {
+      "id": "2019commencement",
+      "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=192992",
+      "pinpoint": "PIB confirmation of 30 August 2019 notification",
+      "verification": "Official press release corroborates commencement of amending ss4–5; earlier pinned notification retained."
+    },
+    {
+      "id": "BSA",
+      "url": "https://www.indiacode.nic.in/indiacode/bitstream/123456789/20063/1/aa202347.pdf",
+      "pinpoint": "Act 47 of 2023, consolidated as on 6 October 2025, pp10,51",
+      "verification": "Rendered p10 inspected; p51 extracted text checked but screenshot failed. Footnote p10 identifies SO849(E), 23 February 2024; independent notification file not acquired this pass."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:17",
+      "originalPages": [
+        9
+      ],
+      "amendmentPages2015": [
+        5,
+        6
+      ],
+      "amendmentPages2019": [
+        3
+      ],
+      "consolidationPages": [
+        14,
+        15
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original s17 historical only; 2015 s10 substitutes both subsections and 2019 s4 removes post-award words. Extracted amended text matches materially after spacing fixes. Preserve court-power concluding paragraph separate from clause (e); parenthetical Act citation as editorial metadata; exact typography and omission join not visually cleared.",
+      "commentaryReview": "Explain tribunal interim relief during proceedings, enforcement and s37 appeal; distinguish court relief under s9 after award and before enforcement. Case-specific temporal application pending.",
+      "proposedCorrectionIds": [
+        1,
+        2
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:18",
+      "originalPages": [
+        9
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        15
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Original image clearly says 'his case', not 'this case'.",
+      "commentaryReview": "Remove obsolete source-discrepancy qualification from commentary after applying patch; full opportunity and equality constrain procedural discretion.",
+      "proposedCorrectionIds": [
+        3
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:19",
+      "originalPages": [
+        9
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        15
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All four subsections compared with original. Act numbers were printed marginally; distinguish editorial citation placement from operative words.",
+      "commentaryReview": "Preserve historical Indian Evidence Act reference in verbatim statutory layer; separately explain BSA 2023 ss1(2),170 and commencement 1 July 2024. Consider General Clauses Act s8, savings and judicial proceedings as distinct from arbitral procedure; do not silently substitute BSA title.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:20",
+      "originalPages": [
+        9
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        15
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All three subsections compared; 'any place' is two words.",
+      "commentaryReview": "Distinguish juridical seat and hearing venue, incorporate BGS/BBR overlay subject to later-treatment verification.",
+      "proposedCorrectionIds": [
+        4
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:21",
+      "originalPages": [
+        10
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        15
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Original full section compared; receipt not dispatch triggers default commencement.",
+      "commentaryReview": "Distinguish appointment and pleadings clocks, statutory arbitration and claim limitation; judicial authorities remain pending.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:22",
+      "originalPages": [
+        10
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        15
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All four subsections visually compared; wording matches.",
+      "commentaryReview": "Preserve party choice, tribunal default and documentary translation powers.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:23",
+      "originalPages": [
+        10
+      ],
+      "amendmentPages2015": [
+        6
+      ],
+      "amendmentPages2019": [
+        3
+      ],
+      "consolidationPages": [
+        15,
+        16
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original (1),(2),(3) visually match; inserted (2A) and (4) match extracted 2015 s11 and 2019 s5 respectively including comma after in writing.",
+      "commentaryReview": "Separate counterclaim/set-off scope and six-month pleadings clock from s29A award period; do not treat mere delay as automatic forfeiture absent legal basis.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:24",
+      "originalPages": [
+        10
+      ],
+      "amendmentPages2015": [
+        6
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        16
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original (1)–(3) visually match except original first proviso ends with a full stop; consolidated candidate uses colon before inserted second proviso. 2015 s12 extracted text matches added proviso. Keep punctuation question open rather than silently alter.",
+      "commentaryReview": "Include requested oral hearing safeguard, day-to-day hearings where possible, sufficient cause for adjournments and discretionary costs; communication of evidence.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:25",
+      "originalPages": [
+        10,
+        11
+      ],
+      "amendmentPages2015": [
+        6
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        16
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original clauses visually compared, 2015 s13 extracted insertion matches. Remove artificial break; original (b) ends with comma whereas candidate ends with full stop; preserve punctuation question for authoritative typography review.",
+      "commentaryReview": "Clarify mandatory termination under (a) subject to opening conditions; defence default not admission, discretionary forfeiture; (c) tribunal may proceed on evidence, not automatic claimant success. Review recall/default case law separately.",
+      "proposedCorrectionIds": [
+        5
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "number": "17",
+      "before": "subject- matter of the dispute",
+      "after": "subject-matter of the dispute",
+      "basis": "2015 s10, extracted p5; spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "number": "17",
+      "before": "Code of Civil Procedure,1908",
+      "after": "Code of Civil Procedure, 1908",
+      "basis": "2015 s10, extracted p6; spacing; parenthetical Act number is editorial citation, not part of substituted operative sentence",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "number": "18",
+      "before": "present this case",
+      "after": "present his case",
+      "basis": "Original rendered Gazette p9; material word correction",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 4,
+      "number": "20",
+      "before": "meet at anyplace",
+      "after": "meet at any place",
+      "basis": "Original rendered Gazette p9; spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 5,
+      "number": "25",
+      "before": "in accordance with sub-section\n\n(1) of section 23",
+      "after": "in accordance with sub-section (1) of section 23",
+      "basis": "Original rendered Gazette p11; paragraph continuity",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "dependencyNotes": [
+    {
+      "affected": [
+        "19",
+        "66"
+      ],
+      "finding": "BSA s1(2) excludes arbitrator proceedings; s170 repeals IEA with savings. Preserve verbatim references and add separately sourced explanatory treatment, not a silent legislative amendment.",
+      "status": "commentary dependency; legal currency review remains pending"
+    }
+  ],
+  "checks": {
+    "nationalReviewed": 9,
+    "cumulativeNationalReviewed": 26,
+    "wordingMatched": 3,
+    "proposedCorrections": 5,
+    "cumulativeNewCorrections": 21,
+    "uniqueTargets": true,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Rendered 2015 pp5–6 and 2019 p3, punctuation and editorial citations; confirm current-law status, temporal application and later judicial treatment.",
+    "Apply proposed patches only in isolated candidate; update commentary and retain originals. Continue sections 26–33 including inserted sections 29A,29B,31A."
+  ],
+  "releaseEnabled": false
+}
