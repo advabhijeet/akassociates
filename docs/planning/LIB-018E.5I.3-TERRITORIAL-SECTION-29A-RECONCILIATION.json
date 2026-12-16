@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-territorial-section-29A-reconciliation",
+  "preparedOn": "2026-12-16",
+  "baseCommit": "ede9d494a26c8582a068a3444e5b74f252bcf44c",
+  "inputs": {
+    "national": {
+      "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+      "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae"
+    },
+    "territorial": {
+      "path": "docs/planning/LIB-018E.5H.4-CONSOLIDATED-TERRITORIAL-TRANSCRIPTION-REGISTER.json",
+      "blobSha": "a03e53c59963bd92a3989ef1c274c1bde41c5c00"
+    },
+    "section34": {
+      "path": "docs/planning/LIB-018E.5I.2-TERRITORIAL-SECTION-34-RECONCILIATION.json",
+      "blobSha": "a1846f6281788aacfd563971e620cc963b5ab82c"
+    }
+  },
+  "scope": "Independent source comparison, reversible historical reconstruction and targeted judicial research; no changes to national/territorial baseline.",
+  "sources": [
+    {
+      "id": "2015",
+      "filename": "the-arbitration-and-conciliation-(amendment)-act,-2015.pdf",
+      "pinpoint": "pp6–7, s15, Act 3 of 2016",
+      "verification": "Supplied extracted pages reopened; original s29A(1) says 'For the purpose', singular. Remaining subsections matched against pinned candidate; historical reconstruction uses normalized layout, not facsimile. Fresh visual/binary verification pending."
+    },
+    {
+      "id": "2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf",
+      "pinpoint": "p3, ss5–7 of Act 33 of 2019",
+      "verification": "Official eGazette extracted text read directly; s6(a) period and 'endeavour' match pinned candidate; s6(b) adds two provisos. Screenshot failed. Also corroborates s34(2)(a) change previously qualified in I.2; I.2 not modified."
+    },
+    {
+      "id": "commencement",
+      "url": "https://egazette.gov.in/WriteReadData/2019/211902.pdf",
+      "pinpoint": "p2, S.O.3154(E), 30 August 2019",
+      "verification": "Official text explicitly commences ss4–9 including ss5–7; screenshot failed. PIB official release corroborates."
+    },
+    {
+      "id": "pib",
+      "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=192992",
+      "pinpoint": "Enforcement of various provisions of the Arbitration and Conciliation (Amendment) Act, 2019",
+      "verification": "Official release corroborates s29A commencement on 30 August 2019."
+    },
+    {
+      "id": "consolidation",
+      "filename": "the_arbitration_and_conciliation_act,_1996_act_no._26_of_1996.pdf",
+      "pinpoint": "pp17–18, national s29A and State Amendment",
+      "verification": "Reopened supplied text. National compiler uses colon and 'endeavor' in subsection (1), whereas 2019 primary extracted wording uses period and 'endeavour'. Pinned primary-derived normalization retained. No fresh rendered clearance."
+    },
+    {
+      "id": "jk",
+      "filename": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020(1).pdf",
+      "pinpoint": "p37, Schedule entry 4 item 3, S.O.1123(E)",
+      "verification": "Fresh supplied extraction independently matches both overlay operations. No fresh visual/binary verification."
+    },
+    {
+      "id": "ladakh",
+      "filename": "S.O. 3774(E), dated 23 October 2020.pdf",
+      "pinpoint": "p50, Schedule entry 3, s29A",
+      "verification": "Fresh supplied extraction independently matches both operations; separate territorial instrument. No fresh visual/binary verification."
+    },
+    {
+      "id": "tata",
+      "title": "Tata Sons Pvt Ltd v Siva Industries and Holdings Ltd",
+      "court": "Supreme Court",
+      "decisionDate": "2023-01-05",
+      "url": "https://api.sci.gov.in/supremecourt/2019/43763/43763_2019_1_31_40844_Judgement_05-Jan-2023.pdf",
+      "pinpoint": "paras 25–35",
+      "verification": "Official extracted judgment read; screenshot failed. National ICA time limit and pending ICA proceedings on 30 August 2019; not a decision on territorial adaptations."
+    },
+    {
+      "id": "hp",
+      "title": "M/s H.P. Singh v G.M. Northern Railways and Ors.",
+      "court": "High Court of Jammu & Kashmir and Ladakh at Jammu",
+      "caseNumber": "CM 6455/2023 in AA 26/2015",
+      "citation": "2023 SCC OnLine J&K 1255",
+      "decisionDate": "2023-12-07",
+      "url": "https://www.casemine.com/judgement/in/6754be6c5ab395614e168326",
+      "pinpoint": "paras 32,36–38",
+      "verification": "Full reproduced judgment read, date confirmed in signature. Later approved on extension question by Rohan Builders. Does not independently establish territorial trigger or omitted proviso effect; official copy not acquired."
+    },
+    {
+      "id": "rohan",
+      "title": "Rohan Builders (India) Pvt Ltd v Berger Paints India Ltd",
+      "court": "Supreme Court",
+      "citation": "2024 INSC 686",
+      "decisionDate": "2024-09-12",
+      "url": "https://api.sci.gov.in/supremecourt/2023/41496/41496_2023_2_1501_55557_Judgement_12-Sep-2024.pdf",
+      "pinpoint": "paras 2–3,6–7,21 and conclusion",
+      "verification": "Official extracted judgment read; screenshot failed. National second proviso discussed; approval of H.P. Singh limited to post-expiry application issue, not interpretation of UT omissions."
+    },
+    {
+      "id": "velusamy",
+      "title": "C. Velusamy v K. Indhera",
+      "court": "Supreme Court",
+      "caseNumber": "Civil Appeal No.696/2026",
+      "decisionDate": "2026-02-03",
+      "url": "https://api.sci.gov.in/supremecourt/2025/8522/8522_2025_6_1501_67912_Judgement_03-Feb-2026.pdf",
+      "pinpoint": "paras 2,19–24",
+      "verification": "Official extracted text read via SCI portal; screenshot failed. Maintains application even after late award; award ineffective/unenforceable, extension discretionary and not automatic validation; matter remitted, extension not granted by SC itself."
+    }
+  ],
+  "chronology": [
+    {
+      "date": "2015-10-23",
+      "event": "Section 29A first introduced by 2015 amendment (Act 3 of 2016), appointment-notice clock",
+      "sourceRefs": [
+        "2015",
+        "tata"
+      ]
+    },
+    {
+      "date": "2019-08-09",
+      "event": "Act 33 of 2019 assented; s6 substitutes (1), adds provisos to (4)",
+      "sourceRefs": [
+        "2019"
+      ]
+    },
+    {
+      "date": "2019-08-30",
+      "event": "S.O.3154(E) commences ss5–7 including s29A amendment",
+      "sourceRefs": [
+        "commencement",
+        "pib"
+      ]
+    },
+    {
+      "date": "2020-03-18",
+      "event": "J&K adaptation",
+      "sourceRefs": [
+        "jk"
+      ]
+    },
+    {
+      "date": "2020-10-23",
+      "event": "Ladakh adaptation",
+      "sourceRefs": [
+        "ladakh"
+      ]
+    },
+    {
+      "date": "2023-01-05",
+      "event": "Tata Sons on national ICA exemption and transition",
+      "sourceRefs": [
+        "tata"
+      ]
+    },
+    {
+      "date": "2023-12-07",
+      "event": "H.P. Singh permits post-expiry extension application",
+      "sourceRefs": [
+        "hp"
+      ]
+    },
+    {
+      "date": "2024-09-12",
+      "event": "Rohan Builders approves post-expiry application",
+      "sourceRefs": [
+        "rohan"
+      ]
+    },
+    {
+      "date": "2026-02-03",
+      "event": "Velusamy extends maintainability analysis to late awards",
+      "sourceRefs": [
+        "velusamy"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:29A",
+      "territory": "india",
+      "number": "29A",
+      "baseIdentity": "section:india:29A",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "2015",
+        "2019",
+        "commencement",
+        "pib",
+        "consolidation",
+        "tata",
+        "rohan",
+        "velusamy"
+      ],
+      "priorCandidate": "29A. Time limit for arbitral award.— (1) The award in matters other than international commercial arbitration shall be made by the arbitral tribunal within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\nProvided that the award in the matter of international commercial arbitration may be made as expeditiously as possible and endeavour may be made to dispose of the matter within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\n(2) If the award is made within a period of six months from the date the arbitral tribunal enters upon the reference, the arbitral tribunal shall be entitled to receive such amount of additional fees as the parties may agree.\n\n(3) The parties may, by consent, extend the period specified in sub-section (1) for making award for a further period not exceeding six months.\n\n(4) If the award is not made within the period specified in sub-section (1) or the extended period specified under sub-section (3), the mandate of the arbitrator(s) shall terminate unless the Court has, either prior to or after the expiry of the period so specified, extended the period:\n\nProvided that while extending the period under this sub-section, if the Court finds that the proceedings have been delayed for the reasons attributable to the arbitral tribunal, then, it may order reduction of fees of arbitrator(s) by not exceeding five per cent. for each month of such delay.\n\nProvided further that where an application under sub-section (5) is pending, the mandate of the arbitrator shall continue till the disposal of the said application:\n\nProvided also that the arbitrator shall be given an opportunity of being heard before the fees is reduced.\n\n(5) The extension of period referred to in sub-section (4) may be on the application of any of the parties and may be granted only for sufficient cause and on such terms and conditions as may be imposed by the Court.\n\n(6) While extending the period referred to in sub-section (4), it shall be open to the Court to substitute one or all of the arbitrators and if one or all of the arbitrators are substituted, the arbitral proceedings shall continue from the stage already reached and on the basis of the evidence and material already on record, and the arbitrator(s) appointed under this section shall be deemed to have received the said evidence and material.\n\n(7) In the event of arbitrator(s) being appointed under this section, the arbitral tribunal thus reconstituted shall be deemed to be in continuation of the previously appointed arbitral tribunal.\n\n(8) It shall be open to the Court to impose actual or exemplary costs upon any of the parties under this section.\n\n(9) An application filed under sub-section (5) shall be disposed of by the Court as expeditiously as possible and endeavour shall be made to dispose of the matter within a period of sixty days from the date of service of notice on the opposite party.",
+      "historical2015Candidate": "29A. Time limit for arbitral award.— (1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purpose of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.\n\n(2) If the award is made within a period of six months from the date the arbitral tribunal enters upon the reference, the arbitral tribunal shall be entitled to receive such amount of additional fees as the parties may agree.\n\n(3) The parties may, by consent, extend the period specified in sub-section (1) for making award for a further period not exceeding six months.\n\n(4) If the award is not made within the period specified in sub-section (1) or the extended period specified under sub-section (3), the mandate of the arbitrator(s) shall terminate unless the Court has, either prior to or after the expiry of the period so specified, extended the period:\n\nProvided that while extending the period under this sub-section, if the Court finds that the proceedings have been delayed for the reasons attributable to the arbitral tribunal, then, it may order reduction of fees of arbitrator(s) by not exceeding five per cent. for each month of such delay.\n\n(5) The extension of period referred to in sub-section (4) may be on the application of any of the parties and may be granted only for sufficient cause and on such terms and conditions as may be imposed by the Court.\n\n(6) While extending the period referred to in sub-section (4), it shall be open to the Court to substitute one or all of the arbitrators and if one or all of the arbitrators are substituted, the arbitral proceedings shall continue from the stage already reached and on the basis of the evidence and material already on record, and the arbitrator(s) appointed under this section shall be deemed to have received the said evidence and material.\n\n(7) In the event of arbitrator(s) being appointed under this section, the arbitral tribunal thus reconstituted shall be deemed to be in continuation of the previously appointed arbitral tribunal.\n\n(8) It shall be open to the Court to impose actual or exemplary costs upon any of the parties under this section.\n\n(9) An application filed under sub-section (5) shall be disposed of by the Court as expeditiously as possible and endeavour shall be made to dispose of the matter within a period of sixty days from the date of service of notice on the opposite party.",
+      "historicalReconstructionOperations": [
+        {
+          "type": "replace",
+          "start": 37,
+          "end": 541,
+          "before": "(1) The award in matters other than international commercial arbitration shall be made by the arbitral tribunal within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\nProvided that the award in the matter of international commercial arbitration may be made as expeditiously as possible and endeavour may be made to dispose of the matter within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.",
+          "after": "(1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purpose of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.",
+          "exactMatchCount": 1
+        },
+        {
+          "type": "omit",
+          "start": 1497,
+          "end": 1771,
+          "before": "\n\nProvided further that where an application under sub-section (5) is pending, the mandate of the arbitrator shall continue till the disposal of the said application:\n\nProvided also that the arbitrator shall be given an opportunity of being heard before the fees is reduced.",
+          "after": "",
+          "exactMatchCount": 1
+        }
+      ],
+      "historicalStatus": "Reconstruction using exact extracted 2015 wording and reversible reversal of 2019 changes; not current national text.",
+      "national2019Candidate": "29A. Time limit for arbitral award.— (1) The award in matters other than international commercial arbitration shall be made by the arbitral tribunal within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\nProvided that the award in the matter of international commercial arbitration may be made as expeditiously as possible and endeavour may be made to dispose of the matter within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\n(2) If the award is made within a period of six months from the date the arbitral tribunal enters upon the reference, the arbitral tribunal shall be entitled to receive such amount of additional fees as the parties may agree.\n\n(3) The parties may, by consent, extend the period specified in sub-section (1) for making award for a further period not exceeding six months.\n\n(4) If the award is not made within the period specified in sub-section (1) or the extended period specified under sub-section (3), the mandate of the arbitrator(s) shall terminate unless the Court has, either prior to or after the expiry of the period so specified, extended the period:\n\nProvided that while extending the period under this sub-section, if the Court finds that the proceedings have been delayed for the reasons attributable to the arbitral tribunal, then, it may order reduction of fees of arbitrator(s) by not exceeding five per cent. for each month of such delay.\n\nProvided further that where an application under sub-section (5) is pending, the mandate of the arbitrator shall continue till the disposal of the said application:\n\nProvided also that the arbitrator shall be given an opportunity of being heard before the fees is reduced.\n\n(5) The extension of period referred to in sub-section (4) may be on the application of any of the parties and may be granted only for sufficient cause and on such terms and conditions as may be imposed by the Court.\n\n(6) While extending the period referred to in sub-section (4), it shall be open to the Court to substitute one or all of the arbitrators and if one or all of the arbitrators are substituted, the arbitral proceedings shall continue from the stage already reached and on the basis of the evidence and material already on record, and the arbitrator(s) appointed under this section shall be deemed to have received the said evidence and material.\n\n(7) In the event of arbitrator(s) being appointed under this section, the arbitral tribunal thus reconstituted shall be deemed to be in continuation of the previously appointed arbitral tribunal.\n\n(8) It shall be open to the Court to impose actual or exemplary costs upon any of the parties under this section.\n\n(9) An application filed under sub-section (5) shall be disposed of by the Court as expeditiously as possible and endeavour shall be made to dispose of the matter within a period of sixty days from the date of service of notice on the opposite party.",
+      "nationalCandidateStatus": "Existing national text corroborated by official primary extracted section 6; no changes selected; primary visual and currency clearance pending.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "verify and apply proposed correction overlay; preserve historical source",
+        "Verify rendered primary wording, entire provision and continuing operation; distinguish ICA and domestic transitional cases."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:29A",
+      "territory": "jammu-and-kashmir",
+      "number": "29A",
+      "baseIdentity": "section:india:29A",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "2015",
+        "2019",
+        "commencement",
+        "consolidation",
+        "jk",
+        "tata",
+        "rohan",
+        "velusamy",
+        "hp"
+      ],
+      "adaptationEffectiveFrom": "2020-03-18",
+      "operations": [
+        {
+          "type": "replace",
+          "start": 37,
+          "end": 541,
+          "before": "(1) The award in matters other than international commercial arbitration shall be made by the arbitral tribunal within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\nProvided that the award in the matter of international commercial arbitration may be made as expeditiously as possible and endeavour may be made to dispose of the matter within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.",
+          "after": "(1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.",
+          "exactMatchCount": 1
+        },
+        {
+          "type": "omit",
+          "start": 1497,
+          "end": 1771,
+          "before": "\n\nProvided further that where an application under sub-section (5) is pending, the mandate of the arbitrator shall continue till the disposal of the said application:\n\nProvided also that the arbitrator shall be given an opportunity of being heard before the fees is reduced.",
+          "after": "",
+          "exactMatchCount": 1
+        }
+      ],
+      "regionalTextCandidate": "29A. Time limit for arbitral award.— (1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.\n\n(2) If the award is made within a period of six months from the date the arbitral tribunal enters upon the reference, the arbitral tribunal shall be entitled to receive such amount of additional fees as the parties may agree.\n\n(3) The parties may, by consent, extend the period specified in sub-section (1) for making award for a further period not exceeding six months.\n\n(4) If the award is not made within the period specified in sub-section (1) or the extended period specified under sub-section (3), the mandate of the arbitrator(s) shall terminate unless the Court has, either prior to or after the expiry of the period so specified, extended the period:\n\nProvided that while extending the period under this sub-section, if the Court finds that the proceedings have been delayed for the reasons attributable to the arbitral tribunal, then, it may order reduction of fees of arbitrator(s) by not exceeding five per cent. for each month of such delay.\n\n(5) The extension of period referred to in sub-section (4) may be on the application of any of the parties and may be granted only for sufficient cause and on such terms and conditions as may be imposed by the Court.\n\n(6) While extending the period referred to in sub-section (4), it shall be open to the Court to substitute one or all of the arbitrators and if one or all of the arbitrators are substituted, the arbitral proceedings shall continue from the stage already reached and on the basis of the evidence and material already on record, and the arbitrator(s) appointed under this section shall be deemed to have received the said evidence and material.\n\n(7) In the event of arbitrator(s) being appointed under this section, the arbitral tribunal thus reconstituted shall be deemed to be in continuation of the previously appointed arbitral tribunal.\n\n(8) It shall be open to the Court to impose actual or exemplary costs upon any of the parties under this section.\n\n(9) An application filed under sub-section (5) shall be disposed of by the Court as expeditiously as possible and endeavour shall be made to dispose of the matter within a period of sixty days from the date of service of notice on the opposite party.",
+      "candidateStatus": "Independently rechecked complete source-derived overlay; not final operative text or currency certified.",
+      "historicalComparison": "Same normalized substantive text as 2015 reconstruction except the adaptation's 'purposes' versus original 'purpose' in Explanation. Keep distinct legislative identity and effective date.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Check temporal and territorial jurisdiction, later amendments and extension jurisprudence.",
+        "No authoritative decision found directly construing both omitted provisos or applying the adapted ICA clock; no automatic continuation, no removal of independent natural justice, no automatic validation of late award. Verify territorial seat/forum, section 23(4), 29B and MSMED dependencies, savings and case-specific transitional facts."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:29A",
+      "territory": "ladakh",
+      "number": "29A",
+      "baseIdentity": "section:india:29A",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "sourceRefs": [
+        "2015",
+        "2019",
+        "commencement",
+        "consolidation",
+        "ladakh",
+        "tata",
+        "rohan",
+        "velusamy"
+      ],
+      "adaptationEffectiveFrom": "2020-10-23",
+      "operations": [
+        {
+          "type": "replace",
+          "start": 37,
+          "end": 541,
+          "before": "(1) The award in matters other than international commercial arbitration shall be made by the arbitral tribunal within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.\n\nProvided that the award in the matter of international commercial arbitration may be made as expeditiously as possible and endeavour may be made to dispose of the matter within a period of twelve months from the date of completion of pleadings under sub-section (4) of section 23.",
+          "after": "(1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.",
+          "exactMatchCount": 1
+        },
+        {
+          "type": "omit",
+          "start": 1497,
+          "end": 1771,
+          "before": "\n\nProvided further that where an application under sub-section (5) is pending, the mandate of the arbitrator shall continue till the disposal of the said application:\n\nProvided also that the arbitrator shall be given an opportunity of being heard before the fees is reduced.",
+          "after": "",
+          "exactMatchCount": 1
+        }
+      ],
+      "regionalTextCandidate": "29A. Time limit for arbitral award.— (1) The award shall be made within a period of twelve months from the date the arbitral tribunal enters upon the reference.\n\nExplanation.—For the purposes of this sub-section, an arbitral tribunal shall be deemed to have entered upon the reference on the date on which the arbitrator or all the arbitrators, as the case may be, have received notice, in writing, of their appointment.\n\n(2) If the award is made within a period of six months from the date the arbitral tribunal enters upon the reference, the arbitral tribunal shall be entitled to receive such amount of additional fees as the parties may agree.\n\n(3) The parties may, by consent, extend the period specified in sub-section (1) for making award for a further period not exceeding six months.\n\n(4) If the award is not made within the period specified in sub-section (1) or the extended period specified under sub-section (3), the mandate of the arbitrator(s) shall terminate unless the Court has, either prior to or after the expiry of the period so specified, extended the period:\n\nProvided that while extending the period under this sub-section, if the Court finds that the proceedings have been delayed for the reasons attributable to the arbitral tribunal, then, it may order reduction of fees of arbitrator(s) by not exceeding five per cent. for each month of such delay.\n\n(5) The extension of period referred to in sub-section (4) may be on the application of any of the parties and may be granted only for sufficient cause and on such terms and conditions as may be imposed by the Court.\n\n(6) While extending the period referred to in sub-section (4), it shall be open to the Court to substitute one or all of the arbitrators and if one or all of the arbitrators are substituted, the arbitral proceedings shall continue from the stage already reached and on the basis of the evidence and material already on record, and the arbitrator(s) appointed under this section shall be deemed to have received the said evidence and material.\n\n(7) In the event of arbitrator(s) being appointed under this section, the arbitral tribunal thus reconstituted shall be deemed to be in continuation of the previously appointed arbitral tribunal.\n\n(8) It shall be open to the Court to impose actual or exemplary costs upon any of the parties under this section.\n\n(9) An application filed under sub-section (5) shall be disposed of by the Court as expeditiously as possible and endeavour shall be made to dispose of the matter within a period of sixty days from the date of service of notice on the opposite party.",
+      "candidateStatus": "Independently rechecked complete source-derived overlay; not final operative text or currency certified.",
+      "historicalComparison": "Same normalized substantive text as 2015 reconstruction except the adaptation's 'purposes' versus original 'purpose' in Explanation. Keep distinct legislative identity and effective date.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Check extension jurisprudence and case-specific temporal and territorial scope.",
+        "No authoritative decision found directly construing both omitted provisos or applying the adapted ICA clock; no automatic continuation, no removal of independent natural justice, no automatic validation of late award. Verify territorial seat/forum, section 23(4), 29B and MSMED dependencies, savings and case-specific transitional facts."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "source-supported",
+      "finding": "National post-2019 domestic mandatory twelve months runs from completion of pleadings; ICA twelve-month endeavour, not mandatory under national s29A(1). Regional substitutions use written appointment notice to all arbitrators as entry on reference; no express ICA exception. Do not equate appointment order date, s21 notice, first hearing or pleadings completion with this trigger.",
+      "sourceRefs": [
+        "2015",
+        "2019",
+        "jk",
+        "ladakh",
+        "tata"
+      ]
+    },
+    {
+      "id": "F2",
+      "status": "source-supported",
+      "finding": "Both UT orders omit second and third provisos to (4); first retained, including maximum 5% per month fee reduction for attributable delay. No express automatic continuation while application pending under adapted text; do not infer independent hearing rights extinguished. Sections 29A(3)–(9) otherwise retained including judicial extension before/after expiry, sufficient cause, substitution, costs and 60-day endeavour, not deemed grant.",
+      "sourceRefs": [
+        "2019",
+        "jk",
+        "ladakh"
+      ]
+    },
+    {
+      "id": "F3",
+      "status": "judicially-corroborated",
+      "finding": "H.P. Singh paras 32,36–38 permits post-expiry extension with diligence/sufficient cause and grants six months; Rohan Builders 2024 INSC 686 accepts its view on maintainability and rejects restrictive Calcutta/Patna approach. Neither resolves UT omissions or clock; H.P. Singh discusses national wording. Do not equate post-expiry maintainability with automatic continuation.",
+      "sourceRefs": [
+        "hp",
+        "rohan"
+      ]
+    },
+    {
+      "id": "F4",
+      "status": "judicially-corroborated-national",
+      "finding": "Velusamy paras 21–24 holds extension application maintainable even after late award. Such award is ineffective and unenforceable; judicial discretion remains, sufficient cause, terms, costs and substitution considered; tribunal resumes from expiry stage upon extension. Application remitted; no automatic retrospective validation. Applicability of reasoning to adapted text requires separate review, especially omitted continuation proviso.",
+      "sourceRefs": [
+        "velusamy"
+      ]
+    },
+    {
+      "id": "F5",
+      "status": "qualified",
+      "finding": "Tata Sons treats national 2019 ICA relief as remedial and applicable to ICA pending as of 30 August 2019; original 2015 introduction subject to s26 and commencement under s21 unless agreed otherwise. No automatic import of this transitional conclusion to later UT adaptations, which impose different text.",
+      "sourceRefs": [
+        "tata",
+        "2015",
+        "2019",
+        "jk",
+        "ladakh"
+      ]
+    },
+    {
+      "id": "F6",
+      "status": "unresolved",
+      "finding": "Separate s23(4) six-month statement of claim/defence deadline remains relevant; neither UT s29A adaptation replaces it. Section 29B uses six months from entry and applies s29A(3)–(9). MSMED s18(5) ninety-day statutory reference deadline and conflicts with Arbitration Act require separate reconciliation. Court competence depends on governing definitions and binding forum authorities; no generic calculator or filing advice.",
+      "sourceRefs": [
+        "2015",
+        "2019",
+        "jk",
+        "ladakh"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "identity": "section:india:23",
+      "issue": "s23(4) six months from written notice, not an extra six months automatically added to territorial clock"
+    },
+    {
+      "identity": "section:india:29B",
+      "issue": "Fast-track clock and application of (3)–(9)"
+    },
+    {
+      "identity": "section:india:34",
+      "issue": "Late award challenge and extension interaction; official 2019 s7 now corroborated, I.2 unchanged"
+    },
+    {
+      "identity": "section:india:36",
+      "issue": "Effect of ineffective/unenforceable late award; no automatic validation"
+    },
+    {
+      "identity": "section:india:2",
+      "issue": "Competent court and territorial/ICA forum"
+    },
+    {
+      "identity": "section:india:21",
+      "issue": "Arbitration commencement and transition, distinct from written appointment notice"
+    },
+    {
+      "identity": "section:india:87",
+      "issue": "Historical invalidation and 2015 transition"
+    },
+    {
+      "external": "MSMED Act s18(5)",
+      "issue": "Separate ninety-day reference period and statutory-regime conflict"
+    }
+  ],
+  "searchLimitations": [
+    "No direct authoritative construction of the omitted UT provisos, ICA exception or independent Ladakh-specific judgment located; not proof of absence. Subsequent treatment not comprehensively checked.",
+    "Official web PDF extraction succeeded for 2019 amendment, commencement and SC judgments; all attempted rendered screenshots failed. Supplied sources reopened as text; no independent raw-byte authentication or fresh rendered examination.",
+    "Full repository CI not run. No current legal-currency, editorial or publication clearance."
+  ],
+  "checks": {
+    "nationalRecordsUnmodified": 114,
+    "territorialRecordsUnmodified": 12,
+    "reviewedIdentities": 3,
+    "sourceRecords": 11,
+    "historicalReconstructionOperations": 2,
+    "territorialOperations": 4,
+    "exactForwardAndReverseReconstruction": true,
+    "independentTerritorialTextMatches": 2,
+    "originalPurposeVsTerritorialPurposesPreserved": true,
+    "national2019CommencementCorroborated": true,
+    "selectedOperativeCandidates": 0,
+    "legalCurrencyCleared": 0,
+    "editorialReviewEligible": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "T-05 text and commencement supported; territorial operation, direct authority on omitted provisos, ICA applicability and case-specific transition remain unresolved.",
+    "Next proposed milestone LIB-018E.5I.4 — Sections 8A and 8B territorial mediation and conciliation reconciliation, addressing T-02 to T-04.",
+    "No public release, deployment, registry, indexing or public IDs; MSMED-first policy retained."
+  ],
+  "releaseEnabled": false
+}
