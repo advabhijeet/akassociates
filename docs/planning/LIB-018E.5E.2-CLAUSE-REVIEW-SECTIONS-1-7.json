@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "0b472e1f2e7aea9a369b6b1f78580327b475cc53",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "batch1": {
+      "path": "docs/planning/LIB-018E.5E-JUDICIAL-AND-EDITORIAL-REVIEW-BATCH-1.json",
+      "blobSha": "b6988a81ccb4e1023ec022bee9833672b1483513"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  },
+  "reviewScope": "National sections 1–7; original supplied 1996 Gazette rendered pages 2–5 locally at 200 dpi; no fresh OCR.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "verification": "All four rendered pages directly inspected; extracted text not substituted for image."
+    },
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "pinpoint": "Act 3 of 2016 ss1–3, printed pp1–2",
+      "verification": "Both rendered pages directly inspected; extracted text cross-check."
+    },
+    {
+      "id": "2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf?v=20261210121944",
+      "pinpoint": "Act 33 of 2019 s2, pp1–2",
+      "verification": "Extracted text checked; both screenshots failed."
+    },
+    {
+      "id": "2019commencement",
+      "url": "https://egazette.gov.in/WriteReadData/2019/211902.pdf",
+      "pinpoint": "S.O.3154(E), p2",
+      "verification": "Official extracted text confirms listed sections exclude amending s2; screenshot failed; later commencement not established by this review."
+    },
+    {
+      "url": "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1970/1970UP14.pdf#page=13",
+      "printedPage": 3,
+      "pdfPage": 13,
+      "verification": "Rendered English Gazette reproduction inspected; host PRS, compilation also contains 1970/1991 legislation. No official binary or standalone source match."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:1",
+      "originalPages": [
+        2
+      ],
+      "consolidationPages": [
+        5
+      ],
+      "textReviewStatus": "partial",
+      "finding": "Original subsections (1),(3) match; original (2) proviso and Explanation visibly confirmed; current candidate contains omission markers. Exact residual Explanation, J&K reorganisation and adaptation scope not cleared.",
+      "commentaryReview": "Retain original historical extent and separate commencement chronology; no clean national reconstruction.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:2",
+      "originalPages": [
+        2,
+        3,
+        4
+      ],
+      "consolidationPages": [
+        5,
+        6,
+        7
+      ],
+      "textReviewStatus": "corrections-proposed",
+      "finding": "Original clauses (a)–(d),(f),(g),(h), subsections (2)–(9) compared; original subsection (9) confirms both exceptions and claim/counterclaim wording despite garbled extraction. 2015 amendment s2 visually inspected pp1–2: substituted Court definition, deletion in (f)(iii), foreign-seat proviso. Two presentation defects. Original marginal captions Scope and Construction of references should be metadata, not added to operative body.",
+      "commentaryReview": "Explain statutory arbitration under (4) and the specific foreign-seat exceptions. Do not silently substitute 2019 clause (b) for (a); 2019 s2 commencement remains unestablished. Examine the practical interaction with amended s37 and case law. Add separate UP territorial lead.",
+      "proposedCorrectionIds": [
+        1,
+        2
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:3",
+      "originalPages": [
+        4
+      ],
+      "consolidationPages": [
+        7
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All three subsections visually compared, including fallback recorded delivery attempt and judicial-authority exclusion. No material wording or punctuation difference identified.",
+      "commentaryReview": "Existing commentary consistent; distinguish receipt of arbitral communications from judicial service. Legal currency, rights and approval still pending.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:4",
+      "originalPages": [
+        4
+      ],
+      "consolidationPages": [
+        7
+      ],
+      "textReviewStatus": "punctuation-unresolved",
+      "finding": "Wording visually matches. The original printed clause (b) appears to end with a period, while candidate uses comma joining concluding words; scan quality and later authoritative typography require independent comparison. No silent replacement.",
+      "commentaryReview": "Existing cumulative waiver explanation consistent. Retain clause (b) and concluding paragraph as separate structural units at rendering; mandatory protections require separate analysis.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:5",
+      "originalPages": [
+        4
+      ],
+      "consolidationPages": [
+        7
+      ],
+      "textReviewStatus": "formatting-proposed",
+      "finding": "Original continuous sentence matches; candidate splits after 'so' with a blank paragraph. No lexical change.",
+      "commentaryReview": "Remove artificial paragraph break in candidate overlay only; maintain limited statutory intervention explanation.",
+      "proposedCorrectionIds": [
+        3
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:6",
+      "originalPages": [
+        4
+      ],
+      "consolidationPages": [
+        7
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Single paragraph visually matches including tribunal acting with consent of parties.",
+      "commentaryReview": "Existing commentary consistent; no transfer of adjudicatory powers inferred.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:7",
+      "originalPages": [
+        4,
+        5
+      ],
+      "consolidationPages": [
+        7,
+        8
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Subsections (1)–(5) compared to original pages 4–5 and 2015 amendment s3 on rendered page 2; electronic means insertion matches. No material wording discrepancy identified.",
+      "commentaryReview": "Current commentary consistent; explain electronic exchanges as a recognised written form where they provide a record; retain stamping case law caveats.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "number": "2",
+      "before": "(iii) *** an association",
+      "after": "(iii) an association",
+      "basis": "Act 3 of 2016 s2(I)(B), visually verified p2; omission of words a company or, retain separate amendment apparatus.",
+      "id": 1,
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "number": "2",
+      "before": "section37 shall",
+      "after": "section 37 shall",
+      "basis": "Act 3 of 2016 s2(II), visually verified p2; spacing only.",
+      "id": 2,
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "number": "5",
+      "before": "except where so\n\nprovided",
+      "after": "except where so provided",
+      "basis": "Original Act p4 rendered; paragraph continuity, no wording change.",
+      "id": 3,
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "additionalTerritorialLead": {
+    "identity": "section:uttar-pradesh:2",
+    "kind": "section",
+    "number": "2",
+    "territory": "uttar-pradesh",
+    "scope": "replacement of clause (e) of subsection (1)",
+    "instrument": "Civil Laws (Uttar Pradesh Amendment) Act, 2019, U.P. Act 16 of 2019, section 4",
+    "presidentialAssent": "2019-11-29",
+    "publicationDate": "2019-12-19",
+    "publicationNumber": "2209(2)/LXXIX-V-1-19-1(ka)-9-2019",
+    "source": {
+      "url": "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1970/1970UP14.pdf#page=13",
+      "printedPage": 3,
+      "pdfPage": 13,
+      "verification": "Rendered English Gazette reproduction inspected; host PRS, compilation also contains 1970/1991 legislation. No official binary or standalone source match."
+    },
+    "finding": "Substitution expressly includes Additional District Judge where assigned by District Judge. Text also ends with Court of Small Causes as printed; do not rewrite or combine with national two-limb definition. Presidential assent and publication dates evidenced; commencement rule, Article 254 interaction, commercial court jurisdiction and current judicial application require review.",
+    "inventoryDisposition": "New candidate lead; existing 11 territorial records retained unmodified. Proposed 12 territorial identities, 126 total research records only after inventory reconciliation; do not claim coverage or completed commentary for new lead.",
+    "editorialApproval": false,
+    "publicRelease": false
+  },
+  "checks": {
+    "nationalReviewed": 7,
+    "wordingMatched": 3,
+    "proposedCorrections": 3,
+    "uniqueTargets": true,
+    "priorTerritorialCandidates": 11,
+    "newTerritorialLeads": 1,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Reconcile new UP territorial lead into inventory and investigate other state amendments before declaring completeness.",
+    "Independent later-law and judicial treatment, exact typography (s4), national s1 version and rights clearance remain open. No candidate mutation.",
+    "Next review national sections 8–16; keep source and correction history pinned."
+  ],
+  "releaseEnabled": false
+}
