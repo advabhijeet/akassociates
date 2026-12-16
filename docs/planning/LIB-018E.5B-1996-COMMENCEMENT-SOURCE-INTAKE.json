@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-commencement-source-intake",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "749c711371e1c84a85ff7d29a9b7cd1765395174",
+  "source": {
+    "filename": "E-0303-1996-0267-10987.pdf",
+    "archiveIdentifier": "E-0303-1996-0267-10987",
+    "suppliedPortal": "https://egazette.gov.in/ViewPDF.aspx",
+    "notification": "G.S.R. 375(E)",
+    "notificationDate": "1996-08-22",
+    "publicationDate": "1996-08-22",
+    "commencementDate": "1996-08-22",
+    "gazetteIssue": 267,
+    "category": "Extraordinary",
+    "part": "II",
+    "section": "3(i)",
+    "registration": "D.L.-33004/96",
+    "printCode": "2038 GI/96",
+    "ministry": "Ministry of Law and Justice (Department of Legal Affairs)",
+    "fileNumber": "A-35021(1)/95-Admn. III(LA)",
+    "signatory": "C. Achuthan, Joint Secretary",
+    "enablingProvision": "Section 1(3), Arbitration and Conciliation Act, 1996",
+    "pages": 2,
+    "substantivePages": [
+      1
+    ],
+    "blankPages": [
+      2
+    ],
+    "bytes": 37285,
+    "sha256": "4afb59bb9f7fb2767c7fe60f971148f0175ec9d6e2c4cae4d9050e61b5743337",
+    "pdfMetadata": {
+      "creationDate": "2013-03-12T06:13:36Z",
+      "pdfVersion": "1.4",
+      "encrypted": false
+    },
+    "signatureDiagnostic": "Local pdfsig reports no signatures. Historical unsigned scan, not an invalid signature. Independent official file match and stable download URL not established."
+  },
+  "verification": {
+    "method": "Supplied rendered pages 1–2 inspected; English notification corroborated by extracted text, exact binary checked using sha256sum, stat, pdfinfo and pdfsig.",
+    "finding": "Page 1 expressly appoints 22 August 1996 under section 1(3) as commencement date of Act 26 of 1996; page 2 blank. No OCR rerun.",
+    "chronology": {
+      "assent": "1996-08-16",
+      "principalGazette": "1996-08-19",
+      "commencement": "1996-08-22"
+    }
+  },
+  "priorIntakes": [
+    {
+      "path": "docs/planning/LIB-018E.5B-MEDIATION-SUPPLIED-SOURCE-INTAKE.json",
+      "blobSha": "34116daf6f44a42519458c5132f260a6cc751575"
+    },
+    {
+      "path": "docs/planning/LIB-018E.5B-FOURTH-SCHEDULE-SUPPLIED-SOURCE.json",
+      "blobSha": "ccdba53d59a5a1d60c721fb37e230aee395f9610"
+    },
+    {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  ],
+  "acquisitionBatch": {
+    "requested": 5,
+    "received": 5,
+    "status": "All five specifically requested Gazette documents acquired; source-specific qualifications retained. This does not certify all legal dependencies or complete word-for-word audit."
+  },
+  "remaining": [
+    "Final legal currency and territorial version review; unresolved later commencement notifications remain separate.",
+    "Independent official binary provenance and signature/trust assessment where applicable; no PDF hosting permission.",
+    "Apply documented corrections in isolated research transcription candidate, retain historical versions and final approval gates."
+  ],
+  "publicRelease": false,
+  "pdfHosting": false,
+  "sourceMutation": false
+}
