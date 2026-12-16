@@ -1,0 +1,82 @@
+name: ED-002 approved scoped IndexNow notification
+on:
+  push:
+    branches: [ci/ed-002-indexnow]
+    paths:
+      - '.github/workflows/ed-002-indexnow.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ed-002-indexnow
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5b35948d6f7b60986eb674e7efb459dc53b057cc
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a1e7179f1b424eabc4f894592a127ed9eeaa2e4
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build previous verified live release and exact deployed release
+        run: |
+          set -euo pipefail
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Verify exact editorial diff and prepare scoped dry run
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          mkdir -p qa-ed002-indexnow
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const old=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json','utf8'));
+          const current=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(old.release,'5b35948d6f7b60986eb674e7efb459dc53b057cc');
+          assert.equal(current.release,'5a1e7179f1b424eabc4f894592a127ed9eeaa2e4');
+          assert.equal(Object.keys(old.urls).length,119);
+          assert.equal(Object.keys(current.urls).length,120);
+          const scope=[
+            '/updates/women-reservation-delimitation-act-2026.html'
+          ].map(p=>'https://chambersofak.in'+p);
+          assert.equal(scope.length,1);
+          assert.equal(new Set(scope).size,1);
+          const changed=Object.keys(current.urls).filter(u=>current.urls[u]!==old.urls[u]);
+          const added=Object.keys(current.urls).filter(u=>!Object.hasOwn(old.urls,u));
+          const removed=Object.keys(old.urls).filter(u=>!Object.hasOwn(current.urls,u));
+          assert.deepEqual(added.sort(),scope.slice().sort(),'Unexpected new canonical URLs');
+          assert.deepEqual(removed,[],'Unexpected retired URLs');
+          const allowedIncidental=['https://chambersofak.in/','https://chambersofak.in/legal-updates.html','https://chambersofak.in/updates/uapa-bail-section-43d5-supreme-court-2026.html'];
+          assert.ok(changed.every(u=>scope.includes(u)||allowedIncidental.includes(u)),'Unexpected changed canonical hash');
+          assert.ok(changed.includes(scope[0]));
+          writeFileSync('qa-ed002-indexnow/scope.json',JSON.stringify(scope,null,2));
+          console.log('Approved substantive URLs: '+scope.length+'; changed canonical hashes: '+changed.length+'; one addition, zero removals; incidental discovery/related-content changes excluded.');
+          NODE
+          node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope qa-ed002-indexnow/scope.json | tee qa-ed002-indexnow/dry-run.json
+      - name: Send approved notification exactly once after live rechecks
+        if: github.run_attempt == 1
+        working-directory: candidate/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope qa-ed002-indexnow/scope.json --send | tee qa-ed002-indexnow/submission.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ed002-indexnow-evidence
+          path: candidate/astro-site/qa-ed002-indexnow/
+          if-no-files-found: warn
+# One-off operator-approved submission. No deployment, no initial full-site submission,
+# no repeat notification on workflow rerun. Never push additional changes to trigger a repeat send.
