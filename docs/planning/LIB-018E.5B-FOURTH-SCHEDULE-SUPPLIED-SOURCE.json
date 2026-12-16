@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-primary-source-intake-and-version-candidate",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "56fecd6ab58dd5b293da89c81fb8d7c95a730968",
+  "supersedesOutstandingAcquisitionIn": [
+    "LIB-018E.4D-SCHEDULE-RECONCILIATION.json",
+    "LIB-018E.5-CONSOLIDATED-CLEARANCE-MATRIX.json",
+    "LIB-018E.5B-PRIMARY-SOURCE-ACQUISITION.md"
+  ],
+  "source": {
+    "filename": "192864.pdf",
+    "title": "Notification S.O. 5674(E) substituting the Fourth Schedule to the Arbitration and Conciliation Act, 1996",
+    "issue": 4459,
+    "printCode": "6597 GI/2018",
+    "registration": "D. L.-33004/99",
+    "category": "Extraordinary",
+    "part": "II",
+    "section": "3(ii)",
+    "ministry": "Ministry of Law and Justice (Legislative Department)",
+    "fileNumber": "10(1)/2017-Leg.III",
+    "date": "2018-11-12",
+    "deemedEffective": "2015-10-23",
+    "pages": 3,
+    "bytes": 300047,
+    "sha256": "412e3ca95b11981b6067ac74756701e14747ee68b41eba435e1011ef97750bd0",
+    "userSuppliedPortal": "https://egazette.gov.in/ViewPDF.aspx",
+    "directUrlAttempt": "https://egazette.gov.in/WriteReadData/2018/192864.pdf",
+    "directUrlStatus": "inaccessible via web retrieval; not independently verified as permanent direct URL",
+    "sourceReview": "Uploaded PDF read; rendered pages 1–3 inspected, English notification and all six rows on pp2–3. Hindi notification pp1–2 corroborates numerical values. Exact original supplied file retained outside repository."
+  },
+  "signature": {
+    "tool": "pdfsig",
+    "signer": "ALOK KUMAR",
+    "organization": "GOVT OF INDIA PRESS",
+    "signingTime": "2018-11-13 16:42:44 +05:30",
+    "hashAlgorithm": "SHA-256",
+    "type": "adbe.pkcs7.detached",
+    "signedRanges": [
+      [
+        0,
+        287845
+      ],
+      [
+        292741,
+        300047
+      ]
+    ],
+    "totalDocumentSigned": true,
+    "signatureValidation": "Signature is Valid.",
+    "certificateValidation": "Certificate has Expired",
+    "qualification": "Cryptographic signature integrity passed in local validator; expired certificate and independent trust/timestamp/official binary checks remain separate. No hosting clearance."
+  },
+  "versionCandidate": {
+    "kind": "schedule",
+    "number": "IV",
+    "territory": "india",
+    "heading": "THE FOURTH SCHEDULE",
+    "crossReference": "[See sub-section (14) of section 11]",
+    "enactingAuthority": "Section 11A(1); S.O. 5674(E)",
+    "versionStatus": "selected research candidate, final legal currency and editorial approval pending",
+    "columns": [
+      "Sl.No.",
+      "Sum in dispute",
+      "Model fee"
+    ],
+    "columnNumbering": [
+      "(1)",
+      "(2)",
+      "(3)"
+    ],
+    "rows": [
+      [
+        "1.",
+        "Up to Rs.5,00,000",
+        "Rs.45,000"
+      ],
+      [
+        "2.",
+        "Above Rs.5,00,000 and up to Rs. 20,00,000",
+        "Rs. 45,000 plus 3.5 per cent. of the claim amount over and above Rs.5,00,000."
+      ],
+      [
+        "3.",
+        "Above Rs.20,00,000 and up to Rs. 1,00,00,000",
+        "Rs.97,500 plus 3 per cent. of the claim amount over and above Rs.20,00,000."
+      ],
+      [
+        "4.",
+        "Above Rs.1,00,00,000 and up to Rs. 10,00,00,000",
+        "Rs.3,37,500 plus 1 per cent. of the claim amount over and above Rs.1,00,00,000."
+      ],
+      [
+        "5.",
+        "Above Rs.10,00,00,000 and up to Rs. 20,00,00,000",
+        "Rs.12,37,500 plus 0.75 per cent. of the claim amount over and above Rs.10,00,00,000."
+      ],
+      [
+        "6.",
+        "Above Rs. 20,00,00,000",
+        "Rs.19,87,500 plus 0.5 per cent. of the claim amount over and above Rs.20,00,00,000 with a ceiling of Rs.30,00,000."
+      ]
+    ],
+    "note": "In the event the arbitral tribunal is a sole arbitrator, he shall be entitled to an additional amount of twenty-five per cent. on the fee payable as per the above.",
+    "sourcePages": [
+      2,
+      3
+    ],
+    "normalization": "Line wraps collapsed; outer quotation marks enclosing the substitution excluded; punctuation and intra-cell spacing transcribed from English source. Review final typography independently before approval.",
+    "historicalVersion": "Preserve original 2015 table and its printed one-crore threshold without silently overwriting it. The 2018 notification is expressly retrospective; do not present historical printed formula as an operative fee regime for 2015–2018.",
+    "editorialApproval": false,
+    "publicRelease": false
+  },
+  "explanatoryMemorandum": "Page 3 explicitly identifies the fifth-row one-crore excess threshold as inadvertent and specifies ten crore; paragraph 2 deems notification effective 23 October 2015. Memorandum certifies no party prejudicially affected by retrospective effect; attribute certification to Government, not an independent legal conclusion.",
+  "arithmeticValidation": {
+    "historicalVersion": "2015 amendment s25; original table unchanged",
+    "proposedSelectedVersion": "2018 substituted table corroborated by acquired supplied Gazette; still pending final clearance",
+    "deemedEffective": "2015-10-23",
+    "notificationDate": "2018-11-12",
+    "changes": [
+      "Add serial-number column in new version only.",
+      "Fifth band excess threshold Rs 10 crore instead of Rs 1 crore.",
+      "Retain section 11(14) cross-reference pending commencement evidence for 2019 s16."
+    ],
+    "modelBands": [
+      {
+        "upper": 500000,
+        "base": 45000,
+        "excessOver": 0,
+        "rate": 0
+      },
+      {
+        "upper": 2000000,
+        "base": 45000,
+        "excessOver": 500000,
+        "rate": 0.035
+      },
+      {
+        "upper": 10000000,
+        "base": 97500,
+        "excessOver": 2000000,
+        "rate": 0.03
+      },
+      {
+        "upper": 100000000,
+        "base": 337500,
+        "excessOver": 10000000,
+        "rate": 0.01
+      },
+      {
+        "upper": 200000000,
+        "base": 1237500,
+        "excessOver": 100000000,
+        "rate": 0.0075
+      },
+      {
+        "upper": null,
+        "base": 1987500,
+        "excessOver": 200000000,
+        "rate": 0.005
+      }
+    ],
+    "ceiling": 3000000,
+    "soleMultiplier": 1.25,
+    "arithmeticFixtures": [
+      {
+        "sumInDispute": 500000,
+        "modelFee": 45000,
+        "soleArbitrator": 56250
+      },
+      {
+        "sumInDispute": 2000000,
+        "modelFee": 97500,
+        "soleArbitrator": 121875
+      },
+      {
+        "sumInDispute": 10000000,
+        "modelFee": 337500,
+        "soleArbitrator": 421875
+      },
+      {
+        "sumInDispute": 100000000,
+        "modelFee": 1237500,
+        "soleArbitrator": 1546875
+      },
+      {
+        "sumInDispute": 150000000,
+        "modelFee": 1612500,
+        "soleArbitrator": 2015625
+      },
+      {
+        "sumInDispute": 200000000,
+        "modelFee": 1987500,
+        "soleArbitrator": 2484375
+      },
+      {
+        "sumInDispute": 402500000,
+        "modelFee": 3000000,
+        "soleArbitrator": 3750000
+      },
+      {
+        "sumInDispute": 500000000,
+        "modelFee": 3000000,
+        "soleArbitrator": 3750000
+      }
+    ],
+    "scope": "Illustrative only where Fourth Schedule applies; agreement, institutional and High Court rules, separate claim/counterclaim treatment under ONGC require legal review. No calculator deployed."
+  },
+  "remaining": [
+    "Independent direct official file match or reliable archival locator, trust and timestamp assessment where possible.",
+    "Check subsequent legal currency and 2019 section 16 commencement; parliamentary draft laying evidence if available.",
+    "Rights, commentary and exact digest approval; no automatic PDF hosting or release."
+  ],
+  "disposition": "Primary-source acquisition gap for S.O. 5674(E) resolved by supplied Gazette. No change to original transcription, source records, registry, release or production. Original 1996 Act and G.S.R. 375(E) remain outstanding."
+}
