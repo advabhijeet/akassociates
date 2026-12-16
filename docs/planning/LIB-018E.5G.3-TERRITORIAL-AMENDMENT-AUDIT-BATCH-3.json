@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-territorial-audit-batch-3",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "9a948f19b000c796e6a6aec76eb48eedc81a298a",
+  "input": {
+    "path": "docs/planning/LIB-018E.5G.2-TERRITORIAL-AMENDMENT-AUDIT-BATCH-2.json",
+    "blobSha": "401697bc2d2c3c11131f04c9a32cc231459a6a6f"
+  },
+  "scope": "Six individual targeted jurisdiction searches, not exhaustive official State catalogue/Gazette review. Puducherry cross-jurisdiction lead retained without counting as a first pass.",
+  "sources": [
+    {
+      "id": "bombay",
+      "url": "https://bombayhighcourt.gov.in/bhc/libweb/bhcrule/OSRules/ch43A.pdf",
+      "pinpoint": "Chapter XLIII-A, printed p240; rr803A–803C, footnote G.N.12261, 18 Nov 1996",
+      "verification": "Official text inspected and rendered first page visually checked."
+    },
+    {
+      "id": "bombay-index",
+      "url": "https://bombayhighcourt.gov.in/bhc/libweb/bhcrule/OSRules/bhcosrules.html",
+      "pinpoint": "Chapter XLIII-A, rr803A–803K",
+      "verification": "Official indexed table of contents; no comprehensive amendment audit."
+    },
+    {
+      "id": "goa-1965",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1575/2/A1965-30.pdf",
+      "pinpoint": "Act 30 of 1965 ss3–4, p2",
+      "verification": "Official extracted text inspected; screenshot failed."
+    },
+    {
+      "id": "goa-catalogue",
+      "url": "https://www.goa.gov.in/government/acts-and-rules/",
+      "pinpoint": "State Acts and Rules catalogue",
+      "verification": "Official indexed catalogue located; full inventory not inspected."
+    },
+    {
+      "id": "rajasthan",
+      "url": "https://hcraj.nic.in/hcraj/latestupdates/notice-1sro-2016.pdf",
+      "pinpoint": "No.1/S.R.O./2016, 10 May 2016, p1, clause34",
+      "verification": "Official extracted notification inspected; screenshot failed."
+    },
+    {
+      "id": "rajasthan-2024",
+      "url": "https://fr.scribd.com/document/707298102/04SRO2024170834320648",
+      "pinpoint": "2024 ADR Manual amendment",
+      "verification": "Secondary indexed lead only; original notification not acquired."
+    },
+    {
+      "id": "karnataka-court",
+      "url": "https://www.legitquest.com/act/high-court-of-karnataka-arbitration-proceedings-before-the-courts-rules-2001/E5AB",
+      "pinpoint": "2001 court rules, enabling s82",
+      "verification": "Secondary indexed text; official Gazette and later amendments not acquired."
+    },
+    {
+      "id": "karnataka-centre",
+      "url": "https://arbitrationcentreblr.org/images/document/Rulebook.pdf",
+      "pinpoint": "Preamble, rule1.1, amendment footnotes on pp4–5",
+      "verification": "Institution-hosted extracted text inspected; screenshot failed; commencement 12 Dec 2012 and 5 July 2016 amendment footnotes."
+    },
+    {
+      "id": "kerala-invalid",
+      "url": "https://api.sci.gov.in/supremecourt/2014/10437/10437_2014_5_1501_35527_Judgement_04-May-2022.pdf",
+      "pinpoint": "CA9243/2014 and connected cases, paras121–122,127–128, printed pp119–125",
+      "verification": "Official extracted reasons and disposition inspected; screenshot failed. Later treatment not exhaustively checked."
+    },
+    {
+      "id": "kerala-centre",
+      "url": "https://ilrkerala.gov.in/index.php/PDF/dwnld2/contents_280225121157.pdf",
+      "pinpoint": "Kerala Gazette Part III, 25 Feb 2025, printed p40, DI-1/81141/2024 dated 17 Feb 2025",
+      "verification": "Rendered p40 directly inspected; rule1 and enabling preamble confirmed; no PDF cryptographic verification."
+    },
+    {
+      "id": "kerala-fee",
+      "url": "https://www.kltonline.in/ckfinder/userfiles/files/arbitartor%20fees%20rules%281%29.pdf",
+      "pinpoint": "Kerala Gazette 4 Mar 2025, p57, DI-1/3997/2021 dated 20 Feb 2025, rule2(1)",
+      "verification": "Extracted Gazette reproduction inspected; screenshot failed."
+    },
+    {
+      "id": "kerala-fee-index",
+      "url": "https://highcourt.kerala.gov.in/index.php/index.php",
+      "pinpoint": "Notification listing DI-1-3997/2021, 24 Mar 2025",
+      "verification": "Official indexed listing corroborates identity, not exact file match."
+    },
+    {
+      "id": "kerala-court",
+      "url": "https://www.legitquest.com/act/kerala-arbitration-and-conciliation-court-amendment-rules-2017/db0d",
+      "pinpoint": "2017 amendment to 1997 court rules",
+      "verification": "Secondary indexed lead only."
+    },
+    {
+      "id": "madras",
+      "url": "https://styandptg.py.gov.in/2021/APRIL/EXTRAORDINARYPART-I/077-PART-I%20dated%207-4-2021.pdf",
+      "pinpoint": "Puducherry Gazette 7 Apr 2021, printed pp674–675, rr1,4,5",
+      "verification": "Official republication extracted text inspected; screenshot failed; original Tamil Nadu Gazette and separate commencement publication dates outstanding."
+    }
+  ],
+  "records": [
+    {
+      "name": "Maharashtra",
+      "sourceRefs": [
+        "bombay",
+        "bombay-index"
+      ],
+      "finding": "Bombay High Court Original Side Rules chapter XLIII-A identified and first page visually corroborated. No direct textual amendment established.",
+      "next": "Check appellate-side rules, appointment schemes and current amendment history; do not extend Original Side Rules automatically to all Maharashtra courts.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Goa",
+      "sourceRefs": [
+        "goa-1965",
+        "goa-catalogue"
+      ],
+      "finding": "Act 30 of 1965 extended CPC and 1940 Arbitration Act, not 1996 Act. Historical dependency under s85; no direct 1996 amendment established.",
+      "next": "Check Goa-specific court rules, Gazette, reorganisation and savings. Do not import Bombay Original Side Rules into Goa without authority.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Rajasthan",
+      "sourceRefs": [
+        "rajasthan",
+        "rajasthan-2024"
+      ],
+      "finding": "2016 amendment to ADR Manual clause34 refers to Fourth Schedule and secretarial allowance. 2024 amendment lead remains secondary only.",
+      "next": "Acquire 2004 rules, 2009 Manual and 2024 original amendment; do not present 2016 fees as current without checking later version.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Karnataka",
+      "sourceRefs": [
+        "karnataka-court",
+        "karnataka-centre"
+      ],
+      "finding": "2001 court rules and 2012 institutional rulebook separately identified. Centre rule1.1 specifies 12 Dec 2012; 2016 amendments recorded in footnotes.",
+      "next": "Acquire official 2001 rules and later amendment/current institution rules; distinguish court procedure from institution-administered arbitration.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Kerala",
+      "sourceRefs": [
+        "kerala-invalid",
+        "kerala-centre",
+        "kerala-fee",
+        "kerala-fee-index",
+        "kerala-court"
+      ],
+      "finding": "1998 State Act constitutionally invalidated; 2025 centre rules visually verified and fee amendment inserts aggregate claim/counterclaim calculation. 1997 court rules and 2017 amendment lead separately registered.",
+      "next": "Verify exact 2017 and 2025 fee instruments, their scope, later history and interaction with ONGC v Afcons; no universal fee formula or constitutional currency certification.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Tamil Nadu",
+      "sourceRefs": [
+        "madras"
+      ],
+      "finding": "Madras High Court (Arbitration) Rules 2020 under s82 expressly apply to Tamil Nadu and Puducherry court proceedings. Official Puducherry republication reviewed.",
+      "next": "Acquire original Tamil Nadu Gazette, later practice directions/amendments. Puducherry linked lead, not counted as completed individual first pass.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    }
+  ],
+  "jurisdictionQueue": [
+    {
+      "name": "Andhra Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Assam",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Bihar",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Chhattisgarh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check succession and current statutory tribunal scheme separately.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Goa",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Gujarat",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Haryana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Himachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Jharkhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check Bihar Reorganisation Act and enactment dates; do not extend post-bifurcation Bihar legislation by assumption.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Karnataka",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Kerala",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Madhya Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Maharashtra",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Manipur",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Meghalaya",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Mizoram",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Nagaland",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Odisha",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Punjab",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Rajasthan",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Sikkim",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Tamil Nadu",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Telangana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Tripura",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Uttar Pradesh",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Uttarakhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check U.P. Reorganisation Act and post-bifurcation 2019 amendment; no automatic extension.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "West Bengal",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Chandigarh",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Delhi",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Ladakh",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Lakshadweep",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Puducherry",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Madras High Court 2020 Rules official republication located; individual State/UT search still pending.",
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    }
+  ],
+  "territorialInventory": {
+    "sourceRef": "batch-1 variants via batch-2",
+    "count": 12,
+    "additionalDirectVariants": 0,
+    "nationalRecords": 114,
+    "combinedResearchRecords": 126
+  },
+  "separateInstrumentLeads": [
+    {
+      "territory": "Maharashtra",
+      "title": "Bombay High Court Original Side Rules, 1980, Chapter XLIII-A",
+      "classification": "court procedural rules",
+      "sourceRef": "bombay",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Goa",
+      "title": "Goa, Daman and Diu (Extension of the Code of Civil Procedure and the Arbitration Act) Act, 1965",
+      "classification": "historical statutory dependency",
+      "sourceRef": "goa-1965",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Rajasthan",
+      "title": "Manual of Procedure for Alternative Dispute Resolution (Amendment), 2016",
+      "classification": "procedural manual amendment",
+      "sourceRef": "rajasthan",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Rajasthan",
+      "title": "Manual of Procedure for Alternative Dispute Resolution (Amendment), 2024",
+      "classification": "secondary amendment lead",
+      "sourceRef": "rajasthan-2024",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Karnataka",
+      "title": "High Court of Karnataka Arbitration (Proceedings Before the Courts) Rules, 2001",
+      "classification": "s82 rules",
+      "sourceRef": "karnataka-court",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Karnataka",
+      "title": "Arbitration & Conciliation Centre Rules, 2012",
+      "classification": "institutional rules",
+      "sourceRef": "karnataka-centre",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Kerala",
+      "title": "Kerala Revocation of Arbitration Clauses and Reopening of Awards Act, 1998",
+      "classification": "judicially invalidated historical legislation",
+      "sourceRef": "kerala-invalid",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Kerala",
+      "title": "Kerala High Court (Arbitration Centre) Rules, 2025",
+      "classification": "institutional rules",
+      "sourceRef": "kerala-centre",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Kerala",
+      "title": "Kerala High Court (Fee Payable to Arbitrators) Rules, 2017",
+      "classification": "s11(14) fee rules; original acquisition pending",
+      "sourceRef": "kerala-fee",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Kerala",
+      "title": "Kerala High Court (Fee Payable to Arbitrators) Amendment Rules, 2025",
+      "classification": "s11(14) fee amendment",
+      "sourceRef": "kerala-fee",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Kerala",
+      "title": "Kerala Arbitration and Conciliation (Court) Rules, 1997",
+      "classification": "s82 court rules; original acquisition pending",
+      "sourceRef": "kerala-court",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Kerala",
+      "title": "Kerala Arbitration and Conciliation (Court) (Amendment) Rules, 2017",
+      "classification": "s82 amendment",
+      "sourceRef": "kerala-court",
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "territory": "Tamil Nadu and Puducherry",
+      "title": "Madras High Court (Arbitration) Rules, 2020",
+      "classification": "s82 court rules",
+      "sourceRef": "madras",
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "judicialFindings": [
+    {
+      "sourceRef": "kerala-invalid",
+      "title": "Secretary to Govt of Kerala, Irrigation Department v James Varghese",
+      "date": "2022-05-04",
+      "pinpoint": "paras121–122,127–128",
+      "finding": "State legislative competence and Presidential assent under Article 254(2) recognized; State Act invalidated for encroachment on judicial power. G.C. Kanungo characterization of making an award rule of court held per incuriam. Historical record only; no blanket invalidation of other State arbitration laws.",
+      "laterTreatmentCleared": false
+    }
+  ],
+  "dependencyNotes": [
+    {
+      "sourceRef": "kerala-fee",
+      "affected": [
+        "11",
+        "31A",
+        "IV"
+      ],
+      "finding": "Rule2(4) as inserted calculates fees on aggregate claim and counterclaim; review scope, validity, later law and ONGC v Afcons before any fee calculator or advice. Not national statutory amendment."
+    },
+    {
+      "sourceRef": "madras",
+      "affected": [
+        "82",
+        "34",
+        "36",
+        "37"
+      ],
+      "finding": "Court procedure under s82 applies in both Tamil Nadu and Puducherry; distinguish institutional rules and local filing/practice directions."
+    },
+    {
+      "sourceRef": "goa-1965",
+      "affected": [
+        "85"
+      ],
+      "finding": "1940 Act extension instrument historical; assess savings separately."
+    }
+  ],
+  "checks": {
+    "jurisdictionsRegistered": 36,
+    "knownVariantJurisdictions": 4,
+    "additionalIndividualFirstPasses": 6,
+    "jurisdictionsWithTargetedReview": 17,
+    "remainingIndividualFirstPasses": 19,
+    "fullAbsenceCertifications": 0,
+    "territorialCandidates": 12,
+    "additionalDirectVariants": 0,
+    "newSeparateInstrumentLeads": 13,
+    "renderedPagesVerified": 2,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Individual first-pass searches for remaining 19 jurisdictions, full official legislative catalogue/Gazette review and subsequent currency checks across all 36.",
+    "Acquire primary sources for secondary-only leads, resolve local procedural and fee-rule scope and judicial validity, review later amendments; no final operative certification.",
+    "No national/territorial text mutation, publication, hosting, SEO or production change."
+  ],
+  "releaseEnabled": false
+}
