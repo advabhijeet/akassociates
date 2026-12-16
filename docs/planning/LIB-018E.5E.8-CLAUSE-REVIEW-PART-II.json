@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "71c77b6759a4643c58627a13208cb8c46efb4c00",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.7-CLAUSE-REVIEW-PART-IA.json",
+      "blobSha": "8f059912bf36eda590a115e182822c9c25dc5e35"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  },
+  "reviewScope": "National Part II sections 44–60; supplied 1996 Gazette SHA-256 independently matched intake, rendered pp18–22 at 180 dpi and inspected. No OCR rerun.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "verification": "Five rendered pages directly inspected; extracted text consulted but original images control comparison."
+    },
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "pinpoint": "Act 3 of 2016 ss21–24, printed pp10–11",
+      "verification": "Official extracted text directly checked; screenshot attempts for both pages failed."
+    },
+    {
+      "id": "2019",
+      "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Arbitration%20and%20Conciliation%20Act%2C%201996..pdf",
+      "pinpoint": "Appended Act 33 of 2019 ss11–12, printed p7, PDF p52",
+      "verification": "Court-hosted Gazette extracted text checked; screenshot failed; direct eGazette open failed."
+    },
+    {
+      "id": "2019commencement",
+      "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=192992",
+      "pinpoint": "30 August 2019 commencement, expressly identifies ss45,50",
+      "verification": "Official press release corroborates prior pinned notification."
+    },
+    {
+      "id": "pasl",
+      "url": "https://api.sci.gov.in/supremecourt/2021/2818/2818_2021_33_1501_27661_Judgement_20-Apr-2021.pdf",
+      "pinpoint": "PASL Wind Solutions v GE Power Conversion India, 20 Apr 2021, discussion of s44 at printed pp34–35; paras50–52,57–59",
+      "verification": "Official extracted text checked, screenshot p35 failed. No exhaustive subsequent treatment."
+    },
+    {
+      "id": "vedanta",
+      "url": "https://api.sci.gov.in/supremecourt/2020/11594/11594_2020_38_1501_24007_Judgement_16-Sep-2020.pdf",
+      "pinpoint": "Government of India v Vedanta, 16 Sep 2020, Part A (xiv)–(xvi), pp35–37; Part B (ii)",
+      "verification": "Official extracted holdings checked; screenshot p36 failed. Distinguish counsel submissions earlier in judgment from holding."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:44",
+      "originalPages": [
+        18
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        29
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Definition and clauses (a),(b) match original rendered p18.",
+      "commentaryReview": "Commercial nature, written Convention agreement, statutory date and notified reciprocal territory; PASL confirms nationality is not a separate section 44 condition. Do not equate treaty membership with Indian Gazette notification; territory notification register pending.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:45",
+      "originalPages": [
+        18
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [
+        7
+      ],
+      "consolidationPages": [
+        29
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original wording compared, 2019 s11 express substitution 'unless it prima facie finds' confirmed against court-hosted Gazette extract. Marginal CPC citation presentation separately noted.",
+      "commentaryReview": "Distinguish s45 referral standard from ss8/11; prima facie nullity, inoperability or incapacity. 2019 commencement corroborated 30 Aug 2019.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:46",
+      "originalPages": [
+        18
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        29
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole provision visually matches; retain statutory 'set off'.",
+      "commentaryReview": "Binding effect and defensive reliance subject to Chapter I enforceability.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:47",
+      "originalPages": [
+        19
+      ],
+      "amendmentPages2015": [
+        10
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        30
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Subsections (1),(2) visually match original. 2015 s21 substituted Explanation matches official extracted text including unusual 'on its original civil jurisdiction' and 'in other cases, in the High Court'. Do not grammatical-correct.",
+      "commentaryReview": "Distinguish authentication, agreement, foreign-award proof, translation and amended High Court jurisdiction. Vedanta Art137 limitation and condonation; filing proof timing jurisprudence separately.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:48",
+      "originalPages": [
+        19,
+        20
+      ],
+      "amendmentPages2015": [
+        10
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        30,
+        31
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original (1)–(3) compared; old Explanation historical only. 2015 s22 replacement explanations match extracted text; small punctuation mark following 'authority' in original (1)(e) unclear; no proposed change.",
+      "commentaryReview": "Narrow refusal grounds, resisting-party proof and court grounds; separability of matters, adjournment/security under (3); no automatic stay because foreign challenge pending. Retain Vijay Karia and Gemini qualifications. No s34(2A) patent illegality import.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:49",
+      "originalPages": [
+        20
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        31
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole provision visually matches.",
+      "commentaryReview": "Deemed decree of that Court follows enforceability determination; Vedanta distinguishes foreign award from foreign decree and Art137 initial petition.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:50",
+      "originalPages": [
+        20
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [
+        7
+      ],
+      "consolidationPages": [
+        31
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Original refusal grounds and (2) visually match; 2019 s12 non obstante opening confirmed extracted. Proposed separate concluding paragraph after (b).",
+      "commentaryReview": "Refusal appeals only; distinguish Article136 exceptional jurisdiction and no second appeal. Preserve no ordinary appeal against enforcement.",
+      "proposedCorrectionIds": [
+        1
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:51",
+      "originalPages": [
+        20
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        31
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Saving provision visually matches, including unusual 'of enforcing in India of any award'.",
+      "commentaryReview": "Preserve existing rights, no new independent enforcement right inferred.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:52",
+      "originalPages": [
+        20
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        31
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole section visually matches.",
+      "commentaryReview": "Chapter II excluded where Chapter I applies; separate treaty applicability.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:53",
+      "originalPages": [
+        20,
+        21
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        31
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All three lettered clauses and finality qualification visually compared; separate concluding words after (c) to reproduce structure.",
+      "commentaryReview": "Geneva Protocol agreement, relevant Powers and territories require separate notifications; 1924 date and pending validity proceedings affect finality.",
+      "proposedCorrectionIds": [
+        2
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:54",
+      "originalPages": [
+        21
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        31,
+        32
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole section visually matches; original p21, not prior consolidation's split page boundary.",
+      "commentaryReview": "Qualifying Geneva agreement, referral and retained competence if agreement/arbitration cannot proceed; do not import 2019 s45 wording.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:55",
+      "originalPages": [
+        21
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        32
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole section visually matches.",
+      "commentaryReview": "Binding/defensive reliance under Chapter II distinct from Chapter I.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:56",
+      "originalPages": [
+        21
+      ],
+      "amendmentPages2015": [
+        10
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        32
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Original subsections visually compared; comma and artificial break flagged. 2015 s23 substituted Explanation matches extracted Act. Retain identical High Court definition wording to s47.",
+      "commentaryReview": "Proof of finality and s57(1)(a),(c) conditions; translation and jurisdiction separate.",
+      "proposedCorrectionIds": [
+        3,
+        4
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:57",
+      "originalPages": [
+        21,
+        22
+      ],
+      "amendmentPages2015": [
+        10,
+        11
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        32,
+        33
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Original (1)–(3) and proviso compared, old Explanation historical. 2015 s24 substituted explanations match extracted official text. Three spacing corrections.",
+      "commentaryReview": "Distinguish positive enforceability conditions, mandatory refusal under (2), discretionary refusal/adjournment under (3), and 'public policy or the law of India' in (1)(e). Do not silently replace Geneva conditions with s48 standards.",
+      "proposedCorrectionIds": [
+        5,
+        6,
+        7
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:58",
+      "originalPages": [
+        22
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        33
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole section visually matches; retain 'a decree of the Court' vs s49 'that Court'.",
+      "commentaryReview": "Chapter II deemed decree only after enforceability finding.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:59",
+      "originalPages": [
+        22
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        33
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Original both refusal clauses and (2) visually match; preserve enacted 'and' after (a), separate concluding paragraph after (b).",
+      "commentaryReview": "No s50 non obstante insertion imported into s59. Review applicable appellate interpretation separately.",
+      "proposedCorrectionIds": [
+        8
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:60",
+      "originalPages": [
+        22
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        33
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole provision visually matches; marginal heading singular 'Saving'.",
+      "commentaryReview": "Preservation of independent pre-existing rights under Chapter II.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "number": "50",
+      "before": "enforce a foreign award under section 48, to the court",
+      "after": "enforce a foreign award under section 48,\n\nto the court",
+      "basis": "Original rendered p20; concluding words apply to both clauses, not just (b).",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "number": "53",
+      "before": "the said Convention applies, and for the purposes of this Chapter",
+      "after": "the said Convention applies,\n\nand for the purposes of this Chapter",
+      "basis": "Original rendered pp20–21; concluding finality qualification separate from clause (c).",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "number": "56",
+      "before": "copy thereof duly authenticated in the manner",
+      "after": "copy thereof duly authenticated, in the manner",
+      "basis": "Original rendered p21, comma visible; typography review before final approval.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 4,
+      "number": "56",
+      "before": "conditions mentioned in clauses (a) and\n\n(c) of sub-section",
+      "after": "conditions mentioned in clauses (a) and (c) of sub-section",
+      "basis": "Original rendered p21; artificial paragraph break.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 5,
+      "number": "57",
+      "before": "there is aground",
+      "after": "there is a ground",
+      "basis": "Original rendered p22; spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 6,
+      "number": "57",
+      "before": "of sub- section (1)",
+      "after": "of sub-section (1)",
+      "basis": "Original rendered p22; spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 7,
+      "number": "57",
+      "before": "of sub-section (2)entitling",
+      "after": "of sub-section (2) entitling",
+      "basis": "Original rendered p22; spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 8,
+      "number": "59",
+      "before": "enforce a foreign award under section 57, to the court",
+      "after": "enforce a foreign award under section 57,\n\nto the court",
+      "basis": "Original rendered p22; concluding words apply to both clauses.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "judicialLeads": [
+    {
+      "affected": [
+        "44",
+        "45"
+      ],
+      "authority": "PASL Wind Solutions",
+      "finding": "Part II section 44 foreign award test is seat/treaty/commercial/written agreement based, not nationality based. Two Indian parties may choose foreign seat. Statutory notified territory still required; no assumption all treaty parties notified.",
+      "status": "targeted primary extracted-text review; later treatment and exact pinpoint approval outstanding"
+    },
+    {
+      "affected": [
+        "47",
+        "49"
+      ],
+      "authority": "Government of India v Vedanta",
+      "finding": "Article 137 three years from accrual of right to apply governs petition under ss47/49. Section 5 condonation available for substantive petition; distinguish subsequent execution under Order XXI from initial enforcement, no automatic twelve-year initial filing period.",
+      "status": "targeted primary extracted-text review; later treatment and fact-specific accrual review outstanding"
+    }
+  ],
+  "dependencyNotes": [
+    {
+      "affected": [
+        "44",
+        "53"
+      ],
+      "finding": "Build distinct verified Indian notification register for reciprocal territories/Powers; membership lists alone insufficient. No completeness certification."
+    },
+    {
+      "affected": [
+        "48",
+        "57"
+      ],
+      "finding": "References to ss75,81 and Mediation Act substitution dependency remain qualified; no silently amended references or assumed commencement."
+    }
+  ],
+  "checks": {
+    "nationalReviewed": 17,
+    "cumulativeNationalReviewed": 79,
+    "wordingMatched": 9,
+    "proposedCorrections": 8,
+    "cumulativeNewCorrections": 36,
+    "uniqueTargets": true,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Complete rendered amendment verification, minor punctuation resolution and subsequent judicial treatment; reciprocal territory notification inventory outstanding.",
+    "Apply corrections only in separately pinned candidate after review. Continue Part III sections 61–81 with Mediation Act dependency.",
+    "All editorial rights and release gates remain disabled."
+  ],
+  "releaseEnabled": false
+}
