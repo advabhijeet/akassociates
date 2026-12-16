@@ -1,0 +1,1559 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-final-editorial-review-batch-1",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "e66c02adb382bebdb362411b500a1b15f495db98",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "matrix": {
+      "path": "docs/planning/LIB-018E.5-CONSOLIDATED-CLEARANCE-MATRIX.json",
+      "blobSha": "28b74fbca4251951f4f3a175c9750beb9b8e7159"
+    }
+  },
+  "authorities": [
+    {
+      "id": "dhanalakshmi2026",
+      "title": "Dhanalakshmi Srinivasan Charitable and Educational Trust v. Consolidated Construction Consortium Ltd.",
+      "citation": "2026 INSC 1314",
+      "date": "2026-12-04",
+      "url": "https://api.sci.gov.in/supremecourt/2026/18589/18589_2026_6_1502_76783_Judgement_04-Dec-2026.pdf",
+      "pinpoint": "paras 10,13–15,20,22–26; pp5–8,10–15",
+      "verification": "Official extracted judgment accessed including final disposition; screenshots pp14–15 failed.",
+      "finding": "Distinguish the appointment application's limitation objection, waived on the facts by consent and participation, from substantive claim limitation which the tribunal was directed to decide. Both parties consented to limited reference back on that issue; any subsequent sections 34/37 challenge confined to it. Not a general power to remit omitted findings under section 34(4)."
+    },
+    {
+      "id": "dyna2019",
+      "title": "Dyna Technologies Pvt. Ltd. v. Crompton Greaves Ltd.",
+      "citation": "2019 INSC 1395",
+      "date": "2019-12-18",
+      "url": "https://api.sci.gov.in/supremecourt/2007/25684/25684_2007_2_1501_19247_Judgement_18-Dec-2019.pdf",
+      "pinpoint": "paras 35–39,40–43, printed pp22–28",
+      "verification": "Official extracted relevant paragraphs checked; screenshot attempts failed.",
+      "finding": "Reason adequacy is contextual; distinguish defective reasoning from absent intelligible reasons, and cure only appropriate defects before setting aside. Read with I-Pay, Gayatri and Dhanalakshmi."
+    },
+    {
+      "id": "vijay2020",
+      "title": "Vijay Karia v. Prysmian Cavi E Sistemi SRL",
+      "date": "2020-02-13",
+      "url": "https://api.sci.gov.in/supremecourt/2019/11180/11180_2019_4_1502_20493_Judgement_13-Feb-2020.pdf",
+      "pinpoint": "paras 23–24,54,76–78,98–99",
+      "verification": "Official extracted judgment and relevant paragraphs retrieved; screenshots failed.",
+      "finding": "Section 48(1)(b) concerns denial of fair hearing, not routine disagreement with reasons; exceptional failure to decide an essential issue may implicate narrow public policy. Section 50 does not provide appeal against recognition/enforcement; Article 136 exceptional. Preserve Jan 2025 Campos clarification and check later outcome."
+    },
+    {
+      "id": "bgs2019",
+      "title": "BGS SGS Soma JV v. NHPC Ltd.",
+      "citation": "2019 INSC 1349",
+      "date": "2019-12-10",
+      "url": "https://gujarathighcourt.nic.in/hccms/sites/default/files/scgujaratijudgments/eng/SC_CA_9307_of_2019.pdf",
+      "pinpoint": "Court-hosted report paragraph 84 (printed pp816–817); BBR quotes as paragraph 82 in its p17.",
+      "verification": "Court-hosted report extracted text retrieved; screenshot failed. Numbering differs between cited editions; do not normalize silently.",
+      "finding": "Designation of venue for entire proceedings can establish juridical seat in absence of contrary indicators; a mere hearing location is different."
+    },
+    {
+      "id": "bbr2022",
+      "title": "BBR (India) Pvt. Ltd. v. S.P. Singla Constructions Pvt. Ltd.",
+      "date": "2022-05-18",
+      "url": "https://api.sci.gov.in/supremecourt/2019/43890/43890_2019_14_1501_35100_Judgement_18-May-2022.pdf",
+      "pinpoint": "paras 16–25, especially p17 quoting BGS and paras 24–25 on relocation",
+      "verification": "Official extracted relevant passages checked; rendered p17 independently inspected.",
+      "finding": "A tribunal-fixed seat is not shifted merely by later hearings elsewhere; party agreement may change seat. Distinguish seat and venue, then examine court competence."
+    },
+    {
+      "id": "vidya2020",
+      "title": "Vidya Drolia v. Durga Trading Corporation",
+      "citation": "(2021) 2 SCC 1",
+      "date": "2020-12-14",
+      "url": "https://www.nls.ac.in/wp-content/uploads/2020/12/Vidya-Doralia_SC-Judgement.pdf",
+      "pinpoint": "paras 154.1–154.4 as reproduced in Krish Spinning para84",
+      "verification": "NLS-hosted judgment locator identified only; original pinpoint not directly inspected. Official subsequent Krish Spinning extracted quotation reviewed; no original full-text verification claimed.",
+      "finding": "Limited referral scrutiny with tribunal ordinarily deciding arbitrability. Do not mechanically extend older deadwood formulations to substantive limitation or accord and satisfaction; Krish Spinning para133 and later authority qualify the inquiry."
+    }
+  ],
+  "proposedJudicialLinks": [
+    {
+      "identity": "section:india:11",
+      "authorityId": "dhanalakshmi2026",
+      "comment": "Appointment limitation distinct from substantive claims; waiver was fact-specific, not a rule that every delayed appointment application is valid.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:16",
+      "authorityId": "dhanalakshmi2026",
+      "comment": "Tribunal must decide the substantive limitation issue properly before it; not revisit the referral court's appointment jurisdiction.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:21",
+      "authorityId": "dhanalakshmi2026",
+      "comment": "Distinguish commencement of arbitration for substantive claims from accrual of right to seek appointment; do not adopt a universal 30-day appointment trigger without examining applicable procedure.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:34",
+      "authorityId": "dhanalakshmi2026",
+      "comment": "Consent-based limited remission on omitted limitation issue; later challenge limited to that issue. Read with I-Pay and Gayatri.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:37",
+      "authorityId": "dhanalakshmi2026",
+      "comment": "Subsequent challenge in this specific disposition limited to limitation issue.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:43",
+      "authorityId": "dhanalakshmi2026",
+      "comment": "Separate limitation of claim from limitation of appointment application.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:31",
+      "authorityId": "dyna2019",
+      "comment": "Reason adequacy depends on complexity and substance of award; no mandatory elaborate judgment.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:34",
+      "authorityId": "dyna2019",
+      "comment": "Consider whether reasoning gaps are genuinely curable; no merits review or general remand.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:48",
+      "authorityId": "vijay2020",
+      "comment": "Distinguish hearing-stage prejudice from exceptional public policy defect; no perversity review.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:50",
+      "authorityId": "vijay2020",
+      "comment": "No ordinary statutory appeal against recognition/enforcement; Article 136 exceptional.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:20",
+      "authorityId": "bgs2019",
+      "comment": "Seat inferred from clause and contrary indicia, not mere hearing venue.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:20",
+      "authorityId": "bbr2022",
+      "comment": "Tribunal-fixed seat remains fixed despite later hearings elsewhere unless parties agree otherwise.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:34",
+      "authorityId": "bbr2022",
+      "comment": "Identify juridical seat before determining challenge forum.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:42",
+      "authorityId": "bbr2022",
+      "comment": "Examine seat and competence of earlier court before applying section 42.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:8",
+      "authorityId": "vidya2020",
+      "comment": "Proposed authority lead only: narrow referral scrutiny; original pinpoint and later treatment pending.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:11",
+      "authorityId": "vidya2020",
+      "comment": "Read referral standard subject to Krish Spinning and later decisions; no intricate substantive limitation enquiry.",
+      "approval": false
+    },
+    {
+      "identity": "section:india:16",
+      "authorityId": "vidya2020",
+      "comment": "Tribunal ordinarily first forum for arbitrability; preserve statutory court gateways.",
+      "approval": false
+    }
+  ],
+  "relatedLinkAudit": {
+    "linkCount": 365,
+    "missing": [],
+    "selfLinks": [],
+    "duplicates": []
+  },
+  "nationalClearance": [
+    {
+      "identity": "section:india:1",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:2",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:3",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:4",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:5",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:6",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:7",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:8",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:9",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:10",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:11",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:11A",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:12",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:13",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:14",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:15",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:16",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:17",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        1
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:18",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:19",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:20",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:21",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:22",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:23",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        2
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:24",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:25",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:26",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:27",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:28",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:29",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:29A",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        3,
+        4
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:29B",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:30",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:31",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        12
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:31A",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:32",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:33",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:34",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:35",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:36",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        7
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:37",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        5
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:38",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:39",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:40",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:41",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:42",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:42A",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        6
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:42B",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43A",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43B",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43C",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43D",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43E",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43F",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43G",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43H",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43-I",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43J",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43K",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43L",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43M",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:44",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:45",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:46",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:47",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:48",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:49",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:50",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "targeted judicial additions proposed; further review required",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:51",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:52",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:53",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:54",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:55",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:56",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:57",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:58",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:59",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:60",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:61",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:62",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:63",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:64",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:65",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:66",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:67",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:68",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:69",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:70",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:71",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:72",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:73",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:74",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:75",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:76",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:77",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:78",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:79",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:80",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:81",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:82",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:83",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:84",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:85",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:86",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:87",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:I",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        13
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:II",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        14
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:III",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:IV",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:V",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        8
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:VI",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [
+        9,
+        10,
+        11
+      ],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:VII",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "schedule:india:VIII",
+      "status": "withheld",
+      "textGate": "pending independent complete rendered comparison",
+      "currencyGate": "pending exact current version and legal dependency review",
+      "commentaryGate": "prior commentary retained; substantive review incomplete",
+      "rightsGate": "pending exact-digest approval",
+      "priorCorrectionIds": [],
+      "approval": false,
+      "publicRelease": false
+    }
+  ],
+  "territorialClearance": [
+    {
+      "identity": "territorial-variant:bihar:43",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:1",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:8A",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:8B",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:29A",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:34",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:1",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:8A",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:8B",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:29A",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:34",
+      "status": "withheld",
+      "reason": "clean territorial consolidation, currency and editorial approval outstanding",
+      "publicRelease": false
+    }
+  ],
+  "limitations": [
+    "No comprehensive citator or current-law certification. Original Vidya Drolia full text still to be inspected; BGS edition numbering discrepancy retained. PDF screenshots except BBR p17 failed.",
+    "This batch is a research overlay, not a mutation to either candidate. All exact-text, rights, approval and release gates remain blocked.",
+    "MSMED first; no public publication, production code or SEO changes."
+  ],
+  "checks": {
+    "nationalRecords": 114,
+    "territorialRecords": 11,
+    "sourcePinsConsistent": true,
+    "authorityRecords": 6,
+    "proposedLinks": 17,
+    "affectedNationalRecords": 12,
+    "relatedLinkCount": 365,
+    "missingRelatedTargets": 0,
+    "selfLinks": 0,
+    "duplicateRelatedLinks": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "releaseEnabled": false
+}
