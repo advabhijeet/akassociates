@@ -3,12 +3,12 @@ slug: msmed-amendment-act-2026
 title: "MSMED Amendment Act, 2026: What Is in Force and What Is Still Awaiting Commencement?"
 seoTitle: "MSMED Amendment Act 2026: Effective Dates and Changes | Chambers of AK"
 description: "Section-by-section analysis of Act 16 of 2026, S.O. 5575(E), TReDS, registration, MSEFC timelines, recovery, pre-deposit and the Bihar Rules transition."
-excerpt: "The 2026 amendment is being implemented in phases. Distinguish the provisions effective on 15 October from Council composition scheduled for 15 December and the dispute-resolution amendments not commenced by S.O. 5575(E)."
+excerpt: "The 2026 amendment is being implemented in phases. Distinguish the provisions effective on 15 October from Council composition effective from 15 December and the dispute-resolution amendments not commenced by S.O. 5575(E)."
 category: "Legal Update"
 tags: ["MSME", "MSMED Amendment Act 2026", "MSEFC", "TReDS", "Section 18", "Section 19", "Gazette", "Commencement"]
 author: "Chambers of AK"
 published: "2026-11-29T00:00:00+05:30"
-modified: "2026-11-29T00:00:00+05:30"
+modified: "2026-12-15T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msmed-amendment-act-2026.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msmed-amendment-act-2026-640.jpg"
 imageAlt: "Watercolour illustration of the MSMED Amendment Act, legal books, scales and a phased commencement calendar"
@@ -21,7 +21,7 @@ The Micro, Small and Medium Enterprises Development (Amendment) Act, 2026 (Act N
 
 The important distinction is between enactment, commencement and practical implementation. A provision may be enacted but not commenced; a commenced provision may still require rules, notifications or administrative arrangements for its operation.
 
-This article is reviewed as of 29 November 2026 against the Gazette text and the commencement notification. No subsequent notification commencing Amendment Act sections 8–10 has been verified in the sources reviewed. This is not a certification that no further notification exists. Check the latest Gazette before taking procedural action.
+This article was originally reviewed on 29 November 2026 against the Gazette text and commencement notification; the commencement position was updated on 15 December 2026. No subsequent notification commencing Amendment Act sections 8–10 has been verified in the sources reviewed. This is not a certification that no further notification exists. Check the latest Gazette before taking procedural action.
 
 ## Commencement matrix
 
@@ -36,10 +36,10 @@ The section numbers in the left column refer to the Amendment Act, not the corre
 | 9 | New Section 18A: enforcement | No date appointed by this notification |
 | 10 | Substituted Section 19: challenge and deposit | No date appointed by this notification |
 | 11 | Substituted Section 20: establishment of Councils | 15 October 2026 |
-| 12 | Substituted Section 21: composition | 15 December 2026 |
+| 12 | Substituted Section 21: composition | In force from 15 December 2026 |
 | 13–17 | Reporting, penalties, rule-making and savings | 15 October 2026 |
 
-On the review date, 15 December 2026 is still in the future. The statutory composition change is therefore scheduled, not yet effective under this notification.
+Section 12 has now commenced on 15 December 2026. The change concerns statutory Council composition; it does not independently change the filing channel or establish that a particular Council has been reconstituted.
 
 ## Registration and classification: Sections 7 and 8
 
@@ -101,7 +101,7 @@ S.O. 5575(E) does not appoint a commencement date for Amendment Act section 10. 
 
 The substituted Section 20, effective under the notification on 15 October 2026, requires State Governments to establish an adequate number of Councils in addition to existing Councils, through notifications specifying locations, jurisdiction and areas. It also requires regular meetings and enables provision of appropriate infrastructure and personnel.
 
-The substituted Section 21 is scheduled to commence on 15 December 2026. It retains a three-to-five-member composition and specifies a Chairperson not below Joint Director rank, representation from micro or small industry or enterprise associations, and at least one member from the legal field. The State prescribes composition, vacancies and procedures within the statutory framework. A statutory direction to establish Councils is not proof that each new Council has actually been constituted and is accepting references.
+The substituted Section 21 is in force from 15 December 2026. It retains a three-to-five-member composition and specifies a Chairperson not below Joint Director rank, representation from micro or small industry or enterprise associations, and at least one member from the legal field. The State prescribes composition, vacancies and procedures within the statutory framework. A statutory direction to establish Councils is not proof that each new Council has actually been constituted and is accepting references. The saving in section 17 of the Amendment Act preserves earlier actions and notifications only insofar as consistent with the amended law, unless revoked. Check applicable State rules, constitution notifications and case-specific allocation before drawing conclusions about an existing Council or proceeding. No new filing channel follows from section 12 alone.
 
 ## Penalties and adjudication
 
@@ -122,7 +122,7 @@ Amendment Act sections 15 and 16 expand Central and State rule-making powers und
 
 The Bihar Gazette dated 29 October 2026 (Extraordinary No. 1320) publishes revised MSEFC Rules that supersede the 2007 Rules and provide for District Councils and a State Apex Council. Rule 9 allocates references involving a supplier officially addressed in Bihar to the relevant District Council when the buyer is within Bihar, and to the State Council when any buyer is outside Bihar (including mixed-buyer references). Rule 14 introduces a processing-fee reference to the Fourth Schedule of the Arbitration and Conciliation Act, 1996. The [MSME arbitration fees guide](/updates/msme-arbitration-fees-msefc-filing-charges.html) explains the model fee calculations and implementation qualifications.
 
-The published Rules expressly state immediate effect from Gazette publication under Rule 1(ii). The State Council and District Council allocation is set out in Rule 9, and physical filing remains an option under Rule 10. Confirm actual constitution, filing arrangements and any case-specific directions before relying on the new allocation. The published Rules also reproduce several features of the enacted Central changes to mediation, arbitration, enforcement, challenge jurisdiction and Council composition. Their publication does not itself commence the corresponding Central provisions. Assess delegated legislative authority, compatibility with operative Central law, actual constitution of Councils and the applicable transition on a provision-by-provision basis. Do not assume either automatic validity of every procedure or invalidity of the whole instrument without legal analysis.
+The published Rules expressly state immediate effect from Gazette publication under Rule 1(ii). The State Council and District Council allocation is set out in Rule 9, and physical filing remains an option under Rule 10. Confirm actual constitution, filing arrangements and any case-specific directions before relying on the new allocation. The published Rules also reproduce several features of the enacted Central changes to mediation, arbitration, enforcement, challenge jurisdiction and Council composition. Their publication does not itself commence the corresponding Central provisions: section 12 is operative under S.O. 5575(E) from 15 December 2026, whereas commencement of sections 8–10 has not been verified. Assess delegated legislative authority, compatibility with operative Central law, actual constitution of Councils and the applicable transition on a provision-by-provision basis. Do not assume either automatic validity of every procedure or invalidity of the whole instrument without legal analysis.
 
 Read our [Bihar MSEFC procedure update](/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html).
 
@@ -136,7 +136,7 @@ For ongoing Council cases or award challenges, identify the exact commencement p
 
 ### Is the whole MSMED Amendment Act, 2026 in force?
 
-No single commencement date applies to the entire Act under S.O. 5575(E). It commences the specified provisions from 15 October, schedules section 12 for 15 December and does not appoint dates for sections 8–10.
+No single commencement date applies to the entire Act under S.O. 5575(E). It commences the specified provisions from 15 October and section 12 from 15 December 2026; it does not appoint dates for sections 8–10.
 
 ### Has the 45-day payment limit changed?
 
