@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-source-intake",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "c1e680a0adcb02f9e7fb0f8da55f0fc3644e3a16",
+  "records": [
+    {
+      "filename": "248775.pdf",
+      "gazetteId": "CG-DL-E-15092023-248775",
+      "title": "Mediation Act, 2023, Act 32 of 2023",
+      "issue": 35,
+      "date": "2023-09-15",
+      "pages": 30,
+      "bytes": 193131,
+      "sha256": "2ab4a2e74b0a6d8c74af2b370546b9f6780a66940b4eb68d40c90b6cb234d3fc",
+      "matchesEarlierRecordedSuppliedFingerprint": true,
+      "relevantPages": [
+        19,
+        25,
+        26
+      ],
+      "url": "https://egazette.gov.in/WriteReadData/2023/248775.pdf"
+    },
+    {
+      "filename": "249053.pdf",
+      "gazetteId": "CG-DL-E-29092023-249053",
+      "title": "Gazette issue containing Constitution (One Hundred and Sixth Amendment) Act, 2023 and Mediation Act corrigenda",
+      "issue": 36,
+      "printedDate": "2023-09-28",
+      "pages": 3,
+      "bytes": 382572,
+      "sha256": "76da4ba0719242a32937681adda0c5bc4c00352d653e1f1c401d4a663be79927",
+      "relevantPages": [
+        3
+      ],
+      "url": "https://egazette.gov.in/WriteReadData/2023/249053.pdf"
+    }
+  ],
+  "signatureDiagnostics": {
+    "tool": "pdfsig (local)",
+    "signer": "Kshitiz Mohan, Government of India Press",
+    "hashAlgorithm": "SHA1",
+    "signedRangesCoverDocument": true,
+    "result": "Signature is Invalid for both supplied PDFs",
+    "interpretation": "Do not infer tampering or establish authenticity from this diagnostic alone; cause unverified, independent cryptographic validation and official byte comparison pending."
+  },
+  "disposition": "Supplied binaries readable and fingerprinted; source text corroborates previously documented amendment gateways and corrigenda. No original Gazette of S.O. 5674(E) supplied. No new commencement finding, rights clearance, PDF hosting or public release. Only metadata committed; files remain user-supplied attachments."
+}
