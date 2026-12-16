@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "acb90a912e02bfe86ba1c45be28c6268a9782def",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.6-CLAUSE-REVIEW-SECTIONS-34-43.json",
+      "blobSha": "f9e72594c9f354cf9dba24ce34efbb2d32dbb8e3"
+    },
+    "partIA": {
+      "path": "docs/planning/LIB-018E.4B-PART-IA-RECONCILIATION.json",
+      "blobSha": "623783180ad77a3009bced4fa8426b5be32a1053"
+    },
+    "mediation": {
+      "path": "docs/planning/LIB-018E.5B-MEDIATION-SUPPLIED-SOURCE-INTAKE.json",
+      "blobSha": "34116daf6f44a42519458c5132f260a6cc751575"
+    }
+  },
+  "reviewScope": "National Part IA, sections 43A–43M including exact statutory identifier 43-I. Manual comparison of selected candidate against extracted enacted amendment passages, not a rendered word-for-word certificate.",
+  "sources": [
+    {
+      "id": "2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf?v=20261118093950",
+      "pinpoint": "Act 33 of 2019 s10, printed pp4–7",
+      "verification": "Official extracted text reopened; court-hosted Gazette reproduction cross-checked. Four screenshot attempts on court-hosted compilation failed."
+    },
+    {
+      "id": "2019-corroboration",
+      "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Arbitration%20and%20Conciliation%20Act%2C%201996..pdf#page=49",
+      "pinpoint": "Appended Gazette printed pp4–7",
+      "verification": "Extracted text retrieved; screenshots failed."
+    },
+    {
+      "id": "2021",
+      "url": "https://prsindia.org/files/bills_acts/acts_parliament/2021/Arbitration%20and%20Conciliation%20%28Amendment%29%20Act%2C%202021.pdf",
+      "pinpoint": "Gazette Act 3 of 2021 ss1(2),3,4, pp1–2",
+      "verification": "Extracted Gazette reproduction checked; both screenshots failed; official Gazette indexed identifier 225832 corroborated."
+    },
+    {
+      "id": "commencement",
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2026/07/0dfa60281b29241dc24ced1526f11b1c.pdf",
+      "pinpoint": "S.O. 4486(E), Gazette issue 4315, CG-DL-E-12102023-249358, p2",
+      "verification": "Official extracted notification checked; screenshot failed."
+    },
+    {
+      "id": "ls1223",
+      "url": "https://sansad.in/getFile/loksabhaquestions/annex/187/AU1223_4eBX84.pdf?source=pqals",
+      "pinpoint": "6 Feb 2026, answer (a),(b), p2",
+      "verification": "Official extracted text and rendered p2 rechecked."
+    },
+    {
+      "id": "529",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=529_english_aci.pdf&type=rule",
+      "pinpoint": "G.S.R.529(E), notification, rule 1, file A-60011/152/2019-Admn.III(LA)",
+      "verification": "Official India Code extracted text retrieved; screenshot failed."
+    },
+    {
+      "id": "laying",
+      "url": "https://cms.rajyasabha.nic.in/UploadedFiles/TableOffice/TableBulletin1/257/English_280722.pdf",
+      "pinpoint": "Rajya Sabha Bulletin Part I No.5624, 28 July 2022, item 8(1)–(4), p4",
+      "verification": "Official extracted record checked; screenshot failed."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:43A",
+      "amendmentPages2019": [
+        4
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        26
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "Three definitions matched; statutory marginal heading separately identified. Consolidation uses a full stop after Definitions; typography clearance pending.",
+      "commentaryReview": "Part IA definitions only, not proof of actual establishment or appointment.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43B",
+      "amendmentPages2019": [
+        4
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        26
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "All four subsections matched: separate establishment notification, corporate capacity, Delhi head office and prior approval for other offices.",
+      "commentaryReview": "Distinguish statutory commencement from separate establishment and constitution; preserve dated parliamentary evidence.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43C",
+      "amendmentPages2019": [
+        4,
+        5
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        26,
+        27
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "All seven membership clauses, three-year tenure, 70/67-year age ceilings and both rule-dependent provisions matched. Retain unusual enacted punctuation and ex officio distinctions; dash typography pending.",
+      "commentaryReview": "Distinguish statutory composition from actual appointed personnel; cross-link G.S.R. 527(E), 529(E).",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43D",
+      "amendmentPages2019": [
+        5
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        27,
+        28
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "General duty and twelve clauses matched 2019 wording. Preserve mediation/conciliation references in selected research version pending proof of Mediation Act s61 commencement; earlier supplied Gazette p25 supports separate enacted variant.",
+      "commentaryReview": "Distinguish statutory policy functions from operations; no claim that Council grading or depository is functioning.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43E",
+      "amendmentPages2019": [
+        6
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        28
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "All three non-invalidity grounds matched; preserve merits qualification in clause (c).",
+      "commentaryReview": "No blanket immunity or validation of unconstituted Council.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43F",
+      "amendmentPages2019": [
+        6
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        28
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "Resignation and full-time holdover proviso matched.",
+      "commentaryReview": "Three months from notice receipt, successor taking office or term expiry, whichever earlier, unless earlier release permitted; distinguish part-time member.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43G",
+      "amendmentPages2019": [
+        6
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        28
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "Six grounds and subsection (2) matched, including printed commas; do not grammatical-correct enacted wording.",
+      "commentaryReview": "Supreme Court inquiry on reference required for grounds (d) and (e); not for every removal ground.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43H",
+      "amendmentPages2019": [
+        6
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        28
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "Expert/committee authority matched including unusual comma after may.",
+      "commentaryReview": "Distinct from tribunal-appointed experts under s26; regulatory terms not certified.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43-I",
+      "amendmentPages2019": [
+        6
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        28
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "Grading criteria matched; hyphen in identifier retained.",
+      "commentaryReview": "No verified current grading list or operational regulations; distinguish enacted but unverified commencement of 2019 s3 appointment mechanism.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43J",
+      "amendmentPages2019": [
+        6
+      ],
+      "amendmentPages2021": [
+        1,
+        2
+      ],
+      "consolidationPages": [
+        29
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "2019 original text and proviso compared as historical enacted variant; selected text matches substituted 2021 s3 and heading. No original Eighth Schedule eligibility wording selected.",
+      "commentaryReview": "2021 deemed date 4 Nov 2020 precedes Part IA commencement 12 Oct 2023. Preserve separate enacted versions; no inference of earlier operation or current accreditation regulations.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43K",
+      "amendmentPages2019": [
+        6
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        29
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "Electronic depository provision matched.",
+      "commentaryReview": "Regulatory conditions and actual existence/access not established; preserve s42A confidentiality and distinguish publication rights.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43L",
+      "amendmentPages2019": [
+        7
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        29
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "Regulation-making provision matched.",
+      "commentaryReview": "Council regulations distinct from government rules; consultation and consistency requirements.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:43M",
+      "amendmentPages2019": [
+        7
+      ],
+      "amendmentPages2021": [],
+      "consolidationPages": [
+        29
+      ],
+      "textReviewStatus": "wording-matched-extracted-amendment-text",
+      "finding": "All five subsections matched.",
+      "commentaryReview": "CEO/secretariat statutory scheme, government rules and Council regulations distinguished; cross-link G.S.R. 528(E),530(E). No actual appointments certified.",
+      "proposedCorrectionIds": [],
+      "visualClearance": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [],
+  "subordinateRuleIntake": {
+    "date": "2022-07-09",
+    "rules": [
+      {
+        "notification": "G.S.R. 527(E)",
+        "parent": "43C(3)",
+        "status": "previous primary-text lead; Rajya Sabha laying corroborated"
+      },
+      {
+        "notification": "G.S.R. 528(E)",
+        "parent": "43M(2)",
+        "status": "previous primary-text lead; Rajya Sabha laying corroborated"
+      },
+      {
+        "notification": "G.S.R. 529(E)",
+        "parent": "43C(4)",
+        "title": "Arbitration Council of India (Travelling and other Allowances Payable to Part-time Members) Rules, 2022",
+        "fileNumber": "A-60011/152/2019-Admn.III(LA)",
+        "status": "primary India Code locator and extracted notification verified; previously unidentified number resolved; full visual and legal operation review pending"
+      },
+      {
+        "notification": "G.S.R. 530(E)",
+        "parent": "43M(4)–(5)",
+        "status": "previous primary-text lead; Rajya Sabha laying corroborated"
+      }
+    ],
+    "laying": "Rajya Sabha record of laying all four under s84(2), 28 July 2022; Lok Sabha laying and statutory period not independently certified. No inference of complete parliamentary compliance or of operational Council.",
+    "operation": "All predate Part IA commencement. Rule 1 publication-date language does not itself establish operational Council; review General Clauses Act s22 and enabling-law commencement, later changes and applicability. No public instrument approval."
+  },
+  "implementation": {
+    "latestVerifiedPrimaryStatus": "6 February 2026 Lok Sabha answer records Council not yet constituted. Earlier 29 January 2026 Rajya Sabha evidence retained.",
+    "searchDate": "2026-12-16",
+    "searchScope": "Targeted official-domain, Parliamentary and Gazette indexed searches for later establishment/constitution evidence; no later primary confirmation found. Secondary Oct 2026 commentary corroborates but not primary evidence.",
+    "currentStatus": "No subsequent establishment, constitution, grading or regulatory operation certified. Not an exhaustive negative search.",
+    "distinctBodies": "IIAC is separate; do not confuse with Arbitration Council or Mediation Council."
+  },
+  "checks": {
+    "nationalReviewed": 13,
+    "cumulativeNationalReviewed": 62,
+    "wordingMatchedExtracted": 13,
+    "visualClearance": 0,
+    "proposedCorrections": 0,
+    "cumulativeNewCorrections": 28,
+    "subordinateRuleIdentities": 4,
+    "newPrimaryRuleLocator": 1,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Full rendered Gazette comparison, typography and exact version/currency clearance. Confirm Mediation Act s61 commencement and 2019 s2/s3 separately.",
+    "Investigate post-6 February 2026 Council implementation, rule commencement and both-House laying evidence; no automatic rights or release.",
+    "Continue national Part II sections 44–60, retaining New York and Geneva Convention regimes separately."
+  ],
+  "releaseEnabled": false
+}
