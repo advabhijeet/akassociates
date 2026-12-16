@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "2898bdf545e7e687368b81889cf053264d967229",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.4-CLAUSE-REVIEW-SECTIONS-17-25.json",
+      "blobSha": "7b072fd0da9f6b42f554815b2a7594c6ebd402e8"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  },
+  "reviewScope": "National sections 26–33 including 29A,29B,31A. Supplied original PDF SHA-256 independently matched intake; pages 11–14 rendered at 180 dpi and directly inspected. No OCR rerun.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "verification": "rendered pages inspected; existing extraction not trusted alone"
+    },
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "pinpoint": "Act 3 of 2016 ss14–17, pp6–9",
+      "verification": "official extracted text checked; all four screenshot attempts failed"
+    },
+    {
+      "id": "2019",
+      "url": "https://egazette.gov.in/WriteReadData/2019/210414.pdf?v=20261118093950",
+      "pinpoint": "Act 33 of 2019 s6, p3",
+      "verification": "official indexed extracted text checked; screenshot failed; direct open failed"
+    },
+    {
+      "id": "rohan",
+      "url": "https://api.sci.gov.in/supremecourt/2023/41496/41496_2023_2_1501_55557_Judgement_12-Sep-2024.pdf",
+      "pinpoint": "2024 INSC 686, paras3,5–7,16–17, footnotes15–16; printed p6 rendered",
+      "verification": "official extracted text and rendered p6 checked; judicial reproduction is not substitution for Gazette typography"
+    },
+    {
+      "id": "interest",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1724/4/a1978-14.pdf#page=2",
+      "pinpoint": "Interest Act 1978 s2(b)",
+      "verification": "official indexed extracted definition checked; no independent PDF visual or RBI direction/rate determination"
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:26",
+      "originalPages": [
+        11
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        16
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All three subsections and (1)(a),(b) visually compared. Original body confirms expert provision despite defective later contents omission.",
+      "commentaryReview": "Retain expert provision; distinguish 2015 amending Act s26. Expert questioning and access to underlying materials subject to statutory conditions.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:27",
+      "originalPages": [
+        11,
+        12
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        16,
+        17
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All six subsections visually compared. Original clause (2)(a) terminal punctuation appears comma whereas consolidation uses semicolon; record as typography uncertainty, no silent alteration.",
+      "commentaryReview": "Party requires tribunal approval; court competence, evidence request particulars and processes; penalties under (5) by court on tribunal representation, not unlimited tribunal contempt power.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:28",
+      "originalPages": [
+        12
+      ],
+      "amendmentPages2015": [
+        6
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        17
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Original (1),(2) visually matched apart from fused Latin expression; clause (1)(b)(iii) reference to clause (a) is indeed original. Substituted (3) matches extracted 2015 s14, not fully visually cleared.",
+      "commentaryReview": "Explain domestic/ICA choice-of-law distinction; preserve anomalous printed cross-reference and explain contextual issue, no invented corrigendum. Distinguish express equity authority and amended contract/trade usage standard.",
+      "proposedCorrectionIds": [
+        1
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:29",
+      "originalPages": [
+        12
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        17
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both subsections visually match.",
+      "commentaryReview": "Majority of all members absent contrary agreement; procedural authority to presiding arbitrator requires stated authorization.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:29A",
+      "originalPages": [],
+      "amendmentPages2015": [
+        6,
+        7
+      ],
+      "amendmentPages2019": [
+        3
+      ],
+      "consolidationPages": [
+        17,
+        18
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "2015 s15 and 2019 s6 extracted passages compared; candidate retains both 2019 provisos and replacement subsection (1). Official Gazette extracted full stop after section 23 and first proviso matches candidate; Rohan Builders rendered p6 and extracted paras3–7 reproduce colon. Record competing typography, do not reverse prior correction without rendered Gazette. Do not import judicial paraphrase of s29A(9) filing date: statutory clock runs from service of notice on opposite party.",
+      "commentaryReview": "Domestic 12 months from completion of pleadings, up to six months by consent, court extension for sufficient cause; ICA endeavour distinct. Subsection (2) incentive and s29B(4) use entering upon reference, not pleadings completion. Earlier definition limited to replaced s29A(1); do not automatically transplant it. Rohan Builders 2024 INSC 686 paras5–7,16–17: post-expiry application maintainable, discretion and sufficient cause; verify Velusamy and later treatment separately.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:29B",
+      "originalPages": [],
+      "amendmentPages2015": [
+        7
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        18,
+        19
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "All six subsections compared with extracted 2015 insertion; spacing and punctuation proposals. No visual clearance.",
+      "commentaryReview": "Written agreement before or at appointment, documentary process and oral hearing exceptions, six months from entering upon reference; s29A(3)–(9) applies on default; fees by agreement.",
+      "proposedCorrectionIds": [
+        2,
+        3
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:30",
+      "originalPages": [
+        12
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        19
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All four subsections visually compared.",
+      "commentaryReview": "Consent to settlement process distinct from agreed-terms award; retain section 31 and same status/effect; subsequent mediation law dependencies remain separate.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:31",
+      "originalPages": [
+        13,
+        14
+      ],
+      "amendmentPages2015": [
+        7,
+        8
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        19,
+        20
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "Original (1)–(7)(a) visually match; original (7)(b) and (8) historical verified. 2015 s16 substitutes (7)(b) plus interest Explanation and whole (8); candidate retains correct amended selections and historical costs fragment. Act numbers as margin references in Gazette; presentation review pending.",
+      "commentaryReview": "Separate pre-award and post-award interest, express award direction, date of award and payment; Interest Act s2(b) benchmark not automatically repo rate. Original 18% and costs Explanation historical. Limited modification and reasons jurisprudence review pending.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:31A",
+      "originalPages": [],
+      "amendmentPages2015": [
+        8,
+        9
+      ],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        20,
+        21
+      ],
+      "textReviewStatus": "partial-extracted-amendment-comparison",
+      "finding": "All five subsections and Explanation checked against 2015 s17 extracted text. Counter claim spacing differs; original prints Code of Civil Procedure,1908 with marginal Act number, retain provenance and defer general citation normalization.",
+      "commentaryReview": "General costs-follow-event rule conditional on decision to award costs, written reasons for departure; s(3) factors, s(4) orders including interest on costs, s(5) post-dispute agreement condition. Separate model fee schedule from final cost allocation.",
+      "proposedCorrectionIds": [
+        4
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:32",
+      "originalPages": [
+        14
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        21
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All three subsections visually match.",
+      "commentaryReview": "Withdrawal exception requires respondent objection and recognized legitimate interest; final award or statutory termination order; ss33 and34(4) express qualifications.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:33",
+      "originalPages": [
+        14
+      ],
+      "amendmentPages2015": [],
+      "amendmentPages2019": [],
+      "consolidationPages": [
+        21
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All seven subsections visually compared; source OCR errors in numbering and words not imported.",
+      "commentaryReview": "Distinguish party request 30 days from receipt (unless agreed otherwise where stated), tribunal own initiative 30 days from award, additional award 60 days from request, s33(6) extension limited to specified tribunal periods; s34(3) timing and judicial review to be separately checked.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "number": "28",
+      "before": "ex aequoet bono",
+      "after": "ex aequo et bono",
+      "basis": "Original rendered Gazette p12; spacing within Latin expression",
+      "qualification": "visual corroboration",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "number": "29B",
+      "before": "provisions of sub- sections (3)",
+      "after": "provisions of sub-sections (3)",
+      "basis": "Act 3 of 2016 s15, printed p7 extracted text",
+      "qualification": "visual verification pending",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "number": "29B",
+      "before": "under sub-section (1):—",
+      "after": "under sub-section (1):",
+      "basis": "Act 3 of 2016 s15, printed p7 extracted text",
+      "qualification": "punctuation; visual verification pending",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 4,
+      "number": "31A",
+      "before": "a frivolous counterclaim leading",
+      "after": "a frivolous counter claim leading",
+      "basis": "Act 3 of 2016 s17, printed p8 extracted text",
+      "qualification": "word spacing; visual verification pending",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "dependencyNotes": [
+    {
+      "affected": [
+        "28"
+      ],
+      "finding": "Cross-reference anomaly in original enacted text retained, no silent correction."
+    },
+    {
+      "affected": [
+        "29A",
+        "29B"
+      ],
+      "finding": "Distinguish pleadings-completion and entering-upon-reference clocks; clarify differing source punctuation and statutory s29A(9) service trigger."
+    },
+    {
+      "affected": [
+        "31"
+      ],
+      "finding": "Interest Act 1978 s2(b) benchmark dependency; no specific rate certified. Historical 18% and costs explanation not selected."
+    }
+  ],
+  "checks": {
+    "nationalReviewed": 11,
+    "cumulativeNationalReviewed": 37,
+    "wordingMatched": 6,
+    "proposedCorrections": 4,
+    "cumulativeNewCorrections": 25,
+    "uniqueTargets": true,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Acquire rendered amendment pages, resolve punctuation and statutory marginal citation conventions; confirm subsequent currency and judicial treatment.",
+    "Apply only reviewed overlays in separate candidate; no source mutation. Continue sections 34–43 including 42A and 42B."
+  ],
+  "releaseEnabled": false
+}
