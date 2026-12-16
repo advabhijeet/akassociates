@@ -1,18 +1,18 @@
 ---
 slug: women-reservation-delimitation-act-2026
-title: "Women's Reservation and Delimitation Act, 2026: What Has Changed and When Will Reservation Take Effect?"
-seoTitle: "Women's Reservation & Delimitation Act 2026 Explained | Chambers of AK"
+title: "Women's Reservation and Delimitation in 2026: What Has Changed and When Will Reservation Take Effect?"
+seoTitle: "Women's Reservation & Delimitation 2026 | Chambers of AK"
 description: "Understand the 107th Amendment, Delimitation Act 2026, Union Territory changes, seat expansion, and the commencement and duration of women’s reservation."
 excerpt: "The three December enactments commenced on 12 December 2026. Understand delimitation, seat allocation, Union Territory changes and the fifteen-year reservation period running from 16 April 2026."
 category: "Legal Update"
 tags: ["Constitutional Law", "Article 334A", "Delimitation", "Parliament", "Women's Reservation", "Legislative Assemblies", "Constitutional Amendment"]
 author: "Chambers of AK"
-published: "2026-12-15T00:00:00+05:30"
-modified: "2026-12-15T00:00:00+05:30"
+published: "2026-12-16T00:00:00+05:30"
+modified: "2026-12-16T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-women-reservation-delimitation-act-2026.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-women-reservation-delimitation-act-2026-640.jpg"
 imageAlt: "Editorial watercolour illustration of women legislators, Parliament, law books and abstract constituency shapes; not an official electoral map"
-draft: true
+draft: false
 ---
 
 ## The law is in force, but reservation requires delimitation
