@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-bihar-section-43-uttar-pradesh-section-2-reconciliation",
+  "preparedOn": "2026-12-16",
+  "baseCommit": "21c186579b9d7fedd8330713e9b26cb9e3670cd8",
+  "inputs": {
+    "national": {
+      "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+      "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae"
+    },
+    "territorial": {
+      "path": "docs/planning/LIB-018E.5H.4-CONSOLIDATED-TERRITORIAL-TRANSCRIPTION-REGISTER.json",
+      "blobSha": "a03e53c59963bd92a3989ef1c274c1bde41c5c00"
+    },
+    "sections8A8B": {
+      "path": "docs/planning/LIB-018E.5I.4-TERRITORIAL-SECTIONS-8A-8B-RECONCILIATION.json",
+      "blobSha": "4327ab1b70d927ff6bd8a3d337617a63628c5ff8"
+    }
+  },
+  "scope": "Targeted two State variants, national anchors and related authorities. National texts not altered; no Jharkhand variant created. No final legal currency or forum certification.",
+  "sources": [
+    {
+      "id": "bihar-act",
+      "url": "https://www.legitquest.com/act/arbitration-and-conciliation-bihar-amendment-act-1999/22B4",
+      "pinpoint": "ss1(a)–(c),2(a), publication footnote",
+      "verification": "Fresh full secondary HTML read. Short title 1999, Act 20 of 2002, commencement on publication and reported Gazette 9 December 2002. Original Gazette and assent record not acquired."
+    },
+    {
+      "id": "bihar-compiler",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile#page=28",
+      "pinpoint": "State amendment following s43, printed p28",
+      "verification": "Official indexed text corroborates omission; no fresh rendered verification of this page."
+    },
+    {
+      "id": "bihar-reorg",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2001/1/A2000-30.pdf",
+      "pinpoint": "s84–85 printed p25; s86 printed p26",
+      "verification": "Official text read; printed p25 visually inspected. s84 preserves laws in force immediately before appointed day; s85 concerns pre-appointed-day law. No successor adoption inferred."
+    },
+    {
+      "id": "appointed-day",
+      "url": "https://www.indiacode.nic.in/indiacode/handle/123456789/2001?view_type=browse",
+      "pinpoint": "notification metadata, 15 November 2000",
+      "verification": "Official metadata corroborated by indexed reproduction of S.O.829(E). Original notification not authenticated."
+    },
+    {
+      "id": "up-gazette",
+      "url": "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1970/1970UP14.pdf",
+      "pinpoint": "PDF pp12–14, printed pp2–4, Gazette Extraordinary 19 December 2019, No.2209(2)/LXXIX-V-1-19-1(ka)-9-2019",
+      "verification": "Three rendered pages freshly inspected; Hindi s4, English s4 and statement of objects. English assent date 29 November 2019 and full replacement match H1. PRS-hosted reproduction; original official binary not authenticated."
+    },
+    {
+      "id": "up-secondary",
+      "url": "https://www.legitquest.com/act/the-civil-laws-uttar-pradesh-amendment-act-2019/1057A",
+      "pinpoint": "s4",
+      "verification": "Indexed secondary 'to the decide' rejected against visually verified Gazette 'to decide'."
+    },
+    {
+      "id": "up-gca",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15732/1/1of1904english.pdf",
+      "pinpoint": "PDF p8, printed p16, s5(1)(b), s5(2)",
+      "verification": "Official text and rendered p16 independently checked. Absent specified commencement, post-Constitution UP Act operates when assent first published; supports 19 December 2019 on available Gazette evidence."
+    },
+    {
+      "id": "jaycee",
+      "url": "https://www.livelaw.in/pdf_upload/860-jaycee-housing-pvt-ltd-v-registrar-general-orissa-high-court-19-oct-2022-440255.pdf",
+      "title": "Jaycee Housing Pvt Ltd v Registrar (General), Orissa High Court",
+      "citation": "2022 INSC 1119",
+      "decisionDate": "2022-10-19",
+      "pinpoint": "paras 10–11",
+      "verification": "Full reproduced judgment relevant passage read; official SCI indexed judgment identified, screenshot of reproduced PDF failed. Odisha designation and central-law conflict, not adjudication of later assented UP amendment."
+    },
+    {
+      "id": "jaycee-official",
+      "url": "https://api.sci.gov.in/supremecourt/2022/14253/14253_2022_5_1503_39128_Judgement_19-Oct-2022.pdf",
+      "verification": "Official indexed judgment identified, not independently rendered."
+    },
+    {
+      "id": "colonizers",
+      "url": "https://allahabadhighcourt.in/ILR/ilr-2025/Oct2025.pdf",
+      "title": "Abha Gupta v Shri Colonizers and Developers Pvt Ltd",
+      "pinpoint": "10 All. 192–193, paras16,18,20, ILR headnote and judgment extraction; award 6 April 2018",
+      "verification": "Official court-hosted law report extracted; screenshot failed. Applies national ICA limb for execution of India-seated award; no express analysis of 2019 UP amendment independently verified. Award predates amendment. Subsequent appeal must be assessed separately."
+    },
+    {
+      "id": "colonizers-appeal",
+      "url": "https://allahabadhighcourt.in/ILR/ilr-2025/Dec2025.pdf",
+      "title": "Shri Colonizers and Developers Pvt Ltd v Abha Gupta",
+      "pinpoint": "12 All. 164 onward, official indexed headnote",
+      "verification": "Official ILR indexed passage identifies subsequent appeal on execution forum; full disposition and treatment of 2019 amendment not verified; research lead only."
+    },
+    {
+      "id": "kaiser",
+      "url": "https://theindianlaw.in/judgments/2002_INSC_406",
+      "title": "Kaiser-I-Hind Pvt Ltd v National Textile Corporation",
+      "citation": "(2002) 8 SCC 182",
+      "verification": "Indexed judgment includes majority and contrary reasoning; cited only for need to assess scope of assent and identified repugnancy, not blanket priority. Full opinion and later treatment require verification."
+    },
+    {
+      "id": "sonali",
+      "url": "https://api.sci.gov.in/supremecourt/2024/5361/5361_2024_7_1501_62435_Judgement_17-Jul-2025.pdf",
+      "title": "M/s Sonali Power Equipments Pvt Ltd v Chairman, Maharashtra State Electricity Board, Mumbai",
+      "citation": "2025 INSC 864",
+      "decisionDate": "2025-07-17",
+      "pinpoint": "paras42–43,48–52",
+      "verification": "Official PDF text read including conclusion; screenshot failed. Affirmed Silpi on arbitration; distinguishes conciliation; no ruling on Bihar omission."
+    },
+    {
+      "id": "silpi",
+      "url": "https://theindianlaw.in/judgments/2021_INSC_314",
+      "title": "Silpi Industries v Kerala State Road Transport Corporation",
+      "decisionDate": "2021-06-29",
+      "verification": "Indexed judgment and subsequent official Sonali discussion corroborate limitation in MSMED s18(3) arbitration; no independent full visual check."
+    }
+  ],
+  "records": [
+    {
+      "identity": "territorial-variant:bihar:43",
+      "territory": "bihar",
+      "number": "43",
+      "baseIdentity": "section:india:43",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "instrument": "Arbitration and Conciliation (Bihar Amendment) Act, 1999 (Bihar Act 20 of 2002), s2",
+      "commencementCandidate": "2002-12-09",
+      "sourceRefs": [
+        "bihar-act",
+        "bihar-compiler",
+        "bihar-reorg",
+        "appointed-day",
+        "kaiser",
+        "sonali",
+        "silpi"
+      ],
+      "priorNationalCandidate": "43. Limitations.—(1) The Limitation Act, 1963 (36 of 1963), shall apply to arbitrations as it applies to proceedings in court.\n\n(2) For the purposes of this section and the Limitation Act, 1963 (36 of 1963), an arbitration shall be deemed to have commenced on the date referred to in section 21.\n\n(3) Where an arbitration agreement to submit future disputes to arbitration provides that any claim to which the agreement applies shall be barred unless some step to commence arbitral proceedings is taken within a time fixed by the agreement, and a dispute arises to which the agreement applies, the Court, if it is of opinion that in the circumstances of the case undue hardship would otherwise be caused, and notwithstanding that the time so fixed has expired, may on such terms, if any, as the justice of the case may require, extend the time for such period as it thinks proper.\n\n(4) Where the Court orders that an arbitral award be set aside, the period between the commencement of the arbitration and the date of the order of the Court shall be excluded in computing the time prescribed by the Limitation Act, 1963 (36 of 1963), for the commencement of the proceedings (including arbitration) with respect to the dispute so submitted.",
+      "operation": {
+        "type": "omit",
+        "start": 295,
+        "end": 880,
+        "before": "\n\n(3) Where an arbitration agreement to submit future disputes to arbitration provides that any claim to which the agreement applies shall be barred unless some step to commence arbitral proceedings is taken within a time fixed by the agreement, and a dispute arises to which the agreement applies, the Court, if it is of opinion that in the circumstances of the case undue hardship would otherwise be caused, and notwithstanding that the time so fixed has expired, may on such terms, if any, as the justice of the case may require, extend the time for such period as it thinks proper.",
+        "after": "",
+        "exactMatchCount": 1
+      },
+      "regionalTextCandidate": "43. Limitations.—(1) The Limitation Act, 1963 (36 of 1963), shall apply to arbitrations as it applies to proceedings in court.\n\n(2) For the purposes of this section and the Limitation Act, 1963 (36 of 1963), an arbitration shall be deemed to have commenced on the date referred to in section 21.\n\n(4) Where the Court orders that an arbitral award be set aside, the period between the commencement of the arbitration and the date of the order of the Court shall be excluded in computing the time prescribed by the Limitation Act, 1963 (36 of 1963), for the commencement of the proceedings (including arbitration) with respect to the dispute so submitted.",
+      "candidateStatus": "Provisional corroborated omission; primary Gazette/assent pending.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Retrieve original Bihar Gazette and verify assent, commencement, exact amendment and later history; examine Article 254 and case-specific applicability, successor-State boundaries, special-law limitation and MSMED interplay.",
+        "Confirm primary Gazette and assent, verify any Jharkhand adoption independently; no inference from short-title year; s28 Contract Act, s43(1),(2),(4), s2(4), MSMED ss18,24 and special regime interaction."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:uttar-pradesh:2",
+      "territory": "uttar-pradesh",
+      "number": "2",
+      "baseIdentity": "section:india:2",
+      "baseBlobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+      "instrument": "Civil Laws (Uttar Pradesh Amendment) Act, 2019 (U.P. Act 16 of 2019), s4",
+      "commencementCandidate": "2019-12-19",
+      "presidentialAssent": "2019-11-29",
+      "publicationDate": "2019-12-19",
+      "sourceRefs": [
+        "up-gazette",
+        "up-secondary",
+        "up-gca",
+        "jaycee",
+        "jaycee-official",
+        "colonizers",
+        "colonizers-appeal",
+        "kaiser"
+      ],
+      "priorNationalCandidate": "2. Definitions.—(1) In this Part, unless the context otherwise requires,—\n\n(a) “arbitration” means any arbitration whether or not administered by permanent arbitral institution;\n\n(b) “arbitration agreement” means an agreement referred to in section 7;\n\n(c) “arbitral award” includes an interim award;\n\n(d) “arbitral tribunal” means a sole arbitrator or a panel of arbitrators;\n\n(e) “Court” means—\n\n(i) in the case of an arbitration other than international commercial arbitration, the principal Civil Court of original jurisdiction in a district, and includes the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of a suit, but does not include any Civil Court of a grade inferior to such principal Civil Court, or any Court of Small Causes;\n\n(ii) in the case of international commercial arbitration, the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of a suit, and in other cases, a High Court having jurisdiction to hear appeals from decrees of courts subordinate to that High Court;\n\n(f) “international commercial arbitration” means an arbitration relating to disputes arising out of legal relationships, whether contractual or not, considered as commercial under the law in force in India and where at least one of the parties is—\n\n(i) an individual who is a national of, or habitually resident in, any country other than India; or\n\n(ii) a body corporate which is incorporated in any country other than India; or\n\n(iii) an association or a body of individuals whose central management and control is exercised in any country other than India; or\n\n(iv) the Government of a foreign country;\n\n(g) “legal representative” means a person who in law represents the estate of a deceased person, and includes any person who intermeddles with the estate of the deceased, and, where a party acts in a representative character, the person on whom the estate devolves on the death of the party so acting;\n\n(h) “party” means a party to an arbitration agreement.\n\n(2) This Part shall apply where the place of arbitration is in India:\n\nProvided that subject to an agreement to the contrary, the provisions of sections 9, 27 and clause (a) of sub-section (1) and sub-section (3) of section 37 shall also apply to international commercial arbitration, even if the place of arbitration is outside India, and an arbitral award made or to be made in such place is enforceable and recognised under the provisions of Part II of this Act.\n\n(3) This Part shall not affect any other law for the time being in force by virtue of which certain disputes may not be submitted to arbitration.\n\n(4) This Part except sub-section (1) of section 40, sections 41 and 43 shall apply to every arbitration under any other enactment for the time being in force, as if the arbitration were pursuant to an arbitration agreement and as if that other enactment were an arbitration agreement, except in so far as the provisions of this Part are inconsistent with that other enactment or with any rules made thereunder.\n\n(5) Subject to the provisions of sub-section (4), and save in so far as is otherwise provided by any law for the time being in force or in any agreement in force between India and any other country or countries, this Part shall apply to all arbitrations and to all proceedings relating thereto.\n\n(6) Where this Part, except section 28, leaves the parties free to determine a certain issue, that freedom shall include the right of the parties to authorise any person including an institution, to determine that issue.\n\n(7) An arbitral award made under this Part shall be considered as a domestic award.\n\n(8) Where this Part—\n\n(a) refers to the fact that the parties have agreed or that they may agree, or\n\n(b) in any other way refers to an agreement of the parties, that agreement shall include any arbitration rules referred to in that agreement.\n\n(9) Where this Part, other than clause (a) of section 25 or clause (a) of sub-section (2) of section 32, refers to a claim, it shall also apply to a counterclaim, and where it refers to a defence, it shall also apply to a defence to that counterclaim.",
+      "operation": {
+        "type": "replace",
+        "start": 378,
+        "end": 1286,
+        "before": "(e) “Court” means—\n\n(i) in the case of an arbitration other than international commercial arbitration, the principal Civil Court of original jurisdiction in a district, and includes the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of a suit, but does not include any Civil Court of a grade inferior to such principal Civil Court, or any Court of Small Causes;\n\n(ii) in the case of international commercial arbitration, the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of a suit, and in other cases, a High Court having jurisdiction to hear appeals from decrees of courts subordinate to that High Court;",
+        "after": "(e) 'Court' means the principal Civil Court of original jurisdiction in a district, which shall include the court of the Additional District Judge where so assigned by the District Judge and includes the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of suit, or any Court of Small Causes.",
+        "exactMatchCount": 1
+      },
+      "regionalTextCandidate": "2. Definitions.—(1) In this Part, unless the context otherwise requires,—\n\n(a) “arbitration” means any arbitration whether or not administered by permanent arbitral institution;\n\n(b) “arbitration agreement” means an agreement referred to in section 7;\n\n(c) “arbitral award” includes an interim award;\n\n(d) “arbitral tribunal” means a sole arbitrator or a panel of arbitrators;\n\n(e) 'Court' means the principal Civil Court of original jurisdiction in a district, which shall include the court of the Additional District Judge where so assigned by the District Judge and includes the High Court in exercise of its ordinary original civil jurisdiction, having jurisdiction to decide the questions forming the subject-matter of the arbitration if the same had been the subject-matter of suit, or any Court of Small Causes.\n\n(f) “international commercial arbitration” means an arbitration relating to disputes arising out of legal relationships, whether contractual or not, considered as commercial under the law in force in India and where at least one of the parties is—\n\n(i) an individual who is a national of, or habitually resident in, any country other than India; or\n\n(ii) a body corporate which is incorporated in any country other than India; or\n\n(iii) an association or a body of individuals whose central management and control is exercised in any country other than India; or\n\n(iv) the Government of a foreign country;\n\n(g) “legal representative” means a person who in law represents the estate of a deceased person, and includes any person who intermeddles with the estate of the deceased, and, where a party acts in a representative character, the person on whom the estate devolves on the death of the party so acting;\n\n(h) “party” means a party to an arbitration agreement.\n\n(2) This Part shall apply where the place of arbitration is in India:\n\nProvided that subject to an agreement to the contrary, the provisions of sections 9, 27 and clause (a) of sub-section (1) and sub-section (3) of section 37 shall also apply to international commercial arbitration, even if the place of arbitration is outside India, and an arbitral award made or to be made in such place is enforceable and recognised under the provisions of Part II of this Act.\n\n(3) This Part shall not affect any other law for the time being in force by virtue of which certain disputes may not be submitted to arbitration.\n\n(4) This Part except sub-section (1) of section 40, sections 41 and 43 shall apply to every arbitration under any other enactment for the time being in force, as if the arbitration were pursuant to an arbitration agreement and as if that other enactment were an arbitration agreement, except in so far as the provisions of this Part are inconsistent with that other enactment or with any rules made thereunder.\n\n(5) Subject to the provisions of sub-section (4), and save in so far as is otherwise provided by any law for the time being in force or in any agreement in force between India and any other country or countries, this Part shall apply to all arbitrations and to all proceedings relating thereto.\n\n(6) Where this Part, except section 28, leaves the parties free to determine a certain issue, that freedom shall include the right of the parties to authorise any person including an institution, to determine that issue.\n\n(7) An arbitral award made under this Part shall be considered as a domestic award.\n\n(8) Where this Part—\n\n(a) refers to the fact that the parties have agreed or that they may agree, or\n\n(b) in any other way refers to an agreement of the parties, that agreement shall include any arbitration rules referred to in that agreement.\n\n(9) Where this Part, other than clause (a) of section 25 or clause (a) of sub-section (2) of section 32, refers to a claim, it shall also apply to a counterclaim, and where it refers to a defence, it shall also apply to a defence to that counterclaim.",
+      "candidateStatus": "Rechecked bilingual Gazette reproduction, commencement rule corroborated; constitutional and forum application unresolved.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Exact official Gazette binary and Hindi/English reconciliation; commencement, Article 254, subsequent parliamentary legislation and case law; verify actual court designation, assignment, international arbitration and territorial/temporal scope.",
+        "Confirm original official bilingual binary, scope of presidential reservation/assent, later legislation and direct binding case law; assignment, seat, commercial designation/value, ICA and Small Causes scope must be verified. Follow subsequent Colonizers appeal."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "issues": [
+        "T-07"
+      ],
+      "status": "corroborated-provisional",
+      "finding": "Bihar Act 20 of 2002, short title 1999, reportedly published 9 December 2002 and commenced on publication per s1(c). s2 omits only s43(3); retain numbering (4), statutory limitation and ordinary s21 trigger. No inference of validity of every contractual time bar or removal of other statutory remedies. Primary Gazette and presidential assent not verified.",
+      "sourceRefs": [
+        "bihar-act",
+        "bihar-compiler"
+      ]
+    },
+    {
+      "id": "F2",
+      "issues": [
+        "T-07"
+      ],
+      "status": "source-supported-qualified",
+      "finding": "Jharkhand appointed day 15 November 2000. Bihar Reorganisation Act s84 preserves laws in force immediately before that date; s85 concerns law made before appointed day. Reported amendment commencement postdates appointed day; short title 1999 not proof of operative pre-division law. No automatic inheritance of omission, no negative certification of separate Jharkhand instrument.",
+      "sourceRefs": [
+        "bihar-act",
+        "bihar-reorg",
+        "appointed-day"
+      ]
+    },
+    {
+      "id": "F3",
+      "issues": [
+        "T-07"
+      ],
+      "status": "judicially-corroborated-national",
+      "finding": "Sonali Power Equipments paras42–43,48,51 confirms Silpi: Limitation Act applies to MSMED s18(3) arbitration through s18(3) and s24, rather than exclusion under ACA s2(4). Conciliation under s18(2) is distinct and not subject to Limitation Act; settlement of time-barred debt possible. Acknowledgment under Limitation Act s18 including MSMED s22 disclosures assessed individually. Bihar omission of contractual hardship extension does not remove these rules; judgment not directly construing Bihar amendment.",
+      "sourceRefs": [
+        "sonali",
+        "silpi",
+        "bihar-act"
+      ]
+    },
+    {
+      "id": "F4",
+      "issues": [
+        "T-08"
+      ],
+      "status": "source-supported",
+      "finding": "UP Act 16 of 2019 s4 substitutes entire s2(1)(e). English Gazette records presidential assent 29 November 2019; publication 19 December. UP GCA s5(1)(b) supports commencement on publication absent special clause. Preserve exact reproduced words and punctuation; no national ICA split imported.",
+      "sourceRefs": [
+        "up-gazette",
+        "up-gca",
+        "up-secondary"
+      ]
+    },
+    {
+      "id": "F5",
+      "issues": [
+        "T-08"
+      ],
+      "status": "interpretive-qualified",
+      "finding": "Hindi Gazette p2 supports reading Small Causes Court words as part of hypothetical subject-matter language rather than freestanding grant to every Small Causes Court. English syntax ambiguous; no binding resolution verified. Additional District Judge expressly included where assigned by District Judge, not every ADJ by default. Do not silently reword statute.",
+      "sourceRefs": [
+        "up-gazette"
+      ]
+    },
+    {
+      "id": "F6",
+      "issues": [
+        "T-07",
+        "T-08"
+      ],
+      "status": "unresolved-constitutional",
+      "finding": "Article254 analysis requires actual repugnancy in concurrent field, identified scope of reservation and assent, and subsequent parliamentary enactments. UP assent established but scope vis-a-vis Commercial Courts Act and ICA jurisdiction not settled; Bihar assent not acquired. Neither blanket supersession nor repeal inferred; Kaiser authority lead requires full majority and later-treatment review.",
+      "sourceRefs": [
+        "kaiser",
+        "up-gazette",
+        "bihar-act"
+      ]
+    },
+    {
+      "id": "F7",
+      "issues": [
+        "T-08"
+      ],
+      "status": "judicially-corroborated-qualified",
+      "finding": "Jaycee Housing paras10–11 gives effect to Commercial Courts Act ss3,10,15,21 for domestic commercial arbitration applications/appeals where constituted, despite national s2(1)(e) grade restriction. It addresses Odisha and earlier national definition, not specific later UP assented amendment. Require commercial nature, specified value, local designation, seat/forum and relevant proceeding; no universal forum conclusion.",
+      "sourceRefs": [
+        "jaycee",
+        "jaycee-official"
+      ]
+    },
+    {
+      "id": "F8",
+      "issues": [
+        "T-08"
+      ],
+      "status": "judicial-lead-qualified",
+      "finding": "Abha Gupta official ILR applies national s2(1)(e)(ii) to execution of India-seated ICA award dated 6 April 2018. Subsequent reported appeal identified; no verified direct constitutional decision on UP amendment, no inference of repeal or universal execution rule. Distinguish ICA, domestic award, foreign award, s34, s36 and s47.",
+      "sourceRefs": [
+        "colonizers",
+        "colonizers-appeal"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "identities": [
+        "section:india:2",
+        "section:india:21",
+        "section:india:34",
+        "section:india:43"
+      ],
+      "issue": "Separate statutory limitation, agreement-fixed commencement and award challenge."
+    },
+    {
+      "external": "Contract Act s28; Limitation Act ss18–19; Bihar public works special regime",
+      "issue": "Independent applicability, no automatic extension or bar."
+    },
+    {
+      "external": "MSMED ss18,22,24; Sonali Power Equipments",
+      "issue": "Separate conciliation from arbitration; link into MSMED-first legal currency review."
+    },
+    {
+      "identities": [
+        "section:india:9",
+        "section:india:11",
+        "section:india:29A",
+        "section:india:34",
+        "section:india:36",
+        "section:india:37",
+        "section:india:42",
+        "section:india:47"
+      ],
+      "issue": "Forum-specific statutory routing, seat, designations, assignment, transitional rules and ICA/foreign award distinction."
+    },
+    {
+      "external": "Commercial Courts Act ss3,10,12,15,21; Article254",
+      "issue": "Specified value and statutory conflict, later law and actual court designation."
+    }
+  ],
+  "searchLimitations": [
+    "Original Bihar Gazette and assent not located in targeted public and available-file searches; no exhaustive negative certification. Bihar candidate remains provisional.",
+    "PRS reproduction of UP Gazette visually inspected pp2–4; official original binary and assent reservation file not authenticated. UP GCA and Bihar Reorganisation Act rendered relevant pages verified.",
+    "Judgment screenshots for Sonali, Jaycee and October ILR failed. Later Colonizers appeal identified from indexed report but final disposition not fully read. No comprehensive subsequent-treatment check or direct adjudication of UP amendment found.",
+    "No full CI, rights, independent legal-currency or editorial approval."
+  ],
+  "checks": {
+    "nationalRecordsUnmodified": 114,
+    "territorialRecordsUnmodified": 12,
+    "reviewedIdentities": 2,
+    "sourceRecords": 14,
+    "reversibleOperations": 2,
+    "exactForwardAndReverseReconstruction": true,
+    "upGazetteRenderedPages": 3,
+    "upCommencementRuleRendered": true,
+    "biharReorganisationRendered": true,
+    "biharOriginalGazetteVerified": false,
+    "biharAssentVerified": false,
+    "upAssentCorroborated": true,
+    "jharkhandVariantsCreated": 0,
+    "selectedOperativeCandidates": 0,
+    "legalCurrencyCleared": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "T-07 and T-08 targeted review complete at research level only; source/assent and constitutional/forum questions remain open.",
+    "Next proposed LIB-018E.5I.6 — consolidate five targeted reconciliation registers, classify supported findings and unresolved gates, reconcile source provenance and dependencies before further legal currency work.",
+    "No publication, indexing, deployment, registry changes or public IDs; MSMED-first release policy retained."
+  ],
+  "releaseEnabled": false
+}
