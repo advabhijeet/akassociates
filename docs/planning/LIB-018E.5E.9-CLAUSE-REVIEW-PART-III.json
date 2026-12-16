@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "c272415c81a14060d32e1f1a557a42430573fe29",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.8-CLAUSE-REVIEW-PART-II.json",
+      "blobSha": "bc048c1d54733d3251ac1ebd091a22d64e1693c7"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    },
+    "mediation": {
+      "path": "docs/planning/LIB-018E.5B-MEDIATION-SUPPLIED-SOURCE-INTAKE.json",
+      "blobSha": "34116daf6f44a42519458c5132f260a6cc751575"
+    }
+  },
+  "reviewScope": "National Part III ss61–81. Supplied original and Mediation Act PDF SHA-256 independently matched prior intakes; original rendered pp23–27 and Mediation Act p25 inspected locally at 170 dpi. No OCR rerun.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "verification": "Five rendered pages directly inspected."
+    },
+    {
+      "id": "mediation",
+      "filename": "248775.pdf",
+      "sha256": "2ab4a2e74b0a6d8c74af2b370546b9f6780a66940b4eb68d40c90b6cb234d3fc",
+      "page": 25,
+      "verification": "Rendered Sixth Schedule inspected; prior signature qualification retained."
+    },
+    {
+      "id": "commencement",
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+      "pinpoint": "S.O.4384(E), p2",
+      "verification": "Official extracted text read; screenshot failed; section 61 not listed. Targeted searches did not identify later commencement, not exhaustive."
+    },
+    {
+      "id": "tancem",
+      "url": "https://api.sci.gov.in/supremecourt/2023/3776/3776_2023_1_1501_58592_Judgement_22-Jan-2025.pdf",
+      "pinpoint": "2025 INSC 91, paras4–6,10,19–20; pp4,23–24",
+      "verification": "Official extracted text checked, rendered p4 inspected, p24 screenshot failed. Larger-Bench reference, not final merits determination."
+    },
+    {
+      "id": "tagging",
+      "url": "https://api.sci.gov.in/supremecourt/2024/51072/51072_2024_13_801_64163_Order_12-Sep-2025.pdf",
+      "pinpoint": "12 September 2025, SLP(C) 27460/2024, p1",
+      "verification": "Official extracted order checked; screenshot failed. Tags writ issue with C.A.1016/2025; not a merits determination."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:61",
+      "originalPages": [
+        23
+      ],
+      "consolidationPages": [
+        33
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both subsections match original.",
+      "commentaryReview": "Scope subject to other laws, agreement and statutory exclusion; future replacement is not selected without verified commencement.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:62",
+      "originalPages": [
+        23
+      ],
+      "consolidationPages": [
+        33
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Four subsections compared; spurious comma in (2). Tiny mark after 'within' in (4) uncertain; no correction proposed there.",
+      "commentaryReview": "Written acceptance triggers commencement; silence is not automatic rejection: initiating party may elect after 30 days or specified period and must notify the other in writing. Distinguish statutory MSMED references.",
+      "proposedCorrectionIds": [
+        1
+      ],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:63",
+      "originalPages": [
+        23
+      ],
+      "consolidationPages": [
+        33
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both subsections match; ignore OCR (7) misreading.",
+      "commentaryReview": "One conciliator default; parties may agree two or three; joint action is general rule.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:64",
+      "originalPages": [
+        23
+      ],
+      "consolidationPages": [
+        33,
+        34
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Both subsections and proviso compared; two comma discrepancies.",
+      "commentaryReview": "Separate agreed appointment, institutional assistance, independence and nationality considerations.",
+      "proposedCorrectionIds": [
+        2,
+        3
+      ],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:65",
+      "originalPages": [
+        24
+      ],
+      "consolidationPages": [
+        34
+      ],
+      "textReviewStatus": "punctuation-unresolved",
+      "finding": "Three subsections and Explanation compared. Comma after 'conciliators' in Explanation unclear in scan; retain pending better source.",
+      "commentaryReview": "Exchange statements and evidence; distinguish s70 specific confidentiality proviso. Explanation extends singular expression to multiple conciliators.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:66",
+      "originalPages": [
+        24
+      ],
+      "consolidationPages": [
+        34
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Body matches; original Act numbers marginal, not inline.",
+      "commentaryReview": "Preserve original IEA reference; separately explain BSA repeal/savings and its scope, no automatic legislative rewrite.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:67",
+      "originalPages": [
+        24
+      ],
+      "consolidationPages": [
+        34
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Four subsections match.",
+      "commentaryReview": "Independent impartial settlement assistance; proposals need not be written or reasoned; no adjudicatory power.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:68",
+      "originalPages": [
+        24
+      ],
+      "consolidationPages": [
+        34
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Whole sentence matches.",
+      "commentaryReview": "Parties or conciliator with consent may arrange assistance.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:69",
+      "originalPages": [
+        24
+      ],
+      "consolidationPages": [
+        34,
+        35
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both subsections match.",
+      "commentaryReview": "Joint or separate communication; meeting place after consultation absent agreement.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:70",
+      "originalPages": [
+        24,
+        25
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "punctuation-unresolved",
+      "finding": "Main sentence and proviso match lexically. Mark after 'conciliator' in proviso resembles comma; no patch pending clearer copy.",
+      "commentaryReview": "Ordinary factual substance disclosure versus specifically confidential information; distinguish s75 external confidentiality.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:71",
+      "originalPages": [
+        25
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Full section matches.",
+      "commentaryReview": "Good-faith cooperation and endeavour to comply, not duty to settle.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:72",
+      "originalPages": [
+        25
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Full section matches.",
+      "commentaryReview": "Proposal not concluded agreement.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:73",
+      "originalPages": [
+        25
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All four subsections match.",
+      "commentaryReview": "Correct existing commentary: under (1) conciliator SHALL formulate possible terms when statutory condition is met, MAY reformulate after observations; signed written settlement final and binding; authentication and copies under (4).",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:74",
+      "originalPages": [
+        25
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Full section matches.",
+      "commentaryReview": "Same status and effect as agreed-terms award under s30; establish statutory settlement under s73, not every private compromise.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:75",
+      "originalPages": [
+        25
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Full section matches.",
+      "commentaryReview": "Confidentiality of proceedings and settlement; implementation/enforcement exception; links to ss34,48,57.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:76",
+      "originalPages": [
+        25
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All four termination routes match.",
+      "commentaryReview": "Record mode and date, distinction between conclusion by settlement and unsuccessful termination.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:77",
+      "originalPages": [
+        26
+      ],
+      "consolidationPages": [
+        35
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Fused hyphen spacing corrected.",
+      "commentaryReview": "Revise existing 'should not' to mandatory 'shall not' with express preservation-of-rights exception; no automatic limitation suspension inferred.",
+      "proposedCorrectionIds": [
+        4
+      ],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:78",
+      "originalPages": [
+        26
+      ],
+      "consolidationPages": [
+        35,
+        36
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All three subsections compared; two punctuation discrepancies. Scan faint in (2)(d) and (3) but 'apportionment' visually corroborated against garbled OCR.",
+      "commentaryReview": "Reasonable shared costs, equal allocation unless settlement provides otherwise; own expenses borne separately.",
+      "proposedCorrectionIds": [
+        5,
+        6
+      ],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:79",
+      "originalPages": [
+        26
+      ],
+      "consolidationPages": [
+        36
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All four subsections match except spacing.",
+      "commentaryReview": "Equal advances and supplements; if both parties' deposits not paid in full within thirty days, discretionary suspension or written termination; accounting and refund.",
+      "proposedCorrectionIds": [
+        7
+      ],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:80",
+      "originalPages": [
+        26
+      ],
+      "consolidationPages": [
+        36
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both clauses match.",
+      "commentaryReview": "General restriction subject to contrary party agreement; distinguish statutory MSMED scheme. Mahakali Foods approach and Tamil Nadu Cements 2025 INSC 91 para19(iii) larger-Bench reference require qualified commentary, not a final overruling or blanket rule.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:81",
+      "originalPages": [
+        26,
+        27
+      ],
+      "consolidationPages": [
+        36
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All four prohibited categories match lexically; comma-like mark after 'course' on p27 uncertain, no correction.",
+      "commentaryReview": "Applies even to other disputes; distinguish protected settlement communications from independent evidence.",
+      "proposedCorrectionIds": [],
+      "versionQualification": "2023 replacement enacted; commencement of amending s61 not established by targeted search",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "number": "62",
+      "before": "Conciliation proceedings, shall commence",
+      "after": "Conciliation proceedings shall commence",
+      "basis": "Original supplied Gazette rendered p23; Remove spurious comma.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "number": "64",
+      "before": "Subject to sub-section (2)—",
+      "after": "Subject to sub-section (2),—",
+      "basis": "Original supplied Gazette rendered p23; Restore visible comma before dash.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "number": "64",
+      "before": "in conciliation proceedings, with one conciliator",
+      "after": "in conciliation proceedings with one conciliator",
+      "basis": "Original supplied Gazette rendered p23; Remove spurious comma.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 4,
+      "number": "77",
+      "before": "subject- matter",
+      "after": "subject-matter",
+      "basis": "Original supplied Gazette rendered p26; Repair word spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 5,
+      "number": "78",
+      "before": "witnesses requested by the conciliator with the consent",
+      "after": "witnesses requested by the conciliator, with the consent",
+      "basis": "Original supplied Gazette rendered p26; Restore visible comma.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 6,
+      "number": "78",
+      "before": "and section 68.\n\n(d)",
+      "after": "and section 68;\n\n(d)",
+      "basis": "Original supplied Gazette rendered p26; Restore semicolon between listed items.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 7,
+      "number": "79",
+      "before": "sub-section(2) of section 78",
+      "after": "sub-section (2) of section 78",
+      "basis": "Original supplied Gazette rendered p26; Repair spacing.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "versionDependency": {
+    "instrument": "Mediation Act 32 of 2023, s61 and Sixth Schedule (b)",
+    "sourcePage": 25,
+    "selected": "Retain existing Part III candidate qualified pending commencement and subsequent currency.",
+    "enactedAlternative": [
+      {
+        "number": "61",
+        "heading": "Reference of conciliation in enactments",
+        "summary": "References in other enactments to conciliation under this Act to be construed as mediation under Mediation Act; conciliation under this Act and CPC treated as mediation under clause (h) of section 3."
+      },
+      {
+        "number": "62",
+        "heading": "Saving",
+        "summary": "Conciliation proceedings initiated under former ss61–81 before commencement of Mediation Act continue as if Mediation Act not enacted."
+      }
+    ],
+    "disposition": "No effective-date guess or removal of ss63–81. Do not conflate reference to commencement in saving with actual commencement of amendment. Record ss34,48,57 cross-references and MSMED s18 parallel amendment and later statutory developments separately."
+  },
+  "commentaryCorrections": [
+    {
+      "number": "62",
+      "finding": "Elective treatment of no reply, written notification; not automatic rejection."
+    },
+    {
+      "number": "73",
+      "finding": "Shall formulate when condition satisfied; may reformulate."
+    },
+    {
+      "number": "77",
+      "finding": "Shall not, subject to statutory preservation-of-rights exception."
+    },
+    {
+      "number": "80",
+      "finding": "Distinguish statutory override holding from unresolved larger-Bench question."
+    }
+  ],
+  "judicialDependency": {
+    "authority": "Tamil Nadu Cements Corporation Ltd v MSEFC, 2025 INSC 91",
+    "finding": "Para19(iii) expressly refers same-member conciliation/arbitration question under MSMED s18 read with Arbitration s80; paras4–6 discuss Jharkhand Urja and Mahakali Foods. Tagging order corroborates reference docket. Targeted searches did not establish later larger-Bench decision; no definitive docket status certified. Reference alone does not overrule earlier judgment.",
+    "crossWorkstream": "MSMED LIB-017D and arbitration commentary to reconcile before release; no change to MSMED branch in this pass."
+  },
+  "checks": {
+    "nationalReviewed": 21,
+    "cumulativeNationalReviewed": 100,
+    "wordingMatched": 14,
+    "proposedCorrections": 7,
+    "cumulativeNewCorrections": 43,
+    "uniqueTargets": true,
+    "commentaryCorrections": 4,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Resolve scan punctuation uncertainties and complete legal currency, judicial and rights review; check subsequent larger-Bench outcome and commencement evidence.",
+    "Apply corrections only in isolated candidate; next Part IV sections 82–87. No release."
+  ],
+  "releaseEnabled": false
+}
