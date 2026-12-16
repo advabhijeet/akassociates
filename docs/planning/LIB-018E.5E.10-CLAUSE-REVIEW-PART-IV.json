@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "f53ac9a51b90d1dbf83319a7ac9e92a0a169b24e",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.9-CLAUSE-REVIEW-PART-III.json",
+      "blobSha": "b086f6fba0aa22208a477f097267c468301d8581"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  },
+  "reviewScope": "National Part IV sections 82–87. Supplied original PDF SHA-256 independently matched prior intake; original rendered p27 directly reopened and inspected. Existing text layer consulted, no OCR rerun. S87 historical comparison from extracted 2019 Gazette reproduction.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        27
+      ],
+      "verification": "Rendered p27 directly inspected; text layer corroborated, numbering OCR errors not imported."
+    },
+    {
+      "id": "2019",
+      "url": "https://www.thc.nic.in/Central%20Governmental%20Acts/Arbitration%20and%20Conciliation%20Act%2C%201996..pdf",
+      "pinpoint": "Appended Act 33 of 2019 ss13,15, printed pp7–8, PDF pp52–53",
+      "verification": "Extracted court-hosted Gazette inspected; screenshots failed; direct eGazette retrieval failed."
+    },
+    {
+      "id": "hcc",
+      "url": "https://api.sci.gov.in/supremecourt/2019/29540/29540_2019_4_1501_18556_Judgement_27-Nov-2019.pdf",
+      "pinpoint": "paras1,51,54, printed pp2,62–63",
+      "verification": "Official extracted judgment reopened; screenshots pp62–63 failed. No exhaustive subsequent-treatment audit."
+    },
+    {
+      "id": "repeal2025",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/22046/1/A2025-37.pdf",
+      "pinpoint": "Act 37 of 2025 s4 and First Schedule pp4–6, consolidation as on 1 Jan 2026",
+      "verification": "All three rendered pages directly inspected; official consolidation, not exact Gazette binary. Schedule entries Act 3 of 2016 and Act 3 of 2021 confirmed."
+    },
+    {
+      "id": "gca",
+      "url": "https://mahakamgar.maharashtra.gov.in/Upload/PDF/general-clauses-act-1897.pdf#page=7",
+      "pinpoint": "General Clauses Act 1897 s6A",
+      "verification": "Official state-hosted indexed extract corroborated; India Code alternate direct URL returned invalid argument; no rendered review this pass."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:82",
+      "originalPages": [
+        27
+      ],
+      "consolidationPages": [
+        36
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Original sentence visually matches.",
+      "commentaryReview": "High Court rules must be consistent with Act; identify applicable court rules, local amendments and commercial court jurisdiction separately.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:83",
+      "originalPages": [
+        27
+      ],
+      "consolidationPages": [
+        36
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Both subsections compared visually; two word-level defects. Original proviso and two-year period confirmed.",
+      "commentaryReview": "Time-limited removal-of-difficulties power, not general continuing rule-making power. Each House laying requirement.",
+      "proposedCorrectionIds": [
+        1,
+        2
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:84",
+      "originalPages": [
+        27
+      ],
+      "consolidationPages": [
+        37
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both subsections compared; 30-day laying and modification/annulment savings match.",
+      "commentaryReview": "Central Government rules under s84 distinct from Council regulations under s43L and High Court rules under s82. Earlier acts preserved on parliamentary modification/annulment. Do not certify laying merely from notification.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:85",
+      "originalPages": [
+        27
+      ],
+      "consolidationPages": [
+        37
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both subsections and clauses visually match. Act numbers printed marginally; treat inline citations separately as presentation apparatus.",
+      "commentaryReview": "Three predecessor Acts repealed; pre-commencement arbitral proceedings saved unless parties otherwise agree; compatible old rules/notifications deemed under principal Act. Separate 2015 transitional regime and later repeal of spent amending Acts. Th.yssen jurisprudence and notification continuity require independent review.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:86",
+      "originalPages": [
+        27
+      ],
+      "consolidationPages": [
+        37
+      ],
+      "textReviewStatus": "body-wording-matched-heading-review",
+      "finding": "Both subsections match substantive wording; original marginal heading 'Repeal of Ordinance 27 of 1996 and saving' differs from shortened consolidation heading. Retain original heading as proposed metadata review; marginal Ordinance number not silently inserted in verbatim body.",
+      "commentaryReview": "Preserves specified actions, instruments and schemes under corresponding principal provisions; not a general revival of Ordinance.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:87",
+      "originalPages": [],
+      "consolidationPages": [
+        37
+      ],
+      "textReviewStatus": "historical-only-correction-proposed",
+      "finding": "2019 s13 enacted insertion deemed from 23 October 2015; commenced 30 August 2019. Court-hosted extracted Gazette p7 compared; candidate historical paragraph contains non-enacted parenthetical date and artificial break. Supreme Court HCC paras51,54 struck down insertion and deletion of 2015 amending s26. Operative normalizedCandidate remains null.",
+      "commentaryReview": "Display historical text only, judicial invalidation notice and qualified transition commentary. 2025 repeal of 2015 and 2021 amending enactments does not revive invalidated s87 or automatically undo operative textual amendments. Review case-specific temporal application and later treatment.",
+      "proposedCorrectionIds": [
+        3
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "number": "83",
+      "field": "normalizedCandidate",
+      "before": "shall made be",
+      "after": "shall be made",
+      "basis": "Original Gazette rendered p27, proviso.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "number": "83",
+      "field": "normalizedCandidate",
+      "before": "each Houses of Parliament",
+      "after": "each House of Parliament",
+      "basis": "Original Gazette rendered p27, subsection (2).",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "number": "87",
+      "field": "historicalTextCandidate",
+      "before": "Arbitration and Conciliation\n\n(Amendment) Act, 2015 (23rd October, 2015);",
+      "after": "Arbitration and Conciliation (Amendment) Act, 2015;",
+      "basis": "2019 Act s13, Gazette printed p7, court-hosted extracted text. Remove artificial break and non-enacted parenthetical date; preserve actual deemed date as metadata and original draft unchanged. Visual check pending.",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "headingReview": {
+    "number": "86",
+    "candidateHeading": "Repeal and saving",
+    "originalMarginalHeading": "Repeal of Ordinance 27 of 1996 and saving.",
+    "status": "proposed heading metadata reconciliation; not counted as a text patch; no mutation"
+  },
+  "dependencyNotes": [
+    {
+      "affected": [
+        "85",
+        "44",
+        "53"
+      ],
+      "finding": "Section 85(2)(b) preserves compatible prior rules/notifications; reciprocal territory register must consider predecessor instruments and later notifications, not treaty membership alone."
+    },
+    {
+      "affected": [
+        "87",
+        "36"
+      ],
+      "finding": "2019 insertion and deletion of amending s26 invalidated in HCC; BCCI transition continues subject to case-specific law. Distinguish amending s26 from principal s26."
+    },
+    {
+      "affected": [
+        "87",
+        "31",
+        "34",
+        "36",
+        "43J"
+      ],
+      "finding": "2025 Act s4 and GCA s6A preserve applicable legal effects and operative textual amendments unless contrary intention; not blanket certification of every transition. Do not revive historical wording or invalidated s87. Specific non-textual transitional provisions and later treatment need separate analysis."
+    }
+  ],
+  "checks": {
+    "nationalReviewed": 6,
+    "cumulativeNationalReviewed": 106,
+    "wordingMatched": 3,
+    "proposedCorrections": 3,
+    "operativeBodyCorrections": 2,
+    "historicalTextCorrections": 1,
+    "cumulativeNewCorrections": 46,
+    "uniqueTargets": true,
+    "nationalSectionsReviewed": 106,
+    "nationalSchedulesRemaining": 8,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Complete eight Schedule clause/table review and historical Eighth Schedule intake. Full visual verification of amendments and historical s87, subsequent legal currency, territorial completeness, rights and editorial approvals remain open.",
+    "Apply corrections only in isolated consolidated candidate; keep s87 operative field null. Reconcile heading and marginal citation conventions separately. No release."
+  ],
+  "releaseEnabled": false
+}
