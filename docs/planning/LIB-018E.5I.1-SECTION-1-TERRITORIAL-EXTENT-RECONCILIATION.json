@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-section-1-extent-reconciliation",
+  "preparedOn": "2026-12-16",
+  "baseCommit": "3b904dd87638fbd223413f471b2acb8999b91efb",
+  "inputs": {
+    "national": {
+      "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+      "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae"
+    },
+    "territorial": {
+      "path": "docs/planning/LIB-018E.5H.4-CONSOLIDATED-TERRITORIAL-TRANSCRIPTION-REGISTER.json",
+      "blobSha": "a03e53c59963bd92a3989ef1c274c1bde41c5c00"
+    },
+    "sourceExtracts": {
+      "path": "docs/planning/LIB-018B-ARBITRATION-SOURCE-EXTRACTS.json",
+      "blobSha": "0465c16599c40dab5db4034007967a8a9f418b29"
+    }
+  },
+  "scope": "Targeted Section 1 review; no modifications to pinned national or territorial register. Establish extent separately from exact text and case-specific transition.",
+  "sources": [
+    {
+      "id": "original",
+      "title": "Act 26 of 1996, Gazette of India Extraordinary Part II Section 1 No.54, 19 August 1996",
+      "suppliedFilename": "E-0300-1996-0054-10691.pdf",
+      "pinpoint": "p2, s1",
+      "verification": "Reopened supplied extracted p2. OCR errors in heading and (1) corroborated against pre-reorganisation India Code p5. No fresh visual or byte authentication."
+    },
+    {
+      "id": "old-india-code",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/11799/1/the_arbitration_and_conciliation_act,_1996.pdf",
+      "pinpoint": "p5, s1",
+      "verification": "Official older consolidated text extracted; original proviso and Explanation present; screenshot failed. Exact edition date not certified."
+    },
+    {
+      "id": "commencement",
+      "title": "G.S.R. 375(E), 22 August 1996",
+      "suppliedFilename": "GSR 375(E).pdf",
+      "pinpoint": "p1",
+      "verification": "Reopened supplied extract; notification appoints same date under s1(3). No fresh visual or byte authentication."
+    },
+    {
+      "id": "reorganisation",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15875/1/the_jammu_and_kashmir_reorganisation_act_2019.pdf",
+      "pinpoint": "pp6,31,43, s2(a) footnote, ss95–97, Fifth Schedule Table 1 entry 4",
+      "verification": "All three rendered pages inspected in this pass; entry 4 expressly omits proviso to s1(2), not Explanation. Official consolidated reproduction, not independently authenticated original Gazette binary."
+    },
+    {
+      "id": "appointed-day",
+      "title": "S.O. 2889(E), 9 August 2019",
+      "url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=11767",
+      "pinpoint": "RBI circular confirms appointed day; India Code Act p6 footnote",
+      "verification": "Date corroborated by official RBI and visually inspected India Code footnote. Original notification binary not independently acquired."
+    },
+    {
+      "id": "jk",
+      "title": "S.O. 1123(E), 18 March 2020",
+      "suppliedFilename": "Jammu and Kashmir Reorganisation (Adaptation of Central Laws) Order, 2020(1).pdf",
+      "pinpoint": "p35 Schedule entry 4 item 1; commencement and savings p34 in pinned H2",
+      "verification": "Reopened supplied p35 extraction. Printed subsection (1) preserved. Prior visual evidence in H2, not freshly repeated."
+    },
+    {
+      "id": "ladakh",
+      "title": "S.O. 3774(E), 23 October 2020",
+      "suppliedFilename": "S.O. 3774(E), dated 23 October 2020.pdf",
+      "pinpoint": "p49 Schedule entry 3; commencement/savings pp47–48 in pinned H3",
+      "verification": "Reopened supplied p49 extraction. Printed subsection (1) preserved; no current rendered-page or original binary authentication."
+    },
+    {
+      "id": "new-india-code",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/21922/1/the_arbitration_and_conciliation_act%2C_1996_act_no._26_of_1996.pdf",
+      "suppliedFilename": "the_arbitration_and_conciliation_act,_1996_act_no._26_of_1996.pdf",
+      "pinpoint": "p5 s1 and notes 1–2",
+      "verification": "Reopened supplied p5 extraction and corroborating official indexed text; direct official PDF open failed. Five-star omission marker and note 1 attribute both omissions to 2020 orders. Compiler treatment is evidence, not a nationwide amendment or correction of delegated instrument."
+    },
+    {
+      "id": "khursheed",
+      "url": "https://www.apnilaw.com/judgments/high-court-of-jammu-and-kashmir/2024/arb-p-7-2023-of-khursheed-ahmad-lone-v-director-social-forestry-and-others-1d433a71-f409-4049-9f04-a9e0af930b28/",
+      "pinpoint": "Arb P 7/2023, 27 Feb 2024",
+      "verification": "Indexed judicial text corroborates general application of central Act after reorganisation. Full page open failed; official judgment and precise paragraph not independently verified. Do not treat as direct ruling on residual Explanation."
+    },
+    {
+      "id": "nia",
+      "url": "https://webapi.sci.gov.in/supremecourt/2021/25773/25773_2021_13_1501_53326_Judgement_17-May-2024.pdf",
+      "pinpoint": "NIA New Delhi v Owais Amin @ Cherry, 2024 INSC 447, p9 indexed Fifth Schedule table",
+      "verification": "Official indexed passage corroborates Table 1; direct PDF opens failed. Reported holding concerns criminal-law transition, not arbitration or Explanation; no direct authority inferred."
+    }
+  ],
+  "chronology": [
+    {
+      "date": "1996-08-16",
+      "event": "Presidential assent; published 19 August 1996",
+      "sourceRefs": [
+        "original"
+      ]
+    },
+    {
+      "date": "1996-08-22",
+      "event": "Act commenced",
+      "sourceRefs": [
+        "commencement"
+      ]
+    },
+    {
+      "date": "2019-08-09",
+      "event": "Act 34 of 2019 and appointed-day notification",
+      "sourceRefs": [
+        "reorganisation",
+        "appointed-day"
+      ]
+    },
+    {
+      "date": "2019-10-31",
+      "event": "Both successor UTs covered by s95(1), express proviso omission",
+      "sourceRefs": [
+        "reorganisation",
+        "appointed-day"
+      ]
+    },
+    {
+      "date": "2020-03-18",
+      "event": "J&K adaptation immediately effective",
+      "sourceRefs": [
+        "jk"
+      ]
+    },
+    {
+      "date": "2020-10-23",
+      "event": "Ladakh adaptation immediately effective",
+      "sourceRefs": [
+        "ladakh"
+      ]
+    }
+  ],
+  "normalization": "Original text reconstructed using supplied Gazette extraction and older official India Code cross-check; marginal heading moved inline, line wraps and curly quotes normalized, OCR (7)/'as (he' not treated as enacted changes. Colon at end of s1(2) retained from both official editions. Asterisks and footnote markers excluded from compiler alternative as editorial apparatus; no silent punctuation correction.",
+  "records": [
+    {
+      "identity": "section:india:1",
+      "territory": "india",
+      "number": "1",
+      "priorCandidate": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India: *                       *                             *                            *                             *\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "sourceRefs": [
+        "original",
+        "old-india-code",
+        "commencement",
+        "reorganisation",
+        "appointed-day",
+        "new-india-code"
+      ],
+      "historicalNormalizedText": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India:\n\nProvided that Parts I, III and IV shall extend to the State of Jammu and Kashmir only in so far as they relate to international commercial arbitration or, as the case may be, international commercial conciliation.\n\nExplanation.—In this sub-section, the expression “international commercial conciliation” shall have the same meaning as the expression “international commercial arbitration” in clause (f) of sub-section (1) of section 2, subject to the modification that for the word “arbitration” occurring therein, the word “conciliation” shall be substituted.\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "express2019Omission": {
+        "operation": {
+          "type": "omit",
+          "start": 150,
+          "end": 365,
+          "before": "\n\nProvided that Parts I, III and IV shall extend to the State of Jammu and Kashmir only in so far as they relate to international commercial arbitration or, as the case may be, international commercial conciliation.",
+          "after": "",
+          "exactMatchCount": 1
+        },
+        "effectiveFrom": "2019-10-31",
+        "scope": "Both successor UTs under s95(1); omission directed by parliamentary enactment. Do not infer wider deletion of Explanation."
+      },
+      "literalPost2019Candidate": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India:\n\nExplanation.—In this sub-section, the expression “international commercial conciliation” shall have the same meaning as the expression “international commercial arbitration” in clause (f) of sub-section (1) of section 2, subject to the modification that for the word “arbitration” occurring therein, the word “conciliation” shall be substituted.\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "literalCandidateStatus": "Textual reconstruction applying express omission only; residual Explanation retained; territorial authority of s95 expressly recognized; nationwide exact consolidated status not certified.",
+      "compilerNormalizedCandidate": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India:\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "compilerCandidateStatus": "Later India Code body after removal of editorial five-star marker, colon preserved; no independent nationwide authority to omit Explanation identified.",
+      "alternativeComparisonOperation": {
+        "type": "omit",
+        "start": 150,
+        "end": 497,
+        "before": "\n\nExplanation.—In this sub-section, the expression “international commercial conciliation” shall have the same meaning as the expression “international commercial arbitration” in clause (f) of sub-section (1) of section 2, subject to the modification that for the word “arbitration” occurring therein, the word “conciliation” shall be substituted.",
+        "after": "",
+        "exactMatchCount": 1
+      },
+      "alternativeComparisonOperationStatus": "Comparison only, not a legal operation applied to national text.",
+      "selectedOperativeCandidate": null,
+      "extentFinding": "Whole-India clause is original; domestic territorial restriction in former State removed for both successor UTs on appointed day. Exact residual Explanation in national text unresolved.",
+      "remainingGates": [
+        "complete rendered word-for-word verification",
+        "dated legal-currency and exact version clearance",
+        "substantive original commentary and authority review",
+        "rights and exact-digest editorial approval",
+        "specific version, territorial, judicial or Mediation Act dependency unresolved",
+        "Determine national residual Explanation against competent later amendment or authoritative interpretation; do not infer nationwide reach of territorial s96 orders."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:jammu-and-kashmir:1",
+      "territory": "jammu-and-kashmir",
+      "number": "1",
+      "baseIdentity": "section:india:1",
+      "priorCandidate": null,
+      "sourceRefs": [
+        "original",
+        "reorganisation",
+        "appointed-day",
+        "jk",
+        "new-india-code"
+      ],
+      "extentFinding": "General application established from 2019-10-31 by s95(1) read with Fifth Schedule Table 1 entry 4, independently of 2020 order; savings and case-specific application remain.",
+      "literalPost2019Candidate": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India:\n\nExplanation.—In this sub-section, the expression “international commercial conciliation” shall have the same meaning as the expression “international commercial arbitration” in clause (f) of sub-section (1) of section 2, subject to the modification that for the word “arbitration” occurring therein, the word “conciliation” shall be substituted.\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "adaptationInstruction": "In sub-section (1), omit the proviso and Explanation.",
+      "adaptationEffectiveFrom": "2020-03-18",
+      "literalApplication": {
+        "status": "withheld",
+        "reason": "Subsection (1) contains neither proviso nor Explanation; 2019 proviso already expressly omitted. Cannot apply literally."
+      },
+      "purposeConsistentCandidate": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India:\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "purposeConsistentCandidateStatus": "Interpretive research alternative only; assumes instruction intended Explanation in (2). Corroborated by later India Code compilation but not authoritative correction. Do not silently substitute or select.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, savings, later amendments/corrigenda, binding authority and applicability; independent exact-source visual, rights and editorial review.",
+        "Resolve national s1 and printed cross-reference through primary instruments and any authoritative correction.",
+        "Check competent corrigendum, s97 construction and binding judicial treatment; no retrospective effect inferred."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "territorial-variant:ladakh:1",
+      "territory": "ladakh",
+      "number": "1",
+      "baseIdentity": "section:india:1",
+      "priorCandidate": null,
+      "sourceRefs": [
+        "original",
+        "reorganisation",
+        "appointed-day",
+        "ladakh",
+        "new-india-code"
+      ],
+      "extentFinding": "General application established from 2019-10-31 by s95(1) read with Fifth Schedule Table 1 entry 4, independently of 2020 order; savings and case-specific application remain.",
+      "literalPost2019Candidate": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India:\n\nExplanation.—In this sub-section, the expression “international commercial conciliation” shall have the same meaning as the expression “international commercial arbitration” in clause (f) of sub-section (1) of section 2, subject to the modification that for the word “arbitration” occurring therein, the word “conciliation” shall be substituted.\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "adaptationInstruction": "In sub-section (1), omit the proviso and Explanation.",
+      "adaptationEffectiveFrom": "2020-10-23",
+      "literalApplication": {
+        "status": "withheld",
+        "reason": "Subsection (1) contains neither proviso nor Explanation; 2019 proviso already expressly omitted. Cannot apply literally."
+      },
+      "purposeConsistentCandidate": "1. Short title, extent and commencement.—(1) This Act may be called the Arbitration and Conciliation Act, 1996.\n\n(2) It extends to the whole of India:\n\n(3) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "purposeConsistentCandidateStatus": "Interpretive research alternative only; assumes instruction intended Explanation in (2). Corroborated by later India Code compilation but not authoritative correction. Do not silently substitute or select.",
+      "selectedOperativeCandidate": null,
+      "remainingGates": [
+        "Reconcile continuing territorial operation, later competent amendments, corrigenda, savings, judicial authority, rights and independent exact-digest editorial clearance; rendered visual review pending.",
+        "Resolve printed reference and national s1 before regional reconstruction.",
+        "Check competent corrigendum, s97 construction and binding judicial treatment; no retrospective effect inferred."
+      ],
+      "legalCurrencyCleared": false,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "supported",
+      "finding": "General application of central Act in both UTs from 31 October 2019; not March/October 2020 commencement of central Act. Original Act already had whole-India extent qualified by former-State proviso.",
+      "sourceRefs": [
+        "reorganisation",
+        "appointed-day",
+        "original"
+      ]
+    },
+    {
+      "id": "F2",
+      "status": "supported",
+      "finding": "Section 96 delegated power relates to successor UTs and time window of one year; section 97 empowers court/tribunal/authority to construe law for application without affecting substance; not an editorial licence to rewrite.",
+      "sourceRefs": [
+        "reorganisation"
+      ]
+    },
+    {
+      "id": "F3",
+      "status": "unresolved",
+      "finding": "Express parliamentary omission concerns proviso only; no independently verified corrigendum or direct binding judgment found resolving residual Explanation or subsection error. Negative search is not exhaustive.",
+      "sourceRefs": [
+        "reorganisation",
+        "jk",
+        "ladakh",
+        "new-india-code"
+      ]
+    },
+    {
+      "id": "F4",
+      "status": "qualified",
+      "finding": "Prior-state proceedings, accrued rights and applicable predecessor regime require separate savings and transition analysis; neither 2019 extension nor 2020 orders automatically reopen limitation or retrospectively govern all disputes.",
+      "sourceRefs": [
+        "reorganisation",
+        "jk",
+        "ladakh",
+        "nia"
+      ]
+    }
+  ],
+  "judicialLeads": [
+    {
+      "sourceRef": "khursheed",
+      "scope": "General applicability in J&K; official copy and paragraph pending."
+    },
+    {
+      "sourceRef": "nia",
+      "scope": "Reorganisation and transition in criminal-law context; not direct arbitration authority."
+    }
+  ],
+  "searchLimitations": [
+    "Targeted searches for corrigenda of S.O.1123(E)/3774(E) and Section 1 Explanation yielded no verified corrective instrument; not proof of absence.",
+    "Original Gazette copies and current India Code text reopened as extracts; official Reorganisation Act rendered pp6,31,43 inspected. Older India Code screenshot and later direct PDF retrieval failed. Official judgment PDF unavailable; judicial leads not promoted to clearance."
+  ],
+  "checks": {
+    "nationalRecordsUnmodified": 114,
+    "territorialRecordsUnmodified": 12,
+    "reviewedIdentities": 3,
+    "distinctReviewedIdentities": 3,
+    "expressOmissionOperations": 1,
+    "comparisonOnlyOperations": 1,
+    "exactReverseReconstruction": true,
+    "sourceRecords": 10,
+    "territorialExtentFindingSupported": true,
+    "selectedOperativeCandidates": 0,
+    "legalCurrencyCleared": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "T-01 extent limb supported; exact national Explanation and two UT consolidated text limbs remain withheld.",
+    "Obtain official corrections or direct binding judicial authority, independent source visual and exact binary checks; verify subsequent legal changes and savings.",
+    "Next research: resolve competing territorial s34(2A) and limitation provisions (T-06), with separate authoritative case law review. No promotion or release."
+  ],
+  "releaseEnabled": false
+}
