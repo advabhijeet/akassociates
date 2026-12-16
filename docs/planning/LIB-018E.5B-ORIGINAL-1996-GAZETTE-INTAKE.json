@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-historical-source-intake",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "0c3e6cf4ad0ab177831c6d13ccc0965047825a00",
+  "source": {
+    "filename": "E-0300-1996-0054-10691.pdf",
+    "title": "Arbitration and Conciliation Act, 1996 (Act 26 of 1996), as originally enacted",
+    "assentDate": "1996-08-16",
+    "publicationDate": "1996-08-19",
+    "issue": 54,
+    "registration": "DL-33004/96",
+    "part": "II",
+    "section": "1",
+    "category": "Extraordinary",
+    "ministry": "Ministry of Law and Justice (Legislative Department)",
+    "pages": 36,
+    "bytes": 1811373,
+    "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+    "suppliedPortal": "https://egazette.gov.in/ViewPDF.aspx",
+    "archiveIdentifier": "E-0300-1996-0054-10691",
+    "pdfMetadata": {
+      "creationDate": "2013-03-12T06:27:50Z",
+      "producer": "iText# by Gerald Henson (r0.95 of lowagie.com, based on version Paulo build 103)",
+      "pdfVersion": "1.4",
+      "encrypted": false
+    },
+    "signatureDiagnostic": "pdfsig: no signatures. Unsigned historical scan, not a failed digital signature. No independent official byte match or permanent download URL verified."
+  },
+  "review": {
+    "method": "Supplied rendered page images and extracted text reviewed at targeted locations; local pdfinfo, sha256sum and pdfsig checked exact supplied binary. No new OCR run; existing text layer contains substantive recognition and reading-order errors.",
+    "pageMap": [
+      {
+        "pages": [
+          1,
+          2
+        ],
+        "subject": "Title, assent/publication, preamble, original s1 and opening s2"
+      },
+      {
+        "pages": [
+          2,
+          18
+        ],
+        "subject": "Part I, sections 2–43"
+      },
+      {
+        "pages": [
+          18,
+          22
+        ],
+        "subject": "Part II, sections 44–60"
+      },
+      {
+        "pages": [
+          23,
+          27
+        ],
+        "subject": "Part III, sections 61–81"
+      },
+      {
+        "pages": [
+          27,
+          27
+        ],
+        "subject": "Part IV, sections 82–86"
+      },
+      {
+        "pages": [
+          28,
+          32
+        ],
+        "subject": "First Schedule, New York Convention"
+      },
+      {
+        "pages": [
+          32,
+          33
+        ],
+        "subject": "Second Schedule, Geneva Protocol"
+      },
+      {
+        "pages": [
+          33,
+          36
+        ],
+        "subject": "Third Schedule, Geneva Convention"
+      }
+    ],
+    "targetedFindings": [
+      {
+        "number": "1",
+        "pages": [
+          2
+        ],
+        "finding": "Original subsection (2) contains Jammu and Kashmir proviso and Explanation defining international commercial conciliation. Establishes historical placement; current residual Explanation treatment still requires amendment/territorial reconciliation."
+      },
+      {
+        "number": "31",
+        "pages": [
+          13,
+          14
+        ],
+        "finding": "Original subsection (8) contains clauses (a),(b) and costs Explanation continuing onto page 14; independently supports preservation as historical following whole subsection substitution in 2015 amendment. Original s31(7)(b) 18 percent post-award rate is historical, not current law."
+      },
+      {
+        "number": "37",
+        "pages": [
+          16
+        ],
+        "finding": "Original subsection (3) rendered and extracted wording uses 'take away' as two words; supports existing proposed spacing correction."
+      },
+      {
+        "number": "43",
+        "pages": [
+          18
+        ],
+        "finding": "Original national subsection (3) present; Bihar deletion remains separate."
+      },
+      {
+        "number": "I",
+        "kind": "schedule",
+        "pages": [
+          28
+        ],
+        "finding": "Original heading ARTICLE I in Roman numeral; supports correcting later draft's Arabic heading only after source comparison."
+      },
+      {
+        "number": "II",
+        "kind": "schedule",
+        "pages": [
+          33
+        ],
+        "finding": "Original closing sentence uses 'Article 7 applies'; supports spacing repair of fused words in consolidation."
+      },
+      {
+        "number": "III",
+        "kind": "schedule",
+        "pages": [
+          33,
+          36
+        ],
+        "finding": "Original Geneva Convention spans four pages; exact text audit pending."
+      }
+    ],
+    "qualityWarnings": [
+      "Text extraction misreads subsection (1) as (7), for example on page 2; rendered source shows (1).",
+      "Page 4 extracted text interleaves sections 3–7 and omits/misorders words; use rendered page rather than trusting extraction.",
+      "Page 16 original s36 appears to have a missing passage in both rendered scan and extraction; compare authoritative alternate original copy before historical verbatim clearance. Do not silently reconstruct.",
+      "No full word-for-word historical or current-law clearance."
+    ]
+  },
+  "disposition": {
+    "original1996SourceAcquisition": "resolved by supplied historical Gazette scan, qualified provenance",
+    "remaining": [
+      "G.S.R. 375(E) dated 22 August 1996 commencement notification",
+      "Independent source URL/byte corroboration and resolve scan defects",
+      "Complete rendered word-for-word review, historical and operative version selection, editorial and rights approval"
+    ],
+    "originalSourceMutation": false,
+    "publicRelease": false,
+    "pdfHosting": false
+  }
+}
