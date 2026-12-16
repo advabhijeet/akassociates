@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-territorial-audit-batch-2",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "edbfeea8675f7f6b33a10c63625005da5e1e0140",
+  "input": {
+    "path": "docs/planning/LIB-018E.5G-TERRITORIAL-AMENDMENT-AUDIT-BATCH-1.json",
+    "blobSha": "7f44d48af50040b6698d3f8370714292007df7f9"
+  },
+  "scope": "Seven individual jurisdiction-name searches, targeted official sources and successor-law framework. Bihar special-regime supplementary check. Not exhaustive catalogues or certification of negative results.",
+  "sources": [
+    {
+      "id": "bihar-reorg",
+      "url": "https://dopt.gov.in/sites/default/files/BH_Act2000_1.pdf",
+      "pinpoint": "Act 30 of 2000, ss2(a),84–85, printed pp1,31; S.O.829(E) footnote",
+      "verification": "Official departmental extracted text inspected; screenshot failed."
+    },
+    {
+      "id": "up-reorg",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15644/1/english29of2000.pdf",
+      "pinpoint": "ss86–87, p27",
+      "verification": "Official extracted text inspected; screenshot failed."
+    },
+    {
+      "id": "mp-reorg",
+      "url": "https://www.indiacode.nic.in/handle/123456789/1992?locale=hi",
+      "pinpoint": "ss78–79 catalogue",
+      "verification": "Official indexed section headings; direct catalogue open failed. Full wording/appointed-day notification not independently verified this pass."
+    },
+    {
+      "id": "ap-reorg",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_5_5_00058_201406_1517807327989&filename=a2014-6.pdf&type=actfile",
+      "pinpoint": "ss100–101, p30",
+      "verification": "Official extracted text inspected; screenshot failed."
+    },
+    {
+      "id": "jharkhand-rules",
+      "url": "https://jharkhandhighcourt.nic.in/display_pdf/rules/notification_no_07_2017_RS_21062017.pdf",
+      "pinpoint": "Jharkhand Gazette Extraordinary 22 June 2017, p82, rule 202 and rules 1–3",
+      "verification": "Official extracted text inspected; screenshot failed. Gazette reproduces High Court of Jharkhand (Arbitration and Conciliation) Rules, 2010; no inference that 2017 was first commencement."
+    },
+    {
+      "id": "uttarakhand-rules",
+      "url": "https://highcourtofuttarakhand.gov.in/rules-framed-by-high-court/",
+      "pinpoint": "Official rules catalogue, Appointment of Arbitrators Scheme 2008 and arbitration records rules",
+      "verification": "Official HTML catalogue directly inspected; linked PDFs not reviewed."
+    },
+    {
+      "id": "ap-catalogue",
+      "url": "https://aphc.gov.in/rules.php?type=1",
+      "pinpoint": "Civil Major Acts and Andhra Pradesh State Laws lists",
+      "verification": "Official HTML catalogue inspected; lists national Arbitration Act separately, not exhaustive State legislative catalogue."
+    },
+    {
+      "id": "chhattisgarh",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/12794/1/the_chhattisghar_madhyastham_adhikaran_act%2C1983_no._29_of_1983_dated_07.10.1983.pdf",
+      "pinpoint": "2005 Act 8, s3, 2017 Act 8 and 2019 Act 9, appended Gazette extracts",
+      "verification": "Official compiled scans' existing extracted text inspected; screenshot p14 failed. Full consolidation and later amendments pending."
+    },
+    {
+      "id": "mp",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/17012/1/madhyastham_act_1983-converted-converted.pdf",
+      "pinpoint": "p4, ss1–2 and footnotes 1,2,4,6",
+      "verification": "Rendered p4 independently inspected; footnotes identify 1 Mar 1985 commencement, Act 17 of 2014 and Act 18 of 2019. Not exact Gazette binaries."
+    },
+    {
+      "id": "gujarat",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/4589/1/publicworkscontracts.pdf",
+      "pinpoint": "Gujarat Act 4 of 1992, p3, ss1–2",
+      "verification": "Rendered p3 independently inspected. Official consolidation dated to 2007 requires later currency review."
+    },
+    {
+      "id": "amber",
+      "url": "https://api.sci.gov.in/supremecourt/2016/38212/38212_2016_16_1502_19332_Judgement_08-Jan-2020.pdf",
+      "pinpoint": "State of Gujarat v Amber Builders, C.A.8307–8308/2019, paras16–18,21–22",
+      "verification": "Official extracted judgment and disposition inspected; screenshot failed."
+    },
+    {
+      "id": "bihar-sc",
+      "url": "https://api.sci.gov.in/supremecourt/2019/41870/41870_2019_13_1502_34155_Judgement_15-Mar-2022.pdf",
+      "pinpoint": "BIADA v Rama Kant Singh, C.A.2030/2022, paras9–12,14",
+      "verification": "Official extracted judgment inspected; screenshot failed."
+    },
+    {
+      "id": "bihar-2020",
+      "url": "https://www.indiacode.nic.in/handle/123456789/16011?view_type=browse",
+      "pinpoint": "Bihar Act 14 of 2020",
+      "verification": "Official indexed catalogue and extracted amendment lead only."
+    }
+  ],
+  "records": [
+    {
+      "name": "Jharkhand",
+      "sourceRefs": [
+        "bihar-reorg",
+        "jharkhand-rules"
+      ],
+      "finding": "Section 84 continuity is for pre-appointed-day laws; appointed day 15 Nov 2000 evidenced. Bihar Act 20 of 2002 not automatically inherited. Separate Jharkhand High Court s82 rules located. Search for direct amendments not conclusive.",
+      "next": "Verify any State enactment/adaptation independently, exact rules source and later procedural changes.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Uttarakhand",
+      "sourceRefs": [
+        "up-reorg",
+        "uttarakhand-rules"
+      ],
+      "finding": "Sections 86–87 preserve/adapt pre-appointed-day laws, not automatic extension of 2019 UP amendment. Official High Court catalogue identifies 2008 appointment scheme and arbitration records rules.",
+      "next": "Check later State legislation and linked rule PDFs, amendments and compatibility with national s11.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Chhattisgarh",
+      "sourceRefs": [
+        "mp-reorg",
+        "chhattisgarh"
+      ],
+      "finding": "Independent special regime identified. Chhattisgarh Act 8 of 2005 s3 replaces references to 1940 Act in special law ss2(1)(a),20(1) with 1996 Act. Appended 2017 Act 8 (short title 2015) and 2019 Act 9 also found. Not amendments to central 1996 Act.",
+      "next": "Verify reorganisation and adaptation orders, all special-law amendments, definitions and case law.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Madhya Pradesh",
+      "sourceRefs": [
+        "mp-reorg",
+        "mp"
+      ],
+      "finding": "Official special Act p4 visually inspected: s2(1)(a) refers to 1940 or 1996 Act as applicable after 2014 amendment; 2019 amended dispute definition footnote. No new direct textual amendment established.",
+      "next": "Verify original and later Gazettes, statutory tribunal competence and L.G. Chaudhary line of authorities.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Gujarat",
+      "sourceRefs": [
+        "gujarat",
+        "amber"
+      ],
+      "finding": "Special Act 4 of 1992 visually verified p3; separate statutory forum confirmed in Amber Builders. No new direct textual amendment established.",
+      "next": "Verify current threshold, commencement notification, scope of notified works, amendments and subsequent judicial treatment.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Andhra Pradesh",
+      "sourceRefs": [
+        "ap-reorg",
+        "ap-catalogue"
+      ],
+      "finding": "Official national Act listing and reorganisation continuity text checked; no distinct textual amendment identified in targeted indexed searches.",
+      "next": "Individual full State statute/Gazette catalogue and pre/post-2014 adaptation and court rules search outstanding.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    },
+    {
+      "name": "Telangana",
+      "sourceRefs": [
+        "ap-reorg"
+      ],
+      "finding": "Targeted State-name/official-domain indexed searches did not establish direct textual amendment; ss100–101 continuity framework checked.",
+      "next": "Official State legislative catalogue and Telangana adaptation orders, High Court rules and later instruments still to inspect.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false
+    }
+  ],
+  "jurisdictionQueue": [
+    {
+      "name": "Andhra Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Assam",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Bihar",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Chhattisgarh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check succession and current statutory tribunal scheme separately.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Goa",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Gujarat",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Haryana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Himachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Jharkhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check Bihar Reorganisation Act and enactment dates; do not extend post-bifurcation Bihar legislation by assumption.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Karnataka",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Kerala",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Madhya Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Maharashtra",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Manipur",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Meghalaya",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Mizoram",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Nagaland",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Odisha",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Punjab",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Rajasthan",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Sikkim",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Tamil Nadu",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Telangana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Tripura",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Uttar Pradesh",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Uttarakhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check U.P. Reorganisation Act and post-bifurcation 2019 amendment; no automatic extension.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "West Bengal",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Chandigarh",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Delhi",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Ladakh",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Lakshadweep",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    },
+    {
+      "name": "Puducherry",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "awaiting individual first pass"
+    }
+  ],
+  "territorialInventory": {
+    "sourceRef": "batch-1 variants",
+    "count": 12,
+    "additionalDirectVariants": 0,
+    "nationalRecords": 114,
+    "combinedResearchRecords": 126
+  },
+  "separateInstrumentLeads": [
+    {
+      "territory": "Jharkhand",
+      "title": "High Court of Jharkhand (Arbitration and Conciliation) Rules, 2010",
+      "parentSection": "82",
+      "sourceRef": "jharkhand-rules",
+      "status": "official extracted text; later currency and exact Gazette review pending"
+    },
+    {
+      "territory": "Uttarakhand",
+      "title": "Appointment of Arbitrators in the State of Uttarakhand Scheme, 2008",
+      "parentSection": "11",
+      "sourceRef": "uttarakhand-rules",
+      "status": "official catalogue lead only"
+    },
+    {
+      "territory": "Uttarakhand",
+      "title": "Rules Regarding Maintenance of Arbitration Records under the Arbitration and Conciliation Act, 1996",
+      "sourceRef": "uttarakhand-rules",
+      "status": "official catalogue lead only"
+    },
+    {
+      "territory": "Chhattisgarh",
+      "title": "Chhattisgarh Madhyastham Adhikaran Adhiniyam, 1983 and amendments",
+      "sourceRef": "chhattisgarh",
+      "status": "additional special-regime lead; 2005, 2017 and 2019 texts identified, no complete inventory"
+    }
+  ],
+  "supplementarySpecialRegimeReview": [
+    {
+      "territory": "Bihar",
+      "sourceRefs": [
+        "bihar-sc",
+        "bihar-2020"
+      ],
+      "authority": "Bihar Industrial Area Development Authority v Rama Kant Singh, 15 March 2022",
+      "finding": "Paras9–12: on facts without arbitration clause, 2008 Act applies; one-year reference limitation under s9(1), not Art137; delay condonable under s18. S8 conflict rule separately recognized. Do not generalize to contracts with arbitration clauses or later MSMED conflicts."
+    },
+    {
+      "territory": "Gujarat",
+      "sourceRefs": [
+        "gujarat",
+        "amber"
+      ],
+      "authority": "State of Gujarat v Amber Builders, 8 January 2020",
+      "finding": "Paras18,21–22: statutory Tribunal appropriate forum for covered dispute; s17 interim relief compatible with special Act. Does not establish nationwide tribunal jurisdiction."
+    },
+    {
+      "territory": "Madhya Pradesh",
+      "sourceRefs": [
+        "mp"
+      ],
+      "finding": "Rendered source confirms 2014 updated arbitration enactment definition and 2019 dispute-definition amendment footnotes; no exact current-law certification."
+    }
+  ],
+  "checks": {
+    "jurisdictionsRegistered": 36,
+    "knownVariantJurisdictions": 4,
+    "additionalIndividualFirstPasses": 7,
+    "jurisdictionsWithTargetedReview": 11,
+    "remainingIndividualFirstPasses": 25,
+    "fullAbsenceCertifications": 0,
+    "territorialCandidates": 12,
+    "additionalDirectVariants": 0,
+    "newSeparateInstrumentLeads": 4,
+    "renderedPagesVerified": 2,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Continue individual first-pass search for remaining 25 jurisdictions; complete official catalogue and Gazette audit for all 36, not merely indexed searches.",
+    "Acquire exact special-regime Gazette texts, rules and amendment history. Verify case-specific application, subsequent judicial treatment and special-law/MSMED dependencies separately.",
+    "No change to national or territorial text candidates. No editorial, rights, hosting, SEO or production approval."
+  ],
+  "releaseEnabled": false
+}
