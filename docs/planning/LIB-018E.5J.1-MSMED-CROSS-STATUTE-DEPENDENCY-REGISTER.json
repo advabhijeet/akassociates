@@ -1,0 +1,1821 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-msmed-first-cross-statute-dependency-reconciliation",
+  "milestone": "LIB-018E.5J.1",
+  "preparedOn": "2026-12-16",
+  "timezone": "Asia/Kolkata",
+  "baseCommit": "9a037fa1eb1c5c9a346f0f484fb1f0c8b0bbda1f",
+  "branch": "docs/lib-018a-arbitration-inventory",
+  "scope": "Research evidence for Q-01 only. No assertion of exhaustive legal currency, no source rights clearance; no changes to accepted publication branch, release, registry, article, PDF, IDs or production. Legal issues remain open.",
+  "inputs": {
+    "reconciliation": {
+      "path": "docs/planning/LIB-018E.5I.6-CONSOLIDATED-STATUTORY-RECONCILIATION-REGISTER.json",
+      "blobSha": "3c8c7b3ccd7fcdaf205dcc221a60e064d4af629c"
+    },
+    "previousPins": [
+      {
+        "key": "national",
+        "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+        "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+        "verifiedAtBase": true
+      },
+      {
+        "key": "territorial",
+        "path": "docs/planning/LIB-018E.5H.4-CONSOLIDATED-TERRITORIAL-TRANSCRIPTION-REGISTER.json",
+        "blobSha": "a03e53c59963bd92a3989ef1c274c1bde41c5c00",
+        "verifiedAtBase": true
+      },
+      {
+        "key": "I1",
+        "path": "docs/planning/LIB-018E.5I.1-SECTION-1-TERRITORIAL-EXTENT-RECONCILIATION.json",
+        "blobSha": "7bd7eccd2b953c2a5570c98eaebe6542c1fbc0c6",
+        "verifiedAtBase": true
+      },
+      {
+        "key": "I2",
+        "path": "docs/planning/LIB-018E.5I.2-TERRITORIAL-SECTION-34-RECONCILIATION.json",
+        "blobSha": "a1846f6281788aacfd563971e620cc963b5ab82c",
+        "verifiedAtBase": true
+      },
+      {
+        "key": "I3",
+        "path": "docs/planning/LIB-018E.5I.3-TERRITORIAL-SECTION-29A-RECONCILIATION.json",
+        "blobSha": "0dd3a29425047520646e3f50976d3c937da8517f",
+        "verifiedAtBase": true
+      },
+      {
+        "key": "I4",
+        "path": "docs/planning/LIB-018E.5I.4-TERRITORIAL-SECTIONS-8A-8B-RECONCILIATION.json",
+        "blobSha": "4327ab1b70d927ff6bd8a3d337617a63628c5ff8",
+        "verifiedAtBase": true
+      },
+      {
+        "key": "I5",
+        "path": "docs/planning/LIB-018E.5I.5-BIHAR-SECTION-43-UP-SECTION-2-RECONCILIATION.json",
+        "blobSha": "7de0f870b4797720682c1c2f14b8146c09d4d3af",
+        "verifiedAtBase": true
+      }
+    ],
+    "acceptedSnapshot": {
+      "branch": "astro-migration",
+      "commit": "5a1e7179f1b424eabc4f894592a127ed9eeaa2e4",
+      "scope": "read-only accepted branch snapshot; not independently asserting current deployed production",
+      "files": [
+        {
+          "path": "astro-site/src/data/library-records.json",
+          "blobSha": "7f56fd8333791fa1b10becab3711f605bf50bfc8"
+        },
+        {
+          "path": "astro-site/src/data/library-release.json",
+          "blobSha": "72b00bc7271cc9fae96673bff96c6a5cc512b6ab"
+        },
+        {
+          "path": "astro-site/src/data/library-pdf-release.json",
+          "blobSha": "33ba2f071fe8ed47df58f528dca0163af2d83cc1"
+        }
+      ],
+      "historicalResearch": {
+        "path": "docs/planning/LIB-015-MSMED-SOURCE-REVIEW.md",
+        "blobSha": "71bfeb8ec51024087a778812129fe225e505c48b",
+        "ref": "release/lib-015f-notification-pdf",
+        "pdfClearance": {
+          "path": "docs/planning/LIB-015F-NOTIFICATION-PDF-CLEARANCE.md",
+          "blobSha": "fdee917b9be7eb3c9d49bdf6526318c6cff3b75e",
+          "ref": "release/lib-015f-notification-pdf"
+        }
+      }
+    }
+  },
+  "sourceCatalogue": [
+    {
+      "id": "S01",
+      "title": "Mediation Act 2023, Act 32 of 2023",
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/bcb91122-d7d0-4a7b-86b3-8da685cd51ea/content",
+      "kind": "official dated Act edition",
+      "pinpoint": "Cover as on 6 October 2025; pp6–7 s1(3),3(h); pp14–15 ss27–29; p22 ss54–62; pp28–29 Sixth/Seventh Schedules",
+      "verification": "Fresh official text read. Screenshot request returned page references but no independently inspectable image in this session; not fresh visual or binary authentication.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S02",
+      "title": "S.O.4384(E), 9 October 2023",
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+      "kind": "official ministry Gazette copy",
+      "pinpoint": "English p2; CG-DL-E-09102023-249277",
+      "verification": "Fresh English text, prior visual verification and exact hosted notification digest in lib-000008 v2; no new byte comparison.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S03",
+      "title": "Mediation Act corrigenda, Gazette masthead 28 September 2023 (eGazette ID dated 29 September)",
+      "url": "https://egazette.gov.in/WriteReadData/2023/249053.pdf",
+      "kind": "official Gazette",
+      "pinpoint": "Gazette Extraordinary Part II Section 1, No.36, masthead 28 September 2023; CG-DL-E-29092023-249053; p3, corrections (i)–(x)",
+      "verification": "Fresh extracted text; printed page/line directions, not yet all mapped to original Act lines. Neither Sixth nor Seventh Schedule identified as correction target on face of notice. Preserve masthead/date-code distinction.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S04",
+      "title": "Mediation (Removal of Difficulties) Order, 2023, 13 October",
+      "url": "https://egazette.gov.in/WriteReadData/2023/249412.pdf",
+      "kind": "official Gazette",
+      "pinpoint": "English p3, order 1–2, s54 power",
+      "verification": "Fresh extracted text; s32(4), s51(2)(b), Tenth Schedule Consumer Protection Act s37. No commencement of ss55,61,62.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S05",
+      "title": "Department of Legal Affairs Acts administered index",
+      "url": "https://legalaffairs.gov.in/acts-rules-policies/new-delhi-international-arbitration-centre",
+      "kind": "official indexed listing",
+      "pinpoint": "Entries for corrigenda, commencement, removal order and Act",
+      "verification": "Search index read; re-open returned minimal page. Scope not exhaustive.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S06",
+      "title": "Rajya Sabha Secretariat PIB press release on 165th report, 7 August 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296302&lang=1&reg=3",
+      "kind": "official parliamentary summary",
+      "pinpoint": "Recommendation 12, report para 3.8",
+      "verification": "Fresh text; recommends early notification of remaining provisions including s63; not commencement instrument and dates only August position.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S07",
+      "title": "S.O.4781(E), Mediation Council of India establishment, 27 August 2026",
+      "url": "https://gazettetracker.com/g/CG-DL-E-27082026-275840",
+      "kind": "secondary Gazette transcript",
+      "pinpoint": "CG-DL-E-27082026-275840; s31(1)",
+      "verification": "Fresh secondary transcript; primary Gazette original not acquired. Establishment under already commenced s31 is not notice under s1(3).",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S08",
+      "title": "Mediation Act commencement tracker, NFPRC Foundation",
+      "url": "https://archive.nfprc.org/trackers/in-force/mediation-act-2023/",
+      "kind": "secondary dated navigation lead",
+      "pinpoint": "Last updated 13 December 2026; only S.O.4384(E) located",
+      "verification": "Fresh indexed summary corroborative, not a legal authority or exhaustive negative proof.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S09",
+      "title": "MSMED Act 2006, India Code edition as on 15 October 2026",
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+      "kind": "official dated Act edition",
+      "pinpoint": "pp1–2, 5, 11–13, 15; ss15–24,29(2)(db)",
+      "verification": "Fresh text; s21 effective-date footnote, ss18–19 old text; prior exact-byte official acquisition recorded in LIB-015D, not freshly compared.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S10",
+      "title": "MSMED Amendment Act 2026, Act 16 of 2026, 13 August",
+      "url": "https://prsindia.org/files/bills_acts/acts_parliament/2026/Micro_Small_and_Medium_Enterprises_Development_%28A%29_Act_2026.pdf",
+      "kind": "third-party Gazette-format reproduction",
+      "pinpoint": "pp1–8, ss1(2),5,8–13,15–17; Gazette CG-DL-E-13082026-275448",
+      "verification": "Fresh text; LIB-015D prior visual and byte match to PRS copy, official issuer-origin byte verification pending.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S11",
+      "title": "S.O.5575(E), MSMED Amendment Act commencement, 12 October 2026",
+      "url": "https://www.gazettetracker.com/g/CG-DL-E-12102026-277080",
+      "kind": "secondary Gazette transcript with prior owner-supplied copy",
+      "pinpoint": "English p2; CG-DL-E-12102026-277080",
+      "verification": "Fresh transcript; prior LIB-015D/F examined exact bilingual uploaded PDF; direct eGazette URL fails web retrieval, certificate-chain/official byte match not cleared.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S12",
+      "title": "Bihar Micro and Small Enterprises Facilitation Council Rules 2026",
+      "url": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1320_2_2026.pdf",
+      "kind": "official state Gazette text",
+      "pinpoint": "Extraordinary No.1320, 29 October 2026; English pp10–11 rule1; pp15–17 rules6–9; pp18–19 rules10–11",
+      "verification": "Fresh official extracted text; no full validity or local constitution/transfer determination. English prevails per rule1(v).",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S13",
+      "title": "Sonali Power Equipments Pvt Ltd v Chairman, Maharashtra State Electricity Board",
+      "url": "https://api.sci.gov.in/supremecourt/2024/5361/5361_2024_7_1501_62435_Judgement_17-Jul-2025.pdf",
+      "kind": "official Supreme Court judgment",
+      "pinpoint": "2025 INSC 864, 17 July 2025; paras8,29.2,33,35–43,48–54",
+      "verification": "Fresh text including operative disposition. No independent later-review/appeal certification.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S14",
+      "title": "Silpi Industries v Kerala State Road Transport Corporation",
+      "url": "https://theindianlaw.in/judgments/2021_INSC_314",
+      "kind": "third-party SCR reproduction",
+      "pinpoint": "2021 INSC 314; (2021) 18 SCC 790; 29 June 2021; limitation paras25–27 as cited in Sonali; counterclaim separately",
+      "verification": "Fresh indexed SCR text and official Sonali direct discussion. Official full judgment binary not acquired.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S15",
+      "title": "Silpi Industries Supreme Court record of proceedings",
+      "url": "https://api.sci.gov.in/supremecourt/2017/36008/36008_2017_35_1501_28105_Order_29-Jun-2021.pdf",
+      "kind": "official Supreme Court ROP",
+      "pinpoint": "CA 1570–1578/2021 with CA 1620–1622/2021, 29 June 2021",
+      "verification": "Corroborates signed reportable judgment pronouncement/disposition; not substitute for reasons.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S16",
+      "title": "Gujarat State Civil Supplies Corporation Ltd v Mahakali Foods Pvt Ltd",
+      "url": "https://api.sci.gov.in/supremecourt/2020/21518/21518_2020_1_1503_39396_Judgement_31-Oct-2022.pdf",
+      "kind": "official Supreme Court judgment lead",
+      "pinpoint": "2022 INSC 1140; (2023) 6 SCC 401; 31 October 2022",
+      "verification": "Official indexed identity and Sonali direct discussion; precise Chapter V issue scope and later registration treatment separate; not freshly read entire judgment.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S17",
+      "title": "Limitation Act 1963, Act 36 of 1963",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1565/5/A1963-36.pdf",
+      "kind": "official Act text",
+      "pinpoint": "ss3,9,14,18–20 and Schedule",
+      "verification": "Fresh ss18–19 text incl timing/writing; exact article and exclusion computation transaction-specific.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S18",
+      "title": "Asset Reconstruction Co (India) Ltd v Bishal Jaiswal",
+      "url": "https://theindianlaw.in/judgments/2021_INSC_254",
+      "kind": "third-party SCR reproduction lead",
+      "pinpoint": "2021 INSC 254; (2021) 6 SCC 366; paras16–17,21,35 as discussed in Sonali",
+      "verification": "Fresh indexed case rationale plus official Sonali paras49–51; full official source independently pending.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S19",
+      "title": "Porel Dass Water & Effluent Control Pvt Ltd v WB Power Development Corp Ltd",
+      "url": "https://orderlawstorage.blob.core.windows.net/judgements/high_court/year%3D2024/court%3D19_16/bench%3Dcalcutta_original_side/WBCHCO0032262024_1_2024-09-30.pdf",
+      "kind": "third-party court judgment PDF",
+      "pinpoint": "AP-COM 789/2024; 30 September 2024; paras24–25,26–33,34–45",
+      "verification": "Fresh judgment text read; official originating court copy and exact appellate treatment not authenticated.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S20",
+      "title": "Magnum Opus IT Consulting Pvt Ltd v Artcad Systems",
+      "url": "https://www.casemine.com/judgement/in/635c5f99f41be14c9cb423cf",
+      "kind": "third-party judgment text",
+      "pinpoint": "WP1090/2021; Bombay HC, 14 September 2022; paras13–16",
+      "verification": "Fresh judgment reasons; upheld use of s29A powers after stalled reference. Not a nationwide resolution; court copy/later treatment pending.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S21",
+      "title": "MDD Medical Systems (India) Pvt Ltd v Delhi International Arbitration Centre",
+      "url": "https://www.livelaw.in/pdf_upload/mdd-vs-diacjudgment-dated-25-04-2025-600682.pdf",
+      "kind": "third-party court judgment PDF",
+      "pinpoint": "2025:DHC:3733; 25 April 2025; paras9–10",
+      "verification": "Fresh text; directory s18(5) and reference to Council distinguished; not blanket resolution of separate s29A clock.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S22",
+      "title": "Board of Major Port Authority for Syama Prasad Mookerjee Port Kolkata v Marinecraft Engineers Pvt Ltd",
+      "url": "https://www.apnilaw.com/judgments/calcutta-high-court/2026/apot-195-2025-of-the-board-of-major-port-authority-for-the-syama-prasad-mookerje-c3d6bb97-2b59-4ed6-bf28-152987807c58/",
+      "kind": "third-party judgment reproduction",
+      "pinpoint": "APOT195/2025, AP-COM296/2024; 20 January 2026; paras26–30",
+      "verification": "Fresh disposition text; natural justice/remand, contentions reserved. Official court copy pending.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S23",
+      "title": "Interarch Building Solutions Ltd v Agrima Roof & Facade Systems",
+      "url": "https://delhihighcourt.nic.in/app/showFileJudgment/75227112026OMPICOMM2072026_164215.pdf",
+      "kind": "official Delhi High Court judgment",
+      "pinpoint": "2026:DHC:10533; OMP(I)(COMM)207/2026; 27 November 2026; paras74–77,98–99",
+      "verification": "Fresh official text; header spells Rood, judgment para1 Roof; preserve spelling discrepancy. Section 9 proceeding dismissed; prima facie observations, merits/jurisdiction left open.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S24",
+      "title": "Allahabad High Court ILR issue note on MSMED award limitation/writ",
+      "url": "https://dlr.allahabadhighcourt.in/dlr/ilr_module/pdf_view_ilr.php?file=2026_b23cda1baa5ce71e33a0db463cbfdc11_20261123_140511000.pdf&lang=h&token=d0e9c5a69e537d92a83ad63a28ebf0a1142c01585e59057d55d7ec7abbe603d7",
+      "kind": "official court report lead",
+      "pinpoint": "Issue note, p1; cited Sonali; no verified full case identity in retrieved excerpt",
+      "verification": "Only headnote/issue read; not promoted to distinct verified judgment identity or full authority.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S25",
+      "title": "C Velusamy v K Indhera",
+      "url": "https://api.sci.gov.in/supremecourt/2025/8522/8522_2025_6_1501_67912_Judgement_03-Feb-2026.pdf",
+      "kind": "official Supreme Court judgment",
+      "pinpoint": "2026 INSC 112, 3 February 2026; question and paras1–2",
+      "verification": "Fresh official text, general s29A after late award; not MSMED applicability or territorial omission decision.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S26",
+      "title": "MSMED Amendment Act official Gazette URL",
+      "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf",
+      "kind": "official locator, access qualification",
+      "pinpoint": "CG-DL-E-13082026-275448",
+      "verification": "Prior direct retrieval failed; PRS reproduction corroborates content. No issuer byte match.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S27",
+      "title": "S.O.5575(E) official Gazette URL",
+      "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+      "kind": "official locator, access qualification",
+      "pinpoint": "CG-DL-E-12102026-277080",
+      "verification": "Fresh web retrieval failed; prior owner-supplied exact inspected PDF pinned in accepted manifest.",
+      "accessedOn": "2026-12-16"
+    },
+    {
+      "id": "S28",
+      "title": "Mediation Act original Gazette URL",
+      "url": "https://egazette.gov.in/WriteReadData/2023/248775.pdf",
+      "kind": "official locator, access qualification",
+      "pinpoint": "CG-DL-E-15092023-248775",
+      "verification": "Fresh web retrieval failed; prior I4 original extract and sixth-schedule rendered inspection; current official dated India Code edition used instead.",
+      "accessedOn": "2026-12-16"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "issueId": "T-04",
+      "status": "historical-commencement-supported",
+      "finding": "Mediation Act s1(3) permits provision-specific commencement. S.O.4384(E) establishes 9 October 2023 for 21 sections only; legal operation of other sections requires separate evidence. An Act-level enforcement date is not full commencement.",
+      "sourceRefs": [
+        "S01",
+        "S02"
+      ],
+      "nextAction": "Retain split commencement; do not extrapolate from s3(h).",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F02",
+      "issueId": "T-04",
+      "status": "qualified-current-position",
+      "finding": "No subsequent appointment of Mediation Act ss55,61,62, or monitored procedural, limitation and enforcement provisions was verified in this targeted 16 December search. The August parliamentary recommendations and December secondary tracker corroborate partial implementation, not comprehensive proof of absence.",
+      "sourceRefs": [
+        "S01",
+        "S02",
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ],
+      "nextAction": "Maintain enacted-only candidates and repeat official Gazette search before currency approval.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F03",
+      "issueId": "T-04",
+      "status": "source-supported",
+      "finding": "Mediation Act s55 is a prospective override for conduct of mediation/conciliation subject to Second Schedule. Commenced ss56 and 57 concern pending processes and court-annexed rules, respectively; consider provision-specific dates under s1(3). Do not convert their commencement into activation of ss15 or 55.",
+      "sourceRefs": [
+        "S01",
+        "S02"
+      ],
+      "nextAction": "Preserve applicable pre-existing rules and pending process savings, case-specific.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F04",
+      "issueId": "T-04",
+      "status": "source-supported",
+      "finding": "Sixth Schedule would alter ACA s43D and replace Part III ss61–81 by new ss61–62 (interpret conciliation references as mediation and save earlier conciliation). Seventh Schedule would substitute MSMED s18, moving arbitration after unsuccessful mediation to subsection (4). The 2023 enacted replacement omits the original aggregate ninety-day s18(5) reference-disposal timeline; the new subsection (5) concerns jurisdiction. Neither amendment is activated by S.O.4384(E).",
+      "sourceRefs": [
+        "S01",
+        "S02",
+        "S09"
+      ],
+      "nextAction": "Retain original Part III and MSMED s18 numbering; separate s43D's own uncommenced 2019 insertion gate from future 2023 wording changes.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F05",
+      "issueId": "T-04",
+      "status": "source-supported",
+      "finding": "Mediation Act s29 would exclude the period from commencement under s14 until non-settlement report under s21 or termination under s24 for related proceedings. It is not in the 2023 notice. Likewise mediated settlement enforcement and challenge under ss27–28 are not commenced by that notice. Do not use future s29 to toll existing MSEFC conciliation or s28 as an existing challenge clock.",
+      "sourceRefs": [
+        "S01",
+        "S02"
+      ],
+      "nextAction": "Retain distinct ACA s73/74 conciliation settlement, s30 consent award and s34/36 award routes, applicable instrument-specific procedure and dates.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F06",
+      "issueId": "T-04",
+      "status": "source-supported",
+      "finding": "The Gazette corrigenda in Gazette issue masthead 28 September 2023 (eGazette identifier dated 29 September) list ten corrections on original pp17–23; the Removal of Difficulties Order under s54 modifies s32(4), s51(2)(b) and Tenth Schedule Consumer Protection Act s37. Neither is a s1(3) notice commencing ss55,61,62, and neither on its face alters Sixth/Seventh Schedule wording.",
+      "sourceRefs": [
+        "S03",
+        "S04"
+      ],
+      "nextAction": "Map all ten exact corrections against original printed lines and separately verify authority/operation of Tenth Schedule. Update withheld Mediation Act research candidate only after approval.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F07",
+      "issueId": "T-04",
+      "status": "qualified-current-position",
+      "finding": "Mediation Council of India establishment under already-commenced s31(1) is reported by S.O.4781(E), 27 August 2026; this concerns institutional implementation, not general commencement. Official originating Gazette binary not recovered.",
+      "sourceRefs": [
+        "S02",
+        "S06",
+        "S07"
+      ],
+      "nextAction": "Acquire primary file, distinguish establishment, actual appointments/regulations and substantive commencement.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F08",
+      "issueId": "T-05",
+      "status": "historical-commencement-supported",
+      "finding": "Act 16 of 2026 uses phased commencement under s1(2). S.O.5575(E) appointed amendment ss2–7,11,13–17 for 15 October 2026; amendment s12 for 15 December 2026. As of 16 December the latter date has passed. Dated India Code explicitly footnotes principal s21 substitution effective 15 December. No amending s8–10 date is appointed by this notice; later notice not verified.",
+      "sourceRefs": [
+        "S09",
+        "S10",
+        "S11",
+        "S26",
+        "S27"
+      ],
+      "nextAction": "Principal s21 date-based current review is warranted; historical notice remains exact and prior versions unchanged; no new issuer-byte authentication.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F09",
+      "issueId": "T-05",
+      "status": "source-supported",
+      "finding": "2026 amendment s8 presupposes the Mediation Act s62/Seventh Schedule substitution and creates different stage clocks: mediation 90 days from first scheduled appearance; arbitration assumption/referral within 30 days of mediation termination; award 90 days from completed pleadings under proposed s18(4A) with overriding wording. It also changes jurisdiction to registered official address and enables online mechanism subject to subordinate instruments. Enacted not appointed by S.O.5575(E).",
+      "sourceRefs": [
+        "S01",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "nextAction": "Keep three stages distinct from old ninety-day reference period and ACA s29A; no commencement, deadline computation or online implementation by inference.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F10",
+      "issueId": "T-04",
+      "status": "source-supported",
+      "finding": "2026 amendment s9 would insert s18A (land-revenue recovery at asset location and recognition of debt under IBC), subject to governing law and implementation. Amendment s10 would substitute s19 (75% deposit extends to mediated settlements, six-month pending threshold for minimum half of award disbursement, supplier official-address forum). Neither is appointed by S.O.5575(E). Existing s19 remains research baseline, not proposed version. Separate ACA s34 limitation, s36 stay and IBC threshold/moratorium from the proposed procedures.",
+      "sourceRefs": [
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "nextAction": "No future enforcement mechanism, automatic recovery, forum or minimum disbursement guidance activated.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F11",
+      "issueId": "T-07",
+      "status": "qualified-current-position",
+      "finding": "Principal s20 was substituted from 15 October and s21 from 15 December under the notice. The new s21 requires 3–5 members, qualifying chair, industry representation and at least one law member. Section 17 of the amending Act preserves actions/notifications only to extent consistent unless revoked. No automatic conclusion that every existing Council is newly constituted, invalid or that pending awards must be reopened.",
+      "sourceRefs": [
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "nextAction": "Verify constituting notifications, membership/quorum, transfer and State rules for specific proceedings.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F12",
+      "issueId": "T-07",
+      "status": "conflict-open",
+      "finding": "Bihar Gazette No.1320 publishes 2026 Rules with immediate effect and pending-reference transfer clause. Preamble and rules6–7,9–11 invoke Mediation Act and proposed s18(3A),4,4A,5,6–7,18A and substituted s19. State publication cannot itself appoint Central commencement. Section 21 substitution has now commenced according to S.O.5575(E), but this does not resolve legality of earlier state composition provisions, actual implementation or conflict of particular rules with uncommenced Central provisions.",
+      "sourceRefs": [
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "nextAction": "Separate State rule text, enabling powers, severability, actual Council constitution, transfer and validity; do not pronounce entire Rules void or automatically enforce their future Central remedies.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F13",
+      "issueId": "T-07",
+      "status": "judicially-supported",
+      "finding": "Sonali Power (SC 17 July 2025) distinguishes consensual settlement from adjudication, allowing time-barred debt to enter s18(2) conciliation under the old MSMED framework. If conciliation fails, referral to arbitration follows the statute, but a claim actually barred by limitation cannot be awarded merely because it was conciliated. It partly set aside the Full Bench decision, preserving arbitration limitation.",
+      "sourceRefs": [
+        "S13",
+        "S14"
+      ],
+      "nextAction": "Carry old-model stage-specific principle into MSMED research; no automatic revival or application to the future mediation regime.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F14",
+      "issueId": "T-07",
+      "status": "judicially-supported",
+      "finding": "Sonali paras42–43,48,51 confirms Silpi: ACA s43 brings Limitation Act into MSMED s18(3), via special Act ss18(3),24 rather than general ACA s2(4). The judgment confines itself to those issues and s22 disclosures; para8 expressly excludes broad accrual and extension questions from decision. Mahakali Foods supports special-law precedence where inconsistency exists.",
+      "sourceRefs": [
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "nextAction": "No universal start date, no automatic statutory exclusion, no assumption that every general ACA procedure applies or is displaced.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F15",
+      "issueId": "T-07",
+      "status": "judicially-supported",
+      "finding": "Sonali paras49–51 and Bishal Jaiswal distinguish mandatory audited-account reporting under MSMED s22 from a particular legally sufficient acknowledgment. Limitation Act s18 requires timely signed written acknowledgment by liable person/authorised agent; notes, caveats, auditor report and specific liability must be examined. s19 requires qualifying pre-expiry payment and prescribed signed/handwritten acknowledgment of payment.",
+      "sourceRefs": [
+        "S09",
+        "S13",
+        "S17",
+        "S18"
+      ],
+      "nextAction": "Preserve date of signature/payment and source documents, authority and debt linkage; after expiry consider Contract Act s25(3) separately (signed promise), not automatic s18/19 reset.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F16",
+      "issueId": "T-07",
+      "status": "qualified-current-position",
+      "finding": "A subsequent Delhi HC judgment, Interarch Building Solutions v Agrima Roof & Facade Systems, 2026:DHC:10533, 27 November 2026, applies Sonali/Silpi distinction and places limitation defence before tribunal; mere limitation plea does not make reference invalid. However this is s9 interim petition, dismissed with liberty to seek s17 and raise s16; paras98–99 expressly reserve merits and jurisdiction and qualify observations as prima facie.",
+      "sourceRefs": [
+        "S23",
+        "S13",
+        "S14"
+      ],
+      "nextAction": "Record additional judicial corroboration, not final limitation determination or change of binding SC ratio. Check appeal and subsequent treatment.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F17",
+      "issueId": "T-07",
+      "status": "unresolved",
+      "finding": "Claim limitation requires transaction classification (e.g. goods with/without agreed credit, work, damages, residuary claims), applicable Schedule article, accrual, delivery/acceptance/payment terms, acknowledgment and part-payment, exclusions and procedurally relevant commencement date. Sonali para8 does not resolve s21 versus s18 reference, portal registration versus notice, separate arbitration commencement, or exclusions in all cases. Conciliation does not by itself guarantee suspension.",
+      "sourceRefs": [
+        "S09",
+        "S13",
+        "S17"
+      ],
+      "nextAction": "No general three-years-from-invoice rule; no calculator. Preserve separate invoice/order/due-date chronology and actual procedural record, including limitation at each potential trigger; identify authoritative case-specific treatment.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F18",
+      "issueId": "T-05",
+      "status": "judicially-supported",
+      "finding": "Porel Dass paras34–45 and Delhi MDD paras9–10 treat the old s18(5) reference timeline as directory and distinguish it from ACA s29A mandate termination. Mere expiry of the 90-day reference period does not automatically terminate the Council. Porel Dass paras24–25 recognised s62 was not commenced at its judgment date.",
+      "sourceRefs": [
+        "S19",
+        "S21"
+      ],
+      "nextAction": "Record holding with jurisdiction and date, not definitive present commencement proof or automatic valid late award.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F19",
+      "issueId": "T-05",
+      "status": "conflict-open",
+      "finding": "Magnum Opus paras13–16 recognises court s29A extension/substitution powers in stalled MSMED reference; Porel Dass paras26–45 rejects replacing Council/nominee with external arbitrator and deems extension unnecessary in its circumstances. Marinecraft Calcutta DB remanded on natural justice and left other contentions open. No definitive apex ruling resolving this exact MSMED-specific conflict verified in targeted search.",
+      "sourceRefs": [
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S13"
+      ],
+      "nextAction": "Separate applicability, reference-disposal objective, award-mandate clock, substitution, forum and tribunal composition. Do not universalise either High Court view.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F20",
+      "issueId": "T-05",
+      "status": "qualified-current-position",
+      "finding": "General ACA s29A cases concern extension once the provision applies. Velusamy 2026 INSC 112 supports maintainability of extension even after an award rendered out of time, subject to court decision; does not validate every late award, establish MSMED applicability or determine UT omitted provisos. Preserve earlier I3 general authorities and temporal/territorial version gates.",
+      "sourceRefs": [
+        "S25"
+      ],
+      "nextAction": "No automatic continuation or substitution; separate national 2015/2019 versions, s23(4), s29B, UT appointment-based variants, forum and extension evidence.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F21",
+      "issueId": "T-07",
+      "status": "qualified-current-position",
+      "finding": "Bihar ACA s43(3) omission remains a distinct provisional territorial question. Nothing in Sonali, Silpi, Bihar MSEFC 2026 Rules or s21 Council composition substitution authenticates the Bihar Arbitration Amendment Gazette, assent, constitutional operation or special public-works regime. Do not infer MSMe limitation disapplied by contractual hardship-omission or infer Jharkhand extension.",
+      "sourceRefs": [
+        "S12",
+        "S13",
+        "S14",
+        "S17"
+      ],
+      "nextAction": "Keep T-07 and T-05 statutory identity records unchanged; separately acquire source and authority.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "F22",
+      "issueId": "T-09",
+      "status": "unresolved",
+      "finding": "An official Allahabad HC ILR issue note identifies a later MSMED limitation/writ challenge where mixed fact/law and alternate s34 remedy were decisive. Full case identity/reasons not verified. It is a follow-up lead, not independent legal clearance.",
+      "sourceRefs": [
+        "S24"
+      ],
+      "nextAction": "Acquire judgment and trace precise ratio and appellate treatment; no unqualified writ exclusion.",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "commencementRegisters": {
+    "mediation": {
+      "act": "32 of 2023",
+      "assent": "2023-09-14",
+      "notification": "S.O.4384(E)",
+      "effectiveOn": "2023-10-09",
+      "sections": [
+        1,
+        3,
+        26,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        57
+      ],
+      "monitored": [
+        {
+          "section": 3,
+          "appointedBySO4384": true,
+          "date": "2023-10-09",
+          "status": "historical-appointed"
+        },
+        {
+          "section": 7,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 14,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 15,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 18,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 19,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 21,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 24,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 27,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 28,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 29,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 30,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 31,
+          "appointedBySO4384": true,
+          "date": "2023-10-09",
+          "status": "historical-appointed"
+        },
+        {
+          "section": 54,
+          "appointedBySO4384": true,
+          "date": "2023-10-09",
+          "status": "historical-appointed"
+        },
+        {
+          "section": 55,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 56,
+          "appointedBySO4384": true,
+          "date": "2023-10-09",
+          "status": "historical-appointed"
+        },
+        {
+          "section": 57,
+          "appointedBySO4384": true,
+          "date": "2023-10-09",
+          "status": "historical-appointed"
+        },
+        {
+          "section": 61,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 62,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        },
+        {
+          "section": 64,
+          "appointedBySO4384": false,
+          "date": null,
+          "status": "not-appointed-by-this-notice; later commencement not verified"
+        }
+      ],
+      "sourceRefs": [
+        "S01",
+        "S02",
+        "S06",
+        "S07",
+        "S08"
+      ],
+      "scheduleGates": [
+        {
+          "section": 61,
+          "schedule": 6,
+          "target": "ACA ss43D,61–81; new ss61–62",
+          "effectiveOn": null,
+          "retainExisting": true
+        },
+        {
+          "section": 62,
+          "schedule": 7,
+          "target": "MSMED s18 replacement",
+          "effectiveOn": null,
+          "retainExisting": true
+        }
+      ],
+      "furtherCommencementVerified": false,
+      "absenceCertified": false
+    },
+    "msmed": {
+      "act": "16 of 2026",
+      "assent": "2026-08-13",
+      "notification": "S.O.5575(E)",
+      "gazetteOn": "2026-10-12",
+      "appointedGroups": [
+        {
+          "amendmentSections": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "effectiveOn": "2026-10-15",
+          "principalEffects": [
+            "2",
+            "3",
+            "7",
+            "8",
+            "14",
+            "15A",
+            "20",
+            "22A",
+            "27",
+            "27A",
+            "29",
+            "30",
+            "amendment s17 saving"
+          ]
+        },
+        {
+          "amendmentSections": [
+            12
+          ],
+          "effectiveOn": "2026-12-15",
+          "principalEffects": [
+            "21"
+          ],
+          "elapsedOnReview": true
+        }
+      ],
+      "notAppointed": [
+        {
+          "amendmentSection": 8,
+          "target": "principal s18 (as substituted by Mediation Act s62/Seventh Schedule)",
+          "effectiveOn": null
+        },
+        {
+          "amendmentSection": 9,
+          "target": "principal s18A",
+          "effectiveOn": null
+        },
+        {
+          "amendmentSection": 10,
+          "target": "principal s19 replacement",
+          "effectiveOn": null
+        }
+      ],
+      "sourceRefs": [
+        "S09",
+        "S10",
+        "S11",
+        "S26",
+        "S27"
+      ],
+      "furtherCommencementVerified": false,
+      "absenceCertified": false
+    }
+  },
+  "dependencyClocks": [
+    {
+      "id": "C01",
+      "scope": "claim accrual and limitation",
+      "trigger": "applicable transaction-specific Schedule article; evidence-specific start, end, exclusion",
+      "status": "open case-specific",
+      "findings": [
+        "F13",
+        "F14",
+        "F15",
+        "F17"
+      ]
+    },
+    {
+      "id": "C02",
+      "scope": "old MSMED s18(5) reference disposal",
+      "period": "90 days",
+      "trigger": "making the Council reference",
+      "status": "directory in reviewed HC cases; not automatic termination",
+      "findings": [
+        "F18",
+        "F19"
+      ]
+    },
+    {
+      "id": "C03",
+      "scope": "national ACA s23(4)",
+      "period": "six months",
+      "trigger": "written notice of appointment received by arbitrator(s)",
+      "status": "separate statute and version; applicability not universally settled",
+      "findings": [
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "id": "C04",
+      "scope": "national ACA s29A(1) post-2019 domestic",
+      "period": "12 months; possible consensual extension up to six months, then court if applicable",
+      "trigger": "completion of pleadings under s23(4)",
+      "status": "MSMED applicability disputed; separate prior-version and UT variants",
+      "findings": [
+        "F19",
+        "F20"
+      ]
+    },
+    {
+      "id": "C05",
+      "scope": "future MSMED s18(3A)",
+      "period": "90 days",
+      "trigger": "date fixed for first appearance",
+      "status": "enacted; commencement not established",
+      "findings": [
+        "F09"
+      ]
+    },
+    {
+      "id": "C06",
+      "scope": "future MSMED s18(4)",
+      "period": "30 days",
+      "trigger": "termination of mediation",
+      "status": "enacted; commencement not established",
+      "findings": [
+        "F09"
+      ]
+    },
+    {
+      "id": "C07",
+      "scope": "future MSMED s18(4A)",
+      "period": "90 days",
+      "trigger": "completion of pleadings",
+      "status": "enacted; commencement not established",
+      "findings": [
+        "F09"
+      ]
+    },
+    {
+      "id": "C08",
+      "scope": "Mediation Act s29 exclusion",
+      "trigger": "s14 start to s21 report or s24 termination",
+      "status": "enacted; commencement not established",
+      "findings": [
+        "F05",
+        "F17"
+      ]
+    },
+    {
+      "id": "C09",
+      "scope": "award or settlement challenge",
+      "trigger": "applicable instrument, signed delivery, s33 if valid, governing version and territorial forum",
+      "status": "separate s34/s19 and future s28; no generic computation",
+      "findings": [
+        "F05",
+        "F10",
+        "F17"
+      ]
+    }
+  ],
+  "judicialRegister": [
+    {
+      "id": "J1-J01",
+      "priorIdentity": "J-15",
+      "sources": [
+        "S13"
+      ],
+      "scope": "SC controlling stage distinction in old s18; limitation applies only to arbitration, s22 individualized",
+      "laterTreatment": [
+        "J1-J07"
+      ],
+      "cleared": false
+    },
+    {
+      "id": "J1-J02",
+      "priorIdentity": "J-16",
+      "sources": [
+        "S14",
+        "S15"
+      ],
+      "scope": "SC 2021 arbitration limitation and counterclaim; Sonali affirms limitation",
+      "laterTreatment": [
+        "J1-J01",
+        "J1-J07"
+      ],
+      "cleared": false
+    },
+    {
+      "id": "J1-J03",
+      "sources": [
+        "S16"
+      ],
+      "scope": "SC MSMED Chapter V overrides inconsistent ACA; independent full reasoning review pending",
+      "cleared": false
+    },
+    {
+      "id": "J1-J04",
+      "sources": [
+        "S19"
+      ],
+      "scope": "Calcutta single judge directory and no alien substitution; contrary to Magnum Opus in relevant scope",
+      "cleared": false
+    },
+    {
+      "id": "J1-J05",
+      "sources": [
+        "S20"
+      ],
+      "scope": "Bombay single judge recognises s29A extension/substitution",
+      "cleared": false
+    },
+    {
+      "id": "J1-J06",
+      "sources": [
+        "S21"
+      ],
+      "scope": "Delhi directory rule; separate mandate question not finally settled",
+      "cleared": false
+    },
+    {
+      "id": "J1-J07",
+      "sources": [
+        "S23"
+      ],
+      "scope": "Delhi HC Nov 2026 subsequent Sonali/Silpi treatment; interim-only prima facie procedural posture",
+      "cleared": false
+    },
+    {
+      "id": "J1-J08",
+      "sources": [
+        "S22"
+      ],
+      "scope": "Calcutta DB natural justice/remand; other contentions open",
+      "cleared": false
+    },
+    {
+      "id": "J1-J09",
+      "sources": [
+        "S18"
+      ],
+      "scope": "SC balance sheet acknowledgment, as applied in Sonali",
+      "cleared": false
+    },
+    {
+      "id": "J1-J10",
+      "sources": [
+        "S25"
+      ],
+      "scope": "SC general s29A late award extension maintainability; not MSMED-specific",
+      "cleared": false
+    }
+  ],
+  "indirectJudicialLeads": [
+    {
+      "sourceRefs": [
+        "S24"
+      ],
+      "reason": "Official ILR issue note full judgment identity not resolved; not counted as direct identity."
+    },
+    {
+      "prior": "I3 general s29A authorities and accepted article",
+      "reason": "Rohan Builders and Jagdeep Chowgule official links could not be freshly opened; retain prior research, no fresh independent authority claim."
+    },
+    {
+      "prior": "accepted 29A article related Porel appellate order",
+      "reason": "5 March 2025 APOT/295/2024 link inaccessible in fresh web open; article distinguishes interim appeal, independent treatment pending."
+    }
+  ],
+  "acceptedLibraryImpact": [
+    {
+      "id": "lib-000010",
+      "slug": "msmed-act-2006",
+      "existingVersion": 1,
+      "existingStatus": {
+        "state": "partially-amended",
+        "scope": "Dated edition independently matched to the official download. S.O. 5575(E) commences specified amendments from 15 October and schedules the Section 21 substitution for 15 December 2026. Amendment Sections 8–10 are not appointed by that notice; later commencement not established. Original 2006 commencement reported by India Code footnote.",
+        "asOf": "2026-12-10",
+        "evidence": [
+          "dated-india-code",
+          "commencement-gazette"
+        ]
+      },
+      "existingReviewOn": "2026-12-15",
+      "existingRelease": {
+        "id": "lib-000010",
+        "version": 1,
+        "sha256": "79b2e025acaac420837869b12a9829923f1f59c103dfd265b39b625645b48d22",
+        "approvedOn": "2026-12-10"
+      },
+      "existingHostedPdf": null,
+      "disposition": "priority-1-version-review",
+      "findings": [
+        "F08",
+        "F11",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ],
+      "proposedAction": "Existing v1 is a historical dated India Code edition (15 October); its 10 December status/limitations describe s21 as scheduled. Fixed effective-date arrays already correct; do not backdate, rename edition, overwrite v1 or assert complete consolidation. Prepare proposed v2 dated current-status review referring to elapsed 15 December and still-qualified ss18–19, plus s22 acknowledgment/limitation dependencies. Review exact updated source, source limitations and approval separately.",
+      "proposedVersion": null,
+      "registryChanged": false,
+      "approved": false,
+      "publicReleaseAuthorized": false
+    },
+    {
+      "id": "lib-000011",
+      "slug": "msmed-amendment-act-2026",
+      "existingVersion": 1,
+      "existingStatus": {
+        "state": "verification-pending",
+        "scope": "Enacted amendment with partial commencement corroborated by S.O. 5575(E) and the dated India Code edition. Official Gazette byte provenance and later commencement history remain qualified.",
+        "asOf": "2026-12-10",
+        "evidence": [
+          "amendment-gazette",
+          "commencement-gazette",
+          "dated-india-code"
+        ]
+      },
+      "existingReviewOn": "2026-12-15",
+      "existingRelease": {
+        "id": "lib-000011",
+        "version": 1,
+        "sha256": "4630690f4783770ac8a677cb05ea9aedc1e3adbcd12df88807bfff8669e073a3",
+        "approvedOn": "2026-12-10"
+      },
+      "existingHostedPdf": null,
+      "disposition": "priority-1-version-review",
+      "findings": [
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "proposedAction": "v1 enacted amendment reference retains correct date groups and null date for amendment ss8–10. As-of 10 December wording remains historically accurate; propose v2 status-date note on elapsed s12 and separate dependency for s8–9 underlying s62, s10 independent commencement. Preserve evidence qualification and approved digest for v1.",
+      "proposedVersion": null,
+      "registryChanged": false,
+      "approved": false,
+      "publicReleaseAuthorized": false
+    },
+    {
+      "id": "lib-000012",
+      "slug": "msmed-amendment-act-2026-commencement-so-5575-e",
+      "existingVersion": 1,
+      "existingStatus": {
+        "state": "historical",
+        "scope": "Historical notification fixes 15 October 2026 for amendment Sections 2–7, 11 and 13–17 and schedules 15 December for Section 12. This is not a complete later commencement history.",
+        "asOf": "2026-12-10",
+        "evidence": [
+          "commencement-gazette",
+          "dated-india-code"
+        ]
+      },
+      "existingReviewOn": "2026-12-15",
+      "existingRelease": {
+        "id": "lib-000012",
+        "version": 1,
+        "sha256": "5ed9f04b30ca8c1a7ed1a1f4a8ee5c1c134f0772bf444ce84808394e34a49ff0",
+        "approvedOn": "2026-12-10"
+      },
+      "existingHostedPdf": {
+        "instrumentId": "lib-000012",
+        "version": 1,
+        "sourceId": "commencement-gazette",
+        "sha256": "17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260",
+        "byteLength": 401709,
+        "pageCount": 2,
+        "acquiredOn": "2026-12-10",
+        "verifiedOn": "2026-12-10",
+        "hostingApprovedOn": "2026-12-10",
+        "rightsBasis": "gazette-non-act",
+        "rightsEvidenceUrl": "https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html",
+        "rightsScope": "Section 52(1)(q)(i): exact owner-supplied two-page historical commencement notification; Government attribution retained; direct eGazette TLS retrieval failed, signature cryptographically valid but issuing certificate trust unverified; no claim of official byte match, certified copy, current consolidation or blanket source permission.",
+        "originalFilename": "msmed-amendment-act-2026-commencement-so-5575-e.pdf"
+      },
+      "disposition": "priority-1-historical-note-review",
+      "findings": [
+        "F08",
+        "F11"
+      ],
+      "proposedAction": "Historical S.O.5575(E) v1 notice dates already correct; do not rewrite original text or alter hosted PDF. A new review note/version, if necessary after independent schema/history review, may distinguish elapsed assigned date from historical 10 December scheduled wording. Preserve exact PDF v1 binding and approval.",
+      "proposedVersion": null,
+      "registryChanged": false,
+      "approved": false,
+      "publicReleaseAuthorized": false
+    },
+    {
+      "id": "lib-000007",
+      "slug": "mediation-act-2023",
+      "existingVersion": 1,
+      "existingStatus": {
+        "state": "verification-pending",
+        "scope": "Section 1(3) provides for provision-specific commencement. S.O. 4384(E) establishes the listed commencement dates, not the operation of the entire Act. Further instruments and corrections remain under review.",
+        "asOf": "2026-12-08",
+        "evidence": [
+          "original-gazette",
+          "india-code-text",
+          "commencement-2023"
+        ]
+      },
+      "existingReviewOn": "2027-01-08",
+      "existingRelease": null,
+      "existingHostedPdf": null,
+      "disposition": "withheld-candidate-enrichment",
+      "findings": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07"
+      ],
+      "proposedAction": "Approved-only/withheld v1 Mediation Act needs source-date correction/enrichment: dated India Code cover 6 October 2025, newly located corrigenda and Removal Order, establishment notification lead, watch s55,61,62, s29 and s64. Not public; do not publish or change release manifest. Map exact original corrigenda, authenticate institutional notice, assess rights and independent review.",
+      "proposedVersion": null,
+      "registryChanged": false,
+      "approved": false,
+      "publicReleaseAuthorized": false
+    },
+    {
+      "id": "lib-000008",
+      "slug": "mediation-act-commencement-so-4384-e-2023",
+      "existingVersion": 2,
+      "existingStatus": {
+        "state": "historical",
+        "scope": "The specified commencement event on 9 October 2023 is established by the original Gazette. This historical notice does not certify the completeness of later commencement history or operation of the entire Act.",
+        "asOf": "2026-12-09",
+        "evidence": [
+          "original-gazette",
+          "commencement-2023"
+        ]
+      },
+      "existingReviewOn": "2027-01-08",
+      "existingRelease": {
+        "id": "lib-000008",
+        "version": 2,
+        "sha256": "9584dbb4ef65c4e9e1a822f999885d45d05848ff8a0fcf6312583c28b9e3d234",
+        "approvedOn": "2026-12-09"
+      },
+      "existingHostedPdf": {
+        "instrumentId": "lib-000008",
+        "version": 2,
+        "sourceId": "commencement-2023",
+        "sha256": "e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e",
+        "byteLength": 908739,
+        "pageCount": 2,
+        "acquiredOn": "2026-12-09",
+        "verifiedOn": "2026-12-10",
+        "hostingApprovedOn": "2026-12-10",
+        "rightsBasis": "gazette-non-act",
+        "rightsEvidenceUrl": "https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html",
+        "rightsScope": "Section 52(1)(q)(i): unchanged two-page historical Gazette notification only; Government attribution retained; no claim of certified copy, current consolidation, or Ministry-wide permission.",
+        "originalFilename": "mediation-act-commencement-so-4384-e-2023.pdf"
+      },
+      "disposition": "retain-historical-no-change",
+      "findings": [
+        "F01",
+        "F02",
+        "F04",
+        "F05",
+        "F07"
+      ],
+      "proposedAction": "Published v2 S.O.4384(E) is correct historical event; no substantive modification or PDF change. Add a research dependency to check later commencement and institutional steps, not a change to historical list; any metadata/version review later only if justified.",
+      "proposedVersion": null,
+      "registryChanged": false,
+      "approved": false,
+      "publicReleaseAuthorized": false
+    }
+  ],
+  "articleDependencyImpact": [
+    {
+      "href": "/updates/section-12a-commercial-courts-pre-institution-mediation.html",
+      "existingFrom": [
+        "lib-000007",
+        "lib-000008"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000007",
+          "provisions": [
+            "Section 64 and Ninth Schedule",
+            "Section 12A, Commercial Courts Act"
+          ],
+          "reason": "Check whether subsequent commencement alters the applicable commercial pre-institution mediation procedure."
+        },
+        {
+          "id": "lib-000008",
+          "provisions": [
+            "Section 64 and Ninth Schedule",
+            "Section 12A, Commercial Courts Act"
+          ],
+          "reason": "Check whether subsequent commencement alters the applicable commercial pre-institution mediation procedure."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/commercial-suit-filing-procedure-delhi.html",
+      "existingFrom": [
+        "lib-000008"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000008",
+          "provisions": [
+            "Section 64 and Ninth Schedule",
+            "Section 12A, Commercial Courts Act"
+          ],
+          "reason": "Recheck any later commencement affecting the applicable pre-institution mediation regime in the Delhi filing guide."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/msmed-amendment-act-2026.html",
+      "existingFrom": [
+        "lib-000010",
+        "lib-000011",
+        "lib-000012"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Amendment Act Sections 2–17"
+          ],
+          "reason": "Recheck provision-specific commencement and later notifications."
+        },
+        {
+          "id": "lib-000011",
+          "provisions": [
+            "Amendment Act Sections 2–17"
+          ],
+          "reason": "Recheck provision-specific commencement and later notifications."
+        },
+        {
+          "id": "lib-000012",
+          "provisions": [
+            "Amendment Act Sections 2–17"
+          ],
+          "reason": "Recheck provision-specific commencement and later notifications."
+        }
+      ],
+      "proposedReview": "Pinned accepted source was already updated on 15 December; no duplicate revision proposed. Check live provenance, no publication action.",
+      "pinnedSource": {
+        "path": "astro-site/src/content/articles/msmed-amendment-act-2026.md",
+        "blobSha": "f911c28dd5bac8d8da68874a633dec8ed82b43e9",
+        "ref": "5a1e7179f1b424eabc4f894592a127ed9eeaa2e4",
+        "scope": "targeted text read; not live deployment verification"
+      },
+      "disposition": "targeted-source-review-complete-no-edit",
+      "changed": false
+    },
+    {
+      "href": "/updates/treds-msme-invoice-settlement-section-15a.html",
+      "existingFrom": [
+        "lib-000010",
+        "lib-000011"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Sections 15A and 22A"
+          ],
+          "reason": "Check later routing, reporting and implementing notifications."
+        },
+        {
+          "id": "lib-000011",
+          "provisions": [
+            "Sections 15A and 22A"
+          ],
+          "reason": "Check later routing, reporting and implementing notifications."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html",
+      "existingFrom": [
+        "lib-000010",
+        "lib-000011",
+        "lib-000012"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Sections 18–21 and 30"
+          ],
+          "reason": "Review State rules against operative Central provisions and Council constitution."
+        },
+        {
+          "id": "lib-000011",
+          "provisions": [
+            "Sections 18–21 and 30"
+          ],
+          "reason": "Review State rules against operative Central provisions and Council constitution."
+        },
+        {
+          "id": "lib-000012",
+          "provisions": [
+            "Sections 18–21 and 30"
+          ],
+          "reason": "Review State rules against operative Central provisions and Council constitution."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/delhi-msefc-filing-procedure-msme-delayed-payment.html",
+      "existingFrom": [
+        "lib-000010",
+        "lib-000011",
+        "lib-000012"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Sections 18–21 and 30"
+          ],
+          "reason": "Review current Council procedure, constitution and notifications."
+        },
+        {
+          "id": "lib-000011",
+          "provisions": [
+            "Sections 18–21 and 30"
+          ],
+          "reason": "Review current Council procedure, constitution and notifications."
+        },
+        {
+          "id": "lib-000012",
+          "provisions": [
+            "Sections 18–21 and 30"
+          ],
+          "reason": "Review current Council procedure, constitution and notifications."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+      "existingFrom": [
+        "lib-000010",
+        "lib-000011",
+        "lib-000012"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Sections 18A and 19"
+          ],
+          "reason": "Check commencement, transitional applicability and challenge/enforcement procedure."
+        },
+        {
+          "id": "lib-000011",
+          "provisions": [
+            "Sections 18A and 19"
+          ],
+          "reason": "Check commencement, transitional applicability and challenge/enforcement procedure."
+        },
+        {
+          "id": "lib-000012",
+          "provisions": [
+            "Sections 18A and 19"
+          ],
+          "reason": "Check commencement, transitional applicability and challenge/enforcement procedure."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/section-19-msmed-act-75-percent-pre-deposit.html",
+      "existingFrom": [
+        "lib-000010",
+        "lib-000011",
+        "lib-000012"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Section 19"
+          ],
+          "reason": "Recheck operative pre-deposit and release provisions."
+        },
+        {
+          "id": "lib-000011",
+          "provisions": [
+            "Section 19"
+          ],
+          "reason": "Recheck operative pre-deposit and release provisions."
+        },
+        {
+          "id": "lib-000012",
+          "provisions": [
+            "Section 19"
+          ],
+          "reason": "Recheck operative pre-deposit and release provisions."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/msme-delayed-payment.html",
+      "existingFrom": [
+        "lib-000010"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Sections 2(n), 15–19"
+          ],
+          "reason": "Check supplier eligibility, payment periods and operative remedies."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/msme-45-days-payment-rule.html",
+      "existingFrom": [
+        "lib-000010"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Sections 2(b) and 15"
+          ],
+          "reason": "Verify statutory acceptance and payment periods."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/section-16-msmed-act-compound-interest.html",
+      "existingFrom": [
+        "lib-000010"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Section 16"
+          ],
+          "reason": "Check statutory interest framework and applicable RBI bank rate."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/msme-facilitation-council-process.html",
+      "existingFrom": [
+        "lib-000010"
+      ],
+      "reviewReason": [
+        {
+          "id": "lib-000010",
+          "provisions": [
+            "Sections 18, 20 and 21"
+          ],
+          "reason": "Recheck Council framework and commencement."
+        }
+      ],
+      "disposition": "dependency-inventory-only-not-fresh-article-review",
+      "changed": false
+    },
+    {
+      "href": "/updates/msme-limitation-period-section-18-conciliation-arbitration.html",
+      "existingFrom": [],
+      "reviewReason": [],
+      "proposedReview": "Add explicit Sonali/Silpi/S22/Interarch dependency; existing source already distinguishes clocks and 2026 future amendments. Check exact live canonical source separately.",
+      "pinnedSource": {
+        "path": "updates/msme-limitation-period-section-18-conciliation-arbitration.html",
+        "blobSha": "85e8ee3b4c7a7ca214e173f207c0cf2036140f7c",
+        "ref": "5a1e7179f1b424eabc4f894592a127ed9eeaa2e4",
+        "scope": "targeted text read; not live deployment verification"
+      },
+      "disposition": "targeted-source-review-complete-no-edit",
+      "changed": false
+    },
+    {
+      "href": "/updates/section-29a-msme-arbitration-mandate-extension.html",
+      "existingFrom": [],
+      "reviewReason": [],
+      "proposedReview": "Preserve qualified competing High Court positions; monitor extension/substitution and new clocks.",
+      "pinnedSource": {
+        "path": "astro-site/src/content/articles/section-29a-msme-arbitration-mandate-extension.md",
+        "blobSha": "0936012b683dfb9907498fc29a6500901002002f",
+        "ref": "5a1e7179f1b424eabc4f894592a127ed9eeaa2e4",
+        "scope": "targeted text read; not live deployment verification"
+      },
+      "disposition": "targeted-source-review-complete-no-edit",
+      "changed": false
+    }
+  ],
+  "issueUpdates": [
+    {
+      "id": "T-01",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-02",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-03",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-04",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F10"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    },
+    {
+      "id": "T-05",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F08",
+        "F09",
+        "F18",
+        "F19",
+        "F20"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    },
+    {
+      "id": "T-06",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-07",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F21"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    },
+    {
+      "id": "T-08",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-09",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F22"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    }
+  ],
+  "searchAudit": {
+    "date": "2026-12-16",
+    "strategy": [
+      "Mediation Act official ministry and India Code dated text; eGazette exact URLs and ss55/61/62 commencement queries; institutional establishment and parliamentary implementation status",
+      "MSMED Act 16 of 2026 official dated India Code, exact Gazette IDs and notification S.O.5575(E); December later-commencement queries; compare prior owner-inspected PDFs",
+      "Sonali Power subsequent/review queries, Silpi and Mahakali official index; competing HC s18(5)/29A and specific existing article case links",
+      "Bihar Gazette 2026 English title, immediate-effect/savings, mediation/enforcement and challenge clauses"
+    ],
+    "notFound": [
+      "No independently verified subsequent provision-commencement notice for relevant Mediation Act sections or 2026 amendment ss8–10 in targeted searches",
+      "No definitive SC adjudication of exact MSMED s29A conflict verified",
+      "No verified current statewide Council constitution/transfer implementation record or exhaustive case-treatment search"
+    ],
+    "negativeCertification": false
+  },
+  "remaining": [
+    "Independently map corrigenda against original Act printed lines, acquire official origin Gazette and authenticate binary/certificate provenance for S.O.5575(E), Act 16 and S.O.4781(E); verify further notifications.",
+    "Recheck Bihar state/local notifications, enabling authority and actual constitution/transfer; separate Part III, mediation, mandate, limitation and post-award routes, including pending cases and territorial variants.",
+    "Do not close any T issue, assign operative new statutory text or public ID, or authorize publication. Continue MSMED-first sequencing.",
+    "Recommended next milestone LIB-018E.5J.2 — MSMED library dated legal-currency review candidate for existing lib-000010, lib-000011 and lib-000012; preserve historical versions/approval and propose separate exact-digest review before any publication. Keep lib-000007 withheld and lib-000008 historic; no release until explicit approval."
+  ],
+  "limitations": [
+    "Fresh review relied on official text extraction, indexed results and explicitly qualified third-party reproductions; no independent original-byte authentication or newly verified complete visual review. Screenshot requests issued but readable rendered images not independently available in this session; existing historical inspections not represented as new.",
+    "Targeted research and source checks, not exhaustive notification census, citator, consolidated statutory text or legal opinion for any dispute. Judicial scope and procedural posture qualified; no subsequent-treatment clearance.",
+    "Accepted branch registry and manifests pinned read-only, not live deployment tested. Only three article source texts opened selectively, dependency inventory does not imply a full article audit. No release or CI run; only JSON checks and diff verification."
+  ],
+  "checks": {
+    "priorRegisterBlobVerified": true,
+    "previousInputPinsVerified": 7,
+    "sourceRecords": 28,
+    "findings": 22,
+    "mediationAppointedSections": 21,
+    "msmedAppointedSections": 13,
+    "msmedNotAppointedSections": 3,
+    "clockRecords": 9,
+    "judicialAuthorityIdentities": 10,
+    "indirectLeads": 3,
+    "acceptedLibraryRecordsReviewed": 5,
+    "existingReleasedRecordsInImpact": 4,
+    "articleDependencies": 14,
+    "articleSourcesTargeted": 3,
+    "issueGroups": 9,
+    "closedIssueGroups": 0,
+    "sourceRefsUnresolved": 0,
+    "legalCurrencyCleared": 0,
+    "editorialApproved": 0,
+    "publicIdsAllocated": 0,
+    "productionChanges": 0
+  },
+  "releaseEnabled": false
+}
