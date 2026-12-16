@@ -1,0 +1,3639 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-territorial-audit-consolidation",
+  "preparedOn": "2026-12-16",
+  "baseCommit": "5fdd8bf3d2005e7bc5a9ee55f48b04fbd9fb7f14",
+  "inputs": [
+    {
+      "batch": 1,
+      "path": "docs/planning/LIB-018E.5G-TERRITORIAL-AMENDMENT-AUDIT-BATCH-1.json",
+      "blobSha": "7f44d48af50040b6698d3f8370714292007df7f9"
+    },
+    {
+      "batch": 2,
+      "path": "docs/planning/LIB-018E.5G.2-TERRITORIAL-AMENDMENT-AUDIT-BATCH-2.json",
+      "blobSha": "401697bc2d2c3c11131f04c9a32cc231459a6a6f"
+    },
+    {
+      "batch": 3,
+      "path": "docs/planning/LIB-018E.5G.3-TERRITORIAL-AMENDMENT-AUDIT-BATCH-3.json",
+      "blobSha": "ec05bf5f6d5c692ee11867f440b08bb2e3f2495a"
+    },
+    {
+      "batch": 4,
+      "path": "docs/planning/LIB-018E.5G.4-TERRITORIAL-AMENDMENT-AUDIT-BATCH-4.json",
+      "blobSha": "721623d1ec1c42bf0f4bffe65008136f11fc2622"
+    },
+    {
+      "batch": 5,
+      "path": "docs/planning/LIB-018E.5G.5-TERRITORIAL-AMENDMENT-AUDIT-BATCH-5.json",
+      "blobSha": "7a4e97405f8449a3aa3fc20e92723f45f168f1d4"
+    },
+    {
+      "batch": 6,
+      "path": "docs/planning/LIB-018E.5G.6-TERRITORIAL-AMENDMENT-AUDIT-BATCH-6.json",
+      "blobSha": "981a3daeaf797ec1c4b80098ba8286908ae978c7"
+    }
+  ],
+  "nationalBaseline": {
+    "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+    "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae",
+    "records": 114,
+    "correctionApplications": 74
+  },
+  "scope": "Consolidation of six existing audit registers only, no new external legal verification. Categories are research organization, not legal status determinations. No exhaustive Gazette negative certification.",
+  "sources": [
+    {
+      "id": "B1:consolidation",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile",
+      "verification": "Official extracted text; state amendment headings identify Bihar and J&K/Ladakh. Search for Uttar Pradesh returns no match. Screenshot p28 failed. Not a complete territorial register.",
+      "originalId": "consolidation",
+      "batch": 1
+    },
+    {
+      "id": "B1:up",
+      "url": "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1970/1970UP14.pdf#page=13",
+      "pinpoint": "PDF p13, printed p3, U.P. Gazette Extraordinary 19 Dec 2019, s4",
+      "verification": "Rendered English Gazette reproduction independently inspected; official binary not independently matched.",
+      "originalId": "up",
+      "batch": 1
+    },
+    {
+      "id": "B1:up-gca",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15732/3/EUP1904.pdf",
+      "pinpoint": "s5(1)(b), English PDF p18",
+      "verification": "Official extracted wording checked; screenshot failed.",
+      "originalId": "up-gca",
+      "batch": 1
+    },
+    {
+      "id": "B1:bihar",
+      "url": "https://www.legitquest.com/act/arbitration-and-conciliation-bihar-amendment-act-1999/22B4",
+      "pinpoint": "ss1–2 and publication footnote",
+      "verification": "Secondary text corroborates prior acquired Bihar Gazette; original not reopened this pass. India Code also corroborates.",
+      "originalId": "bihar",
+      "batch": 1
+    },
+    {
+      "id": "B1:jk",
+      "url": "https://insolvencylawacademy.com/wp-content/uploads/2022/09/The-Jammu-and-Kashmir-Reorganisation-Adaptation-of-Central-Laws-Order-2020.pdf",
+      "pinpoint": "printed pp34–37, para1(2),3,5,6 and Schedule item4",
+      "verification": "Extracted Gazette reproduction checked, screenshots pp35–37 failed. Direct official Gazette retrieval failed; previous supplied-source evidence retained.",
+      "originalId": "jk",
+      "batch": 1
+    },
+    {
+      "id": "B1:ladakh",
+      "url": "https://indiacode.ecourtsindia.com/rules/union-territory-of-ladakh-reorganisation-adaptation-of-central-state-21a8405e/",
+      "pinpoint": "S.O.3774(E), 23 Oct 2020",
+      "verification": "Indexed secondary text lead and official consolidated footnotes corroborate identity; direct full text and official Gazette not retrievable in this pass.",
+      "originalId": "ladakh",
+      "batch": 1
+    },
+    {
+      "id": "B1:delhi-seat",
+      "url": "https://delhihighcourt.nic.in/app/showFileJudgment/VIB11122024FAC2612024_202357.pdf",
+      "pinpoint": "FAO(OS)(COMM) 261/2024, 11 Dec 2024, printed pp4–8",
+      "verification": "Official extracted reasons and disposition inspected; screenshot failed.",
+      "originalId": "delhi-seat",
+      "batch": 1
+    },
+    {
+      "id": "B1:jk-case",
+      "url": "https://www.verdictum.in/pdf_upload/chiefengineerpwrbdepartmentandvsmsabdulsalammiron2april2025-594188watermark-1701683.pdf",
+      "pinpoint": "Arb P 03/2025, 2 Apr 2025, indexed pp1,4",
+      "verification": "Secondary-hosted judgment indexed excerpts only; official copy, full reasoning and rendered verification outstanding.",
+      "originalId": "jk-case",
+      "batch": 1
+    },
+    {
+      "id": "B2:bihar-reorg",
+      "url": "https://dopt.gov.in/sites/default/files/BH_Act2000_1.pdf",
+      "pinpoint": "Act 30 of 2000, ss2(a),84–85, printed pp1,31; S.O.829(E) footnote",
+      "verification": "Official departmental extracted text inspected; screenshot failed.",
+      "originalId": "bihar-reorg",
+      "batch": 2
+    },
+    {
+      "id": "B2:up-reorg",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15644/1/english29of2000.pdf",
+      "pinpoint": "ss86–87, p27",
+      "verification": "Official extracted text inspected; screenshot failed.",
+      "originalId": "up-reorg",
+      "batch": 2
+    },
+    {
+      "id": "B2:mp-reorg",
+      "url": "https://www.indiacode.nic.in/handle/123456789/1992?locale=hi",
+      "pinpoint": "ss78–79 catalogue",
+      "verification": "Official indexed section headings; direct catalogue open failed. Full wording/appointed-day notification not independently verified this pass.",
+      "originalId": "mp-reorg",
+      "batch": 2
+    },
+    {
+      "id": "B2:ap-reorg",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_5_5_00058_201406_1517807327989&filename=a2014-6.pdf&type=actfile",
+      "pinpoint": "ss100–101, p30",
+      "verification": "Official extracted text inspected; screenshot failed.",
+      "originalId": "ap-reorg",
+      "batch": 2
+    },
+    {
+      "id": "B2:jharkhand-rules",
+      "url": "https://jharkhandhighcourt.nic.in/display_pdf/rules/notification_no_07_2017_RS_21062017.pdf",
+      "pinpoint": "Jharkhand Gazette Extraordinary 22 June 2017, p82, rule 202 and rules 1–3",
+      "verification": "Official extracted text inspected; screenshot failed. Gazette reproduces High Court of Jharkhand (Arbitration and Conciliation) Rules, 2010; no inference that 2017 was first commencement.",
+      "originalId": "jharkhand-rules",
+      "batch": 2
+    },
+    {
+      "id": "B2:uttarakhand-rules",
+      "url": "https://highcourtofuttarakhand.gov.in/rules-framed-by-high-court/",
+      "pinpoint": "Official rules catalogue, Appointment of Arbitrators Scheme 2008 and arbitration records rules",
+      "verification": "Official HTML catalogue directly inspected; linked PDFs not reviewed.",
+      "originalId": "uttarakhand-rules",
+      "batch": 2
+    },
+    {
+      "id": "B2:ap-catalogue",
+      "url": "https://aphc.gov.in/rules.php?type=1",
+      "pinpoint": "Civil Major Acts and Andhra Pradesh State Laws lists",
+      "verification": "Official HTML catalogue inspected; lists national Arbitration Act separately, not exhaustive State legislative catalogue.",
+      "originalId": "ap-catalogue",
+      "batch": 2
+    },
+    {
+      "id": "B2:chhattisgarh",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/12794/1/the_chhattisghar_madhyastham_adhikaran_act%2C1983_no._29_of_1983_dated_07.10.1983.pdf",
+      "pinpoint": "2005 Act 8, s3, 2017 Act 8 and 2019 Act 9, appended Gazette extracts",
+      "verification": "Official compiled scans' existing extracted text inspected; screenshot p14 failed. Full consolidation and later amendments pending.",
+      "originalId": "chhattisgarh",
+      "batch": 2
+    },
+    {
+      "id": "B2:mp",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/17012/1/madhyastham_act_1983-converted-converted.pdf",
+      "pinpoint": "p4, ss1–2 and footnotes 1,2,4,6",
+      "verification": "Rendered p4 independently inspected; footnotes identify 1 Mar 1985 commencement, Act 17 of 2014 and Act 18 of 2019. Not exact Gazette binaries.",
+      "originalId": "mp",
+      "batch": 2
+    },
+    {
+      "id": "B2:gujarat",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/4589/1/publicworkscontracts.pdf",
+      "pinpoint": "Gujarat Act 4 of 1992, p3, ss1–2",
+      "verification": "Rendered p3 independently inspected. Official consolidation dated to 2007 requires later currency review.",
+      "originalId": "gujarat",
+      "batch": 2
+    },
+    {
+      "id": "B2:amber",
+      "url": "https://api.sci.gov.in/supremecourt/2016/38212/38212_2016_16_1502_19332_Judgement_08-Jan-2020.pdf",
+      "pinpoint": "State of Gujarat v Amber Builders, C.A.8307–8308/2019, paras16–18,21–22",
+      "verification": "Official extracted judgment and disposition inspected; screenshot failed.",
+      "originalId": "amber",
+      "batch": 2
+    },
+    {
+      "id": "B2:bihar-sc",
+      "url": "https://api.sci.gov.in/supremecourt/2019/41870/41870_2019_13_1502_34155_Judgement_15-Mar-2022.pdf",
+      "pinpoint": "BIADA v Rama Kant Singh, C.A.2030/2022, paras9–12,14",
+      "verification": "Official extracted judgment inspected; screenshot failed.",
+      "originalId": "bihar-sc",
+      "batch": 2
+    },
+    {
+      "id": "B2:bihar-2020",
+      "url": "https://www.indiacode.nic.in/handle/123456789/16011?view_type=browse",
+      "pinpoint": "Bihar Act 14 of 2020",
+      "verification": "Official indexed catalogue and extracted amendment lead only.",
+      "originalId": "bihar-2020",
+      "batch": 2
+    },
+    {
+      "id": "B3:bombay",
+      "url": "https://bombayhighcourt.gov.in/bhc/libweb/bhcrule/OSRules/ch43A.pdf",
+      "pinpoint": "Chapter XLIII-A, printed p240; rr803A–803C, footnote G.N.12261, 18 Nov 1996",
+      "verification": "Official text inspected and rendered first page visually checked.",
+      "originalId": "bombay",
+      "batch": 3
+    },
+    {
+      "id": "B3:bombay-index",
+      "url": "https://bombayhighcourt.gov.in/bhc/libweb/bhcrule/OSRules/bhcosrules.html",
+      "pinpoint": "Chapter XLIII-A, rr803A–803K",
+      "verification": "Official indexed table of contents; no comprehensive amendment audit.",
+      "originalId": "bombay-index",
+      "batch": 3
+    },
+    {
+      "id": "B3:goa-1965",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/1575/2/A1965-30.pdf",
+      "pinpoint": "Act 30 of 1965 ss3–4, p2",
+      "verification": "Official extracted text inspected; screenshot failed.",
+      "originalId": "goa-1965",
+      "batch": 3
+    },
+    {
+      "id": "B3:goa-catalogue",
+      "url": "https://www.goa.gov.in/government/acts-and-rules/",
+      "pinpoint": "State Acts and Rules catalogue",
+      "verification": "Official indexed catalogue located; full inventory not inspected.",
+      "originalId": "goa-catalogue",
+      "batch": 3
+    },
+    {
+      "id": "B3:rajasthan",
+      "url": "https://hcraj.nic.in/hcraj/latestupdates/notice-1sro-2016.pdf",
+      "pinpoint": "No.1/S.R.O./2016, 10 May 2016, p1, clause34",
+      "verification": "Official extracted notification inspected; screenshot failed.",
+      "originalId": "rajasthan",
+      "batch": 3
+    },
+    {
+      "id": "B3:rajasthan-2024",
+      "url": "https://fr.scribd.com/document/707298102/04SRO2024170834320648",
+      "pinpoint": "2024 ADR Manual amendment",
+      "verification": "Secondary indexed lead only; original notification not acquired.",
+      "originalId": "rajasthan-2024",
+      "batch": 3
+    },
+    {
+      "id": "B3:karnataka-court",
+      "url": "https://www.legitquest.com/act/high-court-of-karnataka-arbitration-proceedings-before-the-courts-rules-2001/E5AB",
+      "pinpoint": "2001 court rules, enabling s82",
+      "verification": "Secondary indexed text; official Gazette and later amendments not acquired.",
+      "originalId": "karnataka-court",
+      "batch": 3
+    },
+    {
+      "id": "B3:karnataka-centre",
+      "url": "https://arbitrationcentreblr.org/images/document/Rulebook.pdf",
+      "pinpoint": "Preamble, rule1.1, amendment footnotes on pp4–5",
+      "verification": "Institution-hosted extracted text inspected; screenshot failed; commencement 12 Dec 2012 and 5 July 2016 amendment footnotes.",
+      "originalId": "karnataka-centre",
+      "batch": 3
+    },
+    {
+      "id": "B3:kerala-invalid",
+      "url": "https://api.sci.gov.in/supremecourt/2014/10437/10437_2014_5_1501_35527_Judgement_04-May-2022.pdf",
+      "pinpoint": "CA9243/2014 and connected cases, paras121–122,127–128, printed pp119–125",
+      "verification": "Official extracted reasons and disposition inspected; screenshot failed. Later treatment not exhaustively checked.",
+      "originalId": "kerala-invalid",
+      "batch": 3
+    },
+    {
+      "id": "B3:kerala-centre",
+      "url": "https://ilrkerala.gov.in/index.php/PDF/dwnld2/contents_280225121157.pdf",
+      "pinpoint": "Kerala Gazette Part III, 25 Feb 2025, printed p40, DI-1/81141/2024 dated 17 Feb 2025",
+      "verification": "Rendered p40 directly inspected; rule1 and enabling preamble confirmed; no PDF cryptographic verification.",
+      "originalId": "kerala-centre",
+      "batch": 3
+    },
+    {
+      "id": "B3:kerala-fee",
+      "url": "https://www.kltonline.in/ckfinder/userfiles/files/arbitartor%20fees%20rules%281%29.pdf",
+      "pinpoint": "Kerala Gazette 4 Mar 2025, p57, DI-1/3997/2021 dated 20 Feb 2025, rule2(1)",
+      "verification": "Extracted Gazette reproduction inspected; screenshot failed.",
+      "originalId": "kerala-fee",
+      "batch": 3
+    },
+    {
+      "id": "B3:kerala-fee-index",
+      "url": "https://highcourt.kerala.gov.in/index.php/index.php",
+      "pinpoint": "Notification listing DI-1-3997/2021, 24 Mar 2025",
+      "verification": "Official indexed listing corroborates identity, not exact file match.",
+      "originalId": "kerala-fee-index",
+      "batch": 3
+    },
+    {
+      "id": "B3:kerala-court",
+      "url": "https://www.legitquest.com/act/kerala-arbitration-and-conciliation-court-amendment-rules-2017/db0d",
+      "pinpoint": "2017 amendment to 1997 court rules",
+      "verification": "Secondary indexed lead only.",
+      "originalId": "kerala-court",
+      "batch": 3
+    },
+    {
+      "id": "B3:madras",
+      "url": "https://styandptg.py.gov.in/2021/APRIL/EXTRAORDINARYPART-I/077-PART-I%20dated%207-4-2021.pdf",
+      "pinpoint": "Puducherry Gazette 7 Apr 2021, printed pp674–675, rr1,4,5",
+      "verification": "Official republication extracted text inspected; screenshot failed; original Tamil Nadu Gazette and separate commencement publication dates outstanding.",
+      "originalId": "madras",
+      "batch": 3
+    },
+    {
+      "id": "B4:ph-index",
+      "url": "https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol1.php",
+      "pinpoint": "Volume I, Chapter 4, Parts B-1, D, E",
+      "verification": "Official HTML index directly inspected; repealed 2011 rules and 2018 CAC rules identified.",
+      "originalId": "ph-index",
+      "batch": 4
+    },
+    {
+      "id": "B4:ph-2003",
+      "url": "https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol-I-pdf/chap4partB-1V1.pdf",
+      "pinpoint": "No.45 Rules/II.D.4, pp1–3, rr1,3–6 and schedule",
+      "verification": "Official extracted PDF read; screenshot p1 failed. Separate Gazette publication dates and later amendments not verified.",
+      "originalId": "ph-2003",
+      "batch": 4
+    },
+    {
+      "id": "B4:hp-2002",
+      "url": "https://hphighcourt.nic.in/rules/The_High_Court_of_Himachal_Pradesh_Arbitration_and_Conciliation_Rules_2002.pdf",
+      "pinpoint": "Notification No.HHC/Rules/22(29)/84 dated 10 Jan 2002, rr1,3–7",
+      "verification": "Official extracted PDF read; screenshot p2 failed; extraction has errors including CPC Act number, not imported as verbatim text.",
+      "originalId": "hp-2002",
+      "batch": 4
+    },
+    {
+      "id": "B4:hp-pwd",
+      "url": "https://hppwd.hp.gov.in/arbitration-section",
+      "pinpoint": "State PWD arbitration section",
+      "verification": "Official indexed administrative page lead only; no enabling special statute inferred.",
+      "originalId": "hp-pwd",
+      "batch": 4
+    },
+    {
+      "id": "B4:wb-scheme",
+      "url": "https://vlex.in/vid/appointment-of-arbitrators-by-545680890",
+      "pinpoint": "Scheme for Appointment of Arbitrators by Chief Justice of Calcutta High Court, 1996",
+      "verification": "Secondary indexed instrument title and clause (a) lead only; official Gazette and full text pending.",
+      "originalId": "wb-scheme",
+      "batch": 4
+    },
+    {
+      "id": "B4:wb-case",
+      "url": "https://www.casemine.com/judgement/in/6482ac61e2788a042a65484a",
+      "pinpoint": "Chandan Chatterjee v Gita Sundararaman, discussion of 1996 Scheme clause 3",
+      "verification": "Secondary indexed judicial corroboration only; official judgment and current application not verified.",
+      "originalId": "wb-case",
+      "batch": 4
+    },
+    {
+      "id": "B4:od-index",
+      "url": "https://www.orissahighcourt.nic.in/rules/rules/arbitration-rule/",
+      "pinpoint": "Handbook and six listed Gazette entries; consolidation through 6 Sep 2024",
+      "verification": "Official HTML index inspected; entries in 2014, 2016, 2017 (two), 2023, 2024; index has inconsistent date for earlier No.954 in row 5, use actual notification text.",
+      "originalId": "od-index",
+      "batch": 4
+    },
+    {
+      "id": "B4:od-handbook",
+      "url": "https://orissahighcourt.nic.in/uploads/arbitration_rules/arbitration_rules_1731562023.pdf",
+      "pinpoint": "Indexed pp1,3,23; consolidation as on 6 Sep 2024",
+      "verification": "Official indexed extracts only, no full handbook text or visual certification.",
+      "originalId": "od-handbook",
+      "batch": 4
+    },
+    {
+      "id": "B4:od-2023",
+      "url": "https://orissahighcourt.nic.in/uploads/arbitration_rules/arbitration_rules_1710569504.pdf",
+      "pinpoint": "Gazette No.2853, 15 Dec 2023, notification 1526/R dated 8 Dec 2023",
+      "verification": "Official extracted entire notification read; screenshot failed.",
+      "originalId": "od-2023",
+      "batch": 4
+    },
+    {
+      "id": "B4:od-2024",
+      "url": "https://orissahighcourt.nic.in/uploads/arbitration_rules/arbitration_rules_1731562154.pdf",
+      "pinpoint": "Gazette No.1650, 6 Sep 2024, notification 1446/R dated 5 Sep 2024",
+      "verification": "Official extracted entire notification read; screenshot failed.",
+      "originalId": "od-2024",
+      "batch": 4
+    },
+    {
+      "id": "B4:jaycee",
+      "url": "https://orissahighcourt.nic.in/uploads/vernacular_judgements/sc_judgements/Civil%20Appeal_6876_2022_e.pdf",
+      "pinpoint": "[2022] 15 SCR 800, Civil Appeal 6876/2022, 19 Oct 2022, paras10–12, printed pp815–816",
+      "verification": "Official court-hosted reported judgment extracted holding and disposition read; screenshot failed; subsequent treatment not certified.",
+      "originalId": "jaycee",
+      "batch": 4
+    },
+    {
+      "id": "B4:sikkim-adr",
+      "url": "https://www.hcs.gov.in/hcs/sites/default/files/rules/H%20ig%20h%20%20C%20o%20u%20rt%20%20of%20S%20ik%20k%20im%20%2C%20C%20iv%20il%20%20P%20ro%20c%20e%20d%20u%20re%20%20A%20lte%20rn%20a%20tive%20D%20is%20p%20u%20te%20%20R%20e%20s%20o%20lu%20tio%20n%20%20R%20u%20le%20s%20%202%200%200%206%20.PDFsam_rules.pdf",
+      "pinpoint": "Gazette No.246, 11 Aug 2006, No.24/HCS dated 5 Aug 2006, rr1–2",
+      "verification": "Official existing extracted scan text read, significant recognition artifacts; screenshot failed. No verbatim transcription.",
+      "originalId": "sikkim-adr",
+      "batch": 4
+    },
+    {
+      "id": "B4:sikkim-scheme",
+      "url": "https://vlex.in/vid/appointment-of-arbitrators-by-545680802",
+      "pinpoint": "Appointment of Arbitrators by Chief Justice of Sikkim High Court Scheme, 1997",
+      "verification": "Secondary indexed lead only; official text and later history pending.",
+      "originalId": "sikkim-scheme",
+      "batch": 4
+    },
+    {
+      "id": "B5:assam",
+      "url": "https://legislative.assam.gov.in/documents-detail/the-arbitration-and-conciliation-act-1996-act-no26-of-1996",
+      "pinpoint": "Legislative Department catalogue, Act 26 of 1996",
+      "verification": "Official HTML listing opened; attached 5.8 MB PDF not compared.",
+      "originalId": "assam",
+      "batch": 5
+    },
+    {
+      "id": "B5:assam-civil",
+      "url": "https://legislative.assam.gov.in/documents-detail/the-bengal-agra-and-assam-civil-courts-assam-amendmentact-2021assam-act-no-xxiii-of",
+      "pinpoint": "Assam Act XXIII of 2021",
+      "verification": "Official indexed catalogue lead only; subject matter of amendment not independently verified.",
+      "originalId": "assam-civil",
+      "batch": 5
+    },
+    {
+      "id": "B5:ghc-scheme",
+      "url": "https://thc.nic.in/tsl_scheme.html",
+      "pinpoint": "Appointment of Arbitrators by Chief Justice of Gauhati High Court Scheme, 1996",
+      "verification": "Official HTML catalogue opened; linked 5-page scan identified, extraction empty and screenshot failed.",
+      "originalId": "ghc-scheme",
+      "batch": 5
+    },
+    {
+      "id": "B5:ghc-scheme-pdf",
+      "url": "https://thc.nic.in/Tripura%20State%20Lagislation%20Schemes/The%20Appointment%20of%20Arbitrators%20by%20the%20Chief%20Justice%20of%20the%20Gauhati%20High%20Court%20Scheme,%201996..pdf",
+      "verification": "Official court-hosted source located, no text or rendered page available.",
+      "originalId": "ghc-scheme-pdf",
+      "batch": 5
+    },
+    {
+      "id": "B5:ghc-adr",
+      "url": "https://mizoramassembly.in/storage/Assembly/Gazette/EO/GZEO38ISS_015.pdf",
+      "pinpoint": "Mizoram Gazette Extraordinary Issue 15, 23 Jan 2009, pp1–3; notification dated 19 Dec 2008, HC.XI-01/2008/732/RC, rr1–4",
+      "verification": "Official assembly-hosted Gazette extracted text opened; screenshot p2 failed. Extraction visibly incomplete in r2(a); no verbatim transcription.",
+      "originalId": "ghc-adr",
+      "batch": 5
+    },
+    {
+      "id": "B5:ghc-civil",
+      "url": "https://www.legitquest.com/act/civil-court-rules-and-orders-of-the-gauhati-high-court/F890",
+      "pinpoint": "Civil Court Rules and Orders; arbitration applications and appointment notification",
+      "verification": "Secondary indexed extracts only. Official original, version and local amendments pending.",
+      "originalId": "ghc-civil",
+      "batch": 5
+    },
+    {
+      "id": "B5:ghc-current",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3ec021271a7029c9df08643b631b02cf9/uploads/2024/04/2024040993.pdf",
+      "pinpoint": "Heading identifies Assam, Nagaland, Mizoram and Arunachal Pradesh",
+      "verification": "Official indexed excerpt only, not full rule review.",
+      "originalId": "ghc-current",
+      "batch": 5
+    },
+    {
+      "id": "B5:arunachal-index",
+      "url": "https://ghcitanagar.gov.in/rules.html",
+      "pinpoint": "High Court rules catalogue, item 1",
+      "verification": "Official HTML catalogue opened, CPC Mediation Rules 2007 identified; linked PDF not independently compared.",
+      "originalId": "arunachal-index",
+      "batch": 5
+    },
+    {
+      "id": "B5:arunachal-policy",
+      "url": "https://printing.arunachal.gov.in/uploads/686f84ffd2f20.pdf#page=92",
+      "pinpoint": "Arunachal Gazette 29 Apr 2022, printed p51, JUD-89/98(Pt)",
+      "verification": "Official indexed administrative policy excerpt; not full notification or primary statutory amendment.",
+      "originalId": "arunachal-policy",
+      "batch": 5
+    },
+    {
+      "id": "B5:manipur-rules",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3ec02c6a01432c8138d46ba39957a8250/uploads/2023/03/2023030373.pdf",
+      "pinpoint": "printed p267, Section 11 designation notification",
+      "verification": "Official extracted passage opened, screenshot failed; notification number/date incomplete in extraction; not current appointment authority certification.",
+      "originalId": "manipur-rules",
+      "batch": 5
+    },
+    {
+      "id": "B5:manipur-catalogue",
+      "url": "https://manipur.gov.in/departments-documents/",
+      "pinpoint": "State documents, Court Fees (Manipur Amendment) Act 2021 and Manipur Adaptation of Law",
+      "verification": "Official indexed catalogue leads only.",
+      "originalId": "manipur-catalogue",
+      "batch": 5
+    },
+    {
+      "id": "B5:meghalaya-act",
+      "url": "https://www.meglaw.gov.in/acts/1990.pdf",
+      "pinpoint": "Collection of Meghalaya Acts and Ordinances 1990, printed pp1–2, Act 1 of 1990 ss1–5; ordinance pp86–87",
+      "verification": "Official extracted Act and ordinance opened; screenshot failed. Act assented 25 Apr 1990, published 26 Apr 1990, deemed effective 14 Mar 1990. Extraction errors not imported.",
+      "originalId": "meghalaya-act",
+      "batch": 5
+    },
+    {
+      "id": "B5:meghalaya-rules",
+      "url": "https://meghalayahighcourt.nic.in/rules-and-regulation",
+      "pinpoint": "2013 and 2017 appointment schemes, 2013 mediation rules",
+      "verification": "Official indexed catalogue; direct open failed, linked texts not retrieved.",
+      "originalId": "meghalaya-rules",
+      "batch": 5
+    },
+    {
+      "id": "B5:mizoram-bench",
+      "url": "https://ecommitteesci.gov.in/mz/division/gauhati-high-court-aizawl-bench/",
+      "pinpoint": "Aizawl Bench and District Council Courts",
+      "verification": "Official indexed institutional information only.",
+      "originalId": "mizoram-bench",
+      "batch": 5
+    },
+    {
+      "id": "B5:mizoram-civil",
+      "url": "https://lawngtlai.dcourts.gov.in/about-department/history/",
+      "pinpoint": "Mizoram Civil Courts Act 2005 and district council jurisdiction",
+      "verification": "Official indexed judicial history; original Act not acquired.",
+      "originalId": "mizoram-civil",
+      "batch": 5
+    },
+    {
+      "id": "B5:nagaland-act",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/11024/1/the_arbitration_extension_to_nagaland_act_1978.pdf",
+      "pinpoint": "Nagaland Act 9 of 1978, ss1–3",
+      "verification": "Official extracted text opened; screenshot p1 failed. Assent 23 Sep 1978, extension of 1940 Act and retrospective provisions verified; exact original typography and publication date pending.",
+      "originalId": "nagaland-act",
+      "batch": 5
+    },
+    {
+      "id": "B5:nagaland-catalogue",
+      "url": "https://www.nagaland.gov.in/act-rules",
+      "pinpoint": "1978 Arbitration Extension Act listing",
+      "verification": "Official indexed catalogue corroboration.",
+      "originalId": "nagaland-catalogue",
+      "batch": 5
+    },
+    {
+      "id": "B5:nagaland-manual",
+      "url": "https://nlsic.nagaland.gov.in/wp-content/uploads/2019/10/high-court.pdf",
+      "pinpoint": "2018 information manual, printed p8, entries 30,38–40",
+      "verification": "Official extracted catalogue opened; screenshot failed. Duplicate 1996 scheme listing counted once.",
+      "originalId": "nagaland-manual",
+      "batch": 5
+    },
+    {
+      "id": "B5:tripura-rules",
+      "url": "https://thc.nic.in/Tripura%20State%20Lagislation%20Rules/High%20Court%20of%20Tripura%20Rules%2C2023%20%28Gazette%20Copy%29.pdf",
+      "pinpoint": "Tripura Gazette Extraordinary 20 Feb 2023, PDF p54, rule 10 appointment of arbitrator",
+      "verification": "Official extracted provision opened; screenshot failed. Later amendments and roster not certified.",
+      "originalId": "tripura-rules",
+      "batch": 5
+    },
+    {
+      "id": "B5:tripura-civil",
+      "url": "https://dhalaitrp.dcourts.gov.in/document/civil-court-rules-and-orders-of-the-gauhati-high-court-tripura-amendment-2022/",
+      "pinpoint": "Tripura Amendment 2022",
+      "verification": "Official indexed catalogue lead; amendment text not reviewed.",
+      "originalId": "tripura-civil",
+      "batch": 5
+    },
+    {
+      "id": "B6:calcutta-extension",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/2178/3/A1953-41.pdf",
+      "pinpoint": "Act 41 of 1953, ss2–4, p2",
+      "verification": "Official extracted text and rendered page 2 inspected; retrospective date in s2 concerns Chandernagore, not Andaman.",
+      "originalId": "calcutta-extension",
+      "batch": 6
+    },
+    {
+      "id": "B6:sc-jurisdiction",
+      "url": "https://www.sci.gov.in/jurisdiction/",
+      "pinpoint": "Annexure A, rows 1–3,11,13–14",
+      "verification": "Official HTML table inspected; historic territory names retained in source, not used to override merger legislation.",
+      "originalId": "sc-jurisdiction",
+      "batch": 6
+    },
+    {
+      "id": "B6:andaman-case",
+      "url": "https://www.casemine.com/judgement/in/5d919987714d587fe94db748",
+      "pinpoint": "Andaman and Nicobar Administration v ABS Marine Services; AP 004/2015 reference",
+      "verification": "Secondary indexed excerpt only; official judgment and full reasons not acquired.",
+      "originalId": "andaman-case",
+      "batch": 6
+    },
+    {
+      "id": "B6:chandigarh-index",
+      "url": "https://highcourtchd.gov.in/sub_pages/left_menu/Rules_orders/high_court_rules/vol1.php",
+      "pinpoint": "Volume I chapter 4 parts B-1,D,E",
+      "verification": "Official indexed catalogue corroborates earlier batch; no new Gazette dates established.",
+      "originalId": "chandigarh-index",
+      "batch": 6
+    },
+    {
+      "id": "B6:cac",
+      "url": "https://www.highcourtchd.gov.in/sub_pages/common_upload/RulesOrders/ADRRules/CAC%20Rules%2C%202018.pdf",
+      "pinpoint": "rr1.2–1.3,10–13; 2019 amendment footnote indexed p8",
+      "verification": "Official extracted text inspected; screenshot p1 failed. Institutional applicability and commencement rule corroborated, exact notification and all amendments pending.",
+      "originalId": "cac",
+      "batch": 6
+    },
+    {
+      "id": "B6:merger",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/13079/1/a2019-44.pdf",
+      "pinpoint": "Act 44 of 2019 ss1–3,8,17–21, pp2,3,5",
+      "verification": "Official extracted text and rendered p5 directly inspected. Footnotes identify S.O.4542(E) and 4543(E), 19 Dec 2019, effective and appointed day 26 Jan 2020; separate notifications not reopened.",
+      "originalId": "merger",
+      "batch": 6
+    },
+    {
+      "id": "B6:adaptation",
+      "url": "https://cdn.s3waas.gov.in/s35878a7ab84fb43402106c575658472fa/uploads/2020/10/2020100969.pdf",
+      "pinpoint": "S.O.3495(E), 8 Oct 2020, Gazette 3108, CG-DL-E-08102020-222312, English p18 onward",
+      "verification": "Official district-hosted 32-page Gazette opened; targeted extracted-text search for Arbitration and Conciliation had no matches. Screenshots pp17–18 failed. Not a full visual schedule audit.",
+      "originalId": "adaptation",
+      "batch": 6
+    },
+    {
+      "id": "B6:delhi-draft",
+      "url": "https://www.delhihighcourt.nic.in/files/2025-06/announcements/draft_dhc_arbitration_rules_2023.pdf",
+      "pinpoint": "consultation notice, draft r1 and index",
+      "verification": "Official extracted text inspected; screenshot failed. Notice invites objections by 5 Jul 2025; no final notification established in targeted searches.",
+      "originalId": "delhi-draft",
+      "batch": 6
+    },
+    {
+      "id": "B6:delhi-notice",
+      "url": "https://delhihighcourt.nic.in/web/draft-high-court-delhi-arbitration-rules-2023",
+      "pinpoint": "Draft notice; public notice index records 4 June 2025",
+      "verification": "Official indexed listing corroborates draft identity.",
+      "originalId": "delhi-notice",
+      "batch": 6
+    },
+    {
+      "id": "B6:diac",
+      "url": "https://delhihighcourt.nic.in/files/Notifications%20and%20Practice%20Directions/1943667536642424303b21a.pdf",
+      "pinpoint": "compiled rules index, proceedings rr1.1–1.4,2.2; 2012 and 2018 rules indices",
+      "verification": "Official extracted rulebook checked; screenshot failed. Separate 2023 proceedings, 2012 management and 2018 costs/fee instruments. Exact commencement notification and later amendments not certified.",
+      "originalId": "diac",
+      "batch": 6
+    },
+    {
+      "id": "B6:delhi-court-index",
+      "url": "https://www.delhihighcourt.nic.in/web/court-rules",
+      "pinpoint": "Volume I chapter 4 arbitration",
+      "verification": "Official indexed catalogue only, full text not checked.",
+      "originalId": "delhi-court-index",
+      "batch": 6
+    },
+    {
+      "id": "B6:lakshadweep",
+      "url": "https://lakshadweep.gov.in/about-lakshadweep/administrative-setup/judicial-setup/",
+      "pinpoint": "Judicial Setup",
+      "verification": "Official HTML opened; Kerala High Court jurisdiction corroborated. Court designations and upgradation dates not verified against notifications.",
+      "originalId": "lakshadweep",
+      "batch": 6
+    },
+    {
+      "id": "B6:lakshadweep-history",
+      "url": "https://kavaratti.dcourts.gov.in/about-department/history/",
+      "pinpoint": "1965 Civil Courts Regulation and commencement 1 Nov 1967",
+      "verification": "Official indexed court history, original Regulation not acquired.",
+      "originalId": "lakshadweep-history",
+      "batch": 6
+    },
+    {
+      "id": "B6:lakshadweep-reg",
+      "url": "https://indiacode.ecourtsindia.com/rules/the-laccadive-minicoy-and-amindivi-islands-civil-courts-regulation-85aae10f/",
+      "pinpoint": "Laccadive, Minicoy and Amindivi Islands (Civil Courts) Regulation, 1965",
+      "verification": "Secondary indexed text only; original Gazette and current version pending.",
+      "originalId": "lakshadweep-reg",
+      "batch": 6
+    },
+    {
+      "id": "B6:puducherry-rules",
+      "url": "https://styandptg.py.gov.in/2021/APRIL/EXTRAORDINARYPART-I/077-PART-I%20dated%207-4-2021.pdf",
+      "pinpoint": "Gazette 77, 7 Apr 2021; No.48/Leg./2021-LD, 1 Apr 2021; printed pp673–677 rr1,3–5,11–12",
+      "verification": "Official extracted republication checked; screenshot failed. Rule1(iii) commencement tied to publication in respective Gazettes; later amendments outstanding.",
+      "originalId": "puducherry-rules",
+      "batch": 6
+    },
+    {
+      "id": "B6:puducherry-civil",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/11051/1/the_puducherry_civil_courts_act%2C_1966.pdf",
+      "pinpoint": "Act 12 of 1966 ss1–4, printed pp2–3",
+      "verification": "Official extracted text checked; screenshot failed; commencement footnote 5 Sep 1968 and 1986 amendment lead, no current pecuniary limits certified.",
+      "originalId": "puducherry-civil",
+      "batch": 6
+    }
+  ],
+  "territorialVariants": [
+    {
+      "kind": "territorial-variant",
+      "number": "43",
+      "territory": "bihar",
+      "statusCandidate": "pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:bihar:43",
+      "sourceRefs": [
+        "B1:bihar",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Omission of subsection 43(3) only, numbering (4) remains. Short title 1999, Act number/year 20 of 2002, publication 9 Dec 2002; s1(c) commencement on publication corroborated. Jharkhand successor applicability not inferred.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "jammu-and-kashmir",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:1",
+      "sourceRefs": [
+        "B1:jk",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:8A",
+      "sourceRefs": [
+        "B1:jk",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss9/11 matters. Clause (2)(g) refers to Roman-numbered clauses despite lettered list; (3) refers to Part II despite conciliation in Part III. Preserve printed anomalies and seek authority/corrigendum.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:8B",
+      "sourceRefs": [
+        "B1:jk",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss34/37 matters; mediated settlement treated as modified award. Clause (2)(g) cross-reference anomaly; (3) expressly refers to Part III. Do not import 8A wording or general modification doctrine.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:29A",
+      "sourceRefs": [
+        "B1:jk",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "jammu-and-kashmir",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:34",
+      "sourceRefs": [
+        "B1:jk",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "ladakh",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:1",
+      "sourceRefs": [
+        "B1:ladakh",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:8A",
+      "sourceRefs": [
+        "B1:ladakh",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss9/11 matters. Clause (2)(g) refers to Roman-numbered clauses despite lettered list; (3) refers to Part II despite conciliation in Part III. Preserve printed anomalies and seek authority/corrigendum.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:8B",
+      "sourceRefs": [
+        "B1:ladakh",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss34/37 matters; mediated settlement treated as modified award. Clause (2)(g) cross-reference anomaly; (3) expressly refers to Part III. Do not import 8A wording or general modification doctrine.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "ladakh",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:29A",
+      "sourceRefs": [
+        "B1:ladakh",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "ladakh",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:34",
+      "sourceRefs": [
+        "B1:ladakh",
+        "B1:consolidation"
+      ],
+      "auditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "identity": "territorial-variant:uttar-pradesh:2",
+      "number": "2",
+      "territory": "uttar-pradesh",
+      "scope": "section 2(1)(e) entire clause substitution",
+      "instrument": "Civil Laws (Uttar Pradesh Amendment) Act, 2019, U.P. Act 16 of 2019, section 4",
+      "presidentialAssent": "2019-11-29",
+      "publicationDate": "2019-12-19",
+      "commencementCandidate": "2019-12-19",
+      "commencementBasis": "U.P. General Clauses Act 1904 s5(1)(b), assent publication; no distinct commencement clause in 2019 reproduced Act; final currency review pending.",
+      "sourceRefs": [
+        "B1:up",
+        "B1:up-gca"
+      ],
+      "auditFinding": "Rendered Gazette includes assigned Additional District Judge and ends with Small Causes Court language. Preserve full substituted clause as a separate future transcription, do not blend national domestic/ICA limbs. Article 254, later parliamentary law and Commercial Courts Act require review.",
+      "statusCandidate": "source-corroborated research candidate, promoted from lead",
+      "commentaryPresent": false,
+      "editorialReviewEligible": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "jurisdictionQueue": [
+    {
+      "name": "Andhra Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Assam",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Bihar",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Chhattisgarh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check succession and current statutory tribunal scheme separately.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Goa",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Gujarat",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Haryana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Himachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Jharkhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check Bihar Reorganisation Act and enactment dates; do not extend post-bifurcation Bihar legislation by assumption.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Karnataka",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Kerala",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Madhya Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Maharashtra",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Manipur",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Meghalaya",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Mizoram",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Nagaland",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Odisha",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Punjab",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Rajasthan",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Sikkim",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Tamil Nadu",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Telangana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Tripura",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Uttar Pradesh",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Uttarakhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check U.P. Reorganisation Act and post-bifurcation 2019 amendment; no automatic extension.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "West Bengal",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Chandigarh",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Shared 2003 court rules and 2018 CAC catalogue lead located; individual UT search and Gazette dates still pending.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Delhi",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Ladakh",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "known variants, targeted batch 1"
+    },
+    {
+      "name": "Lakshadweep",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    },
+    {
+      "name": "Puducherry",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Madras High Court 2020 Rules official republication located; individual State/UT search still pending.",
+      "absenceCertified": false,
+      "auditStage": "individual targeted first pass performed; full catalogue/Gazette follow-up open"
+    }
+  ],
+  "individualFirstPassRecords": [
+    {
+      "name": "Jharkhand",
+      "sourceRefs": [
+        "B2:bihar-reorg",
+        "B2:jharkhand-rules"
+      ],
+      "finding": "Section 84 continuity is for pre-appointed-day laws; appointed day 15 Nov 2000 evidenced. Bihar Act 20 of 2002 not automatically inherited. Separate Jharkhand High Court s82 rules located. Search for direct amendments not conclusive.",
+      "next": "Verify any State enactment/adaptation independently, exact rules source and later procedural changes.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 2
+    },
+    {
+      "name": "Uttarakhand",
+      "sourceRefs": [
+        "B2:up-reorg",
+        "B2:uttarakhand-rules"
+      ],
+      "finding": "Sections 86–87 preserve/adapt pre-appointed-day laws, not automatic extension of 2019 UP amendment. Official High Court catalogue identifies 2008 appointment scheme and arbitration records rules.",
+      "next": "Check later State legislation and linked rule PDFs, amendments and compatibility with national s11.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 2
+    },
+    {
+      "name": "Chhattisgarh",
+      "sourceRefs": [
+        "B2:mp-reorg",
+        "B2:chhattisgarh"
+      ],
+      "finding": "Independent special regime identified. Chhattisgarh Act 8 of 2005 s3 replaces references to 1940 Act in special law ss2(1)(a),20(1) with 1996 Act. Appended 2017 Act 8 (short title 2015) and 2019 Act 9 also found. Not amendments to central 1996 Act.",
+      "next": "Verify reorganisation and adaptation orders, all special-law amendments, definitions and case law.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 2
+    },
+    {
+      "name": "Madhya Pradesh",
+      "sourceRefs": [
+        "B2:mp-reorg",
+        "B2:mp"
+      ],
+      "finding": "Official special Act p4 visually inspected: s2(1)(a) refers to 1940 or 1996 Act as applicable after 2014 amendment; 2019 amended dispute definition footnote. No new direct textual amendment established.",
+      "next": "Verify original and later Gazettes, statutory tribunal competence and L.G. Chaudhary line of authorities.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 2
+    },
+    {
+      "name": "Gujarat",
+      "sourceRefs": [
+        "B2:gujarat",
+        "B2:amber"
+      ],
+      "finding": "Special Act 4 of 1992 visually verified p3; separate statutory forum confirmed in Amber Builders. No new direct textual amendment established.",
+      "next": "Verify current threshold, commencement notification, scope of notified works, amendments and subsequent judicial treatment.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 2
+    },
+    {
+      "name": "Andhra Pradesh",
+      "sourceRefs": [
+        "B2:ap-reorg",
+        "B2:ap-catalogue"
+      ],
+      "finding": "Official national Act listing and reorganisation continuity text checked; no distinct textual amendment identified in targeted indexed searches.",
+      "next": "Individual full State statute/Gazette catalogue and pre/post-2014 adaptation and court rules search outstanding.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 2
+    },
+    {
+      "name": "Telangana",
+      "sourceRefs": [
+        "B2:ap-reorg"
+      ],
+      "finding": "Targeted State-name/official-domain indexed searches did not establish direct textual amendment; ss100–101 continuity framework checked.",
+      "next": "Official State legislative catalogue and Telangana adaptation orders, High Court rules and later instruments still to inspect.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 2
+    },
+    {
+      "name": "Maharashtra",
+      "sourceRefs": [
+        "B3:bombay",
+        "B3:bombay-index"
+      ],
+      "finding": "Bombay High Court Original Side Rules chapter XLIII-A identified and first page visually corroborated. No direct textual amendment established.",
+      "next": "Check appellate-side rules, appointment schemes and current amendment history; do not extend Original Side Rules automatically to all Maharashtra courts.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 3
+    },
+    {
+      "name": "Goa",
+      "sourceRefs": [
+        "B3:goa-1965",
+        "B3:goa-catalogue"
+      ],
+      "finding": "Act 30 of 1965 extended CPC and 1940 Arbitration Act, not 1996 Act. Historical dependency under s85; no direct 1996 amendment established.",
+      "next": "Check Goa-specific court rules, Gazette, reorganisation and savings. Do not import Bombay Original Side Rules into Goa without authority.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 3
+    },
+    {
+      "name": "Rajasthan",
+      "sourceRefs": [
+        "B3:rajasthan",
+        "B3:rajasthan-2024"
+      ],
+      "finding": "2016 amendment to ADR Manual clause34 refers to Fourth Schedule and secretarial allowance. 2024 amendment lead remains secondary only.",
+      "next": "Acquire 2004 rules, 2009 Manual and 2024 original amendment; do not present 2016 fees as current without checking later version.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 3
+    },
+    {
+      "name": "Karnataka",
+      "sourceRefs": [
+        "B3:karnataka-court",
+        "B3:karnataka-centre"
+      ],
+      "finding": "2001 court rules and 2012 institutional rulebook separately identified. Centre rule1.1 specifies 12 Dec 2012; 2016 amendments recorded in footnotes.",
+      "next": "Acquire official 2001 rules and later amendment/current institution rules; distinguish court procedure from institution-administered arbitration.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 3
+    },
+    {
+      "name": "Kerala",
+      "sourceRefs": [
+        "B3:kerala-invalid",
+        "B3:kerala-centre",
+        "B3:kerala-fee",
+        "B3:kerala-fee-index",
+        "B3:kerala-court"
+      ],
+      "finding": "1998 State Act constitutionally invalidated; 2025 centre rules visually verified and fee amendment inserts aggregate claim/counterclaim calculation. 1997 court rules and 2017 amendment lead separately registered.",
+      "next": "Verify exact 2017 and 2025 fee instruments, their scope, later history and interaction with ONGC v Afcons; no universal fee formula or constitutional currency certification.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 3
+    },
+    {
+      "name": "Tamil Nadu",
+      "sourceRefs": [
+        "B3:madras"
+      ],
+      "finding": "Madras High Court (Arbitration) Rules 2020 under s82 expressly apply to Tamil Nadu and Puducherry court proceedings. Official Puducherry republication reviewed.",
+      "next": "Acquire original Tamil Nadu Gazette, later practice directions/amendments. Puducherry linked lead, not counted as completed individual first pass.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 3
+    },
+    {
+      "name": "Punjab",
+      "sourceRefs": [
+        "B4:ph-index",
+        "B4:ph-2003"
+      ],
+      "finding": "Individual State-name and official-domain indexed searches did not establish direct amendment. Shared 2003 s82 rules under No.45 Rules/II.D.4 specify applications, annexures, enforcement tabulation and fee schedule; operative publication is respective Gazette date. 2011 panel/fee rules indexed as repealed.",
+      "next": "Acquire Punjab Gazette publication and later changes, reconcile actual court fees, statutory references and commercial court jurisdiction.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 4
+    },
+    {
+      "name": "Haryana",
+      "sourceRefs": [
+        "B4:ph-index",
+        "B4:ph-2003"
+      ],
+      "finding": "Individual State-name and official-domain indexed searches did not establish direct amendment. Same shared rules, separately applicable by Haryana Gazette publication; do not treat the court rules as direct textual amendment.",
+      "next": "Acquire Haryana Gazette and amendments; check relevant fee legislation and forum notifications.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 4
+    },
+    {
+      "name": "Himachal Pradesh",
+      "sourceRefs": [
+        "B4:hp-2002",
+        "B4:hp-pwd"
+      ],
+      "finding": "Official 2002 s82 rules identify statewide application, verification and enforcement tabulation; r4 refers to court fee legislation in force. PWD arbitration section administrative lead not itself statutory tribunal legislation. No direct amendment established.",
+      "next": "Full Gazette and rule currency, local fee and commercial court framework; do not infer special tribunal Act from administrative page.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 4
+    },
+    {
+      "name": "West Bengal",
+      "sourceRefs": [
+        "B4:wb-scheme",
+        "B4:wb-case"
+      ],
+      "finding": "Calcutta High Court 1996 appointment scheme identified in secondary source and judicial excerpts. Official Gazette unavailable. No direct amendment established in targeted searches.",
+      "next": "Locate official scheme, Gazette date and amendments, local High Court procedural rules; distinguish present s11 from historical scheme.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 4
+    },
+    {
+      "name": "Odisha",
+      "sourceRefs": [
+        "B4:od-index",
+        "B4:od-handbook",
+        "B4:od-2023",
+        "B4:od-2024",
+        "B4:jaycee"
+      ],
+      "finding": "Official handbook index identifies three rule sets and amendment chronology. Notification 1446/R withdraws 1526/R and restores No.954; expressly recognizes 2019 amending s3 not yet commenced as of Sep 2024. Jaycee Housing upholds commercial court designation despite lower judicial rank. No direct textual amendment established.",
+      "next": "Acquire original Handbook and 2016/2017 changes; review later rules, Gazette notification designating Commercial Courts and subsequent case law. Retain 2023 notice as withdrawn historical record.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 4
+    },
+    {
+      "name": "Sikkim",
+      "sourceRefs": [
+        "B4:sikkim-adr",
+        "B4:sikkim-scheme"
+      ],
+      "finding": "2006 High Court CPC ADR rules official scan extracted; r2 proviso requires written consent of all parties for arbitration referral under this procedural scheme. Separate 1997 appointment scheme secondary lead. No direct amendment established.",
+      "next": "Verify exact Gazette scan, subordinate-court rules and later changes; distinguish CPC s89 consensual referral from Arbitration Act s8.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 4
+    },
+    {
+      "name": "Assam",
+      "sourceRefs": [
+        "B5:assam",
+        "B5:assam-civil",
+        "B5:ghc-scheme",
+        "B5:ghc-adr",
+        "B5:ghc-civil"
+      ],
+      "finding": "Official legislative catalogue lists principal 1996 Act; shared historical appointment scheme, ADR rules and civil court arbitration rule leads located. No direct textual amendment established.",
+      "next": "Acquire official arbitration court-rule text, Assam civil court amendments and applicable commercial court notifications.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 5
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "sourceRefs": [
+        "B5:arunachal-index",
+        "B5:arunachal-policy",
+        "B5:ghc-adr",
+        "B5:ghc-current"
+      ],
+      "finding": "Official Itanagar rules catalogue and State government litigation policy lead; common court framework identified. Policy concerns conduct of government cases, not amendment of principal Act.",
+      "next": "Verify official civil court and customary jurisdiction legislation and case-specific applicability; full Gazette and later rule audit pending.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 5
+    },
+    {
+      "name": "Manipur",
+      "sourceRefs": [
+        "B5:manipur-rules",
+        "B5:manipur-catalogue",
+        "B5:ghc-adr"
+      ],
+      "finding": "Section 11 appointment designation passage identified in High Court rules compilation, with incomplete notification metadata and historical outlying-bench references. No new direct amendment established.",
+      "next": "Acquire complete rule source, current roster, court fee amendments and separate High Court adaptation history; do not treat historical monetary allocation as current.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 5
+    },
+    {
+      "name": "Meghalaya",
+      "sourceRefs": [
+        "B5:meghalaya-act",
+        "B5:meghalaya-rules",
+        "B5:ghc-adr"
+      ],
+      "finding": "Act 1 of 1990 extends predecessor 1940 Act and adds provisions to ss14 and17 requiring reasons/remittance; ordinance repealed with savings. Separate appointment schemes 2013 and 2017 indexed. No direct amendment to 1996 Act established.",
+      "next": "Review s85 savings and Sixth Schedule jurisdiction, acquire official scheme texts and later changes; do not assume historical 1940 amendments operate on 1996 text.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 5
+    },
+    {
+      "name": "Mizoram",
+      "sourceRefs": [
+        "B5:ghc-adr",
+        "B5:mizoram-bench",
+        "B5:mizoram-civil",
+        "B5:ghc-current"
+      ],
+      "finding": "Official 2009 Gazette reproduces 2007 shared ADR Rules; r2 proviso requires all parties' written consent for specified CPC referrals. Civil court and district council jurisdiction identified as distinct dependency. No direct amendment established.",
+      "next": "Verify Civil Courts Act, adaptation orders, constitutional/local jurisdiction and updated rules. Distinguish CPC s89 referral from Arbitration Act s8.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 5
+    },
+    {
+      "name": "Nagaland",
+      "sourceRefs": [
+        "B5:nagaland-act",
+        "B5:nagaland-catalogue",
+        "B5:nagaland-manual",
+        "B5:ghc-current"
+      ],
+      "finding": "Act 9 of 1978 extends 1940 Act, with retrospective effect; official 2018 manual corroborates shared scheme and ADR rules. No direct amendment of 1996 Act established.",
+      "next": "Acquire exact Gazette and savings/current operation; review Article 371A and customary-law scope without inferring blanket exclusion of commercial arbitration.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 5
+    },
+    {
+      "name": "Tripura",
+      "sourceRefs": [
+        "B5:tripura-rules",
+        "B5:tripura-civil",
+        "B5:ghc-scheme"
+      ],
+      "finding": "2023 High Court Rules r10 directs specified s11 appointment applications to Chief Justice; official catalogue lists 1996 shared scheme and 2022 local civil court rule amendment. No direct amendment established.",
+      "next": "Review later roster and rule changes, 2022 amendment original text and separate High Court transition; no reliance on historic scheme alone.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 5
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "sourceRefs": [
+        "B6:calcutta-extension",
+        "B6:sc-jurisdiction",
+        "B6:andaman-case"
+      ],
+      "finding": "Act 41 of 1953 s2 extends Calcutta High Court jurisdiction; s4 confers rule-making power. Rendered p2 corroborates. Secondary case lead indicates s11 proceedings at Port Blair circuit bench. No direct amendment established.",
+      "next": "Acquire local court rules, commercial court notifications and official judgment. Do not infer every West Bengal rule applies without scope review.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 6
+    },
+    {
+      "name": "Chandigarh",
+      "sourceRefs": [
+        "B6:sc-jurisdiction",
+        "B6:chandigarh-index",
+        "B6:cac"
+      ],
+      "finding": "Previously registered shared 2003 court rules and 2018 CAC rules corroborated; CAC r1.2 identifies contractual and court-referral application; r1.3 commencement on notification. No direct amendment established.",
+      "next": "Acquire separate Chandigarh Gazette publication of 2003 rules and CAC notification, later fees/amendments. Do not double count previously registered instruments.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 6
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "sourceRefs": [
+        "B6:merger",
+        "B6:adaptation",
+        "B6:sc-jurisdiction"
+      ],
+      "finding": "Merger Act 44 of 2019 effective 26 Jan 2020. Section 8 continues Bombay High Court jurisdiction; s17 preserves prior laws in their respective areas, s19 two-year adaptation power. S.O.3495(E) found; extracted search yields no direct Arbitration Act amendment; not a full visual audit.",
+      "next": "Review complete adaptation schedule, other orders, local civil court enactments and original Gazette notifications. No uniform extension of all predecessor laws inferred.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 6
+    },
+    {
+      "name": "Delhi",
+      "sourceRefs": [
+        "B6:delhi-draft",
+        "B6:delhi-notice",
+        "B6:diac",
+        "B6:delhi-court-index"
+      ],
+      "finding": "Official draft court rules circulated 4 Jun 2025 for comments by 5 Jul 2025; final Gazette not established. DIAC institutional proceedings rules 2023 and separate management 2012 and fees 2018 identified. No direct amendment established.",
+      "next": "Verify final draft disposition, current court practice directions and separate institutional commencement/fee amendments. Do not label draft as operative.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 6
+    },
+    {
+      "name": "Lakshadweep",
+      "sourceRefs": [
+        "B6:lakshadweep",
+        "B6:lakshadweep-history",
+        "B6:lakshadweep-reg",
+        "B6:sc-jurisdiction"
+      ],
+      "finding": "Kerala High Court territorial jurisdiction corroborated; Civil Courts Regulation 1965 identified as forum dependency. No direct textual amendment established.",
+      "next": "Acquire original Presidential Regulation and subsequent changes; verify scope of Kerala court rules and court designation, not automatic application of every Kerala enactment.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 6
+    },
+    {
+      "name": "Puducherry",
+      "sourceRefs": [
+        "B6:puducherry-rules",
+        "B6:puducherry-civil",
+        "B6:sc-jurisdiction"
+      ],
+      "finding": "Official Gazette republication expressly covers Puducherry; r3 distinct application/petition/appeal/enforcement nomenclature, r4 affidavits, r5 party joinder requirements and r12(iii) applicable fees. Civil Courts Act 1966 identified. No direct amendment established.",
+      "next": "Check separate Gazette commencement and later directions, current commercial court notifications and civil court pecuniary limits. Previously identified shared Madras rules not duplicated.",
+      "stage": "individual targeted first pass",
+      "directTextualVariantsAdded": 0,
+      "absenceCertified": false,
+      "legalCurrencyCleared": false,
+      "publicRelease": false,
+      "batch": 6
+    }
+  ],
+  "independentInstrumentLeads": [
+    {
+      "id": "TI-001",
+      "title": "Bihar Public Works Contracts Disputes Arbitration Tribunal (Amendment) Act, 2020",
+      "territory": "Bihar",
+      "category": "special-regime",
+      "originalClassification": null,
+      "originalStatus": "Official catalogue lead; parent 2008 Act and current case law pending.",
+      "sourceRefs": [],
+      "directUrl": "https://www.indiacode.nic.in/handle/123456789/16011?view_type=browse",
+      "origins": [
+        {
+          "batch": 1,
+          "position": 1
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B2:bihar-2020",
+            "B2:bihar-sc"
+          ],
+          "note": "Parent Act 2008 discussed in judgment; amendment 2020 is distinct. Parent Act remains an explicit acquisition dependency."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-002",
+      "title": "Madhya Pradesh Madhyastham Adhikaran Adhiniyam, 1983",
+      "territory": "Madhya Pradesh",
+      "category": "special-regime",
+      "originalClassification": null,
+      "originalStatus": "Official catalogue lead; special works-contract arbitration regime.",
+      "sourceRefs": [],
+      "directUrl": "https://www.indiacode.nic.in/handle/123456789/17012",
+      "origins": [
+        {
+          "batch": 1,
+          "position": 2
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B2:mp"
+          ],
+          "note": "Later compiled source rendered p4; amendment footnotes do not establish current complete text."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-003",
+      "title": "Gujarat Public Works Contracts Disputes Arbitration Tribunal Act, 1992",
+      "territory": "Gujarat",
+      "category": "special-regime",
+      "originalClassification": null,
+      "originalStatus": "Official indexed Act lead; full source and currency review pending.",
+      "sourceRefs": [],
+      "directUrl": "https://www.indiacode.nic.in/bitstream/123456789/4589/1/publicworkscontracts.pdf",
+      "origins": [
+        {
+          "batch": 1,
+          "position": 3
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B2:gujarat",
+            "B2:amber"
+          ],
+          "note": "Rendered statute and judicial follow-up."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-004",
+      "title": "High Court of Jharkhand (Arbitration and Conciliation) Rules, 2010",
+      "territory": "Jharkhand",
+      "category": "court-procedure",
+      "originalClassification": null,
+      "originalStatus": "official extracted text; later currency and exact Gazette review pending",
+      "sourceRefs": [
+        "B2:jharkhand-rules"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 2,
+          "position": 1
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-005",
+      "title": "Appointment of Arbitrators in the State of Uttarakhand Scheme, 2008",
+      "territory": "Uttarakhand",
+      "category": "appointment",
+      "originalClassification": null,
+      "originalStatus": "official catalogue lead only",
+      "sourceRefs": [
+        "B2:uttarakhand-rules"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 2,
+          "position": 2
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-006",
+      "title": "Rules Regarding Maintenance of Arbitration Records under the Arbitration and Conciliation Act, 1996",
+      "territory": "Uttarakhand",
+      "category": "court-procedure",
+      "originalClassification": null,
+      "originalStatus": "official catalogue lead only",
+      "sourceRefs": [
+        "B2:uttarakhand-rules"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 2,
+          "position": 3
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-007",
+      "title": "Chhattisgarh Madhyastham Adhikaran Adhiniyam, 1983 and amendments",
+      "territory": "Chhattisgarh",
+      "category": "special-regime",
+      "originalClassification": null,
+      "originalStatus": "additional special-regime lead; 2005, 2017 and 2019 texts identified, no complete inventory",
+      "sourceRefs": [
+        "B2:chhattisgarh"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 2,
+          "position": 4
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-008",
+      "title": "Bombay High Court Original Side Rules, 1980, Chapter XLIII-A",
+      "territory": "Maharashtra",
+      "category": "court-procedure",
+      "originalClassification": "court procedural rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:bombay"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 1
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-009",
+      "title": "Goa, Daman and Diu (Extension of the Code of Civil Procedure and the Arbitration Act) Act, 1965",
+      "territory": "Goa",
+      "category": "historical-predecessor",
+      "originalClassification": "historical statutory dependency",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:goa-1965"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 2
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-010",
+      "title": "Manual of Procedure for Alternative Dispute Resolution (Amendment), 2016",
+      "territory": "Rajasthan",
+      "category": "court-procedure",
+      "originalClassification": "procedural manual amendment",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:rajasthan"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 3
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-011",
+      "title": "Manual of Procedure for Alternative Dispute Resolution (Amendment), 2024",
+      "territory": "Rajasthan",
+      "category": "court-procedure",
+      "originalClassification": "secondary amendment lead",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:rajasthan-2024"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 4
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-012",
+      "title": "High Court of Karnataka Arbitration (Proceedings Before the Courts) Rules, 2001",
+      "territory": "Karnataka",
+      "category": "court-procedure",
+      "originalClassification": "s82 rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:karnataka-court"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 5
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-013",
+      "title": "Arbitration & Conciliation Centre Rules, 2012",
+      "territory": "Karnataka",
+      "category": "institutional",
+      "originalClassification": "institutional rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:karnataka-centre"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 6
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-014",
+      "title": "Kerala Revocation of Arbitration Clauses and Reopening of Awards Act, 1998",
+      "territory": "Kerala",
+      "category": "invalidated",
+      "originalClassification": "judicially invalidated historical legislation",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:kerala-invalid"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 7
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-015",
+      "title": "Kerala High Court (Arbitration Centre) Rules, 2025",
+      "territory": "Kerala",
+      "category": "institutional",
+      "originalClassification": "institutional rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:kerala-centre"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 8
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-016",
+      "title": "Kerala High Court (Fee Payable to Arbitrators) Rules, 2017",
+      "territory": "Kerala",
+      "category": "fee-rule",
+      "originalClassification": "s11(14) fee rules; original acquisition pending",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:kerala-fee"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 9
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-017",
+      "title": "Kerala High Court (Fee Payable to Arbitrators) Amendment Rules, 2025",
+      "territory": "Kerala",
+      "category": "fee-rule",
+      "originalClassification": "s11(14) fee amendment",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:kerala-fee"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 10
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-018",
+      "title": "Kerala Arbitration and Conciliation (Court) Rules, 1997",
+      "territory": "Kerala",
+      "category": "court-procedure",
+      "originalClassification": "s82 court rules; original acquisition pending",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:kerala-court"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 11
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-019",
+      "title": "Kerala Arbitration and Conciliation (Court) (Amendment) Rules, 2017",
+      "territory": "Kerala",
+      "category": "court-procedure",
+      "originalClassification": "s82 amendment",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:kerala-court"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 12
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-020",
+      "title": "Madras High Court (Arbitration) Rules, 2020",
+      "territory": "Tamil Nadu and Puducherry",
+      "category": "court-procedure",
+      "originalClassification": "s82 court rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B3:madras"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 3,
+          "position": 13
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B6:puducherry-rules"
+          ],
+          "note": "Batch 6 recheck; same instrument with separate publication/commencement by jurisdiction."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-021",
+      "title": "Punjab, Haryana and Union Territory, Chandigarh Arbitration and Conciliation Rules, 2003",
+      "territory": "Punjab, Haryana and Chandigarh",
+      "category": "court-procedure",
+      "originalClassification": "s82 rules",
+      "originalStatus": "official extracted text; Gazette dates and current fee schedule unverified",
+      "sourceRefs": [
+        "B4:ph-2003"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 1
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B6:chandigarh-index"
+          ],
+          "note": "Batch 6 recheck; shared instrument, local Gazette dates pending."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-022",
+      "title": "Punjab and Haryana High Court (Arbitration's Panel and Fee) Rules, 2011",
+      "territory": "Punjab and Haryana High Court",
+      "category": "repealed",
+      "originalClassification": "historical repealed rules",
+      "originalStatus": "index records repeal notification No.68 Rules/II.D4 dated 12 Apr 2014; exact repeal text pending",
+      "sourceRefs": [
+        "B4:ph-index"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 2
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-023",
+      "title": "Chandigarh Arbitration Centre (CAC) Rules, 2018",
+      "territory": "Chandigarh",
+      "category": "institutional",
+      "originalClassification": "institutional rules",
+      "originalStatus": "official catalogue lead; PDF unavailable",
+      "sourceRefs": [
+        "B4:ph-index"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 3
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B6:cac"
+          ],
+          "note": "Batch 6 recheck; not another instrument."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-024",
+      "title": "High Court of Himachal Pradesh (Arbitration and Conciliation) Rules, 2002",
+      "territory": "Himachal Pradesh",
+      "category": "court-procedure",
+      "originalClassification": "s82 rules",
+      "originalStatus": "official extracted text; rendered and currency review pending",
+      "sourceRefs": [
+        "B4:hp-2002"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 4
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-025",
+      "title": "Scheme for Appointment of Arbitrators by the Chief Justice of Calcutta High Court, 1996",
+      "territory": "West Bengal",
+      "category": "appointment",
+      "originalClassification": "historical s11 appointment scheme",
+      "originalStatus": "secondary lead only",
+      "sourceRefs": [
+        "B4:wb-scheme"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 5
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-026",
+      "title": "High Court of Orissa Arbitration Centre (Internal Management) Rules, 2014",
+      "territory": "Odisha",
+      "category": "institutional",
+      "originalClassification": "institutional rules",
+      "originalStatus": "official catalogue and notice corroboration; full text pending",
+      "sourceRefs": [
+        "B4:od-index"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 6
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-027",
+      "title": "High Court of Orissa Arbitration Centre (Arbitration Proceedings) Rules, 2014",
+      "territory": "Odisha",
+      "category": "institutional",
+      "originalClassification": "institutional rules",
+      "originalStatus": "official catalogue and notice corroboration; full text pending",
+      "sourceRefs": [
+        "B4:od-index"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 7
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-028",
+      "title": "High Court of Orissa Arbitration Centre (Administrative Cost and Arbitrators’ Fees) Rules, 2014",
+      "territory": "Odisha",
+      "category": "institutional",
+      "originalClassification": "institutional fee rules",
+      "originalStatus": "official catalogue and notice corroboration; full text pending",
+      "sourceRefs": [
+        "B4:od-index"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 8
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-029",
+      "title": "Notification 1526/R dated 8 December 2023",
+      "territory": "Odisha",
+      "category": "withdrawn",
+      "originalClassification": "withdrawn historical modification",
+      "originalStatus": "official extracted notification; withdrawn in 2024",
+      "sourceRefs": [
+        "B4:od-2023"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 9
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-030",
+      "title": "Notification 1446/R dated 5 September 2024",
+      "territory": "Odisha",
+      "category": "restoration",
+      "originalClassification": "withdrawal and restoration notification",
+      "originalStatus": "official extracted notification; subsequent currency pending",
+      "sourceRefs": [
+        "B4:od-2024"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 10
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-031",
+      "title": "High Court of Sikkim Civil Procedure Alternative Dispute Resolution Rules, 2006",
+      "territory": "Sikkim",
+      "category": "court-procedure",
+      "originalClassification": "CPC ADR procedural rules",
+      "originalStatus": "official extracted scan; exact text not certified",
+      "sourceRefs": [
+        "B4:sikkim-adr"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 11
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-032",
+      "title": "Appointment of Arbitrators by the Chief Justice of Sikkim High Court Scheme, 1997",
+      "territory": "Sikkim",
+      "category": "appointment",
+      "originalClassification": "historical s11 scheme",
+      "originalStatus": "secondary lead only",
+      "sourceRefs": [
+        "B4:sikkim-scheme"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 4,
+          "position": 12
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-033",
+      "title": "Appointment of Arbitrators by Chief Justice of Gauhati High Court Scheme, 1996",
+      "territory": "Former common Gauhati High Court",
+      "category": "appointment",
+      "originalClassification": "historical s11 scheme",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:ghc-scheme"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 1
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B5:ghc-scheme-pdf",
+            "B5:nagaland-manual"
+          ],
+          "note": "One historical scheme; multiple catalogue entries and territorial references not separate instruments."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-034",
+      "title": "Alternative Dispute Resolution (Gauhati High Court) Rules, 2007",
+      "territory": "Former common Gauhati High Court",
+      "category": "court-procedure",
+      "originalClassification": "CPC ADR rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:ghc-adr"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 2
+        }
+      ],
+      "additionalEvidence": [
+        {
+          "sourceRefs": [
+            "B5:nagaland-manual"
+          ],
+          "note": "Shared instrument; successor court applicability remains unverified."
+        }
+      ],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-035",
+      "title": "Civil Procedure Mediation (Gauhati High Court) Rules, 2007",
+      "territory": "Former common Gauhati High Court",
+      "category": "court-procedure",
+      "originalClassification": "CPC mediation rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:arunachal-index"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 3
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-036",
+      "title": "Civil Court Rules and Orders of Gauhati High Court — arbitration provisions",
+      "territory": "Former common Gauhati High Court",
+      "category": "court-procedure",
+      "originalClassification": "procedural rules; secondary lead",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:ghc-civil"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 4
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-037",
+      "title": "Bengal, Agra and Assam Civil Courts (Assam Amendment) Act, 2021",
+      "territory": "Assam",
+      "category": "forum-dependency",
+      "originalClassification": "forum dependency; catalogue lead",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:assam-civil"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 5
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-038",
+      "title": "JUD-89/98(Pt), Gazette 29 April 2022",
+      "territory": "Arunachal Pradesh",
+      "category": "administrative",
+      "originalClassification": "administrative arbitration-case policy lead",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:arunachal-policy"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 6
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-039",
+      "title": "High Court of Manipur Section 11 designation notification",
+      "territory": "Manipur",
+      "category": "appointment",
+      "originalClassification": "historical appointment allocation; identity incomplete",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:manipur-rules"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 7
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-040",
+      "title": "Court Fees (Manipur Amendment) Act, 2021",
+      "territory": "Manipur",
+      "category": "fee-rule",
+      "originalClassification": "fee dependency; catalogue lead",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:manipur-catalogue"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 8
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-041",
+      "title": "Meghalaya Arbitration (Extension and Amendment) Act, 1990",
+      "territory": "Meghalaya",
+      "category": "historical-predecessor",
+      "originalClassification": "historical predecessor legislation",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:meghalaya-act"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 9
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-042",
+      "title": "Appointment of Arbitrators by Chief Justice of High Court of Meghalaya Scheme, 2013",
+      "territory": "Meghalaya",
+      "category": "appointment",
+      "originalClassification": "historical appointment scheme; catalogue only",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:meghalaya-rules"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 10
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-043",
+      "title": "Appointment of Arbitrators by High Court of Meghalaya Scheme, 2017",
+      "territory": "Meghalaya",
+      "category": "appointment",
+      "originalClassification": "appointment scheme; catalogue only",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:meghalaya-rules"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 11
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-044",
+      "title": "Mizoram Civil Courts Act, 2005",
+      "territory": "Mizoram",
+      "category": "forum-dependency",
+      "originalClassification": "jurisdiction dependency; source acquisition pending",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:mizoram-civil"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 12
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-045",
+      "title": "Arbitration (Extension to Nagaland) Act, 1978",
+      "territory": "Nagaland",
+      "category": "historical-predecessor",
+      "originalClassification": "historical predecessor legislation",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:nagaland-act"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 13
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-046",
+      "title": "High Court of Tripura Rules, 2023",
+      "territory": "Tripura",
+      "category": "court-procedure",
+      "originalClassification": "court rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:tripura-rules"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 14
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-047",
+      "title": "Civil Court Rules and Orders of Gauhati High Court (Tripura Amendment), 2022",
+      "territory": "Tripura",
+      "category": "court-procedure",
+      "originalClassification": "local procedural amendment; catalogue only",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B5:tripura-civil"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 5,
+          "position": 15
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-048",
+      "title": "Calcutta High Court (Extension of Jurisdiction) Act, 1953",
+      "territory": "Andaman and Nicobar Islands",
+      "category": "forum-dependency",
+      "originalClassification": "forum/territorial jurisdiction",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:calcutta-extension"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 1
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-049",
+      "title": "Dadra and Nagar Haveli and Daman and Diu (Merger of Union territories) Act, 2019",
+      "territory": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "succession",
+      "originalClassification": "territorial succession and savings",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:merger"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 2
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-050",
+      "title": "Adaptation of State Law and Presidential Regulations Order, 2020",
+      "territory": "Dadra and Nagar Haveli and Daman and Diu",
+      "category": "succession",
+      "originalClassification": "adaptation order; full schedule review pending",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:adaptation"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 3
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-051",
+      "title": "Draft High Court of Delhi Arbitration Rules, 2023",
+      "territory": "Delhi",
+      "category": "draft",
+      "originalClassification": "consultation draft only",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:delhi-draft"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 4
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-052",
+      "title": "Delhi International Arbitration Centre (Arbitration Proceedings) Rules, 2023",
+      "territory": "Delhi",
+      "category": "institutional",
+      "originalClassification": "institutional rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:diac"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 5
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-053",
+      "title": "Delhi International Arbitration Centre (Internal Management) Rules, 2012",
+      "territory": "Delhi",
+      "category": "institutional",
+      "originalClassification": "institutional management rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:diac"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 6
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-054",
+      "title": "Delhi International Arbitration Centre (Administrative Costs and Arbitrators’ Fees) Rules, 2018",
+      "territory": "Delhi",
+      "category": "institutional",
+      "originalClassification": "institutional fee rules",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:diac"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 7
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-055",
+      "title": "Laccadive, Minicoy and Amindivi Islands (Civil Courts) Regulation, 1965",
+      "territory": "Lakshadweep",
+      "category": "forum-dependency",
+      "originalClassification": "forum dependency; original source pending",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:lakshadweep-reg"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 8
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "id": "TI-056",
+      "title": "Puducherry Civil Courts Act, 1966",
+      "territory": "Puducherry",
+      "category": "forum-dependency",
+      "originalClassification": "forum dependency",
+      "originalStatus": null,
+      "sourceRefs": [
+        "B6:puducherry-civil"
+      ],
+      "directUrl": null,
+      "origins": [
+        {
+          "batch": 6,
+          "position": 9
+        }
+      ],
+      "additionalEvidence": [],
+      "publicationStatus": "withheld",
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "identityRules": {
+    "key": "normalized title plus territorial label, retaining year and amendment identity",
+    "exactDuplicateGroups": [],
+    "manualRecheckDisposition": "Three cross-jurisdiction rechecks in batch 6 and shared Gauhati scheme references attached as evidence, not new leads. Distinct parent/amending/repeal/restoration instruments remain separate. Grouped titles and incomplete identities are leads, not canonical instruments.",
+    "relations": [
+      {
+        "from": "TI-017",
+        "to": "TI-016",
+        "relation": "amends"
+      },
+      {
+        "from": "TI-019",
+        "to": "TI-018",
+        "relation": "amends"
+      },
+      {
+        "from": "TI-030",
+        "to": "TI-029",
+        "relation": "withdraws"
+      },
+      {
+        "from": "TI-043",
+        "to": "TI-042",
+        "relation": "later instrument; replacement not established"
+      },
+      {
+        "from": "TI-047",
+        "to": "TI-036",
+        "relation": "amends local version"
+      },
+      {
+        "from": "TI-050",
+        "to": "TI-049",
+        "relation": "territorial adaptation dependency"
+      }
+    ]
+  },
+  "acquisitionDependencies": [
+    {
+      "title": "Bihar Public Works Contracts Disputes Arbitration Tribunal Act, 2008",
+      "reason": "Parent Act mentioned in B2 special-regime review, not a separate one of the 56 original leads.",
+      "sourceRefs": [
+        "B2:bihar-sc"
+      ],
+      "status": "acquire original and current consolidated Act"
+    },
+    {
+      "title": "Chhattisgarh Madhyastham Adhikaran amendments 2005, 2017, 2019",
+      "reason": "Grouped parent-and-amendments lead; split only after exact individual instrument acquisition.",
+      "sourceRefs": [
+        "B2:chhattisgarh"
+      ],
+      "status": "acquire individual Gazettes"
+    },
+    {
+      "title": "Odisha notification No.954 of 8 October 2014 and 2016/2017 changes",
+      "reason": "Referenced by handbook and restoration notice, not separately enumerated in the 56.",
+      "sourceRefs": [
+        "B4:od-index",
+        "B4:od-2024"
+      ],
+      "status": "acquire originals"
+    }
+  ],
+  "judicialFindings": [
+    {
+      "title": "Jammu & Kashmir Economic Reconstruction Agency matter v Abhiram Infra Projects Pvt Ltd",
+      "caseNumber": "FAO(OS)(COMM) 261/2024",
+      "date": "2024-12-11",
+      "finding": "Court acknowledged regional six-month amendment but rejected its application to New Delhi-seated arbitration, dismissed appeal. Local contract or party connection alone insufficient on these facts. Distinguish former J&K Act and adapted central Act; no universal choice-of-law rule certified.",
+      "laterTreatmentCleared": false,
+      "batch": 1,
+      "sourceRefs": [
+        "B1:delhi-seat"
+      ]
+    },
+    {
+      "caseNumber": "Arb P 03/2025",
+      "date": "2025-04-02",
+      "finding": "Indexed excerpts describe six months plus sixty days under adapted central Act; former J&K Act characterization differs from Delhi judgment. Keep as lead; resolve statutory history and full reasons before commentary or reliance.",
+      "laterTreatmentCleared": false,
+      "batch": 1,
+      "sourceRefs": [
+        "B1:jk-case"
+      ]
+    },
+    {
+      "title": "Secretary to Govt of Kerala, Irrigation Department v James Varghese",
+      "date": "2022-05-04",
+      "pinpoint": "paras121–122,127–128",
+      "finding": "State legislative competence and Presidential assent under Article 254(2) recognized; State Act invalidated for encroachment on judicial power. G.C. Kanungo characterization of making an award rule of court held per incuriam. Historical record only; no blanket invalidation of other State arbitration laws.",
+      "laterTreatmentCleared": false,
+      "batch": 3,
+      "sourceRefs": [
+        "B3:kerala-invalid"
+      ]
+    },
+    {
+      "title": "Jaycee Housing Pvt Ltd v Registrar (General), Orissa High Court, Cuttack",
+      "date": "2022-10-19",
+      "citation": "[2022] 15 SCR 800",
+      "pinpoint": "paras10–12",
+      "finding": "Commercial Courts Act ss3,10,15,21 govern qualifying arbitration-related commercial court jurisdiction. Odisha notification designating Civil Judge (Senior Division) as Commercial Court upheld notwithstanding s2(1)(e) rank objection. Distinguish specified value, territorial competence, international arbitration and statutory appeal entitlement. Do not infer that all junior civil courts have arbitration jurisdiction.",
+      "laterTreatmentCleared": false,
+      "batch": 4,
+      "sourceRefs": [
+        "B4:jaycee"
+      ]
+    }
+  ],
+  "specialRegimeReview": [
+    {
+      "territory": "Bihar",
+      "sourceRefs": [
+        "B2:bihar-sc",
+        "B2:bihar-2020"
+      ],
+      "authority": "Bihar Industrial Area Development Authority v Rama Kant Singh, 15 March 2022",
+      "finding": "Paras9–12: on facts without arbitration clause, 2008 Act applies; one-year reference limitation under s9(1), not Art137; delay condonable under s18. S8 conflict rule separately recognized. Do not generalize to contracts with arbitration clauses or later MSMED conflicts.",
+      "laterTreatmentCleared": false
+    },
+    {
+      "territory": "Gujarat",
+      "sourceRefs": [
+        "B2:gujarat",
+        "B2:amber"
+      ],
+      "authority": "State of Gujarat v Amber Builders, 8 January 2020",
+      "finding": "Paras18,21–22: statutory Tribunal appropriate forum for covered dispute; s17 interim relief compatible with special Act. Does not establish nationwide tribunal jurisdiction.",
+      "laterTreatmentCleared": false
+    },
+    {
+      "territory": "Madhya Pradesh",
+      "sourceRefs": [
+        "B2:mp"
+      ],
+      "finding": "Rendered source confirms 2014 updated arbitration enactment definition and 2019 dispute-definition amendment footnotes; no exact current-law certification.",
+      "laterTreatmentCleared": false
+    }
+  ],
+  "dependencyNotes": [
+    {
+      "affected": [
+        "11",
+        "31A",
+        "IV"
+      ],
+      "finding": "Rule2(4) as inserted calculates fees on aggregate claim and counterclaim; review scope, validity, later law and ONGC v Afcons before any fee calculator or advice. Not national statutory amendment.",
+      "batch": 3,
+      "sourceRefs": [
+        "B3:kerala-fee"
+      ]
+    },
+    {
+      "affected": [
+        "82",
+        "34",
+        "36",
+        "37"
+      ],
+      "finding": "Court procedure under s82 applies in both Tamil Nadu and Puducherry; distinguish institutional rules and local filing/practice directions.",
+      "batch": 3,
+      "sourceRefs": [
+        "B3:madras"
+      ]
+    },
+    {
+      "affected": [
+        "85"
+      ],
+      "finding": "1940 Act extension instrument historical; assess savings separately.",
+      "batch": 3,
+      "sourceRefs": [
+        "B3:goa-1965"
+      ]
+    },
+    {
+      "affected": [
+        "11",
+        "82"
+      ],
+      "finding": "Official 2024 notification expressly acknowledges noncommencement of amending s3 as of its date, withdrawing notice 1526/R and restoring 954. Strong corroboration for retained s11(10); not a substitute for later national commencement search.",
+      "batch": 4,
+      "sourceRefs": [
+        "B4:od-2024"
+      ]
+    },
+    {
+      "affected": [
+        "2",
+        "9",
+        "14",
+        "34",
+        "37",
+        "42",
+        "territorial-variant:uttar-pradesh:2"
+      ],
+      "finding": "Integrate commercial court designation and specified-value analysis separately from national and UP court definitions; no universal forum rule.",
+      "batch": 4,
+      "sourceRefs": [
+        "B4:jaycee"
+      ]
+    },
+    {
+      "affected": [
+        "82",
+        "36",
+        "47",
+        "56"
+      ],
+      "finding": "Local filing and tabular enforcement requirements; printed fees and legacy references require currency check before practitioner guidance.",
+      "batch": 4,
+      "sourceRefs": [
+        "B4:ph-2003"
+      ]
+    },
+    {
+      "affected": [
+        "85"
+      ],
+      "sourceRefs": [
+        "B5:nagaland-act",
+        "B5:meghalaya-act"
+      ],
+      "finding": "Historical extensions and amendments concern Act 10 of 1940; distinguish repeal of principal predecessor Act, saved proceedings and specific regional history. No inference that historical clauses automatically alter Act 26 of 1996.",
+      "batch": 5
+    },
+    {
+      "affected": [
+        "8",
+        "61",
+        "67",
+        "73",
+        "82"
+      ],
+      "sourceRefs": [
+        "B5:ghc-adr"
+      ],
+      "finding": "CPC s89 referral rules require consent for arbitration as specified in r2. Distinguish referral on existing arbitration agreement under s8 and statutory references. Review Mediation Act amendments and commencement separately.",
+      "batch": 5
+    },
+    {
+      "affected": [
+        "11",
+        "82"
+      ],
+      "sourceRefs": [
+        "B5:ghc-scheme",
+        "B5:manipur-rules",
+        "B5:meghalaya-rules",
+        "B5:tripura-rules",
+        "B5:ghc-current"
+      ],
+      "finding": "Former seven-State common court arrangements differ from present four-State Gauhati framework; separately verify each successor court's appointment rules, current designation and statutory changes. No general application certified.",
+      "batch": 5
+    },
+    {
+      "affected": [
+        "1",
+        "2",
+        "85"
+      ],
+      "sourceRefs": [
+        "B5:mizoram-bench",
+        "B5:mizoram-civil",
+        "B5:meghalaya-act",
+        "B5:nagaland-act"
+      ],
+      "finding": "Constitutional protections, customary law and autonomous council jurisdiction require separate subject-specific review; no blanket territorial exclusion inferred.",
+      "batch": 5
+    },
+    {
+      "affected": [
+        "1",
+        "2",
+        "82",
+        "85"
+      ],
+      "sourceRefs": [
+        "B6:merger",
+        "B6:adaptation",
+        "B6:calcutta-extension",
+        "B6:lakshadweep"
+      ],
+      "finding": "Distinguish territorial succession, court jurisdiction and instrument-specific scope; no blanket extension of parent territory legislation.",
+      "batch": 6
+    },
+    {
+      "affected": [
+        "11",
+        "17",
+        "29B",
+        "31A",
+        "IV",
+        "82"
+      ],
+      "sourceRefs": [
+        "B6:cac",
+        "B6:diac",
+        "B6:delhi-draft"
+      ],
+      "finding": "Institutional rules differ from statutory court procedure, fee scales and draft instruments. Mandatory law prevails where applicable. No approval of local fee calculator.",
+      "batch": 6
+    },
+    {
+      "affected": [
+        "2",
+        "34",
+        "36",
+        "37",
+        "42",
+        "82"
+      ],
+      "sourceRefs": [
+        "B6:puducherry-rules",
+        "B6:puducherry-civil"
+      ],
+      "finding": "Local nomenclature, formats and forum allocation are procedural dependencies, not amendments to the principal Act.",
+      "batch": 6
+    }
+  ],
+  "priorityQueue": [
+    {
+      "priority": 1,
+      "scope": "12 direct territorial variants and national section 1",
+      "action": "Reconcile exact Bihar, UP, J&K and Ladakh legislative texts, dates, savings, anomalies, applicable forum and judicial treatment."
+    },
+    {
+      "priority": 2,
+      "scope": "Historic, repealed, invalidated, withdrawn and draft instruments",
+      "action": "Keep separate version/status records; obtain exact instruments and authoritative decisions or withdrawal notices. Never label operative merely because listed."
+    },
+    {
+      "priority": 3,
+      "scope": "Local court, appointment and fee rules",
+      "action": "Verify originals, later amendments, territorial scope and court jurisdiction before any practitioner-facing filing/fee guide."
+    },
+    {
+      "priority": 4,
+      "scope": "Special statutory regimes and other jurisdiction dependencies",
+      "action": "Separate instruments, acquire parent Acts and amendments, reconcile conflict rules and MSMED dependencies."
+    }
+  ],
+  "checks": {
+    "auditBatches": 6,
+    "jurisdictions": 36,
+    "states": 28,
+    "unionTerritories": 8,
+    "individualFirstPassRecords": 32,
+    "knownVariantJurisdictions": 4,
+    "nationalRecords": 114,
+    "territorialVariants": 12,
+    "combinedActResearchRecords": 126,
+    "rawInstrumentLeads": 56,
+    "distinctInstrumentLeadIdentities": 56,
+    "exactDuplicates": 0,
+    "previousInstrumentRechecksNotCounted": 3,
+    "categoryCounts": {
+      "special-regime": 4,
+      "court-procedure": 17,
+      "appointment": 7,
+      "historical-predecessor": 3,
+      "institutional": 9,
+      "invalidated": 1,
+      "fee-rule": 3,
+      "repealed": 1,
+      "withdrawn": 1,
+      "restoration": 1,
+      "forum-dependency": 5,
+      "administrative": 1,
+      "succession": 2,
+      "draft": 1
+    },
+    "sourceRecords": 84,
+    "judicialFindings": 4,
+    "supplementarySpecialRegimeRecords": 3,
+    "dependencyNotes": 13,
+    "unresolvedScopedSourceRefs": 0,
+    "absenceCertified": 0,
+    "legalCurrencyCleared": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Full Gazette catalogue and later-current-law verification for all 36 remains open. No complete negative certification.",
+    "Next qualified territorial transcription: exact sources and clean regional candidate only when supported; do not merge national wording or invent corrections.",
+    "Reciprocal notification register, consolidated judicial/commentary work, rights and exact-digest approval remain outstanding; MSMED-first policy retained."
+  ],
+  "releaseEnabled": false
+}
