@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-territorial-audit-batch-1",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "4a2c557d5983322b9ea1e5f6dab3faa8a733c775",
+  "inputs": {
+    "revision": {
+      "path": "docs/planning/LIB-018E.5F-CONSOLIDATED-TRANSCRIPTION-REVISION.json",
+      "blobSha": "c9d25c9aa8e13692135a2f02e0a20836b0378aae"
+    },
+    "matrix": {
+      "path": "docs/planning/LIB-018E.5-CONSOLIDATED-CLEARANCE-MATRIX.json",
+      "blobSha": "28b74fbca4251951f4f3a175c9750beb9b8e7159"
+    },
+    "up": {
+      "path": "docs/planning/LIB-018E.5E.2-CLAUSE-REVIEW-SECTIONS-1-7.json",
+      "blobSha": "067a2d2cc792e216186c4d494bb0ec7c26e97295"
+    },
+    "earlier": {
+      "path": "docs/planning/LIB-018E.4C-TERRITORIAL-RECONCILIATION.md",
+      "blobSha": "56768431b46fa1a47b5dd86078aa6c38cabaad9b"
+    }
+  },
+  "scope": "National consolidation scan, targeted source and judicial checks for four known territories, grouped indexed searches across other regions, 36-jurisdiction follow-up register. Not individual exhaustive State/UT Gazette searches.",
+  "sources": [
+    {
+      "id": "consolidation",
+      "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_46_00004_199626_1517807323919&filename=a1996-26.pdf&type=actfile",
+      "verification": "Official extracted text; state amendment headings identify Bihar and J&K/Ladakh. Search for Uttar Pradesh returns no match. Screenshot p28 failed. Not a complete territorial register."
+    },
+    {
+      "id": "up",
+      "url": "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1970/1970UP14.pdf#page=13",
+      "pinpoint": "PDF p13, printed p3, U.P. Gazette Extraordinary 19 Dec 2019, s4",
+      "verification": "Rendered English Gazette reproduction independently inspected; official binary not independently matched."
+    },
+    {
+      "id": "up-gca",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/15732/3/EUP1904.pdf",
+      "pinpoint": "s5(1)(b), English PDF p18",
+      "verification": "Official extracted wording checked; screenshot failed."
+    },
+    {
+      "id": "bihar",
+      "url": "https://www.legitquest.com/act/arbitration-and-conciliation-bihar-amendment-act-1999/22B4",
+      "pinpoint": "ss1–2 and publication footnote",
+      "verification": "Secondary text corroborates prior acquired Bihar Gazette; original not reopened this pass. India Code also corroborates."
+    },
+    {
+      "id": "jk",
+      "url": "https://insolvencylawacademy.com/wp-content/uploads/2022/09/The-Jammu-and-Kashmir-Reorganisation-Adaptation-of-Central-Laws-Order-2020.pdf",
+      "pinpoint": "printed pp34–37, para1(2),3,5,6 and Schedule item4",
+      "verification": "Extracted Gazette reproduction checked, screenshots pp35–37 failed. Direct official Gazette retrieval failed; previous supplied-source evidence retained."
+    },
+    {
+      "id": "ladakh",
+      "url": "https://indiacode.ecourtsindia.com/rules/union-territory-of-ladakh-reorganisation-adaptation-of-central-state-21a8405e/",
+      "pinpoint": "S.O.3774(E), 23 Oct 2020",
+      "verification": "Indexed secondary text lead and official consolidated footnotes corroborate identity; direct full text and official Gazette not retrievable in this pass."
+    },
+    {
+      "id": "delhi-seat",
+      "url": "https://delhihighcourt.nic.in/app/showFileJudgment/VIB11122024FAC2612024_202357.pdf",
+      "pinpoint": "FAO(OS)(COMM) 261/2024, 11 Dec 2024, printed pp4–8",
+      "verification": "Official extracted reasons and disposition inspected; screenshot failed."
+    },
+    {
+      "id": "jk-case",
+      "url": "https://www.verdictum.in/pdf_upload/chiefengineerpwrbdepartmentandvsmsabdulsalammiron2april2025-594188watermark-1701683.pdf",
+      "pinpoint": "Arb P 03/2025, 2 Apr 2025, indexed pp1,4",
+      "verification": "Secondary-hosted judgment indexed excerpts only; official copy, full reasoning and rendered verification outstanding."
+    }
+  ],
+  "variants": [
+    {
+      "kind": "territorial-variant",
+      "number": "43",
+      "territory": "bihar",
+      "statusCandidate": "pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:bihar:43",
+      "sourceRefs": [
+        "bihar",
+        "consolidation"
+      ],
+      "auditFinding": "Omission of subsection 43(3) only, numbering (4) remains. Short title 1999, Act number/year 20 of 2002, publication 9 Dec 2002; s1(c) commencement on publication corroborated. Jharkhand successor applicability not inferred.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "jammu-and-kashmir",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:1",
+      "sourceRefs": [
+        "jk",
+        "consolidation"
+      ],
+      "auditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:8A",
+      "sourceRefs": [
+        "jk",
+        "consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss9/11 matters. Clause (2)(g) refers to Roman-numbered clauses despite lettered list; (3) refers to Part II despite conciliation in Part III. Preserve printed anomalies and seek authority/corrigendum.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "jammu-and-kashmir",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:8B",
+      "sourceRefs": [
+        "jk",
+        "consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss34/37 matters; mediated settlement treated as modified award. Clause (2)(g) cross-reference anomaly; (3) expressly refers to Part III. Do not import 8A wording or general modification doctrine.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "jammu-and-kashmir",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:29A",
+      "sourceRefs": [
+        "jk",
+        "consolidation"
+      ],
+      "auditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "jammu-and-kashmir",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 1123(E), 18 March 2020; CG-DL-E-18032020-218770",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:jammu-and-kashmir:34",
+      "sourceRefs": [
+        "jk",
+        "consolidation"
+      ],
+      "auditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "1",
+      "territory": "ladakh",
+      "heading": "Short title, extent and commencement",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:1",
+      "sourceRefs": [
+        "ladakh",
+        "consolidation"
+      ],
+      "auditFinding": "Adaptation cites subsection (1) although historical proviso/Explanation were under (2). Reorganisation Act Fifth Schedule separately omits proviso under (2). Do not silently repair cross-reference or decide national residual Explanation.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8A",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 9 or 11",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:8A",
+      "sourceRefs": [
+        "ladakh",
+        "consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss9/11 matters. Clause (2)(g) refers to Roman-numbered clauses despite lettered list; (3) refers to Part II despite conciliation in Part III. Preserve printed anomalies and seek authority/corrigendum.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "8B",
+      "territory": "ladakh",
+      "heading": "Court reference during proceedings under sections 34 or 37",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:8B",
+      "sourceRefs": [
+        "ladakh",
+        "consolidation"
+      ],
+      "auditFinding": "Consensual referral in pending ss34/37 matters; mediated settlement treated as modified award. Clause (2)(g) cross-reference anomaly; (3) expressly refers to Part III. Do not import 8A wording or general modification doctrine.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "29A",
+      "territory": "ladakh",
+      "heading": "Time limit for arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:29A",
+      "sourceRefs": [
+        "ladakh",
+        "consolidation"
+      ],
+      "auditFinding": "Substituted (1) measures twelve months from entry upon reference, defined by written appointment notice; deletes second and third provisos of (4). Keep distinct from national domestic pleadings-completion clock and ICA endeavour; later territorial operation not certified.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "number": "34",
+      "territory": "ladakh",
+      "heading": "Application for setting aside arbitral award",
+      "source": "S.O. 3774(E), 23 October 2020; CG-DL-E-23102020-222695",
+      "sourcePages": [
+        49,
+        50,
+        51
+      ],
+      "statusCandidate": "pending",
+      "exactTextState": "adaptation instructions verified at source level; clean regional consolidation pending",
+      "commentaryPresent": true,
+      "editorialReviewEligible": false,
+      "editorialApproval": false,
+      "publicRelease": false,
+      "remainingGates": [
+        "clean territorial consolidation from exact adaptation text",
+        "current territorial operation, savings and later history",
+        "resolve printed anomalies without silently correcting source",
+        "independent visual, rights and editorial review"
+      ],
+      "identity": "territorial-variant:ladakh:34",
+      "sourceRefs": [
+        "ladakh",
+        "consolidation"
+      ],
+      "auditFinding": "Six months and discretionary further sixty days under (3); separately enacted (2A) lacks national ICA exclusion, but duplicate-numbering/consolidation and applicable jurisdiction require judicial analysis. No automatic conclusion that patent illegality applies to ICA.",
+      "legalCurrencyCleared": false
+    },
+    {
+      "kind": "territorial-variant",
+      "identity": "territorial-variant:uttar-pradesh:2",
+      "number": "2",
+      "territory": "uttar-pradesh",
+      "scope": "section 2(1)(e) entire clause substitution",
+      "instrument": "Civil Laws (Uttar Pradesh Amendment) Act, 2019, U.P. Act 16 of 2019, section 4",
+      "presidentialAssent": "2019-11-29",
+      "publicationDate": "2019-12-19",
+      "commencementCandidate": "2019-12-19",
+      "commencementBasis": "U.P. General Clauses Act 1904 s5(1)(b), assent publication; no distinct commencement clause in 2019 reproduced Act; final currency review pending.",
+      "sourceRefs": [
+        "up",
+        "up-gca"
+      ],
+      "auditFinding": "Rendered Gazette includes assigned Additional District Judge and ends with Small Causes Court language. Preserve full substituted clause as a separate future transcription, do not blend national domestic/ICA limbs. Article 254, later parliamentary law and Commercial Courts Act require review.",
+      "statusCandidate": "source-corroborated research candidate, promoted from lead",
+      "commentaryPresent": false,
+      "editorialReviewEligible": false,
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "jurisdictionQueue": [
+    {
+      "name": "Andhra Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Assam",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Bihar",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Chhattisgarh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check succession and current statutory tribunal scheme separately.",
+      "absenceCertified": false
+    },
+    {
+      "name": "Goa",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Gujarat",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Haryana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Himachal Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Jharkhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check Bihar Reorganisation Act and enactment dates; do not extend post-bifurcation Bihar legislation by assumption.",
+      "absenceCertified": false
+    },
+    {
+      "name": "Karnataka",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Kerala",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Madhya Pradesh",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Maharashtra",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Manipur",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Meghalaya",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Mizoram",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Nagaland",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Odisha",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Punjab",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Rajasthan",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Sikkim",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Tamil Nadu",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Telangana",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Tripura",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Uttar Pradesh",
+      "type": "state",
+      "variantCandidates": 1,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Uttarakhand",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": "Check U.P. Reorganisation Act and post-bifurcation 2019 amendment; no automatic extension.",
+      "absenceCertified": false
+    },
+    {
+      "name": "West Bengal",
+      "type": "state",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Andaman and Nicobar Islands",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Chandigarh",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Delhi",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Jammu and Kashmir",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Ladakh",
+      "type": "union-territory",
+      "variantCandidates": 5,
+      "status": "identified source-backed candidates; completeness and currency pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Lakshadweep",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    },
+    {
+      "name": "Puducherry",
+      "type": "union-territory",
+      "variantCandidates": 0,
+      "status": "no additional direct textual amendment established in broad grouped indexed searches; individual legislative catalogue/Gazette audit pending",
+      "specificFollowup": null,
+      "absenceCertified": false
+    }
+  ],
+  "judicialFindings": [
+    {
+      "sourceRef": "delhi-seat",
+      "title": "Jammu & Kashmir Economic Reconstruction Agency matter v Abhiram Infra Projects Pvt Ltd",
+      "caseNumber": "FAO(OS)(COMM) 261/2024",
+      "date": "2024-12-11",
+      "finding": "Court acknowledged regional six-month amendment but rejected its application to New Delhi-seated arbitration, dismissed appeal. Local contract or party connection alone insufficient on these facts. Distinguish former J&K Act and adapted central Act; no universal choice-of-law rule certified.",
+      "laterTreatmentCleared": false
+    },
+    {
+      "sourceRef": "jk-case",
+      "caseNumber": "Arb P 03/2025",
+      "date": "2025-04-02",
+      "finding": "Indexed excerpts describe six months plus sixty days under adapted central Act; former J&K Act characterization differs from Delhi judgment. Keep as lead; resolve statutory history and full reasons before commentary or reliance.",
+      "laterTreatmentCleared": false
+    }
+  ],
+  "separateStatutoryRegimeLeads": [
+    {
+      "territory": "Bihar",
+      "title": "Bihar Public Works Contracts Disputes Arbitration Tribunal (Amendment) Act, 2020",
+      "url": "https://www.indiacode.nic.in/handle/123456789/16011?view_type=browse",
+      "status": "Official catalogue lead; parent 2008 Act and current case law pending."
+    },
+    {
+      "territory": "Madhya Pradesh",
+      "title": "Madhya Pradesh Madhyastham Adhikaran Adhiniyam, 1983",
+      "url": "https://www.indiacode.nic.in/handle/123456789/17012",
+      "status": "Official catalogue lead; special works-contract arbitration regime."
+    },
+    {
+      "territory": "Gujarat",
+      "title": "Gujarat Public Works Contracts Disputes Arbitration Tribunal Act, 1992",
+      "url": "https://www.indiacode.nic.in/bitstream/123456789/4589/1/publicworkscontracts.pdf",
+      "status": "Official indexed Act lead; full source and currency review pending."
+    }
+  ],
+  "classification": "Direct textual amendment, regional adaptation, special statutory arbitration regime, High Court procedural rules, and notification are distinct. Special laws are not counted as amendments to principal Act.",
+  "checks": {
+    "jurisdictionsRegistered": 36,
+    "states": 28,
+    "unionTerritories": 8,
+    "knownJurisdictions": 4,
+    "remainingJurisdictionsForIndividualAudit": 32,
+    "priorTerritorialCandidates": 11,
+    "additionalCandidate": 1,
+    "territorialCandidates": 12,
+    "nationalRecordsUnchanged": 114,
+    "potentialCombinedResearchRecords": 126,
+    "absenceCertified": 0,
+    "legalCurrencyCleared": 0,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Individual official statute/Gazette catalogue checks for 32 other jurisdictions; later-history checks for all 36. Broad grouped searches cannot prove absence.",
+    "Reopen exact Bihar and Ladakh supplied scans and obtain stable official locators; rendered comparison of J&K adaptation reproduction and GCA; check successor law, current jurisdiction and later case law.",
+    "Prepare separate clean territorial text only after source reconciliation, including national s1, anomalies and duplicate s34(2A). Do not assume statutory rules are direct amendments.",
+    "Reciprocal territory notification register is a separate workstream. No public release, hosting, SEO or production change."
+  ],
+  "releaseEnabled": false
+}
