@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only-clause-by-clause-review",
+  "reviewedOn": "2026-12-16",
+  "baseCommit": "0865cfaa850e477e2f7bc762debbba26b6dfd9ce",
+  "inputs": {
+    "transcription": {
+      "path": "docs/planning/LIB-018E.5C-CORRECTED-TRANSCRIPTION-CANDIDATE.json",
+      "blobSha": "abad7bef341b37483d777e1a6a109d9948547d9b"
+    },
+    "commentary": {
+      "path": "docs/planning/LIB-018E.5D-COMMENTARY-RECONCILIATION-CANDIDATE.json",
+      "blobSha": "f0eef91bbbe6632bc2eee2f60dc23e48c771012b"
+    },
+    "previous": {
+      "path": "docs/planning/LIB-018E.5E.2-CLAUSE-REVIEW-SECTIONS-1-7.json",
+      "blobSha": "067a2d2cc792e216186c4d494bb0ec7c26e97295"
+    },
+    "original": {
+      "path": "docs/planning/LIB-018E.5B-ORIGINAL-1996-GAZETTE-INTAKE.json",
+      "blobSha": "34035139374ab5782dd8c175d910b69796d91e4e"
+    }
+  },
+  "reviewScope": "National sections 8–16 including 11A. Original Gazette pages 5–9 rendered locally at 190 dpi and inspected. 2015 Act printed pages 2–4 rendered through official India Code and inspected; page 5 extracted text only.",
+  "sources": [
+    {
+      "id": "original",
+      "filename": "E-0300-1996-0054-10691.pdf",
+      "sha256": "7249ed34c8e7c96cdd3aa36eadcde342fcb7598269d17f5962621ce0c70df13d",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "verification": "All five rendered pages directly inspected; no new OCR."
+    },
+    {
+      "id": "2015",
+      "url": "https://www.indiacode.nic.in/repealedfileopen?rfilename=A2016-3.pdf",
+      "pinpoint": "Act 3 of 2016 ss4–9, printed pp2–5",
+      "verification": "Rendered pp2–4 inspected; repeated p5 screenshot attempts including alternative reproduction failed; extracted p5 read."
+    },
+    {
+      "id": "2019commencement",
+      "url": "https://egazette.gov.in/WriteReadData/2019/211902.pdf",
+      "pinpoint": "S.O.3154(E), p2",
+      "verification": "Official extracted text read; screenshot failed. Excludes 2019 s3. Targeted search did not establish further commencement."
+    },
+    {
+      "id": "interplay",
+      "url": "https://api.sci.gov.in/supremecourt/2022/40099/40099_2022_1_1501_49105_Judgement_13-Dec-2023.pdf",
+      "pinpoint": "In Re Interplay, paras 146,152–154, printed pp90–94",
+      "verification": "Official extracted text inspected; screenshot attempts failed. Para 152 expressly corrects Vidya Drolia's premise of omission taking effect. No comprehensive subsequent-treatment verification."
+    }
+  ],
+  "records": [
+    {
+      "identity": "section:india:8",
+      "originalPages": [
+        5
+      ],
+      "amendmentPages": [
+        2
+      ],
+      "consolidationPages": [
+        8
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Subsection (1) replacement and subsection (2) proviso visually matched 2015 s4; original subsection (2) main text and (3) matched. Space before final full stop flagged.",
+      "commentaryReview": "Explain timing of first substantive statement, prima facie validity test and alternative document-production petition; no general merits scrutiny.",
+      "proposedCorrectionIds": [
+        1
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:9",
+      "originalPages": [
+        5
+      ],
+      "amendmentPages": [
+        2
+      ],
+      "consolidationPages": [
+        10
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Original renumbered (1) compared; 2015 s5 inserts (2),(3), both visually match. Three minor differences proposed. Render final court-power paragraph separately from clause (e).",
+      "commentaryReview": "Explain 90-day commencement after pre-arbitration order or further court time; distinguish post-constitution efficacy condition and pre-enforcement relief. Subsequent case-law review remains.",
+      "proposedCorrectionIds": [
+        2,
+        3,
+        4
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:10",
+      "originalPages": [
+        5
+      ],
+      "amendmentPages": [],
+      "consolidationPages": [
+        10
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Both subsections matched lexically; remove artificial paragraph break.",
+      "commentaryReview": "Retain statutory default sole arbitrator and odd-number rule; separately review waiver jurisprudence.",
+      "proposedCorrectionIds": [
+        5
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:11",
+      "originalPages": [
+        6,
+        7
+      ],
+      "amendmentPages": [
+        3,
+        4
+      ],
+      "consolidationPages": [
+        10,
+        11,
+        12
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "Compared original subsections and 2015 s6(i)–(ix). Duplicated pre-amendment phrase in (11) contradicted by express substitution. Four corrections. Retain (6A),(6B), court-based appointment and (14) fee-rule framework in selected research version. Render appointment conclusion after clause (4)(b) and request conclusion after (6)(c) separately from lettered clauses.",
+      "commentaryReview": "Differentiate section 8 prima facie validity from section 11 existence standard; retain Supreme Court/High Court split, 60-day endeavour, section 11A link, and 2019 institutional alternative separately. In Re Interplay paras 146,152–154 expressly corrects Vidya Drolia's assumption of commencement; do not present older premise unqualified.",
+      "proposedCorrectionIds": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:11A",
+      "originalPages": [],
+      "amendmentPages": [
+        4
+      ],
+      "consolidationPages": [
+        12
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "Both subsections and heading corroborated by 2015 s7, rendered p4. Retain unusual enacted 'the both Houses' without grammatical correction.",
+      "commentaryReview": "Link to S.O.5674(E) supplied source; distinguish parliamentary draft procedure from issued notification. Actual laying evidence remains outstanding.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:12",
+      "originalPages": [
+        7
+      ],
+      "amendmentPages": [
+        4,
+        5
+      ],
+      "consolidationPages": [
+        12,
+        13
+      ],
+      "textReviewStatus": "partial-visual-correction-proposed",
+      "finding": "Original (2)–(4) and substituted (1)(a),(b) visually compared; p5 explanations, inserted (5) and proviso matched extracted Act text only, screenshot failed. Correct Explanation 1 formatting subject to visual check.",
+      "commentaryReview": "Distinguish fifth schedule challenge guidance, sixth disclosure form, seventh ineligibility, express written post-dispute waiver and section 14 route. Do not conflate eligibility with ordinary challenge.",
+      "proposedCorrectionIds": [
+        10
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:13",
+      "originalPages": [
+        7,
+        8
+      ],
+      "amendmentPages": [],
+      "consolidationPages": [
+        13
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All six subsections visually compared; single split hyphen fixed in proposed overlay.",
+      "commentaryReview": "Retain default fifteen-day challenge and subsequent award/set-aside path; distinguish ineligibility under sections 12(5)/14 from ordinary challenge.",
+      "proposedCorrectionIds": [
+        11
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:14",
+      "originalPages": [
+        8
+      ],
+      "amendmentPages": [
+        5
+      ],
+      "consolidationPages": [
+        13
+      ],
+      "textReviewStatus": "partial-visual",
+      "finding": "Original (1) clauses and (2),(3) visually matched. Replacement opening under 2015 s9 matched extracted text; p5 screenshot failed. Retain 'and' between clauses as enacted, no rewrite.",
+      "commentaryReview": "Explain court determination on controversy under (2), substitute under s15 and no implied acceptance under (3). Case-law treatment of de jure inability pending.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:15",
+      "originalPages": [
+        8
+      ],
+      "amendmentPages": [],
+      "consolidationPages": [
+        13,
+        14
+      ],
+      "textReviewStatus": "correction-proposed",
+      "finding": "All four subsections visually compared; two spacing errors identified.",
+      "commentaryReview": "Replacement under applicable appointment rules; preserve separate qualifications for earlier hearings and orders.",
+      "proposedCorrectionIds": [
+        12,
+        13
+      ],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    },
+    {
+      "identity": "section:india:16",
+      "originalPages": [
+        8,
+        9
+      ],
+      "amendmentPages": [],
+      "consolidationPages": [
+        14
+      ],
+      "textReviewStatus": "wording-matched",
+      "finding": "All six subsections visually matched original, including separability, timing of pleas, late plea discretion and rejection route.",
+      "commentaryReview": "Explain acceptance under s37(2)(a) versus rejection followed by s34 after award; later referral and limitation authorities remain to be reviewed.",
+      "proposedCorrectionIds": [],
+      "legalCurrencyCleared": false,
+      "editorialApproval": false,
+      "publicRelease": false
+    }
+  ],
+  "proposedCorrections": [
+    {
+      "id": 1,
+      "number": "8",
+      "before": "before that Court .",
+      "after": "before that Court.",
+      "basis": "2015 amendment s4(ii), printed p2",
+      "type": "spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 2,
+      "number": "9",
+      "before": "A party may, before or during",
+      "after": "A party may, before, or during",
+      "basis": "1996 Act p5; 2015 s5 only renumbers existing s9",
+      "type": "punctuation",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 3,
+      "number": "9",
+      "before": "subject- matter of the dispute",
+      "after": "subject-matter of the dispute",
+      "basis": "1996 Act p5",
+      "type": "spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 4,
+      "number": "9",
+      "before": "possession of any party, or authorising",
+      "after": "possession of any party or authorising",
+      "basis": "1996 Act p5",
+      "type": "punctuation",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 5,
+      "number": "10",
+      "before": "number of arbitrators,\n\nprovided that",
+      "after": "number of arbitrators, provided that",
+      "basis": "1996 Act p5",
+      "type": "paragraph continuity",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 6,
+      "number": "11",
+      "before": "the Chief Justices of different High Courts or their designates, different High Courts or their designates,",
+      "after": "different High Courts or their designates,",
+      "basis": "1996 Act p7 and 2015 amendment s6(vii), p3; entire old phrase substituted",
+      "type": "substantive duplicated obsolete text",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 7,
+      "number": "11",
+      "before": "designated by such Court;\n\n(5)",
+      "after": "designated by such Court.\n\n(5)",
+      "basis": "1996 Act p6 ends (4) with full stop; 2015 s6(i) replaces words only",
+      "type": "punctuation",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 8,
+      "number": "11",
+      "before": "(b) Where the matters referred to in sub-sections (4), (5), (6), (7), (8) and sub-section (10)",
+      "after": "(b) where the matters referred to in sub-sections (4), (5), (6), (7), (8) and sub-section (10)",
+      "basis": "2015 s6(viii), printed p4",
+      "type": "capitalization",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 9,
+      "number": "11",
+      "before": "as the case maybe, as expeditiously",
+      "after": "as the case may be, as expeditiously",
+      "basis": "2015 s6(ix), printed p4",
+      "type": "spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 10,
+      "number": "12",
+      "before": "twelve months. Explanation1.—",
+      "after": "twelve months.\n\nExplanation 1.—",
+      "basis": "2015 s8(i), printed pp4–5; p5 extracted text only, screenshot failed",
+      "type": "layout and spacing; visual confirmation pending",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 11,
+      "number": "13",
+      "before": "procedure under sub- section (2)",
+      "after": "procedure under sub-section (2)",
+      "basis": "1996 Act p7",
+      "type": "spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 12,
+      "number": "15",
+      "before": "section 14,the mandate",
+      "after": "section 14, the mandate",
+      "basis": "1996 Act p8",
+      "type": "spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": 13,
+      "number": "15",
+      "before": "previously held maybe repeated",
+      "after": "previously held may be repeated",
+      "basis": "1996 Act p8",
+      "type": "spacing",
+      "matchCount": 1,
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "commentaryDependency": "Revise E.5E batch-1 Vidya Drolia lead with In Re Interplay's explicit correction and section 8/11 distinction before final candidate integration. Original commentary remains unchanged.",
+  "checks": {
+    "nationalReviewed": 10,
+    "cumulativeNationalReviewed": 17,
+    "wordingMatched": 2,
+    "proposedCorrections": 13,
+    "cumulativeNewCorrections": 16,
+    "uniqueTargets": true,
+    "approved": 0,
+    "public": 0
+  },
+  "remaining": [
+    "Visual verification of 2015 printed p5, any subsequent amendment and current legal applicability; preserve exact statutory structure and history.",
+    "Apply correction overlay only to separately pinned candidate after review; no original changes.",
+    "Continue sections 17–25 including amended interim measures and pleadings; retain UP territorial lead and State audit as separate outstanding work."
+  ],
+  "releaseEnabled": false
+}
