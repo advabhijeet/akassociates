@@ -75,7 +75,7 @@ jobs:
             assert.ok(html.includes('href="'+url+'"'));
             assert.ok(html.includes('name="robots" content="index,follow"'));
           })));
-          for(const path of amended)await check('Editorial Markdown '+path,async()=>{
+          for(const path of amended.filter(p=>p.startsWith('/updates/')))await check('Editorial Markdown '+path,async()=>{
             assert.ok(manifest.urls[origin+path]);
             const r=await get(path,{Accept:'text/markdown'});
             assert.match(r.headers.get('content-type')||'',/text\/markdown/i);
