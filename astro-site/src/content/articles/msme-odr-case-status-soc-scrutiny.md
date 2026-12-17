@@ -12,7 +12,7 @@ modified: "2026-12-17T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msme-odr-case-status-soc-scrutiny.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msme-odr-case-status-soc-scrutiny-640.jpg"
 imageAlt: "Watercolour legal editorial illustration titled MSME ODR Case Status Explained"
-draft: true
+draft: false
 ---
 
 ## What does MSME ODR case status tell you?
