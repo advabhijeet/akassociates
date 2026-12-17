@@ -1,0 +1,99 @@
+name: LU-002 exact candidate render audit
+on:
+  push:
+    branches: [audit/lu-002-candidate]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e3b02fad594aee55ab6b812cb1313208494abbf9
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 141dc6e2fb85f41ff64b8ad1fa322a2457cf42d0
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build baseline and exact approved candidate independently
+        run: |
+          for work in baseline candidate; do
+            (cd "$work/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Verify article render, canonical delta, and byte-identical approved artwork
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='candidate/astro-site/dist-production', staging='candidate/astro-site/dist';
+          const origin='https://chambersofak.in', slug='delayed-pension-interest-retirement-benefits';
+          const path='/updates/'+slug+'.html', url=origin+path;
+          const hero='/assets/img/citadel/citadel-thumb-'+slug+'.jpg';
+          const card='/assets/img/citadel/cards/citadel-thumb-'+slug+'-640.jpg';
+          const old=JSON.parse(readFileSync('baseline/astro-site/dist-production/release-manifest.json','utf8'));
+          const now=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          const read=p=>readFileSync(root+p,'utf8');
+          const checks=[];
+          function check(name,fn){try{fn();checks.push({name,pass:true});}catch(e){checks.push({name,pass:false,error:String(e)});}}
+          check('Pinned release, only one additional canonical, none removed',()=>{
+            assert.equal(old.release,'e3b02fad594aee55ab6b812cb1313208494abbf9');
+            assert.equal(now.release,'141dc6e2fb85f41ff64b8ad1fa322a2457cf42d0');
+            assert.equal(Object.keys(old.urls).length,121);assert.equal(Object.keys(now.urls).length,122);
+            assert.deepEqual(Object.keys(now.urls).filter(u=>!Object.hasOwn(old.urls,u)),[url]);
+            assert.ok(Object.keys(old.urls).every(u=>Object.hasOwn(now.urls,u)));
+          });
+          check('Native article title, canonical, robots, metadata and linked official judgment',()=>{
+            const html=read(path);
+            assert.equal(createHash('sha256').update(html).digest('hex'),now.urls[url]);
+            assert.ok(html.includes('Can a Retiree Claim Interest on Delayed Pension?'));
+            assert.ok(html.includes('Interest on Delayed Pension: What Retirees Can Claim | Chambers of AK'));
+            assert.ok(html.includes('href="'+url+'"'));
+            assert.ok(html.includes('name="robots" content="index,follow"'));
+            assert.ok(html.includes(origin+hero));
+            assert.ok(html.includes('2026 INSC 1372'));
+            assert.ok(html.includes('55476_2024_15_1501_77239_Judgement_16-Dec-2026.pdf'));
+            assert.match(html,/"@type"\s*:\s*"BlogPosting"/);
+            assert.match(html,/"@type"\s*:\s*"BreadcrumbList"/);
+            assert.ok(html.includes('datePublished')&&html.includes('dateModified'));
+            assert.ok(readFileSync(staging+path,'utf8').includes('name="robots" content="noindex,nofollow"'));
+          });
+          check('Sitemap, RSS, homepage, archive and Markdown availability',()=>{
+            assert.ok(read('/sitemap.xml').includes('<loc>'+url+'</loc>'));
+            assert.ok(read('/feed.xml').includes(url));
+            assert.equal((read('/feed.xml').match(/<item>/g)||[]).length,78);
+            for(const p of ['/index.html','/legal-updates.html']){const h=read(p);assert.ok(h.includes(path),p);assert.ok(h.includes(card),p+' card');}
+            const md=read('/_ak-markdown'+path+'.md');
+            assert.ok(md.includes('Can a Retiree Claim Interest on Delayed Pension?'));
+            assert.ok(md.includes('2026 INSC 1372'));
+          });
+          check('Artwork approved Git blob hashes and JPEG signatures',()=>{
+            const blobs=[[hero,'679144737288bb7ee3012e4c9591aeb1c21d5a8e'],[card,'c13f2f84c9b0ab7fa1451e46b9832fae40529dbb']];
+            for(const [p,expected] of blobs){
+              const b=readFileSync(root+p);
+              assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),expected);
+              assert.equal(b[0],255);assert.equal(b[1],216);
+            }
+          });
+          check('Draft and publishing smoke fixture remain excluded',()=>{
+            for(const p of ['/updates/publishing-example.html','/updates/ak-ci-publishing-smoke.html'])assert.ok(!existsSync(root+p));
+          });
+          const report={candidate:now.release,baseline:old.release,canonicalCount:Object.keys(now.urls).length,changedExistingCanonicals:Object.keys(old.urls).filter(u=>old.urls[u]!==now.urls[u]),checks};
+          writeFileSync('lu-002-candidate-audit.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass));
+          NODE
+          file candidate/astro-site/dist-production/assets/img/citadel/citadel-thumb-delayed-pension-interest-retirement-benefits.jpg | grep '1200x675'
+          file candidate/astro-site/dist-production/assets/img/citadel/cards/citadel-thumb-delayed-pension-interest-retirement-benefits-640.jpg | grep '640x360'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lu-002-candidate-audit
+          path: lu-002-candidate-audit.json
