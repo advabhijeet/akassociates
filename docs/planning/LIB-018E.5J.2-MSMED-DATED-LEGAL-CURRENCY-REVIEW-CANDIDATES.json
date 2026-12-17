@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "mode": "research-only; proposed editorial candidates; not a runtime registry, approval manifest or publication instruction",
+  "milestone": "LIB-018E.5J.2",
+  "preparedOn": "2026-12-17",
+  "timezone": "Asia/Kolkata",
+  "branch": "docs/lib-018a-arbitration-inventory",
+  "baseCommit": "165dbc7b0f491924c70a50cdc0153b887ac6dec3",
+  "inputs": {
+    "j1": {
+      "path": "docs/planning/LIB-018E.5J.1-MSMED-CROSS-STATUTE-DEPENDENCY-REGISTER.json",
+      "blobSha": "65df163086db19f464f86192f5abb4b345cd011f"
+    },
+    "acceptedSnapshot": {
+      "branch": "astro-migration",
+      "commit": "5a1e7179f1b424eabc4f894592a127ed9eeaa2e4",
+      "scope": "read-only accepted branch snapshot; not independently asserting current deployed production",
+      "files": [
+        {
+          "path": "astro-site/src/data/library-records.json",
+          "blobSha": "7f56fd8333791fa1b10becab3711f605bf50bfc8"
+        },
+        {
+          "path": "astro-site/src/data/library-release.json",
+          "blobSha": "72b00bc7271cc9fae96673bff96c6a5cc512b6ab"
+        },
+        {
+          "path": "astro-site/src/data/library-pdf-release.json",
+          "blobSha": "33ba2f071fe8ed47df58f528dca0163af2d83cc1"
+        }
+      ],
+      "historicalResearch": {
+        "path": "docs/planning/LIB-015-MSMED-SOURCE-REVIEW.md",
+        "blobSha": "71bfeb8ec51024087a778812129fe225e505c48b",
+        "ref": "release/lib-015f-notification-pdf",
+        "pdfClearance": {
+          "path": "docs/planning/LIB-015F-NOTIFICATION-PDF-CLEARANCE.md",
+          "blobSha": "fdee917b9be7eb3c9d49bdf6526318c6cff3b75e",
+          "ref": "release/lib-015f-notification-pdf"
+        }
+      }
+    },
+    "gates": [
+      {
+        "path": "astro-site/src/data/library-registry.mjs",
+        "blobSha": "b0db9bb6c59806d297a2985012e3d8def119cce0"
+      },
+      {
+        "path": "astro-site/src/data/library-release.mjs",
+        "blobSha": "a7251baaf6620e858a797e3182937f1aeaa54766"
+      },
+      {
+        "path": "astro-site/src/data/library-pdf-release.mjs",
+        "blobSha": "9a84e447301a23cdb573f40129ea7821f321451d"
+      }
+    ]
+  },
+  "scope": "Recheck J.1, three dated MSMED records, source/commencement qualifications and exact existing approval boundaries. No release, rights clearance, legal-currency certification, production change, article or statutory text change.",
+  "datedEvidence": [
+    {
+      "id": "R01",
+      "j1": "S09",
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+      "accessedOn": "2026-12-17",
+      "result": "Official extracted text reread: cover 15 October 2026; earlier s18/s19 retained, s21 substitution footnote explicitly 15 December 2026. No fresh byte comparison; edition is not a December consolidation."
+    },
+    {
+      "id": "R02",
+      "j1": "S10",
+      "url": "https://prsindia.org/files/bills_acts/acts_parliament/2026/Micro_Small_and_Medium_Enterprises_Development_%28A%29_Act_2026.pdf",
+      "accessedOn": "2026-12-17",
+      "result": "PRS reproduction reread: Act 16 of 2026, 13 August, phased commencement and s8–9 cross-reference to Mediation Act s62/Seventh Schedule. Not issuer-origin verification."
+    },
+    {
+      "id": "R03",
+      "j1": "S27",
+      "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+      "accessedOn": "2026-12-17",
+      "result": "Direct official URL inaccessible in web retrieval; prior exact supplied v1 PDF and J.1 findings remain evidence, no new byte provenance."
+    },
+    {
+      "id": "R04",
+      "j1": "S26",
+      "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf",
+      "accessedOn": "2026-12-17",
+      "result": "Direct official URL inaccessible; prior third-party byte corroboration not re-performed."
+    },
+    {
+      "id": "R05",
+      "j1": "S11",
+      "url": "https://www.gazettetracker.com/g/CG-DL-E-12102026-277080",
+      "accessedOn": "2026-12-17",
+      "result": "Indexed secondary notification extract corroborates both dates; direct page retrieval unavailable. Not primary evidence."
+    },
+    {
+      "id": "R06",
+      "j1": "S11",
+      "url": "https://taxguru.in/corporate-law/msme-amendment-act-2026-sections-effective-15-october-15-december.html",
+      "accessedOn": "2026-12-17",
+      "result": "Secondary indexed transcript corroborates both commencement groups; not official authentication."
+    },
+    {
+      "id": "R07",
+      "j1": "S01",
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/bcb91122-d7d0-4a7b-86b3-8da685cd51ea/content",
+      "accessedOn": "2026-12-17",
+      "result": "Dated 6 October 2025; s62 invokes Seventh Schedule. No inference of commencement from printing."
+    },
+    {
+      "id": "R08",
+      "j1": "S02",
+      "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+      "accessedOn": "2026-12-17",
+      "result": "Official English text S.O.4384(E) enumerates 21 sections; neither s61 nor s62 included."
+    },
+    {
+      "id": "R09",
+      "j1": null,
+      "url": "https://egazette.gov.in/WriteReadData/2026/278610.pdf#page=1",
+      "accessedOn": "2026-12-17",
+      "result": "Recent MSME Gazette lead checked via indexed official Hindi text: S.O.6725(E), dated 10 December, published 11 December, Official Languages Rules notification, not commencement."
+    },
+    {
+      "id": "R10",
+      "j1": null,
+      "url": "https://www.msme.gov.in/whats-new",
+      "accessedOn": "2026-12-17",
+      "result": "Search index lists amendment Act; direct retrieval provided no usable matching text. No further commencement established."
+    }
+  ],
+  "searchAudit": {
+    "date": "2026-12-17",
+    "targets": [
+      "MSMED 2026 amendment ss8,9,10 commencement after 12 October; S.O.5575(E) and Gazette identifier",
+      "Mediation Act ss61,62 further commencement; Legal Affairs and Official Gazette targeted domain searches",
+      "Ministry MSME recent Gazette lead CG-DL-E-11122026-278610",
+      "Ministry MSME orders/notices and what's new"
+    ],
+    "result": "No later appointing notification established in retrieved evidence. Not an exhaustive Gazette audit; no certification that no further notice exists. Recheck before release.",
+    "furtherCommencementVerified": false,
+    "absenceCertified": false
+  },
+  "commencementRegister": {
+    "act": "16 of 2026",
+    "assent": "2026-08-13",
+    "notification": "S.O.5575(E)",
+    "gazetteOn": "2026-10-12",
+    "appointedGroups": [
+      {
+        "amendmentSections": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "effectiveOn": "2026-10-15",
+        "principalEffects": [
+          "2",
+          "3",
+          "7",
+          "8",
+          "14",
+          "15A",
+          "20",
+          "22A",
+          "27",
+          "27A",
+          "29",
+          "30",
+          "amendment s17 saving"
+        ]
+      },
+      {
+        "amendmentSections": [
+          12
+        ],
+        "effectiveOn": "2026-12-15",
+        "principalEffects": [
+          "21"
+        ],
+        "elapsedOnReview": true
+      }
+    ],
+    "notAppointed": [
+      {
+        "amendmentSection": 8,
+        "target": "principal s18 (as substituted by Mediation Act s62/Seventh Schedule)",
+        "effectiveOn": null
+      },
+      {
+        "amendmentSection": 9,
+        "target": "principal s18A",
+        "effectiveOn": null
+      },
+      {
+        "amendmentSection": 10,
+        "target": "principal s19 replacement",
+        "effectiveOn": null
+      }
+    ],
+    "sourceRefs": [
+      "S09",
+      "S10",
+      "S11",
+      "S26",
+      "S27"
+    ],
+    "furtherCommencementVerified": false,
+    "absenceCertified": false
+  },
+  "mediationCrossStatuteGate": {
+    "section62": {
+      "section": 62,
+      "schedule": 7,
+      "target": "MSMED s18 replacement",
+      "effectiveOn": null,
+      "retainExisting": true
+    },
+    "section61": {
+      "section": 61,
+      "schedule": 6,
+      "target": "ACA ss43D,61–81; new ss61–62",
+      "effectiveOn": null,
+      "retainExisting": true
+    },
+    "section62LaterCommencementVerified": false,
+    "legalCurrencyCleared": false
+  },
+  "candidates": [
+    {
+      "id": "lib-000010",
+      "slug": "msmed-act-2006",
+      "baseVersion": 1,
+      "baseReviewOn": "2026-12-15",
+      "baseRelease": {
+        "id": "lib-000010",
+        "version": 1,
+        "sha256": "79b2e025acaac420837869b12a9829923f1f59c103dfd265b39b625645b48d22",
+        "approvedOn": "2026-12-10"
+      },
+      "disposition": "proposed-v2-not-cleared",
+      "proposedVersion": {
+        "number": 2,
+        "asOf": "2026-10-15",
+        "acquiredOn": "2026-12-10",
+        "verifiedOn": "2026-12-17",
+        "reviewOn": "2027-01-17",
+        "changeNote": "Proposed dated legal-status review after 15 December 2026. Preserve original 15 October 2026 India Code edition and v1. Review concerns commencement evidence and scope, not a fresh consolidated Act or independent Gazette-byte authentication.",
+        "sources": [
+          {
+            "id": "dated-india-code",
+            "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+            "authority": "India Code, Government of India",
+            "citation": "Act 27 of 2006; edition as on 15 October 2026",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Dated India Code edition; prior exact-byte match; extracted official text reread on 17 December 2026, not fresh binary comparison",
+            "pages": 18,
+            "accessedOn": "2026-12-17"
+          },
+          {
+            "id": "commencement-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+            "authority": "Ministry of Micro, Small and Medium Enterprises",
+            "citation": "S.O. 5575(E); Gazette Extraordinary Part II, Section 3(ii), No. 5363, 12 October 2026; CG-DL-E-12102026-277080",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Supplied bilingual Gazette copy reviewed; direct Gazette TLS retrieval failed",
+            "pages": 2,
+            "accessedOn": "2026-12-10"
+          },
+          {
+            "id": "mediation-dated-india-code",
+            "url": "https://indiacode.gov.in/server/api/core/bitstreams/bcb91122-d7d0-4a7b-86b3-8da685cd51ea/content",
+            "authority": "India Code, Government of India",
+            "citation": "Act 32 of 2023; edition as on 6 October 2025; s62 and Seventh Schedule",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Dated official text; extracted text reread; no fresh binary authentication",
+            "pages": 33,
+            "accessedOn": "2026-12-17"
+          },
+          {
+            "id": "mediation-commencement-2023",
+            "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+            "authority": "Ministry of Law and Justice, Department of Legal Affairs",
+            "citation": "S.O. 4384(E), Gazette Extraordinary Part II Section 3(ii), 9 October 2023",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Official ministry copy; English extracted text reread; no fresh binary comparison",
+            "pages": 2,
+            "accessedOn": "2026-12-17"
+          }
+        ],
+        "status": {
+          "state": "partially-amended",
+          "scope": "S.O. 5575(E) appoints 15 October 2026 for the specified October group and 15 December 2026 for substitution of principal Section 21. The latter date has elapsed; the dated India Code footnote corroborates it. Amendment Sections 8–10 are not appointed by that notice; no later appointing instrument established by the targeted review. Earlier Sections 18 and 19 remain the qualified research baseline, pending verified commencement of the relevant changes, including Mediation Act Section 62/Seventh Schedule for the Section 18 substitution. No complete current consolidation or universal Council constitution is certified.",
+          "asOf": "2026-12-17",
+          "evidence": [
+            "dated-india-code",
+            "commencement-gazette",
+            "mediation-dated-india-code",
+            "mediation-commencement-2023"
+          ]
+        },
+        "effectiveDates": [
+          {
+            "provisions": [
+              "Original Act (India Code commencement footnote)"
+            ],
+            "effectiveOn": "2006-10-02",
+            "sourceIds": [
+              "dated-india-code"
+            ]
+          },
+          {
+            "provisions": [
+              "Principal Act Sections 2, 3, 7, 8 and 14",
+              "Principal Act Sections 15A, 20 and 22A",
+              "Principal Act Sections 27, 27A, 29 and 30",
+              "Amendment Act Section 17 (saving)"
+            ],
+            "effectiveOn": "2026-10-15",
+            "sourceIds": [
+              "commencement-gazette",
+              "dated-india-code"
+            ]
+          },
+          {
+            "provisions": [
+              "Principal Act Section 21"
+            ],
+            "effectiveOn": "2026-12-15",
+            "sourceIds": [
+              "commencement-gazette",
+              "dated-india-code"
+            ]
+          }
+        ]
+      },
+      "proposedRecordLevelChanges": {
+        "limitations": "India Code edition as on 15 October 2026; not a certified current consolidation. Its footnote dates the substituted Section 21 to 15 December 2026, now elapsed on the known commencement evidence. It retains earlier Sections 18 and 19. Amendment Sections 8–10 are not appointed by S.O. 5575(E); targeted searches did not establish further commencement or Mediation Act Section 62 commencement. Section 29(2)(db) does not establish commencement of Section 18(7). Original 2006 commencement Gazette not independently reviewed; India Code identifies S.O. 1154(E). Verify later instruments, State rules and Council constitution; do not infer case-specific limitation from Section 22 accounts alone."
+      },
+      "preserve": [
+        "id",
+        "slug",
+        "type",
+        "issuedOn",
+        "publishedInGazetteOn",
+        "overview",
+        "attribution",
+        "tags",
+        "subjects",
+        "jurisdiction",
+        "authority",
+        "officialNumber",
+        "versions[0] (entire historical snapshot)",
+        "relations (existing sourceVersion 1 provenance)",
+        "dependencies",
+        "editorial.publishedAt"
+      ],
+      "clearanceAndRelease": "Not assigned. Proposed verifiedOn dates the limited legal-content review only, not fresh Gazette authentication or independent editorial verification; require independent acceptance and gate fix before materialization.",
+      "findings": [
+        "F08",
+        "F11",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17"
+      ],
+      "approved": false,
+      "publicReleaseAuthorized": false
+    },
+    {
+      "id": "lib-000011",
+      "slug": "msmed-amendment-act-2026",
+      "baseVersion": 1,
+      "baseReviewOn": "2026-12-15",
+      "baseRelease": {
+        "id": "lib-000011",
+        "version": 1,
+        "sha256": "4630690f4783770ac8a677cb05ea9aedc1e3adbcd12df88807bfff8669e073a3",
+        "approvedOn": "2026-12-10"
+      },
+      "disposition": "proposed-v2-not-cleared",
+      "proposedVersion": {
+        "number": 2,
+        "asOf": "2026-08-13",
+        "acquiredOn": "2026-12-10",
+        "verifiedOn": "2026-12-17",
+        "reviewOn": "2027-01-17",
+        "changeNote": "Proposed dated review after the Section 12 commencement date; preserve enacted 13 August 2026 source date and exact v1. No new official origin-byte authentication or blanket verification claimed.",
+        "sources": [
+          {
+            "id": "amendment-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2026/275448.pdf",
+            "authority": "Ministry of Law and Justice, Legislative Department",
+            "citation": "Act 16 of 2026; Gazette Extraordinary Part II, Section 1, No. 32, 13 August 2026; CG-DL-E-13082026-275448",
+            "kind": "gazette",
+            "language": "English",
+            "edition": "Supplied Gazette-format copy reviewed; exact PRS reproduction match; direct Gazette TLS retrieval failed",
+            "pages": 8,
+            "accessedOn": "2026-12-10"
+          },
+          {
+            "id": "commencement-gazette",
+            "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+            "authority": "Ministry of Micro, Small and Medium Enterprises",
+            "citation": "S.O. 5575(E); Gazette Extraordinary Part II, Section 3(ii), No. 5363, 12 October 2026; CG-DL-E-12102026-277080",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Supplied bilingual Gazette copy reviewed; direct Gazette TLS retrieval failed",
+            "pages": 2,
+            "accessedOn": "2026-12-10"
+          },
+          {
+            "id": "dated-india-code",
+            "url": "https://indiacode.gov.in/server/api/core/bitstreams/0a6e666f-ea51-4b64-b92c-74fae64c80b7/content",
+            "authority": "India Code, Government of India",
+            "citation": "Act 27 of 2006; edition as on 15 October 2026",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Dated India Code edition; prior exact-byte match; extracted official text reread on 17 December 2026, not fresh binary comparison",
+            "pages": 18,
+            "accessedOn": "2026-12-17"
+          },
+          {
+            "id": "mediation-dated-india-code",
+            "url": "https://indiacode.gov.in/server/api/core/bitstreams/bcb91122-d7d0-4a7b-86b3-8da685cd51ea/content",
+            "authority": "India Code, Government of India",
+            "citation": "Act 32 of 2023; edition as on 6 October 2025; s62 and Seventh Schedule",
+            "kind": "official-text",
+            "language": "English",
+            "edition": "Dated official text; extracted text reread; no fresh binary authentication",
+            "pages": 33,
+            "accessedOn": "2026-12-17"
+          },
+          {
+            "id": "mediation-commencement-2023",
+            "url": "https://www.legalaffairs.gov.in/static/uploads/2025/09/2381ae426c2e0b2ffe4663f813844594.pdf",
+            "authority": "Ministry of Law and Justice, Department of Legal Affairs",
+            "citation": "S.O. 4384(E), Gazette Extraordinary Part II Section 3(ii), 9 October 2023",
+            "kind": "gazette",
+            "language": "Hindi and English",
+            "edition": "Official ministry copy; English extracted text reread; no fresh binary comparison",
+            "pages": 2,
+            "accessedOn": "2026-12-17"
+          }
+        ],
+        "status": {
+          "state": "verification-pending",
+          "scope": "Act 16 of 2026 provides phased commencement. S.O. 5575(E) appoints amendment Sections 2–7, 11 and 13–17 for 15 October 2026 and Section 12 for 15 December 2026; both dates have elapsed. Sections 8–10 have no appointed date in this notice, and later commencement was not established by targeted review. Sections 8 and 9 presuppose the Section 18 substitution by Mediation Act Section 62 and its Seventh Schedule; Section 10 has its own commencement gate. Official Gazette-origin byte provenance remains qualified.",
+          "asOf": "2026-12-17",
+          "evidence": [
+            "amendment-gazette",
+            "commencement-gazette",
+            "dated-india-code",
+            "mediation-dated-india-code",
+            "mediation-commencement-2023"
+          ]
+        },
+        "effectiveDates": [
+          {
+            "provisions": [
+              "Amendment Act Sections 2–7",
+              "Amendment Act Section 11",
+              "Amendment Act Sections 13–17"
+            ],
+            "effectiveOn": "2026-10-15",
+            "sourceIds": [
+              "commencement-gazette"
+            ]
+          },
+          {
+            "provisions": [
+              "Amendment Act Section 12"
+            ],
+            "effectiveOn": "2026-12-15",
+            "sourceIds": [
+              "commencement-gazette"
+            ]
+          },
+          {
+            "provisions": [
+              "Amendment Act Sections 8–10 (principal Act Sections 18, 18A and 19)"
+            ],
+            "effectiveOn": null,
+            "sourceIds": [
+              "amendment-gazette",
+              "commencement-gazette"
+            ]
+          }
+        ]
+      },
+      "proposedRecordLevelChanges": {
+        "limitations": "The previously supplied Gazette-format copy matched a third-party reproduction byte-for-byte; direct official Gazette retrieval was not successful, and the supplied signature's issuer certificate trust remains unverified. PDF extraction contained stray Bill wording; prior rendered Act identity was corroborated. Section 12's appointed date of 15 December 2026 has elapsed. Amendment Sections 8–10 were not appointed by S.O. 5575(E); no later commencement instrument was established by targeted review. Sections 8–9 also depend on the Mediation Act Section 62/Seventh Schedule substitution. Do not activate future dispute-resolution remedies, deadlines, enforcement or forum rules by inference."
+      },
+      "preserve": [
+        "id",
+        "slug",
+        "type",
+        "issuedOn",
+        "publishedInGazetteOn",
+        "overview",
+        "attribution",
+        "tags",
+        "subjects",
+        "jurisdiction",
+        "authority",
+        "officialNumber",
+        "versions[0] (entire historical snapshot)",
+        "relations (existing sourceVersion 1 provenance)",
+        "dependencies",
+        "editorial.publishedAt"
+      ],
+      "clearanceAndRelease": "Not assigned. Proposed verifiedOn dates the limited legal-content review only, not fresh Gazette authentication or independent editorial verification; require independent acceptance and gate fix before materialization.",
+      "findings": [
+        "F08",
+        "F09",
+        "F10",
+        "F11",
+        "F12"
+      ],
+      "approved": false,
+      "publicReleaseAuthorized": false
+    },
+    {
+      "id": "lib-000012",
+      "slug": "msmed-amendment-act-2026-commencement-so-5575-e",
+      "baseVersion": 1,
+      "baseReviewOn": "2026-12-15",
+      "baseRelease": {
+        "id": "lib-000012",
+        "version": 1,
+        "sha256": "5ed9f04b30ca8c1a7ed1a1f4a8ee5c1c134f0772bf444ce84808394e34a49ff0",
+        "approvedOn": "2026-12-10"
+      },
+      "baseHostedPdf": {
+        "instrumentId": "lib-000012",
+        "version": 1,
+        "sourceId": "commencement-gazette",
+        "sha256": "17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260",
+        "byteLength": 401709,
+        "pageCount": 2,
+        "acquiredOn": "2026-12-10",
+        "verifiedOn": "2026-12-10",
+        "hostingApprovedOn": "2026-12-10",
+        "rightsBasis": "gazette-non-act",
+        "rightsEvidenceUrl": "https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html",
+        "rightsScope": "Section 52(1)(q)(i): exact owner-supplied two-page historical commencement notification; Government attribution retained; direct eGazette TLS retrieval failed, signature cryptographically valid but issuing certificate trust unverified; no claim of official byte match, certified copy, current consolidation or blanket source permission.",
+        "originalFilename": "msmed-amendment-act-2026-commencement-so-5575-e.pdf"
+      },
+      "disposition": "retain-v1-historical; candidate-dated-review-note-only",
+      "proposedVersion": null,
+      "proposedReviewNote": {
+        "asOf": "2026-12-17",
+        "reviewOn": "2027-01-17",
+        "scope": "S.O. 5575(E) is a historical notification dated 12 October 2026. Its two assigned dates, 15 October and 15 December 2026, have elapsed as of this review. The wording recorded on 10 December remains historically accurate. It does not appoint Amendment Sections 8–10 or establish completeness of later commencement history. The previously approved, exactly bound v1 historical PDF remains unchanged; direct issuer-origin byte match and issuer-chain trust are not established."
+      },
+      "findings": [
+        "F08",
+        "F11"
+      ],
+      "reason": "No change to the instrument or its historical dates; v1 date-qualified wording is accurate. Keep review note outside public registry. The PDF manifest explicitly binds v1, and a later record-level clearance date would conflict with existing hostingApprovedOn under the PDF gate. Do not change or duplicate the attachment approval, source, digest or URL. Any future display note or v2 requires a separate reviewed migration and metadata approval.",
+      "approved": false,
+      "publicReleaseAuthorized": false
+    }
+  ],
+  "relatedRecords": [
+    {
+      "id": "lib-000007",
+      "disposition": "unchanged",
+      "existingVersion": 1,
+      "existingRelease": null,
+      "existingHostedPdf": null,
+      "carryForward": "Approved-only/withheld v1 Mediation Act needs source-date correction/enrichment: dated India Code cover 6 October 2025, newly located corrigenda and Removal Order, establishment notification lead, watch s55,61,62, s29 and s64. Not public; do not publish or change release manifest. Map exact original corrigenda, authenticate institutional notice, assess rights and independent review."
+    },
+    {
+      "id": "lib-000008",
+      "disposition": "unchanged",
+      "existingVersion": 2,
+      "existingRelease": {
+        "id": "lib-000008",
+        "version": 2,
+        "sha256": "9584dbb4ef65c4e9e1a822f999885d45d05848ff8a0fcf6312583c28b9e3d234",
+        "approvedOn": "2026-12-09"
+      },
+      "existingHostedPdf": {
+        "instrumentId": "lib-000008",
+        "version": 2,
+        "sourceId": "commencement-2023",
+        "sha256": "e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e",
+        "byteLength": 908739,
+        "pageCount": 2,
+        "acquiredOn": "2026-12-09",
+        "verifiedOn": "2026-12-10",
+        "hostingApprovedOn": "2026-12-10",
+        "rightsBasis": "gazette-non-act",
+        "rightsEvidenceUrl": "https://www.copyright.gov.in/Copyright_Act_1957/chapter_xi.html",
+        "rightsScope": "Section 52(1)(q)(i): unchanged two-page historical Gazette notification only; Government attribution retained; no claim of certified copy, current consolidation, or Ministry-wide permission.",
+        "originalFilename": "mediation-act-commencement-so-4384-e-2023.pdf"
+      },
+      "carryForward": "Published v2 S.O.4384(E) is correct historical event; no substantive modification or PDF change. Add a research dependency to check later commencement and institutional steps, not a change to historical list; any metadata/version review later only if justified."
+    }
+  ],
+  "articleDependencies": {
+    "count": 14,
+    "allRetained": true,
+    "action": "Carry J.1 article dependency map forward by pinned reference; no article edits. Distinguish Council composition, actual State constitution, transitional and transfer questions, uncommenced dispute-resolution procedures, old arbitration/conciliation framework and case-specific limitation. Keep Sonali/Bishal/Interarch qualified as in findings F13–F17."
+  },
+  "issueUpdates": [
+    {
+      "id": "T-01",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-02",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-03",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-04",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F10"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    },
+    {
+      "id": "T-05",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F08",
+        "F09",
+        "F18",
+        "F19",
+        "F20"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    },
+    {
+      "id": "T-06",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-07",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F21"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    },
+    {
+      "id": "T-08",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [],
+      "disposition": "untouched other reconciliation issues"
+    },
+    {
+      "id": "T-09",
+      "priorClosed": false,
+      "closed": false,
+      "findings": [
+        "F22"
+      ],
+      "disposition": "partial research corroboration and dependencies; unresolved legal-currency gate"
+    }
+  ],
+  "gateReview": {
+    "finding": "BLOCKER: Current accepted validators cannot materialize a later-dated v2 for an already-published record while preserving immutable original publication chronology and truthful new clearance.",
+    "proof": {
+      "registry": "validateLibraryRegistry requires latest verifiedOn <= record.clearance.approvedOn. For published records it also requires clearance.approvedOn <= original editorial.publishedAt date.",
+      "history": "assertLibraryHistory requires existing publishedAt unchanged and v1 snapshots unchanged; original publication date is 2026-12-10.",
+      "release": "resolveLibraryRelease additionally requires clearance.approvedOn <= exact record approval approvedOn <= original editorial.publishedAt date and exact whole-record digest + latest version. With proposed verification 2026-12-17, no valid approval date exists. Changing only limitations also invalidates the existing whole-record digest.",
+      "pdf": "resolveLibraryPdfRelease permits an explicitly approved historical version, but hostingApprovedOn >= record clearance.approvedOn, so a later record clearance would invalidate the existing 2026-12-10 v1 PDF approval even if bytes and binding remain unchanged; duplicate digest rule bars adding the same bytes for another version."
+    },
+    "recommendation": "Separate narrowly scoped design/review of version-aware editorial and release approval chronology (do not change original publication date); keep exact whole-record digest gating, immutable history, explicit historical PDF approval and no unapproved PDF inheritance. Regression-test existing and new snapshots, stale approvals, negative cases, exact historical PDF bindings. No migration or code changed under J.2.",
+    "requiredBeforeMaterialization": [
+      "Resolve validator chronology with independent design approval and tests",
+      "Independent legal-currency/source review, including further commencement, original Gazette issuer and provenance qualifications",
+      "Approve exact new metadata/version and release manifest digest explicitly; never backdate or reuse old approval",
+      "Review rights and preserve separately approved historical PDF; do not recreate or auto-transfer PDF approval",
+      "Inspect article/State dependencies separately; no publication until approved",
+      "Run registry, history, release, PDF, routing, sitemap, build and deployment checks before release"
+    ],
+    "releaseAuthorized": false
+  },
+  "checks": {
+    "candidateDrafts": 2,
+    "historicalReviewNotes": 1,
+    "acceptedRecordsReviewed": 3,
+    "relatedRecordsUnchanged": 2,
+    "preservedExistingVersionCount": 3,
+    "existingMetadataApprovalsUnchanged": 3,
+    "existingHostedPdfBindingsUnchanged": 1,
+    "legalCurrencyCleared": 0,
+    "editorialApproved": 0,
+    "publicReleaseAuthorized": 0,
+    "issueGroupsClosed": 0,
+    "productionChanges": 0,
+    "validationScope": "Structural checks on proposed version snapshots and existing references only; not runtime registry validation or CI because these are deliberately unapproved planning records."
+  },
+  "limitations": [
+    "Limited web extracted-text and search-index review; no current official byte comparisons or independent certificate authentication.",
+    "No exhaustive Gazette absence certification and no current deployed website audit; accepted branch read-only inspection.",
+    "Proposed reviewOn 17 January 2027 is a suggested one-month editorial watch date, not statutory deadline or completed review.",
+    "No claims of legal advice for specific proceedings; no issue group closed."
+  ],
+  "releaseEnabled": false
+}
