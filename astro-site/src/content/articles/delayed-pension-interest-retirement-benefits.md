@@ -12,7 +12,7 @@ modified: "2026-12-18T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-delayed-pension-interest-retirement-benefits.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-delayed-pension-interest-retirement-benefits-640.jpg"
 imageAlt: "Watercolour editorial illustration depicting a retiree reviewing pension records and a clock"
-draft: true
+draft: false
 ---
 
 ## Can interest be claimed on delayed pension?
