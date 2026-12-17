@@ -1,0 +1,59 @@
+name: SEO-028 scoped IndexNow notification
+on:
+  push:
+    branches: [ci/seo-028-indexnow]
+    paths: ['.github/workflows/seo-028-indexnow.yml']
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a1e7179f1b424eabc4f894592a127ed9eeaa2e4
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f7ece3cd96691e0dd85be6018b3cc3f606b675a9
+          path: release
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild previous verified release
+        working-directory: baseline/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Rebuild exact live release
+        working-directory: release/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Review complete diff and assert only approved new URL selected
+        working-directory: release/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const a=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json'));
+          const b=JSON.parse(readFileSync('dist-production/release-manifest.json'));
+          const url='https://chambersofak.in/updates/msme-odr-case-status-soc-scrutiny.html';
+          assert.equal(a.release,'5a1e7179f1b424eabc4f894592a127ed9eeaa2e4');
+          assert.equal(b.release,'f7ece3cd96691e0dd85be6018b3cc3f606b675a9');
+          assert.equal(Object.keys(a.urls).length,120);
+          assert.equal(Object.keys(b.urls).length,121);
+          assert.deepEqual(Object.keys(b.urls).filter(u=>!(u in a.urls)),[url]);
+          assert.deepEqual(Object.keys(a.urls).filter(u=>!(u in b.urls)),[]);
+          writeFileSync('seo-028-scope.json',JSON.stringify([url]));
+          NODE
+          node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope seo-028-scope.json
+      - name: Notify IndexNow once for approved SEO-028 canonical only
+        if: github.run_attempt == 1
+        working-directory: release/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope seo-028-scope.json --send
