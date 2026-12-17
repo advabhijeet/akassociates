@@ -1,0 +1,93 @@
+name: LU-004 exact live release audit
+on:
+  push:
+    branches: [audit/lu-004-live]
+    paths: ['.github/workflows/audit-lu-004-live.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f7ece3cd96691e0dd85be6018b3cc3f606b675a9
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b0f41ddaf1beca582c026188be88b4fabb574bd3
+          path: release
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild previous live baseline
+        working-directory: baseline/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Rebuild exact approved candidate
+        working-directory: release/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify live release and isolated guide change (GET only)
+        working-directory: release/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const origin='https://chambersofak.in',root='dist-production';
+          const path='/updates/summary-judgment-commercial-suits-order-xiii-a.html',url=origin+path;
+          const old=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json'));
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json'));
+          assert.equal(old.release,'f7ece3cd96691e0dd85be6018b3cc3f606b675a9');
+          assert.equal(expected.release,'b0f41ddaf1beca582c026188be88b4fabb574bd3');
+          assert.equal(Object.keys(expected.urls).length,121);
+          assert.deepEqual(Object.keys(old.urls).sort(),Object.keys(expected.urls).sort());
+          assert.deepEqual(Object.keys(expected.urls).filter(u=>expected.urls[u]!==old.urls[u]),[url]);
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const checks=[];
+          async function check(name,fn){try{await fn();checks.push({name,pass:true});}catch(e){checks.push({name,pass:false,error:String(e)});}}
+          async function exact(p,accept='text/html',local=p){
+            const r=await get(p,accept),b=Buffer.from(await r.arrayBuffer());
+            assert.equal(r.status,200);assert.deepEqual(b,readFileSync(root+local));return {r,b};
+          }
+          await check('All 121 canonical hashes and release identical to exact build',async()=>{const r=await get('/release-manifest.json','application/json');assert.equal(r.status,200);assert.deepEqual(await r.json(),expected);});
+          await check('Guide HTML and worked example, source, checklist, date and indexability',async()=>{
+            const {r,b}=await exact(path);const html=b.toString();
+            assert.equal(createHash('sha256').update(b).digest('hex'),expected.urls[url]);
+            for(const t of [url,'2026 INSC 1374','Practical checklist','50855_2025_11_1502_77235_Judgement_16-Dec-2026.pdf','2026-12-17','reliance-eminent-trading-v-dda-2026-insc-436.pdf'])assert.ok(html.includes(t),t);
+            assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);
+          });
+          await check('Guide Markdown exact and source link retained',async()=>{
+            const {r,b}=await exact(path,'text/markdown','/_ak-markdown'+path+'.md');
+            assert.match(r.headers.get('content-type')||'',/^text\/markdown\b/i);
+            assert.ok(b.toString().includes('2026 INSC 1374'));
+          });
+          await check('Sitemap exact and updated lastmod',async()=>{
+            const {b}=await exact('/sitemap.xml','*/*');
+            assert.ok(b.toString().includes('<loc>'+url+'</loc><lastmod>2026-12-17</lastmod>'));
+          });
+          await check('RSS unchanged and live exact',async()=>{
+            const {b}=await exact('/feed.xml','*/*');
+            assert.deepEqual(b,readFileSync('../../baseline/astro-site/dist-production/feed.xml'));
+          });
+          await check('Existing artwork exact and unchanged',async()=>{
+            const p='/assets/img/citadel/citadel-thumb-summary-judgment-commercial-suits-third-style.jpg';
+            const {r,b}=await exact(p,'image/jpeg');
+            assert.match(r.headers.get('content-type')||'',/^image\/jpeg\b/i);
+            assert.deepEqual(b,readFileSync('../../baseline/astro-site/dist-production'+p));
+          });
+          await check('Prior SEO-028 article remains live exact',async()=>{await exact('/updates/msme-odr-case-status-soc-scrutiny.html');});
+          const report={release:expected.release,canonicalUrls:Object.keys(expected.urls).length,changedCanonicals:[url],checks};
+          writeFileSync('../../lu-004-live-audit.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lu-004-live-audit
+          path: lu-004-live-audit.json
