@@ -1,0 +1,79 @@
+name: SEO-028 exact live release audit
+on:
+  push:
+    branches: [audit/seo-028-live]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AK_EXPECTED_RELEASE: f7ece3cd96691e0dd85be6018b3cc3f606b675a9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.AK_EXPECTED_RELEASE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently build exact approved release
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify deployed release and SEO-028 (GET only)
+        working-directory: astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='dist-production',origin='https://chambersofak.in';
+          const path='/updates/msme-odr-case-status-soc-scrutiny.html',url=origin+path;
+          const hub='/practice/msme-disputes.html';
+          const hero='/assets/img/citadel/citadel-thumb-msme-odr-case-status-soc-scrutiny.jpg';
+          const card='/assets/img/citadel/cards/citadel-thumb-msme-odr-case-status-soc-scrutiny-640.jpg';
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          assert.equal(expected.release,process.env.AK_EXPECTED_RELEASE);
+          assert.equal(Object.keys(expected.urls).length,121);
+          let manifest;
+          for(let i=0;i<30;i++){
+            try{const r=await get('/release-manifest.json','application/json');if(r.ok){manifest=await r.json();if(manifest.release===expected.release)break;}}catch(e){console.log(String(e));}
+            await new Promise(r=>setTimeout(r,10000));
+          }
+          assert.equal(manifest?.release,expected.release,'Exact production release is not visible');
+          assert.deepEqual(manifest.urls,expected.urls);
+          const checks=[];
+          async function check(name,fn){try{await fn();checks.push({name,pass:true});}catch(e){checks.push({name,pass:false,error:String(e)});}}
+          async function exact(p,accept='text/html',local=p){
+            const r=await get(p,accept),b=Buffer.from(await r.arrayBuffer());
+            assert.equal(r.status,200);assert.deepEqual(b,readFileSync(root+local));return {r,b};
+          }
+          await check('Article HTML, canonical, robots and approved hero',async()=>{
+            const {r,b}=await exact(path);const html=b.toString();
+            assert.equal(hash(b),manifest.urls[url]);
+            assert.ok(html.includes(url));assert.ok(html.includes(hero));
+            assert.match(html,/SOC Scrutiny/i);assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);
+          });
+          await check('Article Markdown exact and discoverable',async()=>{
+            const {r,b}=await exact(path,'text/markdown','/_ak-markdown'+path+'.md');
+            assert.match(r.headers.get('content-type')||'',/^text\/markdown\b/i);
+            assert.ok(b.toString().includes(origin+hub));
+          });
+          await check('MSME hub exact and links to article',async()=>{const {b}=await exact(hub);assert.ok(b.toString().includes(path));});
+          await check('Sitemap and RSS exact',async()=>{for(const p of ['/sitemap.xml','/feed.xml']){const {b}=await exact(p,'*/*');assert.ok(b.toString().includes(url));}});
+          await check('Approved hero and card exact JPEG bytes',async()=>{for(const p of [hero,card]){const {r,b}=await exact(p,'image/jpeg');assert.match(r.headers.get('content-type')||'',/^image\/jpeg\b/i);assert.equal(b[0],255);assert.equal(b[1],216);}});
+          await check('Release unchanged after checks',async()=>{const r=await get('/release-manifest.json','application/json');assert.equal(r.status,200);assert.equal((await r.json()).release,expected.release);});
+          const report={release:expected.release,canonicalUrls:Object.keys(manifest.urls).length,checks};
+          writeFileSync('../seo-028-live-audit.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-028-live-audit
+          path: seo-028-live-audit.json
