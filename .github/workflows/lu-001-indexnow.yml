@@ -1,0 +1,59 @@
+name: LU-001 scoped IndexNow notification
+on:
+  push:
+    branches: [ci/lu-001-indexnow]
+    paths: ['.github/workflows/lu-001-indexnow.yml']
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b0f41ddaf1beca582c026188be88b4fabb574bd3
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e3b02fad594aee55ab6b812cb1313208494abbf9
+          path: release
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild previous verified release
+        working-directory: baseline/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Rebuild exact live release
+        working-directory: release/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Assert single changed canonical and review dry run
+        working-directory: release/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const a=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json'));
+          const b=JSON.parse(readFileSync('dist-production/release-manifest.json'));
+          const url='https://chambersofak.in/updates/property-injunction-suit-documents.html';
+          assert.equal(a.release,'b0f41ddaf1beca582c026188be88b4fabb574bd3');
+          assert.equal(b.release,'e3b02fad594aee55ab6b812cb1313208494abbf9');
+          assert.equal(Object.keys(a.urls).length,121);
+          assert.equal(Object.keys(b.urls).length,121);
+          assert.deepEqual(Object.keys(a.urls).sort(),Object.keys(b.urls).sort());
+          assert.deepEqual(Object.keys(b.urls).filter(u=>b.urls[u]!==a.urls[u]),[url]);
+          writeFileSync('lu-001-scope.json',JSON.stringify([url]));
+          NODE
+          node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope lu-001-scope.json
+      - name: Notify IndexNow once for approved LU-001 canonical only
+        if: github.run_attempt == 1
+        working-directory: release/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope lu-001-scope.json --send
