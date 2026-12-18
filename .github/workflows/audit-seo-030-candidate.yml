@@ -1,0 +1,162 @@
+name: SEO-030 independent exact-candidate validation
+on:
+  push:
+    branches: [audit/seo-030-candidate]
+    paths: ['.github/workflows/audit-seo-030-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  validation:
+    name: Exact candidate (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 59e17b68ce07ba432ce61cee958dfe3307a56536
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Verify exact source and unchanged calculator engine
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "59e17b68ce07ba432ce61cee958dfe3307a56536"
+          git diff --check cd55eb06607385a1dd33c3de69981f73337ab87d HEAD
+          git diff --exit-code cd55eb06607385a1dd33c3de69981f73337ab87d HEAD -- astro-site/src/data/legal-calculations.mjs astro-site/package.json astro-site/package-lock.json astro-site/wrangler.production.jsonc
+          node tools/validate-article-encoding.js
+          node tools/validate-insights-registry.js --strict
+      - name: Build candidate and verify production, SEO, Markdown and security
+        working-directory: candidate/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/verify-legacy-inventory.mjs
+          npm run build:production
+          node scripts/test-production.mjs
+          npm run test:seo
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-emailjs.mjs
+          node --input-type=module -e "import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';const m=JSON.parse(readFileSync('dist-production/release-manifest.json'));assert.equal(m.release,'59e17b68ce07ba432ce61cee958dfe3307a56536');assert.equal(Object.keys(m.urls).length,125);assert.equal((readFileSync('dist-production/feed.xml','utf8').match(/<item>/g)||[]).length,79);"
+      - name: Install test-only browser
+        working-directory: candidate/astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            if ! node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close();"; then
+              sudo apt-get update -o Acquire::Retries=3
+              npx playwright install-deps chromium
+            fi
+          fi
+      - name: Full preview and production browser regressions
+        working-directory: candidate/astro-site
+        run: |
+          node scripts/test-browser.mjs
+          node scripts/test-production-browser.mjs
+      - name: Check tracked files unchanged
+        working-directory: candidate
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-030-candidate-${{ runner.os }}
+          path: |
+            candidate/astro-site/dist-production/release-manifest.json
+            candidate/astro-site/qa-calculators/
+            candidate/astro-site/qa-output/
+          if-no-files-found: warn
+  independent-delta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cd55eb06607385a1dd33c3de69981f73337ab87d
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 59e17b68ce07ba432ce61cee958dfe3307a56536
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild baseline and exact candidate
+        run: |
+          (cd baseline/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+          (cd candidate/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+      - name: Assert two additions, zero removals, unchanged article feed
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const base='baseline/astro-site/dist-production/',next='candidate/astro-site/dist-production/';
+          const a=JSON.parse(readFileSync(base+'release-manifest.json')),b=JSON.parse(readFileSync(next+'release-manifest.json'));
+          assert.equal(a.release,'cd55eb06607385a1dd33c3de69981f73337ab87d');assert.equal(b.release,'59e17b68ce07ba432ce61cee958dfe3307a56536');
+          assert.equal(Object.keys(a.urls).length,123);assert.equal(Object.keys(b.urls).length,125);
+          const added=Object.keys(b.urls).filter(u=>!Object.hasOwn(a.urls,u)).sort();
+          const removed=Object.keys(a.urls).filter(u=>!Object.hasOwn(b.urls,u));
+          assert.deepEqual(added,['https://chambersofak.in/tools/msme-interest-calculator.html','https://chambersofak.in/tools/msme-payment-due-date-calculator.html']);assert.deepEqual(removed,[]);
+          assert.deepEqual(readFileSync(base+'feed.xml'),readFileSync(next+'feed.xml'));
+          const changed=Object.keys(a.urls).filter(u=>a.urls[u]!==b.urls[u]);
+          const report={base:a.release,candidate:b.release,canonicals:125,articles:79,added,removed,changedExistingCanonicals:changed};
+          writeFileSync('seo-030-delta.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-030-independent-delta
+          path: seo-030-delta.json
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 59e17b68ce07ba432ce61cee958dfe3307a56536
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build exact preview and install Chromium
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+          if ! node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close();"; then
+            sudo apt-get update -o Acquire::Retries=3
+            npx playwright install-deps chromium
+          fi
+      - name: Desktop and mobile Lighthouse on existing and new routes
+        working-directory: astro-site
+        env:
+          AK_LIGHTHOUSE_LOCAL: '1'
+        run: |
+          export CHROME_PATH="$(node --input-type=module -e "import {chromium} from 'playwright'; console.log(chromium.executablePath())")"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/seo-030-lighthouse.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ >/dev/null
+          node scripts/lighthouse-staging.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-030-lighthouse
+          path: astro-site/qa-lighthouse/
