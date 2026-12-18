@@ -1,0 +1,33 @@
+name: Verify production remote protection
+on:
+  push:
+    branches: [audit/production-remote-protection]
+    paths: ['.github/workflows/audit-production-remote-protection.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify protected environment and exact branch allowlist (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/production-remote" > "$RUNNER_TEMP/production-environment.json"
+          gh api "repos/$GITHUB_REPOSITORY/environments/production-remote/deployment-branch-policies?per_page=100" > "$RUNNER_TEMP/production-branches.json"
+          jq '{name, reviewers:[.protection_rules[] | select(.type=="required_reviewers") | {prevent_self_review,users:[.reviewers[] | {type,login:.reviewer.login}]}], deployment_branch_policy, admin_bypass:(if has("can_admins_bypass") then .can_admins_bypass else "not exposed by REST response" end)}' "$RUNNER_TEMP/production-environment.json"
+          jq '{total_count,branch_policies:[.branch_policies[]|{name,type}]}' "$RUNNER_TEMP/production-branches.json"
+          jq -e '
+            .name=="production-remote" and
+            .deployment_branch_policy.custom_branch_policies==true and
+            .deployment_branch_policy.protected_branches==false and
+            ([.protection_rules[]|select(.type=="required_reviewers")]|length)==1 and
+            ([.protection_rules[]|select(.type=="required_reviewers")|.prevent_self_review]==[false]) and
+            ([.protection_rules[]|select(.type=="required_reviewers")|.reviewers[]|{type,login:(.reviewer.login|ascii_downcase)}]==[{type:"User",login:"mrlluminati"}]) and
+            (if has("can_admins_bypass") then .can_admins_bypass==false else true end)
+          ' "$RUNNER_TEMP/production-environment.json"
+          jq -e '.total_count==1 and (.branch_policies|length)==1 and .branch_policies[0].name=="ops/production-release" and .branch_policies[0].type=="branch"' "$RUNNER_TEMP/production-branches.json"
+          echo "Required reviewer and exact release branch verified. No deployment undertaken; no deployment credential accessed."
