@@ -1,0 +1,106 @@
+name: LU-002 exact live release audit
+on:
+  push:
+    branches: [audit/lu-002-live]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AK_EXPECTED_RELEASE: 141dc6e2fb85f41ff64b8ad1fa322a2457cf42d0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.AK_EXPECTED_RELEASE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently rebuild exact approved release
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify deployed release, LU-002 and discovery (GET only)
+        working-directory: astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='dist-production',origin='https://chambersofak.in';
+          const slug='delayed-pension-interest-retirement-benefits',path='/updates/'+slug+'.html',url=origin+path;
+          const hero='/assets/img/citadel/citadel-thumb-'+slug+'.jpg';
+          const card='/assets/img/citadel/cards/citadel-thumb-'+slug+'-640.jpg';
+          const get=(p,accept='text/html')=>fetch(origin+p,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-post-launch-audit/1.0'}});
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          assert.equal(expected.release,process.env.AK_EXPECTED_RELEASE);
+          assert.equal(Object.keys(expected.urls).length,122);
+          let manifest;
+          for(let i=0;i<30;i++){
+            try{const r=await get('/release-manifest.json','application/json');if(r.ok){manifest=await r.json();if(manifest.release===expected.release)break;}}catch(e){console.log(String(e));}
+            await new Promise(r=>setTimeout(r,10000));
+          }
+          assert.equal(manifest?.release,expected.release,'Exact production release is not visible');
+          assert.deepEqual(manifest.urls,expected.urls);
+          const checks=[];
+          async function check(name,fn){try{await fn();checks.push({name,pass:true});}catch(e){checks.push({name,pass:false,error:String(e)});}}
+          async function exact(p,accept='text/html',local=p){
+            const r=await get(p,accept),b=Buffer.from(await r.arrayBuffer());
+            assert.equal(r.status,200);assert.deepEqual(b,readFileSync(root+local));return {r,b};
+          }
+          await check('Exact article HTML, canonical, indexability, metadata and approved hero',async()=>{
+            const {r,b}=await exact(path);const html=b.toString();
+            assert.match(r.headers.get('content-type')||'',/^text\/html\b/i);
+            assert.equal(hash(b),manifest.urls[url]);
+            assert.ok(html.includes('href="'+url+'"'));
+            assert.ok(html.includes('name="robots" content="index,follow"'));
+            assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);
+            assert.ok(html.includes('Can a Retiree Claim Interest on Delayed Pension?'));
+            assert.ok(html.includes('Interest on Delayed Pension: What Retirees Can Claim | Chambers of AK'));
+            assert.ok(html.includes('2026 INSC 1372'));assert.ok(html.includes('55476_2024_15_1501_77239_Judgement_16-Dec-2026.pdf'));
+            assert.ok(html.includes(origin+hero));assert.match(html,/"@type"\s*:\s*"BlogPosting"/);assert.match(html,/"@type"\s*:\s*"BreadcrumbList"/);
+          });
+          await check('Exact article Markdown representation',async()=>{
+            const {r,b}=await exact(path,'text/markdown','/_ak-markdown'+path+'.md');
+            assert.match(r.headers.get('content-type')||'',/^text\/markdown\b/i);
+            assert.ok(b.toString().includes('2026 INSC 1372'));
+            assert.ok(b.toString().includes('Can a Retiree Claim Interest on Delayed Pension?'));
+          });
+          await check('Homepage and legal updates archive (exact HTML and card)',async()=>{
+            for(const p of ['/index.html','/legal-updates.html']){
+              const live=p==='/index.html'?'/':p;
+              const {b}=await exact(live,'text/html',p);
+              assert.equal(hash(b),manifest.urls[origin+live]);
+              assert.ok(b.toString().includes(path));assert.ok(b.toString().includes(card));
+            }
+          });
+          await check('All six regenerated existing article pages exact',async()=>{
+            for(const s of ['women-reservation-delimitation-act-2026','pmla-complaint-pre-cognizance-hearing-bnss','section-34-arbitration-limitation-3-months-30-days','uapa-bail-section-43d5-supreme-court-2026','sabarimala-case-9-judge-bench-2026','sarfaesi-auction-sale-challenge-documents']){
+              const p='/updates/'+s+'.html';const {b}=await exact(p);assert.equal(hash(b),manifest.urls[origin+p]);
+            }
+          });
+          await check('Exact sitemap and RSS with new canonical and correct counts',async()=>{
+            const {b:s}=await exact('/sitemap.xml','*/*');assert.ok(s.toString().includes('<loc>'+url+'</loc>'));assert.equal((s.toString().match(/<loc>/g)||[]).length,122);
+            const {b:f}=await exact('/feed.xml','*/*');assert.ok(f.toString().includes(url));assert.equal((f.toString().match(/<item>/g)||[]).length,78);
+          });
+          await check('Approved hero and card exact JPEG bytes',async()=>{
+            for(const [p,blob] of [[hero,'679144737288bb7ee3012e4c9591aeb1c21d5a8e'],[card,'c13f2f84c9b0ab7fa1451e46b9832fae40529dbb']]){
+              const {r,b}=await exact(p,'image/jpeg');assert.match(r.headers.get('content-type')||'',/^image\/jpeg\b/i);
+              assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),blob);
+              assert.equal(b[0],255);assert.equal(b[1],216);
+            }
+          });
+          await check('Release unchanged after all checks',async()=>{const r=await get('/release-manifest.json','application/json');assert.equal(r.status,200);assert.deepEqual(await r.json(),expected);});
+          const report={release:expected.release,canonicalUrls:Object.keys(manifest.urls).length,articles:78,checks};
+          writeFileSync('../lu-002-live-audit.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+          assert.ok(checks.every(c=>c.pass));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lu-002-live-audit
+          path: lu-002-live-audit.json
