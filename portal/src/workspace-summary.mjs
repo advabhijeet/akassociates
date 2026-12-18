@@ -17,7 +17,7 @@ const hearingFields="SELECT h.id,h.hearing_date,h.hearing_time,h.purpose,h.court
 const hearingOrder=" ORDER BY h.hearing_date,CASE WHEN h.hearing_time IS NULL OR h.hearing_time='' THEN 1 ELSE 0 END,h.hearing_time,h.id";
 const scopedClient="EXISTS (SELECT 1 FROM matter_clients mc WHERE mc.matter_id=m.id AND mc.client_id=?)";
 export function summaryCards(items){
-  return '<div class="cards summary-cards">'+items.map(([label,value,target])=>'<div class="card"><span class="muted">'+esc(label)+'</span><strong class="summary-value">'+esc(value)+'</strong>'+(target?'<a href="'+esc(target)+'">View records</a>':'')+'</div>').join("")+'</div>';
+  return '<div class="cards summary-cards">'+items.map(([label,value,target])=>target?'<a class="card summary-card-link" href="'+esc(target)+'"><span class="muted">'+esc(label)+'</span><strong class="summary-value">'+esc(value)+'</strong></a>':'<div class="card"><span class="muted">'+esc(label)+'</span><strong class="summary-value">'+esc(value)+'</strong></div>').join("")+'</div>';
 }
 function hearingRows(records,{withMatter=false}={}){
   if(!records.length)return '<p class="empty">No scheduled hearings from today.</p>';
