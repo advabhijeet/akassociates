@@ -12,7 +12,7 @@ modified: "2026-12-18T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-hotel-room-tv-music-licence-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-hotel-room-tv-music-licence-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of a hotel room television, a manager reviewing a music licence and the Supreme Court of India"
-draft: true
+draft: false
 ---
 
 ## Does a paid cable subscription cover music in a hotel room?
