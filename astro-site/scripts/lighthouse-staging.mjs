@@ -2,7 +2,7 @@ import {spawnSync} from 'node:child_process';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const local=process.env.AK_LIGHTHOUSE_LOCAL==='1';
 const origin=local?'http://127.0.0.1:4173':'https://chambers-of-ak-url-preview.abhikr917.workers.dev';
-const pages={'home':'/','practice':'/practice/msme-disputes.html','archive':'/legal-updates.html','article':'/updates/msme-registration-benefits-eligibility.html','tools':'/legal-tools.html','contact':'/contact.html'};
+const pages={'home':'/','practice':'/practice/msme-disputes.html','archive':'/legal-updates.html','article':'/updates/msme-registration-benefits-eligibility.html','tools':'/legal-tools.html','msme-interest-calculator':'/tools/msme-interest-calculator.html','msme-due-calculator':'/tools/msme-payment-due-date-calculator.html','contact':'/contact.html'};
 await mkdir('qa-lighthouse',{recursive:true});
 const results=[];
 async function measure(name,path,mode,attempt){

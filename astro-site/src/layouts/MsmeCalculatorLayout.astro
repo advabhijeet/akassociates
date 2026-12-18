@@ -1,0 +1,36 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import LegalCalculator from '../components/LegalCalculator.astro';
+import type {ToolDefinition} from '../data/legal-tools';
+import '../styles/legal-tools.css';
+interface Props {tool:ToolDefinition;title:string;description:string;heading:string;intro:string;}
+const {tool,title,description,heading,intro}=Astro.props;
+if(!tool.standalone)throw Error('Missing dedicated calculator route');
+const origin='https://chambersofak.in',canonical=origin+tool.standalone;
+const schemas=[
+ {'@context':'https://schema.org','@type':'WebPage','@id':canonical,name:title,description,url:canonical,inLanguage:'en-IN',isPartOf:{'@type':'WebSite',name:'Chambers of AK',url:origin}},
+ {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Legal tools',item:origin+'/legal-tools.html'},{'@type':'ListItem',position:3,name:heading,item:canonical}]}
+];
+---
+<BaseLayout title={title} description={description}>
+ <Fragment slot="head">
+  <link rel="canonical" href={canonical}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Chambers of AK"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  {schemas.map(s=><script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g,'\\u003c')}/>)}
+ </Fragment>
+ <section class="tools-hero"><div class="wrap">
+  <nav class="calculator-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-tools.html">Legal tools</a><span aria-hidden="true">/</span><span aria-current="page">{heading}</span></nav>
+  <p class="eyebrow">{tool.law}</p><h1>{heading}</h1><p>{intro}</p>
+ </div></section>
+ <div class="wrap section">
+  <div class="calculator-layout">
+   <div><LegalCalculator tool={tool} headingLevel={2}/><p class="calculator-privacy">Calculator inputs stay in your browser; no sign-in or personal information required. Do not include confidential client or transaction identifiers.</p></div>
+   <div class="calculator-guide"><slot/></div>
+  </div>
+  <div class="calculator-disclaimer"><p><strong>Important:</strong> General legal information and indicative arithmetic only; not legal advice or solicitation. This tool does not determine eligibility, limitation, liability or the amount a forum may award. Verify the documents, applicable law, rate records and orders independently. <a href="/disclaimer.html">Full disclaimer</a>.</p></div>
+ </div>
+</BaseLayout>

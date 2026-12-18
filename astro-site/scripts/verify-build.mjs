@@ -12,7 +12,9 @@ for(const term of ['Colour &amp; typography','Practice-area cards','Legal insigh
 assert.match(await readFile(new URL('robots.txt',root),'utf8'),/Disallow: \/\s*$/);
 assert.match(await readFile(new URL('_headers',root),'utf8'),/X-Robots-Tag: noindex, nofollow/);
 const entries=await readdir(root);
-for(const name of ['docs','tools','preview','.github','package.json','src','migration','design'])assert.ok(!entries.includes(name),'Unexpected public file: '+name);
+for(const name of ['docs','preview','.github','package.json','src','migration','design'])assert.ok(!entries.includes(name),'Unexpected public file: '+name);
+// SEO-030: tools is a generated public route directory, never a copy of developer scripts.
+assert.deepEqual((await readdir(new URL('tools/',root))).sort(),['msme-interest-calculator.html','msme-payment-due-date-calculator.html']);
 console.log('AK-003 static output and preview safety checks passed.');
 
 const home=await readFile(new URL('index.html',root),'utf8');
@@ -82,6 +84,15 @@ console.log('AK-007: '+guids.length+' RSS entries and '+locs.length+' sitemap ro
 for(const p of ["about.html","case-enquiry.html","contact.html","courts.html","disclaimer.html","document-checklists.html","faq.html","privacy-policy.html","process.html","terms.html"]){const html=await readFile(new URL(p,root),'utf8');assert.match(html,/name="robots" content="noindex,nofollow"/);assert.ok(html.includes('href="'+inventory.origin+'/'+p+'"'));assert.ok(locs.includes(inventory.origin+'/'+p));}
 const tools=await readFile(new URL('legal-tools.html',root),'utf8');for(const id of ['msme-due','msme-interest','section34','cheque','deposit','rera'])assert.ok(tools.includes('data-tool="'+id+'"'));assert.ok(locs.includes(inventory.origin+'/legal-tools.html'));
 for(const url of inventory.sitemap)assert.ok(locs.includes(url),'Missing original sitemap route '+url);
+for(const [route,id] of [['msme-interest-calculator','msme-interest'],['msme-payment-due-date-calculator','msme-due']]){
+ const path='/tools/'+route+'.html',url=inventory.origin+path,html=await readFile(new URL(path.slice(1),root),'utf8');
+ assert.ok(locs.includes(url),'Missing calculator sitemap '+url);
+ assert.ok(html.includes('href="'+url+'"'),'Missing calculator canonical '+url);
+ assert.match(html,/name="robots" content="noindex,nofollow"/);
+ assert.ok(html.includes('data-tool="'+id+'"')&&tools.includes('href="'+path+'"'));
+ assert.ok(tools.includes('id="'+id+'"'),'Legacy fragment removed');
+ assert.ok(!guids.includes(url),'Calculator leaked into article RSS');
+}
 await import('./test-calculations.mjs');
 const iprPath='/practice/intellectual-property.html',iprUrl=inventory.origin+iprPath;
 const ipr=await readFile(new URL('practice/intellectual-property.html',root),'utf8');

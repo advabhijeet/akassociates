@@ -35,3 +35,6 @@ await Promise.all([page.waitForResponse(r=>r.url().startsWith('https://www.googl
 await page.locator('[data-analytics-settings]').click();await Promise.all([page.waitForEvent('load'),page.locator('[data-analytics-deny]').click()]);assert.equal(tags,2);assert.ok(await page.locator('[data-analytics-choice]').isHidden());assert.equal(await page.evaluate(()=>localStorage.getItem('ak-analytics-choice-v1')),'deny');
 console.log('Production browser UI: mocked failure and success, explicit send, consent, analytics event privacy and withdrawal passed. No external calls sent.');
 }finally{await browser.close();}
+
+// SEO-030: shared calculator and dedicated-page regression gate.
+await import('./test-msme-calculator-pages.mjs');

@@ -11,6 +11,8 @@ export async function GET(){
  const routes=new Map<string,string|undefined>();
  for(const url of inventory.sitemap){const p=new URL(url).pathname;if(["/about.html","/case-enquiry.html","/contact.html","/courts.html","/disclaimer.html","/document-checklists.html","/faq.html","/privacy-policy.html","/process.html","/terms.html"].includes(p)||p==='/'||p==='/practice.html'||p==='/legal-updates.html'||/^\/(practice|services)\//.test(p))routes.set(url,dates.get(url));}
  routes.set(origin+'/legal-tools.html',undefined);
+ routes.set(origin+'/tools/msme-interest-calculator.html',undefined);
+ routes.set(origin+'/tools/msme-payment-due-date-calculator.html',undefined);
  routes.set(origin+'/practice/intellectual-property.html',undefined);
  for(const a of articles)routes.set(a.canonical,a.nativeId?a.modified.slice(0,10):dates.get(a.canonical)||a.modified.slice(0,10));
  if(process.env.AK_BUILD_TARGET==='production'){

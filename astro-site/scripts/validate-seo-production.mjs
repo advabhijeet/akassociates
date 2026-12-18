@@ -44,7 +44,7 @@ export async function validateProduction({dir='dist-production',overrides=new Ma
  check(locs.length>0&&urlSet.size===locs.length,'/sitemap.xml','Empty sitemap or duplicate loc');
  check(Object.keys(manifest.urls).length===urlSet.size&&Object.keys(manifest.urls).every(u=>urlSet.has(u)),'/sitemap.xml','Sitemap and release manifest URL sets differ');
  const inventory=JSON.parse(await readFile(new URL('../migration/legacy-inventory.json',import.meta.url),'utf8'));
- for(const u of [...inventory.sitemap,origin+'/legal-tools.html'])check(urlSet.has(u),'/sitemap.xml','Missing migrated canonical '+u);
+ for(const u of [...inventory.sitemap,origin+'/legal-tools.html',origin+'/tools/msme-interest-calculator.html',origin+'/tools/msme-payment-due-date-calculator.html'])check(urlSet.has(u),'/sitemap.xml','Missing migrated canonical '+u);
  const pages=new Map(),titles=new Map(),descriptions=new Map();
  for(const url of urlSet){
   let u;try{u=new URL(url);}catch{check(false,url,'Invalid sitemap URL');continue;}
@@ -119,6 +119,18 @@ export async function validateProduction({dir='dist-production',overrides=new Ma
  const hubUrl=origin+'/practice/msme-disputes.html';
  const hub=pages.get(hubUrl)?.doc;
  const hubLinks=new Set(hub?querySelectorAll(hub,'a[href]').map(n=>{try{return new URL(attr(n,'href'),hubUrl).href;}catch{return '';}}):[]);
+ const toolHub=origin+'/legal-tools.html';
+ const section15=origin+'/updates/msme-45-days-payment-rule.html',section16=origin+'/updates/section-16-msmed-act-compound-interest.html';
+ function linked(from,to){
+  const doc=pages.get(from)?.doc;
+  return !!doc&&querySelectorAll(doc,'a[href]').some(n=>{try{return new URL(attr(n,'href'),from).href===to;}catch{return false;}});
+ }
+ for(const [url,guide] of [[origin+'/tools/msme-interest-calculator.html',section16],[origin+'/tools/msme-payment-due-date-calculator.html',section15]]){
+  for(const parent of [hubUrl,toolHub,guide]){
+   check(linked(parent,url),parent,'Missing calculator link '+url);
+   check(linked(url,parent),url,'Missing reciprocal resource link '+parent);
+  }
+ }
  counts.msmeHubArticles=0;
  for(const [url,{doc,path}] of pages){
   if(!article(path))continue;
