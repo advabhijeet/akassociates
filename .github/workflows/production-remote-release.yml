@@ -1,0 +1,157 @@
+name: Manually requested production release
+on:
+  push:
+    branches: [ops/production-release]
+    paths: ['.github/production-release-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: chambers-of-ak-production-remote
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/ops/production-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      target: ${{ steps.request.outputs.target }}
+      baseline: ${{ steps.request.outputs.baseline }}
+      canonicals: ${{ steps.request.outputs.canonicals }}
+      articles: ${{ steps.request.outputs.articles }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Validate the explicit release request and green production CI
+        id: request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          request=.github/production-release-request.json
+          target=$(jq -er '.approved_commit | select(type=="string" and test("^[a-f0-9]{40}$"))' "$request")
+          baseline=$(jq -er '.expected_live_release | select(type=="string" and test("^[a-f0-9]{40}$"))' "$request")
+          canonicals=$(jq -er '.expected_canonicals | select(type=="number" and .>0 and .==floor)' "$request")
+          articles=$(jq -er '.expected_articles | select(type=="number" and .>0 and .==floor)' "$request")
+          test "$target" != "$baseline"
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$target"
+          test "$(curl -fsS --max-time 25 https://chambersofak.in/release-manifest.json | jq -er .release)" = "$baseline"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/production-candidate.yml/runs?head_sha=$target&event=push&status=success" |
+            jq -e --arg sha "$target" '.workflow_runs | any(.head_sha==$sha and .head_branch=="astro-migration" and .conclusion=="success")'
+          printf 'target=%s\nbaseline=%s\ncanonicals=%s\narticles=%s\n' "$target" "$baseline" "$canonicals" "$articles" >> "$GITHUB_OUTPUT"
+          printf 'Validated approved commit %s (live baseline %s); expected %s canonicals and %s articles.\n' "$target" "$baseline" "$canonicals" "$articles"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.target }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild the explicit approved commit without deploy credentials
+        working-directory: candidate/astro-site
+        env:
+          TARGET: ${{ steps.request.outputs.target }}
+          CANONICALS: ${{ steps.request.outputs.canonicals }}
+          ARTICLES: ${{ steps.request.outputs.articles }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          npm ci --no-audit --no-fund
+          npm run build:production
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const m=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(m.release,process.env.TARGET);
+          assert.equal(Object.keys(m.urls).length,Number(process.env.CANONICALS));
+          assert.equal((readFileSync('dist-production/feed.xml','utf8').match(/<item>/g)||[]).length,Number(process.env.ARTICLES));
+          const c=JSON.parse(readFileSync('wrangler.production.jsonc','utf8'));
+          assert.equal(c.name,'chambers-of-ak-production');
+          assert.equal(c.account_id,'0a7afd23d15b4dd57a315e35331e510b');
+          assert.equal(c.main,'deployment/production-worker.mjs');
+          assert.deepEqual(c.assets,{directory:'dist-production',binding:'ASSETS',html_handling:'none',not_found_handling:'none',run_worker_first:true});
+          assert.equal(c.workers_dev,false);assert.equal(c.preview_urls,false);
+          assert.ok(!c.route&&!c.routes&&!c.env);
+          console.log('Exact production release verified; awaiting owner review on protected environment.');
+          NODE
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/ops/production-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production-remote
+      url: https://chambersofak.in
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.verify.outputs.target }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild exact approved commit and recheck baseline
+        working-directory: astro-site
+        env:
+          TARGET: ${{ needs.verify.outputs.target }}
+          BASELINE: ${{ needs.verify.outputs.baseline }}
+          CANONICALS: ${{ needs.verify.outputs.canonicals }}
+          ARTICLES: ${{ needs.verify.outputs.articles }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$TARGET"
+          test "$(curl -fsS --max-time 25 https://chambersofak.in/release-manifest.json | jq -er .release)" = "$BASELINE"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/production-candidate.yml/runs?head_sha=$TARGET&event=push&status=success" |
+            jq -e --arg sha "$TARGET" '.workflow_runs | any(.head_sha==$sha and .head_branch=="astro-migration" and .conclusion=="success")'
+          npm ci --no-audit --no-fund
+          npm run build:production
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const m=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(m.release,process.env.TARGET);
+          assert.equal(Object.keys(m.urls).length,Number(process.env.CANONICALS));
+          assert.equal((readFileSync('dist-production/feed.xml','utf8').match(/<item>/g)||[]).length,Number(process.env.ARTICLES));
+          const c=JSON.parse(readFileSync('wrangler.production.jsonc','utf8'));
+          assert.equal(c.name,'chambers-of-ak-production');
+          assert.equal(c.account_id,'0a7afd23d15b4dd57a315e35331e510b');
+          assert.equal(c.main,'deployment/production-worker.mjs');
+          assert.deepEqual(c.assets,{directory:'dist-production',binding:'ASSETS',html_handling:'none',not_found_handling:'none',run_worker_first:true});
+          assert.equal(c.workers_dev,false);assert.equal(c.preview_urls,false);
+          assert.ok(!c.route&&!c.routes&&!c.env);
+          NODE
+          npx --yes wrangler@4.175.0 --version
+          git diff --exit-code
+      - name: Deploy exact candidate to the existing production Worker
+        working-directory: astro-site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: '0a7afd23d15b4dd57a315e35331e510b'
+          TARGET: ${{ needs.verify.outputs.target }}
+          BASELINE: ${{ needs.verify.outputs.baseline }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$TARGET"
+          test "$(curl -fsS --max-time 25 https://chambersofak.in/release-manifest.json | jq -er .release)" = "$BASELINE"
+          npx --yes wrangler@4.175.0 deploy --config wrangler.production.jsonc
+      - name: Confirm expected release is live (no indexing)
+        env:
+          TARGET: ${{ needs.verify.outputs.target }}
+          CANONICALS: ${{ needs.verify.outputs.canonicals }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 15 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json | jq -e --arg sha "$TARGET" --argjson count "$CANONICALS" '.release==$sha and (.urls|length)==$count'; then
+              echo 'Exact release now live. Independent live audit and separate indexing approval still required.'
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Expected release not visible; no indexing requested.'
+          exit 1
