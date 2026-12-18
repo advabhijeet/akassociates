@@ -1,0 +1,62 @@
+name: LU-005 owner-approved exact URL IndexNow notification
+on:
+  push:
+    branches: [notify/lu-005-indexnow]
+    paths: ['.github/workflows/indexnow-lu-005.yml']
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-lu-005
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/notify/lu-005-indexnow' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 141dc6e2fb85f41ff64b8ad1fa322a2457cf42d0
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cd55eb06607385a1dd33c3de69981f73337ab87d
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild previous verified release
+        working-directory: baseline/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Rebuild exact live release
+        working-directory: candidate/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Assert one new canonical and exact approved scope; dry run
+        working-directory: candidate/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const a=JSON.parse(readFileSync('../../baseline/astro-site/dist-production/release-manifest.json'));
+          const b=JSON.parse(readFileSync('dist-production/release-manifest.json'));
+          const url='https://chambersofak.in/updates/hotel-room-tv-music-licence-india.html';
+          assert.equal(a.release,'141dc6e2fb85f41ff64b8ad1fa322a2457cf42d0');
+          assert.equal(b.release,'cd55eb06607385a1dd33c3de69981f73337ab87d');
+          assert.equal(Object.keys(a.urls).length,122);
+          assert.equal(Object.keys(b.urls).length,123);
+          assert.deepEqual(Object.keys(b.urls).filter(u=>!Object.hasOwn(a.urls,u)),[url]);
+          assert.ok(Object.keys(a.urls).every(u=>Object.hasOwn(b.urls,u)));
+          writeFileSync('lu-005-scope.json',JSON.stringify([url]));
+          NODE
+          node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope lu-005-scope.json
+      - name: Notify IndexNow once for approved LU-005 canonical only
+        working-directory: candidate/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: 'YES'
+        run: node scripts/indexnow-production.mjs ../../baseline/astro-site/dist-production/release-manifest.json --scope lu-005-scope.json --send
