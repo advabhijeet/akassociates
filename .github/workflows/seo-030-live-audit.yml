@@ -1,0 +1,217 @@
+name: SEO-030 independent production audit
+on:
+  push:
+    branches: [audit/seo-030-live]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AK_EXPECTED_RELEASE: 59e17b68ce07ba432ce61cee958dfe3307a56536
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 59e17b68ce07ba432ce61cee958dfe3307a56536
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Independently build the approved production candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$AK_EXPECTED_RELEASE"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify exact live release, all canonicals and discovery with GET only
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='dist-production',origin='https://chambersofak.in';
+          const newPaths=['/tools/msme-interest-calculator.html','/tools/msme-payment-due-date-calculator.html'];
+          const linkedPaths=['/legal-tools.html','/updates/section-16-msmed-act-compound-interest.html','/updates/msme-45-days-payment-rule.html','/practice/msme-disputes.html'];
+          const get=(p,accept='text/html')=>fetch(new URL(p,origin),{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-live-SEO030-audit/1.0'}});
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          assert.equal(expected.release,process.env.AK_EXPECTED_RELEASE);
+          assert.equal(Object.keys(expected.urls).length,125);
+          let manifest;
+          for(let i=0;i<30;i++){
+           try{const res=await get('/release-manifest.json','application/json');if(res.ok){manifest=await res.json();if(manifest.release===expected.release)break;}}catch(e){console.log(String(e));}
+           await new Promise(r=>setTimeout(r,10000));
+          }
+          assert.deepEqual(manifest,expected,'Exact approved release manifest');
+          const checks=[];
+          async function check(name,fn){try{await fn();checks.push({name,pass:true});console.log('PASS '+name);}catch(e){checks.push({name,pass:false,error:String(e)});console.error('FAIL '+name+' '+e);}}
+          async function exact(p,accept='text/html',local=p){
+           const r=await get(p,accept),b=Buffer.from(await r.arrayBuffer());
+           assert.equal(r.status,200,p);assert.deepEqual(b,readFileSync(root+local),p+' bytes mismatch');return {r,b};
+          }
+          await check('125 canonical pages return HTTP 200 and exact approved HTML hashes',async()=>{
+           const entries=Object.entries(expected.urls);
+           for(let i=0;i<entries.length;i+=5)await Promise.all(entries.slice(i,i+5).map(async([url,sha])=>{
+            const r=await get(url);assert.equal(r.status,200,url);assert.match(r.headers.get('content-type')||'',/^text\/html\b/i);assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);assert.equal(hash(Buffer.from(await r.arrayBuffer())),sha,url);
+           }));
+          });
+          await check('New pages indexable, canonical and precise content',async()=>{
+           for(const p of newPaths){
+           const {r,b}=await exact(p);const h=b.toString();assert.equal(hash(b),expected.urls[origin+p]);assert.ok(h.includes('rel="canonical" href="'+origin+p+'"')||h.includes('href="'+origin+p+'" rel="canonical"'));assert.ok(h.includes('name="robots" content="index,follow"'));assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);assert.ok(h.includes('Worked example'));
+           const redirect=await get(p.replace(/\.html$/,''));assert.equal(redirect.status,301);assert.equal(redirect.headers.get('location'),origin+p);
+           }
+          });
+          await check('Four linked existing pages identical to validated candidate',async()=>{
+           for(const p of linkedPaths)await exact(p);
+          });
+          await check('125-entry sitemap includes both tools; 79 article RSS items',async()=>{
+           const {b:s}=await exact('/sitemap.xml','*/*');const {b:f}=await exact('/feed.xml','*/*');
+           assert.equal((s.toString().match(/<loc>/g)||[]).length,125);
+           for(const p of newPaths)assert.ok(s.toString().includes('<loc>'+origin+p+'</loc>'));
+           assert.equal((f.toString().match(/<item>/g)||[]).length,79);
+          });
+          await check('Robots permits calculator crawling and references sitemap; developer scripts not served',async()=>{
+           const {b}=await exact('/robots.txt','text/plain');assert.doesNotMatch(b.toString(),/^Disallow:\s*\/tools(?:\/|$)/im);
+           assert.ok(b.toString().includes(origin+'/sitemap.xml'));
+           assert.equal((await get('/tools/validate-insights-registry.js')).status,404);
+          });
+          await check('Release unchanged after live audit',async()=>{
+           const r=await get('/release-manifest.json','application/json');assert.equal(r.status,200);assert.deepEqual(await r.json(),expected);
+          });
+          const report={release:expected.release,canonicalUrls:Object.keys(expected.urls).length,articles:79,checks};
+          console.log(JSON.stringify(report,null,2));writeFileSync('seo030-live-audit.json',JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'Live audit failed');
+          NODE
+      - name: Install test-only browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Public live calculator browser regression (GET only)
+        run: |
+          cat > scripts/seo030-live-test.mjs <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          import {readFile,stat,mkdir,readdir} from 'node:fs/promises';
+          import {resolve,sep,extname} from 'node:path';
+          const origin='https://chambersofak.in',root=resolve('dist-production'),qa=resolve('qa-calculators');
+          const duePath='/tools/msme-payment-due-date-calculator.html',interestPath='/tools/msme-interest-calculator.html';
+          const hub='/legal-tools.html';
+          const pages=[
+           {path:interestPath,id:'msme-interest',title:'MSME Interest Calculator – Section 16 MSMED Act | Chambers of AK',heading:'MSME Delayed Payment Interest Calculator',description:'Calculate MSME delayed-payment interest under Section 16 of the MSMED Act using three times the RBI Bank Rate and monthly compounding.'},
+           {path:duePath,id:'msme-due',title:'MSME Payment Due Date & 45-Day Calculator | Chambers of AK',heading:'MSME Payment Due Date Calculator',description:'Calculate MSME payment deadlines under Section 15 of the MSMED Act, including the appointed day, written payment terms and statutory 45-day ceiling.'}
+          ];
+          assert.deepEqual((await readdir(resolve(root,'tools'))).sort(),['msme-interest-calculator.html','msme-payment-due-date-calculator.html']);
+          const browser=await chromium.launch();
+          await mkdir(qa,{recursive:true});
+          const checkList=[];
+          async function routeContext(ctx){
+           await ctx.route('**/*',async route=>{
+           const req=route.request(),u=new URL(req.url());
+           if(u.origin!==origin || req.method()!=='GET')return route.abort();
+           return route.continue();
+           });
+          }
+          async function storage(page){return page.evaluate(()=>({local:Object.entries(localStorage).sort(),session:Object.entries(sessionStorage).sort()}));}
+          async function noOverflow(page,width){const [client,scroll]=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);assert.ok(scroll<=client+2,'Overflow at '+width+'px: '+page.url()+' '+scroll+' > '+client);}
+          async function goto(page,p){
+           const r=await page.goto(origin+p);assert.equal(r?.status(),200,p);
+           const consent=page.locator('[data-analytics-deny]');if(await consent.isVisible())await consent.click();
+           await page.waitForLoadState('networkidle');
+          }
+          async function calculate(page,id,values,expected){
+           const form=page.locator('form[data-tool="'+id+'"]');
+           const result=form.locator('[data-result]');
+           assert.equal(await form.count(),1);await form.locator('fieldset:not([disabled])').waitFor({state:'attached'});
+           const beforeUrl=page.url(),beforeStorage=await storage(page),network=[];
+           const capture=r=>{const u=new URL(r.url());if(u.origin!==origin||r.method()!=='GET'||['xhr','fetch'].includes(r.resourceType()))network.push(r.method()+' '+r.url());};
+           page.on('request',capture);
+           try{
+            for(const [key,value] of Object.entries(values))await form.locator('[name="'+key+'"]').fill(value);
+            assert.equal(await result.isVisible(),false);
+            await form.getByRole('button',{name:'Calculate',exact:true}).click();
+            await result.waitFor({state:'visible'});
+            const body=await result.innerText();
+            for(const fragment of expected)assert.ok(body.includes(fragment),id+' expected '+fragment+' in '+body);
+            await form.getByRole('button',{name:'Reset',exact:true}).click();
+            assert.equal(await result.isVisible(),false);
+            const inputs=await form.locator('input').evaluateAll(ns=>ns.map(n=>n.value));assert.ok(inputs.every(v=>v===''),'Reset did not clear '+id);
+            assert.equal(page.url(),beforeUrl);assert.deepEqual(await storage(page),beforeStorage);assert.deepEqual(network,[],'Calculator transmitted data');
+           }finally{page.off('request',capture);}
+          }
+          const dueFields={acceptance:'2026-01-01'},interestFields={principal:'100000',rate:'6',start:'2026-01-01',end:'2026-02-01'};
+          try{
+           for(const width of [1440,390]){
+            const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:'light',reducedMotion:'reduce'});await routeContext(ctx);
+            const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+            for(const p of pages){
+             await goto(page,p.path);
+             assert.equal(await page.title(),p.title);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('h1').innerText(),p.heading);
+             assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),p.description);
+             assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),origin+p.path);
+             assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'index,follow');
+             assert.equal(await page.locator('form[data-tool]').count(),1);
+             await noOverflow(page,width);
+             if(p.id==='msme-interest'){
+              await calculate(page,p.id,interestFields,['₹1,500.00','₹1,01,500.00','18','31']);
+              await calculate(page,p.id,{...interestFields,end:'2025-12-31'},['End must follow start']);
+             }else{
+              await calculate(page,p.id,dueFields,['16 Jan 2026','17 Jan 2026','15 Feb 2026']);
+              await calculate(page,p.id,{...dueFields,agreed:'2026-03-01'},['15 Feb 2026','16 Feb 2026']);
+              await calculate(page,p.id,{...dueFields,agreed:'2026-01-10'},['10 Jan 2026','11 Jan 2026']);
+              await calculate(page,p.id,{...dueFields,agreed:'2025-12-31'},['Agreed date cannot precede acceptance']);
+             }
+             // Confirm changing an input invalidates old results; retain keyboard-ready labels.
+             const form=page.locator('form[data-tool="'+p.id+'"]'),values=p.id==='msme-interest'?interestFields:dueFields;
+             for(const [key,value] of Object.entries(values))await form.locator('[name="'+key+'"]').fill(value);
+             await form.getByRole('button',{name:'Calculate',exact:true}).focus();await page.keyboard.press('Enter');await form.locator('[data-result]').waitFor({state:'visible'});
+             await noOverflow(page,width);
+             await page.screenshot({path:resolve(qa,p.id+'-'+width+'.png'),fullPage:true});
+             await form.locator('[name="'+(p.id==='msme-interest'?'principal':'acceptance')+'"]').fill(p.id==='msme-interest'?'200000':'2026-01-02');
+             assert.equal(await form.locator('[data-result]').isVisible(),false);
+             await form.getByRole('button',{name:'Reset',exact:true}).click();
+             await page.locator('[data-theme-toggle]').click();
+             assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await noOverflow(page,width);
+             await page.screenshot({path:resolve(qa,p.id+'-'+width+'-dark.png'),fullPage:true});
+             await page.locator('[data-theme-toggle]').click();
+             checkList.push(p.id+' exact metadata, valid/error cases, keyboard, privacy, reset, responsive light/dark at '+width+'px');
+            }
+            await goto(page,hub+'#msme-due');assert.equal(await page.locator('article#msme-due').count(),1);
+            assert.equal(await page.locator('form[data-tool]').count(),6);
+            await calculate(page,'msme-due',dueFields,['16 Jan 2026','17 Jan 2026']);
+            await page.goto(origin+hub+'#msme-interest');assert.equal(await page.locator('article#msme-interest').count(),1);
+            await calculate(page,'msme-interest',interestFields,['₹1,500.00','₹1,01,500.00']);
+            await calculate(page,'section34',{start:'2026-01-31'},['30 Apr 2026','30 May 2026']);
+            await calculate(page,'cheque',{info:'2026-01-01',sent:'2026-01-10',served:'2026-01-12'},['31 Jan 2026','27 Jan 2026','28 Jan 2026','28 Feb 2026']);
+            await calculate(page,'deposit',{award:'100000',paid:'10000'},['₹75,000.00','₹65,000.00']);
+            await calculate(page,'rera',{principal:'100000',rate:'10',start:'2025-01-01',end:'2026-01-01'},['₹10,000.00','₹1,10,000.00']);
+            const ck=page.locator('[data-checklist]').first();
+            await ck.locator('input').first().check();assert.match(await ck.locator('[data-count]').innerText(),/^1 of/);
+            await ck.getByRole('button',{name:'Clear checklist'}).click();assert.match(await ck.locator('[data-count]').innerText(),/^0 of/);
+            for(const s of ['checklists','glossary','official'])assert.equal(await page.locator('#'+s).count(),1);
+            for(const p of pages)assert.ok(await page.locator('a[href="'+p.path+'"]').count()>0);
+            await noOverflow(page,width);assert.deepEqual(errors,[]);
+            checkList.push('All six hub calculators, old fragments, checklists and resources passed at '+width+'px');
+            await ctx.close();
+           }
+           const ctx=await browser.newContext({javaScriptEnabled:false});await routeContext(ctx);const page=await ctx.newPage();
+           for(const p of [hub,...pages.map(x=>x.path)]){
+            assert.equal((await page.goto(origin+p))?.status(),200);assert.ok(await page.locator('form[data-tool] button[type=submit]').first().isDisabled());
+            if(p!==hub)assert.ok((await page.locator('main').innerText()).includes('Worked example'));
+           }
+           await ctx.close();checkList.push('No JavaScript: substantive content accessible and form submission disabled');
+           console.log(JSON.stringify({checks:checkList,pass:true},null,2));
+          }finally{await browser.close();}
+          NODE
+          node scripts/seo030-live-test.mjs
+          rm scripts/seo030-live-test.mjs
+      - name: Confirm release unchanged after browser checks
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://chambersofak.in/release-manifest.json",{headers:{"Cache-Control":"no-cache"}});assert.equal(r.status,200);assert.equal((await r.json()).release,process.env.AK_EXPECTED_RELEASE)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo030-live-audit
+          path: |
+            astro-site/seo030-live-audit.json
+            astro-site/qa-calculators/
