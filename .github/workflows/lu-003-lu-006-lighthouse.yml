@@ -1,0 +1,75 @@
+name: LU-003 LU-006 focused Lighthouse
+on:
+  push:
+    branches: [audit/lu-003-lu-006-lighthouse]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    env:
+      AK_LIGHTHOUSE_LOCAL: 1
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cb4da3c11ee3e69026ac65b7c5bccfed03b804c0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Verify and build exact preview
+        run: |
+          test "$(git rev-parse HEAD)" = "cb4da3c11ee3e69026ac65b7c5bccfed03b804c0"
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Desktop and mobile Lighthouse on both new articles
+        run: |
+          cat > scripts/lu-lighthouse-only.mjs <<'NODE'
+          import {spawnSync} from 'node:child_process';
+          import {mkdir,readFile,writeFile} from 'node:fs/promises';
+          const local=process.env.AK_LIGHTHOUSE_LOCAL==='1';
+          const origin=local?'http://127.0.0.1:4173':'https://chambers-of-ak-url-preview.abhikr917.workers.dev';
+          const pages={'lu-003':'/updates/special-educator-tet-requirement-india.html','lu-006':'/updates/rti-exemption-criminal-trial-section-8-1-h.html'};
+          await mkdir('qa-lighthouse',{recursive:true});
+          const results=[];
+          async function measure(name,path,mode,attempt){
+           const output='qa-lighthouse/'+name+'-'+mode+'-'+attempt+'.json';
+           const args=['--yes','lighthouse@13.6.0',origin+path,'--quiet','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--only-categories=performance,accessibility,best-practices','--output=json','--output-path='+output];
+           if(mode==='desktop')args.push('--preset=desktop');
+           const r=spawnSync('npx',args,{stdio:'inherit',timeout:180000});
+           if(r.status!==0)return {attempt,error:'Lighthouse exit '+r.status};
+           const j=JSON.parse(await readFile(output,'utf8'));
+           const scores=Object.fromEntries(Object.entries(j.categories).map(([k,v])=>[k,Math.round(v.score*100)]));
+           const audits=Object.values(j.audits).filter(a=>a.score!==null&&a.score<1).map(a=>({id:a.id,title:a.title,score:a.score,displayValue:a.displayValue}));
+           const shifts=j.audits['layout-shifts']?.details?.items||j.audits['cls-culprits-insight']?.details?.items||[];
+           const diagnostics=Object.fromEntries(['long-tasks','bootup-time','mainthread-work-breakdown','third-party-summary'].map(k=>[k,j.audits[k]?.details?.items?.slice(0,10)||[]]));
+           return {attempt,scores,LCP:j.audits['largest-contentful-paint']?.numericValue,CLS:j.audits['cumulative-layout-shift']?.numericValue,TBT:j.audits['total-blocking-time']?.numericValue,shifts:shifts.slice(0,5),audits,diagnostics};
+          }
+          const median=values=>[...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];
+          for(const [name,path] of Object.entries(pages))for(const mode of ['mobile','desktop']){
+           // Predeclared sampling: three independent homepage mobile runs, one everywhere else.
+           const count=name==='home'&&mode==='mobile'?3:1;
+           const samples=[];
+           for(let i=1;i<=count;i++)samples.push(await measure(name,path,mode,i));
+           if(samples.some(s=>s.error)){results.push({name,mode,error:'One or more samples failed',samples});continue;}
+           const scores={performance:median(samples.map(s=>s.scores.performance)),accessibility:Math.min(...samples.map(s=>s.scores.accessibility)),'best-practices':Math.min(...samples.map(s=>s.scores['best-practices']))};
+           results.push({name,mode,scores,LCP:median(samples.map(s=>s.LCP)),CLS:Math.max(...samples.map(s=>s.CLS)),TBT:median(samples.map(s=>s.TBT)),samples});
+          }
+          await writeFile('qa-lighthouse/summary.json',JSON.stringify(results,null,2));
+          console.log(JSON.stringify(results.map(({samples,...r})=>({...r,samples:samples.map(s=>({attempt:s.attempt,scores:s.scores,CLS:s.CLS,TBT:s.TBT,error:s.error}))})),null,2));
+          const home=results.find(r=>r.name==='home'&&r.mode==='mobile');
+          console.log('Mobile homepage diagnostic samples: '+JSON.stringify(home?.samples?.map(s=>({attempt:s.attempt,diagnostics:s.diagnostics,audits:s.audits})),null,2));
+          if(results.some(r=>r.error||(local&&(r.CLS>0.1||r.scores?.performance<90||r.scores?.accessibility<90))))process.exitCode=1;
+          NODE
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/tmp/ak-lighthouse-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; rm -f scripts/lu-lighthouse-only.mjs' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/lu-lighthouse-only.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lu-003-lu-006-lighthouse
+          path: astro-site/qa-lighthouse/
