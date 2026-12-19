@@ -1,0 +1,76 @@
+name: SEO-030 scoped IndexNow submission
+on:
+  push:
+    branches: [audit/seo-030-indexnow]
+    paths: [.github/workflows/seo-030-indexnow.yml]
+permissions:
+  contents: read
+concurrency:
+  group: seo030-indexnow-exact-release
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cd55eb06607385a1dd33c3de69981f73337ab87d
+          path: prior
+      - uses: actions/checkout@v4
+        with:
+          ref: 59e17b68ce07ba432ce61cee958dfe3307a56536
+          path: current
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Build prior exact release manifest
+        working-directory: prior/astro-site
+        run: |
+          test "$(git rev-parse HEAD)" = "cd55eb06607385a1dd33c3de69981f73337ab87d"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Build approved and live release
+        working-directory: current/astro-site
+        run: |
+          test "$(git rev-parse HEAD)" = "59e17b68ce07ba432ce61cee958dfe3307a56536"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify scope before submission
+        working-directory: current/astro-site
+        run: |
+          cp ../../prior/astro-site/dist-production/release-manifest.json /tmp/seo030-prior.json
+          printf '%s\n' '["https://chambersofak.in/tools/msme-interest-calculator.html","https://chambersofak.in/tools/msme-payment-due-date-calculator.html"]' > /tmp/seo030-scope.json
+          node scripts/indexnow-production.mjs /tmp/seo030-prior.json --scope /tmp/seo030-scope.json | tee /tmp/seo030-dry-run.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const result=JSON.parse(readFileSync('/tmp/seo030-dry-run.json','utf8'));
+          const scope=JSON.parse(readFileSync('/tmp/seo030-scope.json','utf8'));
+          const before=JSON.parse(readFileSync('/tmp/seo030-prior.json','utf8'));
+          const after=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(result.mode,'dry run');
+          assert.equal(result.release,'59e17b68ce07ba432ce61cee958dfe3307a56536');
+          assert.equal(before.release,'cd55eb06607385a1dd33c3de69981f73337ab87d');
+          assert.equal(Object.keys(before.urls).length,123);
+          assert.equal(Object.keys(after.urls).length,125);
+          assert.deepEqual(result.changed.sort(),scope.sort());
+          assert.deepEqual(result.removed,[]);
+          assert.deepEqual(result.allRemoved,[]);
+          for(const url of scope)assert.ok(!(url in before.urls)&&url in after.urls);
+          NODE
+      - name: Submit only the two explicitly owner-approved URLs
+        if: github.run_attempt == 1
+        working-directory: current/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: YES
+        run: |
+          set -o pipefail
+          node scripts/indexnow-production.mjs /tmp/seo030-prior.json --scope /tmp/seo030-scope.json --send | tee /tmp/seo030-send.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo030-scoped-indexnow-report
+          path: |
+            /tmp/seo030-dry-run.json
+            /tmp/seo030-send.log
