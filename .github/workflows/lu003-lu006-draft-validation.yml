@@ -1,0 +1,61 @@
+name: LU-003 LU-006 independent draft isolation
+on:
+  push:
+    branches: [audit/lu003-lu006-draft-validation]
+permissions:
+  contents: read
+jobs:
+  draft:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ref: 781417e3cef043a8ae5747da6ec88da1bb0189a8
+            slug: special-educator-tet-requirement-india
+          - ref: 9a7800e96312f1643c7ba37a3b85fec876474a3b
+            slug: rti-exemption-criminal-trial-section-8-1-h
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 59e17b68ce07ba432ce61cee958dfe3307a56536
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: draft
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Rebuild existing baseline
+        working-directory: baseline/astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Strict draft build and source isolation
+        working-directory: draft/astro-site
+        env:
+          DRAFT_SLUG: ${{ matrix.slug }}
+          EXACT_SHA: ${{ matrix.ref }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXACT_SHA"
+          grep -Fx "draft: true" "src/content/articles/$DRAFT_SLUG.md"
+          npm ci --no-audit --no-fund
+          npm run build:production
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          const dir='dist-production',prior='../../baseline/astro-site/dist-production';
+          const slug=process.env.DRAFT_SLUG;
+          const old=JSON.parse(readFileSync(prior+'/release-manifest.json','utf8'));
+          const current=JSON.parse(readFileSync(dir+'/release-manifest.json','utf8'));
+          assert.equal(current.release,process.env.EXACT_SHA);
+          assert.equal(Object.keys(current.urls).length,125);
+          assert.deepEqual(current.urls,old.urls,'Draft must not change published HTML');
+          assert.deepEqual(readFileSync(dir+'/feed.xml'),readFileSync(prior+'/feed.xml'));
+          assert.deepEqual(readFileSync(dir+'/sitemap.xml'),readFileSync(prior+'/sitemap.xml'));
+          assert.equal((readFileSync(dir+'/feed.xml','utf8').match(/<item>/g)||[]).length,79);
+          assert.equal(existsSync(dir+'/updates/'+slug+'.html'),false);
+          assert.equal(existsSync(dir+'/_ak-markdown/updates/'+slug+'.html.md'),false);
+          console.log('Draft '+slug+' excluded; 125 canonical public HTML hashes, sitemap and 79-article feed unchanged.');
+          NODE
