@@ -1,0 +1,134 @@
+name: SEO-021 SEO-015 SEO-016 exact-release verification
+on:
+  push:
+    branches: [audit/seo-021-015-016-20261220]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 03bc8b28c01920ca7969723a1db344231f8081b1
+          path: exact
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Exact independent production build and mock preview gates
+        working-directory: exact/astro-site
+        run: |
+          npm ci --no-fund --no-audit
+          npm run build:production
+          node scripts/test-production.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-pdf-release.mjs
+      - name: Manifest-derived GET-only live regression and PDF policy observations
+        working-directory: exact/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {parse} from 'ultrahtml';
+          import {querySelectorAll} from 'ultrahtml/selector';
+          import {decodeHTML} from 'entities';
+          const origin='https://chambersofak.in';
+          const root='dist-production', sha=b=>createHash('sha256').update(b).digest('hex');
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          assert.equal(expected.release,'03bc8b28c01920ca7969723a1db344231f8081b1');
+          const get=(url,method='GET')=>fetch(new URL(url,origin),{method,redirect:'manual',signal:AbortSignal.timeout(25000),headers:{'User-Agent':'Chambers-of-AK-SEO-verification/1.0','Cache-Control':'no-cache',Accept:'*/*'}});
+          const live=async()=>{const r=await get('/release-manifest.json');assert.equal(r.status,200);assert.deepEqual(await r.json(),expected,'Exact pinned production manifest');};
+          await live();
+          const urls=Object.keys(expected.urls);assert.equal(urls.length,131);
+          const source=readFileSync('deployment/worker.mjs','utf8');
+          const aliases=JSON.parse(source.match(/new Map\(Object\.entries\((\{[^\n]+\})\)\)/)[1]);
+          const tests=[], add=(group,start,target,max)=>tests.push({group,start,target,max});
+          for(const url of urls){
+           const p=new URL(url).pathname;
+           add('http',url.replace('https:','http:'),url,2);
+           add('www',url.replace(origin,'https://www.chambersofak.in'),url,1);
+           add('http-www',url.replace(origin,'http://www.chambersofak.in'),url,2);
+           if(p.endsWith('.html')){add('extensionless',origin+p.slice(0,-5),url,1);add('trailing-slash',origin+p.slice(0,-5)+'/',url,1);}
+          }
+          for(const [p,t] of Object.entries(aliases)){
+           add('retired',origin+p,origin+t,1);add('retired-extensionless',origin+p.slice(0,-5),origin+t,1);
+           add('retired-trailing',origin+p.slice(0,-5)+'/',origin+t,1);
+           add('retired-query',origin+p+'?utm_source=seo-audit',origin+t+'?utm_source=seo-audit',1);
+          }
+          for(const [p,t,max] of [['/index.html','/',1],['/index.html?utm_source=seo-audit','/?utm_source=seo-audit',1],['/practice?utm_source=seo-audit','/practice.html?utm_source=seo-audit',1],['/legal-updates.html?tag=MSME','/legal-updates.html?tag=MSME',0],['/tools/msme-interest-calculator?audit=1','/tools/msme-interest-calculator.html?audit=1',1],['/tools/msme-payment-due-date-calculator/?audit=1','/tools/msme-payment-due-date-calculator.html?audit=1',1]])add('explicit',origin+p,origin+t,max);
+          const redirects=[];
+          async function run(t){
+           let cur=t.start;const seen=new Set(),chain=[];
+           try{
+            for(let i=0;i<6;i++){
+             assert.ok(!seen.has(cur),'loop');seen.add(cur);
+             const r=await get(cur);const loc=r.headers.get('location');chain.push({url:cur,status:r.status,location:loc});
+             if([301,302,303,307,308].includes(r.status)){
+              assert.ok([301,308].includes(r.status),'nonpermanent redirect');assert.ok(loc,'missing Location');if(r.body)await r.body.cancel();
+              const next=new URL(loc,cur);assert.ok(['http:','https:'].includes(next.protocol)&&['chambersofak.in','www.chambersofak.in'].includes(next.hostname),'unexpected destination');cur=next.href;continue;
+             }
+             assert.equal(r.status,200);assert.equal(cur,t.target);assert.ok(chain.length-1<=t.max,'excess hops');
+             const canonical=new URL(cur);canonical.search='';canonical.hash='';
+             const body=Buffer.from(await r.arrayBuffer());
+             assert.equal(sha(body),expected.urls[canonical.href],'canonical HTML hash');
+             assert.match(r.headers.get('content-type')||'',/^text\/html\b/i);
+             assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);
+             const links=querySelectorAll(parse(body.toString()),'link[rel="canonical"]');
+             assert.equal(links.length,1);assert.equal(links[0].attributes.href,canonical.href);
+             redirects.push({...t,chain,pass:true});return;
+            }
+            throw Error('redirect limit exceeded');
+           }catch(e){redirects.push({...t,chain,pass:false,error:String(e.message||e)});}
+          }
+          for(let i=0;i<tests.length;i+=6)await Promise.all(tests.slice(i,i+6).map(run));
+          const report={release:expected.release,canonicalCount:urls.length,redirects,checks:[],pdfObservations:[]};
+          const check=async(id,name,fn)=>{try{const details=await fn();report.checks.push({id,name,pass:true,details});}catch(e){report.checks.push({id,name,pass:false,error:String(e.message||e)});}};
+          const docs=new Map(urls.map(u=>[u,parse(readFileSync(root+(new URL(u).pathname==='/'?'/index.html':new URL(u).pathname),'utf8'))]));
+          const referrers=p=>urls.filter(u=>querySelectorAll(docs.get(u),'a[href]').some(a=>{try{return new URL(decodeHTML(a.attributes.href),u).href===origin+p}catch{return false}}));
+          const blocked=async p=>{const r=await get(p);assert.equal(r.status,404,p);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i,p);if(r.body)await r.body.cancel();};
+          for(const p of ['/qa-seo-021-nonexistent-route','/qa-seo-021-nonexistent-route.html','/qa-seo-021-nonexistent-route/','/_ak-markdown/index.html.md','/_ak-library-pdf-index.json','/library-pdf-source/','/assets/docs/library/not-approved.pdf'])await check('SEO-021','Guard: '+p,()=>blocked(p));
+          const released=JSON.parse(readFileSync('src/data/library-release.json','utf8'));
+          const records=JSON.parse(readFileSync('src/data/library-records.json','utf8'));
+          for(const record of records.filter(x=>!released.records.some(y=>y.id===x.id)))await check('SEO-021','Withheld library route inaccessible: '+record.id,async()=>{const p='/library/'+record.slug+'.html';assert.ok(!expected.urls[origin+p]);await blocked(p);});
+          const sitemap=await get('/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();
+          assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),[...urls].sort());
+          const feed=await get('/feed.xml');assert.equal(feed.status,200);const rss=await feed.text();assert.equal((rss.match(/<item>/g)||[]).length,85);
+          for(const p of ['/tools/msme-interest-calculator.html','/tools/msme-payment-due-date-calculator.html'])await check('SEO-021','Dedicated calculator canonical '+p,async()=>{assert.ok(expected.urls[origin+p]);const r=await get(p);assert.equal(r.status,200);assert.equal(sha(Buffer.from(await r.arrayBuffer())),expected.urls[origin+p]);});
+          for(const p of ['/design-system.html','/design-system','/design-system/'])await check('SEO-016','Intentional production 404 '+p,()=>blocked(p));
+          await check('SEO-016','Design system absent from sitemap, production output and public links',async()=>{
+           assert.ok(!xml.includes('/design-system'));assert.ok(!existsSync(root+'/design-system.html'));
+           assert.ok(!urls.some(u=>new URL(u).pathname.includes('design-system')));
+           for(const p of ['/design-system.html','/design-system','/design-system/'])assert.deepEqual(referrers(p),[]);
+           assert.ok(existsSync('dist/design-system.html'));assert.match(readFileSync('dist/design-system.html','utf8'),/noindex,nofollow/i);
+          });
+          const index=JSON.parse(readFileSync(root+'/_ak-library-pdf-index.json','utf8'));
+          const judgmentPaths=['/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf','/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf'];
+          for(const p of [...judgmentPaths,...index.files.map(f=>f.path)])await check('SEO-015','PDF delivery and discovery '+p,async()=>{
+           const lib=index.files.find(f=>f.path===p);const expectedBytes=readFileSync(root+p);
+           const r=await get(p);const body=Buffer.from(await r.arrayBuffer());const h=await get(p,'HEAD');
+           const refs=referrers(p);
+           const details={path:p,status:r.status,headStatus:h.status,type:r.headers.get('content-type'),robots:r.headers.get('x-robots-tag'),link:r.headers.get('link'),disposition:r.headers.get('content-disposition'),cache:r.headers.get('cache-control'),bytes:body.length,sha256:sha(body),refs,sitemap:xml.includes(origin+p),rss:rss.includes(origin+p)};
+           report.pdfObservations.push(details);
+           assert.equal(r.status,200);assert.equal(h.status,200);assert.match(details.type||'',/^application\/pdf\b/i);assert.match(h.headers.get('content-type')||'',/^application\/pdf\b/i);
+           assert.equal(body.subarray(0,5).toString(),'%PDF-');assert.equal(sha(body),sha(expectedBytes));assert.equal((await h.arrayBuffer()).byteLength,0);
+           assert.ok(!details.sitemap&&!details.rss);assert.ok(refs.length,'no discoverable HTML reference');
+           if(lib){assert.equal(sha(body),lib.sha256??sha(expectedBytes));assert.equal(body.length,lib.byteLength);assert.match(details.robots||'',/noindex/i);assert.equal(details.link,'<'+origin+lib.canonical+'>; rel="canonical"');assert.match(details.cache||'',/no-store/i);assert.ok(refs.includes(origin+lib.canonical));await blocked(p+'?audit=1');}
+           else if(details.link&&/rel=["']?canonical/i.test(details.link)){const canonical=details.link.match(/<([^>]+)>/)?.[1];assert.ok(canonical===origin+p||refs.includes(canonical),'unrelated PDF canonical');}
+           return details;
+          });
+          await check('SEO-021','Production manifest unchanged after audit',live);
+          const groups={};for(const r of redirects){const g=groups[r.group]??={pass:0,fail:0};g[r.pass?'pass':'fail']++}
+          const failed=[...redirects,...report.checks].filter(r=>!r.pass);
+          report.summary={groups,redirectTotal:redirects.length,redirectPassed:redirects.filter(r=>r.pass).length,checks:report.checks.length,failed:failed.length};
+          writeFileSync('../../seo-regression-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify({release:report.release,...report.summary,failures:failed.slice(0,25),checks:report.checks,pdfObservations:report.pdfObservations},null,2));
+          assert.equal(failed.length,0,'Inspect report before any closure');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-021-015-016-report
+          path: seo-regression-report.json
+          if-no-files-found: warn
