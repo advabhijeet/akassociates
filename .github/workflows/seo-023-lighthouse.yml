@@ -1,0 +1,38 @@
+name: SEO-023 exact-candidate Lighthouse (no deploy or indexing)
+on:
+  push:
+    branches: [audit/seo-023-lighthouse-20261220]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d21ac4621c11786ed216dc1fa6443b4fcb91a68c
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = d21ac4621c11786ed216dc1fa6443b4fcb91a68c
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Measure exact checked-out build (no deployment race)
+        env:
+          AK_LIGHTHOUSE_LOCAL: '1'
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/tmp/ak-lighthouse-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/lighthouse-staging.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-staging
+          path: astro-site/qa-lighthouse/
