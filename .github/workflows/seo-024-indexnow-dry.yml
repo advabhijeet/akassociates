@@ -1,0 +1,66 @@
+name: SEO-024 consolidated scoped indexing dry run only
+on:
+  push:
+    branches: [audit/seo-024-indexnow-dry-run-20261221]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d21ac4621c11786ed216dc1fa6443b4fcb91a68c
+          path: prior
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 460d35adda18534d23b63fad239195d4714fe376
+          path: current
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Independently build prior live baseline
+        working-directory: prior/astro-site
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "d21ac4621c11786ed216dc1fa6443b4fcb91a68c"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Independently build exact approved final candidate
+        working-directory: current/astro-site
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "460d35adda18534d23b63fad239195d4714fe376"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Compare all manifest changes and seven proposed notification URLs only (no send)
+        working-directory: current/astro-site
+        run: |
+          set -euo pipefail
+          cp ../../prior/astro-site/dist-production/release-manifest.json /tmp/seo024-prior.json
+          printf '%s\n' '["https://chambersofak.in/updates/commercial-suit-filing-procedure-delhi.html","https://chambersofak.in/updates/section-12a-commercial-courts-pre-institution-mediation.html","https://chambersofak.in/updates/haryana-msefc-filing-procedure-msme-delayed-payment.html","https://chambersofak.in/updates/diac-arbitration-filing-procedure-delhi.html","https://chambersofak.in/updates/delhi-rera-complaint-filing-procedure.html","https://chambersofak.in/updates/up-rera-complaint-filing-procedure.html","https://chambersofak.in/updates/hrera-gurugram-complaint-filing-procedure.html"]' > /tmp/seo024-scope.json
+          node scripts/indexnow-production.mjs /tmp/seo024-prior.json --scope /tmp/seo024-scope.json | tee /tmp/seo024-dry-run.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const result=JSON.parse(readFileSync('/tmp/seo024-dry-run.json','utf8'));
+          const scope=JSON.parse(readFileSync('/tmp/seo024-scope.json','utf8'));
+          const before=JSON.parse(readFileSync('/tmp/seo024-prior.json','utf8'));
+          const after=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(result.mode,'dry run');assert.equal(result.release,'460d35adda18534d23b63fad239195d4714fe376');assert.equal(before.release,'d21ac4621c11786ed216dc1fa6443b4fcb91a68c');
+          assert.equal(Object.keys(before.urls).length,131);assert.equal(Object.keys(after.urls).length,136);
+          assert.deepEqual(result.changed.sort(),[...scope].sort());assert.deepEqual(result.removed,[]);assert.deepEqual(result.allRemoved,[]);
+          for(const u of scope.slice(0,2))assert.ok(u in before.urls&&u in after.urls&&before.urls[u]!==after.urls[u],u);
+          for(const u of scope.slice(2))assert.ok(!(u in before.urls)&&u in after.urls,u);
+          console.log('Five new canonical articles + two substantively revised existing canonical articles; all other changed hashes excluded. No submission.');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo024-indexing-scope-dry-run
+          path: |
+            /tmp/seo024-scope.json
+            /tmp/seo024-dry-run.json
