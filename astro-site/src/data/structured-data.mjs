@@ -9,7 +9,7 @@ export function author(name){
  if(name==='Abhijeet Kumar')return {'@type':'Person','@id':advocateId,name,url:origin+'/about.html'};
  return {'@type':'Person',name};
 }
-export const page=(url,name,description,type='WebPage',extra={})=>({'@context':ctx,'@type':type,'@id':url,name,description,url,inLanguage:'en-IN',isPartOf:{'@id':websiteId},publisher:publisher(),...extra});
+export const page=(url,name,description,type='WebPage',extra={})=>({'@context':ctx,'@type':type,'@id':url,name,description:description.trim(),url,inLanguage:'en-IN',isPartOf:{'@id':websiteId},publisher:publisher(),...extra});
 export const breadcrumbs=(url,items)=>({'@context':ctx,'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:items.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
 export const itemList=(id,items)=>({'@type':'ItemList','@id':id,numberOfItems:items.length,itemListElement:items.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,url}))});
 export const libraryUrl=origin+'/legal-library.html';

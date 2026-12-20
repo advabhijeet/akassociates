@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {articles} from './insights';
 import inventory from '../../migration/legacy-inventory.json';
 import {decodeHTML} from 'entities';
-import {author,publisher,schemaJson} from './structured-data.mjs';
+import {author,publisher,breadcrumbs,schemaJson} from './structured-data.mjs';
 const origin='https://chambersofak.in';
 const root=resolve(process.cwd(),'..');
 const localPaths=new Set(['/', '/legal-updates.html', '/tools/msme-interest-calculator.html', '/tools/msme-payment-due-date-calculator.html', ...["about.html","case-enquiry.html","contact.html","courts.html","disclaimer.html","document-checklists.html","faq.html","privacy-policy.html","process.html","terms.html"].map(p=>'/'+p), ...inventory.routes.filter(r=>/^(practice|services|updates)\//.test(r.source)||r.source==='practice.html').map(r=>r.path),...articles.map(a=>'/'+a.href)]);
@@ -41,8 +41,8 @@ function head(source:string,articleMain=''){
    // Keep original schema dates; historical conflicts are reported, not redated.
    post.mainEntityOfPage=canonical;
   }
-  const crumb=schemas.find(s=>s['@type']==='BreadcrumbList');
-  if(crumb)crumb['@id']=canonical+'#breadcrumb';
+  const crumbIndex=schemas.findIndex(s=>s['@type']==='BreadcrumbList');
+  if(crumbIndex!==-1)schemas[crumbIndex]=breadcrumbs(canonical,[['Home',origin+'/'],['Legal Insights',origin+'/legal-updates.html'],[heading||post?.headline,canonical]]);
   const faqIndex=schemas.findIndex(s=>s['@type']==='FAQPage');
   if(faqIndex!==-1){
    // Rebuild existing FAQ markup from explicit visible questions and answers only.
