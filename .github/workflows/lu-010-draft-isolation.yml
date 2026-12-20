@@ -1,0 +1,45 @@
+name: LU-010 draft isolation
+on:
+  push:
+    branches: [audit/lu-010-draft-isolation]
+permissions:
+  contents: read
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          ref: 788fcbd284e9fd49b9e95a68960b07aa2aa1fd15
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Build exact live source and private draft
+        run: |
+          for dir in baseline candidate; do
+            (cd "$dir/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Verify no public output change or draft leak
+        working-directory: candidate/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,existsSync} from 'node:fs';
+          const orig='../../baseline/astro-site/dist-production',cur='dist-production',slug='registered-office-shift-pending-insolvency-appeal';
+          const a=JSON.parse(readFileSync(orig+'/release-manifest.json','utf8')),b=JSON.parse(readFileSync(cur+'/release-manifest.json','utf8'));
+          assert.equal(a.release,'cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a');assert.equal(b.release,'788fcbd284e9fd49b9e95a68960b07aa2aa1fd15');
+          assert.equal(Object.keys(a.urls).length,130);assert.deepEqual(b.urls,a.urls);
+          for (const f of ['sitemap.xml','feed.xml']) assert.deepEqual(readFileSync(orig+'/'+f),readFileSync(cur+'/'+f));
+          assert.equal((readFileSync(cur+'/feed.xml','utf8').match(/<item>/g)||[]).length,84);
+          assert.ok(!Object.keys(b.urls).some(u=>u.includes(slug)));
+          assert.ok(!existsSync(cur+'/updates/'+slug+'.html'));
+          assert.ok(!existsSync(cur+'/_ak-markdown/updates/'+slug+'.html.md'));
+          console.log('PASS all 130 canonical hashes unchanged; sitemap/RSS byte-identical, 84 articles, draft HTML/Markdown absent');
+          NODE
+          npm run test:seo
