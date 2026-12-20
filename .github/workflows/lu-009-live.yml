@@ -1,0 +1,130 @@
+name: LU-009 independent production audit
+on:
+  push:
+    branches: [audit/lu-009-live]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AK_EXPECTED_RELEASE: cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Independently rebuild exact approved candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$AK_EXPECTED_RELEASE"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify exact public HTML, Markdown, images and discovery via GET
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const origin='https://chambersofak.in',root='dist-production',pages=[{"slug":"property-settlement-future-transfer-ownership","title":"Does a Property Settlement Transfer Ownership Immediately?","seo":"Property Settlement and Transfer of Ownership | Chambers of AK","desc":"Understand when property settlement terms promise a future deed rather than transfer title, and how stamp duty, registration and specific performance differ.","citation":"2026 INSC 1387","source":"43318_2025_10_1501_77279_Judgement_17-Dec-2026.pdf","heroSha":"8895c71dfad0417dd5b2a1465688aef5ce6cdc2d","cardSha":"75d9664f0ef8b08aa70688be2b80a71ba46aad5a"}];
+          const get=(p,accept='text/html')=>fetch(new URL(p,origin),{redirect:'manual',signal:AbortSignal.timeout(25000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-Legal-Watch-live-audit/1.0'}});
+          const sha256=b=>createHash('sha256').update(b).digest('hex');
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          assert.equal(expected.release,'cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a');assert.equal(Object.keys(expected.urls).length,130);
+          let manifest;
+          for(let i=0;i<30;i++){try{const r=await get('/release-manifest.json','application/json');if(r.ok){manifest=await r.json();if(manifest.release===expected.release)break;}}catch(e){console.log(String(e));}await new Promise(r=>setTimeout(r,10000));}
+          assert.deepEqual(manifest,expected,'Exact approved release manifest');
+          const checks=[];
+          async function check(name,fn){try{await fn();checks.push({name,pass:true});console.log('PASS '+name);}catch(e){checks.push({name,pass:false,error:String(e)});console.error('FAIL '+name+' '+e);}}
+          async function exact(p,accept='text/html',local=p){const r=await get(p,accept),b=Buffer.from(await r.arrayBuffer());assert.equal(r.status,200,p);assert.deepEqual(b,readFileSync(root+local),p+' bytes mismatch');return {r,b};}
+          await check('130 canonical URLs HTTP 200 with exact approved HTML hash',async()=>{const entries=Object.entries(expected.urls);for(let i=0;i<entries.length;i+=5)await Promise.all(entries.slice(i,i+5).map(async([url,sha])=>{const r=await get(url);assert.equal(r.status,200,url);assert.match(r.headers.get('content-type')||'',/^text\/html\b/i);assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);assert.equal(sha256(Buffer.from(await r.arrayBuffer())),sha,url);}));});
+          await check('New articles exact HTML, indexability, legal citations and official sources',async()=>{for(const p of pages){const path='/updates/'+p.slug+'.html',url=origin+path,{r,b}=await exact(path),h=b.toString();assert.ok(h.includes('href="'+url+'"'));assert.ok(h.includes('name="robots" content="index,follow"'));assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);assert.ok(h.includes(p.citation));assert.ok(h.includes(p.source));assert.ok(h.includes('the_registration_act%2C_1908.pdf'));assert.ok(h.includes('Act_No_60_of_1958_13-03-2026.pdf'));assert.ok(h.includes('A1963-47.pdf'));assert.match(h,/"@type"\s*:\s*"BlogPosting"/);assert.match(h,/"@type"\s*:\s*"BreadcrumbList"/);const m=await exact(path,'text/markdown','/_ak-markdown'+path+'.md');assert.match(m.r.headers.get('content-type')||'',/^text\/markdown\b/i);assert.ok(m.b.toString().includes(p.citation));}});
+          await check('Approved hero and card assets served byte-identically',async()=>{for(const p of pages){for(const [f,sha] of [['/assets/img/citadel/citadel-thumb-'+p.slug+'.jpg',p.heroSha],['/assets/img/citadel/cards/citadel-thumb-'+p.slug+'-640.jpg',p.cardSha]]){const {r,b}=await exact(f,'image/jpeg');assert.match(r.headers.get('content-type')||'',/^image\/jpeg\b/i);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),sha);}}});
+          await check('Canonical sitemap and RSS exact, 130 URLs and 84 articles, addition discoverable',async()=>{const {b:s}=await exact('/sitemap.xml','*/*');const {b:f}=await exact('/feed.xml','*/*');assert.equal((s.toString().match(/<loc>/g)||[]).length,130);assert.equal((f.toString().match(/<item>/g)||[]).length,84);for(const p of pages){assert.ok(s.toString().includes('<loc>'+origin+'/updates/'+p.slug+'.html</loc>'));assert.match(s.toString(),/property-settlement-future-transfer-ownership\.html<\/loc>\s*<lastmod>2026-12-20/);assert.ok(f.toString().includes(origin+'/updates/'+p.slug+'.html'));}for(const [live,local] of [['/','/index.html'],['/legal-updates.html','/legal-updates.html']]){const {b}=await exact(live,'text/html',local);for(const p of pages){assert.ok(b.toString().includes('/updates/'+p.slug+'.html'));assert.ok(b.toString().includes('citadel-thumb-'+p.slug+'-640.jpg'));}}});
+          await check('Public robots unchanged from candidate; no draft routes; SEO-030 preserved',async()=>{await exact('/robots.txt','text/plain');assert.equal((await get('/updates/publishing-example.html')).status,404);for(const p of ['/tools/msme-interest-calculator.html','/tools/msme-payment-due-date-calculator.html','/legal-tools.html'])await exact(p);});
+          await check('Exact production release remains stable after all checks',async()=>{const r=await get('/release-manifest.json','application/json');assert.equal(r.status,200);assert.deepEqual(await r.json(),expected);});
+          const report={release:expected.release,canonicalUrls:130,articles:84,checks};console.log(JSON.stringify(report,null,2));writeFileSync('lu-live-audit.json',JSON.stringify(report,null,2));assert.ok(checks.every(c=>c.pass),'Independent live audit failure');
+          NODE
+      - name: Install test-only browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Actual public article browser checks (GET only)
+        run: |
+          cat > scripts/lu-live-test.mjs <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          import {readFile,mkdir} from 'node:fs/promises';
+          import {resolve,extname,sep} from 'node:path';
+          import {createHash} from 'node:crypto';
+          const pages=[{"slug":"property-settlement-future-transfer-ownership","title":"Does a Property Settlement Transfer Ownership Immediately?","seo":"Property Settlement and Transfer of Ownership | Chambers of AK","desc":"Understand when property settlement terms promise a future deed rather than transfer title, and how stamp duty, registration and specific performance differ.","citation":"2026 INSC 1387","source":"43318_2025_10_1501_77279_Judgement_17-Dec-2026.pdf","heroSha":"8895c71dfad0417dd5b2a1465688aef5ce6cdc2d","cardSha":"75d9664f0ef8b08aa70688be2b80a71ba46aad5a"}];
+          const origin='https://chambersofak.in',root=resolve('dist-production'),qa=resolve('qa-legal-watch');
+          const file=p=>resolve(root,'.'+(p==='/'?'/index.html':p));
+          const html=p=>readFile(file(p),'utf8');
+          const manifest=JSON.parse(await html('/release-manifest.json'));
+          assert.equal(manifest.release,'cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a');
+          assert.equal(Object.keys(manifest.urls).length,130);
+          const sitemap=await html('/sitemap.xml'),feed=await html('/feed.xml');
+          assert.equal((sitemap.match(/<loc>/g)||[]).length,130);
+          assert.equal((feed.match(/<item>/g)||[]).length,84);
+          const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon','.json':'application/json'};
+          await mkdir(qa,{recursive:true});
+          const browser=await chromium.launch(); 
+          try {
+           for(const width of [1440,390]){
+            const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:'light',reducedMotion:'reduce'});
+            await ctx.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(u.origin!==origin||req.method()!=='GET')return route.abort();return route.continue();});
+            const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            for(const p of pages){
+             const path='/updates/'+p.slug+'.html',url=origin+path,hero='/assets/img/citadel/citadel-thumb-'+p.slug+'.jpg',card='/assets/img/citadel/cards/citadel-thumb-'+p.slug+'-640.jpg';
+             assert.ok(sitemap.includes('<loc>'+url+'</loc>'));assert.ok(feed.includes(url));assert.ok(manifest.urls[url]);
+             const h=await html(path);assert.ok(h.includes(p.citation));assert.ok(h.includes(p.source));assert.ok(h.includes('the_registration_act%2C_1908.pdf'));assert.ok(h.includes('Act_No_60_of_1958_13-03-2026.pdf'));assert.ok(h.includes('A1963-47.pdf'));
+             assert.equal(createHash('sha256').update(h).digest('hex'),manifest.urls[url]);
+             for(const [f,sha] of [[hero,p.heroSha],[card,p.cardSha]]){const bytes=await readFile(file(f));assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha);}
+             assert.equal((await page.goto(url))?.status(),200);
+             const consent=page.locator('[data-analytics-deny]');if(await consent.isVisible())await consent.click();
+             const notice=page.locator('[data-ack]');if(await notice.isVisible())await notice.click();
+             assert.equal(await page.title(),p.seo);assert.equal(await page.locator('h1').count(),1);assert.equal((await page.locator('h1').innerText()).trim(),p.title);
+             assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),p.desc);
+             assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),url);
+             assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
+             assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),url);
+             assert.ok((await page.locator('meta[property="og:image"]').getAttribute('content')).endsWith(hero));
+             const entities=await page.locator('script[type="application/ld+json"]').evaluateAll(ns=>ns.flatMap(n=>{const v=JSON.parse(n.textContent);return Array.isArray(v)?v:v['@graph']||[v];}));
+             const article=entities.find(x=>x['@type']==='BlogPosting');assert.ok(article);assert.ok(String(article.datePublished).startsWith('2026-12-20'));assert.ok(String(article.dateModified).startsWith('2026-12-20'));assert.ok(entities.some(x=>x['@type']==='BreadcrumbList'));
+             assert.ok(await page.locator('main').innerText().then(t=>t.includes(p.citation)));
+             await page.waitForFunction(hero=>Array.from(document.images).some(im=>im.currentSrc.endsWith(hero)&&im.complete&&im.naturalWidth===1200&&im.naturalHeight===675),hero);
+             const img=page.locator('img[src$="'+hero+'"]');assert.ok((await img.first().getAttribute('alt'))?.length>20);
+             const dimension=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
+             assert.ok(dimension[1]<=dimension[0]+2,p.slug+' overflow '+width);
+             for(const href of ['/','/legal-updates.html']) {const linked=await html(href);assert.ok(linked.includes(path));assert.ok(linked.includes(card));}
+             const md=await readFile(file('/_ak-markdown'+path+'.md'),'utf8');assert.ok(md.includes(p.citation));assert.ok(md.includes(p.title));
+             await page.screenshot({path:resolve(qa,p.slug+'-'+width+'.png'),fullPage:true});
+             await page.locator('[data-theme-toggle]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+             await page.screenshot({path:resolve(qa,p.slug+'-'+width+'-dark.png'),fullPage:true});
+             await page.locator('[data-theme-toggle]').click();
+             console.log('PASS '+p.slug+' '+width+'px exact metadata, JSON-LD, approved artwork, source references, discovery, Markdown, light/dark and overflow');
+            }
+            assert.deepEqual(errors,[]);
+            await ctx.close();
+           }
+          }finally{await browser.close();}
+          NODE
+          node scripts/lu-live-test.mjs
+          rm scripts/lu-live-test.mjs
+      - name: Confirm exact release unchanged after browser test
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict";const r=await fetch("https://chambersofak.in/release-manifest.json",{headers:{"Cache-Control":"no-cache"}});assert.equal(r.status,200);assert.equal((await r.json()).release,process.env.AK_EXPECTED_RELEASE)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legal-watch-live-audit
+          path: |
+            astro-site/lu-live-audit.json
+            astro-site/qa-legal-watch/
