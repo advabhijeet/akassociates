@@ -126,6 +126,10 @@ export const officeComponentCSS=`
 .main .summary-cards .card{display:flex;flex-direction:column;gap:6px;min-width:0}
 .main .summary-value{font-size:clamp(18px,2.2vw,26px);line-height:1.3;overflow-wrap:anywhere;color:var(--ink)}
 .main .summary-cards a{font-size:12px;color:var(--ui-link);text-underline-offset:3px}
+.main .summary-cards a.summary-card-link{font-size:inherit;color:inherit;text-decoration:none;min-height:100%;cursor:pointer}
+.main .summary-cards a.summary-card-link:hover{background:var(--ui-surface-muted);border-color:var(--ui-link)}
+.main .summary-cards a.summary-card-link:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+.main .summary-cards a.summary-card-link .summary-value{color:var(--ink)}
 .main .summary-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .main .summary-list li{border:1px solid var(--line);border-radius:var(--ui-radius);padding:14px;min-width:0}
 .main .summary-entry{display:flex;align-items:start;justify-content:space-between;gap:12px}
