@@ -1,0 +1,107 @@
+name: SEO-024 Phase I independent live verification
+on:
+  push:
+    branches: [audit/seo-024-phase-i-live-20261221]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: astro-site
+    env:
+      AK_EXPECTED_RELEASE: 13ed5e47f4f0bdfdd93f474b6afca89afe94eaf0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 13ed5e47f4f0bdfdd93f474b6afca89afe94eaf0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Independently rebuild exact candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$AK_EXPECTED_RELEASE"
+          npm ci --no-audit --no-fund
+          npm run build:production
+          npm run test:seo
+      - name: Verify live manifest, every canonical and negotiated Markdown, discovery, preview exclusions
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {eligible,markdownPath} from './deployment/markdown-negotiation.mjs';
+          import {createHash} from 'node:crypto';
+          const origin='https://chambersofak.in',root='dist-production';
+          const get=(p,accept='text/html')=>fetch(new URL(p,origin),{redirect:'manual',signal:AbortSignal.timeout(25000),headers:{Accept:accept,'Cache-Control':'no-cache','User-Agent':'Chambers-of-AK-SEO-024 Phase I-live-audit/1.0'}});
+          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
+          assert.equal(expected.release,process.env.AK_EXPECTED_RELEASE);assert.equal(Object.keys(expected.urls).length,133);
+          let r=await get('/release-manifest.json','application/json');assert.equal(r.status,200);assert.deepEqual(await r.json(),expected);
+          const entries=Object.entries(expected.urls);
+          for(let i=0;i<entries.length;i+=5)await Promise.all(entries.slice(i,i+5).map(async([url,sha])=>{const r=await get(url);assert.equal(r.status,200,url);assert.match(r.headers.get('content-type')||'',/^text\/html\b/i);assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);assert.equal(createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex'),sha,url);}));
+          console.log('PASS all 133 exact canonical HTML hashes and indexability');
+          const md=entries.filter(([url])=>eligible(new URL(url).pathname));assert.equal(md.length,96);
+          for(let i=0;i<md.length;i+=5)await Promise.all(md.slice(i,i+5).map(async([url])=>{const path=markdownPath(new URL(url).pathname);const r=await get(url,'text/markdown');assert.equal(r.status,200,url);assert.match(r.headers.get('content-type')||'',/^text\/markdown\b/i);assert.equal(r.headers.get('link'),'<'+url+'>; rel="canonical"');assert.deepEqual(Buffer.from(await r.arrayBuffer()),readFileSync(root+path),url);}));
+          console.log('PASS all 96 exact Markdown bodies');
+          for(const path of ['/sitemap.xml','/feed.xml','/robots.txt']){const r=await get(path,'*/*');assert.equal(r.status,200,path);assert.deepEqual(Buffer.from(await r.arrayBuffer()),readFileSync(root+path),path);}
+          assert.equal((readFileSync(root+'/sitemap.xml','utf8').match(/<loc>/g)||[]).length,133);
+          assert.equal((readFileSync(root+'/feed.xml','utf8').match(/<item>/g)||[]).length,87);
+          for(const p of ['/design-system.html','/updates/publishing-example.html'])assert.equal((await get(p)).status,404,p);
+          const slugs=['haryana-msefc-filing-procedure-msme-delayed-payment','diac-arbitration-filing-procedure-delhi'];
+          const sitemap=readFileSync(root+'/sitemap.xml','utf8'),feed=readFileSync(root+'/feed.xml','utf8');
+          for(const slug of slugs){const url=origin+'/updates/'+slug+'.html';assert.ok(expected.urls[url]);assert.ok(sitemap.includes('<loc>'+url+'</loc>'));assert.ok(feed.includes(url));for(const p of ['/assets/img/citadel/citadel-thumb-'+slug+'.jpg','/assets/img/citadel/cards/citadel-thumb-'+slug+'-640.jpg']){const r=await get(p,'image/jpeg');assert.equal(r.status,200,p);assert.match(r.headers.get('content-type')||'',/^image\/jpeg/i);assert.deepEqual(Buffer.from(await r.arrayBuffer()),readFileSync(root+p),p);}}
+          for(const [path,slug] of [['/practice/msme-disputes.html',slugs[0]],['/updates/arbitration-notice-before-claim.html',slugs[1]]]){const r=await get(path);assert.equal(r.status,200,path);assert.ok((await r.text()).includes(slug+'.html'));}
+          r=await get('/release-manifest.json','application/json');assert.deepEqual(await r.json(),expected);
+          writeFileSync('seo-024-phase-i-live-audit.json',JSON.stringify({release:expected.release,canonicalUrls:133,exactMarkdown:96,rss:87,discoveryExact:true,forbiddenRoutes:2,errors:0},null,2));
+          NODE
+      - name: Install isolated browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Representative live structured data and browser regressions
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const origin='https://chambersofak.in';
+          const pages=['/updates/haryana-msefc-filing-procedure-msme-delayed-payment.html','/updates/diac-arbitration-filing-procedure-delhi.html'];
+          const b=await chromium.launch();
+          try{for(const width of [1440,390]){
+            const ctx=await b.newContext({viewport:{width,height:900},colorScheme:'light',reducedMotion:'reduce'});
+            await ctx.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(u.origin!==origin||req.method()!=='GET')return route.abort();return route.continue();});
+            const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            for(const p of pages){const url=origin+p;assert.equal((await page.goto(url))?.status(),200,p);
+              for(const sel of ['[data-analytics-deny]','[data-ack]']){const loc=page.locator(sel);if(await loc.isVisible())await loc.click();}
+              assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
+              const entities=await page.locator('script[type="application/ld+json"]').evaluateAll(ns=>ns.flatMap(n=>{const v=JSON.parse(n.textContent);return Array.isArray(v)?v:v['@graph']||[v];}));
+              assert.ok(entities.length,p);const flatten=(v)=>v&&typeof v==='object'?(Array.isArray(v)?v.flatMap(flatten):[v,...Object.values(v).flatMap(flatten)]):[];const types=entities.flatMap(flatten).flatMap(e=>e['@type']||[]);
+              if(p==='/legal-library.html'||p==='/legal-tools.html'){assert.ok(types.includes('CollectionPage'),p);assert.ok(types.includes('ItemList'),p);}
+              else if(p.startsWith('/library/'))assert.ok(types.includes('Legislation')||entities.some(e=>e.mainEntity?.['@type']==='Legislation'||e.about?.['@type']==='Legislation'),p);
+              else if(p.startsWith('/tools/'))assert.ok(types.includes('WebApplication'),p);
+              else assert.ok(types.includes('BlogPosting'),p);
+              const article=entities.flatMap(flatten).find(x=>x['@type']==='BlogPosting');assert.ok(article,p);assert.equal(String(article.datePublished).slice(0,10),'2026-12-21');assert.equal(String(article.dateModified).slice(0,10),'2026-12-21');
+              assert.ok(await page.getByRole('heading',{name:'Answer in brief'}).isVisible());const slug=p.split('/').pop().replace('.html','');
+              const hero=page.locator('img[src$="citadel-thumb-'+slug+'.jpg"]').first();
+              assert.ok((await hero.getAttribute('alt'))?.length>20);
+              await page.waitForFunction(slug=>Array.from(document.images).some(im=>im.currentSrc.endsWith('citadel-thumb-'+slug+'.jpg')&&im.complete&&im.naturalWidth===1200&&im.naturalHeight===675),slug);
+              if(slug.startsWith('haryana')){assert.ok((await page.locator('main').innerText()).includes('2023'));assert.ok(await page.locator('a[href="https://msme.haryana.gov.in/state-acts-and-rules/"]').first().isVisible());}
+              else{assert.ok((await page.locator('main').innerText()).includes('Rule 5.1'));assert.ok(await page.locator('a[href="https://dhcdiac.nic.in/wp-content/uploads/2026/04/DIAC-Arbitration-Proceedings-Rules-2023-24-04-2026.pdf"]').isVisible());}
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),p+' light overflow');
+              const toggle=page.locator('[data-theme-toggle]');if(await toggle.isVisible()){await toggle.click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),p+' dark overflow');await toggle.click();}
+              console.log('PASS '+p+' '+width+'px canonical, structured data and overflow');
+            }
+            assert.deepEqual(errors,[]);await ctx.close();
+          }}finally{await b.close();}
+          NODE
+      - name: Confirm stable live release
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict";const r=await fetch("https://chambersofak.in/release-manifest.json",{headers:{"Cache-Control":"no-cache"}});assert.equal(r.status,200);assert.equal((await r.json()).release,process.env.AK_EXPECTED_RELEASE)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-024-phase-i-live-evidence
+          path: astro-site/seo-024-phase-i-live-audit.json
