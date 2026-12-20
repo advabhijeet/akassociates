@@ -1,0 +1,156 @@
+name: LU-009 exact publication candidate
+on:
+  push:
+    branches: [audit/lu-009-publication]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Build and validate exact publication candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a"
+          npm ci --no-audit --no-fund
+          npm run build:production
+          node scripts/test-production.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-emailjs.mjs
+          npm run test:seo
+      - name: Install test-only browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          if [[ "$RUNNER_OS" == Linux ]]; then npx playwright install --with-deps chromium; else npx playwright install chromium; fi
+      - name: Standard and article-specific production browser regressions
+        run: |
+          node scripts/test-production-browser.mjs
+          cat > scripts/lu-article-publication-audit.mjs <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          import {readFile,mkdir} from 'node:fs/promises';
+          import {resolve,extname,sep} from 'node:path';
+          import {createHash} from 'node:crypto';
+          const pages=[{"slug":"property-settlement-future-transfer-ownership","title":"Does a Property Settlement Transfer Ownership Immediately?","seo":"Property Settlement and Transfer of Ownership | Chambers of AK","desc":"Understand when property settlement terms promise a future deed rather than transfer title, and how stamp duty, registration and specific performance differ.","citation":"2026 INSC 1387","source":"43318_2025_10_1501_77279_Judgement_17-Dec-2026.pdf","heroSha":"8895c71dfad0417dd5b2a1465688aef5ce6cdc2d","cardSha":"75d9664f0ef8b08aa70688be2b80a71ba46aad5a"}];
+          const origin='https://chambersofak.in',root=resolve('dist-production'),qa=resolve('qa-legal-watch');
+          const file=p=>resolve(root,'.'+(p==='/'?'/index.html':p));
+          const html=p=>readFile(file(p),'utf8');
+          const manifest=JSON.parse(await html('/release-manifest.json'));
+          assert.equal(manifest.release,'cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a');
+          assert.equal(Object.keys(manifest.urls).length,130);
+          const sitemap=await html('/sitemap.xml'),feed=await html('/feed.xml');
+          assert.equal((sitemap.match(/<loc>/g)||[]).length,130);
+          assert.equal((feed.match(/<item>/g)||[]).length,84);
+          const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon','.json':'application/json'};
+          await mkdir(qa,{recursive:true});
+          const browser=await chromium.launch(); 
+          try {
+           for(const width of [1440,390]){
+            const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:'light',reducedMotion:'reduce'});
+            await ctx.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();const f=file(decodeURIComponent(u.pathname));if(!f.startsWith(root+sep))return route.abort();try{return route.fulfill({status:200,contentType:types[extname(f)]||'application/octet-stream',body:await readFile(f)});}catch{return route.fulfill({status:404});}});
+            const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            for(const p of pages){
+             const path='/updates/'+p.slug+'.html',url=origin+path,hero='/assets/img/citadel/citadel-thumb-'+p.slug+'.jpg',card='/assets/img/citadel/cards/citadel-thumb-'+p.slug+'-640.jpg';
+             assert.ok(sitemap.includes('<loc>'+url+'</loc>'));assert.ok(feed.includes(url));assert.ok(manifest.urls[url]);
+             const h=await html(path);assert.ok(h.includes(p.citation));assert.ok(h.includes(p.source));assert.ok(h.includes('the_registration_act%2C_1908.pdf'));assert.ok(h.includes('Act_No_60_of_1958_13-03-2026.pdf'));assert.ok(h.includes('A1963-47.pdf'));
+             assert.equal(createHash('sha256').update(h).digest('hex'),manifest.urls[url]);
+             for(const [f,sha] of [[hero,p.heroSha],[card,p.cardSha]]){const bytes=await readFile(file(f));assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha);}
+             assert.equal((await page.goto(url))?.status(),200);
+             const consent=page.locator('[data-analytics-deny]');if(await consent.isVisible())await consent.click();
+             const notice=page.locator('[data-ack]');if(await notice.isVisible())await notice.click();
+             assert.equal(await page.title(),p.seo);assert.equal(await page.locator('h1').count(),1);assert.equal((await page.locator('h1').innerText()).trim(),p.title);
+             assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),p.desc);
+             assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),url);
+             assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
+             assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),url);
+             assert.ok((await page.locator('meta[property="og:image"]').getAttribute('content')).endsWith(hero));
+             const entities=await page.locator('script[type="application/ld+json"]').evaluateAll(ns=>ns.flatMap(n=>{const v=JSON.parse(n.textContent);return Array.isArray(v)?v:v['@graph']||[v];}));
+             const article=entities.find(x=>x['@type']==='BlogPosting');assert.ok(article);assert.ok(String(article.datePublished).startsWith('2026-12-20'));assert.ok(String(article.dateModified).startsWith('2026-12-20'));assert.ok(entities.some(x=>x['@type']==='BreadcrumbList'));
+             assert.ok(await page.locator('main').innerText().then(t=>t.includes(p.citation)));
+             await page.waitForFunction(hero=>Array.from(document.images).some(im=>im.currentSrc.endsWith(hero)&&im.complete&&im.naturalWidth===1200&&im.naturalHeight===675),hero);
+             const img=page.locator('img[src$="'+hero+'"]');assert.ok((await img.first().getAttribute('alt'))?.length>20);
+             const dimension=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);
+             assert.ok(dimension[1]<=dimension[0]+2,p.slug+' overflow '+width);
+             for(const href of ['/','/legal-updates.html']) {const linked=await html(href);assert.ok(linked.includes(path));assert.ok(linked.includes(card));}
+             const md=await readFile(file('/_ak-markdown'+path+'.md'),'utf8');assert.ok(md.includes(p.citation));assert.ok(md.includes(p.title));
+             await page.screenshot({path:resolve(qa,p.slug+'-'+width+'.png'),fullPage:true});
+             await page.locator('[data-theme-toggle]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+             await page.screenshot({path:resolve(qa,p.slug+'-'+width+'-dark.png'),fullPage:true});
+             await page.locator('[data-theme-toggle]').click();
+             console.log('PASS '+p.slug+' '+width+'px exact metadata, JSON-LD, approved artwork, source references, discovery, Markdown, light/dark and overflow');
+            }
+            assert.deepEqual(errors,[]);
+            await ctx.close();
+           }
+          }finally{await browser.close();}
+          NODE
+          node scripts/lu-article-publication-audit.mjs
+          rm scripts/lu-article-publication-audit.mjs
+      - name: Fresh unpublished preview (noindex) and browser validation
+        run: |
+          npm run build
+          node scripts/test-browser.mjs
+          for slug in property-settlement-future-transfer-ownership; do grep -q 'name="robots" content="noindex,nofollow"' "dist/updates/$slug.html"; done
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-${{ matrix.os }}
+          path: |
+            astro-site/qa-output/
+            astro-site/qa-calculators/
+            astro-site/qa-legal-watch/
+  delta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9d3d0f5cfcb3acb17002522214058e9962e54c43
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          ref: cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Independent exact builds and content scope
+        shell: bash
+        run: |
+          (cd baseline/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+          (cd candidate/astro-site && npm ci --no-audit --no-fund && npm run build:production)
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const oldRoot='baseline/astro-site/dist-production',newRoot='candidate/astro-site/dist-production';
+          const old=JSON.parse(readFileSync(oldRoot+'/release-manifest.json','utf8')),next=JSON.parse(readFileSync(newRoot+'/release-manifest.json','utf8'));
+          assert.equal(old.release,'9d3d0f5cfcb3acb17002522214058e9962e54c43');assert.equal(next.release,'cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a');
+          assert.equal(Object.keys(old.urls).length,129);assert.equal(Object.keys(next.urls).length,130);
+          const added=Object.keys(next.urls).filter(u=>!(u in old.urls)),removed=Object.keys(old.urls).filter(u=>!(u in next.urls)),changed=Object.keys(old.urls).filter(u=>next.urls[u]!==old.urls[u]);
+          assert.deepEqual(added.sort(),["https://chambersofak.in/updates/property-settlement-future-transfer-ownership.html"]);
+          assert.deepEqual(removed,[]);
+          const oldItems=readFileSync(oldRoot+'/feed.xml','utf8').match(/<item>[\s\S]*?<\/item>/g),newItems=readFileSync(newRoot+'/feed.xml','utf8').match(/<item>[\s\S]*?<\/item>/g);
+          assert.equal(oldItems.length,83);assert.equal(newItems.length,84);
+          assert.ok(oldItems.every(item=>newItems.includes(item)),'Prior RSS items must not change');
+          const report={old:129,new:130,articles:84,added,removed,changedExistingPages:changed};
+          console.log(JSON.stringify(report,null,2));writeFileSync('delta.json',JSON.stringify(report,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-delta
+          path: delta.json
