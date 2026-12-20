@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DisclaimerNotice from '../components/DisclaimerNotice.astro';
 import {getCollection} from 'astro:content';
 import {loadLibraryPdfRelease} from '../data/library-pdf-release.mjs';
+import {libraryInstrument,schemaJson} from '../data/structured-data.mjs';
 
 export async function getStaticPaths(){
  const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&process.env.AK_BUILD_TARGET!=='production';
@@ -28,7 +29,7 @@ const evidence=(v:typeof latest,ids:string[])=>v.sources.filter(s=>ids.includes(
 const facts=[['Reference ID',r.id],['Instrument type',types[r.type]],['Jurisdiction',[...new Set([r.jurisdiction.country,r.jurisdiction.region,r.jurisdiction.forum].filter(Boolean))].join(' · ')],['Issuing authority',r.authority],['Official citation / number',r.officialNumber??'Not established'],['Issue date',date(r.issuedOn)],['Gazette publication',date(r.publishedInGazetteOn)],['Verification date',date(latest.verifiedOn)],['Next scheduled review',date(latest.reviewOn)]];
 ---
 <BaseLayout title={r.title+(publicMode?' | Legal Library | Chambers of AK':' — Legal Library preview | Chambers of AK')} description={r.overview.slice(0,160)}>
- <Fragment slot="head">{publicMode&&<link rel="canonical" href={'https://chambersofak.in/library/'+r.slug+'.html'}/>}</Fragment>
+ <Fragment slot="head">{publicMode&&<><link rel="canonical" href={'https://chambersofak.in/library/'+r.slug+'.html'}/>{libraryInstrument(r,r.overview.slice(0,160)).map(s=><script type="application/ld+json" set:html={schemaJson(s)}/>)}</>}</Fragment>
  <DisclaimerNotice/>
  <header class="instrument-mast"><div class="wrap">
   <nav class="instrument-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-library.html">Legal Library</a><span aria-hidden="true">/</span><span aria-current="page">Document reference</span></nav>

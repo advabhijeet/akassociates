@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LegalCalculator from '../components/LegalCalculator.astro';
 import {tools} from '../data/legal-tools';
+import {toolsDirectory,schemaJson} from '../data/structured-data.mjs';
+const description='General legal calculators, document checklists and glossary for MSME, arbitration, cheque dishonour and RERA matters.';
 import '../styles/legal-tools.css';
 import {loadLibraryRelease} from '../data/library-release.mjs';
 const showLibrary=process.env.AK_BUILD_TARGET==='production'&&loadLibraryRelease().enabled;
@@ -9,8 +11,8 @@ const showLibrary=process.env.AK_BUILD_TARGET==='production'&&loadLibraryRelease
 const checklists=[['MSME',['Udyam certificate and registration date','Purchase/work orders','Invoice-wise statement','Delivery or completion evidence','Ledger and part-payment records','Buyer objections and acknowledgements']],['Arbitration',['Contract and arbitration clause','Invocation notice and service proof','Pleadings and evidence','Orders and signed award','Receipt and Section 33 dates']],['Cheque bounce',['Original cheque','Return memo and information date','Demand notice and dispatch proof','Service proof','Underlying transaction and payment records']],['RERA',['Builder-buyer agreement','Allotment and project details','Payment receipts and ledger','Possession schedule','Correspondence and notices']],['Commercial recovery',['Contract or purchase order','Invoices and ledger','Delivery/service proof','Demand notices and replies']],['Property / Civil',['Title deeds and chain','Mutation and revenue records','Possession and boundary records','Prior orders and notices']]];
 const glossary=[['Appointed day','Day immediately following the expiry of 15 days from acceptance or deemed acceptance under the MSMED Act.'],['MSEFC','Micro and Small Enterprises Facilitation Council.'],['Monthly rests','Periodic capitalization of interest at monthly intervals, subject to the applicable calculation convention.'],['Arbitral award','Decision of an arbitral tribunal, subject to the applicable statutory framework.'],['Limitation','Time period prescribed by law for a proceeding or remedy.'],['Pre-deposit','Deposit required under a statutory provision before the relevant challenge is entertained.']];
 ---
-<BaseLayout title="Legal Calculators & Resources | Chambers of AK" description="General legal calculators, document checklists and glossary for MSME, arbitration, cheque dishonour and RERA matters.">
-<Fragment slot="head"><link rel="canonical" href="https://chambersofak.in/legal-tools.html"/></Fragment>
+<BaseLayout title="Legal Calculators & Resources | Chambers of AK" description={description}>
+<Fragment slot="head"><link rel="canonical" href="https://chambersofak.in/legal-tools.html"/>{toolsDirectory(tools,description).map(s=><script type="application/ld+json" set:html={schemaJson(s)}/>)}</Fragment>
 <section class="tools-hero"><div class="wrap"><p class="eyebrow">Chambers of AK / Resources</p><h1>Legal tools &amp; resources</h1><p>Document-first utilities for indicative dates, interest and preparation. Inputs remain in your browser; no personal data is required.</p><nav aria-label="Resource sections"><a href="#calculators">Calculators</a><a href="#checklists">Document checklists</a><a href="#glossary">Glossary</a><a href="#official">Official resources</a>{showLibrary&&<a href="/legal-library.html">Legal Library</a>}</nav></div></section>
 <div class="wrap section"><p class="tools-warning"><strong>Important:</strong> General information and arithmetic only. These tools cannot determine limitation, maintainability, legal entitlement or the final amount payable. Verify the applicable law, documents, court calendar and orders independently.</p>
 <section id="calculators"><p class="eyebrow">01 / Utilities</p><h2>Legal calculators</h2><div class="tools-grid">{tools.map(t=><LegalCalculator tool={t} showStandaloneLink={true}/>)}</div></section>

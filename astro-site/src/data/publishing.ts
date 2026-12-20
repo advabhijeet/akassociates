@@ -2,11 +2,11 @@ import {getCollection} from 'astro:content';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import registry from '../../../assets/data/insights-registry.json';
+import {author,publisher,breadcrumbs,schemaJson as safeJson} from './structured-data.mjs';
 const origin='https://chambersofak.in';
 const legacyFeed=readFileSync(resolve(process.cwd(),'../feed.xml'),'utf8');
 const oldDates=new Map([...legacyFeed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m=>[m[1].match(/<guid[^>]*>(.*?)<\/guid>/)?.[1],m[1].match(/<pubDate>(.*?)<\/pubDate>/)?.[1]]));
 const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const safeJson=(x:unknown)=>JSON.stringify(x).replace(/</g,'\\u003c');
 export const articleUrl=(href:string)=>'/'+href.replace(/^\//,'');
 export async function getPublishedArticles(){
  const old=(await getCollection('legacyArticles')).map(e=>{
@@ -21,7 +21,7 @@ export async function getPublishedArticles(){
   if(!e.body?.trim())throw Error('Empty article '+d.slug);
   const href='updates/'+d.slug+'.html',path='/'+href,canonical=origin+path,image=origin+'/'+d.thumbnail;
   const meta=[['og:type','article'],['og:site_name','Chambers of AK'],['og:title',d.seoTitle],['og:description',d.description],['og:url',canonical],['og:image',image],['og:image:width','1200'],['og:image:height','675'],['og:image:alt',d.imageAlt],['article:published_time',d.published],['article:modified_time',d.modified],['article:section',d.category],...d.tags.map(t=>['article:tag',t]),['twitter:card','summary_large_image'],['twitter:title',d.seoTitle],['twitter:description',d.description],['twitter:image',image],['author',d.author]].map(([key,content])=>({key,content,property:key.startsWith('og:')||key.startsWith('article:')}));
-  const schemas=[safeJson({'@context':'https://schema.org','@type':'BlogPosting','@id':canonical+'#article',headline:d.title,description:d.description,image,author:{'@type':d.author==='Chambers of AK'?'Organization':'Person',name:d.author},publisher:{'@type':'Organization',name:'Chambers of AK',url:origin,logo:{'@type':'ImageObject',url:origin+'/assets/img/logo-navbar.png'}},datePublished:d.published,dateModified:d.modified,mainEntityOfPage:canonical,inLanguage:'en-IN',articleSection:d.category,keywords:d.tags.join(', ')}),safeJson({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{ '@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Legal Insights',item:origin+'/legal-updates.html'},{'@type':'ListItem',position:3,name:d.title,item:canonical}]})];
+  const schemas=[safeJson({'@context':'https://schema.org','@type':'BlogPosting','@id':canonical+'#article',headline:d.title,description:d.description,image,author:author(d.author),publisher:publisher(),datePublished:d.published,dateModified:d.modified,mainEntityOfPage:canonical,inLanguage:'en-IN',articleSection:d.category,keywords:d.tags.join(', ')}),safeJson(breadcrumbs(canonical,[['Home',origin+'/'],['Legal Insights',origin+'/legal-updates.html'],[d.title,canonical]]))];
   return {...d,title:d.seoTitle,listingTitle:d.title,href,path,canonical,date:new Date(d.published).toLocaleDateString('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'}),feedDate:d.published,rank:old.length+i,meta,schemas,hero:'<section class="page-hero"><div class="hero-eyebrow">'+esc(d.category)+'</div><h1>'+esc(d.title)+'</h1><p>'+esc(d.excerpt)+'</p></section>',body:'',toc:[],nativeId:e.id};
  });
  const entries=[...old,...fresh];const seen=new Set<string>();

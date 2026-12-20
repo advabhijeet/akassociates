@@ -3,14 +3,12 @@ import BaseLayout from './BaseLayout.astro';
 import LegalCalculator from '../components/LegalCalculator.astro';
 import type {ToolDefinition} from '../data/legal-tools';
 import '../styles/legal-tools.css';
+import {calculatorPage,schemaJson} from '../data/structured-data.mjs';
 interface Props {tool:ToolDefinition;title:string;description:string;heading:string;intro:string;}
 const {tool,title,description,heading,intro}=Astro.props;
 if(!tool.standalone)throw Error('Missing dedicated calculator route');
 const origin='https://chambersofak.in',canonical=origin+tool.standalone;
-const schemas=[
- {'@context':'https://schema.org','@type':'WebPage','@id':canonical,name:title,description,url:canonical,inLanguage:'en-IN',isPartOf:{'@type':'WebSite',name:'Chambers of AK',url:origin}},
- {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Legal tools',item:origin+'/legal-tools.html'},{'@type':'ListItem',position:3,name:heading,item:canonical}]}
-];
+const schemas=calculatorPage(tool,heading,description);
 ---
 <BaseLayout title={title} description={description}>
  <Fragment slot="head">
@@ -20,7 +18,7 @@ const schemas=[
   <meta property="og:title" content={title}/>
   <meta property="og:description" content={description}/>
   <meta property="og:url" content={canonical}/>
-  {schemas.map(s=><script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g,'\\u003c')}/>)}
+  {schemas.map(s=><script type="application/ld+json" set:html={schemaJson(s)}/>)}
  </Fragment>
  <section class="tools-hero"><div class="wrap">
   <nav class="calculator-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/legal-tools.html">Legal tools</a><span aria-hidden="true">/</span><span aria-current="page">{heading}</span></nav>

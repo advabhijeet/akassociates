@@ -3,7 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DisclaimerNotice from '../components/DisclaimerNotice.astro';
 import {getCollection} from 'astro:content';
 import {librarySearchEntry} from '../data/library-search.mjs';
+import {libraryDirectory,schemaJson} from '../data/structured-data.mjs';
 
+const description='Browse dated legal references, legislation, official notifications and court rules by instrument, jurisdiction and subject.';
 const publicMode=process.env.AK_BUILD_TARGET==='production';
 const reviewMode=process.env.AK_LIBRARY_REVIEW==='1'&&!publicMode;
 const allRecords=(await getCollection('legalLibrary')).map(e=>e.data);
@@ -45,8 +47,8 @@ const facets=[
  {key:'status',label:'Legal status',options:distinct(searchEntries.map(r=>r.status)).map(v=>({value:v,label:statusNames[v]??v}))}
 ];
 ---
-<BaseLayout title={publicMode?"Legal Library | Chambers of AK":"Legal Library — Development preview | Chambers of AK"} description={publicMode?"Browse dated legal references, legislation, official notifications and court rules by instrument, jurisdiction and subject.":"Preview of the Chambers of AK legal reference directory."}>
-<Fragment slot="head">{publicMode&&<link rel="canonical" href="https://chambersofak.in/legal-library.html"/>}</Fragment>
+<BaseLayout title={publicMode?"Legal Library | Chambers of AK":"Legal Library — Development preview | Chambers of AK"} description={publicMode?description:"Preview of the Chambers of AK legal reference directory."}>
+<Fragment slot="head">{publicMode&&<><link rel="canonical" href="https://chambersofak.in/legal-library.html"/>{libraryDirectory(sections.flatMap(s=>s.records),description).map(s=><script type="application/ld+json" set:html={schemaJson(s)}/>)}</>}</Fragment>
 <DisclaimerNotice/>
 <section class="library-mast" aria-labelledby="library-title"><div class="wrap">
  <nav class="library-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Legal Library</span></nav>

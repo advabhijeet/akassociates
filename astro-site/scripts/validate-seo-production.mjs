@@ -46,6 +46,8 @@ export async function validateProduction({dir='dist-production',overrides=new Ma
  const inventory=JSON.parse(await readFile(new URL('../migration/legacy-inventory.json',import.meta.url),'utf8'));
  for(const u of [...inventory.sitemap,origin+'/legal-tools.html',origin+'/tools/msme-interest-calculator.html',origin+'/tools/msme-payment-due-date-calculator.html'])check(urlSet.has(u),'/sitemap.xml','Missing migrated canonical '+u);
  const pages=new Map(),titles=new Map(),descriptions=new Map();
+ const publicLibrary=[...urlSet].filter(u=>new URL(u).pathname.startsWith('/library/'));
+ const publisherId=origin+'/#legalservice',advocateId=origin+'/#abhijeet-kumar',websiteId=origin+'/#website';
  for(const url of urlSet){
   let u;try{u=new URL(url);}catch{check(false,url,'Invalid sitemap URL');continue;}
   if(!check(u.origin===origin&&!u.search&&!u.hash&&(u.pathname==='/'||u.pathname.endsWith('.html'))&&!aliases.has(u.pathname)&&!blocked(u.pathname),url,'Noncanonical or excluded sitemap entry'))continue;
@@ -83,16 +85,70 @@ export async function validateProduction({dir='dist-production',overrides=new Ma
     try{const img=new URL(v);check(img.origin===origin&&!img.search&&!img.hash&&await exists(img.pathname),url,'Missing or noncanonical '+key+' asset');}catch{check(false,url,'Invalid '+key+' URL');}
    }
   }
+  const nodes=schemas.flatMap(s=>s?.['@graph']||[s]);
+  const crumb=nodes.find(s=>s?.['@type']==='BreadcrumbList');
+  const checkBreadcrumb=()=>{
+   const list=crumb?.itemListElement;
+   check(crumb?.['@id']===url+'#breadcrumb'&&Array.isArray(list)&&list.length>=2&&list.at(-1)?.item===url,url,'Invalid scoped breadcrumb identity or canonical');
+   if(Array.isArray(list))for(const [i,item] of list.entries())check(item['@type']==='ListItem'&&item.position===i+1&&Boolean(item.name)&&urlSet.has(item.item),url,'Invalid scoped breadcrumb item');
+  };
+  const checkPage=(type)=>{
+   const page=nodes.find(n=>n?.['@type']===type);
+   check(page?.['@id']===url&&page?.url===url&&page?.name&&page?.description===description&&page?.publisher?.['@id']===publisherId&&page?.isPartOf?.['@id']===websiteId,url,'Invalid scoped page schema');
+   checkBreadcrumb();
+   return page;
+  };
+  if(u.pathname==='/legal-library.html'||u.pathname==='/legal-tools.html'){
+   const main=checkPage('CollectionPage')?.mainEntity;
+   const items=main?.itemListElement;
+   check(main?.['@type']==='ItemList'&&Array.isArray(items)&&main.numberOfItems===items.length,url,'Invalid directory ItemList');
+   if(Array.isArray(items)){
+    const actual=items.map(x=>x.url),unique=new Set(actual);
+    check(actual.length===unique.size&&items.every((x,i)=>x.position===i+1&&x.name&&x['@type']==='ListItem'),url,'Invalid directory items or duplicate');
+    if(u.pathname==='/legal-library.html')check(actual.length===publicLibrary.length&&actual.every(x=>publicLibrary.includes(x)),url,'Library schema differs from approved public canonicals');
+    else {
+     const expected=['/tools/msme-payment-due-date-calculator.html','/tools/msme-interest-calculator.html','/legal-tools.html#section34','/legal-tools.html#cheque','/legal-tools.html#deposit','/legal-tools.html#rera'].map(x=>origin+x);
+     check(actual.length===6&&expected.every(x=>unique.has(x)),url,'Tools schema must preserve six calculator destinations');
+    }
+    for(const item of items){
+     const to=new URL(item.url);
+     if(to.hash)check(querySelectorAll(doc,'[id]').some(n=>attr(n,'id')===to.hash.slice(1)),url,'Schema fragment missing on page');
+     else check(querySelectorAll(doc,'a[href]').some(n=>new URL(attr(n,'href'),url).href===item.url),url,'Schema directory destination not visibly linked');
+    }
+   }
+  }else if(u.pathname.startsWith('/library/')){
+   const page=checkPage('WebPage'),subject=page?.about;
+   check(subject?.['@id']===url+'#instrument'&&['Legislation','CreativeWork'].includes(subject?.['@type'])&&subject?.name&&subject?.creditText&&subject?.creditText!=='Chambers of AK'&&!subject?.publisher,url,'Missing distinct instrument/source attribution');
+   check(page&&Number.isFinite(Date.parse(page.datePublished))&&Number.isFinite(Date.parse(page.dateModified))&&Date.parse(page.dateModified)>=Date.parse(page.datePublished),url,'Invalid library editorial chronology');
+   check(Array.isArray(subject?.citation)&&subject.citation.length>0&&subject.citation.every(h=>querySelectorAll(doc,'a[href]').some(n=>attr(n,'href')===h)),url,'Instrument citation not visibly linked');
+  }else if(u.pathname.startsWith('/tools/msme-')){
+   const app=checkPage('WebPage')?.mainEntity;
+   check(app?.['@type']==='WebApplication'&&app?.['@id']===url+'#calculator'&&app?.url===url&&app?.name&&app?.description&&app?.isAccessibleForFree===true&&!app?.aggregateRating&&!app?.review,url,'Invalid scoped calculator application');
+  }
   if(isArticle){
    counts.articles++;
    check(val('og:type')==='article',url,'Article og:type must be article');
    check(val('twitter:card')==='summary_large_image',url,'Article Twitter card must be summary_large_image');
-   const nodes=schemas.flatMap(s=>s?.['@graph']||[s]);
    const post=nodes.find(s=>s?.['@type']==='BlogPosting'||s?.['@type']==='Article');
-   const crumbs=nodes.find(s=>s?.['@type']==='BreadcrumbList');
+   const crumbs=crumb;
    check(post&&post.headline&&post.author&&post.datePublished&&post.dateModified,url,'Incomplete article JSON-LD');
    if(post){const main=typeof post.mainEntityOfPage==='string'?post.mainEntityOfPage:post.mainEntityOfPage?.['@id'];check(main===url,url,'Article JSON-LD mainEntityOfPage mismatch');check(Number.isFinite(Date.parse(post.datePublished))&&Number.isFinite(Date.parse(post.dateModified))&&Date.parse(post.dateModified)>=Date.parse(post.datePublished),url,'Invalid article schema dates');}
    check(crumbs?.itemListElement?.at(-1)?.item===url,url,'Article breadcrumb final target mismatch');
+   checkBreadcrumb();
+   if(post){
+    check(post['@id']===url+'#article'&&post.publisher?.['@id']===publisherId&&post.publisher?.name==='Chambers of AK',url,'Article identity or publisher mismatch');
+    check(post.author?.name&&((post.author.name==='Chambers of AK'&&post.author['@id']===publisherId)||(post.author.name==='Abhijeet Kumar'&&post.author['@id']===advocateId)||(post.author.name!=='Chambers of AK'&&post.author.name!=='Abhijeet Kumar')),url,'Article author identity mismatch');
+    check(normalize(post.headline)===normalize(text(querySelector(doc,'h1')))&&post.description===description&&post.image===val('og:image'),url,'Article schema differs from visible heading or metadata');
+    for(const [key,prop] of [['article:published_time','datePublished'],['article:modified_time','dateModified']]){
+     const date=val(key,false);
+     if(date&&date.slice(0,10)!==post[prop]?.slice(0,10))warn(url,'Legacy date discrepancy '+key+'; preserve recorded dates pending editorial review');
+    }
+   }
+   const faq=nodes.find(n=>n?.['@type']==='FAQPage');
+   if(faq){
+    const visible=normalize(text(querySelector(doc,'[data-reading-body]')));
+    check(faq['@id']===url+'#faq'&&Array.isArray(faq.mainEntity)&&faq.mainEntity.length>0&&faq.mainEntity.every(q=>q['@type']==='Question'&&q.name&&q.acceptedAnswer?.['@type']==='Answer'&&q.acceptedAnswer.text&&visible.includes(normalize(q.name))&&visible.includes(normalize(q.acceptedAnswer.text))),url,'FAQ markup is not supported by visible article content');
+   }
   }else if(!schemas.length)warn(url,'No JSON-LD; review applicability');
   pages.set(url,{doc,path:u.pathname});
  }
@@ -178,6 +234,12 @@ if(process.argv.includes('--self-test')){
  assert.notEqual(broken,html);
  const bad=await validateProduction({overrides:new Map([[page,broken]])});
  for(const expected of ['HTML checksum differs','exactly one canonical','Production robots','Retired, excluded'])assert.ok(bad.errors.some(e=>e.message.includes(expected)),'Validator did not detect '+expected);
+ const toolsPage='/legal-tools.html',toolsHtml=await readFile(resolve('dist-production','legal-tools.html'),'utf8');
+ const invalidTools=toolsHtml.replace('"numberOfItems":6','"numberOfItems":5');
+ assert.notEqual(invalidTools,toolsHtml);
+ const schemaBad=await validateProduction({overrides:new Map([[toolsPage,invalidTools]])});
+ assert.ok(schemaBad.errors.some(e=>e.message.includes('Invalid directory ItemList')),'Validator did not reject invalid ItemList count');
+ console.log('SEO-023 structured-data negative fixture passed.');
  console.log('SEO negative regression fixture passed (in-memory only; production files unchanged).');
 }
 console.log('SEO production validation passed for '+report.counts.pages+' canonical pages and '+report.counts.articles+' articles.');

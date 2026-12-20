@@ -2,6 +2,8 @@ import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {articles} from './insights';
 import inventory from '../../migration/legacy-inventory.json';
+import {decodeHTML} from 'entities';
+import {author,publisher,schemaJson} from './structured-data.mjs';
 const origin='https://chambersofak.in';
 const root=resolve(process.cwd(),'..');
 const localPaths=new Set(['/', '/legal-updates.html', '/tools/msme-interest-calculator.html', '/tools/msme-payment-due-date-calculator.html', ...["about.html","case-enquiry.html","contact.html","courts.html","disclaimer.html","document-checklists.html","faq.html","privacy-policy.html","process.html","terms.html"].map(p=>'/'+p), ...inventory.routes.filter(r=>/^(practice|services|updates)\//.test(r.source)||r.source==='practice.html').map(r=>r.path),...articles.map(a=>'/'+a.href)]);
@@ -19,15 +21,41 @@ function localize(body:string,path:string){return body.replace(/\b(href|src)\s*=
  if(asset&&!existsSync(resolve(process.cwd(),'public',u.pathname.slice(1))))throw Error('Missing article asset: '+u.pathname);
  return key+'="'+esc((asset||localPaths.has(u.pathname)?u.pathname:origin+u.pathname)+u.search+u.hash)+'"';
 });}
-function head(source:string){
+function head(source:string,articleMain=''){
  const meta=[...source.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).map(tag=>({key:attr(tag,'property')||attr(tag,'name'),property:!!attr(tag,'property'),content:decode(attr(tag,'content'))}));
  const value=(key:string)=>meta.find(m=>m.key===key)?.content||'';
  const canonical=decode([...source.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]).filter(t=>attr(t,'rel')==='canonical').map(t=>attr(t,'href'))[0]||'');
  const schemas=[...source.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>JSON.parse(m[1]));
- return {title:plain(source.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||''),canonical,description:value('description'),published:value('article:published_time'),modified:value('article:modified_time'),meta:meta.filter(m=>/^(og:|article:|twitter:)/.test(m.key)||m.key==='author'),schemas:schemas.map(s=>JSON.stringify(s).replace(/</g,'\\u003c')),author:schemas.find(s=>s['@type']==='BlogPosting')?.author?.name||''};
+ // Normalize only article projections. Homepage and archive retain their established graph.
+ if(articleMain){
+  const visible=(s:string)=>decodeHTML(s.replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim();
+  const heading=visible(articleMain.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'');
+  const post=schemas.find(s=>['BlogPosting','Article'].includes(s['@type']));
+  if(post){
+   post['@id']=canonical+'#article';
+   post.headline=heading||post.headline;
+   post.description=value('description')||post.description;
+   post.image=value('og:image')||post.image;
+   post.author=author(post.author.name);
+   post.publisher=publisher();
+   // Keep original schema dates; historical conflicts are reported, not redated.
+   post.mainEntityOfPage=canonical;
+  }
+  const crumb=schemas.find(s=>s['@type']==='BreadcrumbList');
+  if(crumb)crumb['@id']=canonical+'#breadcrumb';
+  const faqIndex=schemas.findIndex(s=>s['@type']==='FAQPage');
+  if(faqIndex!==-1){
+   // Rebuild existing FAQ markup from explicit visible questions and answers only.
+   const section=articleMain.match(/<h2\b[^>]*>\s*(?:Frequently asked questions|FAQs?)\s*<\/h2>([\s\S]*?)(?=<h2\b|<\/article>)/i)?.[1]||'';
+   const pairs=[...section.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>({'@type':'Question',name:visible(m[1]),acceptedAnswer:{'@type':'Answer',text:visible(m[2])}})).filter(q=>q.name&&q.acceptedAnswer.text);
+   if(pairs.length)schemas[faqIndex]={'@context':'https://schema.org','@type':'FAQPage','@id':canonical+'#faq',mainEntity:pairs};
+   else schemas.splice(faqIndex,1);
+  }
+ }
+ return {title:plain(source.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||''),canonical,description:value('description'),published:value('article:published_time'),modified:value('article:modified_time'),meta:meta.filter(m=>/^(og:|article:|twitter:)/.test(m.key)||m.key==='author'),schemas:schemas.map(schemaJson),author:schemas.find(s=>s['@type']==='BlogPosting')?.author?.name||''};
 }
 export function loadArticlePages(){return articles.map(entry=>{
- const path='/'+entry.href;const source=read(entry.href);const metadata=head(source);
+ const path='/'+entry.href;const source=read(entry.href);const metadata=head(source,source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'');
  if(metadata.canonical!==origin+path||!metadata.title||!metadata.description)throw Error('Missing or mismatched metadata: '+path);
  const main=source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
  if(!main||/<(?:script|iframe|object|embed|form|style)\b|\son\w+\s*=/i.test(main))throw Error('Unsupported article markup: '+path);
