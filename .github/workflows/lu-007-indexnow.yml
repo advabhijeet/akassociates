@@ -1,0 +1,76 @@
+name: LU-007 scoped IndexNow submission
+on:
+  push:
+    branches: [audit/lu-007-indexnow]
+    paths: [.github/workflows/lu-007-indexnow.yml]
+permissions:
+  contents: read
+concurrency:
+  group: lu007-indexnow-exact-release
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bd5eb318142491364d19b6086198c72fd0d5a5f8
+          path: prior
+      - uses: actions/checkout@v4
+        with:
+          ref: 8d7a9e8596e8ceac55aae8104393b8e86821cfb0
+          path: current
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Build prior exact release manifest
+        working-directory: prior/astro-site
+        run: |
+          test "$(git rev-parse HEAD)" = "bd5eb318142491364d19b6086198c72fd0d5a5f8"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Build approved and live release
+        working-directory: current/astro-site
+        run: |
+          test "$(git rev-parse HEAD)" = "8d7a9e8596e8ceac55aae8104393b8e86821cfb0"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify scope before submission
+        working-directory: current/astro-site
+        run: |
+          cp ../../prior/astro-site/dist-production/release-manifest.json /tmp/lu007-prior.json
+          printf '%s\n' '["https://chambersofak.in/updates/supreme-court-adjournment-affidavit-filing.html"]' > /tmp/lu007-scope.json
+          node scripts/indexnow-production.mjs /tmp/lu007-prior.json --scope /tmp/lu007-scope.json | tee /tmp/lu007-dry-run.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const result=JSON.parse(readFileSync('/tmp/lu007-dry-run.json','utf8'));
+          const scope=JSON.parse(readFileSync('/tmp/lu007-scope.json','utf8'));
+          const before=JSON.parse(readFileSync('/tmp/lu007-prior.json','utf8'));
+          const after=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(result.mode,'dry run');
+          assert.equal(result.release,'8d7a9e8596e8ceac55aae8104393b8e86821cfb0');
+          assert.equal(before.release,'bd5eb318142491364d19b6086198c72fd0d5a5f8');
+          assert.equal(Object.keys(before.urls).length,127);
+          assert.equal(Object.keys(after.urls).length,128);
+          assert.deepEqual(result.changed.sort(),scope.sort());
+          assert.deepEqual(result.removed,[]);
+          assert.deepEqual(result.allRemoved,[]);
+          for(const url of scope)assert.ok(!(url in before.urls)&&url in after.urls);
+          NODE
+      - name: Submit only the one explicitly owner-approved URL
+        if: github.run_attempt == 1
+        working-directory: current/astro-site
+        env:
+          AK_INDEXNOW_APPROVED: YES
+        run: |
+          set -o pipefail
+          node scripts/indexnow-production.mjs /tmp/lu007-prior.json --scope /tmp/lu007-scope.json --send | tee /tmp/lu007-send.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lu007-scoped-indexnow-report
+          path: |
+            /tmp/lu007-dry-run.json
+            /tmp/lu007-send.log
