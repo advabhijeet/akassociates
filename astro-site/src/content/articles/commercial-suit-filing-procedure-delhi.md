@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["Commercial Courts", "Delhi", "Commercial Litigation", "Section 12A", "Court Fees", "E-Filing", "Statement of Truth"]
 author: "Abhijeet Kumar"
 published: "2026-12-09T09:53:25+05:30"
-modified: "2026-12-09T09:53:25+05:30"
+modified: "2026-12-21T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-commercial-suit-filing-procedure-delhi.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-commercial-suit-filing-procedure-delhi-640.jpg"
 imageAlt: "Watercolour editorial illustration of a Delhi commercial suit filing guide with India Gate, law books, a gavel and a checklist of filing documents"
@@ -28,6 +28,16 @@ Start with three questions: is the dispute commercial within Section 2(1)(c) of 
 For ordinary original civil jurisdiction, Section 5(2) of the Delhi High Court Act, 1966, as amended in 2015, uses a threshold exceeding ₹2 crore. The normal commercial recovery route up to ₹2 crore is through the competent designated district commercial court, subject to the minimum specified value, local notifications and any special statutory jurisdiction. Do not equate a claim of exactly ₹2 crore with a claim exceeding that figure. The 2026 proposal to increase the district judiciary's pecuniary jurisdiction to ₹10 crore has been publicly reported; no enacted and commenced replacement threshold was located in this review. Recheck immediately before filing. The 7 July 2018 interim order nominating all District Judges/ADJs as commercial courts was withdrawn on 10 October 2022. The Delhi High Court in 2022:DHC:2252 (paras 28–30, 60–66) records specific designations under Order No. 60 dated 5 December 2019 and discusses the ₹3 lakh–₹2 crore district framework, including special treatment of IPR suits. Consult the current designated court roster rather than treating all district judges as commercial judges. For ordinary money claims below ₹3 lakh, examine ordinary civil jurisdiction; the special IP valuation and allocation rules must be assessed separately.
 
 For territorial jurisdiction, examine Sections 16–20 CPC as applicable, the defendant's relevant residence/business and the places where the material cause of action arose. A Delhi address printed on an invoice is not conclusive. A contract may select one of the courts otherwise competent but cannot confer jurisdiction on a court that lacks it. For immovable property and special statutory claims, check the relevant special jurisdiction rules. Delhi NCR is a geographical region, not one court jurisdiction: Noida and Gurugram ordinarily require separate Uttar Pradesh/Haryana forum analysis. Verify the appropriate Delhi judicial district and current roster. The [official district commercial courts information page](https://delhidistrictcourts.nic.in/commcourt) provides court-wise reporting, random allocation and mediation information; use the [district courts circulars](https://delhidistrictcourts.nic.in/circulars) and relevant district roster for current assignments. Reporting data is not itself the legal instrument defining territorial jurisdiction.
+
+### Quick forum-selection table for ordinary commercial money claims
+
+| Specified value | Ordinary Delhi forum (subject to jurisdiction and current designation) |
+| --- | --- |
+| Below ₹3 lakh | Examine ordinary civil jurisdiction; below the general commercial specified-value floor. |
+| ₹3 lakh to ₹2 crore, inclusive | Competent designated district commercial court. |
+| Above ₹2 crore | Delhi High Court commercial original jurisdiction. |
+
+Record the calculation of specified value, defendant and transaction addresses, place of performance or breach, any jurisdiction clause and current competent court before preparing the plaint. Check the latest notified threshold and court roster; a proposal to change jurisdiction is not an operative enactment. The table does not cover special statutory jurisdiction or establish territorial competence.
 
 ## Determine the specified value, limitation and relief
 
@@ -109,4 +119,4 @@ General information only; not legal advice or solicitation. Confirm the applicab
 - [Original Side limitation circular, 1 April 2026](https://delhihighcourt.nic.in/web/no380filing-odhc2026-dated-01042026-re-circular-information-and-compliance-new-limitation-tab-e).
 - [Delhi High Court — common filing objections](https://www.delhihighcourt.nic.in/web/faqs/list-of-common-objections?page=3).
 
-Legal-source review dated 9 December 2026. The article does not certify the latest fee tariff, current court assignments, appellate disposition or actual authenticated portal operation. Confirm these details for the proposed filing.
+Legal-source review dated 9 December 2026; forum-selection table and official directory rechecked 21 December 2026. The article does not certify the latest fee tariff, current court assignments, appellate disposition or actual authenticated portal operation. Confirm these details for the proposed filing.
