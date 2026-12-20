@@ -1,6 +1,6 @@
 {
-  "approved_commit": "cb4da3c11ee3e69026ac65b7c5bccfed03b804c0",
-  "expected_live_release": "59e17b68ce07ba432ce61cee958dfe3307a56536",
+  "approved_commit": "bd5eb318142491364d19b6086198c72fd0d5a5f8",
+  "expected_live_release": "cb4da3c11ee3e69026ac65b7c5bccfed03b804c0",
   "expected_canonicals": 127,
   "expected_articles": 81
 }
