@@ -1,0 +1,102 @@
+name: SEO-023 exact-candidate independent validation
+on:
+  push:
+    branches: [audit/seo-023-validation-v2-20261220]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d21ac4621c11786ed216dc1fa6443b4fcb91a68c
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Exact candidate scope and build
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "d21ac4621c11786ed216dc1fa6443b4fcb91a68c"
+          git merge-base --is-ancestor 03bc8b28c01920ca7969723a1db344231f8081b1 HEAD
+          git diff --check 03bc8b28c01920ca7969723a1db344231f8081b1 HEAD
+          cd astro-site
+          npm ci --no-audit --no-fund
+          npm run build:production
+          node -e "require('assert').strictEqual(require('./dist-production/release-manifest.json').release,'d21ac4621c11786ed216dc1fa6443b4fcb91a68c')"
+          node scripts/test-production.mjs
+          npm run test:seo
+          node scripts/test-calculations.mjs
+          node scripts/test-markdown.mjs
+          node scripts/test-security-headers.mjs
+          node scripts/test-library-release.mjs
+          AK_BUILD_TARGET=production node scripts/test-library-preview.mjs
+      - name: Comparative pinned baseline build
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/seo-baseline" 03bc8b28c01920ca7969723a1db344231f8081b1
+          cd "$RUNNER_TEMP/seo-baseline/astro-site"
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify only structured data differs
+        if: runner.os == 'Linux'
+        working-directory: astro-site
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync} from 'node:fs';
+          import {join} from 'node:path';
+          const a=join(process.env.RUNNER_TEMP,'seo-baseline','astro-site','dist-production'),b='dist-production';
+          const manifest=p=>JSON.parse(readFileSync(join(p,'release-manifest.json'),'utf8'));
+          const keys=p=>Object.keys(manifest(p).urls).sort();
+          assert.deepEqual(keys(a),keys(b));assert.equal(keys(b).length,131);
+          const clean=h=>h.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g,'');
+          let changed=0;
+          for(const url of keys(a)){const path=new URL(url).pathname.slice(1)||'index.html';const x=readFileSync(join(a,path),'utf8'),y=readFileSync(join(b,path),'utf8');assert.equal(clean(x),clean(y),'Non-schema HTML changed: '+path);if(x!==y)changed++;}
+          for(const file of ['sitemap.xml','feed.xml','robots.txt'])assert.deepEqual(readFileSync(join(a,file)),readFileSync(join(b,file)),file+' changed');
+          const walk=(p)=>readdirSync(p,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(join(p,x.name)).map(y=>join(x.name,y)):[x.name]).sort();
+          const md='_ak-markdown';assert.deepEqual(walk(join(a,md)),walk(join(b,md)));for(const path of walk(join(a,md)))if(path.endsWith('.md'))assert.deepEqual(readFileSync(join(a,md,path)),readFileSync(join(b,md,path)),path);
+          console.log('All 131 canonicals identical apart from JSON-LD; '+changed+' schema-only HTML changes. Sitemap, RSS, robots and negotiated Markdown bodies unchanged.');
+          JS
+      - name: Browser tooling
+        working-directory: astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            if ! node --input-type=module -e "import {chromium} from 'playwright';const b=await chromium.launch();await b.close();"; then
+              sudo apt-get update -o Acquire::Retries=3
+              npx playwright install-deps chromium
+            fi
+          fi
+      - name: Browser and calculator regressions
+        working-directory: astro-site
+        run: |
+          node scripts/test-production-browser.mjs
+          node scripts/test-msme-calculator-pages.mjs
+      - name: Preview isolation and library
+        working-directory: astro-site
+        run: |
+          npm run build
+          node scripts/test-library-preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-023-${{ runner.os }}-evidence
+          path: astro-site/dist-production/release-manifest.json
+          if-no-files-found: warn
+      - name: Verify tracked files unchanged
+        if: always()
+        run: git diff --exit-code
+# Audit only. No deployment or indexing credentials or actions.
