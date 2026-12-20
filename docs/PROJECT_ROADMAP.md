@@ -1236,3 +1236,7 @@ The October 48-article/83-URL snapshot and GitHub Pages operating instructions a
 - [CLIENT_PORTAL_ROADMAP.md at pre-consolidation commit](https://github.com/advabhijeet/akassociates/blob/9a5f1117de05e9df125d61d0c007ba73693d911c/docs/maintenance/product/CLIENT_PORTAL_ROADMAP.md)
 
 The repository README is a short entry point and CHANGELOG preserves chronological records. Removed planning/operations source documents are preserved through Git history, not duplicate active copies. The separate portal branch and specialist records remain unchanged.
+
+
+### 20 December 2026 IST — LU-007 publication candidate
+LU-008 is independently live verified at `bd5eb318142491364d19b6086198c72fd0d5a5f8` ([audit 50591153600](https://github.com/advabhijeet/akassociates/actions/runs/50591153600)), 127 canonicals and 81 articles; owner separately authorized scoped indexing. Owner approved LU-007 legal draft and artwork. Candidate activates only the native article and its two verified image sizes with actual alt text, 20 December dates; expected 128 canonicals, 82 articles and no retired routes. Candidate CI, exact fast-forward, guarded deployment, independent live audit and separate LU-007 indexing approval remain mandatory. Queue follows [#189](https://github.com/advabhijeet/akassociates/issues/189): LU-011, LU-009, LU-010; LU-012 research-only. No portal, calculator or paid dependency change.
