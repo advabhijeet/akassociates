@@ -1,0 +1,74 @@
+name: LU-008 Section 34 guide candidate validation
+on:
+  push:
+    branches: [audit/lu-008-release-candidate-20261220]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: astro-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bd5eb318142491364d19b6086198c72fd0d5a5f8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:production
+      - run: node scripts/test-production.mjs
+      - run: npm run test:seo
+      - run: node scripts/test-markdown.mjs
+      - run: node scripts/test-security-headers.mjs
+      - run: node scripts/test-emailjs.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install chromium
+      - run: node scripts/test-production-browser.mjs
+  delta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cb4da3c11ee3e69026ac65b7c5bccfed03b804c0
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          ref: bd5eb318142491364d19b6086198c72fd0d5a5f8
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+      - name: Rebuild exact prior and candidate
+        run: |
+          for d in baseline candidate; do
+            (cd "$d/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Check canonical retention, exact article update, artwork and date
+        working-directory: candidate/astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const before='../../baseline/astro-site/dist-production',after='dist-production',path='/updates/section-34-arbitration-award-challenge.html',url='https://chambersofak.in'+path;
+          const a=JSON.parse(readFileSync(before+'/release-manifest.json','utf8')),b=JSON.parse(readFileSync(after+'/release-manifest.json','utf8'));
+          assert.equal(a.release,'cb4da3c11ee3e69026ac65b7c5bccfed03b804c0');assert.equal(b.release,'bd5eb318142491364d19b6086198c72fd0d5a5f8');
+          assert.equal(Object.keys(a.urls).length,127);assert.deepEqual(Object.keys(a.urls).sort(),Object.keys(b.urls).sort());
+          const delta=Object.keys(b.urls).filter(x=>JSON.stringify(b.urls[x])!==JSON.stringify(a.urls[x]));
+          assert.deepEqual(delta,[url]);console.log(JSON.stringify({changed:delta,removed:[],added:[]},null,2));
+          const html=readFileSync(after+path,'utf8'),old=readFileSync(before+path,'utf8');
+          assert.match(html,/2026 INSC 1395/);assert.match(html,/fair opportunity to place rebuttal material/);assert.match(html,/2026-12-20/);assert.ok(!old.includes('2026 INSC 1395'));
+          assert.match(html,/citadel-thumb-section34-limitation/);
+          assert.equal((readFileSync(after+'/feed.xml','utf8').match(/<item>/g)||[]).length,81);
+          assert.equal((readFileSync(after+'/sitemap.xml','utf8').match(/<loc>/g)||[]).length,127);
+          assert.match(readFileSync(after+'/sitemap.xml','utf8'),/section-34-arbitration-award-challenge\.html<\/loc>\s*<lastmod>2026-12-20/);
+          assert.deepEqual(readFileSync(before+'/assets/img/citadel/citadel-thumb-section34-limitation.jpg'),readFileSync(after+'/assets/img/citadel/citadel-thumb-section34-limitation.jpg'));
+          console.log('PASS 127 canonical routes retained, 81 articles, Section 34 update and original artwork verified');
+          NODE
