@@ -1,0 +1,72 @@
+name: LU-013 docs-only exact validation
+on:
+  push:
+    branches: [audit/lu-013-closeout-20261221]
+permissions:
+  contents: read
+jobs:
+  equivalence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 94647ee6728ec8ffc9565f0e577fc5da1b1ff108
+          path: before
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: b59b1c112b9387617511a955a76ebcd3d08ebd5c
+          path: after
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Verify exact revisions and documentation-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C before rev-parse HEAD)" = "94647ee6728ec8ffc9565f0e577fc5da1b1ff108"
+          test "$(git -C after rev-parse HEAD)" = "b59b1c112b9387617511a955a76ebcd3d08ebd5c"
+          git -C after merge-base --is-ancestor 94647ee6728ec8ffc9565f0e577fc5da1b1ff108 HEAD
+          git -C after diff --check 94647ee6728ec8ffc9565f0e577fc5da1b1ff108 HEAD
+          test "$(git -C after diff --name-only 94647ee6728ec8ffc9565f0e577fc5da1b1ff108 HEAD | sort)" = "$(printf '%s\n' CHANGELOG.md docs/PROJECT_ROADMAP.md)"
+          for p in before after; do
+            (cd "$p" && node tools/validate-documentation.js)
+          done
+      - name: Build exact revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in before after; do
+            (
+              cd "$p"
+              git ls-files | grep -Ei '(validat|check).*(doc|roadmap)|(doc|roadmap).*(validat|check)' || true
+              cd astro-site
+              npm ci
+              npm run build:production
+            )
+          done
+      - name: Compare all production bytes except exact release marker
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          def files(root):
+              root=pathlib.Path(root)
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and p.name!='release-manifest.json'}
+          a,b=files('before/astro-site/dist-production'),files('after/astro-site/dist-production')
+          diff=[p for p in sorted(a.keys()|b.keys()) if a.get(p)!=b.get(p)]
+          print('Files:',len(a),len(b),'Differences:',diff)
+          assert a==b
+          root='astro-site/dist-production/release-manifest.json'
+          old=json.loads(pathlib.Path('before',root).read_text());new=json.loads(pathlib.Path('after',root).read_text())
+          assert old.pop('release')=='94647ee6728ec8ffc9565f0e577fc5da1b1ff108'
+          assert new.pop('release')=='b59b1c112b9387617511a955a76ebcd3d08ebd5c'
+          for k in list(old):
+              if k in ('generatedAt','generated_at','builtAt','built_at'):
+                  print('Volatile manifest timestamp:',k);old.pop(k);new.pop(k)
+          assert old==new
+          print('Exact canonical manifest and all other production files identical')
+          PY
