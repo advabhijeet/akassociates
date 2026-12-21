@@ -1,0 +1,55 @@
+name: LU-013 exact publication delta
+on:
+  push:
+    branches: [audit/lu-013-release-20261221]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6ede7cf48535e55c0fb4cd5f69aa18cf66e306b9
+          path: before
+      - uses: actions/checkout@v4
+        with:
+          ref: 94647ee6728ec8ffc9565f0e577fc5da1b1ff108
+          path: after
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - run: |
+          set -euo pipefail
+          for p in before after; do
+            (cd "$p/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+      - name: Verify exactly one added canonical, exact artwork, sitemap and feed
+        run: |
+          python - <<'PY'
+          import json,hashlib,pathlib,xml.etree.ElementTree as ET
+          a,b=[pathlib.Path(p,'astro-site/dist-production') for p in ('before','after')]
+          ma,mb=[json.loads((p/'release-manifest.json').read_text()) for p in (a,b)]
+          assert ma['release']=='6ede7cf48535e55c0fb4cd5f69aa18cf66e306b9' and mb['release']=='94647ee6728ec8ffc9565f0e577fc5da1b1ff108'
+          slug='live-in-relationship-maintenance-spousal-status'
+          route='/updates/'+slug+'.html'
+          url='https://chambersofak.in'+route
+          aa,bb=ma['urls'],mb['urls']
+          assert len(aa)==136 and len(bb)==137
+          assert set(bb)-set(aa)=={url} and not set(aa)-set(bb)
+          print('Changed existing canonicals:',[u for u in aa if aa[u]!=bb[u]])
+          h=(b/route.lstrip('/')).read_text()
+          assert url in h and '2026 INSC 1404' in h and 'index,follow' in h
+          assert 'BlogPosting' in h and 'BreadcrumbList' in h
+          md=b/('_ak-markdown'+route+'.md')
+          assert md.is_file() and '2026 INSC 1404' in md.read_text()
+          for path,digest in [('assets/img/citadel/citadel-thumb-'+slug+'.jpg','d7bef30e07eee093c698ce061e383a394982b3489f8abd84da9fe1689d1b25b2'),('assets/img/citadel/cards/citadel-thumb-'+slug+'-640.jpg','f0d5881ccecb92029676bfcbd72f9ca84a30901d768ab69c6e6ffe520f38ef0f')]:
+              assert hashlib.sha256((b/path).read_bytes()).hexdigest()==digest
+          for p in ('index.html','legal-updates.html'):
+              assert route in (b/p).read_text()
+          for root,num in [(a,90),(b,91)]:
+              items=ET.parse(root/'feed.xml').findall('./channel/item')
+              assert len(items)==num
+              assert sum(i.findtext('link')==url for i in items)==(num==91)
+          print('Verified one added canonical, no removals, 91 feed items, exact image bytes, canonical markup, Markdown, home and insights links.')
+          PY
