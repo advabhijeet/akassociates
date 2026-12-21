@@ -52,6 +52,6 @@ jobs:
               assert diffs
               for i,j,k,l in diffs:
                   x,y=''.join(aa[i:j]),''.join(bb[k:l])
-                  assert x.replace(old,new).replace('22 Oct 2026','20 Oct 2026').replace('20 Oct 2026','3 Nov 2026' if key=='modified' else '20 Oct 2026')==y or (key=='modified' and x=='20' and y=='3') or (key=='modified' and x=='Oct' and y=='Nov') or (key=='published' and x=='22' and y=='20'), (x,y)
+                  assert x.replace(old,new).replace('22 Oct 2026','20 Oct 2026').replace('20 Oct 2026','3 Nov 2026' if key=='modified' else '20 Oct 2026')==y or (key=='modified' and x=='20' and y=='3') or (key=='modified' and x in ('Oct','October') and y==({'Oct':'Nov','October':'November'}[x])) or (key=='published' and x=='22' and y=='20'), (x,y)
           print('Only date alignment on three exact HTML/Markdown pairs plus manifest; other bytes identical.')
           PY
