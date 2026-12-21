@@ -1,0 +1,51 @@
+name: Instant backlog audit
+on:
+  push:
+    branches: [audit/instant-backlog-20261222]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare historical changes and discovery
+        shell: bash
+        run: |
+          git fetch origin refs/pull/113/head:refs/remotes/origin/audit-pr113
+          git fetch origin refs/pull/104/head:refs/remotes/origin/audit-pr104
+          git fetch origin refs/pull/105/head:refs/remotes/origin/audit-pr105
+          mkdir -p /tmp/audit
+          python - <<'PY'
+          import subprocess as s, pathlib
+          def git(*a): return s.check_output(['git',*a],text=True)
+          base='b59b1c112b9387617511a955a76ebcd3d08ebd5c'
+          out=[]
+          for n in (113,104,105):
+              head='origin/audit-pr'+str(n)
+              ancestor=git('merge-base',base,head).strip()
+              for p in git('diff','--name-only',ancestor,head).splitlines():
+                  def blob(ref):
+                      r=s.run(['git','rev-parse',ref+':'+p],capture_output=True,text=True)
+                      return r.stdout.strip() if r.returncode==0 else None
+                  a,b,c=map(blob,(ancestor,head,base))
+                  status='exact candidate already present' if b==c else 'baseline unchanged' if a==c else 'diverged; semantic review required'
+                  out.append(f'{n}\t{status}\t{p}')
+          pathlib.Path('/tmp/audit/patch-triage.tsv').write_text('\n'.join(out))
+          slug='msme-traders-distributors-delayed-payment-recovery'
+          rows=[]
+          for root in ('updates','astro-site/src/content/articles'):
+              for p in pathlib.Path(root).rglob('*'):
+                  if p.suffix not in ('.md','.html'): continue
+                  txt=p.read_text(errors='replace')
+                  if slug in txt and slug not in p.name: rows.append(str(p))
+          pathlib.Path('/tmp/audit/trader-links.txt').write_text('\n'.join(rows))
+          print('\n'.join(out))
+          print('Trader slug references:',*rows,sep='\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backlog-triage
+          path: /tmp/audit/
