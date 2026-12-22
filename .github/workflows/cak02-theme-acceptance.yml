@@ -70,6 +70,8 @@ jobs:
                     return {overflow:document.documentElement.scrollWidth-innerWidth,legacyRuntime:!!document.querySelector('script[src*="assets/js/script.js"],.article-index-layout'),header:!!document.querySelector('.site-header'),footer:!!document.querySelector('footer'),preview:document.body.innerText.includes('Development preview'),reading:!!reading,padding:reading?getComputedStyle(reading).paddingBlockStart:null,line:body?getComputedStyle(body).lineHeight:null,toc:!!toc,brokenToc:toc?[...toc.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).length:0,tags:!!document.querySelector('.reader-tags'),notice:!!document.querySelector('.reader-notice')};
                   });
                   await page.evaluate(async()=>{await document.fonts.ready;const animations=document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity);await Promise.allSettled(animations.map(a=>a.finished));});
+                  await page.reload();
+                  await page.evaluate(()=>document.fonts.ready);
                   const contrast=await page.evaluate(()=>{
                     const rgb=s=>{const m=s.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]};
                     const blend=(a,b)=>{const t=a[3]??1;return a.slice(0,3).map((v,i)=>v*t+b[i]*(1-t))};
@@ -78,11 +80,11 @@ jobs:
                       const chain=[];for(let n=e;n;n=n.parentElement)chain.unshift(n);
                       let bg=[255,255,255];for(const n of chain)bg=blend(rgb(getComputedStyle(n).backgroundColor),bg);
                       const style=getComputedStyle(e),fg=blend(rgb(style.color),bg),a=lum(fg),b=lum(bg);
-                      return {text:e.textContent.trim().slice(0,70),className:e.className,fg:style.color,bg,ratio:+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2),opacity:chain.reduce((v,n)=>v*Number(getComputedStyle(n).opacity),1)};
+                      return {rootTheme:document.documentElement.dataset.theme,ink:getComputedStyle(e).getPropertyValue('--ink'),bodyColor:getComputedStyle(document.body).color,text:e.textContent.trim().slice(0,70),className:e.className,fg:style.color,bg,ratio:+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2),opacity:chain.reduce((v,n)=>v*Number(getComputedStyle(n).opacity),1)};
                     });
                   });
                   rows.push({path,width,theme,...d,contrast});
-                  for(const x of contrast)check(x.ratio>=4.5&&x.opacity===1,path+' '+width+' '+theme+' contrast '+x.text+' '+x.ratio+' opacity '+x.opacity);
+                  for(const x of contrast)check(x.ratio>=4.5&&x.opacity===1,path+' '+width+' '+theme+' contrast '+x.text+' '+x.ratio+' opacity '+x.opacity+' root '+x.rootTheme+' ink '+x.ink+' body '+x.bodyColor);
                   const label=path+' '+width+' '+theme;
                   check(d.overflow<=1&&d.header&&d.footer&&!d.preview&&!d.legacyRuntime,label+' shell');
                   if(path.startsWith('/updates/')){
