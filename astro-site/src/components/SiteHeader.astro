@@ -1,7 +1,8 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import MobileDrawer from './MobileDrawer.astro';
-import {navigation} from '../data/site';
+import {publicNavigation} from '../data/public-navigation';
+const navigation=publicNavigation();
 const links=navigation.filter(([label])=>label!=='Home');
 ---
 <header class="site-header">
