@@ -1,0 +1,47 @@
+name: CAK roadmap output equivalence
+on:
+  push:
+    branches: [audit/cak-roadmap-equivalence-20261222]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a1585e148f71200c1c96f9a4c92278460fb73cd9
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build exact base and candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/base" 808cee8a4c0f5a98128cf948473ade395cff15d6
+          for root in "$RUNNER_TEMP/base" "$GITHUB_WORKSPACE"; do
+            (cd "$root/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+          python3 - <<'PY'
+          import os, pathlib, json, hashlib
+          def inventory(root, expected):
+              root=pathlib.Path(root)/'astro-site/dist-production'
+              result={}
+              for p in sorted(root.rglob('*')):
+                  if not p.is_file(): continue
+                  key=p.relative_to(root).as_posix()
+                  data=p.read_bytes()
+                  if key=='release-manifest.json':
+                      m=json.loads(data)
+                      assert m.pop('release')==expected
+                      data=json.dumps(m,sort_keys=True).encode()
+                  result[key]=hashlib.sha256(data).hexdigest()
+              assert result
+              return result
+          a=inventory(os.environ['RUNNER_TEMP']+'/base','808cee8a4c0f5a98128cf948473ade395cff15d6')
+          b=inventory(os.environ['GITHUB_WORKSPACE'],'a1585e148f71200c1c96f9a4c92278460fb73cd9')
+          diff=[k for k in sorted(a.keys()|b.keys()) if a.get(k)!=b.get(k)]
+          print(json.dumps({'base_files':len(a),'candidate_files':len(b),'differences':diff},indent=2))
+          assert not diff, 'Production output differs'
+          PY
