@@ -6,7 +6,35 @@ Last reconciled: **22 December 2026** (IST) — see current consolidated executi
 
 **Live application vs repository:** last independently verified public release is `56acea0b7eb1e0bf5fe915ab5718068b5cb94fbf` (#208), [live audit 50956096872](https://github.com/advabhijeet/akassociates/actions/runs/50956096872); 137 canonical HTML, 100 Markdown, 91 published articles/RSS. Previous #205 SEO-023 live audit [50710138105](https://github.com/advabhijeet/akassociates/actions/runs/50710138105), #201 SEO-024 live audit [50668562282](https://github.com/advabhijeet/akassociates/actions/runs/50668562282). A later documentation-only Git HEAD is not a public release. No deployment or search notification solely for documentation reconciliation.
 
-## 22 December 2026 — current execution update (IST)
+## Unified CAK execution roadmap — owner approved 22 December 2026
+
+This is the sole active execution queue; earlier queues and identifiers below are historical evidence, not parallel instructions. One chat, one priority-ordered path. Permanent identifiers CAK-##-Category; numbers are not reused or changed when priorities change. New work receives CAK-18 onward. Legacy references remain traceable. Execute one assignment at a time, except independent validation jobs within that assignment. Instant first; obtain owner approval before model switch. Trigger and stop; check on request. Preserve exact-candidate, publication, artwork, deployment and indexing gates; Google manual, IndexNow separately authorised. Portal remains isolated on main. No routine administrative legal news.
+
+Progress is milestone-based, not time spent: 0% queued/unverified work, 20% intake/scope or diagnostic triage, 40% source clearance/design, 60% implementation, 80% validation and approvals, 100% acceptance and administrative closure (including live verification when applicable). For non-release work use equivalent evidence gates. Percentages below are conservative provisional milestones for the new assignment scope, not historical work totals; unverified means no defensible percentage yet. Reconcile evidence before changing percentages; do not average unrelated tasks as project completion. Blocked/deferred status is independent of percentage.
+
+| Reference | Assignment | Legacy references | Progress | Next gate / status |
+|---|---|---|---|---|
+| CAK-01-Development | Library navigation | #176/#210/#211 | 20% | Candidate prepared; exact validation and release gates pending |
+| CAK-02-Design | Responsive theme and spacing | #6/#75 | 20% | Static evidence; browser audit pending review |
+| CAK-03-SEO | Historical SEO stabilisation | #5 | 20% | Static audit passed; reconcile original requirements |
+| CAK-04-Editorial | Article structure and metadata | #8/#9 | 20% | Static audit passed; native/legacy visual review pending |
+| CAK-05-Legal | Historical legal accuracy | #113 | 20% | File triage complete; source and semantic review pending |
+| CAK-06-Legal | MSME eligibility consistency | MSME audit/#208 | 20% | Two links live; legal consistency review pending |
+| CAK-07-Editorial | Arbitration invocation update | LU-015 | 0% | Official judgment verification pending |
+| CAK-08-Legal | Local Commissioner judgment | LU-016 | 0% | Official judgment verification pending |
+| CAK-09-Editorial | Ex-parte MSEFC award article | #104/#105 | 0% | Historical draft requires fresh source clearance |
+| CAK-10-SEO | Search performance | DEL-003 | 0% | Fresh GSC evidence required |
+| CAK-11-Editorial | UP MSEFC guide | SEO-024 | 0% | Official operative procedure source hold |
+| CAK-12-Editorial | Pending case briefs | #175/ED-003–010/ED-012–014 | 0% | Historical drafts retained; review and approvals pending |
+| CAK-13-Editorial | Trademark rectification | IPR-010 | 0% | Pending |
+| CAK-14-Library | Records and source reviews | #145/LIB-016 | 0% | Preserve 8 Jan 2027 review and clearance gates |
+| CAK-15-Monetisation | AdSense readiness | AdSense path | Unverified | Reconcile prior eligibility assessment; no ads authorised |
+| CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
+| CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
+
+Current first assignment: CAK-01-Development. Exact candidate #211 `2f2bde86c7b1258e223e1f4fa1610cd9b2091d02`; application validation triggered by `a33e76651bac4d5c997188a4f08f4f210417433c`. Historical browser audit [51063449969](https://github.com/advabhijeet/akassociates/actions/runs/51063449969) already triggered; consume results when relevant, do not duplicate. #210 editorial scope failure, not code clearance. Retain #176/#210 until replacement validated. No production promotion authorised. Existing public release and documentation baseline remain distinct.
+
+## 22 December 2026 — historical execution update (IST)
 
 PR #208 owner-approved contextual links, exact release `56acea0b7eb1e0bf5fe915ab5718068b5cb94fbf`: [candidate](https://github.com/advabhijeet/akassociates/actions/runs/50872808264), [deployment](https://github.com/advabhijeet/akassociates/actions/runs/50955434239), [independent live audit](https://github.com/advabhijeet/akassociates/actions/runs/50956096872) passed; 137 canonical HTML, 100 Markdown, 91 articles/RSS. Two links to existing trader eligibility guide verified. No new article, date change or indexing request. [Evidence](https://github.com/advabhijeet/akassociates/issues/195#issuecomment-7934737593).
 
