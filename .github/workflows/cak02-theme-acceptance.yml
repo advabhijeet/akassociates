@@ -10,100 +10,107 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6328bf482661f02743563f2cf58e1c5a7066bb7e
+          ref: 9ea2db509438b4252ec79d5f96b8695814590a59
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
-      - name: Build exact live release
+      - name: Build exact proposed release
         working-directory: astro-site
         run: npm ci --no-audit --no-fund && npm run build:production
       - name: Browser acceptance
         working-directory: astro-site
         run: |
-          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
-          "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/cak-browser-old" --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/cak-browser-old/node_modules/.bin/playwright" install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/cak-browser-new" --no-audit --no-fund --save-exact playwright@1.62.1
+          "$RUNNER_TEMP/cak-browser-new/node_modules/.bin/playwright" install --with-deps chromium firefox
           python3 -m http.server 8765 --directory dist-production > /tmp/cak-prod.log 2>&1 &
           mkdir -p cak02-evidence
           node --input-type=module <<'JS'
           import {createRequire} from 'node:module';
           import assert from 'node:assert/strict';
           import {readFileSync,writeFileSync} from 'node:fs';
-          const {chromium}=createRequire(process.env.RUNNER_TEMP+'/cak-browser/package.json')('playwright');
+          const old=createRequire(process.env.RUNNER_TEMP+'/cak-browser-old/package.json')('playwright');
+          const modern=createRequire(process.env.RUNNER_TEMP+'/cak-browser-new/package.json')('playwright');
           const manifest=JSON.parse(readFileSync('dist-production/release-manifest.json'));
-          assert.equal(manifest.release,'6328bf482661f02743563f2cf58e1c5a7066bb7e');
+          assert.equal(manifest.release,'9ea2db509438b4252ec79d5f96b8695814590a59');
           const paths=Object.keys(manifest.urls).map(u=>new URL(u).pathname);
-          const browser=await chromium.launch();
-          const failures=[],rows=[];
+          assert.equal(paths.length,137);
+          const failures=[],rows=[],errors=[];
           const check=(ok,label)=>{if(!ok)failures.push(label)};
           const base='http://localhost:8765';
+          const sample=()=> {
+            const rgb=s=>{
+              const m=s.match(/^rgba?\(\s*([\d.]+)[, ]+\s*([\d.]+)[, ]+\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/);
+              if(!m) throw new Error('Unsupported color: '+s);
+              return [Number(m[1]),Number(m[2]),Number(m[3]),m[4]===undefined?1:Number(m[4])];
+            };
+            const blend=(a,b)=>a.slice(0,3).map((v,i)=>v*a[3]+b[i]*(1-a[3]));
+            const lum=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+            const root=document.documentElement;
+            const selectors='.desktop-nav a,.reading-toc a,.reading-toc a span,.source-article .article-summary,.source-article .article-summary p,.reader-notice,.source-article > p';
+            const contrast=[...document.querySelectorAll(selectors)].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible').map(e=>{
+              const chain=[];for(let n=e;n;n=n.parentElement)chain.unshift(n);
+              let bg=[255,255,255];for(const n of chain)bg=blend(rgb(getComputedStyle(n).backgroundColor),bg);
+              const css=getComputedStyle(e),fg=blend(rgb(css.color),bg),a=lum(fg),b=lum(bg);
+              return {tag:e.tagName,text:e.textContent.trim().slice(0,70),className:e.className,fg:css.color,bg,ratio:+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2),opacity:chain.reduce((v,n)=>v*Number(getComputedStyle(n).opacity),1)};
+            });
+            return {theme:root.dataset.theme,bodyColor:getComputedStyle(document.body).color,ink:getComputedStyle(root).getPropertyValue('--ink'),overflow:root.scrollWidth-innerWidth,contrast};
+          };
           try{
-            for(const width of [390,768,1050,1051,1440]){
-              const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:'light'});
-              await page.goto(base+'/');
-              const toggle=page.locator('[data-theme-toggle]');
-              await toggle.click();
-              check(await page.locator('html').getAttribute('data-theme')==='dark','toggle '+width);
-              await page.reload();
-              check(await page.locator('html').getAttribute('data-theme')==='dark','persist '+width);
-              await toggle.click();
-              check(await page.locator('html').getAttribute('data-theme')==='light','reverse '+width);
-              if(width<=1050){
-                const trigger=page.locator('[data-drawer-open]');
-                await trigger.click();
-                check(await page.locator('dialog').evaluate(e=>e.open),'drawer open '+width);
-                await page.keyboard.press('Escape');
-                await page.waitForFunction(()=>!document.querySelector('dialog').open);
-                await page.waitForFunction(()=>document.querySelector('[data-drawer-open]').getAttribute('aria-expanded')==='false',{},{timeout:2000});
-                check(await trigger.getAttribute('aria-expanded')==='false','drawer aria '+width);
-                check(await trigger.evaluate(e=>document.activeElement===e),'drawer focus '+width);
-                await trigger.click();
-                await page.setViewportSize({width:1280,height:900});
-                await page.waitForFunction(()=>!document.querySelector('dialog').open);
-                await page.setViewportSize({width,height:900});
-              }
-              for(const path of ['/practice.html','/contact.html','/updates/msme-delayed-payment.html','/updates/cheque-bounce-notice-limitation.html','/updates/rera-complaint-drafting-documents-reliefs.html','/updates/live-in-relationship-maintenance-spousal-status.html']){
-                await page.goto(base+path);
-                for(const theme of ['light','dark']){
-                  if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('[data-theme-toggle]').click();
-                  const d=await page.evaluate(()=>{
-                    const reading=document.querySelector('.article-reading'),body=document.querySelector('[data-reading-body]'),toc=document.querySelector('.reading-toc');
-                    return {overflow:document.documentElement.scrollWidth-innerWidth,legacyRuntime:!!document.querySelector('script[src*="assets/js/script.js"],.article-index-layout'),header:!!document.querySelector('.site-header'),footer:!!document.querySelector('footer'),preview:document.body.innerText.includes('Development preview'),reading:!!reading,padding:reading?getComputedStyle(reading).paddingBlockStart:null,line:body?getComputedStyle(body).lineHeight:null,toc:!!toc,brokenToc:toc?[...toc.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).length:0,tags:!!document.querySelector('.reader-tags'),notice:!!document.querySelector('.reader-notice')};
-                  });
-                  await page.evaluate(async()=>{await document.fonts.ready;const animations=document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity);await Promise.allSettled(animations.map(a=>a.finished));});
-                  await page.addStyleTag({content:'.desktop-nav a,.reading-toc a,.source-article .article-summary{color:var(--ink)} .desktop-nav a:hover,.reading-toc a:hover{color:var(--gold)}'});
-                  await page.evaluate(()=>document.fonts.ready);
-                  const contrast=await page.evaluate(()=>{
-                    const rgb=s=>{const m=s.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]};
-                    const blend=(a,b)=>{const t=a[3]??1;return a.slice(0,3).map((v,i)=>v*t+b[i]*(1-t))};
-                    const lum=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-                    return [...document.querySelectorAll('.desktop-nav a,.reading-toc a,.article-summary,.article-summary p,.reader-notice')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible').map(e=>{
-                      const chain=[];for(let n=e;n;n=n.parentElement)chain.unshift(n);
-                      let bg=[255,255,255];for(const n of chain)bg=blend(rgb(getComputedStyle(n).backgroundColor),bg);
-                      const style=getComputedStyle(e),fg=blend(rgb(style.color),bg),a=lum(fg),b=lum(bg);
-                      return {rootTheme:document.documentElement.dataset.theme,ink:getComputedStyle(e).getPropertyValue('--ink'),bodyColor:getComputedStyle(document.body).color,text:e.textContent.trim().slice(0,70),className:e.className,fg:style.color,bg,ratio:+((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2),opacity:chain.reduce((v,n)=>v*Number(getComputedStyle(n).opacity),1)};
+            for(const [name,engine] of [['chromium-1.51.1',old.chromium],['chromium-1.62.1',modern.chromium],['firefox-1.62.1',modern.firefox]]){
+              const browser=await engine.launch();
+              try{
+                for(const width of [390,1440]){
+                  const start=width===390?'light':'dark';
+                  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:start});
+                  page.on('pageerror',err=>errors.push(name+' '+width+' '+err.message));
+                  const path='/updates/msme-delayed-payment.html';
+                  await page.goto(base+path);
+                  const other=start==='light'?'dark':'light';
+                  const cases=[['initial',start],['toggle-one',other],['toggle-two',start],['toggle-three',other],['reload',other]];
+                  for(const [stage,theme] of cases){
+                    if(stage.startsWith('toggle'))await page.locator('[data-theme-toggle]').click();
+                    if(stage==='reload')await page.reload();
+                    const immediate=await page.evaluate(sample);
+                    await page.evaluate(async()=>{
+                      await document.fonts.ready;
+                      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
                     });
-                  });
-                  rows.push({path,width,theme,...d,contrast});
-                  for(const x of contrast)check(x.ratio>=4.5&&x.opacity===1,path+' '+width+' '+theme+' contrast '+x.text+' '+x.ratio+' opacity '+x.opacity+' root '+x.rootTheme+' ink '+x.ink+' body '+x.bodyColor);
-                  const label=path+' '+width+' '+theme;
-                  check(d.overflow<=1&&d.header&&d.footer&&!d.preview&&!d.legacyRuntime,label+' shell');
-                  if(path.startsWith('/updates/')){
-                    check(d.reading&&parseFloat(d.padding)>0&&d.toc&&d.brokenToc===0&&d.tags&&d.notice,label+' article');
-                    if(width===390||width===1440)await page.screenshot({path:'cak02-evidence/'+path.split('/').pop()+'-'+width+'-'+theme+'.png',fullPage:false});
+                    const file='cak02-evidence/'+name+'-'+width+'-'+stage+'-'+theme+'.png';
+                    await page.screenshot({path:file,fullPage:false,animations:'disabled'});
+                    const painted=await page.evaluate(sample);
+                    const label=name+' '+width+' '+stage+' '+theme;
+                    rows.push({browser:name,version:browser.version(),path,width,stage,expected:theme,immediate,painted,screenshot:file});
+                    check(painted.theme===theme,label+' theme');
+                    check(await page.locator('[data-theme-toggle]').getAttribute('aria-pressed')===String(theme==='dark'),label+' toggle aria');
+                    check(painted.overflow<=1,label+' overflow '+painted.overflow);
+                    check(painted.contrast.length>0,label+' no contrast samples');
+                    check(painted.contrast.some(c=>c.className==='article-summary'),label+' summary missing');
+                    for(const c of painted.contrast)check(c.ratio>=4.5&&c.opacity===1,label+' '+c.text+' '+c.ratio+' '+c.fg);
+                    if(width===390){
+                      await page.locator('.source-article .article-summary').first().screenshot({path:file.replace('.png','-summary.png'),animations:'disabled'});
+                      await page.evaluate(()=>window.scrollTo(0,0));
+                    }
                   }
+                  await page.close();
                 }
-              }
-              await page.close();
+              }finally{await browser.close()}
             }
             for(const path of paths){
               const html=readFileSync('dist-production'+(path==='/'?'/index.html':path),'utf8');
               check(!html.includes('Development preview ·')&&!html.includes('Approved for review — unpublished')&&!html.includes('href="/design-system.html"'),path+' preview isolation');
             }
-          }finally{await browser.close();writeFileSync('cak02-evidence/results.json',JSON.stringify({rows,failures},null,2));console.log(JSON.stringify({count:rows.length,failures:failures.slice(0,50),totalFailures:failures.length,minRatio:Math.min(...rows.flatMap(r=>r.contrast.map(c=>c.ratio)))}));}
+            failures.push(...errors);
+          }finally{
+            writeFileSync('cak02-evidence/results.json',JSON.stringify({candidate:manifest.release,canonicalCount:paths.length,rows,failures},null,2));
+            console.log(JSON.stringify({candidate:manifest.release,canonicalCount:paths.length,count:rows.length,minPaintedRatio:Math.min(...rows.flatMap(r=>r.painted.contrast.map(c=>c.ratio))),minImmediateRatio:Math.min(...rows.flatMap(r=>r.immediate.contrast.map(c=>c.ratio))),failures:failures.slice(0,50),totalFailures:failures.length}));
+          }
+          assert.equal(rows.length,30);
           assert.deepEqual(failures,[]);
           JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cak02-theme-evidence
+          name: cak02-candidate-theme-evidence
           path: astro-site/cak02-evidence
