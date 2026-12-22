@@ -1,3 +1,7 @@
+## 2026-12-22 IST — CAK-01 Library navigation closeout
+
+- Owner-approved #211 deployed at `6328bf482661f02743563f2cf58e1c5a7066bb7e`; targeted acceptance 51073910129, production CI 51074531386, guarded deployment 51078182556 and independent live audit 51080564935 passed. 137 canonicals, 91 RSS articles, four Library links and canonical landing page verified. #210 superseded. No indexing or portal changes. Documentation only; CAK-02 next.
+
 ## 2026-12-22 IST — PR #208 closeout
 
 - PR #208 owner-approved contextual links, exact release `56acea0b7eb1e0bf5fe915ab5718068b5cb94fbf`: [candidate](https://github.com/advabhijeet/akassociates/actions/runs/50872808264), [deployment](https://github.com/advabhijeet/akassociates/actions/runs/50955434239), [independent live audit](https://github.com/advabhijeet/akassociates/actions/runs/50956096872) passed; 137 canonical HTML, 100 Markdown, 91 articles/RSS. Two links to existing trader eligibility guide verified. No new article, date change or indexing request. [Evidence](https://github.com/advabhijeet/akassociates/issues/195#issuecomment-7934737593).
