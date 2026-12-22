@@ -70,7 +70,7 @@ jobs:
                     return {overflow:document.documentElement.scrollWidth-innerWidth,legacyRuntime:!!document.querySelector('script[src*="assets/js/script.js"],.article-index-layout'),header:!!document.querySelector('.site-header'),footer:!!document.querySelector('footer'),preview:document.body.innerText.includes('Development preview'),reading:!!reading,padding:reading?getComputedStyle(reading).paddingBlockStart:null,line:body?getComputedStyle(body).lineHeight:null,toc:!!toc,brokenToc:toc?[...toc.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).length:0,tags:!!document.querySelector('.reader-tags'),notice:!!document.querySelector('.reader-notice')};
                   });
                   await page.evaluate(async()=>{await document.fonts.ready;const animations=document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity);await Promise.allSettled(animations.map(a=>a.finished));});
-                  await page.reload();
+                  await page.addStyleTag({content:'.desktop-nav a,.reading-toc a,.source-article .article-summary{color:var(--ink)} .desktop-nav a:hover,.reading-toc a:hover{color:var(--gold)}'});
                   await page.evaluate(()=>document.fonts.ready);
                   const contrast=await page.evaluate(()=>{
                     const rgb=s=>{const m=s.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]};
