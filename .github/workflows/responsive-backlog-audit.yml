@@ -1,0 +1,55 @@
+name: Responsive historical backlog audit
+on:
+  push:
+    branches: [audit/responsive-backlog-20261222]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 808cee8a4c0f5a98128cf948473ade395cff15d6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - working-directory: astro-site
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Read-only live browser diagnostics
+        working-directory: astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import {chromium} from 'playwright';
+          import {writeFileSync} from 'node:fs';
+          const origin='https://chambersofak.in', b=await chromium.launch(), rows=[];
+          const pages=['/','/legal-updates.html','/legal-library.html','/contact.html','/updates/msme-delayed-payment.html','/updates/cheque-bounce-notice-limitation.html','/updates/rera-complaint-drafting-documents-reliefs.html','/updates/msme-traders-distributors-delayed-payment-recovery.html'];
+          try{for(const width of [390,768,1051,1280,1440]){
+            const ctx=await b.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+            await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin&&r.request().method()==='GET'?r.continue():r.abort());
+            const page=await ctx.newPage();
+            for(const path of pages){
+              const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
+              const response=await page.goto(origin+path);await page.waitForTimeout(500);
+              for(const sel of ['[data-analytics-deny]','[data-ack]']){const l=page.locator(sel).first();if(await l.isVisible())await l.click();}
+              for(const mode of ['light','dark']){
+                const toggle=page.locator('[data-theme-toggle]').first();
+                if(await toggle.isVisible()&&await page.locator('html').getAttribute('data-theme')!==mode)await toggle.click();
+                const d=await page.evaluate(()=>{const a=document.querySelector('main article'),s=a?.closest('.sec');return {theme:document.documentElement.dataset.theme,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,article:!!a,articleClass:a?.className,wrapper:!!document.querySelector('.article-index-layout'),sectionPadding:s?getComputedStyle(s).padding:null,directSelector:!!s?.matches('.sec:has(> article.article-body)'),header:!!document.querySelector('header'),footer:!!document.querySelector('footer'),navLibrary:!!document.querySelector('header a[href*="legal-library"]'),footerLibrary:!!document.querySelector('footer a[href*="legal-library"]')};});
+                rows.push({path,width,mode,status:response?.status(),...d,errors:[...errors]});
+              }
+              page.off('pageerror',listener);
+            }await ctx.close();
+          }}finally{await b.close();}
+          writeFileSync('responsive-audit.json',JSON.stringify(rows,null,2));
+          console.log(JSON.stringify(rows));console.log('Diagnostic rows',rows.length);
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-audit
+          path: astro-site/responsive-audit.json
