@@ -4,7 +4,7 @@ Last reconciled: **22 December 2026** (IST) — see current consolidated executi
 
 **Authority:** This guidebook is the single current public-website planning, publishing, deployment, SEO and product-boundary document on `astro-migration`. It consolidates the 13-file December documentation reconciliation, retaining a short repository README and chronological CHANGELOG. It is not a replacement for executable validation, security policies, specialist recovery instructions, historical evidence or the separately developed portal documentation on main. Read the relevant chapter before acting. All source materials remain recoverable at the pre-consolidation commit `9a5f1117de05e9df125d61d0c007ba73693d911c`.
 
-**Live application vs repository:** last independently verified public release is `56acea0b7eb1e0bf5fe915ab5718068b5cb94fbf` (#208), [live audit 50956096872](https://github.com/advabhijeet/akassociates/actions/runs/50956096872); 137 canonical HTML, 100 Markdown, 91 published articles/RSS. Previous #205 SEO-023 live audit [50710138105](https://github.com/advabhijeet/akassociates/actions/runs/50710138105), #201 SEO-024 live audit [50668562282](https://github.com/advabhijeet/akassociates/actions/runs/50668562282). A later documentation-only Git HEAD is not a public release. No deployment or search notification solely for documentation reconciliation.
+**Live application vs repository:** last independently verified public release is `6328bf482661f02743563f2cf58e1c5a7066bb7e` (#211), [live audit 51080564935](https://github.com/advabhijeet/akassociates/actions/runs/51080564935); 137 canonical HTML, 100 Markdown, 91 published articles/RSS. Previous #205 SEO-023 live audit [50710138105](https://github.com/advabhijeet/akassociates/actions/runs/50710138105), #201 SEO-024 live audit [50668562282](https://github.com/advabhijeet/akassociates/actions/runs/50668562282). A later documentation-only Git HEAD is not a public release. No deployment or search notification solely for documentation reconciliation.
 
 ## Unified CAK execution roadmap — owner approved 22 December 2026
 
@@ -14,8 +14,8 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 
 | Reference | Assignment | Legacy references | Progress | Next gate / status |
 |---|---|---|---|---|
-| CAK-01-Development | Library navigation | #176/#210/#211 | 20% | Candidate prepared; exact validation and release gates pending |
-| CAK-02-Design | Responsive theme and spacing | #6/#75 | 20% | Static evidence; browser audit pending review |
+| CAK-01-Development | Library navigation | #176/#210/#211 | 100% | Technical acceptance complete; closeout recorded here |
+| CAK-02-Design | Responsive theme and spacing | #6/#75 | 20% | Active next; review historical browser audit and original requirements |
 | CAK-03-SEO | Historical SEO stabilisation | #5 | 20% | Static audit passed; reconcile original requirements |
 | CAK-04-Editorial | Article structure and metadata | #8/#9 | 20% | Static audit passed; native/legacy visual review pending |
 | CAK-05-Legal | Historical legal accuracy | #113 | 20% | File triage complete; source and semantic review pending |
@@ -32,7 +32,7 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
 | CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
 
-Current first assignment: CAK-01-Development. Exact candidate #211 `2f2bde86c7b1258e223e1f4fa1610cd9b2091d02`; application validation triggered by `a33e76651bac4d5c997188a4f08f4f210417433c`. Historical browser audit [51063449969](https://github.com/advabhijeet/akassociates/actions/runs/51063449969) already triggered; consume results when relevant, do not duplicate. #210 editorial scope failure, not code clearance. Retain #176/#210 until replacement validated. No production promotion authorised. Existing public release and documentation baseline remain distinct.
+CAK-01 accepted: #211 merged at `6328bf482661f02743563f2cf58e1c5a7066bb7e`; targeted acceptance 51073910129 (12/12), production CI 51074531386, guarded deployment 51078182556, independent live audit 51080564935 (137 canonicals, 91 RSS, four Library links and canonical landing page). #210 superseded; retain historical evidence. No indexing. Next assignment CAK-02-Design: review historical browser audit 51063449969 and #6/#75 before remediation.
 
 ## 22 December 2026 — historical execution update (IST)
 
