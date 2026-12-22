@@ -29,8 +29,8 @@ jobs:
               def handle_starttag(self,tag,attrs):
                   if tag=='a': self.links.append(dict(attrs).get('href',''))
           p=Links(); p.feed(get(base+'/').decode())
-          links=[x for x in p.links if x.rstrip('/') in ('/library',base+'/library')]
+          links=[x for x in p.links if x.rstrip('/') in ('/legal-library.html',base+'/legal-library.html')]
           assert len(links)>=3,links
-          get(base+'/library/')
+          get(base+'/legal-library.html')
           print('PASS: exact live release, 137 canonical manifest entries, 91 RSS articles, Library links:',links)
           PY
