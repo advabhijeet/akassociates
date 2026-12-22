@@ -1,0 +1,93 @@
+name: CAK02 targeted theme acceptance
+on:
+  push:
+    branches: [audit/cak02-theme-20261222]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6328bf482661f02743563f2cf58e1c5a7066bb7e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Build exact live release
+        working-directory: astro-site
+        run: npm ci --no-audit --no-fund && npm run build:production
+      - name: Browser acceptance
+        working-directory: astro-site
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --directory dist-production > /tmp/cak-prod.log 2>&1 &
+          mkdir -p cak02-evidence
+          node --input-type=module <<'JS'
+          import {createRequire} from 'node:module';
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const {chromium}=createRequire(process.env.RUNNER_TEMP+'/cak-browser/package.json')('playwright');
+          const manifest=JSON.parse(readFileSync('dist-production/release-manifest.json'));
+          assert.equal(manifest.release,'6328bf482661f02743563f2cf58e1c5a7066bb7e');
+          const paths=Object.keys(manifest.urls).map(u=>new URL(u).pathname);
+          const browser=await chromium.launch();
+          const failures=[],rows=[];
+          const check=(ok,label)=>{if(!ok)failures.push(label)};
+          const base='http://localhost:8765';
+          try{
+            for(const width of [390,768,1050,1051,1440]){
+              const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:'light'});
+              await page.goto(base+'/');
+              const toggle=page.locator('[data-theme-toggle]');
+              await toggle.click();
+              check(await page.locator('html').getAttribute('data-theme')==='dark','toggle '+width);
+              await page.reload();
+              check(await page.locator('html').getAttribute('data-theme')==='dark','persist '+width);
+              await toggle.click();
+              check(await page.locator('html').getAttribute('data-theme')==='light','reverse '+width);
+              if(width<=1050){
+                const trigger=page.locator('[data-drawer-open]');
+                await trigger.click();
+                check(await page.locator('dialog').evaluate(e=>e.open),'drawer open '+width);
+                await page.keyboard.press('Escape');
+                await page.waitForFunction(()=>!document.querySelector('dialog').open);
+                check(await trigger.getAttribute('aria-expanded')==='false','drawer aria '+width);
+                check(await trigger.evaluate(e=>document.activeElement===e),'drawer focus '+width);
+                await trigger.click();
+                await page.setViewportSize({width:1280,height:900});
+                await page.waitForFunction(()=>!document.querySelector('dialog').open);
+                await page.setViewportSize({width,height:900});
+              }
+              for(const path of ['/practice.html','/contact.html','/updates/msme-delayed-payment.html','/updates/cheque-bounce-notice-limitation.html','/updates/rera-complaint-drafting-documents-reliefs.html','/updates/live-in-relationship-maintenance-spousal-status.html']){
+                await page.goto(base+path);
+                for(const theme of ['light','dark']){
+                  if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('[data-theme-toggle]').click();
+                  const d=await page.evaluate(()=>{
+                    const reading=document.querySelector('.article-reading'),body=document.querySelector('[data-reading-body]'),toc=document.querySelector('.reading-toc');
+                    return {overflow:document.documentElement.scrollWidth-innerWidth,legacyRuntime:!!document.querySelector('script[src*="assets/js/script.js"],.article-index-layout'),header:!!document.querySelector('.site-header'),footer:!!document.querySelector('footer'),preview:document.body.innerText.includes('Development preview'),reading:!!reading,padding:reading?getComputedStyle(reading).paddingBlockStart:null,line:body?getComputedStyle(body).lineHeight:null,toc:!!toc,brokenToc:toc?[...toc.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).length:0,tags:!!document.querySelector('.reader-tags'),notice:!!document.querySelector('.reader-notice')};
+                  });
+                  rows.push({path,width,theme,...d});
+                  const label=path+' '+width+' '+theme;
+                  check(d.overflow<=1&&d.header&&d.footer&&!d.preview&&!d.legacyRuntime,label+' shell');
+                  if(path.startsWith('/updates/')){
+                    check(d.reading&&parseFloat(d.padding)>0&&d.toc&&d.brokenToc===0&&d.tags&&d.notice,label+' article');
+                    if(width===390||width===1440)await page.screenshot({path:'cak02-evidence/'+path.split('/').pop()+'-'+width+'-'+theme+'.png',fullPage:false});
+                  }
+                }
+              }
+              await page.close();
+            }
+            for(const path of paths){
+              const html=readFileSync('dist-production'+(path==='/'?'/index.html':path),'utf8');
+              check(!html.includes('Development preview ·')&&!html.includes('Approved for review — unpublished')&&!html.includes('href="/design-system.html"'),path+' preview isolation');
+            }
+          }finally{await browser.close();writeFileSync('cak02-evidence/results.json',JSON.stringify({rows,failures},null,2));console.log(JSON.stringify({rows,failures}));}
+          assert.deepEqual(failures,[]);
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cak02-theme-evidence
+          path: astro-site/cak02-evidence
