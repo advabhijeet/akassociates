@@ -33,6 +33,7 @@ jobs:
       - name: Targeted browser navigation
         working-directory: astro-site
         run: |
+          npm run build
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --directory dist-production > /tmp/cak-prod.log 2>&1 &
