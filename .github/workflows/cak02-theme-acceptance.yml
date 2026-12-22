@@ -69,6 +69,7 @@ jobs:
                     const reading=document.querySelector('.article-reading'),body=document.querySelector('[data-reading-body]'),toc=document.querySelector('.reading-toc');
                     return {overflow:document.documentElement.scrollWidth-innerWidth,legacyRuntime:!!document.querySelector('script[src*="assets/js/script.js"],.article-index-layout'),header:!!document.querySelector('.site-header'),footer:!!document.querySelector('footer'),preview:document.body.innerText.includes('Development preview'),reading:!!reading,padding:reading?getComputedStyle(reading).paddingBlockStart:null,line:body?getComputedStyle(body).lineHeight:null,toc:!!toc,brokenToc:toc?[...toc.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).length:0,tags:!!document.querySelector('.reader-tags'),notice:!!document.querySelector('.reader-notice')};
                   });
+                  await page.evaluate(async()=>{await document.fonts.ready;const animations=document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity);await Promise.allSettled(animations.map(a=>a.finished));});
                   const contrast=await page.evaluate(()=>{
                     const rgb=s=>{const m=s.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]};
                     const blend=(a,b)=>{const t=a[3]??1;return a.slice(0,3).map((v,i)=>v*t+b[i]*(1-t))};
@@ -96,7 +97,7 @@ jobs:
               const html=readFileSync('dist-production'+(path==='/'?'/index.html':path),'utf8');
               check(!html.includes('Development preview ·')&&!html.includes('Approved for review — unpublished')&&!html.includes('href="/design-system.html"'),path+' preview isolation');
             }
-          }finally{await browser.close();writeFileSync('cak02-evidence/results.json',JSON.stringify({rows,failures},null,2));console.log(JSON.stringify({rows,failures}));}
+          }finally{await browser.close();writeFileSync('cak02-evidence/results.json',JSON.stringify({rows,failures},null,2));console.log(JSON.stringify({count:rows.length,failures:failures.slice(0,50),totalFailures:failures.length,minRatio:Math.min(...rows.flatMap(r=>r.contrast.map(c=>c.ratio)))}));}
           assert.deepEqual(failures,[]);
           JS
       - uses: actions/upload-artifact@v4
