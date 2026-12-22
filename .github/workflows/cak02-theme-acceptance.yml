@@ -53,6 +53,7 @@ jobs:
                 check(await page.locator('dialog').evaluate(e=>e.open),'drawer open '+width);
                 await page.keyboard.press('Escape');
                 await page.waitForFunction(()=>!document.querySelector('dialog').open);
+                await page.waitForFunction(()=>document.querySelector('[data-drawer-open]').getAttribute('aria-expanded')==='false',{},{timeout:2000});
                 check(await trigger.getAttribute('aria-expanded')==='false','drawer aria '+width);
                 check(await trigger.evaluate(e=>document.activeElement===e),'drawer focus '+width);
                 await trigger.click();
