@@ -34,12 +34,14 @@ jobs:
         working-directory: astro-site
         run: |
           npm run build
-          npm install --no-save --package-lock=false playwright
-          npx playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/cak-browser"
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
           python3 -m http.server 8765 --directory dist-production > /tmp/cak-prod.log 2>&1 &
           python3 -m http.server 8766 --directory dist > /tmp/cak-preview.log 2>&1 &
           node --input-type=module <<'JS'
-          import {chromium} from 'playwright';
+          import {createRequire} from 'node:module';
+          const {chromium}=createRequire(process.env.RUNNER_TEMP+'/cak-browser/package.json')('playwright');
           import assert from 'node:assert/strict';
           const browser=await chromium.launch();
           try {
