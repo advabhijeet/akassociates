@@ -1,0 +1,115 @@
+name: CAK-04 Batch B date-only exact acceptance
+on:
+  push:
+    branches: [audit/cak04-batch-b-20261223]
+permissions:
+  contents: read
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e4df03f307d3111182feb44318dac6002850f09a
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Verify exact publication meta additions only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e4df03f307d3111182feb44318dac6002850f09a"
+          git diff --check d2ed850a00787d6a8efef5dc105c92a6dabe1347 HEAD
+          python3 - <<'PY'
+          import json, subprocess, pathlib
+          rows=json.loads(r'''[{"slug":"arbitration-clause-checklist","date":"2026-05-05","modified":"2026-11-30","modifiedTime":"2026-11-30","tag":"    <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"cheque-bounce-defence-after-summons","date":"2026-05-07","modified":"2026-06-12","modifiedTime":"2026-06-12T00:00:00+05:30","tag":"    <meta property=\"article:published_time\" content=\"2026-05-07\">\n"},{"slug":"commercial-recovery-before-suit","date":"2026-05-05","modified":"2026-10-01","modifiedTime":"2026-10-01","tag":"    <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"commercial-suit-documents-checklist","date":"2026-05-05","modified":"2026-11-10","modifiedTime":"2026-11-10T10:04:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"msme-documents-checklist","date":"2026-05-05","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"msme-facilitation-council-process","date":"2026-05-07","modified":"2026-11-28","modifiedTime":"2026-11-28","tag":"    <meta property=\"article:published_time\" content=\"2026-05-07\">\n"},{"slug":"non-reportable-judgments-online-publication-case-brief","date":"2026-05-08","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-08\">\n"},{"slug":"property-injunction-suit-documents","date":"2026-05-05","modified":"2026-12-17","modifiedTime":"2026-12-17T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"reply-to-rera-complaint-builder-promoter","date":"2026-07-02","modified":"2026-07-02","modifiedTime":"2026-07-02","tag":"  <meta property=\"article:published_time\" content=\"2026-07-02\">\n"},{"slug":"rera-delayed-possession-bihar","date":"2026-05-05","modified":"2026-06-22","modifiedTime":"2026-06-22","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"sarfaesi-auction-sale-challenge-documents","date":"2026-05-08","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-08\">\n"},{"slug":"section-34-arbitration-award-challenge","date":"2026-05-06","modified":"2026-12-20","modifiedTime":"2026-12-20","tag":"  <meta property=\"article:published_time\" content=\"2026-05-06\">\n"},{"slug":"summary-judgment-commercial-suits-order-xiii-a","date":"2026-05-07","modified":"2026-12-17","modifiedTime":"2026-12-17T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-07\">\n"}]''')
+          base='d2ed850a00787d6a8efef5dc105c92a6dabe1347'
+          paths=[f"updates/{r['slug']}.html" for r in rows]
+          assert sorted(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())==sorted(paths)
+          for r,p in zip(rows,paths):
+              old=subprocess.check_output(['git','show',f'{base}:{p}'])
+              new=pathlib.Path(p).read_bytes()
+              tag=r['tag'].encode()
+              assert new.count(tag)==1 and new.replace(tag,b'',1)==old,p
+          print('13 publication meta additions only; original source body, dates and all other files preserved')
+          PY
+      - name: Build exact candidate and prepare browser
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Compare canonical scope and live sitemap / RSS
+        working-directory: astro-site
+        run: |
+          mkdir -p cak04-batch-b-evidence
+          python3 - <<'PY'
+          import json,pathlib,urllib.request
+          origin='https://chambersofak.in'
+          rows=json.loads(r'''[{"slug":"arbitration-clause-checklist","date":"2026-05-05","modified":"2026-11-30","modifiedTime":"2026-11-30","tag":"    <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"cheque-bounce-defence-after-summons","date":"2026-05-07","modified":"2026-06-12","modifiedTime":"2026-06-12T00:00:00+05:30","tag":"    <meta property=\"article:published_time\" content=\"2026-05-07\">\n"},{"slug":"commercial-recovery-before-suit","date":"2026-05-05","modified":"2026-10-01","modifiedTime":"2026-10-01","tag":"    <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"commercial-suit-documents-checklist","date":"2026-05-05","modified":"2026-11-10","modifiedTime":"2026-11-10T10:04:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"msme-documents-checklist","date":"2026-05-05","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"msme-facilitation-council-process","date":"2026-05-07","modified":"2026-11-28","modifiedTime":"2026-11-28","tag":"    <meta property=\"article:published_time\" content=\"2026-05-07\">\n"},{"slug":"non-reportable-judgments-online-publication-case-brief","date":"2026-05-08","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-08\">\n"},{"slug":"property-injunction-suit-documents","date":"2026-05-05","modified":"2026-12-17","modifiedTime":"2026-12-17T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"reply-to-rera-complaint-builder-promoter","date":"2026-07-02","modified":"2026-07-02","modifiedTime":"2026-07-02","tag":"  <meta property=\"article:published_time\" content=\"2026-07-02\">\n"},{"slug":"rera-delayed-possession-bihar","date":"2026-05-05","modified":"2026-06-22","modifiedTime":"2026-06-22","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"sarfaesi-auction-sale-challenge-documents","date":"2026-05-08","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-08\">\n"},{"slug":"section-34-arbitration-award-challenge","date":"2026-05-06","modified":"2026-12-20","modifiedTime":"2026-12-20","tag":"  <meta property=\"article:published_time\" content=\"2026-05-06\">\n"},{"slug":"summary-judgment-commercial-suits-order-xiii-a","date":"2026-05-07","modified":"2026-12-17","modifiedTime":"2026-12-17T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-07\">\n"}]''')
+          root=pathlib.Path('dist-production')
+          def get(path):
+              req=urllib.request.Request(origin+path,headers={'Cache-Control':'no-cache','User-Agent':'CAK-04 date acceptance','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=25) as r: return r.read()
+          old=json.loads(get('/release-manifest.json'))
+          new=json.loads((root/'release-manifest.json').read_text())
+          assert old['release']=='54fafe0ce22e1add820aa7796958dbddfcd61a81'
+          assert new['release']=='e4df03f307d3111182feb44318dac6002850f09a'
+          assert len(old['urls'])==137 and set(old['urls'])==set(new['urls'])
+          diff=[u for u in old['urls'] if old['urls'][u]!=new['urls'][u]]
+          expected=[origin+'/updates/'+r['slug']+'.html' for r in rows]
+          assert sorted(diff)==sorted(expected),diff
+          for p in ['sitemap.xml','feed.xml']: assert get('/'+p)==(root/p).read_bytes(),p
+          assert json.loads(get('/release-manifest.json'))==old
+          pathlib.Path('cak04-batch-b-evidence/scope.json').write_text(json.dumps({'canonicals':137,'changed':diff,'sitemap':'unchanged','rss':'unchanged'},indent=2))
+          PY
+      - name: Check visible publication and modification date chronology at both widths
+        working-directory: astro-site
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist-production >/tmp/cak04-b.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fs http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'; import assert from 'node:assert/strict'; import {chromium} from 'playwright';
+          const rows=[{"slug":"arbitration-clause-checklist","date":"2026-05-05","modified":"2026-11-30","modifiedTime":"2026-11-30","tag":"    <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"cheque-bounce-defence-after-summons","date":"2026-05-07","modified":"2026-06-12","modifiedTime":"2026-06-12T00:00:00+05:30","tag":"    <meta property=\"article:published_time\" content=\"2026-05-07\">\n"},{"slug":"commercial-recovery-before-suit","date":"2026-05-05","modified":"2026-10-01","modifiedTime":"2026-10-01","tag":"    <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"commercial-suit-documents-checklist","date":"2026-05-05","modified":"2026-11-10","modifiedTime":"2026-11-10T10:04:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"msme-documents-checklist","date":"2026-05-05","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"msme-facilitation-council-process","date":"2026-05-07","modified":"2026-11-28","modifiedTime":"2026-11-28","tag":"    <meta property=\"article:published_time\" content=\"2026-05-07\">\n"},{"slug":"non-reportable-judgments-online-publication-case-brief","date":"2026-05-08","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-08\">\n"},{"slug":"property-injunction-suit-documents","date":"2026-05-05","modified":"2026-12-17","modifiedTime":"2026-12-17T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"reply-to-rera-complaint-builder-promoter","date":"2026-07-02","modified":"2026-07-02","modifiedTime":"2026-07-02","tag":"  <meta property=\"article:published_time\" content=\"2026-07-02\">\n"},{"slug":"rera-delayed-possession-bihar","date":"2026-05-05","modified":"2026-06-22","modifiedTime":"2026-06-22","tag":"  <meta property=\"article:published_time\" content=\"2026-05-05\">\n"},{"slug":"sarfaesi-auction-sale-challenge-documents","date":"2026-05-08","modified":"2026-05-22","modifiedTime":"2026-05-22T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-08\">\n"},{"slug":"section-34-arbitration-award-challenge","date":"2026-05-06","modified":"2026-12-20","modifiedTime":"2026-12-20","tag":"  <meta property=\"article:published_time\" content=\"2026-05-06\">\n"},{"slug":"summary-judgment-commercial-suits-order-xiii-a","date":"2026-05-07","modified":"2026-12-17","modifiedTime":"2026-12-17T00:00:00+05:30","tag":"  <meta property=\"article:published_time\" content=\"2026-05-07\">\n"}];
+          const fmt=d=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
+          const browser=await chromium.launch(), results=[];
+          try{
+            for(const r of rows) for(const width of [390,1440]){
+              const p=await browser.newPage({viewport:{width,height:900}});
+              try{
+                const res=await p.goto('http://127.0.0.1:4173/updates/'+r.slug+'.html',{waitUntil:'load'});
+                assert.ok(res?.ok());
+                const pub=await p.locator('meta[property="article:published_time"]').getAttribute('content');
+                const mod=await p.locator('meta[property="article:modified_time"]').getAttribute('content');
+                assert.equal(pub,r.date);
+                assert.equal(mod,r.modifiedTime);
+                const pubText='Published '+fmt(r.date), updateText='Updated '+fmt(r.modified);
+                const shown=p.getByText(pubText,{exact:false}).first();
+                assert.ok(await shown.isVisible(),r.slug+' missing '+pubText);
+                const context=await shown.evaluate(e=>e.parentElement.innerText);
+                if(r.date!==r.modified){
+                  assert.ok(await p.getByText(updateText,{exact:false}).first().isVisible(),r.slug+' missing '+updateText);
+                }else{
+                  assert.ok(!context.includes(updateText),r.slug+' duplicate same-day update');
+                }
+                const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+                assert.ok(overflow<=1,r.slug+' overflow '+overflow);
+                results.push({slug:r.slug,width,pub,mod,context,overflow});
+                if(['arbitration-clause-checklist','reply-to-rera-complaint-builder-promoter','rera-delayed-possession-bihar'].includes(r.slug))await p.screenshot({path:'cak04-batch-b-evidence/'+r.slug+'-'+width+'.png'});
+              } finally {await p.close();}
+            }
+          }finally{fs.writeFileSync('cak04-batch-b-evidence/results.json',JSON.stringify(results,null,2));await browser.close();}
+          assert.equal(results.length,26);
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cak04-batch-b-date-evidence
+          path: astro-site/cak04-batch-b-evidence/
+          if-no-files-found: warn
