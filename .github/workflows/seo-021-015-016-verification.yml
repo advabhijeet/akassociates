@@ -1,134 +1,110 @@
-name: SEO-021 SEO-015 SEO-016 exact-release verification
+name: CAK-03 targeted article metadata verification
 on:
   push:
     branches: [audit/seo-021-015-016-20261220]
 permissions:
   contents: read
 jobs:
-  audit:
+  article-parity:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 03bc8b28c01920ca7969723a1db344231f8081b1
-          path: exact
+          ref: 13dae5bdaf47229e4bcb78919307f9fb8615aae0
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.4'
-      - name: Exact independent production build and mock preview gates
-        working-directory: exact/astro-site
+      - name: Verify exact live article image and modified-date parity
         run: |
-          npm ci --no-fund --no-audit
-          npm run build:production
-          node scripts/test-production.mjs
-          node scripts/test-library-release.mjs
-          node scripts/test-library-pdf-release.mjs
-      - name: Manifest-derived GET-only live regression and PDF policy observations
-        working-directory: exact/astro-site
-        run: |
-          node --input-type=module - <<'NODE'
-          import assert from 'node:assert/strict';
-          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
-          import {createHash} from 'node:crypto';
-          import {parse} from 'ultrahtml';
-          import {querySelectorAll} from 'ultrahtml/selector';
-          import {decodeHTML} from 'entities';
-          const origin='https://chambersofak.in';
-          const root='dist-production', sha=b=>createHash('sha256').update(b).digest('hex');
-          const expected=JSON.parse(readFileSync(root+'/release-manifest.json','utf8'));
-          assert.equal(expected.release,'03bc8b28c01920ca7969723a1db344231f8081b1');
-          const get=(url,method='GET')=>fetch(new URL(url,origin),{method,redirect:'manual',signal:AbortSignal.timeout(25000),headers:{'User-Agent':'Chambers-of-AK-SEO-verification/1.0','Cache-Control':'no-cache',Accept:'*/*'}});
-          const live=async()=>{const r=await get('/release-manifest.json');assert.equal(r.status,200);assert.deepEqual(await r.json(),expected,'Exact pinned production manifest');};
-          await live();
-          const urls=Object.keys(expected.urls);assert.equal(urls.length,131);
-          const source=readFileSync('deployment/worker.mjs','utf8');
-          const aliases=JSON.parse(source.match(/new Map\(Object\.entries\((\{[^\n]+\})\)\)/)[1]);
-          const tests=[], add=(group,start,target,max)=>tests.push({group,start,target,max});
-          for(const url of urls){
-           const p=new URL(url).pathname;
-           add('http',url.replace('https:','http:'),url,2);
-           add('www',url.replace(origin,'https://www.chambersofak.in'),url,1);
-           add('http-www',url.replace(origin,'http://www.chambersofak.in'),url,2);
-           if(p.endsWith('.html')){add('extensionless',origin+p.slice(0,-5),url,1);add('trailing-slash',origin+p.slice(0,-5)+'/',url,1);}
-          }
-          for(const [p,t] of Object.entries(aliases)){
-           add('retired',origin+p,origin+t,1);add('retired-extensionless',origin+p.slice(0,-5),origin+t,1);
-           add('retired-trailing',origin+p.slice(0,-5)+'/',origin+t,1);
-           add('retired-query',origin+p+'?utm_source=seo-audit',origin+t+'?utm_source=seo-audit',1);
-          }
-          for(const [p,t,max] of [['/index.html','/',1],['/index.html?utm_source=seo-audit','/?utm_source=seo-audit',1],['/practice?utm_source=seo-audit','/practice.html?utm_source=seo-audit',1],['/legal-updates.html?tag=MSME','/legal-updates.html?tag=MSME',0],['/tools/msme-interest-calculator?audit=1','/tools/msme-interest-calculator.html?audit=1',1],['/tools/msme-payment-due-date-calculator/?audit=1','/tools/msme-payment-due-date-calculator.html?audit=1',1]])add('explicit',origin+p,origin+t,max);
-          const redirects=[];
-          async function run(t){
-           let cur=t.start;const seen=new Set(),chain=[];
-           try{
-            for(let i=0;i<6;i++){
-             assert.ok(!seen.has(cur),'loop');seen.add(cur);
-             const r=await get(cur);const loc=r.headers.get('location');chain.push({url:cur,status:r.status,location:loc});
-             if([301,302,303,307,308].includes(r.status)){
-              assert.ok([301,308].includes(r.status),'nonpermanent redirect');assert.ok(loc,'missing Location');if(r.body)await r.body.cancel();
-              const next=new URL(loc,cur);assert.ok(['http:','https:'].includes(next.protocol)&&['chambersofak.in','www.chambersofak.in'].includes(next.hostname),'unexpected destination');cur=next.href;continue;
-             }
-             assert.equal(r.status,200);assert.equal(cur,t.target);assert.ok(chain.length-1<=t.max,'excess hops');
-             const canonical=new URL(cur);canonical.search='';canonical.hash='';
-             const body=Buffer.from(await r.arrayBuffer());
-             assert.equal(sha(body),expected.urls[canonical.href],'canonical HTML hash');
-             assert.match(r.headers.get('content-type')||'',/^text\/html\b/i);
-             assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex|nofollow/i);
-             const links=querySelectorAll(parse(body.toString()),'link[rel="canonical"]');
-             assert.equal(links.length,1);assert.equal(links[0].attributes.href,canonical.href);
-             redirects.push({...t,chain,pass:true});return;
-            }
-            throw Error('redirect limit exceeded');
-           }catch(e){redirects.push({...t,chain,pass:false,error:String(e.message||e)});}
-          }
-          for(let i=0;i<tests.length;i+=6)await Promise.all(tests.slice(i,i+6).map(run));
-          const report={release:expected.release,canonicalCount:urls.length,redirects,checks:[],pdfObservations:[]};
-          const check=async(id,name,fn)=>{try{const details=await fn();report.checks.push({id,name,pass:true,details});}catch(e){report.checks.push({id,name,pass:false,error:String(e.message||e)});}};
-          const docs=new Map(urls.map(u=>[u,parse(readFileSync(root+(new URL(u).pathname==='/'?'/index.html':new URL(u).pathname),'utf8'))]));
-          const referrers=p=>urls.filter(u=>querySelectorAll(docs.get(u),'a[href]').some(a=>{try{return new URL(decodeHTML(a.attributes.href),u).href===origin+p}catch{return false}}));
-          const blocked=async p=>{const r=await get(p);assert.equal(r.status,404,p);assert.match(r.headers.get('x-robots-tag')||'',/noindex/i,p);if(r.body)await r.body.cancel();};
-          for(const p of ['/qa-seo-021-nonexistent-route','/qa-seo-021-nonexistent-route.html','/qa-seo-021-nonexistent-route/','/_ak-markdown/index.html.md','/_ak-library-pdf-index.json','/library-pdf-source/','/assets/docs/library/not-approved.pdf'])await check('SEO-021','Guard: '+p,()=>blocked(p));
-          const released=JSON.parse(readFileSync('src/data/library-release.json','utf8'));
-          const records=JSON.parse(readFileSync('src/data/library-records.json','utf8'));
-          for(const record of records.filter(x=>!released.records.some(y=>y.id===x.id)))await check('SEO-021','Withheld library route inaccessible: '+record.id,async()=>{const p='/library/'+record.slug+'.html';assert.ok(!expected.urls[origin+p]);await blocked(p);});
-          const sitemap=await get('/sitemap.xml');assert.equal(sitemap.status,200);const xml=await sitemap.text();
-          assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),[...urls].sort());
-          const feed=await get('/feed.xml');assert.equal(feed.status,200);const rss=await feed.text();assert.equal((rss.match(/<item>/g)||[]).length,85);
-          for(const p of ['/tools/msme-interest-calculator.html','/tools/msme-payment-due-date-calculator.html'])await check('SEO-021','Dedicated calculator canonical '+p,async()=>{assert.ok(expected.urls[origin+p]);const r=await get(p);assert.equal(r.status,200);assert.equal(sha(Buffer.from(await r.arrayBuffer())),expected.urls[origin+p]);});
-          for(const p of ['/design-system.html','/design-system','/design-system/'])await check('SEO-016','Intentional production 404 '+p,()=>blocked(p));
-          await check('SEO-016','Design system absent from sitemap, production output and public links',async()=>{
-           assert.ok(!xml.includes('/design-system'));assert.ok(!existsSync(root+'/design-system.html'));
-           assert.ok(!urls.some(u=>new URL(u).pathname.includes('design-system')));
-           for(const p of ['/design-system.html','/design-system','/design-system/'])assert.deepEqual(referrers(p),[]);
-           assert.ok(existsSync('dist/design-system.html'));assert.match(readFileSync('dist/design-system.html','utf8'),/noindex,nofollow/i);
-          });
-          const index=JSON.parse(readFileSync(root+'/_ak-library-pdf-index.json','utf8'));
-          const judgmentPaths=['/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf','/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf'];
-          for(const p of [...judgmentPaths,...index.files.map(f=>f.path)])await check('SEO-015','PDF delivery and discovery '+p,async()=>{
-           const lib=index.files.find(f=>f.path===p);const expectedBytes=readFileSync(root+p);
-           const r=await get(p);const body=Buffer.from(await r.arrayBuffer());const h=await get(p,'HEAD');
-           const refs=referrers(p);
-           const details={path:p,status:r.status,headStatus:h.status,type:r.headers.get('content-type'),robots:r.headers.get('x-robots-tag'),link:r.headers.get('link'),disposition:r.headers.get('content-disposition'),cache:r.headers.get('cache-control'),bytes:body.length,sha256:sha(body),refs,sitemap:xml.includes(origin+p),rss:rss.includes(origin+p)};
-           report.pdfObservations.push(details);
-           assert.equal(r.status,200);assert.equal(h.status,200);assert.match(details.type||'',/^application\/pdf\b/i);assert.match(h.headers.get('content-type')||'',/^application\/pdf\b/i);
-           assert.equal(body.subarray(0,5).toString(),'%PDF-');assert.equal(sha(body),sha(expectedBytes));assert.equal((await h.arrayBuffer()).byteLength,0);
-           assert.ok(!details.sitemap&&!details.rss);assert.ok(refs.length,'no discoverable HTML reference');
-           if(lib){assert.equal(sha(body),lib.sha256??sha(expectedBytes));assert.equal(body.length,lib.byteLength);assert.match(details.robots||'',/noindex/i);assert.equal(details.link,'<'+origin+lib.canonical+'>; rel="canonical"');assert.match(details.cache||'',/no-store/i);assert.ok(refs.includes(origin+lib.canonical));await blocked(p+'?audit=1');}
-           else if(details.link&&/rel=["']?canonical/i.test(details.link)){const canonical=details.link.match(/<([^>]+)>/)?.[1];assert.ok(canonical===origin+p||refs.includes(canonical),'unrelated PDF canonical');}
-           return details;
-          });
-          await check('SEO-021','Production manifest unchanged after audit',live);
-          const groups={};for(const r of redirects){const g=groups[r.group]??={pass:0,fail:0};g[r.pass?'pass':'fail']++}
-          const failed=[...redirects,...report.checks].filter(r=>!r.pass);
-          report.summary={groups,redirectTotal:redirects.length,redirectPassed:redirects.filter(r=>r.pass).length,checks:report.checks.length,failed:failed.length};
-          writeFileSync('../../seo-regression-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify({release:report.release,...report.summary,failures:failed.slice(0,25),checks:report.checks,pdfObservations:report.pdfObservations},null,2));
-          assert.equal(failed.length,0,'Inspect report before any closure');
-          NODE
+          python3 - <<'PY'
+          import concurrent.futures, datetime, hashlib, json, re, urllib.request, xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+          origin='https://chambersofak.in'
+          release='13dae5bdaf47229e4bcb78919307f9fb8615aae0'
+          media='{http://search.yahoo.com/mrss/}'
+          def get(url, accept='*/*'):
+              request=urllib.request.Request(url,headers={'User-Agent':'Chambers-of-AK-CAK03-verification/1.0','Accept':accept,'Cache-Control':'no-cache','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(request,timeout=25) as r:
+                  assert r.status==200 and r.geturl()==url, (url,r.status,r.geturl())
+                  return r.read()
+          def manifest():
+              m=json.loads(get(origin+'/release-manifest.json'))
+              assert m['release']==release and len(m['urls'])==137
+              return m
+          initial=manifest()
+          urls=sorted(u for u in initial['urls'] if re.fullmatch(r'https://chambersofak\.in/updates/[a-z0-9-]+\.html',u))
+          assert len(urls)==91
+          registry=json.loads(Path('assets/data/insights-registry.json').read_text())
+          legacy={origin+'/'+a['href']:a for a in registry}
+          assert len(legacy)==51 and set(legacy)<=set(urls)
+          feed=ET.fromstring(get(origin+'/feed.xml'))
+          entries=feed.findall('./channel/item')
+          items={x.findtext('guid'):x for x in entries}
+          assert len(entries)==len(items)==91 and set(items)==set(urls)
+          class Head(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True); self.meta={}; self.schemas=[]; self.ld=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='meta':
+                      key=(a.get('property') or a.get('name') or '').lower()
+                      self.meta.setdefault(key,[]).append(a.get('content') or '')
+                  if tag=='script' and a.get('type')=='application/ld+json': self.ld=''
+              def handle_data(self,data):
+                  if self.ld is not None: self.ld+=data
+              def handle_endtag(self,tag):
+                  if tag=='script' and self.ld is not None:
+                      self.schemas.append(json.loads(self.ld)); self.ld=None
+          def nodes(value):
+              if isinstance(value,list):
+                  for v in value: yield from nodes(v)
+              elif isinstance(value,dict):
+                  yield value
+                  if '@graph' in value: yield from nodes(value['@graph'])
+          def verify(url):
+              errors=[]
+              def check(ok,msg):
+                  if not ok: errors.append(msg)
+              try:
+                  body=get(url,'text/html')
+                  check(hashlib.sha256(body).hexdigest()==initial['urls'][url],'Live HTML differs from release manifest')
+                  h=Head(); h.feed(body.decode('utf-8'))
+                  def meta(key):
+                      v=h.meta.get(key,[])
+                      check(len(v)==1 and bool(v[0].strip()),'Missing/duplicate '+key)
+                      return v[0] if v else ''
+                  og=meta('og:image'); tw=meta('twitter:image'); modified=meta('article:modified_time')
+                  posts=[v for obj in h.schemas for v in nodes(obj) if v.get('@type') in ('BlogPosting','Article')]
+                  check(len(posts)==1,'Expected exactly one Article/BlogPosting')
+                  post=posts[0] if posts else {}
+                  check(og==tw==post.get('image') and bool(og),'OG/Twitter/JSON-LD images differ')
+                  try:
+                      md=datetime.date.fromisoformat(modified[:10]); sd=datetime.date.fromisoformat(post.get('dateModified','')[:10]); pd=datetime.date.fromisoformat(post.get('datePublished','')[:10])
+                      check(md==sd and sd>=pd,'Modified date mismatch or chronology violation')
+                  except ValueError: check(False,'Missing/invalid modified or published date')
+                  item=items[url]
+                  images=item.findall(media+'content'); cards=item.findall(media+'thumbnail')
+                  check(len(images)==1 and images[0].get('url')==og,'RSS media image differs')
+                  check(len(cards)==1 and bool(cards[0].get('url')),'Missing RSS card thumbnail')
+                  if url in legacy:
+                      entry=legacy[url]
+                      check(bool(entry.get('thumbnail')) and bool(entry.get('cardThumbnail')),'Missing registry thumbnail fields')
+                      check(og==origin+'/'+entry.get('thumbnail',''),'Legacy registry main thumbnail differs')
+                      check(len(cards)==1 and cards[0].get('url')==origin+'/'+entry.get('cardThumbnail',''),'Legacy registry card thumbnail differs')
+              except Exception as e: errors.append(type(e).__name__+': '+str(e))
+              return {'url':url,'legacy':url in legacy,'errors':errors}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(verify,urls))
+          assert manifest()==initial, 'Live release changed during audit'
+          failures=[r for r in results if r['errors']]
+          report={'release':release,'articles':len(results),'legacy':len(legacy),'native':len(results)-len(legacy),'passed':len(results)-len(failures),'failures':failures,'results':results}
+          Path('cak03-metadata-report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k!='results'},indent=2))
+          assert not failures,'Article metadata parity failures; inspect report before changing application code'
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: seo-021-015-016-report
-          path: seo-regression-report.json
+          name: cak03-metadata-report
+          path: cak03-metadata-report.json
           if-no-files-found: warn
