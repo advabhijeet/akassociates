@@ -1,0 +1,53 @@
+name: CAK04 Batch D acceptance
+on:
+  push:
+    branches: [audit/cak04-batch-d-20261223]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 86d6ef16d1624d01faa4cbe8af865ec3cbc251c5
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Exact source scope
+        run: |
+          python3 - <<'PY'
+          import subprocess,pathlib
+          base='e442fda86f1b739387b2cf6913fa87ec66e867d4'
+          paths=['astro-site/src/content/articles/'+s+'.md' for s in 'msefc-award-without-prior-conciliation msme-arbitration-fees-msefc-filing-charges msme-interest-only-claim-after-principal-payment msme-payment-tax-disallowance-section-43b-h msme-traders-distributors-delayed-payment-recovery section-29a-msme-arbitration-mandate-extension treds-msme-invoice-settlement-section-15a works-contract-msmed-act-msefc-jurisdiction writ-petition-against-msefc-proceedings'.split()]
+          assert sorted(subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines())==sorted(paths)
+          suffix=b'\n\nGeneral information only; not legal advice or solicitation.\n'
+          for p in paths:
+              old=subprocess.check_output(['git','show',base+':'+p])
+              assert old.endswith(suffix) and old[:-len(suffix)]+b'\n'==pathlib.Path(p).read_bytes(),p
+              print(p,'PASS')
+          PY
+      - name: Build production
+        working-directory: astro-site
+        run: npm ci --no-audit --no-fund && npm run build:production
+      - name: Browser setup
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Responsive disclaimer acceptance
+        run: |
+          python3 -m http.server 8765 --directory astro-site/dist-production > "$RUNNER_TEMP/server.log" 2>&1 &
+          mkdir -p evidence
+          cat > "$RUNNER_TEMP/test.cjs" <<'JS'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/cak-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          const phrase='General information only; not legal advice or solicitation.';
+          (async()=>{const browser=await chromium.launch();for(const width of [390,1440]){const page=await browser.newPage({viewport:{width,height:900}});for(const slug of 'msefc-award-without-prior-conciliation msme-arbitration-fees-msefc-filing-charges msme-interest-only-claim-after-principal-payment msme-payment-tax-disallowance-section-43b-h msme-traders-distributors-delayed-payment-recovery section-29a-msme-arbitration-mandate-extension treds-msme-invoice-settlement-section-15a works-contract-msmed-act-msefc-jurisdiction writ-petition-against-msefc-proceedings'.split(' ')){const response=await page.goto('http://localhost:8765/updates/'+slug+'.html');assert.equal(response.status(),200);assert.equal(await page.locator('.reader-notice').count(),1);assert.ok((await page.locator('.reader-notice').innerText()).includes(phrase));assert.equal(await page.locator('.reader-notice a[href="/disclaimer.html"]').count(),1);assert.ok(!(await page.locator('[data-reading-body]').innerText()).includes(phrase));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.locator('.reader-notice').scrollIntoViewIfNeeded();await page.screenshot({path:'evidence/'+slug+'-'+width+'.png'});console.log(width,slug,'PASS');}await page.close();}await browser.close();})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/test.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cak04-batch-d-evidence
+          path: evidence/
