@@ -1,0 +1,22 @@
+name: CAK04 Batch E historical date evidence
+on:
+  push:
+    branches: [audit/cak04-batch-e-history-20261223]
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8d19bae036934b30321f5d87070e979e83b995ab
+          fetch-depth: 0
+      - name: Trace source revision history
+        run: |
+          set -euo pipefail
+          for p in updates/rera-delayed-possession-bihar.html updates/uapa-bail-section-43d5-supreme-court-2026.html; do
+            echo "ARTICLE: $p"
+            git log --follow --format='%H %aI %cI %s' -- "$p"
+            git log --follow --format='%H %aI %s' -p -- "$p" | awk '/^[0-9a-f]{40} / || /^[+-].*(article:published_time|article:modified_time|datePublished|dateModified|article-last-updated|Updated (June|May|24 May|25 May)|Current Position as of)/ {print substr($0,1,2500)}'
+          done
