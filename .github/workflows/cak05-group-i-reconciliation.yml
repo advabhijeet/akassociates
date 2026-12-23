@@ -1,0 +1,43 @@
+name: CAK05 Group I reconciliation
+on:
+  push:
+    branches: [audit/cak05-group-i-20261223]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: f2f40086b9a0a03e64f0423dc20532a471276742
+      - name: Compare historical legal changes against current sources
+        run: |
+          git fetch origin e273e63ca26f18e56cb493b017ff75ddcdf64b87
+          python3 - <<'PY'
+          import subprocess as s, re, pathlib, difflib
+          old='e273e63ca26f18e56cb493b017ff75ddcdf64b87'
+          ancestor='62878c0793e837b6e6273c5d1b10d00628602d07'
+          def git(*a): return s.check_output(['git',*a],text=True)
+          paths=git('diff','--name-only',ancestor,old).splitlines()
+          out=[]
+          for p in paths:
+              if not re.search(r'/(?:msme|msmed|msefc|section-19-msmed|section-11-arbitrator|section-29a|section-33|section-34|section-9-arbitration|arbitration-|after-msefc|bihar-msefc|delhi-msefc|prepare-msme|writ-petition-against-msefc)',p): continue
+              a=git('show',ancestor+':'+p).splitlines()
+              b=git('show',old+':'+p).splitlines()
+              c=pathlib.Path(p).read_text().splitlines()
+              out.append('\n## '+p)
+              for tag,i,j,k,l in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes():
+                  if tag=='equal': continue
+                  for line in b[k:l]:
+                      if not line.strip(): continue
+                      out.append(('EXACT PRESENT: ' if line in c else 'REVIEW: ')+line)
+              out.append('CURRENT SOURCE:\n'+'\n'.join(c))
+          pathlib.Path('group-i-reconciliation.txt').write_text('\n'.join(out))
+          print('\n'.join(x for x in out if x.startswith('## ')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cak05-group-i-reconciliation
+          path: group-i-reconciliation.txt
