@@ -1,0 +1,104 @@
+name: CAK-04 Batch A independent live acceptance
+on:
+  push:
+    branches: [audit/cak04-batch-a-live-20261223]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Verify live release, sitemap, RSS, targeted HTML and Markdown
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json, hashlib, urllib.request, xml.etree.ElementTree as ET, pathlib
+          origin='https://chambersofak.in'
+          target='54fafe0ce22e1add820aa7796958dbddfcd61a81'
+          rows=json.loads('''[{"slug":"arbitration-clause-checklist","alt":"Arbitration clause checklist legal desk illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-arbitration-clause-checklist-batch6-v2.jpg"},{"slug":"cheque-bounce-30-days","alt":"Cheque bounce 30-day notice timeline legal illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-cheque-bounce-30-days-batch6-v2.jpg"},{"slug":"cheque-bounce-defence-after-summons","alt":"Cheque bounce defence after summons legal consultation illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-cheque-bounce-defence-after-summons-batch6-v2.jpg"},{"slug":"commercial-recovery-before-suit","alt":"Commercial recovery before suit legal notice and overdue invoice illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-commercial-recovery-before-suit-batch6-v2.jpg"}]''')
+          def fetch(path,accept='*/*'):
+              req=urllib.request.Request(origin+path,headers={'User-Agent':'CAK-04 independent live acceptance','Cache-Control':'no-cache','Accept':accept,'Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  assert r.status==200 and r.url==origin+path, (path,r.status,r.url)
+                  return r.read(),dict(r.headers.items())
+          m=json.loads(fetch('/release-manifest.json')[0])
+          assert m['release']==target
+          urls=set(m['urls'])
+          sitemap=ET.fromstring(fetch('/sitemap.xml')[0])
+          locs=[x.text for x in sitemap.findall('{*}url/{*}loc')]
+          assert len(locs)==len(set(locs))==len(urls)==137 and set(locs)==urls
+          rss=ET.fromstring(fetch('/feed.xml')[0])
+          items=[x.findtext('link') for x in rss.findall('./channel/item')]
+          assert len(items)==len(set(items))==91 and set(items)<=urls
+          result={'release':target,'canonical_count':len(urls),'rss_count':len(items),'articles':[]}
+          for row in rows:
+              path='/updates/'+row['slug']+'.html'
+              body,headers=fetch(path,'text/html')
+              assert hashlib.sha256(body).hexdigest()==m['urls'][origin+path]
+              assert origin+path in items
+              md,headers=fetch(path,'text/markdown')
+              assert headers.get('Content-Type','').startswith('text/markdown') and md
+              assert 'Accept' in headers.get('Vary','')
+              result['articles'].append({'url':origin+path,'html_hash_verified':True,'markdown_bytes':len(md)})
+          pathlib.Path('evidence/http.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+      - name: Install Chromium for independent responsive checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --save-exact playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify public figures and preserve screenshots
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createRequire} from 'node:module';
+          const require=createRequire(process.env.RUNNER_TEMP+'/browser/package.json');
+          const {chromium}=require('playwright');
+          const rows=[{"slug":"arbitration-clause-checklist","alt":"Arbitration clause checklist legal desk illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-arbitration-clause-checklist-batch6-v2.jpg"},{"slug":"cheque-bounce-30-days","alt":"Cheque bounce 30-day notice timeline legal illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-cheque-bounce-30-days-batch6-v2.jpg"},{"slug":"cheque-bounce-defence-after-summons","alt":"Cheque bounce defence after summons legal consultation illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-cheque-bounce-defence-after-summons-batch6-v2.jpg"},{"slug":"commercial-recovery-before-suit","alt":"Commercial recovery before suit legal notice and overdue invoice illustration by Chambers of AK","src":"/assets/img/citadel/citadel-thumb-commercial-recovery-before-suit-batch6-v2.jpg"}];
+          const origin='https://chambersofak.in';
+          const target='54fafe0ce22e1add820aa7796958dbddfcd61a81';
+          const browser=await chromium.launch();
+          const results=[];
+          try {
+            for(const {slug,src,alt} of rows) for(const viewport of [390,1440]){
+              const page=await browser.newPage({viewport:{width:viewport,height:900}});
+              try {
+                const res=await page.goto(origin+'/updates/'+slug+'.html',{waitUntil:'load',timeout:60000});
+                assert.ok(res?.ok() && page.url()===origin+'/updates/'+slug+'.html');
+                assert.equal(await page.locator('html').getAttribute('data-ak-release'),'production');
+                const figure=page.locator('main figure').filter({has:page.locator('img[src$="'+src+'"]')});
+                assert.equal(await figure.count(),1);
+                const img=figure.locator('img');
+                await img.scrollIntoViewIfNeeded();
+                await img.evaluate(i=>i.decode());
+                const m=await img.evaluate(i=>{const r=i.getBoundingClientRect();return {alt:i.alt,complete:i.complete,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight,width:r.width,height:r.height,left:r.left,right:r.right,overflow:document.documentElement.scrollWidth-innerWidth}});
+                results.push({slug,viewport,...m});
+                assert.equal(m.alt,alt);
+                assert.ok(m.complete && m.naturalWidth===1200 && m.naturalHeight===675);
+                assert.ok(m.width>0 && m.height>0 && m.left>=-1 && m.right<=viewport+1 && m.overflow<=1);
+                assert.ok(Math.abs(m.width/m.height-1200/675)<0.03);
+                await figure.screenshot({path:'evidence/'+slug+'-'+viewport+'-figure.png'});
+                await page.screenshot({path:'evidence/'+slug+'-'+viewport+'-viewport.png'});
+              } finally { await page.close(); }
+            }
+            const page=await browser.newPage({viewport:{width:390,height:900}});
+            await page.goto(origin+'/updates/msme-registration-benefits-eligibility.html',{waitUntil:'load'});
+            assert.equal(await page.locator('main figure.article-featured-figure').count(),0,'Udyam custom layout changed');
+            await page.close();
+          } finally {fs.writeFileSync('evidence/responsive.json',JSON.stringify(results,null,2));await browser.close();}
+          assert.equal(results.length,8);
+          const m=await (await fetch(origin+'/release-manifest.json',{headers:{'Cache-Control':'no-cache'}})).json();
+          assert.equal(m.release,target);
+          console.log(JSON.stringify(results,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cak04-batch-a-independent-live-evidence
+          path: evidence/
+          if-no-files-found: warn
