@@ -1,0 +1,59 @@
+name: CAK04 Batch E acceptance
+on:
+  push:
+    branches: [audit/cak04-batch-e-history-20261223]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fec04509bc3f950beedd84e1fe42f994d56cb6e3
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Verify exact source scope
+        run: |
+          python3 - <<'PY'
+          import subprocess,pathlib
+          base='8d19bae036934b30321f5d87070e979e83b995ab'
+          p='updates/rera-delayed-possession-bihar.html'
+          assert subprocess.check_output(['git','diff','--name-only',base,'HEAD']).decode().splitlines()==[p]
+          old=subprocess.check_output(['git','show',base+':'+p])
+          line=b'          <p class="article-last-updated">Last updated: May 2026.</p>\n'
+          assert old.count(line)==1
+          assert pathlib.Path(p).read_bytes()==old.replace(line,b'')
+          PY
+      - name: Build production
+        working-directory: astro-site
+        run: npm ci --no-audit --no-fund && npm run build:production
+      - name: Responsive date checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8765 --directory astro-site/dist-production > /tmp/cak-e-server.log 2>&1 &
+          mkdir -p evidence
+          node <<'JS'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/cak-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{const b=await chromium.launch();try{
+          for(const width of [390,1440]) for(const [slug,pub,mod] of [['rera-delayed-possession-bihar','2026-05-05','2026-06-22'],['uapa-bail-section-43d5-supreme-court-2026','2026-05-20','2026-05-25']]){
+          const p=await b.newPage({viewport:{width,height:900}});
+          const res=await p.goto('http://localhost:8765/updates/'+slug+'.html');assert.equal(res.status(),200);
+          assert.equal((await p.locator('meta[property="article:published_time"]').getAttribute('content')).slice(0,10),pub);
+          assert.equal((await p.locator('meta[property="article:modified_time"]').getAttribute('content')).slice(0,10),mod);
+          const body=await p.locator('[data-reading-body]').innerText();
+          if(slug.startsWith('rera'))assert(!body.includes('Last updated: May 2026.'));
+          else assert(body.includes('Current Position as of 24 May 2026'));
+          assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+          await p.screenshot({path:'evidence/'+slug+'-'+width+'.png',fullPage:true});
+          console.log(width,slug,'PASS');await p.close();
+          }}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cak04-batch-e-evidence
+          path: evidence
