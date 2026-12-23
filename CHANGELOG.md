@@ -1,3 +1,7 @@
+## 2026-12-23 IST — CAK-04 article structure assessment
+
+- Audit-only: [51247969051](https://github.com/advabhijeet/akassociates/actions/runs/51247969051) examined 91 live articles at two widths; representative visual evidence and source classification documented in [CAK-04 audit](docs/maintenance/audits/CAK-04_ARTICLE_STRUCTURE_AUDIT_2026-12-23.md). Correction proposals pending owner clearance. No production change, deployment or indexing.
+
 ## 2026-12-23 IST — CAK-03 SEO stabilisation closeout
 
 - #5 closed by verification, no application changes: [51243382544](https://github.com/advabhijeet/akassociates/actions/runs/51243382544) passed 91/91 live articles (51 legacy, 40 native), zero failures. [Closeout evidence](https://github.com/advabhijeet/akassociates/issues/5#issuecomment-7979011503). CAK-03 accepted; CAK-04 next under #8 (duplicate #9 closed); fresh Search Console monitoring assigned to CAK-10. No deployment or indexing.
