@@ -1,3 +1,7 @@
+## 2026-12-23 IST — Legal Watch intake and unified queue reconciliation
+
+- Registered Arthur's 22–23 December nine-item intake in the authoritative roadmap: CAK-18–22 (five proposed articles, 0% queued), GAIL update absorbed into active CAK-05 Group I (no duplicate release), CAK-23 (three learning/monitoring items, 0% queued, no publication). MSMED parliamentary reply retained as supplementary evidence for CAK-05/06, not independent legal clearance or new correction. Next reference CAK-24. Existing queue and approvals preserved; CAK-05 resumes after documentation validation; no application, deployment or indexing changes.
+
 ## 2026-12-23 IST — CAK-04 final production closeout
 
 - CAK-04 Batch E and overall CAK-04 accepted (100% upon merge of this documentation closeout): [#226](https://github.com/advabhijeet/akassociates/pull/226), release `80d0ba1e8392b0f8c45535e95f0f1b78f99c296a`; historical 51355443180, editorial 51356082372, targeted 51356125273, post-merge 51359603606/51359603526, deployment 51368829443 and independent live 51376621989 passed. Four of four live responsive checks, zero overflow; one redundant RERA body date removed, UAPA historical legal date retained, publication/modification metadata unchanged. 137 canonicals, 100 Markdown and 91 articles at build. [Issue evidence](https://github.com/advabhijeet/akassociates/issues/8#issuecomment-7999700464). No indexing. All five batches accepted; next CAK-05-Legal, substantive legal accuracy remains separate.
