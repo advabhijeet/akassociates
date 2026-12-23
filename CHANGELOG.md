@@ -1,3 +1,7 @@
+## 2026-12-23 IST — CAK-04 Batch B production closeout
+
+- #220 deployed at `26c6854f1744bb5d826ca71030aeb3ee0d137a38`; [independent live audit 51292238585](https://github.com/advabhijeet/akassociates/actions/runs/51292238585) passed 13 date/HTML/Markdown checks and 26 responsive bylines without date bumps; 137 canonicals, 91 RSS, 100 Markdown at build. [Issue evidence](https://github.com/advabhijeet/akassociates/issues/8#issuecomment-7986548787). No indexing; Batch C next.
+
 ## 2026-12-23 IST — CAK-04 Batch A production closeout
 
 - CAK-04 Batch A accepted: [#218](https://github.com/advabhijeet/akassociates/pull/218), release `54fafe0ce22e1add820aa7796958dbddfcd61a81`; candidate CI 51253649094 and targeted 51253740047, post-merge CI 51254611957/51254611987, deployment 51256309643, independent live audit 51257055092 passed. 137 canonicals, 91 RSS; four HTML hashes and negotiated Markdown; 8/8 responsive observations, zero overflow; Udyam custom hero preserved. 100 Markdown representations at build. Prior #214 release `13dae5bdaf47229e4bcb78919307f9fb8615aae0` verified by 51239739315. [Issue evidence](https://github.com/advabhijeet/akassociates/issues/8#issuecomment-7981021042). No indexing. Batch B next: 13 pre-existing schema publication dates confirmed at exact source release; restore visible dates without artificial modification-date changes. B–E outstanding; #8 remains open.
