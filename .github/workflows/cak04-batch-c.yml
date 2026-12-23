@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 963baa8f6f19cf2e51a6eb17a8f16b1173ccf97e
+          ref: 3fa91f3f4b54639e60a047301f6f2c3e54c1b175
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -24,7 +24,9 @@ jobs:
           b='updates/reply-to-rera-complaint-builder-promoter.html'
           assert subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()==[a,b]
           def old(p): return subprocess.check_output(['git','show',base+':'+p],text=True)
-          assert re.sub(r'^          <nav class="commercial-guide-index" aria-label="Article index">[\s\S]*?^          </nav>\n','',old(a),flags=re.M)==pathlib.Path(a).read_text()
+          expected = re.sub(r'^          <nav class="commercial-guide-index" aria-label="Article index">[\s\S]*?^          </nav>\n','',old(a),flags=re.M)
+          expected,n=re.subn(r'<article class="info-item">([\s\S]*?)</article>',r'<div class="info-item">\1</div>',expected)
+          assert n==3 and expected==pathlib.Path(a).read_text()
           assert old(b).replace('and send a structured brief through the  with complaint copy, agreement, payment ledger and possession-status documents.','and prepare a structured brief containing a copy of the complaint, agreement, payment ledger and possession-status documents.')==pathlib.Path(b).read_text()
           PY
       - name: Build production
