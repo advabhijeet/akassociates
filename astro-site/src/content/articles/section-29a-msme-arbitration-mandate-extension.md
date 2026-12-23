@@ -209,5 +209,3 @@ The statutory 90-day disposal objective and the Section 29A mandate mechanism ar
 9. [C. Velusamy v. K. Indhera](https://api.sci.gov.in/supremecourt/2025/8522/8522_2025_6_1501_67912_Judgement_03-Feb-2026.pdf), Supreme Court, 2026 INSC 112; [judgment text](https://indiankanoon.org/doc/104614449/).
 10. [Arbitration and Conciliation Act, 1996](https://www.indiacode.nic.in/) (Sections 2, 23, 29A, 34, 36 and 42); MSMED Act, 2006 (Sections 18 and 24).
 11. MSMED Amendment Act, 2026 ([Gazette index](https://gazettetracker.com/g/CG-DL-E-13082026-275448)) and [commencement notification S.O. 5575(E)](https://www.gazettetracker.com/g/CG-DL-E-12102026-277080), 12 October 2026.
-
-General information only; not legal advice or solicitation.
