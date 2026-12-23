@@ -1,0 +1,53 @@
+name: PR 228 documentation output equivalence
+on:
+  push:
+    branches: [audit/pr228-docs-equivalence-20261223]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6adcb70710b2485314e9b31aad080289c145b6ac
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and documentation scope
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "6adcb70710b2485314e9b31aad080289c145b6ac"
+          git diff --check f2f40086b9a0a03e64f0423dc20532a471276742 HEAD
+          test "$(git diff --name-only f2f40086b9a0a03e64f0423dc20532a471276742 HEAD)" = "$(printf 'CHANGELOG.md\ndocs/PROJECT_ROADMAP.md')"
+          node tools/validate-documentation.js
+      - name: Build exact base and candidate
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/base" f2f40086b9a0a03e64f0423dc20532a471276742
+          for root in "$RUNNER_TEMP/base" "$GITHUB_WORKSPACE"; do
+            (cd "$root/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
+          done
+          python3 - <<'PY'
+          import os, pathlib, json, hashlib
+          def inventory(root, expected):
+              root=pathlib.Path(root)/'astro-site/dist-production'
+              result={}
+              for p in sorted(root.rglob('*')):
+                  if not p.is_file(): continue
+                  key=p.relative_to(root).as_posix()
+                  data=p.read_bytes()
+                  if key=='release-manifest.json':
+                      m=json.loads(data)
+                      assert m.pop('release')==expected
+                      data=json.dumps(m,sort_keys=True).encode()
+                  result[key]=hashlib.sha256(data).hexdigest()
+              assert result
+              return result
+          a=inventory(os.environ['RUNNER_TEMP']+'/base','f2f40086b9a0a03e64f0423dc20532a471276742')
+          b=inventory(os.environ['GITHUB_WORKSPACE'],'6adcb70710b2485314e9b31aad080289c145b6ac')
+          diff=[k for k in sorted(a.keys()|b.keys()) if a.get(k)!=b.get(k)]
+          print(json.dumps({'base_files':len(a),'candidate_files':len(b),'differences':diff},indent=2))
+          assert not diff, 'Production output differs'
+          PY
