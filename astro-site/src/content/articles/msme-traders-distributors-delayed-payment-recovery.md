@@ -225,5 +225,3 @@ Distinguish the benefit of trading registration from eligibility as a supplier u
 8. [Kendriya Bhandar v. Atlantis Agritech Pvt. Ltd.](https://indiankanoon.org/doc/102902764/), Telangana High Court, 15 April 2026.
 9. [NBCC (India) Ltd. v. State of West Bengal](https://api.sci.gov.in/supremecourt/2022/24558/24558_2022_12_1501_58501_Judgement_10-Jan-2025.pdf), Supreme Court, 10 January 2025; see the registration timing guide for related authorities.
 10. MSMED Amendment Act, 2026 and S.O. 5575(E), 12 October 2026 ([Gazette index](https://www.gazettetracker.com/g/CG-DL-E-12102026-277080)).
-
-General information only; not legal advice or solicitation.
