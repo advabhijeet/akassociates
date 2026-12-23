@@ -1,50 +1,156 @@
-name: Historical backlog read-only audit
+name: CAK-04 article structure and visual acceptance
 on:
   push:
     branches: [audit/historical-backlog-20261222]
 permissions:
   contents: read
 jobs:
-  audit:
+  article-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 808cee8a4c0f5a98128cf948473ade395cff15d6
+          ref: 13dae5bdaf47229e4bcb78919307f9fb8615aae0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
-      - run: npm ci && npm run build:production
+      - name: Install isolated browser
         working-directory: astro-site
-      - name: Article inventory and static diagnostics
         run: |
-          python - <<'PY'
-          import pathlib,re,json,csv
-          from html.parser import HTMLParser
-          root=pathlib.Path('astro-site/dist-production')
-          class Scan(HTMLParser):
-              def __init__(self):
-                  super().__init__();self.tags=[];self.text=[]
-              def handle_starttag(self,t,a):self.tags.append((t,dict(a)))
-              def handle_data(self,d):self.text.append(d)
-          with open('article-audit.tsv','w') as f:
-              w=csv.writer(f,delimiter='\t')
-              w.writerow(['path','title','article_body','category','tags','og_image','svg_social','BlogPosting','BreadcrumbList','dateModified','references_hint','disclaimer_hint','internal_note_hint','encoding_hint'])
-              for p in sorted((root/'updates').glob('*.html')):
-                  s=p.read_text();h=Scan();h.feed(s);a=h.tags
-                  meta=lambda k:next((v.get('content','') for t,v in a if t=='meta' and v.get('property')==k),'')
-                  title=re.search(r'<title[^>]*>(.*?)</title>',s,re.S)
-                  og=meta('og:image')
-                  w.writerow([str(p.relative_to(root)),title.group(1) if title else '',any(t=='article' and 'article-body' in v.get('class','').split() for t,v in a),any('data-article-category' in v for t,v in a),any('data-article-tags' in v for t,v in a),og,og.lower().endswith('.svg'),'BlogPosting' in s,'BreadcrumbList' in s,'dateModified' in s,bool(re.search(r'references|sources',s,re.I)),bool(re.search(r'disclaimer|legal advice',s,re.I)),bool(re.search(r'editorial draft|publication pending|internal note', ' '.join(h.text),re.I)),bool(re.search(r'\ufffd|â€|Ã.',s))])
-          print('Article diagnostics:',sum(1 for _ in open('article-audit.tsv'))-1)
-          PY
-          git grep -n -E 'sec:has\(> article.article-body\)|article-index-layout' -- assets/css/style.css assets/js > css-evidence.txt || true
-          git grep -n -i 'library' -- astro-site/src/components > navigation-evidence.txt || true
+          npm ci --no-audit --no-fund
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Audit all current articles at desktop and mobile widths
+        working-directory: astro-site
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const origin='https://chambersofak.in';
+          const release='13dae5bdaf47229e4bcb78919307f9fb8615aae0';
+          const manifest=async()=>{
+            const r=await fetch(origin+'/release-manifest.json',{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(25000)});
+            assert.equal(r.status,200); const m=await r.json();assert.equal(m.release,release);assert.equal(Object.keys(m.urls).length,137);return m;
+          };
+          const start=await manifest();
+          const urls=Object.keys(start.urls).filter(u=>/^https:\/\/chambersofak\.in\/updates\/[a-z0-9-]+\.html$/.test(u)).sort();
+          assert.equal(urls.length,91);
+          const registry=JSON.parse(readFileSync('../assets/data/insights-registry.json','utf8'));
+          const legacy=new Map(registry.map(a=>[origin+'/'+a.href,a]));
+          assert.equal(legacy.size,51);assert.ok([...legacy.keys()].every(u=>urls.includes(u)));
+          const samples=new Set([...urls.filter(u=>legacy.has(u)).slice(0,2),...urls.filter(u=>!legacy.has(u)).slice(0,2)]);
+          for(const slug of ['msme-registration-benefits-eligibility','msme-delayed-payment','live-in-relationship-maintenance-spousal-status']) {
+            const u=origin+'/updates/'+slug+'.html';if(urls.includes(u))samples.add(u);
+          }
+          const dir='cak04-audit';mkdirSync(dir+'/screenshots',{recursive:true});
+          const browser=await chromium.launch(),results=[];let sampleCount=0;
+          const contexts=await Promise.all([0,1].map(()=>browser.newContext({viewport:{width:390,height:900},colorScheme:'light',reducedMotion:'reduce'})));
+          for(const ctx of contexts)await ctx.route('**/*',r=>new URL(r.request().url()).origin===origin&&r.request().method()==='GET'?r.continue():r.abort());
+          const q=[...urls];
+          async function worker(ctx){
+            const page=await ctx.newPage();
+            for(let url;(url=q.shift());){
+              const path=new URL(url).pathname,slug=path.split('/').pop().replace(/\.html$/,'');
+              const row={path,url,source:legacy.has(url)?'legacy':'native',metadataEvidence:'CAK-03 run 51243382544',visual:[],findings:[],review:[],notes:[]};
+              let errors=[];const onerror=e=>errors.push(e.message);page.on('pageerror',onerror);
+              try{
+                await page.setViewportSize({width:390,height:900});
+                const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:35000});
+                if(!response||response.status()!==200||page.url()!==url)throw Error('Navigation/status mismatch');
+                const hash=createHash('sha256').update(await response.body()).digest('hex');
+                if(hash!==start.urls[url])throw Error('Live article checksum mismatch');
+                for(const sel of ['[data-analytics-deny]','[data-ack]']){
+                  const l=page.locator(sel).first();if(await l.isVisible())await l.click({timeout:2500});
+                }
+                const info=await page.evaluate(()=>{
+                  const body=document.querySelector('[data-reading-body]'),mast=document.querySelector('.article-mast'),byline=document.querySelector('.byline');
+                  const txt=e=>e?.innerText?.replace(/\s+/g,' ').trim()||'';
+                  const headings=[...document.querySelectorAll('main h1')];
+                  const bhead=body?[...body.querySelectorAll('h2,h3,h4')]:[];
+                  const sourceHead=bhead.filter(e=>/^(?:references?|sources?|legal sources?|statutory references?|authorit(?:y|ies)|primary sources?|further reading)(?:\b|\/)/i.test(txt(e)));
+                  let sourceLinks=0;for(const h of sourceHead){for(let e=h.nextElementSibling;e&&!/^H[1-2]$/.test(e.tagName);e=e.nextElementSibling)sourceLinks+=e.querySelectorAll('a[href]').length;}
+                  const img=body?.querySelector('figure.article-featured-figure img,figure img')||null;
+                  const firstHeading=bhead[0];
+                  const lead=img&&firstHeading?!!(img.compareDocumentPosition(firstHeading)&Node.DOCUMENT_POSITION_FOLLOWING):null;
+                  const visible=txt(body);
+                  const markers=[...new Set((visible.match(/\b(?:TODO|FIXME|editorial draft|publication pending|internal note|do not publish|private note|research-status|publication-status|thumbnail-generation instructions|source-pack notes)\b/gi)||[]))];
+                  const internalHooks=body?[...body.querySelectorAll('[class*="research-status"],[class*="publication-status"],[class*="article-status"],[class*="internal-note"]')].filter(e=>txt(e)).map(e=>txt(e).slice(0,140)):[];
+                  const disclaimers=body?[...body.querySelectorAll('p,aside,div.article-disclaimer')].map(e=>txt(e)).filter(t=>t.length<600&&/not (?:a substitute for |intended as )?(?:individual |specific |professional )?legal advice|general information only|for informational purposes only/i.test(t)):[];
+                  const toc=[...document.querySelectorAll('.reading-toc a[href^="#"]')];
+                  return {title:txt(headings[0]),h1:headings.length,readingBody:!!body&&!!visible,category:txt(mast?.querySelector('[aria-current="page"]')),tags:[...document.querySelectorAll('.reader-tags button')].map(txt),legacyBody:!!body?.querySelector('article.article-body'),legacyCategory:body?.querySelector('[data-article-category]')?.getAttribute('data-article-category')||'',legacyTags:body?.querySelector('[data-article-tags]')?.getAttribute('data-article-tags')||'',summary:txt(mast?.querySelector('.page-hero p')),headings:bhead.map(e=>({tag:e.tagName,text:txt(e)})),tocCount:toc.length,unresolvedToc:toc.map(e=>e.getAttribute('href').slice(1)).filter(id=>!document.getElementById(id)),image:img?{url:img.currentSrc||img.src,alt:img.getAttribute('alt'),width:img.getAttribute('width'),height:img.getAttribute('height'),beforeFirstHeading:lead}:null,approvedSocial:document.querySelector('meta[property="og:image"]')?.content||'',published:document.querySelector('meta[property="article:published_time"]')?.content||'',modified:document.querySelector('meta[property="article:modified_time"]')?.content||'',byline:txt(byline),visibleDates:[...byline?.querySelectorAll('time')||[]].map(e=>e.dateTime),legacyUpdate:[...body?.querySelectorAll('.article-last-updated')||[]].map(txt),sourceHeadings:sourceHead.map(txt),sourceLinks,disclaimerCount:document.querySelectorAll('.reader-notice').length,disclaimer:txt(document.querySelector('.reader-notice')),possibleBodyDisclaimers:disclaimers,internalMarkers:markers,internalHooks,encodingHints:/\ufffd|â€|Ã[\u0080-\u00bf]/.test(visible),promotionalLinks:body?[...body.querySelectorAll('a[href]')].filter(e=>/whatsapp|wa\.me|case-enquiry\.html|contact\.html/i.test(e.href)).map(e=>({text:txt(e),url:e.href})):[]};
+                });
+                row.info=info;
+                const flag=(condition,msg)=>{if(condition)row.findings.push(msg)};
+                const review=(condition,msg)=>{if(condition)row.review.push(msg)};
+                flag(info.h1!==1||!info.title||!info.readingBody,'Missing/duplicate main heading or article reading body');
+                flag(!info.category||!info.tags.length,'Missing reader-visible category or topic tags');
+                flag(!info.summary,'Missing article summary');
+                flag(!info.image,'Missing featured figure');
+                if(info.image){flag(!info.image.alt?.trim(),'Missing featured image alternative text');flag(info.image.url!==info.approvedSocial,'Featured figure differs from verified social image');review(info.image.beforeFirstHeading===false,'Featured image follows first section heading; review placement');}
+                flag(info.unresolvedToc.length>0,'Unresolved table-of-contents link');
+                flag(!info.visibleDates.includes(info.published),'Missing visible publication date');
+                flag(info.modified!==info.published&&!info.visibleDates.includes(info.modified),'Missing visible modified date');
+                review(info.modified===info.published&&!info.legacyUpdate.length,'Published-only display on equal recorded dates; review against last-reviewed-date convention, do not invent revision');
+                review(!info.sourceHeadings.length,'No explicit reference/source heading detected');
+                review(info.sourceHeadings.length>0&&!info.sourceLinks,'Source heading has no detected linked references; check non-linked citations/context');
+                flag(info.disclaimerCount!==1||!info.disclaimer,'Missing/duplicate shared reader disclaimer');
+                review(info.possibleBodyDisclaimers.length>0,'Possible additional article-body disclaimer; distinguish genuine duplicates from topic-specific warnings');
+                review(info.internalMarkers.length>0||info.internalHooks.length>0,'Possible internal publication marker; inspect context');
+                review(info.encodingHints,'Possible encoding anomaly; inspect context');
+                review(info.promotionalLinks.length>0,'Possible promotional CTA link; inspect context');
+                if(legacy.has(url)){
+                  const expected=legacy.get(url);
+                  flag(info.image&&info.image.url!==origin+'/'+expected.thumbnail,'Featured image differs from legacy registry');
+                  review(!info.legacyBody||!info.legacyCategory||!info.legacyTags,'Legacy source hook absent; check equivalent Astro rendering before treating as defect');
+                }else row.notes.push('Native Astro uses data-reading-body and shared category/tag controls rather than legacy article hooks.');
+                const sample=samples.has(url)||((row.findings.length||row.review.some(x=>/internal|encoding/i.test(x)))&&sampleCount<12);
+                if(sample&&!samples.has(url))sampleCount++;
+                for(const width of [390,1440]){
+                  await page.setViewportSize({width,height:900});
+                  await page.evaluate(()=>window.scrollTo(0,0));
+                  const img=page.locator('[data-reading-body] figure img').first();
+                  if(await img.count()){
+                    await img.scrollIntoViewIfNeeded({timeout:5000});
+                    await img.evaluate(e=>Promise.race([e.decode().catch(()=>{}),new Promise(r=>setTimeout(r,4000))]));
+                    await page.evaluate(()=>window.scrollTo(0,0));
+                  }
+                  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+                  const v=await page.evaluate(()=>{
+                    const im=document.querySelector('[data-reading-body] figure img'),b=document.querySelector('[data-reading-body]'),r=im?.getBoundingClientRect(),br=b?.getBoundingClientRect(),cw=document.documentElement.clientWidth;
+                    return {width:innerWidth,documentOverflow:document.documentElement.scrollWidth-cw,bodyOverflow:b?b.scrollWidth-b.clientWidth:null,figureLoaded:!!im&&im.complete&&im.naturalWidth>0,figureNatural:im?[im.naturalWidth,im.naturalHeight]:null,figureBounds:r?{left:r.left,right:r.right,width:r.width,height:r.height}:null,figureWithinBody:r&&br?r.left>=br.left-2&&r.right<=br.right+2&&r.width>0&&r.height>0:null};
+                  });
+                  row.visual.push(v);
+                  if(v.documentOverflow>2||v.figureWithinBody===false)row.findings.push('Horizontal overflow or featured image outside reading body at '+width);
+                  if(info.image&&!v.figureLoaded)row.findings.push('Featured image failed to load at '+width);
+                  if(sample){
+                    await page.screenshot({path:dir+'/screenshots/'+slug+'-'+width+'-mast.png',animations:'disabled'});
+                    if(await img.count()){await img.scrollIntoViewIfNeeded();await page.screenshot({path:dir+'/screenshots/'+slug+'-'+width+'-image.png',animations:'disabled'});}
+                  }
+                }
+                if(errors.length)row.review.push('Page JS errors: '+errors.join('; '));
+                row.classification=row.findings.length?'Candidate correction; verify evidence':row.review.length?'Editorial/manual review':'Clean/current structure';
+                row.priority=row.findings.length?'P2':row.review.length?'P3':'none';
+              }catch(e){row.executionError=String(e);row.classification='Inconclusive; retry diagnostic only';row.priority='unverified';}
+              finally{page.off('pageerror',onerror);results.push(row);}
+            }
+          }
+          try{await Promise.all(contexts.map(worker));}finally{await browser.close();}
+          assert.deepEqual(await manifest(),start,'Release changed during audit');
+          results.sort((a,b)=>a.path.localeCompare(b.path));
+          const counts={articles:results.length,legacy:results.filter(x=>x.source==='legacy').length,native:results.filter(x=>x.source==='native').length,clean:results.filter(x=>x.classification==='Clean/current structure').length,correctionCandidates:results.filter(x=>x.findings.length).length,manualReview:results.filter(x=>!x.findings.length&&x.review.length).length,inconclusive:results.filter(x=>x.executionError).length,visualRows:results.reduce((n,x)=>n+x.visual.length,0)};
+          writeFileSync(dir+'/article-audit.json',JSON.stringify({release,counts,results},null,2));
+          const cell=s=>String(s??'').replace(/\t|\r|\n/g,' ');
+          writeFileSync(dir+'/article-audit.tsv',['Path\tTitle\tSource\tStructure\tFeatured image\tSEO/schema evidence\tDates\tSources\tDisclaimer\tInternal notes\tEncoding\tPriority\tClassification\tNotes',...results.map(x=>[x.path,x.info?.title,x.source,x.info?.readingBody?'Astro reading body':'unverified',x.info?.image?.url,x.metadataEvidence,x.info?.byline,x.info?.sourceHeadings.join('; '),x.info?.disclaimerCount,x.info?.internalMarkers.join('; '),x.info?.encodingHints,x.priority,x.classification,[...x.findings,...x.review,...x.notes,x.executionError||''].join('; ')].map(cell).join('\t'))].join('\n'));
+          console.log(JSON.stringify({release,counts,correctionCandidates:results.filter(x=>x.findings.length).map(x=>({path:x.path,findings:x.findings})),inconclusive:results.filter(x=>x.executionError).map(x=>({path:x.path,error:x.executionError}))},null,2));
+          assert.equal(results.length,91);assert.equal(counts.inconclusive,0,'Diagnostic execution failures; do not infer defects from failed navigation');
+          NODE
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: historical-static-audit
-          path: |
-            article-audit.tsv
-            css-evidence.txt
-            navigation-evidence.txt
+          name: cak04-article-audit
+          path: astro-site/cak04-audit/
+          if-no-files-found: warn
