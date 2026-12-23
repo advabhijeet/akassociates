@@ -49,3 +49,7 @@ h1,h2{letter-spacing:-.035em}
 .wrap{width:min(100% - clamp(2rem,7vw,6rem),80rem)}
 section[id]{scroll-margin-top:6.5rem}
 :root[data-theme="dark"] ::selection{background:#dfbd7e;color:#111}
+
+/* CAK-02: resolve foregrounds on theme-dependent reading and navigation surfaces. */
+.desktop-nav a,.reading-toc a,.source-article .article-summary{color:var(--ink)}
+.desktop-nav a:hover,.reading-toc a:hover{color:var(--gold)}
