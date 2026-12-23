@@ -1,0 +1,52 @@
+name: CAK04 Batch C acceptance
+on:
+  push:
+    branches: [audit/cak04-batch-c-20261223]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 963baa8f6f19cf2e51a6eb17a8f16b1173ccf97e
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Exact source scope
+        run: |
+          python3 - <<'PY'
+          import subprocess,re,pathlib
+          base='cdd05e70479de9cf07e7b8462a157bc26657b5aa'
+          a='updates/commercial-suit-documents-checklist.html'
+          b='updates/reply-to-rera-complaint-builder-promoter.html'
+          assert subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()==[a,b]
+          def old(p): return subprocess.check_output(['git','show',base+':'+p],text=True)
+          assert re.sub(r'^          <nav class="commercial-guide-index" aria-label="Article index">[\s\S]*?^          </nav>\n','',old(a),flags=re.M)==pathlib.Path(a).read_text()
+          assert old(b).replace('and send a structured brief through the  with complaint copy, agreement, payment ledger and possession-status documents.','and prepare a structured brief containing a copy of the complaint, agreement, payment ledger and possession-status documents.')==pathlib.Path(b).read_text()
+          PY
+      - name: Build production
+        working-directory: astro-site
+        run: npm ci --no-audit --no-fund && npm run build:production
+      - name: Browser setup
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Responsive article acceptance
+        run: |
+          python3 -m http.server 8765 --directory astro-site/dist-production > "$RUNNER_TEMP/server.log" 2>&1 &
+          mkdir -p evidence
+          cat > "$RUNNER_TEMP/test.cjs" <<'JS'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/cak-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          const ids='quick-answer court-jurisdiction transaction-evidence section-12a plaint-and-filing order-xi electronic-evidence invoice-worksheet limitation filing-checklist questions related-guidance important-note statutes-and-judgments'.split(' ');
+          (async()=>{const browser=await chromium.launch();for(const width of [390,1440]){const page=await browser.newPage({viewport:{width,height:900}});for(const slug of ['commercial-suit-documents-checklist','reply-to-rera-complaint-builder-promoter']){const response=await page.goto('http://localhost:8765/updates/'+slug+'.html');assert.equal(response.status(),200);assert.equal(await page.locator('.commercial-guide-index').count(),0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));if(slug.startsWith('commercial')){for(const id of ids){assert.equal(await page.locator('[id="'+id+'"]').count(),1);const link=page.locator('.reading-toc a[href="#'+id+'"]');assert.equal(await link.count(),1);if(!await link.isVisible())await page.locator('.reading-toc summary').click();await link.click();assert.equal(new URL(page.url()).hash,'#'+id);console.log(width,id,'PASS');}}else{assert.ok((await page.locator('body').innerText()).replace(/\s+/g,' ').includes('prepare a structured brief containing a copy of the complaint, agreement, payment ledger and possession-status documents.'));assert.ok(!(await page.locator('body').innerText()).includes('through the  with complaint copy'));}await page.screenshot({path:'evidence/'+slug+'-'+width+'.png',fullPage:false});}await page.close();}await browser.close();})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/test.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cak04-batch-c-evidence
+          path: evidence/
