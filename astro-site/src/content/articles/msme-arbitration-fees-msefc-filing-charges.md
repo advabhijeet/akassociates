@@ -246,5 +246,3 @@ Before initiating an MSME delayed-payment claim, distinguish the Council process
 9. [Harshbir Singh Pannu v. Jaswinder Singh](https://api.sci.gov.in/supremecourt/2025/17124/17124_2025_7_1501_66843_Judgement_08-Dec-2025.pdf), Supreme Court, 8 December 2025; [judgment text](https://indiankanoon.org/doc/29870677/).
 10. [MSE-ODR Scheme Guidelines](https://ramp.msme.gov.in/ramp/pdf-documents/scheme-guidelines/odr-guidelines.pdf), Ministry of MSME, financial assistance component.
 11. [MSMED Amendment Act, 2026 — Gazette index](https://gazettetracker.com/g/CG-DL-E-13082026-275448) and [S.O. 5575(E), 12 October 2026 — Gazette index](https://www.gazettetracker.com/g/CG-DL-E-12102026-277080).
-
-General information only; not legal advice or solicitation.

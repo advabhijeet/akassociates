@@ -154,5 +154,3 @@ The 2026 framework makes TReDS more important for public-sector procurement and 
 - [MSMED Amendment Act, 2026, Act 16 of 2026](https://egazette.gov.in/WriteReadData/2026/275448.pdf), sections 7 and 13; [Gazette index](https://gazettetracker.com/g/CG-DL-E-13082026-275448).
 - [S.O. 5575(E), 12 October 2026](https://egazette.gov.in/WriteReadData/2026/277080.pdf), phased commencement.
 - [India Code text of MSMED Act, 2006](https://www.indiacode.nic.in/bitstream/123456789/5872/1/a2006-27.pdf), read subject to applicable subsequent amendments.
-
-General information only; not legal advice or solicitation.

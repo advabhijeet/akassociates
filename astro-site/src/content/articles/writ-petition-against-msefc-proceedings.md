@@ -219,5 +219,3 @@ The correct remedy depends on what the Council actually did, not simply on wheth
 12. [Harcharan Dass Gupta v. Union of India](https://indiankanoon.org/doc/43551878/), Supreme Court, 14 May 2025.
 13. MSMED Act, 2006 and Arbitration and Conciliation Act, 1996 ([India Code](https://www.indiacode.nic.in/)); MSMED Amendment Act, 2026 and Notification S.O. 5575(E), 12 October 2026 ([eGazette](https://egazette.gov.in/)).
 14. [Tamil Nadu Cements case tracker](https://siddh.ai/supreme-court/cases/m-s-tamil-nadu-eziyqla8cc) (secondary procedural-status lead only; not relied upon as a verified judicial holding).
-
-General information only; not legal advice or solicitation.

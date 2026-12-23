@@ -122,5 +122,3 @@ Distinguish the supplier's statutory payment deadline from the buyer's tax treat
 - [MSMED Amendment Act, 2026](https://egazette.gov.in/WriteReadData/2026/275448.pdf) and [S.O. 5575(E), 12 October 2026](https://egazette.gov.in/WriteReadData/2026/277080.pdf).
 - [Ministry of MSME memoranda, 28 June 2024 and 2 July 2021](https://www.dcmsme.gov.in/employ-corner/d/OM%20dated%2028th%20June%202024%20related%20to%20Payment%20to%20MSMEs.pdf).
 - [Income-tax Rules, 2026, notified 20 March 2026](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf), reporting particulars at PDF page 350.
-
-General information only; not legal advice or solicitation.

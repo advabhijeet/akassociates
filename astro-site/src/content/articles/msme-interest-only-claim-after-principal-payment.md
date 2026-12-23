@@ -166,5 +166,3 @@ Clearing an invoice does not necessarily settle the statutory consequences of de
 8. [Sonali Power Equipments, Supreme Court judgment](https://api.sci.gov.in/supremecourt/2024/5361/5361_2024_7_1501_62435_Judgement_17-Jul-2025.pdf), 2025 INSC 864.
 9. Gazette of India, Notification S.O. 5575(E), 12 October 2026, Gazette ID CG-DL-E-12102026-277080 ([eGazette](https://egazette.gov.in/)).
 10. [Official MSME ODR portal](https://odr.msme.gov.in/).
-
-General information only; not legal advice or solicitation.
