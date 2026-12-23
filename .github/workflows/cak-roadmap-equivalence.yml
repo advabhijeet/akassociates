@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8766631ed7b9c5c3bf29eb05021ae883d83af827
+          ref: 1d719dc7d60ee3281ece60370c2825604a960219
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "8766631ed7b9c5c3bf29eb05021ae883d83af827"
+          test "$(git rev-parse HEAD)" = "1d719dc7d60ee3281ece60370c2825604a960219"
           git diff --check 13dae5bdaf47229e4bcb78919307f9fb8615aae0 HEAD
           test "$(git diff --name-only 13dae5bdaf47229e4bcb78919307f9fb8615aae0 HEAD)" = "$(printf 'CHANGELOG.md\ndocs/PROJECT_ROADMAP.md')"
           node tools/validate-documentation.js
@@ -48,7 +48,7 @@ jobs:
               assert result
               return result
           a=inventory(os.environ['RUNNER_TEMP']+'/base','13dae5bdaf47229e4bcb78919307f9fb8615aae0')
-          b=inventory(os.environ['GITHUB_WORKSPACE'],'8766631ed7b9c5c3bf29eb05021ae883d83af827')
+          b=inventory(os.environ['GITHUB_WORKSPACE'],'1d719dc7d60ee3281ece60370c2825604a960219')
           diff=[k for k in sorted(a.keys()|b.keys()) if a.get(k)!=b.get(k)]
           print(json.dumps({'base_files':len(a),'candidate_files':len(b),'differences':diff},indent=2))
           assert not diff, 'Production output differs'
