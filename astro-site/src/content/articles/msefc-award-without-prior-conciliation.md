@@ -251,5 +251,3 @@ A lawful transition from settlement efforts to adjudication is central to Sectio
 9. [Wapcos Ltd. v. Virgo Aqua](https://indiankanoon.org/doc/143017343/), Delhi High Court Division Bench, 1 July 2026.
 10. [India Code](https://www.indiacode.nic.in/), MSMED Act, 2006, Sections 18, 19 and 24; Arbitration and Conciliation Act, 1996, Parts I and III.
 11. [Bihar Gazette Extraordinary No. 1320, 29 October 2026](https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1320_2_2026.pdf), indexed text of Note 2 and Rule 6; [text reproduction](https://egazette.servantsofknowledge.in/details/in.gov.bih.gazette.2026-10-29.1320/).
-
-General information only; not legal advice or solicitation.
