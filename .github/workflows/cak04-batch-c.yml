@@ -1,4 +1,4 @@
-name: CAK04 Batch C acceptance
+name: CAK04 Batch C independent live acceptance
 on:
   push:
     branches: [audit/cak04-batch-c-20261223]
@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3fa91f3f4b54639e60a047301f6f2c3e54c1b175
+          ref: de16d4a8571f4c034b7a5929de6fcae9de3564b0
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -29,26 +29,22 @@ jobs:
           assert n==3 and expected==pathlib.Path(a).read_text()
           assert old(b).replace('and send a structured brief through the  with complaint copy, agreement, payment ledger and possession-status documents.','and prepare a structured brief containing a copy of the complaint, agreement, payment ledger and possession-status documents.')==pathlib.Path(b).read_text()
           PY
-      - name: Build production
-        working-directory: astro-site
-        run: npm ci --no-audit --no-fund && npm run build:production
       - name: Browser setup
         run: |
           npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
           "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
       - name: Responsive article acceptance
         run: |
-          python3 -m http.server 8765 --directory astro-site/dist-production > "$RUNNER_TEMP/server.log" 2>&1 &
           mkdir -p evidence
           cat > "$RUNNER_TEMP/test.cjs" <<'JS'
           const {chromium}=require(process.env.RUNNER_TEMP+'/cak-browser/node_modules/playwright');
           const assert=require('node:assert/strict');
           const ids='quick-answer court-jurisdiction transaction-evidence section-12a plaint-and-filing order-xi electronic-evidence invoice-worksheet limitation filing-checklist questions related-guidance important-note statutes-and-judgments'.split(' ');
-          (async()=>{const failures=[];const browser=await chromium.launch();for(const width of [390,1440]){const page=await browser.newPage({viewport:{width,height:900}});for(const slug of ['commercial-suit-documents-checklist','reply-to-rera-complaint-builder-promoter']){const response=await page.goto('http://localhost:8765/updates/'+slug+'.html');assert.equal(response.status(),200);assert.equal(await page.locator('.commercial-guide-index').count(),0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));if(slug.startsWith('commercial')){for(const id of ids){const targetCount=await page.locator('[id="'+id+'"]').count();const link=page.locator('.reading-toc a[href="#'+id+'"]');const linkCount=await link.count();console.log(JSON.stringify({width,id,targetCount,linkCount,headings:await page.locator('[data-reading-body] h2').evaluateAll(es=>es.map(e=>({id:e.id,text:e.textContent}))),toc:await page.locator('.reading-toc a').evaluateAll(es=>es.map(e=>e.getAttribute('href')))}));if(targetCount!==1||linkCount!==1){failures.push({width,id,targetCount,linkCount});continue;}if(!await link.isVisible())await page.locator('.reading-toc summary').click();await link.click();assert.equal(new URL(page.url()).hash,'#'+id);console.log(width,id,'PASS');}}else{assert.ok((await page.locator('body').innerText()).replace(/\s+/g,' ').includes('prepare a structured brief containing a copy of the complaint, agreement, payment ledger and possession-status documents.'));assert.ok(!(await page.locator('body').innerText()).includes('through the  with complaint copy'));}await page.screenshot({path:'evidence/'+slug+'-'+width+'.png',fullPage:false});}await page.close();}await browser.close();assert.deepEqual(failures,[]);})().catch(e=>{console.error(e);process.exit(1)});
+          (async()=>{const failures=[];const browser=await chromium.launch();for(const width of [390,1440]){const page=await browser.newPage({viewport:{width,height:900}});for(const slug of ['commercial-suit-documents-checklist','reply-to-rera-complaint-builder-promoter']){const response=await page.goto('https://chambersofak.in/updates/'+slug+'.html');assert.equal(response.status(),200);assert.equal(await page.locator('.commercial-guide-index').count(),0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));if(slug.startsWith('commercial')){for(const id of ids){const targetCount=await page.locator('[id="'+id+'"]').count();const link=page.locator('.reading-toc a[href="#'+id+'"]');const linkCount=await link.count();console.log(JSON.stringify({width,id,targetCount,linkCount,headings:await page.locator('[data-reading-body] h2').evaluateAll(es=>es.map(e=>({id:e.id,text:e.textContent}))),toc:await page.locator('.reading-toc a').evaluateAll(es=>es.map(e=>e.getAttribute('href')))}));if(targetCount!==1||linkCount!==1){failures.push({width,id,targetCount,linkCount});continue;}if(!await link.isVisible())await page.locator('.reading-toc summary').click();await link.click();assert.equal(new URL(page.url()).hash,'#'+id);console.log(width,id,'PASS');}}else{assert.ok((await page.locator('body').innerText()).replace(/\s+/g,' ').includes('prepare a structured brief containing a copy of the complaint, agreement, payment ledger and possession-status documents.'));assert.ok(!(await page.locator('body').innerText()).includes('through the  with complaint copy'));}await page.screenshot({path:'evidence/'+slug+'-'+width+'.png',fullPage:false});}await page.close();}await browser.close();assert.deepEqual(failures,[]);})().catch(e=>{console.error(e);process.exit(1)});
           JS
           node "$RUNNER_TEMP/test.cjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cak04-batch-c-evidence
+          name: cak04-batch-c-live-evidence
           path: evidence/
