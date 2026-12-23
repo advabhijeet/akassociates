@@ -214,5 +214,3 @@ The decisive preparation is not obtaining a registration certificate or attachin
 11. [Interarch Building Solutions v. Agrima Roof and Facade Systems](https://delhihighcourt.nic.in/app/showFileJudgment/75227112026OMPICOMM2072026_164215.pdf), 2026:DHC:10533, 27 November 2026.
 12. [Gujarat State Civil Supplies Corporation v. Mahakali Foods](https://indiankanoon.org/doc/78592269/), Supreme Court, 31 October 2022.
 13. Notification S.O. 5575(E), 12 October 2026, CG-DL-E-12102026-277080 ([Gazette index](https://www.gazettetracker.com/g/CG-DL-E-12102026-277080)); [Bihar Gazette No. 1320, 29 October 2026](https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1320_2_2026.pdf).
-
-General information only; not legal advice or solicitation.
