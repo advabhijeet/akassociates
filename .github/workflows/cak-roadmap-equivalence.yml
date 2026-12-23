@@ -10,16 +10,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a1585e148f71200c1c96f9a4c92278460fb73cd9
+          ref: 8766631ed7b9c5c3bf29eb05021ae883d83af827
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
+      - name: Verify exact candidate and documentation scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "8766631ed7b9c5c3bf29eb05021ae883d83af827"
+          git diff --check 13dae5bdaf47229e4bcb78919307f9fb8615aae0 HEAD
+          test "$(git diff --name-only 13dae5bdaf47229e4bcb78919307f9fb8615aae0 HEAD)" = "$(printf 'CHANGELOG.md\ndocs/PROJECT_ROADMAP.md')"
+          node tools/validate-documentation.js
       - name: Build exact base and candidate
         shell: bash
         run: |
           set -euo pipefail
-          git worktree add --detach "$RUNNER_TEMP/base" 808cee8a4c0f5a98128cf948473ade395cff15d6
+          git worktree add --detach "$RUNNER_TEMP/base" 13dae5bdaf47229e4bcb78919307f9fb8615aae0
           for root in "$RUNNER_TEMP/base" "$GITHUB_WORKSPACE"; do
             (cd "$root/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
           done
@@ -39,8 +47,8 @@ jobs:
                   result[key]=hashlib.sha256(data).hexdigest()
               assert result
               return result
-          a=inventory(os.environ['RUNNER_TEMP']+'/base','808cee8a4c0f5a98128cf948473ade395cff15d6')
-          b=inventory(os.environ['GITHUB_WORKSPACE'],'a1585e148f71200c1c96f9a4c92278460fb73cd9')
+          a=inventory(os.environ['RUNNER_TEMP']+'/base','13dae5bdaf47229e4bcb78919307f9fb8615aae0')
+          b=inventory(os.environ['GITHUB_WORKSPACE'],'8766631ed7b9c5c3bf29eb05021ae883d83af827')
           diff=[k for k in sorted(a.keys()|b.keys()) if a.get(k)!=b.get(k)]
           print(json.dumps({'base_files':len(a),'candidate_files':len(b),'differences':diff},indent=2))
           assert not diff, 'Production output differs'
