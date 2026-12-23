@@ -1,89 +1,69 @@
-name: CAK02 exact candidate release gates
+name: CAK02 independent live acceptance
 on:
   push:
     branches: [audit/cak02-theme-20261222]
 permissions:
   contents: read
 jobs:
-  release-checks:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    defaults:
-      run:
-        working-directory: astro-site
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 9ea2db509438b4252ec79d5f96b8695814590a59
-          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.4'
-      - run: npm ci --no-audit --no-fund
-      - run: node scripts/verify-legacy-inventory.mjs
-      - run: node tools/validate-article-encoding.js
-        working-directory: .
-      - run: node tools/validate-insights-registry.js --strict
-        working-directory: .
-      - run: npm run build:production
-      - name: Exact candidate and live baseline canonical parity (GET only)
-        run: |
-          curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json -o baseline-release-manifest.json
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --save-exact playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium firefox
+          mkdir evidence
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
-          import {readFileSync,writeFileSync} from 'node:fs';
-          const prev=JSON.parse(readFileSync('baseline-release-manifest.json','utf8'));
-          const next=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
-          assert.equal(prev.release,'6328bf482661f02743563f2cf58e1c5a7066bb7e');
-          assert.equal(next.release,'9ea2db509438b4252ec79d5f96b8695814590a59');
-          const oldUrls=Object.keys(prev.urls).sort(),newUrls=Object.keys(next.urls).sort();
-          assert.equal(newUrls.length,137);
-          assert.deepEqual(newUrls,oldUrls);
-          const report={baseline:prev.release,candidate:next.release,canonicalCount:newUrls.length,added:[],removed:[],changedHtml:newUrls.filter(u=>prev.urls[u]!==next.urls[u]).length};
-          writeFileSync('cak02-release-parity.json',JSON.stringify(report,null,2));
-          console.log(JSON.stringify(report));
+          import {createRequire} from 'node:module';
+          import {writeFileSync} from 'node:fs';
+          const pw=createRequire(process.env.RUNNER_TEMP+'/browser/package.json')('playwright');
+          const origin='https://chambersofak.in';
+          const m=await (await fetch(origin+'/release-manifest.json',{cache:'no-store'})).json();
+          assert.equal(m.release,'13dae5bdaf47229e4bcb78919307f9fb8615aae0');
+          assert.equal(Object.keys(m.urls).length,137);
+          const feed=await (await fetch(origin+'/feed.xml')).text();
+          assert.equal((feed.match(/<item>/g)||[]).length,91);
+          const rows=[], failures=[];
+          const paths=['/updates/msme-delayed-payment.html','/updates/msme-registration-benefits-eligibility.html','/updates/cheque-bounce-notice-limitation.html','/updates/rera-complaint-drafting-documents-reliefs.html'];
+          const check=(ok,label)=>{if(!ok)failures.push(label)};
+          for(const engine of ['chromium','firefox']){
+            const browser=await pw[engine].launch();
+            try{
+              for(const width of [390,1440])for(const path of paths){
+                const page=await browser.newPage({viewport:{width,height:900},colorScheme:'light',reducedMotion:'reduce'});
+                await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+                page.on('pageerror',e=>failures.push(engine+' '+path+' '+e.message));
+                const response=await page.goto(origin+path);
+                check(response.status()===200,path+' HTTP');
+                for(const theme of ['light','dark','light']){
+                  if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('[data-theme-toggle]').click();
+                  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+                  await page.screenshot({path:'evidence/'+engine+'-'+width+'-'+path.split('/').pop()+'-'+rows.length+'.png'});
+                  const d=await page.evaluate(()=>{
+                    const rgb=s=>s.match(/[\d.]+/g).map(Number);
+                    const blend=(a,b)=>a.slice(0,3).map((v,i)=>v*(a[3]??1)+b[i]*(1-(a[3]??1)));
+                    const lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+                    const ratios=[...document.querySelectorAll('.desktop-nav a,.reading-toc a,.reading-toc a span,.source-article .article-summary,.source-article .article-summary p,.reader-notice')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible').map(e=>{const chain=[];for(let n=e;n;n=n.parentElement)chain.unshift(n);let bg=[255,255,255];for(const n of chain)bg=blend(rgb(getComputedStyle(n).backgroundColor),bg);const a=lum(blend(rgb(getComputedStyle(e).color),bg)),b=lum(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)});
+                    const reading=document.querySelector('.article-reading');
+                    return {theme:document.documentElement.dataset.theme,overflow:document.documentElement.scrollWidth-innerWidth,min:ratios.length?Math.min(...ratios):0,samples:ratios.length,padding:reading?parseFloat(getComputedStyle(reading).paddingTop):0,toc:!!document.querySelector('.reading-toc'),broken:[...document.querySelectorAll('.reading-toc a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).length};
+                  });
+                  rows.push({engine,width,path,expected:theme,...d});
+                  check(d.theme===theme&&d.overflow<=1&&d.min>=4.5&&d.padding>0&&d.toc&&d.broken===0,JSON.stringify(rows.at(-1)));
+                }
+                await page.close();
+              }
+            }finally{await browser.close()}
+          }
+          writeFileSync('evidence/results.json',JSON.stringify({release:m.release,rows,failures},null,2));
+          console.log(JSON.stringify({release:m.release,count:rows.length,min:Math.min(...rows.map(r=>r.min)),failures}));
+          assert.equal(rows.length,48);assert.deepEqual(failures,[]);
           JS
-      - run: node scripts/test-production.mjs
-      - run: npm run test:seo
-      - run: node scripts/test-markdown.mjs
-      - run: node scripts/test-security-headers.mjs
-      - run: node scripts/test-emailjs.mjs
-      - run: npm install --no-save --package-lock=false playwright@1.62.1
-      - name: Install Chromium using runner libraries
-        run: |
-          npx playwright install chromium
-          if ! node --input-type=module -e "import { chromium } from 'playwright'; const b=await chromium.launch(); await b.close();"; then
-            sudo apt-get update -o Acquire::Retries=3
-            npx playwright install-deps chromium
-            node --input-type=module -e "import { chromium } from 'playwright'; const b=await chromium.launch(); await b.close();"
-          fi
-      - run: node scripts/test-production-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cak02-production-release-gates
-          path: |
-            astro-site/dist-production/release-manifest.json
-            astro-site/baseline-release-manifest.json
-            astro-site/cak02-release-parity.json
-      - name: Build clean preview (do not deploy)
-        run: npm run build
-      - run: node scripts/test-browser.mjs
-      - name: Lighthouse exact checked-out preview build
-        env:
-          AK_LIGHTHOUSE_LOCAL: '1'
-        run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/tmp/ak-lighthouse-server.log 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          for i in {1..20}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
-          node scripts/lighthouse-staging.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: cak02-preview-and-lighthouse
-          path: |
-            astro-site/qa-output/
-            astro-site/qa-lighthouse/
-      - name: Disposable publication smoke test (no deployment)
-        run: node scripts/test-publishing.mjs
+          name: cak02-live-evidence
+          path: evidence
