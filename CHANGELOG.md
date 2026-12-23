@@ -1,3 +1,7 @@
+## 2026-12-23 IST — CAK-04 Batch C production closeout
+
+- CAK-04 Batch C accepted (100%): [#222](https://github.com/advabhijeet/akassociates/pull/222), release `de16d4a8571f4c034b7a5929de6fcae9de3564b0`; editorial 51302822205, targeted 51302835400, post-merge 51310182182/51310182213, deployment 51312859852 and independent live 51313560139 passed. Removed redundant legacy index, corrected three nested card wrappers to preserve all headings, and applied owner-approved RERA sentence. 28/28 live anchor clicks, both articles HTTP 200, zero overflow; 137 canonicals, 100 Markdown and 91 articles at build. [Issue evidence](https://github.com/advabhijeet/akassociates/issues/8#issuecomment-7989926007). No indexing. Batch D exact redundant generic disclaimers next, subject to owner wording approval; Batch E pending; #8 remains open.
+
 ## 2026-12-23 IST — CAK-04 Batch B production closeout
 
 - #220 deployed at `26c6854f1744bb5d826ca71030aeb3ee0d137a38`; [independent live audit 51292238585](https://github.com/advabhijeet/akassociates/actions/runs/51292238585) passed 13 date/HTML/Markdown checks and 26 responsive bylines without date bumps; 137 canonicals, 91 RSS, 100 Markdown at build. [Issue evidence](https://github.com/advabhijeet/akassociates/issues/8#issuecomment-7986548787). No indexing; Batch C next.
