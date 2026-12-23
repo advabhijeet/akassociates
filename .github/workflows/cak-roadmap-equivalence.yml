@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: cf16a7e744bd3e070f2f35cc3a3679735f9a8c84
+          ref: 67b73403ae9617d18ca1f7d286de2cf372ecb228
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -19,15 +19,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "cf16a7e744bd3e070f2f35cc3a3679735f9a8c84"
-          git diff --check 54fafe0ce22e1add820aa7796958dbddfcd61a81 HEAD
-          test "$(git diff --name-only 54fafe0ce22e1add820aa7796958dbddfcd61a81 HEAD)" = "$(printf 'CHANGELOG.md\ndocs/PROJECT_ROADMAP.md')"
+          test "$(git rev-parse HEAD)" = "67b73403ae9617d18ca1f7d286de2cf372ecb228"
+          git diff --check 26c6854f1744bb5d826ca71030aeb3ee0d137a38 HEAD
+          test "$(git diff --name-only 26c6854f1744bb5d826ca71030aeb3ee0d137a38 HEAD)" = "$(printf 'CHANGELOG.md\ndocs/PROJECT_ROADMAP.md')"
           node tools/validate-documentation.js
       - name: Build exact base and candidate
         shell: bash
         run: |
           set -euo pipefail
-          git worktree add --detach "$RUNNER_TEMP/base" 54fafe0ce22e1add820aa7796958dbddfcd61a81
+          git worktree add --detach "$RUNNER_TEMP/base" 26c6854f1744bb5d826ca71030aeb3ee0d137a38
           for root in "$RUNNER_TEMP/base" "$GITHUB_WORKSPACE"; do
             (cd "$root/astro-site" && npm ci --no-audit --no-fund && npm run build:production)
           done
@@ -47,8 +47,8 @@ jobs:
                   result[key]=hashlib.sha256(data).hexdigest()
               assert result
               return result
-          a=inventory(os.environ['RUNNER_TEMP']+'/base','54fafe0ce22e1add820aa7796958dbddfcd61a81')
-          b=inventory(os.environ['GITHUB_WORKSPACE'],'cf16a7e744bd3e070f2f35cc3a3679735f9a8c84')
+          a=inventory(os.environ['RUNNER_TEMP']+'/base','26c6854f1744bb5d826ca71030aeb3ee0d137a38')
+          b=inventory(os.environ['GITHUB_WORKSPACE'],'67b73403ae9617d18ca1f7d286de2cf372ecb228')
           diff=[k for k in sorted(a.keys()|b.keys()) if a.get(k)!=b.get(k)]
           print(json.dumps({'base_files':len(a),'candidate_files':len(b),'differences':diff},indent=2))
           assert not diff, 'Production output differs'
