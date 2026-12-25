@@ -62,6 +62,8 @@ A District Court may have jurisdiction over certain applications under other pro
 
 Check the competent court's current rules, arbitration scheme, filing classification, court fee, affidavit, service and electronic filing requirements. This guide does not purport to verify the current registry requirements of any individual High Court.
 
+The authority competent to appoint an arbitrator under Section 11 must be distinguished from the court competent to entertain an application under Section 29A. In *South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd.*, 2026 INSC 1165, paragraphs 32–46, the Supreme Court clarified that appointment of an arbitrator by a High Court does not, by itself, confer jurisdiction upon that High Court to extend the arbitral mandate. The competent court must be identified with reference to Section 2(1)(e) and the applicable statutory framework.
+
 ## The two limitation questions
 
 Section 43 applies the Limitation Act to arbitration. In M/s Arif Azim Co. Ltd. v. M/s Aptech Ltd., (2024) 5 SCC 313, the Supreme Court analysed Article 137 of the Limitation Act: the Section 11 application has a three-year period beginning when the right to apply accrues after valid invocation and failure or refusal to comply with the applicable appointment requirements.
@@ -97,6 +99,8 @@ Nevertheless, the court is not required to constitute a tribunal without an arbi
 In Nagreeka Indcon Products Pvt. Ltd. v. Cargocare Logistics (India) Pvt. Ltd., 2026 INSC 384, decided on 17 April 2026, the Court upheld refusal to appoint where the particular clause made arbitration optional and the other party did not consent. The wording and context of the particular agreement mattered. The judgment should not be reduced to a rule that the word can invariably invalidates every clause.
 
 A valid arbitration agreement may be contained in a contract, an exchange satisfying Section 7 or incorporated by reference where the statutory requirements are met. Assemble all documents said to establish consent. Do not rely only on a draft contract, an unsigned tender or the fact that another commercial document mentions arbitration.
+
+In *Shubham Equipment Private Limited v. Rothwell Water Company Limited*, 2026 INSC 1098, decided on 8 October 2026, paragraphs 18–22, the Supreme Court considered competing arbitration clauses contained in related commercial agreements. Where the agreements prima facie governed distinct subject matters, the existence of an arbitration clause in the principal agreement did not necessarily displace the independent arbitration clauses in the other agreements. Contested questions concerning overlapping claims and whether a non-signatory subsidiary was bound by the arbitration agreement were left to the tribunal on the facts of the case. Corporate affiliation alone does not establish consent to arbitration.
 
 ## Unilateral appointment and arbitrator independence
 
@@ -164,3 +168,5 @@ In Re: Interplay rejects treating insufficient stamping alone as making the arbi
 - [Bhadra International v. Airports Authority of India](https://api.sci.gov.in/supremecourt/2025/25327/25327_2025_7_1502_67143_Judgement_05-Jan-2026.pdf), 2026 INSC 6.
 - [Nagreeka Indcon Products v. Cargocare Logistics](https://api.sci.gov.in/supremecourt/2023/23511/23511_2023_11_1501_70192_Judgement_17-Apr-2026.pdf), 2026 INSC 384.
 - [Sri Subhomoy Chakraborty v. Sri Rupesh Kumar Singh](https://indiankanoon.org/doc/102056030/), Calcutta High Court, 14 October 2026.
+- [South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd.](https://www.sci.gov.in/sci-get-pdf/?diary_no=503392023&from=latest_judgements_order&order_date=2026-10-28&type=j), 2026 INSC 1165, paragraphs 32–46.
+- [Shubham Equipment v. Rothwell Water](https://api.sci.gov.in/supremecourt/2025/3063/3063_2025_1_1501_75044_Judgement_08-Oct-2026.pdf), 2026 INSC 1098, paragraphs 18–22.
