@@ -75,6 +75,10 @@ Read the award as a whole. A collective disposal of several claims, a general re
 
 For the separate issue of inadequate reasoning, see our guide to [partly reasoned awards and Section 34 remedies](/updates/section-34-partially-reasoned-award-challenge.html).
 
+In *Rajasthan Rajya Vidyut Utpadan Nigam Ltd. v. Parsa Kente Collieries Ltd.*, 2026 INSC 1234, paragraph 43F, the Supreme Court examined the distinction between a component of a claim that escaped adjudication and a claim already determined by the tribunal. An independently identifiable component of a claim presented during arbitration but omitted from adjudication may fall within Section 33(4).
+
+The provision does not confer a general power of review or permit reconsideration of a claim merely because the tribunal rejected it or awarded a lower amount than claimed. The pleadings, issues, reasoning and operative portion of the original award must be examined together to determine whether there was a genuine omission.
+
 ## How Section 33 affects Section 34 limitation
 
 Section 34(3) ordinarily runs from receipt of the award. When the statutory alternative for a Section 33 request applies, the starting point instead is the tribunal's disposal of that request.
@@ -188,3 +192,4 @@ Section 33(4) concerns claims already presented in the arbitral proceedings but 
 - [National Highway Authority of India v. T. Younis](https://indiankanoon.org/doc/28425722/), 2026 INSC 616, paragraphs 13–20.
 
 This guide is general legal information. The appropriate remedy and limitation period depend on the arbitration agreement, signed award, arbitral record and applicable law.
+- [Rajasthan Rajya Vidyut Utpadan Nigam Ltd. v. Parsa Kente Collieries Ltd.](https://www.sci.gov.in/sci-get-pdf/?diary_no=343322026&from=latest_judgements_order&order_date=2026-11-16&type=j), 2026 INSC 1234, paragraph 43F.
