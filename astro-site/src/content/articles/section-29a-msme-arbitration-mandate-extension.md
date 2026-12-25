@@ -117,6 +117,8 @@ This does not mean that a late award automatically becomes enforceable, or that 
 
 The Supreme Court in *Jagdeep Chowgule v. Sheela Chowgule*, 2026 INSC 92, decided on 29 January 2026, held that Section 29A refers to the court defined in Section 2(1)(e), not the High Court or Supreme Court merely because it appointed an arbitrator under Section 11. Paragraphs 23–26 distinguish limited appointment jurisdiction from ongoing supervision and explain why a Section 11 application does not trigger Section 42.
 
+In *South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd.*, 2026 INSC 1165, paragraphs 32–46, the Supreme Court clarified that appointment of an arbitrator by a High Court does not, by itself, confer jurisdiction upon that High Court to extend the arbitral mandate. The competent court must be identified with reference to Section 2(1)(e) and the applicable statutory framework. The Court expressly set aside the Patna High Court's conclusion on its third question concerning extension jurisdiction. These decisions concern the general arbitration framework and do not definitively resolve the MSME-specific applicability question.
+
 For a domestic dispute, identify the principal civil court of original jurisdiction or High Court exercising the relevant ordinary original civil jurisdiction, read with applicable commercial court allocation rules. Check the arbitral seat, any legally effective forum stipulation and prior competent Part I applications. The statutory Council's territorial competence and the court's supervisory territorial jurisdiction require separate analysis.
 
 In Bihar, do not assume that a Section 29A application automatically lies before the Patna High Court. Assess the competent district or commercial court and actual jurisdictional record. The September 2026 *Innovel Energy* decision illustrates why the location of the Council alone may not answer a post-award forum dispute. See the [inter-State MSEFC jurisdiction guide](/updates/msefc-jurisdiction-supplier-buyer-different-states.html) and [Section 11 appointment guide](/updates/section-11-arbitrator-appointment.html).
@@ -162,7 +164,7 @@ The affidavit and application should identify the governing version of Section 2
 
 ## MSMED Amendment Act, 2026: commencement matters
 
-The 2026 amending Act provides for changes to dispute resolution under Section 18, including the mediation framework. Notification S.O. 5575(E), dated 12 October 2026, commenced specified provisions on 15 October and schedules section 12 of the amending Act for 15 December 2026. Sections 8–10 of the amending Act were not commenced by that notification.
+The 2026 amending Act provides for changes to dispute resolution under Section 18, including the mediation framework. Notification S.O. 5575(E), dated 12 October 2026, commenced specified provisions on 15 October and commenced section 12 of the amending Act on 15 December 2026. Sections 8–10 of the amending Act were not commenced by that notification.
 
 No later commencement instrument for those provisions has been verified in this review. The Mediation Act, 2023 commencement position, transitional provisions and State Council rules must also be examined. The above analysis principally concerns the existing Section 18 framework and should not be treated as a determination of the effect of uncommenced changes. See the [2026 amendment guide](/updates/msmed-amendment-act-2026.html).
 
@@ -209,3 +211,5 @@ The statutory 90-day disposal objective and the Section 29A mandate mechanism ar
 9. [C. Velusamy v. K. Indhera](https://api.sci.gov.in/supremecourt/2025/8522/8522_2025_6_1501_67912_Judgement_03-Feb-2026.pdf), Supreme Court, 2026 INSC 112; [judgment text](https://indiankanoon.org/doc/104614449/).
 10. [Arbitration and Conciliation Act, 1996](https://www.indiacode.nic.in/) (Sections 2, 23, 29A, 34, 36 and 42); MSMED Act, 2006 (Sections 18 and 24).
 11. MSMED Amendment Act, 2026 ([Gazette index](https://gazettetracker.com/g/CG-DL-E-13082026-275448)) and [commencement notification S.O. 5575(E)](https://www.gazettetracker.com/g/CG-DL-E-12102026-277080), 12 October 2026.
+- [South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd.](https://www.sci.gov.in/sci-get-pdf/?diary_no=503392023&from=latest_judgements_order&order_date=2026-10-28&type=j), 2026 INSC 1165, paragraphs 32–46.
+- [Ministry of MSME parliamentary response, 21 December 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352404&lang=1&reg=48), phased commencement.
