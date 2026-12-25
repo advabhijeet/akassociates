@@ -68,6 +68,14 @@ At paragraphs 9–14, the Supreme Court distinguished conciliation from adjudica
 
 The distinction is important. A party cannot establish that no arbitration occurred merely by pointing to an adverse award, an unsuccessful defence or its own absence. A tribunal may conduct an ex-parte arbitration in accordance with law. Examine the termination of conciliation, arbitration notice, opportunity to present the case, proceedings and award before characterising the defect. See the [MSEFC award without prior conciliation guide](/updates/msefc-award-without-prior-conciliation.html) for the stage-specific procedural requirements and recent authorities.
 
+A distinct exception may arise at the enforcement stage where an arbitral award suffers from an inherent jurisdictional defect. In *Electrosteel Steel Limited v. Ispat Carrier Private Limited*, 2025 INSC 525, paragraphs 47–52, the Supreme Court held that failure to challenge an award under Section 34 does not necessarily preclude a genuine objection to its executability under Section 47 CPC.
+
+In that case, the underlying claim stood extinguished upon approval of an insolvency resolution plan, leaving the Facilitation Council without jurisdiction to adjudicate it. The award was consequently incapable of execution.
+
+This exception is confined to fundamental nullity or inherent jurisdictional infirmity. It does not permit an executing court to reconsider ordinary errors of law or fact, nor does it establish a general alternative to the statutory award-challenge mechanism or an exemption from Section 19 of the MSMED Act.
+
+In *Jai Balaji Industries Ltd. v. Garuda Ispat Pvt. Ltd.*, 2026:CGHC:25518, decided on 22 June 2026, paragraphs 30–38, the Chhattisgarh High Court considered the consequences of issuing a purported award without a lawful transition from conciliation to arbitration. The decision reinforces the distinction between an irregularity in an existing arbitration and a fundamental absence of lawful arbitral adjudication. Mere non-participation by a party does not establish the latter.
+
 ## The five-judge reference in Tamil Nadu Cements
 
 In *Tamil Nadu Cements Corporation Ltd. v. MSEFC*, 2025 INSC 91, Civil Appeal No. 1016 of 2025, a three-judge Bench considered the apparent tension between the earlier decisions and expressed reservations about an absolute bar to writ jurisdiction.
@@ -80,7 +88,7 @@ Paragraph 19 refers three issues to a larger Bench:
 
 The first two questions encompass action by the Council as conciliator and as arbitral tribunal. The third concerns the distinct issue of the Council's dual role.
 
-A reference to a larger Bench is not a final resolution of the questions referred. The existing authorities remain material pending authoritative resolution. The 22 January 2025 judgment and separate order identify the reference and connected matters. A later procedural entry dated 15 October 2026 appears in a third-party Supreme Court case tracker, but the corresponding official order and any final decision have not been independently verified; that entry is not relied on as a substantive holding.
+A reference to a larger Bench is not a final resolution of the questions referred. The existing authorities remain material pending authoritative resolution. The 22 January 2025 judgment and separate order identify the reference and connected matters. By a subsequent order dated 15 October 2026, the Supreme Court dismissed an application seeking de-tagging of SLP(C) No. 21758 of 2025 from the connected larger-Bench proceedings in NBCC. This procedural order does not resolve the substantive questions referred to the larger Bench. No final determination of those questions has been verified for this guide.
 
 The separate registration-related reference in *NBCC (India) Ltd. v. State of West Bengal*, 2025 INSC 54, dated 10 January 2025, should also be distinguished. Registration timing and the availability of constitutional review are related jurisdictional questions but are not identical.
 
@@ -218,4 +226,7 @@ The correct remedy depends on what the Council actually did, not simply on wheth
 11. [Indira Gandhi Institute of Medical Sciences v. Secretary](https://indiankanoon.org/doc/86667547/), Patna High Court, 11 July 2025.
 12. [Harcharan Dass Gupta v. Union of India](https://indiankanoon.org/doc/43551878/), Supreme Court, 14 May 2025.
 13. MSMED Act, 2006 and Arbitration and Conciliation Act, 1996 ([India Code](https://www.indiacode.nic.in/)); MSMED Amendment Act, 2026 and Notification S.O. 5575(E), 12 October 2026 ([eGazette](https://egazette.gov.in/)).
-14. [Tamil Nadu Cements case tracker](https://siddh.ai/supreme-court/cases/m-s-tamil-nadu-eziyqla8cc) (secondary procedural-status lead only; not relied upon as a verified judicial holding).
+14. [Supreme Court connected proceedings order, 15 October 2026](https://www.sci.gov.in/sci-get-pdf/?diary_no=37762023&from=latest_judgements_order&order_date=2026-10-15&type=o), procedural order only.
+15. [Electrosteel Steel Ltd. v. Ispat Carrier Pvt. Ltd.](https://api.sci.gov.in/supremecourt/2023/28800/28800_2023_4_1503_61073_Judgement_21-Apr-2025.pdf), 2025 INSC 525, paragraphs 47–52.
+16. [Chhattisgarh High Court judgment repository](https://highcourt.cg.gov.in/hcbspjudgement/eilr.php), Jai Balaji Industries Ltd. v. Garuda Ispat Pvt. Ltd., 2026:CGHC:25518, paragraphs 30–38.
+17. [Ministry of MSME parliamentary response](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352404&lang=1&reg=48), phased commencement.
