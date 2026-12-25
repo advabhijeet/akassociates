@@ -67,6 +67,10 @@ The Facilitation Council had rejected the supplier's claim at admission because 
 
 Paragraphs 29–33 and 37–43 are especially relevant. The Court did not quantify or award the supplier's claimed interest; it restored the matter for resolution under Section 18. The ruling is direct High Court authority, not a Supreme Court judgment on Section 18 itself.
 
+### SRK Metals and Plastics Pvt. Ltd. v. State of Assam
+
+In [*SRK Metals and Plastics Pvt. Ltd. v. State of Assam*](https://legalfirms.in/judgments/srk-metals-and-plastics-pvt-ltd-vs-the-state-of-assam-and-2-ors-20260811/), 2026:GAU-AS:11350, W.P.(C) No. 8288 of 2019, decided on 12 August 2026, paragraphs 14-19 (linked text reproduced by a third party), the High Court considered a situation in which principal had been paid but interest remained subject to verification. The decision provides limited support for examining outstanding interest; it does not establish a general entitlement to recover disputed statutory interest through writ proceedings.
+
 ## A paid invoice can leave an unpaid statutory claim
 
 Assume a qualifying supplier supplies goods valued at ₹10,00,000 and the written contract provides for payment within 30 days of acceptance. The buyer pays ₹10,00,000 after a substantial delay, and pays nothing towards interest.
@@ -128,7 +132,7 @@ For fresh central online delayed-payment applications, consult the [official MSM
 
 The current authenticated portal workflow for a zero-principal reference has not been independently tested for this guide. If the form cannot reflect the claim accurately, seek official procedural clarification rather than entering fictitious outstanding principal.
 
-Notification S.O. 5575(E), dated 12 October 2026, brought specified portions of the 2026 Amendment Act into force on 15 October 2026 and schedules section 12 of the amending Act for 15 December 2026. Sections 8–10 of the amending Act, affecting the dispute-resolution framework, are not commenced by that notification. The India Code consolidation as of 15 October 2026 retains the Section 18 conciliation/arbitration sequence discussed above. Check subsequent commencement notifications and the applicability of the operative law to the transaction and reference.
+Notification S.O. 5575(E), dated 12 October 2026, brought specified portions of the 2026 Amendment Act into force on 15 October 2026 and commenced section 12 of the amending Act on 15 December 2026. Sections 8–10 of the amending Act, affecting the dispute-resolution framework, are not commenced by that notification. The India Code consolidation as of 15 October 2026 retains the Section 18 conciliation/arbitration sequence discussed above. Check subsequent commencement notifications and the applicability of the operative law to the transaction and reference.
 
 See the [ODR filing guide](/updates/msme-odr-portal-filing-procedure.html) and [2026 amendment guide](/updates/msmed-amendment-act-2026.html).
 

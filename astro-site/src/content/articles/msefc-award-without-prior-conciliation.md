@@ -98,6 +98,8 @@ This demonstrates a substantive consequence of the distinction between voluntary
 
 See the [MSME limitation guide](/updates/msme-limitation-period-section-18-conciliation-arbitration.html).
 
+In [*Jai Balaji Industries Ltd. v. Garuda Ispat Pvt. Ltd.* (2026:CGHC:25518)](https://highcourt.cg.gov.in/hcbspjudgement/eilr.php), decided on 22 June 2026, paragraphs 30–38, the High Court examined the statutory transition from conciliation to arbitration on the actual procedural record. Non-participation alone must be distinguished from the absence of lawful arbitral proceedings.
+
 ## Patna High Court authorities
 
 ### Reliance Communications v. State of Bihar
@@ -168,7 +170,9 @@ A buyer receiving an ambiguous notice should promptly request clarification of t
 
 Section 34 is not an appeal on the merits. The applicant must establish a recognised statutory ground, not merely disagree with the award. The usual route against an arbitral award is a setting-aside application before the competent court, subject to the applicable Section 19 MSMED Act deposit.
 
-The exceptional writ cases involving orders that are not genuine awards should not be treated as a general workaround. The scope of constitutional intervention remains contested in the larger-Bench reference. Preserve the Section 34 deadline even while examining another remedy. The limitation period generally runs from receipt of the signed award, subject to the statutory treatment of a valid Section 33 request. The further thirty-day window is discretionary and limited.
+The exceptional writ cases involving orders that are not genuine awards should not be treated as a general workaround. The scope of constitutional intervention remains contested in the larger-Bench reference. Preserve the Section 34 deadline even while examining another remedy. The limitation period generally runs from receipt of the signed award, subject to the statutory treatment of a valid Section 33 request. In [*Geojit Financial Services* (2025 INSC 1021)](https://api.sci.gov.in/supremecourt/2021/13430/13430_2021_6_17_63523_FinalOrder_19-Aug-2025.pdf), paragraph 35, the Supreme Court examined the effect of a formal Section 33 request made within the applicable period with notice to the other party. For a qualifying request, limitation runs from the date of its disposal, including refusal, rather than receipt of the disposal order; informal or successive requests should not be assumed to reset limitation. The further thirty-day window is discretionary and limited.
+
+A narrow objection to execution on grounds of jurisdictional nullity is distinct from a merits challenge or a general exemption from deposit. See the [writ and jurisdictional nullity guide](/updates/writ-petition-against-msefc-proceedings.html).
 
 See the [Section 34 award challenge guide](/updates/section-34-arbitration-award-challenge.html), [Section 34 limitation guide](/updates/section-34-arbitration-limitation-3-months-30-days.html) and [post-MSEFC award remedies guide](/updates/after-msefc-award-challenge-deposit-stay-enforcement.html).
 
