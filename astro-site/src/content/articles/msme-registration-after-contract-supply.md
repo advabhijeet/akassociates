@@ -59,6 +59,10 @@ A subsequent Delhi High Court order dated 13 April 2026 in [Larsen and Toubro Lt
 
 Check the current status of the Supreme Court reference, connected matters and later orders before relying on these authorities in a live case.
 
+### Subsequent High Court decisions
+
+In [*Dewan & Sons* (2026:DHC:4413)](https://delhihighcourt.nic.in/app/showFileJudgment/68013052026OMPCOMM2372026_151739.pdf), paragraphs 38–45, the Delhi High Court distinguished filing the memorandum from issuance of the certificate under the earlier statutory text. Identify the operative statutory version and evidence of filing rather than treating the certificate issuance date as invariably decisive.
+
 ## The MSMED Amendment Act, 2026
 
 Amendment Act No. 16 of 2026, section 5, substitutes Section 8 of the principal Act. The new text provides for free and voluntary registration through a notified national digital platform, with a corresponding provision for State platforms. Section 2 of the Amendment Act modifies several definitions but does not expressly substitute Section 2(n).

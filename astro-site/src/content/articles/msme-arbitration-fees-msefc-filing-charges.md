@@ -162,6 +162,8 @@ For example, a Rs. 78,125 total remuneration estimate for a sole arbitrator is n
 
 In *Harshbir Singh Pannu v. Jaswinder Singh*, decided on 8 December 2025, the Supreme Court examined termination for non-payment of arbitral fees and the statutory consequences of termination. The judgment considered agreed Fourth Schedule remuneration, the opportunity for the other party to fund the unpaid share, and the distinction between termination of proceedings and the underlying dispute. It reinforces the importance of a proper record of fee agreement, demand and default. It does not authorise termination merely because a party disputes an unsupported fee demand.
 
+Paragraph 415(I)–(X) of the judgment distinguishes suspension under Section 38 from actual termination under Section 32(2). Where proceedings have been terminated, examine procedural recall before the tribunal in the first instance; if necessary, seek determination under Section 14(2) and consider substitution under Section 15 where applicable. Termination does not automatically revive a right to a fresh Section 11 appointment.
+
 ## Can a successful MSME recover arbitration and legal costs?
 
 Section 31(8), read with Section 31A of the Arbitration Act, governs the tribunal's costs determination. Costs may include reasonable arbitrator and institution charges, legal fees, witness costs and other expenditure relating to the proceedings. The general rule favours payment by the unsuccessful party, subject to the tribunal's discretion and recorded reasons for departing from that rule.
