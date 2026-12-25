@@ -1,0 +1,94 @@
+name: CAK05 Batch B independent live acceptance
+on:
+  push:
+    branches: [audit/cak05-batch-b-live-20261225]
+    paths: ['.github/workflows/cak05-batch-b-live.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d26b88640dc59894e7d0c63604cc2079c1e6cede
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Rebuild exact approved source
+        working-directory: astro-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:production
+      - name: Verify live manifest, all canonical hashes, RSS and four negotiated Markdown files
+        working-directory: astro-site
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, pathlib, urllib.request, xml.etree.ElementTree as ET, concurrent.futures, subprocess
+          origin='https://chambersofak.in'
+          target='d26b88640dc59894e7d0c63604cc2079c1e6cede'
+          root=pathlib.Path('dist-production')
+          slugs=['section-11-arbitrator-appointment','section-29a-msme-arbitration-mandate-extension','section-33-arbitral-award-correction','writ-petition-against-msefc-proceedings']
+          def get(url, accept='text/html'):
+              req=urllib.request.Request(url,headers={'Accept':accept,'Cache-Control':'no-cache','User-Agent':'Chambers independent release audit'})
+              with urllib.request.urlopen(req,timeout=40) as r:
+                  assert r.status==200 and r.url==url,(url,r.status,r.url)
+                  return r.read(),r.headers
+          expected=json.loads((root/'release-manifest.json').read_text())
+          live=json.loads(get(origin+'/release-manifest.json','application/json')[0])
+          assert live==expected and live['release']==target and len(live['urls'])==137
+          def check(item):
+              url,digest=item
+              body,_=get(url)
+              assert hashlib.sha256(body).hexdigest()==digest,url
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              list(pool.map(check,live['urls'].items()))
+          rss=get(origin+'/feed.xml','application/rss+xml')[0]
+          assert rss==(root/'feed.xml').read_bytes()
+          assert len(ET.fromstring(rss).findall('./channel/item'))==91
+          sitemap=get(origin+'/sitemap.xml','application/xml')[0]
+          assert sitemap==(root/'sitemap.xml').read_bytes()
+          markers=[['2026 INSC 1109','2026 INSC 1098','2026 INSC 1165'],['2026 INSC 1165'],['2026 INSC 1234'],['2025 INSC 525','2026:CGHC:25518']]
+          for slug,terms in zip(slugs,markers):
+              path='/updates/'+slug+'.html'
+              html,_=get(origin+path)
+              md,headers=get(origin+path,'text/markdown')
+              assert 'text/markdown' in headers.get('Content-Type','')
+              assert md==(root/('_ak-markdown'+path+'.md')).read_bytes(),slug
+              for term in terms:
+                  assert term.encode() in html and term.encode() in md,(slug,term)
+              print(slug,'HTML and Markdown PASS')
+          assert json.loads(get(origin+'/release-manifest.json','application/json')[0])==expected
+          print('137 canonical hashes, 91 RSS entries, four Markdown representations and release stability PASS')
+          PY
+      - name: Responsive live acceptance
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-audit --no-fund --save-exact playwright@1.51.1
+          "$RUNNER_TEMP/cak-browser/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p evidence
+          node <<'JS'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/cak-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          const slugs=['section-11-arbitrator-appointment','section-29a-msme-arbitration-mandate-extension','section-33-arbitral-award-correction','writ-petition-against-msefc-proceedings'];
+          (async()=>{const b=await chromium.launch();try{
+            for(const width of [390,1440]) for(const slug of slugs){
+              const p=await b.newPage({viewport:{width,height:900}});
+              const errors=[];p.on('pageerror',e=>errors.push(e.message));
+              const res=await p.goto('https://chambersofak.in/updates/'+slug+'.html');
+              assert.equal(res.status(),200);
+              assert(await p.locator('[data-reading-body]').isVisible());
+              assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+              assert.deepEqual(errors,[]);
+              await p.screenshot({path:'evidence/'+slug+'-'+width+'.png',fullPage:true});
+              console.log(width,slug,'PASS');await p.close();
+            }
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cak05-batch-b-live-evidence
+          path: evidence
