@@ -58,6 +58,12 @@ Under the operative post-2015 framework, the Supreme Court is the appointing cou
 
 For domestic arbitration, identify the competent High Court by examining Section 11(12), the juridical seat, the agreement and the jurisdictional framework of Section 2(1)(e). The location of one party's office or the site of performance is not by itself decisive if the parties have agreed on a legally effective seat. Distinguish a hearing venue from the juridical seat and examine whether a forum-selection clause is consistent with the arbitration clause.
 
+In *Arcis Clean Energy Pvt. Ltd. v. Parshva Innovation*, 2026 INSC 1109, decided on 12 October 2026, paragraphs 20–24, the Supreme Court considered an arbitration clause specifying Delhi as the location of arbitration and Goa as the place where arbitral proceedings would be held. A separate governing-law clause conferred exclusive jurisdiction upon the competent courts in Goa.
+
+Reading the contractual provisions harmoniously, the Court concluded that Goa was the juridical seat and Delhi merely a venue. Consequently, the Delhi High Court lacked jurisdiction under Section 11(6), and its appointment order was set aside.
+
+Where an agreement identifies competing locations, the juridical seat must be determined from the contractual provisions read as a whole, rather than from an isolated reference to the location of arbitration.
+
 A District Court may have jurisdiction over certain applications under other provisions of the Act but is not ordinarily the appointing court under this framework. Section 42 and prior proceedings require separate analysis; do not assume that an earlier application automatically determines the Section 11 forum.
 
 Check the competent court's current rules, arbitration scheme, filing classification, court fee, affidavit, service and electronic filing requirements. This guide does not purport to verify the current registry requirements of any individual High Court.
@@ -170,3 +176,4 @@ In Re: Interplay rejects treating insufficient stamping alone as making the arbi
 - [Sri Subhomoy Chakraborty v. Sri Rupesh Kumar Singh](https://indiankanoon.org/doc/102056030/), Calcutta High Court, 14 October 2026.
 - [South Bihar Power Distribution Company Ltd. v. India Power Corporation Ltd.](https://www.sci.gov.in/sci-get-pdf/?diary_no=503392023&from=latest_judgements_order&order_date=2026-10-28&type=j), 2026 INSC 1165, paragraphs 32–46.
 - [Shubham Equipment v. Rothwell Water](https://api.sci.gov.in/supremecourt/2025/3063/3063_2025_1_1501_75044_Judgement_08-Oct-2026.pdf), 2026 INSC 1098, paragraphs 18–22.
+- [Arcis Clean Energy Pvt. Ltd. v. Parshva Innovation](https://api.sci.gov.in/supremecourt/2025/70711/70711_2025_9_1501_75207_Judgement_12-Oct-2026.pdf), 2026 INSC 1109, paragraphs 20–24.
