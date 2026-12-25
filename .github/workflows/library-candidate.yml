@@ -1,0 +1,94 @@
+name: Legal Library exact-candidate validation
+on:
+  pull_request:
+    branches: [astro-migration]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'library/')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact candidate and authorized paths
+        env:
+          TARGET: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          git merge-base --is-ancestor "$BASE" HEAD
+          git diff --check "$BASE" HEAD
+          git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/library-paths"
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              astro-site/library-pdf-source/*|docs/cak14a-source-retention.json|astro-site/src/data/library-pdf-release.mjs|astro-site/scripts/test-library-pdf-release.mjs|.github/workflows/library-candidate.yml) ;;
+              *) echo "Outside retention scope: $path" >&2; exit 1 ;;
+            esac
+          done < "$RUNNER_TEMP/library-paths"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - name: Install locked dependencies
+        working-directory: astro-site
+        run: npm ci --no-audit --no-fund
+      - name: Verify original bytes and Git objects
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const m=JSON.parse(readFileSync('docs/cak14a-source-retention.json','utf8'));
+          assert.equal(m.records.length,18);
+          for(const r of m.records){
+            assert.match(r.path,/^astro-site\/library-pdf-source\/lib-\d{6}\/v\d+\/[a-z0-9-]+\.pdf$/);
+            const b=readFileSync(r.path);
+            assert.equal(b.length,Number(r.bytes));
+            assert.equal(createHash('sha256').update(b).digest('hex'),r.sha256);
+            assert.equal(execFileSync('git',['hash-object','--no-filters','--',r.path],{encoding:'utf8'}).trim(),r.git_blob_sha);
+            assert.equal(execFileSync('git',['rev-parse','HEAD:'+r.path],{encoding:'utf8'}).trim(),r.git_blob_sha);
+            console.log('Verified',r.proposed_id);
+          }
+          JS
+      - name: Library regression tests
+        working-directory: astro-site
+        run: |
+          set -euo pipefail
+          node scripts/test-library-registry.mjs
+          node scripts/test-library-pdf-release.mjs
+      - name: Build production package without deployment
+        working-directory: astro-site
+        env:
+          TARGET: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          npm run build:production
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync} from 'node:fs';
+          const m=JSON.parse(readFileSync('../docs/cak14a-source-retention.json','utf8'));
+          const release=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
+          assert.equal(release.release,process.env.TARGET);
+          const paths=readdirSync('dist-production',{recursive:true}).map(String);
+          for(const r of m.records){
+            assert(!paths.some(p=>p.includes(r.sha256)||p.includes(r.proposed_id)), 'Retained source leaked: '+r.proposed_id);
+          }
+          console.log('Exact candidate:',release.release,'Retained PDFs packaged: 0');
+          JS
+      - name: Verify tracked files unchanged
+        if: always()
+        run: git diff --exit-code
