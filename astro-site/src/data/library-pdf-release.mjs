@@ -78,6 +78,163 @@ export function assertPdfEnvelope(bytes){
  const text=bytes.toString('latin1').replace(/#([a-f0-9]{2})/gi,(_,h)=>String.fromCharCode(parseInt(h,16)));
  if(/\/(?:Encrypt|JavaScript|JS|Launch|EmbeddedFiles|EmbeddedFile|RichMedia|XFA)\b/.test(text))fail('disallowed visible PDF feature');
 }
+// Archival compatibility only. Never use for public release.
+// Preserve the original binary and validate its original digest.
+export function assertRetainedPdfEnvelope(bytes){
+ if(!Buffer.isBuffer(bytes))
+  fail('invalid retained PDF buffer');
+
+ let prefix=0;
+
+ if(bytes.subarray(0,3).equals(Buffer.from([0xef,0xbb,0xbf]))){
+  prefix=3;
+ }else{
+  while(prefix<25&&bytes[prefix]===0x0a)prefix++;
+  if(prefix!==0&&prefix!==24)
+   fail('unsupported retained PDF prefix');
+ }
+
+ if(prefix===0){
+  assertPdfEnvelope(bytes);
+  return;
+ }
+
+ const view=bytes.subarray(prefix);
+
+ // Some producers calculate xref offsets before adding a prefix.
+ // First test that representation without modifying the source.
+ try{
+  assertPdfEnvelope(view);
+  return;
+ }catch(error){
+  if(!/invalid PDF xref target/.test(error.message))
+   throw error;
+ }
+
+ // Otherwise test offsets relative to the original binary.
+ const tail=view.subarray(Math.max(0,view.length-2048)).toString('latin1');
+ const end=tail.match(/startxref\s+([0-9]+)\s+%%EOF[\t\r\n ]*$/);
+
+ if(!end)fail('missing retained PDF startxref/EOF');
+
+ const offset=Number(end[1]);
+ if(!Number.isSafeInteger(offset)||offset<=prefix||offset>=bytes.length)
+  fail('invalid retained PDF xref offset');
+
+ // Temporary validation view only; never written to disk.
+ const corrected=Buffer.from(
+  view.toString('latin1').replace(
+   /startxref\s+[0-9]+(\s+%%EOF[\t\r\n ]*)$/,
+   (_,suffix)=>'startxref\n'+(offset-prefix)+suffix
+  ),
+  'latin1'
+ );
+
+ assertPdfEnvelope(corrected);
+}
+
+const retentionFields=new Set([
+ 'filename','sha256','bytes','pages','citation','group',
+ 'provenance','publication','text_readable','proposed_id',
+ 'source_id','source_url','git_blob_sha','path','identity',
+ 'note','case','case_number','date','relevant_pages',
+ 'id','source','articles'
+]);
+
+function retentionInteger(value){
+ if(typeof value==='string'&&/^[1-9][0-9]*$/.test(value))
+  value=Number(value);
+ return positive(value)?value:null;
+}
+
+export function resolveLibraryPdfRetention(manifest,records,released){
+ if(!keys(manifest,['status','limitations','records'])||
+    manifest.status!=='proposed IDs; source retention only; not a release manifest'||
+    !short(manifest.limitations)||!Array.isArray(manifest.records))
+  fail('invalid retention manifest');
+
+ const ids=new Set(records.map(r=>r.id));
+ const digests=new Set(released.map(f=>f.sha256));
+ const paths=new Set(released.map(f=>f.relative));
+ const citations=new Set();
+ const retained=[];
+
+ for(const e of manifest.records){
+  if(!e||typeof e!=='object'||Array.isArray(e)||
+     Object.keys(e).some(k=>!retentionFields.has(k)))
+   fail('invalid retained entry fields');
+
+  if(typeof e.proposed_id!=='string'||
+     !/^lib-[0-9]{6}$/.test(e.proposed_id)||
+     !localId(e.source_id)||!digest(e.sha256)||
+     typeof e.git_blob_sha!=='string'||
+     !/^[a-f0-9]{40}$/.test(e.git_blob_sha))
+   fail('invalid retained identity');
+
+  if(ids.has(e.proposed_id))
+   fail('duplicate retained instrument ID');
+
+  if(!['not approved','not approved; corrigendum hold'].includes(e.publication))
+   fail('retention cannot authorize publication');
+
+  if(!short(e.filename)||/[\\/:]/.test(e.filename)||
+     !/\.pdf$/i.test(e.filename))
+   fail('invalid retained original filename');
+
+  if(e.source_url!==null&&!official(e.source_url))
+   fail('invalid retained source URL');
+
+  if(e.source!==undefined&&e.source!==e.source_url)
+   fail('inconsistent retained source URL');
+
+  if(!short(e.provenance)&&
+     !(short(e.case)&&official(e.source_url)&&e.source===e.source_url))
+   fail('missing retained provenance');
+
+  const byteLength=retentionInteger(e.bytes);
+  const pageCount=retentionInteger(e.pages);
+
+  if(!byteLength||!pageCount)
+   fail('invalid retained PDF dimensions');
+
+  const relative=e.proposed_id+'/v1/'+e.source_id+'-'+e.sha256+'.pdf';
+
+  if(e.path!=='astro-site/library-pdf-source/'+relative)
+   fail('unsafe or inconsistent retained path');
+
+  if(paths.has(relative)||digests.has(e.sha256))
+   fail('duplicate retained source or file digest');
+
+  const refs=typeof e.citation==='string'?[e.citation]:e.citation;
+  if(!Array.isArray(refs)||refs.some(c=>!short(c)))
+   fail('invalid retained citation');
+
+  for(const c of refs){
+   const normalized=c.toUpperCase().replace(/\s+/g,'');
+   if(citations.has(normalized))
+    fail('duplicate retained citation');
+   citations.add(normalized);
+  }
+
+  ids.add(e.proposed_id);
+  paths.add(relative);
+  digests.add(e.sha256);
+
+  retained.push({
+   instrumentId:e.proposed_id,
+   version:1,
+   sourceId:e.source_id,
+   relative,
+   sha256:e.sha256,
+   byteLength,
+   pageCount,
+   gitBlobSha:e.git_blob_sha
+  });
+ }
+
+ return retained.sort((a,b)=>a.relative.localeCompare(b.relative,'en'));
+}
+
 export function validatePdfSourceTree(sourceRoot,files){
  const actual=tree(sourceRoot);
  const expected=files.map(f=>f.relative).sort();
@@ -87,7 +244,16 @@ export function validatePdfSourceTree(sourceRoot,files){
   const target=join(sourceRoot,...f.relative.split('/')),s=stat(target);
   if(!s?.isFile()||s.isSymbolicLink()||s.size!==f.byteLength)fail('PDF byte length mismatch '+f.instrumentId);
   const b=readFileSync(target);if(b.length!==f.byteLength||sha(b)!==f.sha256)fail('PDF digest mismatch '+f.instrumentId);
-  assertPdfEnvelope(b);
+  if(f.gitBlobSha){
+   const header=Buffer.from('blob '+b.length+'\0');
+   const blob=createHash('sha1').update(header).update(b).digest('hex');
+   if(blob!==f.gitBlobSha)fail('retained Git blob mismatch '+f.instrumentId);
+  }
+  if(f.gitBlobSha){
+   assertRetainedPdfEnvelope(b);
+  }else{
+   assertPdfEnvelope(b);
+  }
  }
 }
 const legacyPublic=[
@@ -110,8 +276,18 @@ export function assertNoUnapprovedPdfAssets(root,{production=false,files=[]}={})
 }
 export function loadLibraryPdfRelease(root=process.cwd()){
  const data=n=>JSON.parse(readFileSync(resolve(root,'src/data',n),'utf8'));
- const files=resolveLibraryPdfRelease(data('library-records.json'),data('library-release.json'),data('library-pdf-release.json'));
- validatePdfSourceTree(resolve(root,'library-pdf-source'),files);
+ const records=data('library-records.json');
+ const files=resolveLibraryPdfRelease(records,data('library-release.json'),data('library-pdf-release.json'));
+ const retentionPath=resolve(root,'../docs/cak14a-source-retention.json');
+ const retentionStat=stat(retentionPath);
+ let retained=[];
+ if(retentionStat){
+  if(!retentionStat.isFile()||retentionStat.isSymbolicLink())
+   fail('unsafe retention manifest');
+  const manifest=JSON.parse(readFileSync(retentionPath,'utf8'));
+  retained=resolveLibraryPdfRetention(manifest,records,files);
+ }
+ validatePdfSourceTree(resolve(root,'library-pdf-source'),[...files,...retained]);
  return files;
 }
 // No raw PDF or serving index is ever emitted by the Astro preview build.

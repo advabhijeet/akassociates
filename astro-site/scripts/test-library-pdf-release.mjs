@@ -3,7 +3,7 @@ import {readFileSync,mkdtempSync,mkdirSync,writeFileSync,rmSync,symlinkSync} fro
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
-import {PDF_LIMITS,resolveLibraryPdfRelease,validatePdfSourceTree,assertPdfEnvelope,assertNoUnapprovedPdfAssets,loadLibraryPdfRelease,validatePdfBuildInputs,packageLibraryPdfs} from '../src/data/library-pdf-release.mjs';
+import {PDF_LIMITS,resolveLibraryPdfRelease,validatePdfSourceTree,assertPdfEnvelope,assertRetainedPdfEnvelope,assertNoUnapprovedPdfAssets,loadLibraryPdfRelease,validatePdfBuildInputs,packageLibraryPdfs} from '../src/data/library-pdf-release.mjs';
 const get=n=>JSON.parse(readFileSync(new URL('../src/data/'+n,import.meta.url),'utf8'));
 const rows=get('library-records.json'),release=get('library-release.json'),empty={schemaVersion:1,files:[]};
 assert.deepEqual(loadLibraryPdfRelease(),resolveLibraryPdfRelease(rows,release,get('library-pdf-release.json')));
@@ -50,6 +50,56 @@ reject(()=>assertPdfEnvelope(Buffer.from('not a PDF')));
 reject(()=>assertPdfEnvelope(Buffer.from(bytes.toString().replace('%%EOF','bad'))));
 reject(()=>assertPdfEnvelope(Buffer.from(bytes.toString().replace(/startxref\n\d+/,'startxref\n999999'))));
 reject(()=>assertPdfEnvelope(Buffer.from(bytes.toString().replace('/Catalog','/Launch '))));
+// CAK-14A: archival-only compatibility for original court PDFs.
+const retainedPrefixes=[
+ Buffer.alloc(24,0x0a),
+ Buffer.from([0xef,0xbb,0xbf])
+];
+
+for(const prefix of retainedPrefixes){
+ const prefixed=Buffer.concat([prefix,bytes]);
+
+ // Original offset convention.
+ assertRetainedPdfEnvelope(prefixed);
+ reject(()=>assertPdfEnvelope(prefixed));
+
+ // Offset convention including the leading prefix.
+ const adjusted=Buffer.from(
+  bytes.toString('latin1').replace(
+   /startxref\n([0-9]+)/,
+   (_,n)=>'startxref\n'+(Number(n)+prefix.length)
+  ),
+  'latin1'
+ );
+
+ const absolute=Buffer.concat([prefix,adjusted]);
+ assertRetainedPdfEnvelope(absolute);
+ reject(()=>assertPdfEnvelope(absolute));
+
+ // Invalid content must remain rejected during retention.
+ const invalid=Buffer.concat([
+  prefix,
+  Buffer.from(bytes.toString('latin1').replace('%%EOF','bad'))
+ ]);
+ reject(()=>assertRetainedPdfEnvelope(invalid));
+
+ const active=Buffer.concat([
+  prefix,
+  Buffer.from(bytes.toString('latin1').replace('/Catalog','/Launch '))
+ ]);
+ reject(()=>assertRetainedPdfEnvelope(active));
+}
+
+reject(()=>assertRetainedPdfEnvelope(
+ Buffer.concat([Buffer.from('unexpected'),bytes])
+));
+
+reject(()=>assertRetainedPdfEnvelope(
+ Buffer.concat([Buffer.alloc(25,0x0a),bytes])
+));
+
+console.log('CAK-14A: archival prefix compatibility and strict release isolation passed.');
+
 const root=mkdtempSync(join(tmpdir(),'library-pdf-test-'));
 try{
  const source=join(root,'library-pdf-source'),file=join(source,...plan[0].relative.split('/'));
@@ -80,3 +130,135 @@ try{
  rmSync(source,{recursive:true,force:true});writeFileSync(join(root,'src','data','library-pdf-release.json'),JSON.stringify(empty));assert.deepEqual(packageLibraryPdfs(output,root),[]);
 }finally{rmSync(root,{recursive:true,force:true});}
 console.log('LIB-014B: empty manifest, exact synthetic approval, source integrity, asset isolation, exact packaging and re-packaging refusal and '+rejected+' negative cases passed.');
+
+
+// CAK-14A: retention manifest regression
+{
+ const {resolveLibraryPdfRetention}=await import(
+  '../src/data/library-pdf-release.mjs'
+ );
+
+ const manifest=JSON.parse(readFileSync(
+  new URL('../../docs/cak14a-source-retention.json',import.meta.url),
+  'utf8'
+ ));
+
+ const approved=resolveLibraryPdfRelease(
+  rows,release,get('library-pdf-release.json')
+ );
+
+ const retained=resolveLibraryPdfRetention(
+  manifest,rows,approved
+ );
+
+ assert.ok(retained.length>0);
+ assert.deepEqual(loadLibraryPdfRelease(),approved);
+
+ let negative=0;
+
+ function rejectRetention(change){
+  const candidate=structuredClone(manifest);
+  change(candidate);
+  assert.throws(
+   ()=>resolveLibraryPdfRetention(candidate,rows,approved),
+   /Library PDF gate:/
+  );
+  negative++;
+ }
+
+ for(const change of [
+  x=>x.status='approved',
+  x=>x.extra=true,
+  x=>x.records=null,
+  x=>x.records[0].publication='approved',
+  x=>x.records[0].hostingApprovedOn='2026-12-25',
+  x=>x.records[0].proposed_id=rows[0].id,
+  x=>x.records[0].proposed_id='../invalid',
+  x=>x.records[0].source_id='../invalid',
+  x=>x.records[0].path='../invalid.pdf',
+  x=>x.records[0].sha256='invalid',
+  x=>x.records[0].git_blob_sha='invalid',
+  x=>x.records[0].bytes=0,
+  x=>x.records[0].pages=-1,
+  x=>x.records[0].source_url='https://example.com/file.pdf',
+  x=>x.records[0].filename='../invalid.pdf',
+  x=>x.records.push(structuredClone(x.records[0])),
+  x=>{
+   const duplicate=structuredClone(x.records[0]);
+   duplicate.proposed_id='lib-999999';
+   duplicate.path=duplicate.path.replace(
+    x.records[0].proposed_id,'lib-999999'
+   );
+   x.records.push(duplicate);
+  }
+ ]){
+  rejectRetention(change);
+ }
+
+ const sourceRoot=join(process.cwd(),'library-pdf-source');
+ validatePdfSourceTree(sourceRoot,[...approved,...retained]);
+
+ assert.throws(
+  ()=>validatePdfSourceTree(sourceRoot,approved),
+  /Library PDF gate:/
+ );
+
+ const badDigest=structuredClone(retained);
+ badDigest[0].sha256='0'.repeat(64);
+
+ assert.throws(
+  ()=>validatePdfSourceTree(sourceRoot,[...approved,...badDigest]),
+  /Library PDF gate:/
+ );
+
+ const badBlob=structuredClone(retained);
+ badBlob[0].gitBlobSha='0'.repeat(40);
+
+ assert.throws(
+  ()=>validatePdfSourceTree(sourceRoot,[...approved,...badBlob]),
+  /Library PDF gate:/
+ );
+
+ const isolated=mkdtempSync(join(tmpdir(),'cak14a-isolation-'));
+
+ try{
+  const output=join(isolated,'production');
+  mkdirSync(output);
+
+  const packaged=packageLibraryPdfs(output);
+
+  assert.deepEqual(packaged,approved);
+
+  const index=JSON.parse(readFileSync(
+   join(output,'_ak-library-pdf-index.json'),'utf8'
+  ));
+
+  assert.equal(index.files.length,approved.length);
+
+  for(const f of retained){
+   assert.ok(!index.files.some(
+    p=>p.path.includes(f.sha256)
+   ));
+
+   assert.throws(
+    ()=>readFileSync(join(
+     output,'assets/docs/library',f.relative
+    )),
+    {code:'ENOENT'}
+   );
+  }
+
+  assertNoUnapprovedPdfAssets(
+   output,{production:true,files:approved}
+  );
+
+  console.log('CAK-14A retained sources: '+retained.length);
+  console.log('CAK-14A approved packaged PDFs: '+packaged.length);
+  console.log('CAK-14A retained PDFs packaged: 0');
+  console.log('CAK-14A manifest negative cases: '+negative);
+  console.log('CAK-14A production packaging isolation: PASS');
+
+ }finally{
+  rmSync(isolated,{recursive:true,force:true});
+ }
+}
