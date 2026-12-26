@@ -1,0 +1,1775 @@
+{
+  "assignment": "CAK-05",
+  "timestamp": "2026-12-26T09:07:22.8763777+05:30",
+  "productionDomain": "https://chambersofak.in",
+  "expectedRelease": "95d3eb007e5b59042a95a37dfd5dd2818349a12b",
+  "localDirectorySHA256": "85478fc347ad55eb6872eb01b9746126181bd4ead058bcf7ad9d11d44ea21fed",
+  "totalChecks": 282,
+  "passedChecks": 282,
+  "failedChecks": 0,
+  "summary": [
+    {
+      "Category": "Approved Library PDF",
+      "Total": 2,
+      "Passed": 2,
+      "Failed": 0
+    },
+    {
+      "Category": "Article judgment PDF",
+      "Total": 3,
+      "Passed": 3,
+      "Failed": 0
+    },
+    {
+      "Category": "Canonical HTML",
+      "Total": 137,
+      "Passed": 137,
+      "Failed": 0
+    },
+    {
+      "Category": "Discovery file",
+      "Total": 3,
+      "Passed": 3,
+      "Failed": 0
+    },
+    {
+      "Category": "Held PDF source path",
+      "Total": 20,
+      "Passed": 20,
+      "Failed": 0
+    },
+    {
+      "Category": "Markdown",
+      "Total": 100,
+      "Passed": 100,
+      "Failed": 0
+    },
+    {
+      "Category": "Release manifest",
+      "Total": 1,
+      "Passed": 1,
+      "Failed": 0
+    },
+    {
+      "Category": "RSS entry count",
+      "Total": 1,
+      "Passed": 1,
+      "Failed": 0
+    },
+    {
+      "Category": "Sitemap URL count",
+      "Total": 1,
+      "Passed": 1,
+      "Failed": 0
+    },
+    {
+      "Category": "Updated article HTML",
+      "Total": 7,
+      "Passed": 7,
+      "Failed": 0
+    },
+    {
+      "Category": "Updated article Markdown",
+      "Total": 7,
+      "Passed": 7,
+      "Failed": 0
+    }
+  ],
+  "failures": [],
+  "results": [
+    {
+      "category": "Release manifest",
+      "path": "/release-manifest.json",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2162234587afa13f8030cc2a9dc329f0640fe60347a4727adf511b6627c4d01d; ActualSHA256=2162234587afa13f8030cc2a9dc329f0640fe60347a4727adf511b6627c4d01d; ContentType=application/json"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=59d5070d424840a25a97d17fa7045a17458d2d76d06570bc22b843f96eb07754; ActualSHA256=59d5070d424840a25a97d17fa7045a17458d2d76d06570bc22b843f96eb07754; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/about.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1a3b59dec1856e7daa8674f8d720846ddd6398c1b33a08816aa3ed75e46a322d; ActualSHA256=1a3b59dec1856e7daa8674f8d720846ddd6398c1b33a08816aa3ed75e46a322d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2ea5aab2b9a7a3ce6ff8894dfcd7d95bb647d8bf588eddd6dd6a1ec00b029893; ActualSHA256=2ea5aab2b9a7a3ce6ff8894dfcd7d95bb647d8bf588eddd6dd6a1ec00b029893; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/courts.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5b0407c32a9651e52931f624f9d3daf0459ef06fee91224d5aac534d878217af; ActualSHA256=5b0407c32a9651e52931f624f9d3daf0459ef06fee91224d5aac534d878217af; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/legal-updates.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bbde2ade919a115f7eb0d8c7ac75278006437e9dfc1be46584d7525ca40cc037; ActualSHA256=bbde2ade919a115f7eb0d8c7ac75278006437e9dfc1be46584d7525ca40cc037; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/contact.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=86f471d1ecd59307a2830a5b629850e8b719fe4ac73589bee3b0080472c6f05c; ActualSHA256=86f471d1ecd59307a2830a5b629850e8b719fe4ac73589bee3b0080472c6f05c; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/case-enquiry.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c7ca122dc8ca65f5c3a95416459c0a3df44ccb8d6cdd128e89a1170cd970e278; ActualSHA256=c7ca122dc8ca65f5c3a95416459c0a3df44ccb8d6cdd128e89a1170cd970e278; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/document-checklists.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=401956211439bde3e7ef71dc8ea1d07a7ae5539cce70ba0fbaa2575088647501; ActualSHA256=401956211439bde3e7ef71dc8ea1d07a7ae5539cce70ba0fbaa2575088647501; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/faq.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f1b987a90801a53a4940fe571d26b34f9b2c5ab1665e5fefdf5a09336f2ddd2e; ActualSHA256=f1b987a90801a53a4940fe571d26b34f9b2c5ab1665e5fefdf5a09336f2ddd2e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/process.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5231377b552c2b273d56f8a62e33746a3b066a90459a7368173594c9e84aa4b1; ActualSHA256=5231377b552c2b273d56f8a62e33746a3b066a90459a7368173594c9e84aa4b1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/disclaimer.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=710a20d17cb488d6fbbe00d75049ac34d3ece34f9e2259fa228c7ca9bd1f48fd; ActualSHA256=710a20d17cb488d6fbbe00d75049ac34d3ece34f9e2259fa228c7ca9bd1f48fd; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/privacy-policy.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=63aa174d4161d2df7bba850185efcb6b0ee65f78909313cc184b69294fa251af; ActualSHA256=63aa174d4161d2df7bba850185efcb6b0ee65f78909313cc184b69294fa251af; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/terms.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7cdc3b8cfb72a27ccadc9d17aba28cdfa23cad9ac509702e6233bae353845e3e; ActualSHA256=7cdc3b8cfb72a27ccadc9d17aba28cdfa23cad9ac509702e6233bae353845e3e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice/cheque-bounce.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=860c6c1c83f468fa8ab9393047da74b7b5c3e5314d307844ca2fdd05d0d95d7e; ActualSHA256=860c6c1c83f468fa8ab9393047da74b7b5c3e5314d307844ca2fdd05d0d95d7e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice/msme-disputes.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6e955accaaad3713a3dbff14654493827c61509b60aa717e9d119c63faa7bce8; ActualSHA256=6e955accaaad3713a3dbff14654493827c61509b60aa717e9d119c63faa7bce8; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice/rera-property.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=44356af405dea7c6abcea424dcc9c341ad43aa7416a44d4c57993ea61ee9078e; ActualSHA256=44356af405dea7c6abcea424dcc9c341ad43aa7416a44d4c57993ea61ee9078e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice/arbitration.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2aa6b0ce523c795e0447a700e46444e804f019e16d9b84ab801d51cc437bd5ce; ActualSHA256=2aa6b0ce523c795e0447a700e46444e804f019e16d9b84ab801d51cc437bd5ce; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice/commercial-recovery.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=192c6abdcbf3a3ab55ea04438b24db36ffa5bdaf32f517b4a77f63e86b34f84e; ActualSHA256=192c6abdcbf3a3ab55ea04438b24db36ffa5bdaf32f517b4a77f63e86b34f84e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/cheque-bounce-lawyer-delhi-ncr.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=be0555188614add9d4a3b20a08a2cc45cdf2a9e5a36e11502f2a6bcc3081d31a; ActualSHA256=be0555188614add9d4a3b20a08a2cc45cdf2a9e5a36e11502f2a6bcc3081d31a; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/cheque-bounce-lawyer-patna.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f22b125e9837724f2e3bd940bbac10ada2542f6d9a5212b7f14a2288df6ae41b; ActualSHA256=f22b125e9837724f2e3bd940bbac10ada2542f6d9a5212b7f14a2288df6ae41b; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/msme-recovery-lawyer-bihar.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3d009a52ad5904e02d14748007da509300ab3e5ea1226234ca5ab58b2ccccce8; ActualSHA256=3d009a52ad5904e02d14748007da509300ab3e5ea1226234ca5ab58b2ccccce8; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/msme-recovery-lawyer-patna.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7c1e7875c542a4e90704726487b21eaf3a8bf29128c0478bc932588fe0b92fe6; ActualSHA256=7c1e7875c542a4e90704726487b21eaf3a8bf29128c0478bc932588fe0b92fe6; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/msme-recovery-lawyer-delhi-ncr.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=39adadd137967bd0136e09d147ba058f8e6d8af8aea00f7111265e1d3c21c313; ActualSHA256=39adadd137967bd0136e09d147ba058f8e6d8af8aea00f7111265e1d3c21c313; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/rera-lawyer-noida.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f3c6bbb81846fbc5fe3f547e1750caa8a9107f38169a557f0f5c662c3ad9b42f; ActualSHA256=f3c6bbb81846fbc5fe3f547e1750caa8a9107f38169a557f0f5c662c3ad9b42f; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/rera-lawyer-patna.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=156c0283091327db6df584f7a046bfda4078ee67d9a7534e03a3abe42121dd6f; ActualSHA256=156c0283091327db6df584f7a046bfda4078ee67d9a7534e03a3abe42121dd6f; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/commercial-recovery-lawyer-patna.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=672119d7225da7f19fa8b177a3f4b18110a6a3453488a4269a674d62cc6955bb; ActualSHA256=672119d7225da7f19fa8b177a3f4b18110a6a3453488a4269a674d62cc6955bb; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/commercial-recovery-lawyer-bihar.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3a755ee8a34a1b9035038cb4f05a45537ccbf41c5115f64bb1c1b2803d58a367; ActualSHA256=3a755ee8a34a1b9035038cb4f05a45537ccbf41c5115f64bb1c1b2803d58a367; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/arbitration-lawyer-bihar.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=38cfcda2bc36869d0ae3beb246aaceba66a2392195593440c3d77bf6866bb3a1; ActualSHA256=38cfcda2bc36869d0ae3beb246aaceba66a2392195593440c3d77bf6866bb3a1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice/property-civil-suits.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=afe1267004c3cdc343c1bffbf7e2e8cf04f132da2698aa65f68b4b89b2c5bc04; ActualSHA256=afe1267004c3cdc343c1bffbf7e2e8cf04f132da2698aa65f68b4b89b2c5bc04; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/property-dispute-lawyer-patna.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3b4c8c2414355741ac90236c781df31f4c2a392bf4078c76bb18a55e2e6f0eb7; ActualSHA256=3b4c8c2414355741ac90236c781df31f4c2a392bf4078c76bb18a55e2e6f0eb7; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/civil-litigation-lawyer-patna.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=d25618c295b44e0913ba321f98bd31dc4170fa89b17791158609088e864e0a57; ActualSHA256=d25618c295b44e0913ba321f98bd31dc4170fa89b17791158609088e864e0a57; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/rera-lawyer-gurugram.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0a829441052432ce2f0c07d7b3079b1d4201bd84de8d17c941a614573f635ae1; ActualSHA256=0a829441052432ce2f0c07d7b3079b1d4201bd84de8d17c941a614573f635ae1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/rera-lawyer-bihar-up-delhi-ncr.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=aeeea23e5f7e5f50c5060edde3325b56f34a62cef20ffe0a9ab9e84ec58a20d4; ActualSHA256=aeeea23e5f7e5f50c5060edde3325b56f34a62cef20ffe0a9ab9e84ec58a20d4; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/rera-refund-interest-lawyer.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=36c1f28d39e74313d0f309e8dd38a2b4599f7d4f3c15f00a000682c5d067d946; ActualSHA256=36c1f28d39e74313d0f309e8dd38a2b4599f7d4f3c15f00a000682c5d067d946; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/services/rera-delayed-possession-lawyer.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8535377a0c1f7313f0fa6d74ffbaf4f17ea96ab1fa2c60ec6ddfe928a1689151; ActualSHA256=8535377a0c1f7313f0fa6d74ffbaf4f17ea96ab1fa2c60ec6ddfe928a1689151; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/legal-tools.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7a2c5a195519a702dc30526939e0b392fda13698b7e7f478c920d028d9cfe635; ActualSHA256=7a2c5a195519a702dc30526939e0b392fda13698b7e7f478c920d028d9cfe635; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/tools/msme-interest-calculator.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=cc1a52bdd41849aecb8721a9c690555f72823b54e357407d70968e0ff4e6dc49; ActualSHA256=cc1a52bdd41849aecb8721a9c690555f72823b54e357407d70968e0ff4e6dc49; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/tools/msme-payment-due-date-calculator.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=36cc1a651d2ee8de3ffaa2233bc40c9d921cd7b31156898c33a97ba7ca0c0430; ActualSHA256=36cc1a651d2ee8de3ffaa2233bc40c9d921cd7b31156898c33a97ba7ca0c0430; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/practice/intellectual-property.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a58a4769ba717f156a36d39bdecb2f30d8b59b7a423de317aa7d7b3465b88043; ActualSHA256=a58a4769ba717f156a36d39bdecb2f30d8b59b7a423de317aa7d7b3465b88043; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/live-in-relationship-maintenance-spousal-status.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=664f33d036cf5e3d009793769dd621efc06916c3a552c1273e30f30073f17bf9; ActualSHA256=664f33d036cf5e3d009793769dd621efc06916c3a552c1273e30f30073f17bf9; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/delhi-rera-complaint-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b587df4c8c2f6cc1f86c137aa4423dea168014c33e77cce3939341f85bc6b95c; ActualSHA256=b587df4c8c2f6cc1f86c137aa4423dea168014c33e77cce3939341f85bc6b95c; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/diac-arbitration-filing-procedure-delhi.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=4853109fbf3bf6d4eb7799371e22079c782690c3005d5e58713db982d80392e7; ActualSHA256=4853109fbf3bf6d4eb7799371e22079c782690c3005d5e58713db982d80392e7; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/haryana-msefc-filing-procedure-msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e0f45863e7dc727a1b0f4db44897309a4d3b4727326b1d2270892bbb35256aa1; ActualSHA256=e0f45863e7dc727a1b0f4db44897309a4d3b4727326b1d2270892bbb35256aa1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/hrera-gurugram-complaint-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9acb1e248f784ab4f2c0687053ac8cd2d113ad14703fc869807c03986cd30921; ActualSHA256=9acb1e248f784ab4f2c0687053ac8cd2d113ad14703fc869807c03986cd30921; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/up-rera-complaint-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1b8240c8d0006a6d871979d0d4442b9c7738c1dcf52a1692df139c11a9ea469b; ActualSHA256=1b8240c8d0006a6d871979d0d4442b9c7738c1dcf52a1692df139c11a9ea469b; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/property-settlement-future-transfer-ownership.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0a5102d480fde2616504b15e99b51c70bb3b7435fd2a6a7e4983b293dee931a1; ActualSHA256=0a5102d480fde2616504b15e99b51c70bb3b7435fd2a6a7e4983b293dee931a1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/registered-office-shift-pending-insolvency-appeal.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=28a5c3b817ded6fef9a77aad7093326a3c3ce1b200bd12dfa6318ad75488ef88; ActualSHA256=28a5c3b817ded6fef9a77aad7093326a3c3ce1b200bd12dfa6318ad75488ef88; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/supreme-court-adjournment-affidavit-filing.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9e1524ce2f9df4eeccba4cf47b1e6d53f565f202e110d8ad0c37c2750751c705; ActualSHA256=9e1524ce2f9df4eeccba4cf47b1e6d53f565f202e110d8ad0c37c2750751c705; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/supreme-court-bail-direction-release-on-surrender.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0359ab5f339f3e79855826df8524a3f8921210029aeed8ee59c67860ea54304d; ActualSHA256=0359ab5f339f3e79855826df8524a3f8921210029aeed8ee59c67860ea54304d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rti-exemption-criminal-trial-section-8-1-h.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0d0a969e2f75bfe2b68af5967fd7efcbe00c106b67af7487d26ac129954f7dac; ActualSHA256=0d0a969e2f75bfe2b68af5967fd7efcbe00c106b67af7487d26ac129954f7dac; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/special-educator-tet-requirement-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e55c59e1e6f6c5b9090173d60d60e067399f0b8ea29052f0b25c28aa2d00adcb; ActualSHA256=e55c59e1e6f6c5b9090173d60d60e067399f0b8ea29052f0b25c28aa2d00adcb; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/delayed-pension-interest-retirement-benefits.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a658289879723213d1423a2a632283929d082308cf5af8c22fdd4182f66471b0; ActualSHA256=a658289879723213d1423a2a632283929d082308cf5af8c22fdd4182f66471b0; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/hotel-room-tv-music-licence-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ac749fbb0d4cea96425d6bda96b13cf4ae442e3c7242bd8d70e5f29fac7110b1; ActualSHA256=ac749fbb0d4cea96425d6bda96b13cf4ae442e3c7242bd8d70e5f29fac7110b1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-odr-case-status-soc-scrutiny.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=05251daf60ce1abbf2e2bff1ebbd8f05f4e8d5cd5edeccc0d81709a2fbc66728; ActualSHA256=05251daf60ce1abbf2e2bff1ebbd8f05f4e8d5cd5edeccc0d81709a2fbc66728; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/women-reservation-delimitation-act-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6fc8b4989362d4c69c41d2b378c412602f0f99b5d58c45370aa7174bd7da4d9f; ActualSHA256=6fc8b4989362d4c69c41d2b378c412602f0f99b5d58c45370aa7174bd7da4d9f; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/commercial-suit-filing-procedure-delhi.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a9b7361f5b4f048227773a6b013bddedd49b390d5a3c4512d5f6161c0e3d47e5; ActualSHA256=a9b7361f5b4f048227773a6b013bddedd49b390d5a3c4512d5f6161c0e3d47e5; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/trademark-infringement-passing-off-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=d7386601708b4970bbc0898743d7d9f2bc6b9aac9fb8b6a3b8ac4c9d983ea388; ActualSHA256=d7386601708b4970bbc0898743d7d9f2bc6b9aac9fb8b6a3b8ac4c9d983ea388; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/copyright-registration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=306b90b4bb5880a36e93aa137f9eb338d3c4b7458f0dd9611b4206074e2f43d1; ActualSHA256=306b90b4bb5880a36e93aa137f9eb338d3c4b7458f0dd9611b4206074e2f43d1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/patent-registration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bc446d395c472519fcdff398acc1eb8bdbb6f49aa9f5162434251f026bbbbe62; ActualSHA256=bc446d395c472519fcdff398acc1eb8bdbb6f49aa9f5162434251f026bbbbe62; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/trademark-opposition-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=d960ce47066e48d9ccb46e9bb8a73efdbeec683aabe9a5e8e48ec2cfa6d691e2; ActualSHA256=d960ce47066e48d9ccb46e9bb8a73efdbeec683aabe9a5e8e48ec2cfa6d691e2; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/trademark-renewal-restoration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6d85091357d819509035825ca94f67a7363952d20f86b22f4b78514ffab4ee0b; ActualSHA256=6d85091357d819509035825ca94f67a7363952d20f86b22f4b78514ffab4ee0b; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-payment-tax-disallowance-section-43b-h.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=300e0137fe50ff96c300cbfaa5cb00bf827c94085076a0ed363a1b3d818c0338; ActualSHA256=300e0137fe50ff96c300cbfaa5cb00bf827c94085076a0ed363a1b3d818c0338; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-recovery-ibc-moratorium.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6f6f3d6c79f607c8356bd16b8d97be05ebd833d6f930ff4d06b25cde0f443032; ActualSHA256=6f6f3d6c79f607c8356bd16b8d97be05ebd833d6f930ff4d06b25cde0f443032; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/trademark-examination-objection-reply-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e74d1994bbab617912b104ec5d05d1d4cc96688356e98a3caee484d66162930e; ActualSHA256=e74d1994bbab617912b104ec5d05d1d4cc96688356e98a3caee484d66162930e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/trademark-registration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ac8104608b8937dc718bc45ed470454a9b6beb92325d36de5db181769763eece; ActualSHA256=ac8104608b8937dc718bc45ed470454a9b6beb92325d36de5db181769763eece; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/trademark-search-classification-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=4884818da514481cadbd7e7ff4c02b4e7b8101847c0fd197670f92e61bf0fbf9; ActualSHA256=4884818da514481cadbd7e7ff4c02b4e7b8101847c0fd197670f92e61bf0fbf9; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/treds-msme-invoice-settlement-section-15a.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b0edd2e87a2eafad2f293c053f8a1528c6dfaecb1f81922014846158935bb8b9; ActualSHA256=b0edd2e87a2eafad2f293c053f8a1528c6dfaecb1f81922014846158935bb8b9; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msefc-award-without-prior-conciliation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=93cb23748458915da9d6f38da477778377c02a34ccd9bbceed9e67b5247d0009; ActualSHA256=93cb23748458915da9d6f38da477778377c02a34ccd9bbceed9e67b5247d0009; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-arbitration-fees-msefc-filing-charges.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7b68ad9d869eb228fcc79164d8ace80a804a7cbec4139b690db979fdc9677801; ActualSHA256=7b68ad9d869eb228fcc79164d8ace80a804a7cbec4139b690db979fdc9677801; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-traders-distributors-delayed-payment-recovery.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=dcd070570873e1da81aa1246fc41935df3e6e1c4b6fd103ccacf1b382de9ffd4; ActualSHA256=dcd070570873e1da81aa1246fc41935df3e6e1c4b6fd103ccacf1b382de9ffd4; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-29a-msme-arbitration-mandate-extension.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b438990f21a3aedacc7e99e4fc8e4bfae1325b51d4d7e0c35060c14769ed3c07; ActualSHA256=b438990f21a3aedacc7e99e4fc8e4bfae1325b51d4d7e0c35060c14769ed3c07; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/works-contract-msmed-act-msefc-jurisdiction.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fc2c412afb1d31c74d50de2e91e638bd3cda8dcfc2ca931ee925eed8957e75d7; ActualSHA256=fc2c412afb1d31c74d50de2e91e638bd3cda8dcfc2ca931ee925eed8957e75d7; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/writ-petition-against-msefc-proceedings.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=99d449725a3cc822b077df4ab7b92ccb536a53500addde867dc7ef4e233f77f5; ActualSHA256=99d449725a3cc822b077df4ab7b92ccb536a53500addde867dc7ef4e233f77f5; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-interest-only-claim-after-principal-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ed80f722bda31bb0a5510ee4ac8acb2b69694ec0bedfcfdadbed3a37562fcaa0; ActualSHA256=ed80f722bda31bb0a5510ee4ac8acb2b69694ec0bedfcfdadbed3a37562fcaa0; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-11-arbitrator-appointment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f8f12311bad09677e25f8466dbe5adfb28577adb7a125f55da952665fbe313da; ActualSHA256=f8f12311bad09677e25f8466dbe5adfb28577adb7a125f55da952665fbe313da; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-33-arbitral-award-correction.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9283664e6d31478ced8156a42287c64a4fe019b2db9cd1aad2e54c5344440c81; ActualSHA256=9283664e6d31478ced8156a42287c64a4fe019b2db9cd1aad2e54c5344440c81; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msmed-amendment-act-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=74602804be16d7a16a6e7293846dc76365f1bff1890bbe57fd24a6cbecbf0907; ActualSHA256=74602804be16d7a16a6e7293846dc76365f1bff1890bbe57fd24a6cbecbf0907; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-odr-portal-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=db22bced1252f91039348abf314ff39ad49e13675ed099d643f4fc204f7b3fff; ActualSHA256=db22bced1252f91039348abf314ff39ad49e13675ed099d643f4fc204f7b3fff; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-registration-after-contract-supply.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8d32b2216d7ff5a5df419bfd1c8c62df36aa03261aa223b99d4cd21fe09e46b4; ActualSHA256=8d32b2216d7ff5a5df419bfd1c8c62df36aa03261aa223b99d4cd21fe09e46b4; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-registration-benefits-eligibility.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=02a167975f30ec9161bece02569034d989c38bffe790d07563e07368de683436; ActualSHA256=02a167975f30ec9161bece02569034d989c38bffe790d07563e07368de683436; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msefc-defective-goods-set-off-counterclaim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0108b04fcc05211cf922c902e53b95ba02474df3f7eaedd19650246ba5d93e5d; ActualSHA256=0108b04fcc05211cf922c902e53b95ba02474df3f7eaedd19650246ba5d93e5d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-34-partially-reasoned-award-challenge.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f0a886ba62a8c24833e54a116b51f3317d97b39e8e5f160f1af39ae2832d0e31; ActualSHA256=f0a886ba62a8c24833e54a116b51f3317d97b39e8e5f160f1af39ae2832d0e31; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rera-homebuyer-documents-before-complaint.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8b209e54315970be1fc9d16b3112a7c9faab1cadc9eaf6ee2a39627efd9fbd9e; ActualSHA256=8b209e54315970be1fc9d16b3112a7c9faab1cadc9eaf6ee2a39627efd9fbd9e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rera-execution-enforcement-after-order.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=db41bcc97b9746d0d5e6c6720b02ca2e893104670c10b38210c0ee5f7b006396; ActualSHA256=db41bcc97b9746d0d5e6c6720b02ca2e893104670c10b38210c0ee5f7b006396; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/builder-buyer-agreement-clauses-before-rera-complaint.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fd340e27bbb8bd5231259402ee24e59178beeb41b5b84f5a5edc4f155a7d30d1; ActualSHA256=fd340e27bbb8bd5231259402ee24e59178beeb41b5b84f5a5edc4f155a7d30d1; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rera-refund-vs-possession-document-review.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1692b7c1955170916712a5d1db915df1903d6ff41563a7c746cea8f8d3142426; ActualSHA256=1692b7c1955170916712a5d1db915df1903d6ff41563a7c746cea8f8d3142426; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rera-delayed-possession-complaint-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0124e15588d9cd6db786d6b09db0bfbdddb3b2b47c15c5449725a6295f0e0ee8; ActualSHA256=0124e15588d9cd6db786d6b09db0bfbdddb3b2b47c15c5449725a6295f0e0ee8; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-delayed-payment-vs-civil-suit-vs-arbitration.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a8fe4b0fa05054343f6dd66817e5d5199bfcc473e021f6bb2ad77c72690410c8; ActualSHA256=a8fe4b0fa05054343f6dd66817e5d5199bfcc473e021f6bb2ad77c72690410c8; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-samadhaan-filing-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=039b00e549543a82ef8144c17bf6a999a8c5c0e0b6304ac9b429728ead4e41d0; ActualSHA256=039b00e549543a82ef8144c17bf6a999a8c5c0e0b6304ac9b429728ead4e41d0; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-interest-calculation-documents-caution-points.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9f5f03a35ff3b72a2895e98afbe5237cd34fad1ec2c6d99e7a574d25f2f2fc99; ActualSHA256=9f5f03a35ff3b72a2895e98afbe5237cd34fad1ec2c6d99e7a574d25f2f2fc99; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/prepare-msme-delayed-payment-claim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=d84d64a0d04dfb8eed847ed485edc013312f3306cdac823218e24557a9ef0ba5; ActualSHA256=d84d64a0d04dfb8eed847ed485edc013312f3306cdac823218e24557a9ef0ba5; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/delhi-msefc-filing-procedure-msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c72a94b54f6ce278501d16b82edc989b96de678deb77ad828fd307ea50f1369c; ActualSHA256=c72a94b54f6ce278501d16b82edc989b96de678deb77ad828fd307ea50f1369c; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9d22fa1ca41e8b9e335e6a6cb7b6f2a5895cff2930467a32d6d968494098a98e; ActualSHA256=9d22fa1ca41e8b9e335e6a6cb7b6f2a5895cff2930467a32d6d968494098a98e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5df67400ec52af6226d04c6d1a349ef4217d79d5b01977f0d0969204b67a9948; ActualSHA256=5df67400ec52af6226d04c6d1a349ef4217d79d5b01977f0d0969204b67a9948; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msefc-notice-buyer-reply-defences-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8a64179e03cd0370d168ac5033b3cf524175fa8aaed05c527e9ce9b8e076e077; ActualSHA256=8a64179e03cd0370d168ac5033b3cf524175fa8aaed05c527e9ce9b8e076e077; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msefc-jurisdiction-supplier-buyer-different-states.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=4fc3350dbe1870979b8d13b8cd9992de96b71fb9faf634981ca36a60a85d6f0d; ActualSHA256=4fc3350dbe1870979b8d13b8cd9992de96b71fb9faf634981ca36a60a85d6f0d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-limitation-period-section-18-conciliation-arbitration.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ef1dfd5a321aa835cce7e0999ccb187e9d3203ef2fda65103aef663190b6f712; ActualSHA256=ef1dfd5a321aa835cce7e0999ccb187e9d3203ef2fda65103aef663190b6f712; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-19-msmed-act-75-percent-pre-deposit.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8a7a3e22033b1090a0ad2d8852d68ba58ab9a066d4969a01a647a626e619692b; ActualSHA256=8a7a3e22033b1090a0ad2d8852d68ba58ab9a066d4969a01a647a626e619692b; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-16-msmed-act-compound-interest.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=02697eb62b17c4bf11983e85044cca289f40ed6d99c2489add24049e2202518e; ActualSHA256=02697eb62b17c4bf11983e85044cca289f40ed6d99c2489add24049e2202518e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-12a-commercial-courts-pre-institution-mediation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2477ffaa2237845da934ed783a9b9b331f9064f0e725b42499821b1c29cbcc5b; ActualSHA256=2477ffaa2237845da934ed783a9b9b331f9064f0e725b42499821b1c29cbcc5b; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/commercial-contract-review-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2079b679c599adeeb5684532411f6cd4b8ce45690552f169d2f9505500ada14c; ActualSHA256=2079b679c599adeeb5684532411f6cd4b8ce45690552f169d2f9505500ada14c; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-9-arbitration-interim-relief.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=788b3772b62737ad43bcf619a4b483430e07da4a987a6ab4c2d3a0b3c1971f74; ActualSHA256=788b3772b62737ad43bcf619a4b483430e07da4a987a6ab4c2d3a0b3c1971f74; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/sarfaesi-notice-reply-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c771d32e4616e51b3bd933e5c85f6e58814ec8bbadf167b0cd72d4aebfba41db; ActualSHA256=c771d32e4616e51b3bd933e5c85f6e58814ec8bbadf167b0cd72d4aebfba41db; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rera-complaint-drafting-documents-reliefs.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=315eb1c94cc99218356766b0162dae7df3cd1f23584bd916e04f0b7b0ad64f9f; ActualSHA256=315eb1c94cc99218356766b0162dae7df3cd1f23584bd916e04f0b7b0ad64f9f; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/reply-to-rera-complaint-builder-promoter.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ff349e1b147a0babf7517401df73cdc11dd4cc0272bcf5f7def3897cd4e2fbfb; ActualSHA256=ff349e1b147a0babf7517401df73cdc11dd4cc0272bcf5f7def3897cd4e2fbfb; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/pmla-complaint-pre-cognizance-hearing-bnss.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=211b01c419b0e888e127d1e20d74ebabb760d6850acbea8f56fe5da6b3708b0e; ActualSHA256=211b01c419b0e888e127d1e20d74ebabb760d6850acbea8f56fe5da6b3708b0e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-34-arbitration-limitation-3-months-30-days.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8339f573bc17644bf360f7e9389fbc07dda17333d35a5740ee3a5031ec673411; ActualSHA256=8339f573bc17644bf360f7e9389fbc07dda17333d35a5740ee3a5031ec673411; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/uapa-bail-section-43d5-supreme-court-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c7ed2a4b13a924107266f3d66fbd0af3155e21ca3363e31277d008652007a762; ActualSHA256=c7ed2a4b13a924107266f3d66fbd0af3155e21ca3363e31277d008652007a762; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/sabarimala-case-9-judge-bench-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ed885d8814e3300d3b5f6d8e85e8399a65ed6daa1e279c29585a95d6b9d3aadd; ActualSHA256=ed885d8814e3300d3b5f6d8e85e8399a65ed6daa1e279c29585a95d6b9d3aadd; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/arbitration-notice-before-claim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=dc6ae8e1ad996091382d4bc27ab3cafe9056a98d4da6437897cd21f76f80328c; ActualSHA256=dc6ae8e1ad996091382d4bc27ab3cafe9056a98d4da6437897cd21f76f80328c; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/property-title-search-before-purchase-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5d26f1cb00fb42eb159f071b4d095e644c4849a4f0bd860db9e5c296800311ff; ActualSHA256=5d26f1cb00fb42eb159f071b4d095e644c4849a4f0bd860db9e5c296800311ff; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/non-reportable-judgments-online-publication-case-brief.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=393c39724fd0e4a3e4b058f66340190f899ceb8d250528eedd64978a0d949872; ActualSHA256=393c39724fd0e4a3e4b058f66340190f899ceb8d250528eedd64978a0d949872; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/sarfaesi-auction-sale-challenge-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=73abf64db89907c8f3a9751ca64dc82f379ab9c6fad79433eeb0a744fbe6ee5d; ActualSHA256=73abf64db89907c8f3a9751ca64dc82f379ab9c6fad79433eeb0a744fbe6ee5d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/summary-judgment-commercial-suits-order-xiii-a.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a2e0ac954fa0a10387f720d434fe5bc1609f59bd2ad7aaf378e428cd563d7363; ActualSHA256=a2e0ac954fa0a10387f720d434fe5bc1609f59bd2ad7aaf378e428cd563d7363; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-facilitation-council-process.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c0f29e6540195b9058452dd9d63764e0159d836c69910c643fc4295f996ac962; ActualSHA256=c0f29e6540195b9058452dd9d63764e0159d836c69910c643fc4295f996ac962; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/cheque-bounce-defence-after-summons.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7ab2bac4dbf40875a1a2f0afffceab3e06e7b69dac77b44bf455e80dff02c9af; ActualSHA256=7ab2bac4dbf40875a1a2f0afffceab3e06e7b69dac77b44bf455e80dff02c9af; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-34-arbitration-award-challenge.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b849866cc4712dd12b3598c33e8ab32b6dce9786a1bddad614b7923567d8cf2e; ActualSHA256=b849866cc4712dd12b3598c33e8ab32b6dce9786a1bddad614b7923567d8cf2e; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-documents-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=da917025147a8b68dcb57cf14249d67ac0cdc7a3928c7816e26eae816306bff0; ActualSHA256=da917025147a8b68dcb57cf14249d67ac0cdc7a3928c7816e26eae816306bff0; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/commercial-recovery-before-suit.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c89face46e3c37b7374d875deba35e40430aa6c57df2debb45f6ab77e5cc8ec7; ActualSHA256=c89face46e3c37b7374d875deba35e40430aa6c57df2debb45f6ab77e5cc8ec7; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rera-refund-interest-delayed-possession.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bdce626fd84d1e385c530fd271053c6bfac07f4c21113b7bd9a96cb6a40ebde3; ActualSHA256=bdce626fd84d1e385c530fd271053c6bfac07f4c21113b7bd9a96cb6a40ebde3; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/arbitration-clause-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3f38a348c3e464cdeeb14afec853713b6e5585fef7dfcdeb01364d18ee9c3d57; ActualSHA256=3f38a348c3e464cdeeb14afec853713b6e5585fef7dfcdeb01364d18ee9c3d57; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9b2187b95c9b3bf94b43462c00629d358cf3e4741866d6e5b8a325a472deea91; ActualSHA256=9b2187b95c9b3bf94b43462c00629d358cf3e4741866d6e5b8a325a472deea91; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/bihar-rera-complaint.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=4e60771f413105a8d805ac0475f0d35ec96d3da0032b4f93f4e41bd7a8a0f9f9; ActualSHA256=4e60771f413105a8d805ac0475f0d35ec96d3da0032b4f93f4e41bd7a8a0f9f9; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/cheque-bounce-notice-limitation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=918923ad31e73d1323550089547055a34ba598d61f26acfc6b230091029e3d72; ActualSHA256=918923ad31e73d1323550089547055a34ba598d61f26acfc6b230091029e3d72; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/msme-45-days-payment-rule.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0c514300bec9bff02de35c145e73e07aa79e6308032140f26963bc921416490d; ActualSHA256=0c514300bec9bff02de35c145e73e07aa79e6308032140f26963bc921416490d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/section-138-cheque-bounce-limitation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5017d141f3dbc80c09673d9139410e42f636b8edb8a5a3c78117c7772a36dd24; ActualSHA256=5017d141f3dbc80c09673d9139410e42f636b8edb8a5a3c78117c7772a36dd24; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/rera-delayed-possession-bihar.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2fbe5e5cba854605eeab38f475b4962fb00d0c7d5ca4dd87bbca37308596a1c5; ActualSHA256=2fbe5e5cba854605eeab38f475b4962fb00d0c7d5ca4dd87bbca37308596a1c5; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/commercial-suit-documents-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=976bff8834a2881dfc0f88c05ba29dab97ba43f49900a913f3414a86f7de7bb9; ActualSHA256=976bff8834a2881dfc0f88c05ba29dab97ba43f49900a913f3414a86f7de7bb9; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/property-injunction-suit-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7dffbc122444a2f0da790d0918c5ac3b2e3807eb42fddb6ddd13ec5c3b6a22f5; ActualSHA256=7dffbc122444a2f0da790d0918c5ac3b2e3807eb42fddb6ddd13ec5c3b6a22f5; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/updates/cheque-bounce-30-days.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fefa3c67424d50681908b98dd9ec2ffb7062d1748c0394c4a9546d5e0c6d148c; ActualSHA256=fefa3c67424d50681908b98dd9ec2ffb7062d1748c0394c4a9546d5e0c6d148c; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/legal-library.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=cc991e9b73cf66b1539dc91604f49dc2f94607881204d336a33820887619edc3; ActualSHA256=cc991e9b73cf66b1539dc91604f49dc2f94607881204d336a33820887619edc3; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/library/delhi-high-court-e-filing-rules-2021.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=367ff9921a8fe84415ff659fe812c5e92b149ad0f0813f85d8fa893d8defe865; ActualSHA256=367ff9921a8fe84415ff659fe812c5e92b149ad0f0813f85d8fa893d8defe865; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/library/delhi-e-filing-rule-3-4-amendment-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bbd8b1b8b40ab2db0a83c52bec314f76151e61e010854e4726582f618b2e56c6; ActualSHA256=bbd8b1b8b40ab2db0a83c52bec314f76151e61e010854e4726582f618b2e56c6; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/library/mediation-act-commencement-so-4384-e-2023.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c72050b518f5e4754e6515440e3de9008b893bcc7379e381105b6c5bbcdc3a8d; ActualSHA256=c72050b518f5e4754e6515440e3de9008b893bcc7379e381105b6c5bbcdc3a8d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/library/msmed-act-2006.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e35ec3d2d00c256353f19448263e81e18b003c9bd034f354bfeea3f520e5c1e2; ActualSHA256=e35ec3d2d00c256353f19448263e81e18b003c9bd034f354bfeea3f520e5c1e2; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/library/msmed-amendment-act-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ad0e707fb0c646c69c8e231ed117a0d312d833a8f2ed72e38c0b59d5c428293d; ActualSHA256=ad0e707fb0c646c69c8e231ed117a0d312d833a8f2ed72e38c0b59d5c428293d; ContentType=text/html"
+    },
+    {
+      "category": "Canonical HTML",
+      "path": "/library/msmed-amendment-act-2026-commencement-so-5575-e.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3760bc32a8a7e2ac5da41e41422e2f03d9799410dce69cfb90c284723c36b80c; ActualSHA256=3760bc32a8a7e2ac5da41e41422e2f03d9799410dce69cfb90c284723c36b80c; ContentType=text/html"
+    },
+    {
+      "category": "Markdown",
+      "path": "/",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f3be790ce08ec12973f4ffe3663ffebfefa80cd4aba9ab07160dc0a8cfc3161c; ActualSHA256=f3be790ce08ec12973f4ffe3663ffebfefa80cd4aba9ab07160dc0a8cfc3161c; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/legal-library.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=19b84a51af7449dfe8ae8e3dbe164d1fb21540859ad8e7e513900f03efe3eb69; ActualSHA256=19b84a51af7449dfe8ae8e3dbe164d1fb21540859ad8e7e513900f03efe3eb69; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/legal-updates.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=99c11be8e046f52b27e2bf736fe429c6faa1ee836cb0a6766d65b778c7301704; ActualSHA256=99c11be8e046f52b27e2bf736fe429c6faa1ee836cb0a6766d65b778c7301704; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/library/delhi-e-filing-rule-3-4-amendment-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=006555b1480e10e4a8c9f276a248deaeb704394b261d6e6dc13fb1866b7258b7; ActualSHA256=006555b1480e10e4a8c9f276a248deaeb704394b261d6e6dc13fb1866b7258b7; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/library/delhi-high-court-e-filing-rules-2021.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6795b8211988443971402f4b5d6d2ee09ba914ba58701ef71763be21e1bc5f3d; ActualSHA256=6795b8211988443971402f4b5d6d2ee09ba914ba58701ef71763be21e1bc5f3d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/library/mediation-act-commencement-so-4384-e-2023.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=59736833e4e6945fe79695a5ac8c72314dd01f98c8b8180dfe0a9711726d9a58; ActualSHA256=59736833e4e6945fe79695a5ac8c72314dd01f98c8b8180dfe0a9711726d9a58; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/library/msmed-act-2006.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ab5d846b7d91aca949a658c6ab5dac74d4b84276cf92d45500ce4b5e592be580; ActualSHA256=ab5d846b7d91aca949a658c6ab5dac74d4b84276cf92d45500ce4b5e592be580; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/library/msmed-amendment-act-2026-commencement-so-5575-e.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1620adee3f2d918a55cbd81798d86ddcbfaba897c61b26aeefede37066bfae4c; ActualSHA256=1620adee3f2d918a55cbd81798d86ddcbfaba897c61b26aeefede37066bfae4c; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/library/msmed-amendment-act-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fa9243c06050882b7d5d033888f6e6316ca3d6c28dc46dadebed2cdc0ca2da0d; ActualSHA256=fa9243c06050882b7d5d033888f6e6316ca3d6c28dc46dadebed2cdc0ca2da0d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/after-msefc-award-challenge-deposit-stay-enforcement.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b6f892c8e816a5fb4020b2db3b645ba5676e15b50d33c3ad83b31e539a3acf9a; ActualSHA256=b6f892c8e816a5fb4020b2db3b645ba5676e15b50d33c3ad83b31e539a3acf9a; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/arbitration-clause-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=82ddaacfc056a7d1448ffd84b37874c957f1ce0f7ebad23a5aeb97efdc9065b2; ActualSHA256=82ddaacfc056a7d1448ffd84b37874c957f1ce0f7ebad23a5aeb97efdc9065b2; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/arbitration-notice-before-claim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f01e9f136ffc9a34825ed14172b61999ffe3d1bf45e372b8b4c51a50cdc34b9d; ActualSHA256=f01e9f136ffc9a34825ed14172b61999ffe3d1bf45e372b8b4c51a50cdc34b9d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/bihar-msefc-filing-procedure-msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=160274d7646a3a89f351b3f06cb9d60ae0a8e96439e65dc03ec4c947b60c62a5; ActualSHA256=160274d7646a3a89f351b3f06cb9d60ae0a8e96439e65dc03ec4c947b60c62a5; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/bihar-rera-complaint.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7687a038a425ddec7617987032ad48a2cf4fa5beca1670551f926dde1a02f455; ActualSHA256=7687a038a425ddec7617987032ad48a2cf4fa5beca1670551f926dde1a02f455; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/builder-buyer-agreement-clauses-before-rera-complaint.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e9f5f989f7003e9592c46ce4570fa6dcdef728a3b6cf74a61cf10cdfa2e95796; ActualSHA256=e9f5f989f7003e9592c46ce4570fa6dcdef728a3b6cf74a61cf10cdfa2e95796; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/cheque-bounce-30-days.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=d8f8f38191283177218d88bd737127b61a8538e4a51f89da767b6bc2e961d7a3; ActualSHA256=d8f8f38191283177218d88bd737127b61a8538e4a51f89da767b6bc2e961d7a3; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/cheque-bounce-defence-after-summons.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=383df13010c49df9b3a73ea5e0fd68b7714917a76b1536665e51d956c56763e7; ActualSHA256=383df13010c49df9b3a73ea5e0fd68b7714917a76b1536665e51d956c56763e7; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/cheque-bounce-notice-limitation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1fd12fde9eb7cc33ff24f16029e47ee2755ce83ab87bdddbf6b36bad5f5565a2; ActualSHA256=1fd12fde9eb7cc33ff24f16029e47ee2755ce83ab87bdddbf6b36bad5f5565a2; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/commercial-contract-review-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c2407ba39d58090e13517f08293bb02727e1af2dcb9d5378a46e1384afc3341f; ActualSHA256=c2407ba39d58090e13517f08293bb02727e1af2dcb9d5378a46e1384afc3341f; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/commercial-recovery-before-suit.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b3bc60781837db0dca1073bb824086faabbde0de2e87577a53818458cd74f57e; ActualSHA256=b3bc60781837db0dca1073bb824086faabbde0de2e87577a53818458cd74f57e; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/commercial-suit-documents-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fa22d5f8ca995917aba2033d0f9d0bcee49565504391233313192d2cd828e053; ActualSHA256=fa22d5f8ca995917aba2033d0f9d0bcee49565504391233313192d2cd828e053; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/commercial-suit-filing-procedure-delhi.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bd11faafbb52b48423ad54eb17fab5b3ab1f20305ec46952dd17e882909c9242; ActualSHA256=bd11faafbb52b48423ad54eb17fab5b3ab1f20305ec46952dd17e882909c9242; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/copyright-registration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=f5e1816b1e7b91a0475b21bcf94903113e2ddc9a2032d8cee6b00826bc771047; ActualSHA256=f5e1816b1e7b91a0475b21bcf94903113e2ddc9a2032d8cee6b00826bc771047; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/delayed-pension-interest-retirement-benefits.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c6fe456cfbb0e3d8251131d428422ed69c529d32ea40d59d5a38b5af46a50c18; ActualSHA256=c6fe456cfbb0e3d8251131d428422ed69c529d32ea40d59d5a38b5af46a50c18; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/delhi-msefc-filing-procedure-msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1dc5f6fe2db373d8ea5fd92111990487680c01e6f83286e4d3eb540c838e3195; ActualSHA256=1dc5f6fe2db373d8ea5fd92111990487680c01e6f83286e4d3eb540c838e3195; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/delhi-rera-complaint-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=449a1d2fc501519f38fe70e910c4267ddc6179a19b11fc67c7f409447430659f; ActualSHA256=449a1d2fc501519f38fe70e910c4267ddc6179a19b11fc67c7f409447430659f; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/diac-arbitration-filing-procedure-delhi.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b68b114f336767f4e85ce3bb8d1435ce5cd8a5f093c0d3172b760758ec0839ff; ActualSHA256=b68b114f336767f4e85ce3bb8d1435ce5cd8a5f093c0d3172b760758ec0839ff; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/haryana-msefc-filing-procedure-msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=78a2e227f89ae4b7aa06d5ee4557d3df822e0b66074d74a23b68072d0c673372; ActualSHA256=78a2e227f89ae4b7aa06d5ee4557d3df822e0b66074d74a23b68072d0c673372; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/hotel-room-tv-music-licence-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=614432eeffd53ade896c0f59fbc03f6181b9f6938ffecb97112bac83dbd142e2; ActualSHA256=614432eeffd53ade896c0f59fbc03f6181b9f6938ffecb97112bac83dbd142e2; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/hrera-gurugram-complaint-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9faf4c219a0f51921062379261e2136d6e3b60049859b9626f0b14db210da0ba; ActualSHA256=9faf4c219a0f51921062379261e2136d6e3b60049859b9626f0b14db210da0ba; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/live-in-relationship-maintenance-spousal-status.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7f1081bf827936ddb0a8c66c09d2768cc806ce461b7c22d5b1126082fe964597; ActualSHA256=7f1081bf827936ddb0a8c66c09d2768cc806ce461b7c22d5b1126082fe964597; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msefc-award-without-prior-conciliation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=d9fbe18726ef30f8a9ee482d7d26d48eb9817495bf4ac41a1fb6d76eeede98ad; ActualSHA256=d9fbe18726ef30f8a9ee482d7d26d48eb9817495bf4ac41a1fb6d76eeede98ad; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msefc-defective-goods-set-off-counterclaim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=002f3d77d26d12dda2eeab206fc4df3c83206cb9c9f554512c017669125fdc6d; ActualSHA256=002f3d77d26d12dda2eeab206fc4df3c83206cb9c9f554512c017669125fdc6d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msefc-jurisdiction-supplier-buyer-different-states.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7f2c4e344e359be2cfb3c5baba695e084dbd8f703bb4d861e392bc50093a57e0; ActualSHA256=7f2c4e344e359be2cfb3c5baba695e084dbd8f703bb4d861e392bc50093a57e0; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msefc-notice-buyer-reply-defences-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1602b85601c9521a41f1cc51f5d3d11ceac50796f0793ebcfde7883f6c24774a; ActualSHA256=1602b85601c9521a41f1cc51f5d3d11ceac50796f0793ebcfde7883f6c24774a; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-45-days-payment-rule.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=132f44bd402d05c7f678932d095bf956f0f66fa6110c490e035e400dbc0a8aaf; ActualSHA256=132f44bd402d05c7f678932d095bf956f0f66fa6110c490e035e400dbc0a8aaf; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-arbitration-fees-msefc-filing-charges.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=180927ad723b7bf52beb8deac7d1fd6e23ecb7bcd34d5f962fdcac35846f26c4; ActualSHA256=180927ad723b7bf52beb8deac7d1fd6e23ecb7bcd34d5f962fdcac35846f26c4; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-delayed-payment-vs-civil-suit-vs-arbitration.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=498753407088f4b6f6abebbfe530e66749da91a78597308b95853a11582f8458; ActualSHA256=498753407088f4b6f6abebbfe530e66749da91a78597308b95853a11582f8458; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-delayed-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=105f4c389d5dc112f9137c313bb237e3cda0b0c2b59b401acdd2138014b5aa30; ActualSHA256=105f4c389d5dc112f9137c313bb237e3cda0b0c2b59b401acdd2138014b5aa30; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-documents-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c72712a2ad08a82667483fd7abfe3aba0a6ff2dda38e383d575c0c4f831b883b; ActualSHA256=c72712a2ad08a82667483fd7abfe3aba0a6ff2dda38e383d575c0c4f831b883b; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-facilitation-council-process.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6376aa2c6f29d47ce2c20ec48d74081018ec671d7b8b6596237ebb412a3fc152; ActualSHA256=6376aa2c6f29d47ce2c20ec48d74081018ec671d7b8b6596237ebb412a3fc152; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-interest-calculation-documents-caution-points.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ce9e752ccf4b384dd68e67bd449f2746fe6fe6eb8d3e31f077cebf18db5ae250; ActualSHA256=ce9e752ccf4b384dd68e67bd449f2746fe6fe6eb8d3e31f077cebf18db5ae250; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-interest-only-claim-after-principal-payment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bd924bae91bc2211a9683f51293cf068a4e4468ab838ec791c91f4f1b6fba00b; ActualSHA256=bd924bae91bc2211a9683f51293cf068a4e4468ab838ec791c91f4f1b6fba00b; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-limitation-period-section-18-conciliation-arbitration.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=94472b4e098cf162cf401402fe00a6a087b41a4741636663c85cc8c1f6ad4abe; ActualSHA256=94472b4e098cf162cf401402fe00a6a087b41a4741636663c85cc8c1f6ad4abe; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-odr-case-status-soc-scrutiny.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=cb2627b7229c67ed60b98740231ba23ea98d85032b921efc7d2ae20009ad9cb1; ActualSHA256=cb2627b7229c67ed60b98740231ba23ea98d85032b921efc7d2ae20009ad9cb1; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-odr-portal-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=63853e25f8175b7791ce451ca051379a4bdca803c0a15ed8c4bd43dee1d9dd31; ActualSHA256=63853e25f8175b7791ce451ca051379a4bdca803c0a15ed8c4bd43dee1d9dd31; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-payment-tax-disallowance-section-43b-h.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e6412f57c687e4da878f6af8d70c2abecbbb770576733cbb928b34b42a2521f9; ActualSHA256=e6412f57c687e4da878f6af8d70c2abecbbb770576733cbb928b34b42a2521f9; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-recovery-ibc-moratorium.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0aa3a448b8e5e8bb12717a10d79c5bca4df8d2562c0745c4221ee5a9e977fc51; ActualSHA256=0aa3a448b8e5e8bb12717a10d79c5bca4df8d2562c0745c4221ee5a9e977fc51; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-registration-after-contract-supply.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b32840a319bf0f0331fe202085a9067cea89b620b4b136416dfe9eb5bc278b8b; ActualSHA256=b32840a319bf0f0331fe202085a9067cea89b620b4b136416dfe9eb5bc278b8b; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-registration-benefits-eligibility.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e86ee8dde19dded07f8a5afa553aa0665513f200a55eca0d05a1a213632e8c57; ActualSHA256=e86ee8dde19dded07f8a5afa553aa0665513f200a55eca0d05a1a213632e8c57; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-samadhaan-filing-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=55d664e44cd2371c18fe6df0aefd8833b699ebe05ae1d44e9e501d05168fc44f; ActualSHA256=55d664e44cd2371c18fe6df0aefd8833b699ebe05ae1d44e9e501d05168fc44f; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msme-traders-distributors-delayed-payment-recovery.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=68ea372c230ea0b05bbb47ee8d4e69cca3b0f1a1b052df151e538252098ebc98; ActualSHA256=68ea372c230ea0b05bbb47ee8d4e69cca3b0f1a1b052df151e538252098ebc98; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/msmed-amendment-act-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=64a10e93d8d7b81feb797b5ed558268d26e071e03383cb40c388cf6884e92e4b; ActualSHA256=64a10e93d8d7b81feb797b5ed558268d26e071e03383cb40c388cf6884e92e4b; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/non-reportable-judgments-online-publication-case-brief.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=944c1574ff3d9b3a63b5f4be6a938149f22e554097f10d60fe41a9bdb5ec6b59; ActualSHA256=944c1574ff3d9b3a63b5f4be6a938149f22e554097f10d60fe41a9bdb5ec6b59; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/patent-registration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bb8e48366fc21b3a88de1a3a21a35873110f62b174bdd15771a536b82a55ec16; ActualSHA256=bb8e48366fc21b3a88de1a3a21a35873110f62b174bdd15771a536b82a55ec16; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/pmla-complaint-pre-cognizance-hearing-bnss.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3c3a396c483d8112306f657a021449461b4a3b8d9d7045c87edbf89f8bca421a; ActualSHA256=3c3a396c483d8112306f657a021449461b4a3b8d9d7045c87edbf89f8bca421a; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/prepare-msme-delayed-payment-claim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fb934ea7e1c6b4ac5db6dbe55eb9544bf88fac729b6c9e5f1dff9b7754de5580; ActualSHA256=fb934ea7e1c6b4ac5db6dbe55eb9544bf88fac729b6c9e5f1dff9b7754de5580; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/property-injunction-suit-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0295b2ea9d7ada63aeabb13dc7f9b7b2c07273e786cbe03550d6b9a2b72aa6c3; ActualSHA256=0295b2ea9d7ada63aeabb13dc7f9b7b2c07273e786cbe03550d6b9a2b72aa6c3; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/property-settlement-future-transfer-ownership.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=34c649c71e0a6ab6969f2e2c90c1504ce6c1e2028ba0acee71c380448f64fa3d; ActualSHA256=34c649c71e0a6ab6969f2e2c90c1504ce6c1e2028ba0acee71c380448f64fa3d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/property-title-search-before-purchase-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2f6c4daf22667c7eb3da7592d95cbe56753b26c4a74523603beeb46b336c6cb6; ActualSHA256=2f6c4daf22667c7eb3da7592d95cbe56753b26c4a74523603beeb46b336c6cb6; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/registered-office-shift-pending-insolvency-appeal.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=ffe0a6fa78c751bccb167a2b36991d1fa373dfede7313043d09056473da4df03; ActualSHA256=ffe0a6fa78c751bccb167a2b36991d1fa373dfede7313043d09056473da4df03; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/reply-to-rera-complaint-builder-promoter.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bacfd885db7155b4d13cac9d55352ab8d91e29a49eb2bf93fd74e63caad1659e; ActualSHA256=bacfd885db7155b4d13cac9d55352ab8d91e29a49eb2bf93fd74e63caad1659e; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rera-complaint-drafting-documents-reliefs.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fe85a292d4d311c1eeb5c7570a3e1b53897581eb1cb0189f3de39f33336b2b88; ActualSHA256=fe85a292d4d311c1eeb5c7570a3e1b53897581eb1cb0189f3de39f33336b2b88; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rera-delayed-possession-bihar.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a0b18d264bac6ac33e81324852bb7f524f5799ae0266bda17299fc67e98b3e5e; ActualSHA256=a0b18d264bac6ac33e81324852bb7f524f5799ae0266bda17299fc67e98b3e5e; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rera-delayed-possession-complaint-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=d371ce18e46e9ed037652dfe760e3fcd20d266f6771223a7348c0f0fbe3cd4b4; ActualSHA256=d371ce18e46e9ed037652dfe760e3fcd20d266f6771223a7348c0f0fbe3cd4b4; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rera-execution-enforcement-after-order.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5e5ca9f994eb864e00da81652c39660d8990df9e2328963be7eb02a8cf9fe0ab; ActualSHA256=5e5ca9f994eb864e00da81652c39660d8990df9e2328963be7eb02a8cf9fe0ab; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rera-homebuyer-documents-before-complaint.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=704fc047c9181d411df44d24aa57e1d4474984e56a5373173906662d8f21983d; ActualSHA256=704fc047c9181d411df44d24aa57e1d4474984e56a5373173906662d8f21983d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rera-refund-interest-delayed-possession.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=4b2a924124eb72e0a286f931127b93aeb11f79ec424b6e4f36737d4d437bcd0c; ActualSHA256=4b2a924124eb72e0a286f931127b93aeb11f79ec424b6e4f36737d4d437bcd0c; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rera-refund-vs-possession-document-review.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8304c361f7d8e401e9e9860a51ea562e5743f4bc3e3e821b980d1de98e346103; ActualSHA256=8304c361f7d8e401e9e9860a51ea562e5743f4bc3e3e821b980d1de98e346103; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/rti-exemption-criminal-trial-section-8-1-h.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3c4594b564fad87ec6626195bb209931d64484a0393a1350c96066e305498aea; ActualSHA256=3c4594b564fad87ec6626195bb209931d64484a0393a1350c96066e305498aea; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/sabarimala-case-9-judge-bench-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c4afb2e41fddcafbf1d5875ac33ac291f2d447dff0b2f0c02b45e6949f4c5e62; ActualSHA256=c4afb2e41fddcafbf1d5875ac33ac291f2d447dff0b2f0c02b45e6949f4c5e62; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/sarfaesi-auction-sale-challenge-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2cb14b9b35c231f4eca81365b97f70d118f94008a4a5ab74b026e1b47b672d3c; ActualSHA256=2cb14b9b35c231f4eca81365b97f70d118f94008a4a5ab74b026e1b47b672d3c; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/sarfaesi-notice-reply-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=cb5bbcf24dc0a3b5d16ad37916065d91e950fda325006891dd91b4764dbf9732; ActualSHA256=cb5bbcf24dc0a3b5d16ad37916065d91e950fda325006891dd91b4764dbf9732; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-11-arbitrator-appointment.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=46b65df8da407d952aa667401213528863f36a55cafd48556c01613d7f3a6c78; ActualSHA256=46b65df8da407d952aa667401213528863f36a55cafd48556c01613d7f3a6c78; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-12a-commercial-courts-pre-institution-mediation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=32258c932d70ebeb12d782307b4163f4ee59c1b7bbe80ab679475c33fcd1f091; ActualSHA256=32258c932d70ebeb12d782307b4163f4ee59c1b7bbe80ab679475c33fcd1f091; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-138-cheque-bounce-limitation.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3aa8a5fcc94c4e765a995b535d7a4dcacd1987633c545a3d911c506e3db3f6da; ActualSHA256=3aa8a5fcc94c4e765a995b535d7a4dcacd1987633c545a3d911c506e3db3f6da; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-16-msmed-act-compound-interest.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=9296c94c6e68253014a9f36b52af1064faa1129c18d36b06cdb525997b0dcc12; ActualSHA256=9296c94c6e68253014a9f36b52af1064faa1129c18d36b06cdb525997b0dcc12; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-19-msmed-act-75-percent-pre-deposit.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=899c9232bce69bd952e37fbe6126f6f5cccc006e23d2145edba3bff29677cd57; ActualSHA256=899c9232bce69bd952e37fbe6126f6f5cccc006e23d2145edba3bff29677cd57; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-29a-msme-arbitration-mandate-extension.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6d7cc9ebafc2505167af160df645f6aa4c0c797ef90c6046bc15f91edcf2e43c; ActualSHA256=6d7cc9ebafc2505167af160df645f6aa4c0c797ef90c6046bc15f91edcf2e43c; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-33-arbitral-award-correction.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5bab142775c4d92a1cca9d0e692c3cc017dfea5afb911a3793bff1f4afa69f49; ActualSHA256=5bab142775c4d92a1cca9d0e692c3cc017dfea5afb911a3793bff1f4afa69f49; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-34-arbitration-award-challenge.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=de267405244d6289a5106b70b09a18f3e6bd620ccbcb60920b2c01529befbfdf; ActualSHA256=de267405244d6289a5106b70b09a18f3e6bd620ccbcb60920b2c01529befbfdf; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-34-arbitration-limitation-3-months-30-days.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0525cae93a1093795efbf423534d59a5786500971214f4e6b56a724683984f87; ActualSHA256=0525cae93a1093795efbf423534d59a5786500971214f4e6b56a724683984f87; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-34-partially-reasoned-award-challenge.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1ae3f80039e2c55c16a6b856c0bb14a81b4c80b546785d13abf29737fda013cd; ActualSHA256=1ae3f80039e2c55c16a6b856c0bb14a81b4c80b546785d13abf29737fda013cd; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/section-9-arbitration-interim-relief.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2a8d3ae5685e61620b19391cd366b7cfbf5351bbd0e04de908c91fb6bf0e4afe; ActualSHA256=2a8d3ae5685e61620b19391cd366b7cfbf5351bbd0e04de908c91fb6bf0e4afe; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/special-educator-tet-requirement-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=684564670c0e552bc6273729cde27b3ee3d3bbe233acc3d8312a0af9a9c43ed5; ActualSHA256=684564670c0e552bc6273729cde27b3ee3d3bbe233acc3d8312a0af9a9c43ed5; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/summary-judgment-commercial-suits-order-xiii-a.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=be95c30ce783a04eff9344950d5df338bbfabd29b996ebf6e03885185ba3f820; ActualSHA256=be95c30ce783a04eff9344950d5df338bbfabd29b996ebf6e03885185ba3f820; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/supreme-court-adjournment-affidavit-filing.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8f8d5382b51dff5527252f5298e7b0f4e99d139ab1e183745930a618a913c227; ActualSHA256=8f8d5382b51dff5527252f5298e7b0f4e99d139ab1e183745930a618a913c227; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/supreme-court-bail-direction-release-on-surrender.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a6f8897f709ef5ffa5b97f6cf4c2eb1f735a7a4f6fc4aa8c38a4998fdbb28753; ActualSHA256=a6f8897f709ef5ffa5b97f6cf4c2eb1f735a7a4f6fc4aa8c38a4998fdbb28753; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/trademark-examination-objection-reply-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e6d258307e9eaba05c0bf9d9222b76996c243f2aa2f32168190777cb1c22819d; ActualSHA256=e6d258307e9eaba05c0bf9d9222b76996c243f2aa2f32168190777cb1c22819d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/trademark-infringement-passing-off-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5447bf970576ce6a432456c973e6eb94e689612095dd26f77b6559cbefac29d3; ActualSHA256=5447bf970576ce6a432456c973e6eb94e689612095dd26f77b6559cbefac29d3; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/trademark-opposition-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c50b33b412c85d26d63d3e7ccd3687c1093d9620c06c9785a7b202fedd7c6611; ActualSHA256=c50b33b412c85d26d63d3e7ccd3687c1093d9620c06c9785a7b202fedd7c6611; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/trademark-registration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=4437bc869119b8810fe6398621358f420c8584fe18206609dd699d54ce15fd4b; ActualSHA256=4437bc869119b8810fe6398621358f420c8584fe18206609dd699d54ce15fd4b; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/trademark-renewal-restoration-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=bfc3dda4b04c75d7ff68d2ce2d5435f91585b326dc5e783abb5a40faacd5df68; ActualSHA256=bfc3dda4b04c75d7ff68d2ce2d5435f91585b326dc5e783abb5a40faacd5df68; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/trademark-search-classification-india.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=b3d1d1d8eb01fe7893db99ace3c5e32432123ce4c0e237f2610ec0399cf343f5; ActualSHA256=b3d1d1d8eb01fe7893db99ace3c5e32432123ce4c0e237f2610ec0399cf343f5; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/treds-msme-invoice-settlement-section-15a.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=5e7e81a2c8b1cc1d742ae76928a7637c8382be124e415f46e306bf02c1331296; ActualSHA256=5e7e81a2c8b1cc1d742ae76928a7637c8382be124e415f46e306bf02c1331296; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/uapa-bail-section-43d5-supreme-court-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3003e58a72366dc88ecd42127231a1a96b3f09f8d264f20e16f6772b90cd4dd0; ActualSHA256=3003e58a72366dc88ecd42127231a1a96b3f09f8d264f20e16f6772b90cd4dd0; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/up-rera-complaint-filing-procedure.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c2ad6f04a424142ef883eb5336c5ce651aa9207e497eb7c947d08e37df46193c; ActualSHA256=c2ad6f04a424142ef883eb5336c5ce651aa9207e497eb7c947d08e37df46193c; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/women-reservation-delimitation-act-2026.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2d2c9b9964db39d57808bdee175124a36f71a957d95691b75cbe850d7753cf39; ActualSHA256=2d2c9b9964db39d57808bdee175124a36f71a957d95691b75cbe850d7753cf39; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/works-contract-msmed-act-msefc-jurisdiction.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=95a84e4881f9d0dc7b83cf7917f70f2a5740a42ef3b3d1a67b39735224402181; ActualSHA256=95a84e4881f9d0dc7b83cf7917f70f2a5740a42ef3b3d1a67b39735224402181; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Markdown",
+      "path": "/updates/writ-petition-against-msefc-proceedings.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=99a3e8bdc9243a09646108102be4e19edc308f4ea5eb7da5f41937a8e69dece5; ActualSHA256=99a3e8bdc9243a09646108102be4e19edc308f4ea5eb7da5f41937a8e69dece5; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Updated article HTML",
+      "path": "/updates/arbitration-clause-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=3f38a348c3e464cdeeb14afec853713b6e5585fef7dfcdeb01364d18ee9c3d57; ActualSHA256=3f38a348c3e464cdeeb14afec853713b6e5585fef7dfcdeb01364d18ee9c3d57; ContentType=text/html"
+    },
+    {
+      "category": "Updated article Markdown",
+      "path": "/updates/arbitration-clause-checklist.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=82ddaacfc056a7d1448ffd84b37874c957f1ce0f7ebad23a5aeb97efdc9065b2; ActualSHA256=82ddaacfc056a7d1448ffd84b37874c957f1ce0f7ebad23a5aeb97efdc9065b2; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Updated article HTML",
+      "path": "/updates/section-9-arbitration-interim-relief.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=788b3772b62737ad43bcf619a4b483430e07da4a987a6ab4c2d3a0b3c1971f74; ActualSHA256=788b3772b62737ad43bcf619a4b483430e07da4a987a6ab4c2d3a0b3c1971f74; ContentType=text/html"
+    },
+    {
+      "category": "Updated article Markdown",
+      "path": "/updates/section-9-arbitration-interim-relief.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2a8d3ae5685e61620b19391cd366b7cfbf5351bbd0e04de908c91fb6bf0e4afe; ActualSHA256=2a8d3ae5685e61620b19391cd366b7cfbf5351bbd0e04de908c91fb6bf0e4afe; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Updated article HTML",
+      "path": "/updates/msme-delayed-payment-vs-civil-suit-vs-arbitration.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a8fe4b0fa05054343f6dd66817e5d5199bfcc473e021f6bb2ad77c72690410c8; ActualSHA256=a8fe4b0fa05054343f6dd66817e5d5199bfcc473e021f6bb2ad77c72690410c8; ContentType=text/html"
+    },
+    {
+      "category": "Updated article Markdown",
+      "path": "/updates/msme-delayed-payment-vs-civil-suit-vs-arbitration.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=498753407088f4b6f6abebbfe530e66749da91a78597308b95853a11582f8458; ActualSHA256=498753407088f4b6f6abebbfe530e66749da91a78597308b95853a11582f8458; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Updated article HTML",
+      "path": "/updates/msme-facilitation-council-process.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c0f29e6540195b9058452dd9d63764e0159d836c69910c643fc4295f996ac962; ActualSHA256=c0f29e6540195b9058452dd9d63764e0159d836c69910c643fc4295f996ac962; ContentType=text/html"
+    },
+    {
+      "category": "Updated article Markdown",
+      "path": "/updates/msme-facilitation-council-process.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=6376aa2c6f29d47ce2c20ec48d74081018ec671d7b8b6596237ebb412a3fc152; ActualSHA256=6376aa2c6f29d47ce2c20ec48d74081018ec671d7b8b6596237ebb412a3fc152; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Updated article HTML",
+      "path": "/updates/msefc-jurisdiction-supplier-buyer-different-states.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=4fc3350dbe1870979b8d13b8cd9992de96b71fb9faf634981ca36a60a85d6f0d; ActualSHA256=4fc3350dbe1870979b8d13b8cd9992de96b71fb9faf634981ca36a60a85d6f0d; ContentType=text/html"
+    },
+    {
+      "category": "Updated article Markdown",
+      "path": "/updates/msefc-jurisdiction-supplier-buyer-different-states.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=7f2c4e344e359be2cfb3c5baba695e084dbd8f703bb4d861e392bc50093a57e0; ActualSHA256=7f2c4e344e359be2cfb3c5baba695e084dbd8f703bb4d861e392bc50093a57e0; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Updated article HTML",
+      "path": "/updates/msefc-defective-goods-set-off-counterclaim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=0108b04fcc05211cf922c902e53b95ba02474df3f7eaedd19650246ba5d93e5d; ActualSHA256=0108b04fcc05211cf922c902e53b95ba02474df3f7eaedd19650246ba5d93e5d; ContentType=text/html"
+    },
+    {
+      "category": "Updated article Markdown",
+      "path": "/updates/msefc-defective-goods-set-off-counterclaim.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=002f3d77d26d12dda2eeab206fc4df3c83206cb9c9f554512c017669125fdc6d; ActualSHA256=002f3d77d26d12dda2eeab206fc4df3c83206cb9c9f554512c017669125fdc6d; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Updated article HTML",
+      "path": "/updates/msefc-notice-buyer-reply-defences-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=8a64179e03cd0370d168ac5033b3cf524175fa8aaed05c527e9ce9b8e076e077; ActualSHA256=8a64179e03cd0370d168ac5033b3cf524175fa8aaed05c527e9ce9b8e076e077; ContentType=text/html"
+    },
+    {
+      "category": "Updated article Markdown",
+      "path": "/updates/msefc-notice-buyer-reply-defences-documents.html",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=1602b85601c9521a41f1cc51f5d3d11ceac50796f0793ebcfde7883f6c24774a; ActualSHA256=1602b85601c9521a41f1cc51f5d3d11ceac50796f0793ebcfde7883f6c24774a; ContentType=text/markdown; charset=utf-8"
+    },
+    {
+      "category": "Approved Library PDF",
+      "path": "/assets/docs/library/lib-000008/v2/commencement-2023-e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e.pdf",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e; ActualSHA256=e6ba3aabebf0a9075607b82a4d0b79d1ca6bec9108236b09731291f76c833e3e; ContentType=application/pdf"
+    },
+    {
+      "category": "Approved Library PDF",
+      "path": "/assets/docs/library/lib-000012/v1/commencement-gazette-17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260.pdf",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260; ActualSHA256=17f43a7340ed6e255f7d3b5db5683dcb42eacaa79a6db7954bb3802fcfdf2260; ContentType=application/pdf"
+    },
+    {
+      "category": "Article judgment PDF",
+      "path": "/assets/docs/judgments/reliance-eminent-trading-v-dda-2026-insc-436.pdf",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=2b23de02b5c62568f011a2312987620fb2aabd6b263290981ec4b4b405885378; ActualSHA256=2b23de02b5c62568f011a2312987620fb2aabd6b263290981ec4b4b405885378; ContentType=application/pdf"
+    },
+    {
+      "category": "Article judgment PDF",
+      "path": "/assets/judgments/2017-gujhc-1698-non-reportable-judgments-online-publication.pdf",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fd941763cb45b85cd7da4dfa0ccec92d9ec871dcf31da723b4635e1c2cba0145; ActualSHA256=fd941763cb45b85cd7da4dfa0ccec92d9ec871dcf31da723b4635e1c2cba0145; ContentType=application/pdf"
+    },
+    {
+      "category": "Article judgment PDF",
+      "path": "/assets/judgments/2026-insc-303-sarfaesi-auction-sale.pdf",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=a089bb75e9d0d689e4bfc592d033578c408b02116cdd432f54fc7909d71c46db; ActualSHA256=a089bb75e9d0d689e4bfc592d033578c408b02116cdd432f54fc7909d71c46db; ContentType=application/pdf"
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000013/v1/national-highway-authority-v-younis-68e58525f9d744d96d00f60e12e63cf340f561af153859c70a20a95d157b51ad.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000014/v1/motilal-agarwala-ee12106c68a178f1f28f8f366e1e5e4c066ef86a23440f5286cc554182e2348b.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000015/v1/geojit-v-gurav-b2faf8f4d0c5eaba850215618b3e537b8bb0ceb827a18baf1ca226285e22d7eb.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000016/v1/gayatri-balasamy-5b1f076a0e6889b8052d5ece20129459986445b7580c655cfa9643275c609b73.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000017/v1/rvunl-v-parsa-kente-f7f8354fde25141df561945281a52df0f25b8ae7e660318bb19f92ed0781276a.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000018/v1/saisudhir-v-ntpc-a3ec31e953afebf4744ba2c10ba5f2572c9465c09d08c71af3f8db3a9105f1c1.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000019/v1/national-seeds-d43e01421bf0ff23567960b09f177421622d6eea0ce48338c11c635404670651.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000020/v1/arcis-v-parshva-272c082c1bb473ae41f62aad81bacb4910b7fe903b0052c17cd2efe3d14133b5.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000021/v1/gail-v-sab-d7717e48e18ec644d62cf4786a4a85c8a15352896e251d9bcc0f11b132f08721.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000022/v1/jai-balaji-v-garuda-ffa56d62a2eb36b05629654b360a21751a07f128af1d3a53e334dc575817943d.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000023/v1/nilay-v-omkar-88dd338566432dc2613c3d67bd94e92091c662f7b822a713d7ad1778d84f9aa2.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000024/v1/srk-metals-2a70232ed0cc2cf08cde4a5757d8e1172038f5e3aea8947044ea7eefecfc9492.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000025/v1/uss-alliance-e21301b4134c70633d575667ebc6b97810d9d6b9e1caaccc45ec4731c435ac51.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000026/v1/interarch-v-agrima-adb94581f7c726c570a2df89901c09c75c1401d053a929612cf646f67e4c2788.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000027/v1/harcharan-dass-gupta-b8079f37198b9e15fed52eb6bf50b7e225745010ac737b7d249f6dd2a83b5ddd.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000028/v1/geniemode-v-priyanka-a6090c976414ff79c5e170a3551595fb256328f7ef2a77f5aaa1552914d6ef80.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000029/v1/mobisy-v-jg-hosiery-05cfe55b9123302d810b7345e3b993ff2343ec01724d68916ca5fd390113f4f0.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000030/v1/sonali-power-6b7844af424bb5710a4979f51362a752929bea8ed6d0202976d62418026d593e.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000031/v1/regenta-hotels-4f40d6df8f14cfbdaa9f39d9c409b32dc8e3ef6fe17d3a306a02deb43906ffc0.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Held PDF source path",
+      "path": "/astro-site/library-pdf-source/lib-000032/v1/home-care-retail-marts-3b99cc1c19eb71e57911009ce816093c88f5b711e53e9646691c6c7e4ce097ba.pdf",
+      "passed": true,
+      "detail": "HTTP=404; ContentType=text/html; HeldHashMatch=False; Redirect="
+    },
+    {
+      "category": "Discovery file",
+      "path": "/sitemap.xml",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=c73237a0e3c475f2747c2ce4db8d25ce3a3489bad592af94e4c31dc16dd56097; ActualSHA256=c73237a0e3c475f2747c2ce4db8d25ce3a3489bad592af94e4c31dc16dd56097; ContentType=application/xml"
+    },
+    {
+      "category": "Discovery file",
+      "path": "/robots.txt",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=80a6b8aa52376efd384e756be633706b28c5176f0e818f85152d806044ad8959; ActualSHA256=80a6b8aa52376efd384e756be633706b28c5176f0e818f85152d806044ad8959; ContentType=text/plain"
+    },
+    {
+      "category": "Discovery file",
+      "path": "/feed.xml",
+      "passed": true,
+      "detail": "HTTP=200; ExpectedSHA256=fa47f2827788355c36d6e076e96bbff280e8679b6d3a5e2031d61b3f39f03c76; ActualSHA256=fa47f2827788355c36d6e076e96bbff280e8679b6d3a5e2031d61b3f39f03c76; ContentType=application/xml"
+    },
+    {
+      "category": "RSS entry count",
+      "path": "/feed.xml",
+      "passed": true,
+      "detail": "Expected=91; Actual=91"
+    },
+    {
+      "category": "Sitemap URL count",
+      "path": "/sitemap.xml",
+      "passed": true,
+      "detail": "Expected=137; Actual=137"
+    }
+  ],
+  "redeployed": false,
+  "indexingSubmitted": false
+}

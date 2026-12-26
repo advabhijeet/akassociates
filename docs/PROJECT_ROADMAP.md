@@ -4,7 +4,7 @@ Last reconciled: **26 December 2026** (IST) — see current consolidated executi
 
 **Authority:** This guidebook is the single current public-website planning, publishing, deployment, SEO and product-boundary document on `astro-migration`. It consolidates the 13-file December documentation reconciliation, retaining a short repository README and chronological CHANGELOG. It is not a replacement for executable validation, security policies, specialist recovery instructions, historical evidence or the separately developed portal documentation on main. Read the relevant chapter before acting. All source materials remain recoverable at the pre-consolidation commit `9a5f1117de05e9df125d61d0c007ba73693d911c`.
 
-**Live application vs repository:** last independently verified public release is `eae739cddb05d3faeed0bde10878073d74c5dd86` (#233), [live audit 51818512704](https://github.com/advabhijeet/akassociates/actions/runs/51818512704); prior `d26b88640dc59894e7d0c63604cc2079c1e6cede` (#231), [live audit 51785330985](https://github.com/advabhijeet/akassociates/actions/runs/51785330985); prior #229 release `5c3a61874ee38d45767692382734c1f6bb424ca7` [audit 51777933442](https://github.com/advabhijeet/akassociates/actions/runs/51777933442); prior #226 release `80d0ba1e8392b0f8c45535e95f0f1b78f99c296a` [audit 51376621989](https://github.com/advabhijeet/akassociates/actions/runs/51376621989); 137 canonical HTML, 100 Markdown, 91 published articles at build. Previous #205 SEO-023 live audit [50710138105](https://github.com/advabhijeet/akassociates/actions/runs/50710138105), #201 SEO-024 live audit [50668562282](https://github.com/advabhijeet/akassociates/actions/runs/50668562282). A later documentation-only Git HEAD is not a public release. No deployment or search notification solely for documentation reconciliation.
+**Live application vs repository:** last independently verified public release is `95d3eb007e5b59042a95a37dfd5dd2818349a12b` (#239), independent local live verification 282/282; prior `eae739cddb05d3faeed0bde10878073d74c5dd86` (#233), [live audit 51818512704](https://github.com/advabhijeet/akassociates/actions/runs/51818512704); prior `d26b88640dc59894e7d0c63604cc2079c1e6cede` (#231), [live audit 51785330985](https://github.com/advabhijeet/akassociates/actions/runs/51785330985); prior #229 release `5c3a61874ee38d45767692382734c1f6bb424ca7` [audit 51777933442](https://github.com/advabhijeet/akassociates/actions/runs/51777933442); prior #226 release `80d0ba1e8392b0f8c45535e95f0f1b78f99c296a` [audit 51376621989](https://github.com/advabhijeet/akassociates/actions/runs/51376621989); 137 canonical HTML, 100 Markdown, 91 published articles at build. Previous #205 SEO-023 live audit [50710138105](https://github.com/advabhijeet/akassociates/actions/runs/50710138105), #201 SEO-024 live audit [50668562282](https://github.com/advabhijeet/akassociates/actions/runs/50668562282). A later documentation-only Git HEAD is not a public release. No deployment or search notification solely for documentation reconciliation.
 
 ## Unified CAK execution roadmap — owner approved 22 December 2026
 
@@ -18,7 +18,7 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-02-Design | Responsive theme and spacing | #6/#75 | 100% | Live acceptance passed; legacy issues closed |
 | CAK-03-SEO | Historical SEO stabilisation | #5 | 100% | Verification-only acceptance; issue closed; fresh Search Console monitoring in CAK-10 |
 | CAK-04-Editorial | Article structure and metadata | #8/#9 | 100% | All five batches accepted in production; documentation closeout; #9 duplicate closed |
-| CAK-05-Legal | Historical legal accuracy | #113; #229; #231; #233; Arthur 22 Dec item 2 | 20% | P1; Batches A/B/C live accepted; seven remaining Group I articles, Nilay hold; GAIL supplement incorporated; other groups pending |
+| CAK-05-Legal | Historical legal accuracy | #113; #229; #231; #233; #237; #239; Arthur 22 Dec item 2 | 20% | P1; Group I Batches A-E live accepted; administrative closeout on documentation merge; residual legal holds and other groups pending inventory reconciliation |
 | CAK-06-Legal | MSME eligibility consistency | MSME audit/#208 | 20% | Two links live; legal consistency review pending |
 | CAK-07-Editorial | Arbitration invocation update | LU-015 | 0% | Official judgment verification pending |
 | CAK-08-Legal | Local Commissioner judgment | LU-016 | 0% | Official judgment verification pending |
@@ -37,6 +37,19 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-15-Monetisation | AdSense readiness | AdSense path | Unverified | Reconcile prior eligibility assessment; no ads authorised |
 | CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
 | CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
+
+### 26 December 2026 — CAK-05 Group I production closeout
+
+CAK-05 Group I Batches D/E technical acceptance complete; administrative closeout effective upon merge of this documentation-only PR. Editorial PRs #237 and #239; supplementary source retention PR #238. Verified production release 95d3eb007e5b59042a95a37dfd5dd2818349a12b; Cloudflare version 8386d89b-6e2b-43f2-a9bb-27c1730915d5. Independent local live audit passed 282/282 checks, including 137 canonical HTML pages, 100 Markdown representations, seven updated article HTML/Markdown pairs, 91 RSS entries, sitemap parity, two approved Library PDFs, three existing article judgment PDFs and 20 retained PDF publication holds. Zero live failures.
+
+All 19 Group I proposed articles have received batch-level treatment, including partial Batch A clearance. This does not constitute exhaustive legal clearance. Preserve Nilay corrigendum and Seirra/Anamika holds, official-source authentication limitations, CAK-06/07 boundaries and historical #113. Five Batch D article:modified_time discrepancies remain deferred for metadata reconciliation.
+
+CAK-14 retains all 20 original judgment PDFs under publication hold; preserve provenance, original binaries, deduplication, registration, official attribution, separate hosting approval and the 8 January 2027 review gate. No new hosted judgment links authorised.
+
+Overall CAK-05 remains at its existing conservative 20% milestone pending reconciliation of the wider historical legal inventory. Group I technical acceptance is complete; administrative closure is conditional on documentation merge. No deployment, Google indexing or IndexNow submission authorised by this closeout.
+
+Live verification evidence: docs/maintenance/audits/CAK05-live-verification.json
+Evidence SHA-256: 328c08ce9303a5116ff4ac62148b8fd18b6fa8d67c7642ac9f523d2b75d57f58
 
 ### 26 December 2026 — CAK-14A archival closeout
 
