@@ -1,6 +1,6 @@
 {
   "status": "proposed IDs; source retention only; not a release manifest",
-  "limitations": "Owner-confirmed official acquisition recorded for Nilay Enterprise and SRK Metals. Source URLs not independently byte-matched. Nilay corrigendum remains outstanding. Source retention only; no website hosting or publication clearance.",
+  "limitations": "Owner-confirmed official acquisition recorded for Nilay Enterprise and SRK Metals. Source URLs not independently byte-matched. Nilay corrigendum remains outstanding. Source retention only; no website hosting or publication clearance. Regenta Hotels and Home Care Retail Marts: owner-confirmed direct Supreme Court website acquisition; independent official-server byte comparison pending. Both supplied PDFs have signature ByteRange endpoints beyond their actual lengths; digital signature authenticity not established. All publication holds continue.",
   "records": [
     {
       "filename": "10437_2024_3_1501_71811_Judgement_02-Jun-2026.pdf",
@@ -322,6 +322,52 @@
       "git_blob_sha": "2f903b433528701e9b80bdca543d2c3df46dc4df",
       "publication": "not approved",
       "path": "astro-site/library-pdf-source/lib-000030/v1/sonali-power-6b7844af424bb5710a4979f51362a752929bea8ed6d0202976d62418026d593e.pdf"
+    },
+    {
+      "filename": "57801_2024_17_1501_67268_Judgement_07-Jan-2026.pdf",
+      "sha256": "4f40d6df8f14cfbdaa9f39d9c409b32dc8e3ef6fe17d3a306a02deb43906ffc0",
+      "bytes": 357178,
+      "pages": 31,
+      "citation": [
+        "2026 INSC 32"
+      ],
+      "group": "E",
+      "case": "Regenta Hotels Private Limited v. M/s Hotel Grand Centre Point and Others",
+      "case_number": "SLP (Civil) No. 30212 of 2024; with Contempt Petition (Civil) No. 189 of 2025",
+      "date": "2026-01-07",
+      "source_id": "regenta-hotels",
+      "proposed_id": "lib-000031",
+      "source_url": "https://api.sci.gov.in/supremecourt/2024/57801/57801_2024_17_1501_67268_Judgement_07-Jan-2026.pdf",
+      "git_blob_sha": "eba5141782f38e058fa4fd5c9a4758df1646e9a6",
+      "articles": "E2; section-9-arbitration-interim-relief",
+      "note": "Original bytes retained without modification. Signature ByteRange ends at 360389, beyond the 357178-byte file; digital signature authenticity is not established. No official-server byte match, certified-copy status or website hosting clearance claimed.",
+      "provenance": "Owner-confirmed direct acquisition from the Supreme Court of India website; owner-supplied court-format PDF, independently read and fingerprinted; fresh official-server byte comparison and signature authentication remain outstanding.",
+      "publication": "not approved",
+      "text_readable": true,
+      "path": "astro-site/library-pdf-source/lib-000031/v1/regenta-hotels-4f40d6df8f14cfbdaa9f39d9c409b32dc8e3ef6fe17d3a306a02deb43906ffc0.pdf"
+    },
+    {
+      "filename": "34891_2015_14_1501_70498_Judgement_24-Apr-2026.pdf",
+      "sha256": "3b99cc1c19eb71e57911009ce816093c88f5b711e53e9646691c6c7e4ce097ba",
+      "bytes": 542099,
+      "pages": 25,
+      "citation": [
+        "2026 INSC 415"
+      ],
+      "group": "E",
+      "case": "Home Care Retail Marts Pvt. Ltd. v. Haresh N. Sanghavi",
+      "case_number": "SLP (C) No. 29972/2015; with SLP (C) Nos. 26876/2014 and 11139/2020",
+      "date": "2026-04-24",
+      "source_id": "home-care-retail-marts",
+      "proposed_id": "lib-000032",
+      "source_url": "https://api.sci.gov.in/supremecourt/2015/34891/34891_2015_14_1501_70498_Judgement_24-Apr-2026.pdf",
+      "git_blob_sha": "1ce0469b8e99352738a5e489a0f6d00d21d9af52",
+      "articles": "E4; section-9-arbitration-interim-relief",
+      "note": "Original bytes retained without modification. Signature ByteRange ends at 544991, beyond the 542099-byte file; digital signature authenticity is not established. No official-server byte match, certified-copy status or website hosting clearance claimed.",
+      "provenance": "Owner-confirmed direct acquisition from the Supreme Court of India website; owner-supplied court-format PDF, independently read and fingerprinted; fresh official-server byte comparison and signature authentication remain outstanding.",
+      "publication": "not approved",
+      "text_readable": true,
+      "path": "astro-site/library-pdf-source/lib-000032/v1/home-care-retail-marts-3b99cc1c19eb71e57911009ce816093c88f5b711e53e9646691c6c7e4ce097ba.pdf"
     }
   ]
 }

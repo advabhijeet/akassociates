@@ -46,6 +46,8 @@ jobs:
         working-directory: astro-site
         run: npm ci --no-audit --no-fund
       - name: Verify original bytes and Git objects
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
@@ -53,7 +55,13 @@ jobs:
           import {createHash} from 'node:crypto';
           import {execFileSync} from 'node:child_process';
           const m=JSON.parse(readFileSync('docs/cak14a-source-retention.json','utf8'));
-          assert.equal(m.records.length,18);
+          const base=JSON.parse(execFileSync('git',['show',process.env.BASE+':docs/cak14a-source-retention.json'],{encoding:'utf8'}));
+          assert.equal(m.status,base.status,'Retention status must not change');
+          assert(m.limitations.startsWith(base.limitations),'Existing retention limitations must remain');
+          assert(m.records.length>=base.records.length,'Retention entries must not be removed');
+          assert.deepEqual(m.records.slice(0,base.records.length),base.records,'Existing retention entries must remain unchanged');
+          assert.equal(new Set(m.records.map(r=>r.proposed_id)).size,m.records.length,'Duplicate retention ID');
+          assert.equal(new Set(m.records.map(r=>r.path)).size,m.records.length,'Duplicate retention path');
           for(const r of m.records){
             assert.match(r.path,/^astro-site\/library-pdf-source\/lib-\d{6}\/v\d+\/[a-z0-9-]+\.pdf$/);
             const b=readFileSync(r.path);
