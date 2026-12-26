@@ -8,7 +8,7 @@ Last reconciled: **26 December 2026** (IST) — see current consolidated executi
 
 ## Unified CAK execution roadmap — owner approved 22 December 2026
 
-This is the sole active execution queue; earlier queues and identifiers below are historical evidence, not parallel instructions. One chat, one priority-ordered path. Permanent identifiers CAK-##-Category; numbers are not reused or changed when priorities change. Next available permanent reference: CAK-24 (CAK-18–23 registered 23 December). Legacy references remain traceable. Execute one assignment at a time, except independent validation jobs within that assignment. Instant first; obtain owner approval before model switch. Trigger and stop; check on request. Preserve exact-candidate, publication, artwork, deployment and indexing gates; Google manual, IndexNow separately authorised. Portal remains isolated on main. No routine administrative legal news.
+This is the sole active execution queue; earlier queues and identifiers below are historical evidence, not parallel instructions. One chat, one priority-ordered path. Permanent identifiers CAK-##-Category; numbers are not reused or changed when priorities change. The revised execution sequence in the 26 December 2026 Unified roadmap revision section supersedes the earlier queue ordering. Next available permanent reference: CAK-33 (CAK-18–23 registered 23 December; CAK-24 through CAK-32 registered 26 December). Legacy references remain traceable. Execute one assignment at a time, except independent validation jobs within that assignment. Instant first; obtain owner approval before model switch. Trigger and stop; check on request. Preserve exact-candidate, publication, artwork, deployment and indexing gates; Google manual, IndexNow separately authorised. Portal remains isolated on main. No routine administrative legal news.
 
 Progress is milestone-based, not time spent: 0% queued/unverified work, 20% intake/scope or diagnostic triage, 40% source clearance/design, 60% implementation, 80% validation and approvals, 100% acceptance and administrative closure (including live verification when applicable). For non-release work use equivalent evidence gates. Percentages below are conservative provisional milestones for the new assignment scope, not historical work totals; unverified means no defensible percentage yet. Reconcile evidence before changing percentages; do not average unrelated tasks as project completion. Blocked/deferred status is independent of percentage.
 
@@ -1408,3 +1408,134 @@ Owner approved LU-009 legal draft and the original watercolour artwork. Activate
 
 ### 20 December 2026 IST — LU-010 publication candidate
 Owner approved the reviewed LU-010 legal draft and exact original watercolour illustration. Activate the unchanged native Markdown body and metadata, retain 20 December 2026 publication/modification dates, add verified 1200×675 and 640×360 JPEG derivatives of the approved PNG (SHA-256 `1fe86fbb61bc49c1f3beebb380c3a65d9e6cf58c5ebe7d1eeb0d25fc70d56a4d`). Official Supreme Court 2026 INSC 1408 paragraphs 3–6 and 15–27, Gazette G.S.R. 790(E), Companies Act Section 13 and the separate unnotified MCA draft verified; the interpretation is limited to the rule considered by the Court, subject to effective amendments, and the remedial direction was case-specific. Prior LU-009 independently verified at `cbe84f50e9dc4e80bb716d9d066b2c8d0d2d1a5a` ([50622760922](https://github.com/advabhijeet/akassociates/actions/runs/50622760922)), 130 canonicals and 84 articles; separately authorized Google and [IndexNow 50630162227](https://github.com/advabhijeet/akassociates/actions/runs/50630162227) requests accepted, actual indexing pending. LU-010 expects 131 canonicals and 85 articles, no retired URLs. Exact CI, guarded deployment and independent live audit required; no indexing authorization. [#189](https://github.com/advabhijeet/akassociates/issues/189) LU-012 research-only. No portal/calculator or dependency changes.
+
+## 26 December 2026 — Unified roadmap revision
+
+### Legal Watch intake: 22–25 December 2026
+
+Thirty developments received: nine Publish, nine Update
+and twelve Learning recommendations.
+
+Nine developments from 22–23 December are already
+registered under CAK-05, CAK-18–22 and CAK-23A–C.
+
+The remaining 21 developments are consolidated into
+CAK-24–32 and CAK-23D–L.
+
+Historical CAK identifiers remain permanent.
+The following execution order supersedes earlier queue
+ordering without superseding historical completion records,
+legal holds, source requirements or approval gates.
+
+### New assignments
+
+| Reference | Scope | Progress | Priority | Status |
+|---|---|---:|---|---|
+| CAK-24-Legal | MSEFC conciliation and arbitration procedure; Peerzada Professionals | 0% | P1 | Queued; source clearance pending |
+| CAK-25-Legal | MSEFC writ challenges; Superstone Properties and Nimbark Engineering | 0% | P1 | Queued; source clearance pending |
+| CAK-26-Legal | Section 12A mediation and limitation; Bhartiya Loha Udyog | 0% | P1 | Queued; source clearance pending |
+| CAK-27-Legal | Arbitral mandate and appointment; Charoo Talwar and Vijay Kumar Sharma | 0% | P2 | Queued; source clearance pending |
+| CAK-28-Legal | Section 34 limitation, award delivery, condonation and Section 14 exclusion | 0% | P1 | Queued; source clearance pending |
+| CAK-29-Editorial | Pecuniary jurisdiction for commercial arbitral award enforcement | 0% | P2 | Queued; source clearance pending |
+| CAK-30-Editorial | OTS correspondence, personal guarantees and limitation | 0% | P2 | Queued; source clearance pending |
+| CAK-31-Editorial | Garden leave and employment restrictions | 0% | P2 | Queued; source clearance pending |
+| CAK-32-Editorial | Contractual breach versus criminal cheating | 0% | P2 | Queued; source clearance pending |
+
+### Revised execution sequence
+
+| Order | Reference | Priority |
+|---:|---|---|
+| 1 | CAK-05 | P1 |
+| 2 | CAK-24 | P1 |
+| 3 | CAK-25 | P1 |
+| 4 | CAK-28 | P1 |
+| 5 | CAK-26 | P1 |
+| 6 | CAK-06 | P1 |
+| 7 | CAK-07 | P1 |
+| 8 | CAK-08 | P1 |
+| 9 | CAK-09 | P1 |
+| 10 | CAK-10 | P1 |
+| 11 | CAK-11 | P1 |
+| 12 | CAK-12 | P1 |
+| 13 | CAK-27 | P2 |
+| 14 | CAK-18 | P2 |
+| 15 | CAK-29 | P2 |
+| 16 | CAK-20 | P2 |
+| 17 | CAK-19 | P2 |
+| 18 | CAK-30 | P2 |
+| 19 | CAK-21 | P2 |
+| 20 | CAK-32 | P2 |
+| 21 | CAK-22 | P2 |
+| 22 | CAK-31 | P2 |
+| 23 | CAK-13 | P2 |
+| 24 | CAK-14 | P2 |
+| 25 | CAK-23 | P3 |
+| 26 | CAK-15 | P3 |
+| 27 | CAK-16 | P3 |
+| 28 | CAK-17 | P3 |
+
+CAK-01–04 retain their existing authoritative status
+and completion records.
+
+CAK-05 Group I technical and administrative closure
+remains complete. Overall CAK-05 remains at 20% pending
+wider historical inventory reconciliation.
+
+CAK-14 source retention operates as a dependency
+throughout the execution sequence, regardless of the
+position of the broader Library review assignment.
+
+### CAK-23 professional learning expansion
+
+| Sub-reference | Authority or development | Subject |
+|---|---|---|
+| CAK-23D | Dhaya Maju Infrastructure JV | Contractor debarment |
+| CAK-23E | Deepender Sharma | Proof of prolongation damages |
+| CAK-23F | G. Babuji | IBC jurisdictional threshold |
+| CAK-23G | Prem Pal Bhayana | Guarantee invocation and service |
+| CAK-23H | Swapan Kumar Mondal | Corporate criminal liability |
+| CAK-23I | Gaurav Kumar Singh | Examination records and natural justice |
+| CAK-23J | Truecaller International | Tax transfer jurisdiction |
+| CAK-23K | Narottam Singh | Back wages following acquittal |
+| CAK-23L | S v. S | Civil suit transfer and withdrawal |
+
+CAK-23A–C remain unchanged.
+All twelve items remain professional learning or
+regulatory monitoring items unless separately approved
+for editorial conversion.
+
+### Editorial dependencies and duplication controls
+
+- GAIL remains within completed CAK-05 Group I treatment.
+  Do not duplicate its editorial assignment or retained source.
+- CAK-24 must coordinate with CAK-09.
+- CAK-25 consolidates two authorities into one writ guide update.
+- CAK-27 covers distinct mandate and appointment propositions.
+  Charoo Talwar may support two existing articles.
+- CAK-28 consolidates two limitation authorities into one guide.
+- Preserve CAK-06 and CAK-07 scope boundaries.
+- Reconcile existing article coverage before approving new drafts.
+- Seventeen additional editorial authorities remain candidates
+  for source acquisition and independent legal verification.
+- Original PDFs must be authenticated, checksummed, deduplicated
+  and registered under CAK-14 before substantive editorial use.
+- Preserve official attribution and separate archival,
+  hosting and publication approval gates.
+
+### Preserved holds and deferred observations
+
+- Nilay corrigendum and Seirra/Anamika legal holds.
+- UP MSEFC procedural guide official-source hold.
+- All 20 existing retained judgment PDF publication holds.
+- CAK-14 review gate of 8 January 2027.
+- Five Batch D article:modified_time discrepancies.
+- Unresolved non-blocking Wrangler asset-count discrepancy.
+- Official-source authentication limitations.
+- SEBI SME IPO reforms remain subject to operative notification.
+- Manual owner-controlled Google indexing.
+- Separate IndexNow approval.
+- No advertisement activation, deployment or publication approval
+  follows from this roadmap registration.
+
+Total sequential assignments: 32.
+Next available reference: CAK-33.
