@@ -1,3 +1,17 @@
+## 26 December 2026 — Unified roadmap revision
+
+- Registered Legal Watch intake for 22–25 December 2026.
+- Reconciled 30 developments, including nine previously
+  registered items and 21 additional intake items.
+- Added CAK-24–32 and expanded CAK-23D–L.
+- Established revised priority-based execution sequence.
+- Preserved historical identifiers and completion records.
+- CAK-05 Group I remains closed; overall CAK-05 remains 20%.
+- Preserved all 20 retained judgment PDF publication holds,
+  residual legal holds, deferred observations and Library gates.
+- Next available reference: CAK-33.
+- Documentation only; no deployment, indexing or publication.
+
 ## 2026-12-26 IST — CAK-05 Group I production closeout
 
 CAK-05 Group I Batches D/E technical acceptance complete; administrative closeout effective upon merge of this documentation-only PR. Editorial PRs #237 and #239; supplementary source retention PR #238. Verified production release 95d3eb007e5b59042a95a37dfd5dd2818349a12b; Cloudflare version 8386d89b-6e2b-43f2-a9bb-27c1730915d5. Independent local live audit passed 282/282 checks, including 137 canonical HTML pages, 100 Markdown representations, seven updated article HTML/Markdown pairs, 91 RSS entries, sitemap parity, two approved Library PDFs, three existing article judgment PDFs and 20 retained PDF publication holds. Zero live failures.
