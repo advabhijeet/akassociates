@@ -1,3 +1,14 @@
+## 27 December 2026 — CAK-05 Phase II-H administrative checkpoint
+
+- Reconciled the owner-approved Batch H administrative disposition, final retention manifest and curative-order addendum.
+- Confirmed 31 distinct recorded checksum identities and verified parent-manifest SHA-256 linkage; no new canonical registrations or publication approvals.
+- Recorded signature classifications: 15 valid, two valid with historical trust pending, eleven with integrity not established, two unsigned and one invalid.
+- Preserved historical reference crosswalk, duplicate dispositions, immutable source manifests and authentication limitations.
+- Six articles reviewed; three retained and twelve amendments approved in principle only. Phase II screening remains 20/66 (30.3%).
+- Preserved all seven residual holds, twenty existing PDF publication holds and the 8 January 2027 Library review gate.
+- CAK-05 and CAK-14 remain at 20%; next permanent reference CAK-33.
+- Documentation only. No editorial implementation, registration, publication, deployment, indexing or Batch I advancement authorised.
+
 ## 27 December 2026 — CAK-14 functional architecture approval
 
 - Recorded India Code as the functional reference for future Legal Library development.
