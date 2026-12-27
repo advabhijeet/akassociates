@@ -8,7 +8,7 @@ Last reconciled: **26 December 2026** (IST) — see current consolidated executi
 
 ## Unified CAK execution roadmap — owner approved 22 December 2026
 
-This is the sole active execution queue; earlier queues and identifiers below are historical evidence, not parallel instructions. One chat, one priority-ordered path. Permanent identifiers CAK-##-Category; numbers are not reused or changed when priorities change. The revised execution sequence in the 26 December 2026 Unified roadmap revision section supersedes the earlier queue ordering. Next available permanent reference: CAK-33 (CAK-18–23 registered 23 December; CAK-24 through CAK-32 registered 26 December). Legacy references remain traceable. Execute one assignment at a time, except independent validation jobs within that assignment. Instant first; obtain owner approval before model switch. Trigger and stop; check on request. Preserve exact-candidate, publication, artwork, deployment and indexing gates; Google manual, IndexNow separately authorised. Portal remains isolated on main. No routine administrative legal news.
+This is the sole active execution queue; earlier queues and identifiers below are historical evidence, not parallel instructions. One chat, one priority-ordered path. Permanent identifiers CAK-##-Category; numbers are not reused or changed when priorities change. The revised execution sequence in the 26 December 2026 Unified roadmap revision section supersedes the earlier queue ordering. Next available permanent reference: CAK-34 (CAK-18–23 registered 23 December; CAK-24 through CAK-32 registered 26 December; CAK-33 registered 27 December). Legacy references remain traceable. Execute one assignment at a time, except independent validation jobs within that assignment. Instant first; obtain owner approval before model switch. Trigger and stop; check on request. Preserve exact-candidate, publication, artwork, deployment and indexing gates; Google manual, IndexNow separately authorised. Portal remains isolated on main. No routine administrative legal news.
 
 Progress is milestone-based, not time spent: 0% queued/unverified work, 20% intake/scope or diagnostic triage, 40% source clearance/design, 60% implementation, 80% validation and approvals, 100% acceptance and administrative closure (including live verification when applicable). For non-release work use equivalent evidence gates. Percentages below are conservative provisional milestones for the new assignment scope, not historical work totals; unverified means no defensible percentage yet. Reconcile evidence before changing percentages; do not average unrelated tasks as project completion. Blocked/deferred status is independent of percentage.
 
@@ -37,6 +37,50 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-15-Monetisation | AdSense readiness | AdSense path | Unverified | Reconcile prior eligibility assessment; no ads authorised |
 | CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
 | CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
+| CAK-33-Security | Dependency vulnerability remediation and periodic maintenance | SEC-001 | 80% | P1; final local acceptance approved; independent remote validation, merge and release gates pending |
+
+### 27 December 2026 — CAK-33 security remediation and dependency maintenance
+
+CAK-33-Security is registered as a P1 security assignment. The owner approved final local acceptance and preparation of separate security and documentation commits, pushes and pull requests.
+
+Exact accepted baseline: b37faa9cba04b44c9ab1ceb3c8b14e479e9b38a9.
+
+Security candidate commit: 5b23122f751422773cbd53854e7dacca07a49fd3.
+
+Approved dependency configuration: Astro 7.4.11, SVGO 4.1.0, css-select 7.0.0 and domutils 4.1.2. Preserve the accepted package and lockfile, including the existing css-what security override.
+
+Accepted local evidence: zero reported npm audit vulnerabilities; production build, production regression, SEO validation and browser regression passed; five of five SVG compatibility tests passed; 423 of 423 compared production files were identical.
+
+Accepted working-tree SHA-256 identities:
+
+- astro-site/package.json: AAC7C55F1AB6189687FB50410BBF5616BBE6BC12F276A56D8E1E293174172651
+- astro-site/package-lock.json: FA9E85EBBC8DF664B6AD31A81D7E6BF6917346AE65CF70D0DEF122E4816C8346
+
+The accepted Batch I manifest remains unchanged. Recorded SHA-256: 58749E226A98B428B02FADAEB32D0F75117FDEA79883C0660CD349212300F1C5.
+
+CAK-33 remains at 80% pending independent exact-candidate validation and subsequent acceptance gates. Local acceptance and zero reported audit vulnerabilities do not establish comprehensive security certification or upstream compatibility guarantees.
+
+#### Standing periodic dependency maintenance policy
+
+Monitor dependency releases, security advisories, transitive dependencies and upstream compatibility developments periodically. Monitoring does not constitute implementation approval.
+
+Assess security exposure, affected functionality, exploitability, urgency and production impact before proposing remediation. Prioritise material security risks; consolidate routine non-urgent updates into controlled maintenance batches rather than implementing every available update individually.
+
+Track temporary overrides, upstream supported version ranges and compatibility limitations. Remove an override only after upstream support is established and the replacement configuration passes exact-candidate validation.
+
+Preserve reproducible lockfiles, dependency audits, production output comparisons, relevant browser and SVG compatibility tests, existing CI configuration and separate owner approval gates. Do not use forced audit remediation or uncontrolled dependency upgrades.
+
+#### Execution boundaries
+
+CAK-33 is the active security interruption before any further Batch J work. The existing legal execution sequence resumes only after the applicable security acceptance gates and separate owner direction.
+
+The security and documentation pull requests are companion candidates against the same accepted baseline. Neither may be independently merged or deployed under this approval.
+
+Preserve Batch I, all seven Batch I residual holds, all seven Batch H residual holds, all twenty existing Library PDF publication holds, the 8 January 2027 Library review gate, historical Group I closure, CAK-05 and CAK-14 milestones, CAK-06/07 and CAK-24-32 boundaries and all other existing legal and editorial holds.
+
+Phase II initial screening remains 26/66 (39.4%). Batch J remains uncommenced. No article amendments, Library registration, hosting, publication, CI configuration changes, deployment, Google indexing or IndexNow submission are authorised.
+
+Total permanent assignments: 33. Next available reference: CAK-34.
 
 ### 27 December 2026 — CAK-05 Phase II allocation recovery and Legal Watch intake
 
@@ -1608,5 +1652,5 @@ for editorial conversion.
 - No advertisement activation, deployment or publication approval
   follows from this roadmap registration.
 
-Total sequential assignments: 32.
-Next available reference: CAK-33.
+Total sequential assignments: 33.
+Next available reference: CAK-34.
