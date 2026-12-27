@@ -38,6 +38,40 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
 | CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
 
+### 27 December 2026 — CAK-05 Phase II-H administrative audit checkpoint
+
+Owner-approved Batch H administrative audit disposition, final retention manifest and curative-order intake addendum reconciled against verified public-branch HEAD `f0e06ebc4489327e91224d64d2c3fed1d6bcf18e` following PR #242.
+
+Six articles reviewed: H-01, H-02 and H-06 retained; twelve proposed amendments across H-03 (one), H-04 (four) and H-05 (seven) remain approved in principle only. Exact editorial wording, implementation and validation remain subject to separate approval.
+
+Phase II initial screening remains 20/66 articles (30.3%). Overall CAK-05 remains 20%; CAK-14 remains 20%. Group I closure and CAK-14A archival acceptance remain unchanged.
+
+The complete final retention manifest and curative-order addendum have been retrieved and reconciled. Parent-manifest SHA-256 linkage independently verified: `92106b19f285d145d75fca2c1ce3f8c03d613b4f4fb39f288471f703df13b390`. Thirty distinct recorded SHA-256 identities in the final manifest and one distinct curative-order binary establish a combined private intake of 31 distinct binary identities, not 31 registered legal documents.
+
+Recorded signature classifications: 15 valid; two valid with historical trust pending; eleven with integrity not established; two without embedded signatures; one invalid. These classifications do not establish independent official-server binary authentication or historical certificate trust.
+
+Sterling's official-named copy remains consolidated under H-S02. Preserve prior duplicate and exclusion dispositions and the existing 2026 INSC 303 article asset. Historical review-reference crosswalk: Sanjabij Tari H-S08 to H-S04; Celir 2023 H-S09 to H-S08; Celir 2024 H-S11 to H-S09. Eleven records lack the redundant retention-identity field but contain distinct SHA-256 values. No canonical identifiers assigned.
+
+The Supreme Court's 10 December 2026 curative dismissal in E. Muthurathinasabapathy is subsequent procedural history only. Official text corroboration is recorded; the supplied binary remains under signature/authentication hold. No inference of tampering, merits clarification or resolution of the Rajendran interpretative tension. No thirteenth amendment.
+
+All seven residual holds remain operative:
+
+- H-R01: Subsequent statutory and Gazette currency.
+- H-R02: Precise J&K territorial applicability.
+- H-R03: Rajendran paragraphs 178/183 interpretative tension.
+- H-R04: Bihar-specific procedural implementation.
+- H-R05: Subsequent-authority originals and connected review orders.
+- H-R06: Provenance, authentication, canonical registration and repository-wide deduplication.
+- H-R07: Exact editorial wording and implementation approval.
+
+The immutable source manifests retain their original pre-approval status fields. Subsequent administrative acceptance is recorded separately without modifying their bytes.
+
+Manifest reconciliation does not constitute fresh hashing of all underlying PDFs, independent official-server binary authentication, exhaustive statutory clearance or repository-wide deduplication.
+
+Preserve all twenty existing Library publication holds (LIB-000013–LIB-000032), the 8 January 2027 Library review gate, CAK-06/07 and CAK-24–32 boundaries, approved priority order and next permanent reference CAK-33.
+
+Documentation only. No article implementation, archival registration, hosting, publication, deployment, Google indexing, IndexNow submission or Batch I advancement authorised. Merge remains separately gated.
+
 ### 27 December 2026 — CAK-14 functional architectural direction
 
 Owner approved India Code (https://indiacode.gov.in/home) as the functional reference for future Legal Library architecture, not a visually indistinguishable interface. Preserve the existing Chambers of AK architecture, branding, canonical URLs, historical CAK/LIB identifiers, verified transcriptions, source identities and approval statuses.
