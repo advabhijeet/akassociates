@@ -44,6 +44,17 @@ Owner reconfirmed Batch I scope, approved the recovery structure in principle an
 
 See docs/maintenance/CAK_LEGAL_WATCH_2026-12-26.md for seven further intake events: 37 cumulative events, not assignments; GSCO and Havells proposed supplemental intake under CAK-28 and CAK-31 respectively; remaining intake pending disposition/clearance. Limited retention comparison found 20 CAK-14A and 31 H distinct recorded binary identities, no overlap; no source registration/clearance implied. Preserve all source authentication, statutory/Gazette, legislative, publication, exact editorial wording and implementation holds, 8 January 2027 Library gate, CAK-05/14 at 20%, 32 assignments and next CAK-33. No implementation, hosting, publication, deployment or indexing authorised.
 
+### 27 December 2026 — CAK-05 Phase II-I legal screening and implementation candidate
+
+Owner approved the consolidated six-article Batch I screening disposition and eight targeted amendments. Screening acceptance advances Phase II to 26/66 (39.4%); CAK-05 and CAK-14 remain formally at 20%. I-01 receives one court-fee refund clarification; I-02, I-03 and I-04 are retained without amendment; I-05 receives three Order XIII-A corrections; I-06 receives four DIAC clarifications.
+
+The implementation candidate is prepared against b772c3d773a8ceb8d16586c19943f682410bf20e. Owner subsequently authorised five drafting refinements, allocation-register synchronisation, exact-candidate validation, local build, commit, push and pull request creation. Successful validation is required before commit; merge, deployment and production acceptance remain separate gates.
+
+Preserve I-R01 current Delhi designation and legislative currency qualifications; I-R02 subsequent Mediation Act commencement verification; I-R03 court-fee tariff appeal and registry requirements; I-R04 underlying source-clearance qualifications; I-R05 judgment retention and subsequent-treatment qualifications; I-R06 DIAC historical-version and subsequent-rule currency qualifications; and I-R07 authentication, comprehensive repository-wide deduplication and archival approval.
+
+Private source evidence is retained separately from website registration. Preserve all seven Batch H residual holds, all twenty existing PDF publication holds, the 8 January 2027 Library review gate and next permanent reference CAK-33. Batch J remains uncommenced. Separate validation, commit, merge, deployment, source registration, publication and indexing gates remain applicable.
+
+
 ### 27 December 2026 — CAK-05 Phase II-H administrative audit checkpoint
 
 Owner-approved Batch H administrative audit disposition, final retention manifest and curative-order intake addendum reconciled against verified public-branch HEAD `f0e06ebc4489327e91224d64d2c3fed1d6bcf18e` following PR #242.
