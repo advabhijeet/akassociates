@@ -1,3 +1,9 @@
+## 27 December 2026 — Phase II allocation and Legal Watch documentation
+
+- Recorded owner-reconfirmed Batch I allocation, recovered F–M structure and 72/72 accepted source identities; reconciled F/G retained dispositions and reserved R-06 without reassignment.
+- Recorded seven Legal Watch intake events and limited retention identity comparison; disclosed remaining historical evidence and source-clearance gaps.
+- Preserved all existing percentages, holds, priority order, 8 January 2027 gate and next CAK-33. Documentation only; separate implementation, validation, merge, publication, deployment and indexing approvals required.
+
 ## 27 December 2026 — CAK-05 Phase II-H administrative checkpoint
 
 - Reconciled the owner-approved Batch H administrative disposition, final retention manifest and curative-order addendum.

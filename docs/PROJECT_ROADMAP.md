@@ -38,6 +38,12 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
 | CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
 
+### 27 December 2026 — CAK-05 Phase II allocation recovery and Legal Watch intake
+
+Owner reconfirmed Batch I scope, approved the recovery structure in principle and granted final documentation approval on 27 December 2026. Accepted 72/72 source identities (66 Phase II articles plus six reserved; no duplicates/discrepancies); see docs/CAK05_PHASE_II_ALLOCATION.md. F/G historical screening dispositions recovered (all retained, F-06 optional supplementation only); original detailed approval/hold records not fully recovered. Preserve all residual holds. R-06 historical CAK-27 reservation remains independent of CAK-28 limitation review. Phase II initial screening remains 20/66 (30.3%); Batch I authorised for initial read-only screening only, zero articles completed. No changes to priorities or Group I closure.
+
+See docs/maintenance/CAK_LEGAL_WATCH_2026-12-26.md for seven further intake events: 37 cumulative events, not assignments; GSCO and Havells proposed supplemental intake under CAK-28 and CAK-31 respectively; remaining intake pending disposition/clearance. Limited retention comparison found 20 CAK-14A and 31 H distinct recorded binary identities, no overlap; no source registration/clearance implied. Preserve all source authentication, statutory/Gazette, legislative, publication, exact editorial wording and implementation holds, 8 January 2027 Library gate, CAK-05/14 at 20%, 32 assignments and next CAK-33. No implementation, hosting, publication, deployment or indexing authorised.
+
 ### 27 December 2026 — CAK-05 Phase II-H administrative audit checkpoint
 
 Owner-approved Batch H administrative audit disposition, final retention manifest and curative-order intake addendum reconciled against verified public-branch HEAD `f0e06ebc4489327e91224d64d2c3fed1d6bcf18e` following PR #242.
