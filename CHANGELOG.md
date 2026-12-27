@@ -1,3 +1,13 @@
+## 27 December 2026 — CAK-05 Phase II-I implementation candidate
+
+- Owner accepted six article dispositions and eight targeted amendments; Phase II screening advances to 26/66 (39.4%).
+- Clarified Delhi court-fee refunds, Order XIII-A statutory scope and procedure, and DIAC institutional filing, commencement, jurisdiction and fee classification.
+- Retained I-02, I-03 and I-04 without amendment.
+- Preserved all residual legal and source-retention qualifications, Batch H holds, twenty PDF publication holds and the 8 January 2027 Library gate.
+- CAK-05 and CAK-14 remain at 20%; next permanent reference CAK-33.
+- Owner authorised five drafting refinements, allocation-register synchronisation, validation and PR creation. Merge, deployment, source registration, publication, indexing and Batch J advancement remain separately gated.
+
+
 ## 27 December 2026 — Phase II allocation and Legal Watch documentation
 
 - Recorded owner-reconfirmed Batch I allocation, recovered F–M structure and 72/72 accepted source identities; reconciled F/G retained dispositions and reserved R-06 without reassignment.
