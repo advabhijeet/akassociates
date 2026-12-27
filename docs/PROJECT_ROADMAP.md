@@ -38,6 +38,26 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
 | CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
 
+### 27 December 2026 — CAK-14 functional architectural direction
+
+Owner approved India Code (https://indiacode.gov.in/home) as the functional reference for future Legal Library architecture, not a visually indistinguishable interface. Preserve the existing Chambers of AK architecture, branding, canonical URLs, historical CAK/LIB identifiers, verified transcriptions, source identities and approval statuses.
+
+Proposed internal sequence within CAK-14 only (not new permanent CAK references):
+
+1. Source inventory, official provenance, deduplication and registration.
+2. Document taxonomy and version-aware data architecture.
+3. Search-first catalogue; document-type, subject and jurisdiction navigation.
+4. Act pages with verified section, chapter and schedule reader.
+5. Legislative history, commencement, territorial adaptations and historical versions.
+6. Judgment catalogue, paragraph references, subsequent treatment and original PDFs.
+7. Full-text and provision-level search.
+8. Canonical Library-to-article and primary-source relationships.
+9. Accessibility, responsive behaviour, metadata and SEO validation.
+
+This approval records future design direction only, without changing the 32-assignment roadmap, priority order, percentages, CAK-05 Group I closure or next reference CAK-33. CAK-05 Phase II-H remains active in read-only source clearance; 12 proposed amendments approved in principle only. No advance to Batch I. Preserve CAK-06/07 and CAK-24–32 boundaries. Overall CAK-05 remains 20%; CAK-14 remains at the existing 20% milestone.
+
+Preserve all residual legal holds, deferred observations, all 20 retained judgment PDF publication holds, separate archival/registration and hosting/publication approvals, official attribution, 8 January 2027 Library review gate, exact-candidate validation, owner merge approval, deployment approval, manual Google indexing and separately authorised IndexNow. No UI or editorial implementation, source publication, deployment or indexing authorised. Existing execution order takes precedence over this internal sequence.
+
 ### 26 December 2026 — CAK-05 Group I production closeout
 
 CAK-05 Group I Batches D/E technical acceptance complete; administrative closeout effective upon merge of this documentation-only PR. Editorial PRs #237 and #239; supplementary source retention PR #238. Verified production release 95d3eb007e5b59042a95a37dfd5dd2818349a12b; Cloudflare version 8386d89b-6e2b-43f2-a9bb-27c1730915d5. Independent local live audit passed 282/282 checks, including 137 canonical HTML pages, 100 Markdown representations, seven updated article HTML/Markdown pairs, 91 RSS entries, sitemap parity, two approved Library PDFs, three existing article judgment PDFs and 20 retained PDF publication holds. Zero live failures.

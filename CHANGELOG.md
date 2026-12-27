@@ -1,3 +1,10 @@
+## 27 December 2026 — CAK-14 functional architecture approval
+
+- Recorded India Code as the functional reference for future Legal Library development.
+- Defined nine internal CAK-14 phases without allocating new permanent identifiers or changing priorities.
+- Preserved the existing Library, CAK-05 Group I closure, 20% milestone, Phase II-H source-clearance boundary, all residual holds and the 8 January 2027 review gate.
+- Documentation only; separate merge approval required. No implementation, archival registration, publication, deployment, indexing or Batch I advancement.
+
 ## 26 December 2026 — Unified roadmap revision
 
 - Registered Legal Watch intake for 22–25 December 2026.
