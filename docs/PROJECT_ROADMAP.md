@@ -1,14 +1,14 @@
 # Chambers of AK — Public Website and Development Guidebook
 
-Last reconciled: **26 December 2026** (IST) — see current consolidated execution queue immediately below. Historical 12 December 2026 checkpoint: LIB-015F live audited at d937e00; LIB-015E live audited at cfc8ddd; Google requests and IndexNow accepted; SEC-001 previously live audited at dc8cc71; LIB-014S live audited at 9569da2, LIB-014R at 0fb722b; LIB-014E first hosted PDF previously audited at 53df8ab; LIB-013B previously published and independently audited at 662f06d; LIB-013A promoted at 175a3fd; DEL-C01 and LIB-012C are prior verified releases; see the verified public baseline and Chapter 7.  DEL-002 promoted at ed00838 after independent validation 47890334841. LIB-003 promoted at 9471034 after independent validation 47980027762. LIB-004A promoted at 9ffcda6 after independent validation 47986899062. LIB-004B promoted at 56a0865 after independent validation 47994399573. LIB-005A promoted at ea572be after independent validation 47998035935; all three post-promotion checks passed. LIB-005B initial source review promoted at c917d9a after independent validation 47999948907; structured pilot promoted at 7069254 after independent validation 48018557293; five-record editorial review promoted at daac366 after independent validation 48019614136; all three post-promotion checks passed. LIB-006 promoted at a89e946 after validation 48081819077; LIB-010 promoted at e489d75 after validation 48093111238; LIB-012A/B promoted at 750ff39 after validation 48095732251 and 48098802220; all three post-promotion workflows passed. LIB-012C clearance proposal promoted at b9d224e after validation 48119754256; the corrected exact enabled candidate ccb838d passed 48131548322 and was promoted and manually deployed.
+Last reconciled: **28 December 2026** (IST) — see current consolidated execution queue immediately below. Historical 12 December 2026 checkpoint: LIB-015F live audited at d937e00; LIB-015E live audited at cfc8ddd; Google requests and IndexNow accepted; SEC-001 previously live audited at dc8cc71; LIB-014S live audited at 9569da2, LIB-014R at 0fb722b; LIB-014E first hosted PDF previously audited at 53df8ab; LIB-013B previously published and independently audited at 662f06d; LIB-013A promoted at 175a3fd; DEL-C01 and LIB-012C are prior verified releases; see the verified public baseline and Chapter 7.  DEL-002 promoted at ed00838 after independent validation 47890334841. LIB-003 promoted at 9471034 after independent validation 47980027762. LIB-004A promoted at 9ffcda6 after independent validation 47986899062. LIB-004B promoted at 56a0865 after independent validation 47994399573. LIB-005A promoted at ea572be after independent validation 47998035935; all three post-promotion checks passed. LIB-005B initial source review promoted at c917d9a after independent validation 47999948907; structured pilot promoted at 7069254 after independent validation 48018557293; five-record editorial review promoted at daac366 after independent validation 48019614136; all three post-promotion checks passed. LIB-006 promoted at a89e946 after validation 48081819077; LIB-010 promoted at e489d75 after validation 48093111238; LIB-012A/B promoted at 750ff39 after validation 48095732251 and 48098802220; all three post-promotion workflows passed. LIB-012C clearance proposal promoted at b9d224e after validation 48119754256; the corrected exact enabled candidate ccb838d passed 48131548322 and was promoted and manually deployed.
 
 **Authority:** This guidebook is the single current public-website planning, publishing, deployment, SEO and product-boundary document on `astro-migration`. It consolidates the 13-file December documentation reconciliation, retaining a short repository README and chronological CHANGELOG. It is not a replacement for executable validation, security policies, specialist recovery instructions, historical evidence or the separately developed portal documentation on main. Read the relevant chapter before acting. All source materials remain recoverable at the pre-consolidation commit `9a5f1117de05e9df125d61d0c007ba73693d911c`.
 
-**Live application vs repository:** last independently verified public release is `95d3eb007e5b59042a95a37dfd5dd2818349a12b` (#239), independent local live verification 282/282; prior `eae739cddb05d3faeed0bde10878073d74c5dd86` (#233), [live audit 51818512704](https://github.com/advabhijeet/akassociates/actions/runs/51818512704); prior `d26b88640dc59894e7d0c63604cc2079c1e6cede` (#231), [live audit 51785330985](https://github.com/advabhijeet/akassociates/actions/runs/51785330985); prior #229 release `5c3a61874ee38d45767692382734c1f6bb424ca7` [audit 51777933442](https://github.com/advabhijeet/akassociates/actions/runs/51777933442); prior #226 release `80d0ba1e8392b0f8c45535e95f0f1b78f99c296a` [audit 51376621989](https://github.com/advabhijeet/akassociates/actions/runs/51376621989); 137 canonical HTML, 100 Markdown, 91 published articles at build. Previous #205 SEO-023 live audit [50710138105](https://github.com/advabhijeet/akassociates/actions/runs/50710138105), #201 SEO-024 live audit [50668562282](https://github.com/advabhijeet/akassociates/actions/runs/50668562282). A later documentation-only Git HEAD is not a public release. No deployment or search notification solely for documentation reconciliation.
+**Live application vs repository:** last owner-accepted and verified public release is `c48698234a48c0780f3a7c27227c03426fbe7102` (CAK-33; PRs #247 and #248), with 1,355 successful automated assertions and 20 successful owner-reported manual functional checks; prior `95d3eb007e5b59042a95a37dfd5dd2818349a12b` (#239), independent local live verification 282/282; prior `eae739cddb05d3faeed0bde10878073d74c5dd86` (#233), [live audit 51818512704](https://github.com/advabhijeet/akassociates/actions/runs/51818512704); prior `d26b88640dc59894e7d0c63604cc2079c1e6cede` (#231), [live audit 51785330985](https://github.com/advabhijeet/akassociates/actions/runs/51785330985); prior #229 release `5c3a61874ee38d45767692382734c1f6bb424ca7` [audit 51777933442](https://github.com/advabhijeet/akassociates/actions/runs/51777933442); prior #226 release `80d0ba1e8392b0f8c45535e95f0f1b78f99c296a` [audit 51376621989](https://github.com/advabhijeet/akassociates/actions/runs/51376621989); 137 canonical HTML, 100 Markdown, 91 published articles at build. Previous #205 SEO-023 live audit [50710138105](https://github.com/advabhijeet/akassociates/actions/runs/50710138105), #201 SEO-024 live audit [50668562282](https://github.com/advabhijeet/akassociates/actions/runs/50668562282). A later documentation-only Git HEAD is not a public release. No deployment or search notification solely for documentation reconciliation.
 
 ## Unified CAK execution roadmap — owner approved 22 December 2026
 
-This is the sole active execution queue; earlier queues and identifiers below are historical evidence, not parallel instructions. One chat, one priority-ordered path. Permanent identifiers CAK-##-Category; numbers are not reused or changed when priorities change. The revised execution sequence in the 26 December 2026 Unified roadmap revision section supersedes the earlier queue ordering. Next available permanent reference: CAK-34 (CAK-18–23 registered 23 December; CAK-24 through CAK-32 registered 26 December; CAK-33 registered 27 December). Legacy references remain traceable. Execute one assignment at a time, except independent validation jobs within that assignment. Instant first; obtain owner approval before model switch. Trigger and stop; check on request. Preserve exact-candidate, publication, artwork, deployment and indexing gates; Google manual, IndexNow separately authorised. Portal remains isolated on main. No routine administrative legal news.
+This is the sole active execution queue; earlier queues and identifiers below are historical evidence, not parallel instructions. One chat, one priority-ordered path. Permanent identifiers CAK-##-Category; numbers are not reused or changed when priorities change. The 28 December 2026 CAK-33 closure and CAK-34 registration section governs the current execution sequence, superseding earlier queue ordering without altering historical acceptance records. Next available permanent reference: CAK-35 (CAK-18–23 registered 23 December; CAK-24–32 registered 26 December; CAK-33 registered 27 December; CAK-34 registered 28 December). Legacy references remain traceable. Execute one assignment at a time, except independent validation jobs within that assignment. Instant first; obtain owner approval before model switch. Trigger and stop; check on request. Preserve exact-candidate, publication, artwork, deployment and indexing gates; Google manual, IndexNow separately authorised. Portal remains isolated on main. No routine administrative legal news.
 
 Progress is milestone-based, not time spent: 0% queued/unverified work, 20% intake/scope or diagnostic triage, 40% source clearance/design, 60% implementation, 80% validation and approvals, 100% acceptance and administrative closure (including live verification when applicable). For non-release work use equivalent evidence gates. Percentages below are conservative provisional milestones for the new assignment scope, not historical work totals; unverified means no defensible percentage yet. Reconcile evidence before changing percentages; do not average unrelated tasks as project completion. Blocked/deferred status is independent of percentage.
 
@@ -37,7 +37,86 @@ Progress is milestone-based, not time spent: 0% queued/unverified work, 20% inta
 | CAK-15-Monetisation | AdSense readiness | AdSense path | Unverified | Reconcile prior eligibility assessment; no ads authorised |
 | CAK-16-Development | Multilingual functionality | #42 | 0% | Deferred |
 | CAK-17-Development | Portal development | #153/#161/#171 | Unverified | Deferred; separate main branch and security boundary |
-| CAK-33-Security | Dependency vulnerability remediation and periodic maintenance | SEC-001 | 80% | P1; final local acceptance approved; independent remote validation, merge and release gates pending |
+| CAK-33-Security | Dependency vulnerability remediation and periodic maintenance | SEC-001 | 100% | Closed; final production and administrative acceptance recorded |
+| CAK-34-Development | Runtime and Dependency Modernisation | CAK-33 residual runtime findings | 20% | P1; R01 accepted; R02 documentation candidate preparation |
+
+### 28 December 2026 — CAK-33 final acceptance and closure
+
+CAK-33-Security and milestones D01–D06 are formally accepted and closed at 100%. Security PR #247 and companion documentation PR #248 were merged. The accepted integrated production revision is `c48698234a48c0780f3a7c27227c03426fbe7102`, with Git tree `5955181a252ae44506ef6c88bfbf261453332ce4`.
+
+Exact-revision workflow runs 52156541882, 52156550956 and 52156560249 passed.
+
+Production deployment `b5ee7541-f795-409c-a8c6-ad3d276cd15c` was accepted. Active Worker version `dbfc6774-1c9e-4816-88fb-efedd6f7ae9d` received 100% traffic; version `8386d89b-6e2b-43f2-a9bb-27c1730915d5` was retained for rollback.
+
+Accepted evidence comprises zero reported npm audit vulnerabilities, 423 production payload files, 137 canonical HTML pages, 100 Markdown files, 91 published articles, 1,355 successful automated assertions, 137 successful canonical HTTP and checksum comparisons, 685 successful header assertions and 20 successful owner-reported manual functional checks.
+
+Three controlled mobile Lighthouse runs achieved performance, accessibility and best-practices scores of 100, median LCP of 1.3 seconds, median TBT of 10 milliseconds and CLS of zero. These controlled results do not establish real-user Core Web Vitals.
+
+The accepted dependency configuration and SHA-256 identities recorded in the 27 December checkpoint remain unchanged. Temporary overrides remain subject to upstream compatibility monitoring.
+
+The historical deployment-launcher reporting interruption was reconciled. Do not repeat deployment solely because of that interruption.
+
+Residual runtime transition, deprecated API and CLI compatibility assessments transfer to CAK-34. Other historical observations retain their separate dispositions. CAK-33 closure does not constitute comprehensive security certification.
+
+#### Standing maintenance policy supplement
+
+Conduct routine dependency and runtime reviews monthly, with the next review in January 2027. Assess material security advisories on an expedited basis.
+
+Distinguish monitoring, remediation proposals, implementation, exact-candidate validation, merge and deployment. Consolidate compatible routine updates; assess major runtime migrations separately.
+
+Preserve reproducible lockfiles, temporary override tracking, upstream compatibility checks, proportionate regression testing and rollback capability. Monitoring does not authorise upgrades.
+
+### 28 December 2026 — CAK-34 Runtime and Dependency Modernisation
+
+CAK-34-Development is registered as the active P1 assignment at 20%. The owner accepted the preliminary repository inventory, R01–R08 milestone structure and F01–F12 assessment register.
+
+| Reference | Scope | Progress |
+|---|---|---:|
+| R01 | Preliminary repository inventory | 100% |
+| R02 | Administrative reconciliation | 40% |
+| R03 | Actions runtime assessment | 20% |
+| R04 | Dependency and deprecation assessment | 20% |
+| R05 | Modernisation design | 0% |
+| R06 | Isolated implementation | 0% |
+| R07 | Validation and controlled release | 0% |
+| R08 | Final acceptance and closure | 0% |
+
+#### Assessment register
+
+| ID | Assessment subject |
+|---|---|
+| F01 | GitHub Actions runtime transition |
+| F02 | Application Node.js runtime |
+| F03 | npm reproducibility |
+| F04 | Unpinned Playwright |
+| F05 | Wrangler provisioning |
+| F06 | Lighthouse tooling reproducibility |
+| F07 | Deprecated punycode usage |
+| F08 | Deprecated url.parse usage |
+| F09 | SVGO dependency overrides |
+| F10 | Historical lockfile import workflow |
+| F11 | Main-targeted Node.js 20 workflows |
+| F12 | Conditional unlocked npm installation |
+
+These findings are assessment subjects, not confirmed vulnerabilities or approved implementation requirements.
+
+The preliminary inventory authenticated the public branch revision, roadmap, package manifest, lockfile, production configuration, three successful CI runs and eleven workflow definitions. Actual runtime qualification and upstream compatibility assessment remain outstanding.
+
+#### Current execution sequence
+
+CAK-33 is closed. Execute CAK-34 before resuming CAK-05 Batch J. Thereafter preserve the existing sequence:
+
+CAK-05 → CAK-24 → CAK-25 → CAK-28 → CAK-26 → CAK-06 → CAK-07 → CAK-08 → CAK-09 → CAK-10 → CAK-11 → CAK-12 → CAK-27 → CAK-18 → CAK-29 → CAK-20 → CAK-19 → CAK-30 → CAK-21 → CAK-32 → CAK-22 → CAK-31 → CAK-13 → CAK-14 → CAK-23 → CAK-15 → CAK-16 → CAK-17.
+
+Preserve all seven Batch H residual holds (H-R01–H-R07), all seven Batch I residual holds (I-R01–I-R07), all twenty Library PDF publication holds (LIB-000013–LIB-000032), and the 8 January 2027 review gate.
+
+CAK-05 and CAK-14 remain at 20%. Phase II initial screening remains 26/66 (39.4%). Batch I's accepted manifest SHA-256 remains `58749E226A98B428B02FADAEB32D0F75117FDEA79883C0660CD349212300F1C5`. Batch J remains uncommenced.
+
+Preserve all other historical legal, editorial, source authentication, archival, hosting and publication holds.
+
+Portal development on main remains isolated. No dependency upgrades, workflow changes, implementation, merge, deployment, indexing or Batch J advancement follow from this registration.
+
+Total permanent assignments: 34. Next available reference: CAK-35.
 
 ### 27 December 2026 — CAK-33 security remediation and dependency maintenance
 
@@ -1556,7 +1635,9 @@ legal holds, source requirements or approval gates.
 | CAK-31-Editorial | Garden leave and employment restrictions | 0% | P2 | Queued; source clearance pending |
 | CAK-32-Editorial | Contractual breach versus criminal cheating | 0% | P2 | Queued; source clearance pending |
 
-### Revised execution sequence
+### Revised execution sequence — historical 26 December 2026 checkpoint
+
+The following sequence is retained as historical evidence. The 28 December 2026 CAK-33 closure and CAK-34 registration section governs current execution priority.
 
 | Order | Reference | Priority |
 |---:|---|---|
@@ -1652,5 +1733,8 @@ for editorial conversion.
 - No advertisement activation, deployment or publication approval
   follows from this roadmap registration.
 
-Total sequential assignments: 33.
-Next available reference: CAK-34.
+Historical assignment count at this checkpoint: 33.
+
+Historical next available reference: CAK-34.
+
+See the 28 December 2026 registration section for the current assignment count and next available reference.
