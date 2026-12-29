@@ -1,6 +1,31 @@
 {
-  "approved_commit": "eae739cddb05d3faeed0bde10878073d74c5dd86",
-  "expected_live_release": "d26b88640dc59894e7d0c63604cc2079c1e6cede",
+  "approved_commit": "c608f64aa3edf2bbf40ff780adc84dc5389586d3",
+  "expected_live_release": "c48698234a48c0780f3a7c27227c03426fbe7102",
+  "expected_live_manifest_sha256": "f6b3ea03cdcb467671ad63308960df9c393b006ba3b809952c955523721f74b2",
+  "expected_ci_manifest_sha256": "c8999743a2a9c1270123316b48f974ee85d59b86398d1775f4b753b9d63c6865",
+  "expected_ci_artifact_sha256": "95d14fa60cbcaf594ff64c49f24cc4fc970f2f7ebf596ed32215f4c8fec9b263",
   "expected_canonicals": 137,
-  "expected_articles": 91
+  "expected_articles": 91,
+  "ci_run_id": 52491189769,
+  "ci_artifact_id": 18132530587,
+  "expected_changed_urls": [
+    "https://chambersofak.in/updates/bihar-rera-complaint.html",
+    "https://chambersofak.in/updates/property-injunction-suit-documents.html",
+    "https://chambersofak.in/updates/property-title-search-before-purchase-india.html",
+    "https://chambersofak.in/updates/reply-to-rera-complaint-builder-promoter.html",
+    "https://chambersofak.in/updates/rera-complaint-drafting-documents-reliefs.html",
+    "https://chambersofak.in/updates/rera-delayed-possession-bihar.html",
+    "https://chambersofak.in/updates/rera-delayed-possession-complaint-checklist.html",
+    "https://chambersofak.in/updates/rera-execution-enforcement-after-order.html",
+    "https://chambersofak.in/updates/rera-homebuyer-documents-before-complaint.html",
+    "https://chambersofak.in/updates/rera-refund-interest-delayed-possession.html",
+    "https://chambersofak.in/updates/up-rera-complaint-filing-procedure.html"
+  ],
+  "authorize_deployment": true,
+  "expected_payload_sha256": "0e04a6602b279fdfa468ad363a799bcbe61e7f6226972be2d19d7767fc3193c0",
+  "expected_dry_run_sha256": "e9b40a1efdda2c7efdebdc447a6424fce369b1aed6054a187018f3d94d21eb98",
+  "expected_payload_files": 423,
+  "expected_payload_bytes": 34517536,
+  "expected_active_deployment": "b5ee7541-f795-409c-a8c6-ad3d276cd15c",
+  "expected_active_version": "dbfc6774-1c9e-4816-88fb-efedd6f7ae9d"
 }
