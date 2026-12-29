@@ -8,7 +8,7 @@ category: "Legal Update"
 tags: ["Constitutional Law", "Article 334A", "Delimitation", "Parliament", "Women's Reservation", "Legislative Assemblies", "Constitutional Amendment"]
 author: "Chambers of AK"
 published: "2026-12-16T00:00:00+05:30"
-modified: "2026-12-16T00:00:00+05:30"
+modified: "2026-12-29T22:50:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-women-reservation-delimitation-act-2026.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-women-reservation-delimitation-act-2026-640.jpg"
 imageAlt: "Editorial watercolour illustration of women legislators, Parliament, law books and abstract constituency shapes; not an official electoral map"
@@ -55,9 +55,9 @@ The commencement of the Amendment on 12 December does not, by itself, complete t
 
 ## Will delimitation require a fresh census?
 
-The amended provisions of Articles 81, 82, 170 and 330 replace specified earlier census references with the latest published census figures available on the date of commencement of the 107th Amendment. Section 2(e) of the Delimitation Act similarly defines the latest census figures by reference to publication as at its commencement.
+The amended constitutional and statutory framework distinguishes the allocation of Lok Sabha seats among States from the first prescribed increase in representation and the readjustment of territorial constituencies. Article 81(3) retains the 1971 Census reference for interstate seat allocation until the specified 2051 cut-off; the first-delimitation fifty per cent increase is separately prescribed by the proviso to Article 334A(1) and Section 10 of the Delimitation Act. The census reference used for territorial readjustment must be read with the amended provisions of Articles 81, 82, 170 and 330 and Sections 2(e) and 4 of the Act. It is not correct to treat a single census figure as governing every aspect of seat allocation.
 
-The commencement dates of the 107th Amendment and the Delimitation Act are both 12 December 2026. The statutory reference date is therefore 12 December 2026. The first delimitation under the revised framework need not await publication of a future census merely because another census may be undertaken later.
+For the statutory latest-census definition and the relevant readjustment provisions, the reference date is commencement on 12 December 2026. The December government explanatory material identifies the 2011 Census as the latest published census then available. That explanation does not replace the enacted date-based definition or the distinct rules for allocation and seat expansion. The first prescribed delimitation exercise does not have to await publication of a future census merely because another census may be undertaken later.
 
 The Amendment also replaces specified references to the first census after 2026 with references to the year 2051. These provisions must be read with the express first-delimitation mechanism in Article 334A. They do not postpone that mechanism until 2051.
 
@@ -108,6 +108,8 @@ Section 3 requires the Central Government to constitute a Delimitation Commissio
 - A serving or former Supreme Court Judge appointed by the Central Government as Chairperson.
 - The Chief Election Commissioner or an Election Commissioner nominated by the Chief Election Commissioner, ex officio.
 - The State Election Commissioner of the State concerned, subject to the special provisions in Section 3.
+
+Section 3(2), including its Explanation, contains specific arrangements for the Commission's composition. For Meghalaya and Nagaland, the relevant provision provides for a person nominated by the Governor in place of the State Election Commissioner. Section 3(4) provides for the Election Commission to exercise the specified function in the circumstances described there concerning areas of Jammu and Kashmir under occupation. These are particular statutory arrangements, not a blanket exception for Union territories or evidence that the Commission has already been constituted.
 
 Section 3 also provides for the Commission's term to be specified by notification and for possible extension. Section 5 provides for associate members from Parliament and the concerned Legislative Assembly, subject to the specified exceptions. Associate members have no right to vote or sign decisions.
 
@@ -186,7 +188,7 @@ Substituted Article 334A expressly includes the Legislative Assembly of the Nati
 
 ### Does reservation require another census?
 
-The revised framework uses the latest published census figures available at commencement. It does not make the first delimitation exercise conditional on publication of a future census.
+The prescribed first delimitation does not have to await publication of a future census. The applicable date-based latest-census reference for territorial readjustment must be distinguished from the constitutional rules for interstate allocation and the first prescribed seat increase.
 
 ## Conclusion
 
@@ -203,5 +205,6 @@ The practical electoral consequences must be assessed against the prescribed del
 5. [S.O. 1922(E), 16 April 2026](https://egazette.gov.in/WriteReadData/2026/271834.pdf), commencement of the 106th Amendment.
 6. [Union Territories Laws (Amendment) Act, 2026 (Act 22 of 2026)](https://egazette.gov.in/WriteReadData/2026/278680.pdf), Gazette of India, Extraordinary, Part II, Section 1, No. 51, 12 December 2026, particularly Sections 6–8, 11, 15–16 and 18–24.
 7. [S.O. 6789(E), 12 December 2026](https://egazette.gov.in/WriteReadData/2026/278702.pdf), commencement of Act 22 of 2026.
+8. [Government explanatory material on women's reservation and delimitation](https://www.pib.gov.in/FaqDetails.aspx?ModuleId=4&NoteId=161090&id=161090&lang=1&reg=20), December 2026 (explanatory material; enacted constitutional and Gazette text controls).
 
 *For general legal information and educational purposes only. This article does not constitute legal advice or solicitation.*

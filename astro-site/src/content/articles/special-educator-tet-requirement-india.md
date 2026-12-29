@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["Education Law", "Service Law", "Teacher Eligibility Test", "Special Educators", "Supreme Court"]
 author: "Chambers of AK"
 published: "2026-12-19T00:00:00+05:30"
-modified: "2026-12-19T00:00:00+05:30"
+modified: "2026-12-29T22:50:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-special-educator-tet-requirement-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-special-educator-tet-requirement-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of a special educator teaching two learners in an inclusive classroom with the Supreme Court of India in the background"
@@ -29,7 +29,7 @@ The proceedings arose from earlier directions concerning appointments of special
 
 In paragraphs 23–33 of the [official Supreme Court judgment](https://www.sci.gov.in/sci-get-pdf/?diary_no=66412016&from=latest_judgements_order&order_date=2026-12-16&type=j), the Court placed professional standards for special education within the RCI's regulatory domain. It directed recruitment to continue on the applicable lawful qualifications, with requisite RCI qualifications and valid registration.
 
-General TET cannot simply be added as a compulsory professional qualification. An assessment specifically prescribed by the RCI must, however, be applied in accordance with law. The Court also left States and Union Territories free to seek modification or clarification on legally sustainable grounds; an ongoing recruitment alone is not an exemption.
+Professional eligibility and lawful recruitment screening are distinct. An assessment specifically prescribed by the competent regulator must be applied in accordance with law, but a recruitment criterion cannot reintroduce general TET as an additional mandatory professional qualification contrary to the Supreme Court's declaration in paragraph 31. The Court also left States and Union Territories free to seek modification or clarification on legally sustainable grounds; an ongoing recruitment alone is not an exemption.
 
 ## Which legal requirements remain relevant?
 
