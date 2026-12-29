@@ -8,7 +8,7 @@ category: "Family Law"
 tags: ["Maintenance", "Live-in Relationship", "Section 125 CrPC", "Section 144 BNSS", "Supreme Court", "Family Court", "Bihar"]
 author: "Chambers of AK"
 published: "2026-12-21T07:10:59+05:30"
-modified: "2026-12-21T07:10:59+05:30"
+modified: "2026-12-29T22:50:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-live-in-relationship-maintenance-spousal-status.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-live-in-relationship-maintenance-spousal-status-640.jpg"
 imageAlt: "Watercolour illustration of separate household records, wedding bands and a folded document on a legal documentation desk"
@@ -30,6 +30,8 @@ The Supreme Court found that both parties had subsisting earlier marriages when 
 ## Why does the evidence of marital status matter?
 
 The Court distinguished earlier authorities, including *Chanmuniya* and *Usha Rani*. Paragraph 66 expressly preserved the purposive interpretation of the maintenance provision in appropriate cases, including sustained cohabitation or cases where a man knowingly entered a marriage or concealed his existing marriage. Paragraphs 67–69 explain the limits of that approach. No fixed minimum number of months or years is prescribed by this judgment.
+
+Where the Hindu Marriage Act, 1955 applies, Section 5(i) requires that neither party have a spouse living at the time of the marriage. Under Section 11, a marriage solemnised in contravention of that condition is void. That statutory context must be read alongside the fact-sensitive maintenance principles preserved in paragraph 66 of the Supreme Court's judgment. It does not establish a universal bar to maintenance in every disputed-marriage or live-in relationship case.
 
 A maintenance proceeding is intended to provide timely relief. It does not mean that the court must disregard evidence concerning the relationship or assume a marriage irrespective of legal impediments.
 
@@ -61,6 +63,7 @@ No blanket conclusion should be drawn. The [Protection of Women from Domestic Vi
 ## References / Sources
 
 - Supreme Court of India, [*Awdhesh Kumar Sinha v. Nitu Sinha & Anr.*, 2026 INSC 1404](https://api.sci.gov.in/supremecourt/2026/13142/13142_2026_3_1501_77292_Judgement_18-Dec-2026.pdf#page=1), 18 December 2026, SLP (Criminal) No. 4730 of 2026, paragraphs 2–17, 62–77.
+- India Code, [Hindu Marriage Act, 1955](https://indiacode.gov.in/server/api/core/bitstreams/526166d6-239d-4b6c-8999-c776179dea69/content), Sections 5(i) and 11.
 - India Code, [Bharatiya Nagarik Suraksha Sanhita, 2023](https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf), Sections 144 and 531.
 - India Code, [Protection of Women from Domestic Violence Act, 2005](https://www.indiacode.nic.in/bitstream/123456789/6845/1/domviolence.pdf), Section 2(f); [Section 20](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile#page=9).
 

@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["Right to Information", "RTI Act", "Criminal Law", "Public Law", "Supreme Court"]
 author: "Chambers of AK"
 published: "2026-12-19T00:00:00+05:30"
-modified: "2026-12-19T00:00:00+05:30"
+modified: "2026-12-29T22:50:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-rti-exemption-criminal-trial-section-8-1-h.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-rti-exemption-criminal-trial-section-8-1-h-640.jpg"
 imageAlt: "Watercolour editorial illustration of an information officer and applicant reviewing a redacted document with the Supreme Court of India in the background"
@@ -25,7 +25,7 @@ The practical issue is not simply whether a criminal case exists. It is whether 
 
 ## What did the Supreme Court decide?
 
-The request concerned material connected with prosecution sanction in the INX Media proceedings. The authorities gave specific reasons, including the nature of investigative inputs, witness accounts and evidence contained in the records and the continuing prosecution involving co-accused.
+The request concerned material connected with prosecution sanction in the INX Media proceedings. The First Appellate Authority identified sensitive investigative inputs, witness accounts and evidence in the records, and explained the potential effect of disclosure on the continuing prosecution involving co-accused. The Central Information Commission confirmed the refusal. The Supreme Court accepted the reasons as sufficient in the circumstances of this case.
 
 The Court set aside the High Court's orders directing disclosure and held that the exemption had been correctly invoked on these facts. Paragraphs 7.2–7.5 of the [official judgment](https://www.sci.gov.in/sci-get-pdf/?diary_no=744242025&from=latest_judgements_order&order_date=2026-12-16&type=j) explain that the assessment depends on the facts and requires convincing reasons demonstrating a likely impediment to prosecution. Paragraphs 8–11 deal with the outcome.
 

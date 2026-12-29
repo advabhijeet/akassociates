@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["Service Law", "Pension", "Retirement Benefits", "Interest", "Supreme Court", "Constitutional Law"]
 author: "Chambers of AK"
 published: "2026-12-18T00:00:00+05:30"
-modified: "2026-12-18T00:00:00+05:30"
+modified: "2026-12-29T22:50:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-delayed-pension-interest-retirement-benefits.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-delayed-pension-interest-retirement-benefits-640.jpg"
 imageAlt: "Watercolour editorial illustration depicting a retiree reviewing pension records and a clock"
@@ -25,6 +25,8 @@ The Supreme Court's judgment in *Shyam Lal College (M) v. Amar Nath Gupta and Ot
 
 The dispute concerned a retired lecturer of a constituent college of the University of Delhi. It arose from the application of the 1987 Government Office Memorandum and the University's pension arrangements, including the transition from the Contributory Provident Fund (CPF) to the General Provident Fund (GPF) pension framework.
 
+Under the Office Memorandum dated 1 May 1987 considered in the judgment, eligible employees were deemed to have come under the pension scheme unless they exercised a valid option to remain in the CPF scheme by 30 September 1987. The lecturer's option in February 1988 was outside that deadline and was treated as ineffective. This scheme-specific finding was central to his pension entitlement; it is not a general deadline applicable to other pension schemes.
+
 The lecturer had pursued his pension entitlement before retirement. On retiring in 2016, he was paid retirement benefits under the CPF arrangement despite the legal position governing his entitlement to the pension scheme. He objected to that payment and sought reversal of the credit. The subsequent process involved refunding the CPF amount with interest and receiving pension arrears.
 
 The Delhi High Court's Division Bench awarded interest at 6% per annum on the arrears from 1 November 2016 until payment. The College and University challenged that direction. The Supreme Court dismissed both appeals, leaving the award intact. It treated the prolonged denial of pension and the circumstances of the parties' reciprocal adjustments as relevant to compensation. See paragraphs 8, 11.1 and 17–24 of the [official judgment](https://api.sci.gov.in/supremecourt/2024/55476/55476_2024_15_1501_77239_Judgement_16-Dec-2026.pdf).
@@ -33,7 +35,7 @@ The Delhi High Court's Division Bench awarded interest at 6% per annum on the ar
 
 The starting point is the applicable pension framework. A statute, service rule, pension scheme, government instruction or other binding instrument may prescribe interest or govern how a delayed payment is to be dealt with. Obtain the version that applied to the employee and the particular benefit; rules for pension, gratuity, provident fund and other retirement dues may differ.
 
-At paragraph 18 of the judgment, the Supreme Court discussed its earlier decision in *S.K. Dua v. State of Haryana*, (2008) 3 SCC 44. The absence of a specific rule or instruction providing for interest need not, by itself, defeat a claim based on constitutional rights under Part III, including Articles 14, 19 and 21.
+At paragraph 18 of the judgment, the Supreme Court discussed *S.K. Dua v. State of Haryana*, (2008) 3 SCC 44. Paragraph 14 of *S.K. Dua* recognised that the absence of a specific statutory rule, administrative instruction or guideline providing for interest need not by itself defeat a claim founded on constitutional rights under Part III, including Articles 14, 19 and 21. The Court remitted that matter for fresh consideration; it did not itself prescribe a fixed rate or finally award interest on those facts.
 
 Paragraph 19 also refers to Section 34 of the Code of Civil Procedure, 1908, which gives courts discretionary authority concerning interest in money decrees. It should not be treated as an automatic pension interest formula or a standalone entitlement to pre-suit interest. The appropriate rate and period depend on the legal basis of the claim, the proceedings and the facts established.
 
@@ -82,6 +84,6 @@ The Supreme Court's December 2026 judgment reinforces that an interest award may
 ## References / Sources
 
 - Supreme Court of India, [*Shyam Lal College (M) v. Amar Nath Gupta and Others*, 2026 INSC 1372](https://api.sci.gov.in/supremecourt/2024/55476/55476_2024_15_1501_77239_Judgement_16-Dec-2026.pdf), 16 December 2026, especially paragraphs 8, 11.1 and 17–24.
-- *S.K. Dua v. State of Haryana*, (2008) 3 SCC 44, as discussed in paragraph 18 of the above Supreme Court judgment.
+- *S.K. Dua v. State of Haryana*, (2008) 3 SCC 44, as discussed in paragraph 18 of the above Supreme Court judgment; paragraph 14 (reported text; original judgment independently unverified).
 - Legislative Department, [Constitution of India](https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf), Part III, Articles 14, 19 and 21; Article 226.
 - India Code, [Code of Civil Procedure, 1908](https://www.indiacode.nic.in/bitstream/123456789/2191/5/190805.pdf), Section 34.
