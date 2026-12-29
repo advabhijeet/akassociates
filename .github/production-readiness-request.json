@@ -1,0 +1,22 @@
+{
+  "approved_commit": "8a90bc7280566d95f3043683495fc661c64fdcc0",
+  "expected_live_release": "c608f64aa3edf2bbf40ff780adc84dc5389586d3",
+  "expected_live_manifest_sha256": "c8999743a2a9c1270123316b48f974ee85d59b86398d1775f4b753b9d63c6865",
+  "expected_ci_manifest_sha256": "021099acdaa79c241e9e388334fe1313d6da12c8210f15dbb92106e13993cf9a",
+  "expected_ci_artifact_sha256": "116edcd3d485ed5161d0bd502b3dc930f38cb447cbe228f5caaa673cbc667554",
+  "expected_canonicals": 137,
+  "expected_articles": 91,
+  "ci_run_id": 52577793244,
+  "ci_artifact_id": 18168172093,
+  "expected_changed_urls": [
+    "https://chambersofak.in/updates/delayed-pension-interest-retirement-benefits.html",
+    "https://chambersofak.in/updates/live-in-relationship-maintenance-spousal-status.html",
+    "https://chambersofak.in/updates/pmla-complaint-pre-cognizance-hearing-bnss.html",
+    "https://chambersofak.in/updates/rti-exemption-criminal-trial-section-8-1-h.html",
+    "https://chambersofak.in/updates/sabarimala-case-9-judge-bench-2026.html",
+    "https://chambersofak.in/updates/special-educator-tet-requirement-india.html",
+    "https://chambersofak.in/updates/uapa-bail-section-43d5-supreme-court-2026.html",
+    "https://chambersofak.in/updates/women-reservation-delimitation-act-2026.html"
+  ],
+  "authorize_deployment": false
+}
