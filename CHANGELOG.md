@@ -1,3 +1,16 @@
+## 29 December 2026 — consolidated documentation reconciliation (candidate)
+
+- Records accepted CAK-34 inventory, administrative reconciliation, assessment, design and isolation checkpoints, and controlled runtime modernisation deferral at 45%; R06.2 implementation remains suspended. Five P1 findings remain open; weekly targeted reviews retained.
+- Records Batch I closure for approved substantive and post-merge reconciliation, historical production evidence limitations and separate indexing and source holds. Batch J scope/identity authentication only; no substantive screening advancement.
+- CAK-05 and CAK-14 remain at 20%; Phase II 26/66 (39.4%); 34 permanent references, next CAK-35. Preserve all 130 controls, 34 holds, 8 January 2027 review gate, existing worktrees, CI and CAK-33 production.
+- Records the recovered 130 individual control statements, 36 additional records and 67 historical advisory dispositions in the specialist maintenance document; original intermediate approval references remain incomplete.
+- Documentation only; candidate acceptance and separate repository integration approval required. No build, release, index or implementation is authorised.
+
+## 28 December 2026 — CAK-33 acceptance and CAK-34 registration
+
+- CAK-33 closed at 100%, PRs #247 and #248; accepted production revision `c48698234a48c0780f3a7c27227c03426fbe7102`. Historical deployment and aggregate live verification retained.
+- CAK-34-R02 documentation PR #249 merged as `618ec0ca91e9df9c7aad1e0e7fb317714bf04d1c` with roadmap blob `24efbf019b71c741ebc22c45ba0d778c42e1d1ab`; documentation only, no new production release.
+
 ## 27 December 2026 — CAK-05 Phase II-I implementation candidate
 
 - Owner accepted six article dispositions and eight targeted amendments; Phase II screening advances to 26/66 (39.4%).
