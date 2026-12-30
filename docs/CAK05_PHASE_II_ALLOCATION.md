@@ -1,6 +1,36 @@
 # CAK-05 Phase II allocation — owner-approved allocation register
 
-## Subsequent accepted screening and deployment checkpoint — 30 December 2026
+## Batch L-R20 — Qualified closure checkpoint (30 December 2026)
+
+Upon separate owner acceptance and documentation integration, Phase II advances to **62/66 (93.94%)**. Four Batch M articles remain uncommenced. All earlier allocations, identities and historical dispositions remain traceable. Batch L scope is ten screened, four amended and six retained qualified. See the current R20 roadmap checkpoint for exact evidence, source qualifications, and holds.
+
+| Batch | Screened | Current disposition upon integration |
+|---|---:|---|
+| F | 6/6 | Prior accepted scope unchanged |
+| G | 8/8 | Prior accepted scope unchanged |
+| H | 6/6 | Prior administrative scope and holds preserved |
+| I | 6/6 | Prior accepted qualified scope unchanged |
+| J | 16/16 | Prior closed scope unchanged |
+| K | 10/10 | Screening accounted; formal closure and deferred observations unchanged |
+| L | 10/10 | Qualified closure; PR #254, R17 52787584460, R18 52791437767 (145 PASS + 8 QUALIFIED, 153/153 executed, 137/137 canonical hashes, 4/4 Markdown); R19 Library reconciliation transferred to CAK-14, no registration or publication |
+| M | 0/4 | Uncommenced; separate scope approval required |
+
+| L reference | Disposition |
+|---|---|
+| L-01 | Retained qualified — Copyright Act/base Rules version hold |
+| L-02 | Retained qualified — interim appeal and merits/status caveat |
+| L-03 | Amended A01/A02/A03; deployed and live verified; Rules/First Schedule gap preserved |
+| L-04 | Retained qualified — trademark examination |
+| L-05 | Amended A01/A02; deployed and live verified; statutory and legacy original gaps and subsequent-order qualifications preserved |
+| L-06 | Amended H01; deployed and live verified; Black Diamond case-status hold remains |
+| L-07 | Retained qualified — trademark registration |
+| L-08 | Retained qualified — trademark renewal/restoration |
+| L-09 | Amended A01; deployed and live verified; Nice 2027 Indian implementation check remains |
+| L-10 | Retained qualified — Companies Act/IBC version and subsequent-order/notification holds |
+
+Group I 19, Phase II 66 and R six reservations unchanged (91 total). CAK-05 and CAK-14 overall milestones remain 20%; all 34 holds, 130 controls, eight OG observations, 40 deferred restricted observations, independent control-plane and source qualifications, five CAK-34 P1 findings, 8 January Library review and portal suspension preserved. No new source IDs or registration/hosting/publication, deployment, rollback or indexing. No claim of complete Batch K closure. Batch M is not commenced by this documentation.
+
+## Prior screening and deployment checkpoint — 30 December 2026 (historical)
 
 The following current status supersedes stale screening/status fields in earlier dated sections and J/K table dispositions only at the batch level. Original article allocation, identity, reservations, detailed legal qualifications and historical records are retained; no per-article legal disposition beyond the verified changed-path crosswalk is inferred.
 
@@ -116,16 +146,16 @@ Focus: Current statutes, subsequent treatment, binding ratio versus pending or c
 Focus: Statutory rules, deadlines, fees, licensing, jurisdiction, insolvency.
 | Ref | Article title (accepted source identity) | Source path | Canonical URL (accepted source identity) | Disposition |
 |---|---|---|---|---|
-| L-01 | Copyright Registration in India: Procedure, Documents, Government Fees and Protection | `astro-site/src/content/articles/copyright-registration-india.md` | https://chambersofak.in/updates/copyright-registration-india.html | Pending |
-| L-02 | Does a Broadcaster’s Music Licence Cover Hotel Rooms? | `astro-site/src/content/articles/hotel-room-tv-music-licence-india.md` | https://chambersofak.in/updates/hotel-room-tv-music-licence-india.html | Pending |
-| L-03 | Patent Registration in India: Eligibility, Application Procedure, Documents and Government Fees | `astro-site/src/content/articles/patent-registration-india.md` | https://chambersofak.in/updates/patent-registration-india.html | Pending |
-| L-04 | Trademark Examination and Objections in India: How to Respond to an Examination Report | `astro-site/src/content/articles/trademark-examination-objection-reply-india.md` | https://chambersofak.in/updates/trademark-examination-objection-reply-india.html | Pending |
-| L-05 | Trademark Infringement and Passing Off in India: Grounds, Remedies, Jurisdiction and Legal Procedure | `astro-site/src/content/articles/trademark-infringement-passing-off-india.md` | https://chambersofak.in/updates/trademark-infringement-passing-off-india.html | Pending |
-| L-06 | Trademark Opposition in India: Procedure, Limitation, Evidence and Government Fees | `astro-site/src/content/articles/trademark-opposition-india.md` | https://chambersofak.in/updates/trademark-opposition-india.html | Pending |
-| L-07 | Trademark Registration in India: Procedure, Documents and Government Fees | `astro-site/src/content/articles/trademark-registration-india.md` | https://chambersofak.in/updates/trademark-registration-india.html | Pending |
-| L-08 | Trademark Renewal and Restoration in India: Validity, Limitation, Procedure and Government Fees | `astro-site/src/content/articles/trademark-renewal-restoration-india.md` | https://chambersofak.in/updates/trademark-renewal-restoration-india.html | Pending |
-| L-09 | Trademark Search and Classification in India: How to Choose the Correct Trademark Class | `astro-site/src/content/articles/trademark-search-classification-india.md` | https://chambersofak.in/updates/trademark-search-classification-india.html | Pending |
-| L-10 | Can a Company Shift Its Registered Office While a Resolution Plan Appeal Is Pending? | `astro-site/src/content/articles/registered-office-shift-pending-insolvency-appeal.md` | https://chambersofak.in/updates/registered-office-shift-pending-insolvency-appeal.html | Pending |
+| L-01 | Copyright Registration in India: Procedure, Documents, Government Fees and Protection | `astro-site/src/content/articles/copyright-registration-india.md` | https://chambersofak.in/updates/copyright-registration-india.html | Retained — qualified |
+| L-02 | Does a Broadcaster’s Music Licence Cover Hotel Rooms? | `astro-site/src/content/articles/hotel-room-tv-music-licence-india.md` | https://chambersofak.in/updates/hotel-room-tv-music-licence-india.html | Retained — qualified |
+| L-03 | Patent Registration in India: Eligibility, Application Procedure, Documents and Government Fees | `astro-site/src/content/articles/patent-registration-india.md` | https://chambersofak.in/updates/patent-registration-india.html | Amended A01/A02/A03 — verified, qualified |
+| L-04 | Trademark Examination and Objections in India: How to Respond to an Examination Report | `astro-site/src/content/articles/trademark-examination-objection-reply-india.md` | https://chambersofak.in/updates/trademark-examination-objection-reply-india.html | Retained — qualified |
+| L-05 | Trademark Infringement and Passing Off in India: Grounds, Remedies, Jurisdiction and Legal Procedure | `astro-site/src/content/articles/trademark-infringement-passing-off-india.md` | https://chambersofak.in/updates/trademark-infringement-passing-off-india.html | Amended A01/A02 — verified, qualified |
+| L-06 | Trademark Opposition in India: Procedure, Limitation, Evidence and Government Fees | `astro-site/src/content/articles/trademark-opposition-india.md` | https://chambersofak.in/updates/trademark-opposition-india.html | Amended H01 — verified; case-status hold |
+| L-07 | Trademark Registration in India: Procedure, Documents and Government Fees | `astro-site/src/content/articles/trademark-registration-india.md` | https://chambersofak.in/updates/trademark-registration-india.html | Retained — qualified |
+| L-08 | Trademark Renewal and Restoration in India: Validity, Limitation, Procedure and Government Fees | `astro-site/src/content/articles/trademark-renewal-restoration-india.md` | https://chambersofak.in/updates/trademark-renewal-restoration-india.html | Retained — qualified |
+| L-09 | Trademark Search and Classification in India: How to Choose the Correct Trademark Class | `astro-site/src/content/articles/trademark-search-classification-india.md` | https://chambersofak.in/updates/trademark-search-classification-india.html | Amended A01 — verified, qualified |
+| L-10 | Can a Company Shift Its Registered Office While a Resolution Plan Appeal Is Pending? | `astro-site/src/content/articles/registered-office-shift-pending-insolvency-appeal.md` | https://chambersofak.in/updates/registered-office-shift-pending-insolvency-appeal.html | Retained — qualified |
 ## M — Supporting guides and authority reconciliation (P3)
 Focus: Consistency, primary sources, practical accuracy, avoid duplication.
 | Ref | Article title (accepted source identity) | Source path | Canonical URL (accepted source identity) | Disposition |
