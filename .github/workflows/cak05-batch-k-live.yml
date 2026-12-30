@@ -1,0 +1,62 @@
+name: CAK05 Batch K independent public live acceptance (R04)
+on:
+  push:
+    branches: [audit/cak05-batch-k-live-20261230]
+    paths: ['.github/workflows/cak05-batch-k-live.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cak05-batch-k-r04-public-audit
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.repository == 'advabhijeet/akassociates' && github.ref == 'refs/heads/audit/cak05-batch-k-live-20261230' && github.event_name == 'push' && github.event.created == false && github.event.deleted == false && github.event.forced == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact candidate and protected source branch
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=8a90bc7280566d95f3043683495fc661c64fdcc0
+          test "$(jq -er .before "$GITHUB_EVENT_PATH")" = "$base"
+          test "$(jq -er .after "$GITHUB_EVENT_PATH")" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git show -s --format=%P HEAD | wc -w)" = 1
+          test "$(git rev-parse "$base^{tree}")" = 612906469b61cd6f70b50ad7ef89ad77eabb7f92
+          test "$(git rev-list --count "$base..HEAD")" = 1
+          test "$(git diff --name-status --no-renames "$base" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' '.github/workflows/cak05-batch-k-live.yml' 'tools/cak05-k-r10-public/audit.mjs' 'tools/cak05-k-r10-public/inputs.json' | LC_ALL=C sort)"
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$base"
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          printf '%s  %s\n' 'f847e4bf23be0b58a697c0120a83796934a4c261b458b84a3a2a9d6aad8e465e' 'tools/cak05-k-r10-public/audit.mjs' 'eb63f06d2420c6d2db258b996abd8c088d90f9a4d9932c9da08581fca5848747' 'tools/cak05-k-r10-public/inputs.json' | sha256sum -c -
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Offline review and synthetic assertions
+        run: |
+          node tools/cak05-k-r10-public/audit.mjs --review
+          node tools/cak05-k-r10-public/audit.mjs --self-test
+      - name: Execute authorized independent public audit (GET and HEAD only)
+        env:
+          CAK_PUBLIC_PREFLIGHT: verified
+        run: node tools/cak05-k-r10-public/audit.mjs --live-public
+      - name: Verify source and audit branch did not drift
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = 8a90bc7280566d95f3043683495fc661c64fdcc0
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.preflight.outcome == 'success'
+        with:
+          name: cak05-k-r04-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tools/cak05-k-r10-public/public-audit-result-*/
+          retention-days: 7
+          if-no-files-found: error
