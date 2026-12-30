@@ -1,0 +1,117 @@
+{
+  "candidate": "ae51292870e2f1b44faeff1d6e57aee8c7eab36c",
+  "tree": "ea0f3eed67605d91e994cc23281d6de90e4b468a",
+  "manifestSha": "803924511a5dc43760320c3aec008ad3d5d35d46dbc54cca7334e3f98ee766ce",
+  "origin": "https://chambersofak.in",
+  "articles": [
+    {
+      "id": "M01",
+      "path": "updates/msme-documents-checklist.html",
+      "blob": "8f64cbc861c1a84de214e99c17abdf0a21c34d94",
+      "htmlSha": "8ee94bfecf57dc8ceae08e93b847a1f3fee42ac85062c7f94464bd517551e902",
+      "published": "2026-05-05",
+      "modified": "2026-12-31T00:00:00+05:30",
+      "paragraphCount": 22,
+      "groups": [
+        {
+          "id": "M01-A01",
+          "indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "M01-A02",
+          "indices": [
+            6,
+            7,
+            11,
+            12
+          ]
+        },
+        {
+          "id": "M01-A03",
+          "indices": [
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "path": "updates/non-reportable-judgments-online-publication-case-brief.html",
+      "blob": "ce9922d02dc75c49bdefea6865ff0de3322b2855",
+      "htmlSha": "dd03e18c51fff8358d336b6c05ca06e474e1555260168e231acbbe75029b7756",
+      "published": "2026-05-08",
+      "modified": "2026-12-31T00:00:00+05:30",
+      "paragraphCount": 29,
+      "groups": [
+        {
+          "id": "M04-A01",
+          "indices": [
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "id": "M04-A02",
+          "indices": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "id": "M04-A03",
+          "indices": [
+            24,
+            25,
+            26
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "NBCC",
+      "url": "https://api.sci.gov.in/supremecourt/2022/24558/24558_2022_12_1501_58501_Judgement_10-Jan-2025.pdf",
+      "pdf": true
+    },
+    {
+      "id": "Sonali Power",
+      "url": "https://api.sci.gov.in/supremecourt/2024/5361/5361_2024_7_1501_62435_Judgement_17-Jul-2025.pdf",
+      "pdf": true
+    },
+    {
+      "id": "MSME ODR",
+      "url": "https://odr.msme.gov.in/",
+      "pdf": false
+    },
+    {
+      "id": "eGazette",
+      "url": "https://egazette.gov.in/",
+      "pdf": false
+    }
+  ],
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
