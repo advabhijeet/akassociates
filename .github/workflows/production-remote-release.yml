@@ -1,13 +1,13 @@
-name: Manually requested production release
+name: CAK-05 L-R14 credential-free measurement only
 on:
   push:
-    branches: [ops/production-release, 'ops/production-readiness/**']
-    paths: ['.github/production-release-request.json', '.github/production-readiness-request.json']
+    branches: ['ops/production-readiness/cak05-l-r14-measurement']
+    paths: ['.github/production-readiness-request.json']
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: chambers-of-ak-production-remote
+  group: chambers-of-ak-l-r14-measurement
   cancel-in-progress: false
 env:
   WRANGLER_SEND_METRICS: 'false'
@@ -45,9 +45,85 @@ env:
     c=json.loads(pathlib.Path('wrangler.production.jsonc').read_bytes())
     assert c=={'name':'chambers-of-ak-production','account_id':'0a7afd23d15b4dd57a315e35331e510b','main':'deployment/production-worker.mjs','compatibility_date':'2026-11-26','workers_dev':False,'assets':{'directory':'dist-production','binding':'ASSETS','html_handling':'none','not_found_handling':'none','run_worker_first':True},'preview_urls':False}, 'Worker configuration drift'
     print('Exact CI manifest, all canonical payload hashes, feed count and Worker configuration verified')
+  DRY_RUN_VERIFY_PY: |
+    """Proposed R10-B03 verifier; not integrated. Python 3 standard library only."""
+    import hashlib, json, pathlib, re, sys
+    from datetime import datetime
+    
+    WORKER = 'chambers-of-ak-production'
+    PATHS = {'README.md', 'production-worker.js', 'production-worker.js.map'}
+    PREFIX = f'This folder contains the built output assets for the worker "{WORKER}" generated at '.encode('ascii')
+    STAMP = re.compile(rb'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z')
+    NORMAL_STAMP = b'1970-01-01T00:00:00.000Z'
+    SCHEME = 'wrangler-4.177.0-readme-timestamp-v1'
+    
+    def require(condition, message):
+        if not condition:
+            raise ValueError(message)
+    
+    def sha(data):
+        return hashlib.sha256(data).hexdigest()
+    
+    def serialize(rows):
+        return (json.dumps(rows, ensure_ascii=False, separators=(',', ':'), sort_keys=True)+'\n').encode('utf-8')
+    
+    def normalize_readme(data):
+        require(len(data) == 126 and data.startswith(PREFIX) and data.endswith(b'.'), 'README template mismatch')
+        stamp = data[len(PREFIX):-1]
+        require(STAMP.fullmatch(stamp) is not None, 'README timestamp format mismatch')
+        try:
+            dt = datetime.fromisoformat(stamp.decode('ascii').replace('Z', '+00:00'))
+        except ValueError as exc:
+            raise ValueError('Invalid README timestamp') from exc
+        require(dt.isoformat(timespec='milliseconds').replace('+00:00','Z').encode('ascii') == stamp, 'Noncanonical timestamp')
+        return PREFIX + NORMAL_STAMP + b'.', stamp.decode('ascii')
+    
+    def verify(root):
+        root = pathlib.Path(root)
+        require(not root.is_symlink() and root.is_dir(), 'Invalid dry-run root')
+        actual = {p.name for p in root.iterdir()}
+        require(actual == PATHS, f'Dry-run path set mismatch: {actual ^ PATHS}')
+        raw, norm = [], []
+        for p in sorted(root.iterdir(), key=lambda x:x.name):
+            require(not p.is_symlink() and p.is_file(), f'Non-regular output: {p.name}')
+            data = p.read_bytes()
+            require(bool(data), f'Empty output: {p.name}')
+            raw.append({'path':p.name,'bytes':len(data),'sha256':sha(data)})
+            if p.name=='README.md':
+                normalized, stamp=normalize_readme(data)
+            else:
+                normalized=data
+            norm.append({'path':p.name,'bytes':len(normalized),'sha256':sha(normalized)})
+        return {'scheme':SCHEME,'timestamp':stamp,'raw':raw,'normalized':norm,'raw_sha256':sha(serialize(raw)),'normalized_sha256':sha(serialize(norm))}
+    
+    if __name__ == '__main__':
+        if len(sys.argv) not in (2,3):
+            raise SystemExit('Usage: verify_dry_run.py OUTDIR [EXPECTED_NORMALIZED_SHA256]')
+        result=verify(sys.argv[1])
+        if len(sys.argv)==3:
+            require(result['normalized_sha256']==sys.argv[2], 'Normalized fingerprint mismatch')
+        print(json.dumps(result,indent=2))
+  DRY_RUN_EVIDENCE_PY: |
+    import hashlib,json,pathlib,sys
+    from datetime import datetime
+    e=pathlib.Path(sys.argv[1]); stem=sys.argv[2]; q=json.loads((e/'request.json').read_bytes())
+    prefix=e/stem
+    result=json.loads(pathlib.Path(str(prefix)+'-verification.json').read_bytes())
+    raw=pathlib.Path(str(prefix)+'-inventory.json').read_bytes()
+    norm=pathlib.Path(str(prefix)+'-normalized-inventory.json').read_bytes()
+    encode=lambda rows:(json.dumps(rows,ensure_ascii=False,separators=(',',':'),sort_keys=True)+'\n').encode()
+    sha=lambda data:hashlib.sha256(data).hexdigest()
+    assert result['scheme']==q['dry_run_fingerprint_scheme']
+    assert encode(result['raw'])==raw and sha(raw)==result['raw_sha256']
+    assert encode(result['normalized'])==norm and sha(norm)==result['normalized_sha256']
+    bounds=json.loads(pathlib.Path(str(prefix)+'-window.json').read_bytes())
+    dt=lambda x:datetime.fromisoformat(x.replace('Z','+00:00'))
+    assert dt(bounds['start'])<=dt(result['timestamp'])<=dt(bounds['end']), 'README timestamp outside captured run window'
+    assert result['raw']!=result['normalized'], 'Expected non-normalized timestamp'
+    print('Raw and normalized inventories, measured fingerprint and timestamp window verified')
 jobs:
   verify:
-    if: github.ref == 'refs/heads/ops/production-release' || startsWith(github.ref, 'refs/heads/ops/production-readiness/')
+    if: github.ref == 'refs/heads/ops/production-readiness/cak05-l-r14-measurement' && github.event.created == false && github.event.forced == false && github.event.deleted == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -70,11 +146,8 @@ jobs:
           set -euo pipefail
           e="$RUNNER_TEMP/release-evidence"; mkdir -p "$e"
           # A readiness request can never authorize deployment, even if it contains deployment fields.
-          case "$GITHUB_REF" in
-            refs/heads/ops/production-release) mode=deploy; request=.github/production-release-request.json ;;
-            refs/heads/ops/production-readiness/*) mode=readiness; request=.github/production-readiness-request.json ;;
-            *) exit 1 ;;
-          esac
+          test "$GITHUB_REF" = "refs/heads/ops/production-readiness/cak05-l-r14-measurement"
+          mode=readiness; request=.github/production-readiness-request.json
           # Reject branch creation, forced updates, multi-path pushes and replays.
           before=$(jq -er '.before | select(test("^[a-f0-9]{40}$") and .!="0000000000000000000000000000000000000000")' "$GITHUB_EVENT_PATH")
           test "$(jq -er .after "$GITHUB_EVENT_PATH")" = "$GITHUB_SHA"
@@ -85,20 +158,10 @@ jobs:
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
           cp "$request" "$e/request.json"
           python3 - "$e/request.json" "$mode" <<'PY'
-          import json,re,sys
+          import json,sys
           q=json.load(open(sys.argv[1])); mode=sys.argv[2]
-          def valid(key,pat): assert isinstance(q.get(key),str) and re.fullmatch(pat,q[key]), key
-          for k in ('approved_commit','expected_live_release'): valid(k,r'[a-f0-9]{40}')
-          assert q['approved_commit']!=q['expected_live_release']
-          for k in ('expected_live_manifest_sha256','expected_ci_manifest_sha256','expected_ci_artifact_sha256'): valid(k,r'[a-f0-9]{64}')
-          for k in ('expected_canonicals','expected_articles','ci_run_id','ci_artifact_id'): assert type(q.get(k)) is int and q[k]>0,k
-          urls=q.get('expected_changed_urls'); assert isinstance(urls,list) and urls and len(set(urls))==len(urls) and all(isinstance(u,str) and u.startswith('https://chambersofak.in/') for u in urls)
-          if mode=='deploy':
-              assert q.get('authorize_deployment') is True
-              valid('expected_payload_sha256',r'[a-f0-9]{64}')
-              valid('expected_dry_run_sha256',r'[a-f0-9]{64}')
-              for k in ('expected_payload_files','expected_payload_bytes'): assert type(q.get(k)) is int and q[k]>0,k
-              for k in ('expected_active_deployment','expected_active_version'): valid(k,r'[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}')
+          expected=json.loads("{\"approved_commit\":\"07ce873cba7310a2577673e0d92b04867a08eb54\",\"expected_live_release\":\"8a90bc7280566d95f3043683495fc661c64fdcc0\",\"expected_live_manifest_sha256\":\"021099acdaa79c241e9e388334fe1313d6da12c8210f15dbb92106e13993cf9a\",\"expected_ci_manifest_sha256\":\"90cd86fd72fcb7ad9dcda75c9b7e3deea58cc93666c89b9a1c66c62f36bf7e1d\",\"expected_ci_artifact_sha256\":\"0028a7d2c57e3a0610009c1a59be0a790f09450601b720a7c555f9f3747c7b1f\",\"expected_canonicals\":137,\"expected_articles\":91,\"ci_run_id\":52766600412,\"ci_artifact_id\":18246084631,\"expected_changed_urls\":[\"https://chambersofak.in/updates/patent-registration-india.html\",\"https://chambersofak.in/updates/trademark-infringement-passing-off-india.html\",\"https://chambersofak.in/updates/trademark-opposition-india.html\",\"https://chambersofak.in/updates/trademark-search-classification-india.html\"],\"authorize_deployment\":false,\"dry_run_fingerprint_scheme\":\"wrangler-4.177.0-readme-timestamp-v1\"}")
+          assert mode=='readiness' and q==expected and q.get('authorize_deployment') is False, 'Exact measurement-only request required'
           PY
           target=$(jq -er .approved_commit "$request"); baseline=$(jq -er .expected_live_release "$request")
           test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$target"
@@ -148,6 +211,8 @@ jobs:
           set -euo pipefail
           e="$RUNNER_TEMP/release-evidence"
           test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git rev-parse HEAD^{tree})" = 9c11b05f07e0fcd187f340d9e8e8ce051bad4022
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CLOUDFLARE_API_KEY:-}"
           test "$(node --version)" = v22.23.4; test "$(npm --version)" = 10.9.9
           npm ci --no-audit --no-fund
           npm run build:production
@@ -155,15 +220,18 @@ jobs:
           python3 -c "$INVENTORY_PY" dist-production > "$e/payload.json"
           payload=$(sha256sum "$e/payload.json" | cut -d' ' -f1)
           jq -n --arg sha "$payload" --argjson count "$(jq length "$e/payload.json")" --argjson bytes "$(jq '[.[].bytes]|add' "$e/payload.json")" '{sha256:$sha,files:$count,bytes:$bytes}' > "$e/payload-summary.json"
-          if test "$MODE" = deploy; then
-            jq -e --slurpfile q "$e/request.json" '.sha256==$q[0].expected_payload_sha256 and .files==$q[0].expected_payload_files and .bytes==$q[0].expected_payload_bytes' "$e/payload-summary.json" >/dev/null
-          fi
           test "$(npx --yes wrangler@4.177.0 --version | tail -n1 | tr -d '\r')" = 4.177.0
-          npx --yes wrangler@4.177.0 deploy --config wrangler.production.jsonc --dry-run --outdir "$RUNNER_TEMP/wrangler-dry-run" 2>&1 | tee "$e/dry-run.log"
-          python3 -c "$INVENTORY_PY" "$RUNNER_TEMP/wrangler-dry-run" > "$e/dry-run-inventory.json"
-          if test "$MODE" = deploy; then
-            test "$(sha256sum "$e/dry-run-inventory.json" | cut -d' ' -f1)" = "$(jq -er .expected_dry_run_sha256 "$e/request.json")"
-          fi
+          out="$RUNNER_TEMP/wrangler-dry-run"; test ! -e "$out"
+          started=$(python3 -c 'from datetime import datetime,timezone; print(datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00","Z"))')
+          npx --yes wrangler@4.177.0 deploy --config wrangler.production.jsonc --dry-run --outdir "$out" 2>&1 | tee "$e/dry-run.log"
+          ended=$(python3 -c 'from datetime import datetime,timezone; print(datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00","Z"))')
+          cp -a "$out" "$e/dry-run-raw"
+          jq -n --arg start "$started" --arg end "$ended" '{start:$start,end:$end}' > "$e/dry-run-window.json"
+          python3 -c "$INVENTORY_PY" "$out" > "$e/dry-run-inventory.json"
+          python3 -c "$DRY_RUN_VERIFY_PY" "$out" > "$e/dry-run-verification.json"
+          jq -cS '.normalized' "$e/dry-run-verification.json" > "$e/dry-run-normalized-inventory.json"
+          python3 -c "$DRY_RUN_EVIDENCE_PY" "$e" dry-run
+          python3 -c "$DRY_RUN_VERIFY_PY" "$e/dry-run-raw" | cmp - "$e/dry-run-verification.json"
           python3 -c "$INVENTORY_PY" dist-production | cmp - "$e/payload.json"
           git diff --exit-code; git diff --cached --exit-code
           printf 'payload=%s\n' "$payload" >> "$GITHUB_OUTPUT"
@@ -171,128 +239,6 @@ jobs:
         id: upload
         if: always()
         with:
-          name: production-readiness-${{ github.run_id }}-${{ github.run_attempt }}
+          name: production-measurement-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/release-evidence/
           if-no-files-found: error
-  deploy:
-    needs: verify
-    # Both branch and verified request mode are required. No readiness branch can reach this job.
-    if: github.ref == 'refs/heads/ops/production-release' && needs.verify.result == 'success' && needs.verify.outputs.mode == 'deploy'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment:
-      name: production-remote
-      url: https://chambersofak.in
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ needs.verify.outputs.target }}
-          path: candidate
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.23.4'
-      - name: Verify evidence transfer and repeat exact build and dry-run
-        working-directory: candidate/astro-site
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TARGET: ${{ needs.verify.outputs.target }}
-          BASELINE: ${{ needs.verify.outputs.baseline }}
-          EVIDENCE_ID: ${{ needs.verify.outputs.evidence_id }}
-          EVIDENCE_DIGEST: ${{ needs.verify.outputs.evidence_digest }}
-          PAYLOAD: ${{ needs.verify.outputs.payload }}
-        run: |
-          set -euo pipefail
-          e="$RUNNER_TEMP/release-evidence"; mkdir -p "$e"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$EVIDENCE_ID/zip" > "$RUNNER_TEMP/readiness.zip"
-          test "$(sha256sum "$RUNNER_TEMP/readiness.zip" | cut -d' ' -f1)" = "${EVIDENCE_DIGEST#sha256:}"
-          python3 - "$RUNNER_TEMP/readiness.zip" "$e" <<'PY'
-          import pathlib,sys,zipfile
-          expected={'request.json','live-before.json','ci-run.json','ci-artifact.json','ci.zip','ci-manifest.json','canonical-delta.json','payload.json','payload-summary.json','dry-run.log','dry-run-inventory.json'}
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              assert len(z.namelist())==len(expected) and set(z.namelist())==expected and z.testzip() is None
-              for n in expected: (pathlib.Path(sys.argv[2])/n).write_bytes(z.read(n))
-          PY
-          test "$(jq -er .authorize_deployment "$e/request.json")" = true
-          test "$(jq -er .approved_commit "$e/request.json")" = "$TARGET"
-          test "$(jq -er .expected_live_release "$e/request.json")" = "$BASELINE"
-          test "$(git rev-parse HEAD)" = "$TARGET"
-          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$TARGET"
-          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = "$GITHUB_SHA"
-          curl -fsS --max-time 25 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json | cmp - "$e/live-before.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$(jq -er .ci_run_id "$e/request.json")" | jq -e --arg sha "$TARGET" '.head_sha==$sha and .head_branch=="astro-migration" and .event=="push" and .conclusion=="success" and .path==".github/workflows/production-candidate.yml"' >/dev/null
-          test "$(node --version)" = v22.23.4; test "$(npm --version)" = 10.9.9
-          npm ci --no-audit --no-fund
-          npm run build:production
-          python3 -c "$VERIFY_BUILD_PY" "$e"
-          python3 -c "$INVENTORY_PY" dist-production > "$e/payload-rebuild.json"
-          cmp "$e/payload-rebuild.json" "$e/payload.json"
-          test "$(sha256sum "$e/payload-rebuild.json" | cut -d' ' -f1)" = "$PAYLOAD"
-          test "$PAYLOAD" = "$(jq -er .expected_payload_sha256 "$e/request.json")"
-          test "$(npx --yes wrangler@4.177.0 --version | tail -n1 | tr -d '\r')" = 4.177.0
-          npx --yes wrangler@4.177.0 deploy --config wrangler.production.jsonc --dry-run --outdir "$RUNNER_TEMP/wrangler-dry-run" 2>&1 | tee "$e/dry-run-rebuild.log"
-          python3 -c "$INVENTORY_PY" "$RUNNER_TEMP/wrangler-dry-run" > "$e/dry-run-rebuild-inventory.json"
-          cmp "$e/dry-run-rebuild-inventory.json" "$e/dry-run-inventory.json"
-          test "$(sha256sum "$e/dry-run-rebuild-inventory.json" | cut -d' ' -f1)" = "$(jq -er .expected_dry_run_sha256 "$e/request.json")"
-          python3 -c "$INVENTORY_PY" dist-production | cmp - "$e/payload.json"
-          git diff --exit-code; git diff --cached --exit-code
-      - name: Verify active deployment and preserve immediate rollback identity
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          e="$RUNNER_TEMP/release-evidence"; test -n "$CLOUDFLARE_API_TOKEN"
-          endpoint=https://api.cloudflare.com/client/v4/accounts/0a7afd23d15b4dd57a315e35331e510b/workers/scripts/chambers-of-ak-production
-          curl -fsS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments" | jq '{success, result:{deployments:[.result.deployments[0] | {id, versions:[.versions[] | {version_id,percentage}]}]}}' > "$e/deployments-before.json"
-          jq -e --arg d "$(jq -er .expected_active_deployment "$e/request.json")" --arg v "$(jq -er .expected_active_version "$e/request.json")" '.success==true and .result.deployments[0].id==$d and (.result.deployments[0].versions|length)==1 and .result.deployments[0].versions[0].version_id==$v and .result.deployments[0].versions[0].percentage==100' "$e/deployments-before.json" >/dev/null
-          version=$(jq -er .expected_active_version "$e/request.json")
-          curl -fsS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/versions/$version" | jq '{success,result:{id:.result.id}}' > "$e/rollback-version.json"
-          jq -e --arg v "$version" '.success==true and .result.id==$v' "$e/rollback-version.json" >/dev/null
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: production-pre-deploy-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/release-evidence/
-          if-no-files-found: error
-      - name: Deploy exact authorized candidate once
-        working-directory: candidate/astro-site
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: '0a7afd23d15b4dd57a315e35331e510b'
-          TARGET: ${{ needs.verify.outputs.target }}
-        run: |
-          set -euo pipefail
-          e="$RUNNER_TEMP/release-evidence"; test -n "$CLOUDFLARE_API_TOKEN"
-          test "$GITHUB_REF" = refs/heads/ops/production-release
-          test "$(git rev-parse HEAD)" = "$TARGET"
-          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$TARGET"
-          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = "$GITHUB_SHA"
-          curl -fsS --max-time 25 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json | cmp - "$e/live-before.json"
-          endpoint=https://api.cloudflare.com/client/v4/accounts/0a7afd23d15b4dd57a315e35331e510b/workers/scripts/chambers-of-ak-production
-          curl -fsS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments" | jq '{success, result:{deployments:[.result.deployments[0] | {id, versions:[.versions[] | {version_id,percentage}]}]}}' > "$e/deployments-final-before.json"
-          jq -e --arg d "$(jq -er .expected_active_deployment "$e/request.json")" --arg v "$(jq -er .expected_active_version "$e/request.json")" '.success==true and .result.deployments[0].id==$d and (.result.deployments[0].versions|length)==1 and .result.deployments[0].versions[0].version_id==$v and .result.deployments[0].versions[0].percentage==100' "$e/deployments-final-before.json" >/dev/null
-          python3 -c "$INVENTORY_PY" dist-production | cmp - "$e/payload.json"
-          npx --yes wrangler@4.177.0 deploy --config wrangler.production.jsonc 2>&1 | tee "$e/deploy.log"
-      - name: Confirm release marker and record active deployment (no indexing)
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          e="$RUNNER_TEMP/release-evidence"; matched=false
-          for i in $(seq 1 30); do
-            if curl -fsS --max-time 15 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json -o "$e/live-after.json" && cmp -s "$e/live-after.json" "$e/ci-manifest.json"; then matched=true; break; fi
-            sleep 10
-          done
-          endpoint=https://api.cloudflare.com/client/v4/accounts/0a7afd23d15b4dd57a315e35331e510b/workers/scripts/chambers-of-ak-production
-          curl -fsS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments" | jq '{success, result:{deployments:[.result.deployments[0] | {id, versions:[.versions[] | {version_id,percentage}]}]}}' > "$e/deployments-after.json"
-          deployed=$(sed -nE 's/.*Current Version ID: ([a-f0-9-]{36}).*/\1/p' "$e/deploy.log")
-          test "$(printf '%s' "$deployed" | grep -Ec '^[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}$')" = 1
-          jq -e --arg new "$deployed" --arg old "$(jq -er .expected_active_version "$e/request.json")" '.success==true and (.result.deployments[0].versions|length)==1 and .result.deployments[0].versions[0].version_id==$new and $new!=$old and .result.deployments[0].versions[0].percentage==100' "$e/deployments-after.json" >/dev/null
-          test "$matched" = true
-          echo 'Exact manifest now visible. Independent live audit required. No indexing or rollback initiated.'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: production-release-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/release-evidence/
-          if-no-files-found: warn
-# No automatic rollback, indexing, Library registration, or portal changes.
