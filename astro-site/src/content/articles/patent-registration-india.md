@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["IPR", "Patent", "Patent Application", "Patent Registration", "Patent Examination", "Intellectual Property"]
 author: "Chambers of AK"
 published: "2026-12-06T00:00:00+05:30"
-modified: "2026-12-06T00:00:00+05:30"
+modified: "2026-12-30T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-patent-registration-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-patent-registration-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of an invention prototype, engineering drawings, patent specifications and application records"
@@ -39,13 +39,13 @@ Sections 2(1)(j), 2(1)(ja), 2(1)(ac) and 2(1)(l) set out important substantive r
 
 A working prototype may help document the invention, but a prototype alone neither proves patentability nor replaces the specification. Patent claims should be assessed against the prior art, not merely the commercial description of a product.
 
-## Inventions excluded under Sections 3 and 4
+## Excluded inventions and the special position under Section 4
 
 Section 3 identifies subject matter that does not constitute an invention for the purposes of the Act. Examples include the discovery of a scientific principle or naturally occurring substance, methods of agriculture or horticulture, specified methods of treatment, and mathematical or business methods, computer programmes per se and algorithms under Section 3(k).
 
 Other exclusions cover specified arrangements of known devices, traditional knowledge, certain biological subject matter and the mere discovery of a new form of a known substance without the requisite enhancement of known efficacy under Section 3(d). The precise statutory conditions matter.
 
-Section 4 separately excludes inventions relating to atomic energy within the scope of the statutory prohibition.
+With effect from 24 December 2026, substituted Section 4 permits patents relating to nuclear energy subject to the Patents Act, 1970 and Section 38 of the Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India Act, 2025. Section 38 limits such patentability to peaceful uses of nuclear energy and radiation and excludes inventions falling within Section 3(5) of that Act or considered sensitive or to have national security implications by the Central Government. Section 38(5) also requires prior communication to the Central Government before third-party disclosure in the circumstances specified there. Obtain a case-specific assessment of the applicable restrictions before disclosure or filing.
 
 A software-related invention requires a claim-specific assessment under Section 3(k) and the applicable examination framework. Merely describing software as artificial intelligence, a technical platform or a computer-implemented invention does not resolve patentability. Copyright may separately protect qualifying source code; see [Copyright Registration in India](/updates/copyright-registration-india.html).
 
@@ -152,7 +152,7 @@ Publication does not automatically initiate substantive examination. Section 11B
 
 The ordinary calculation uses the earlier of the applicable filing or priority date. Rule 24B(1)(vi) preserves the earlier regime for applications filed before commencement of the 2024 amendment. Divisional applications, secrecy directions and other special cases require a separate calculation.
 
-If the request is not made within the prescribed period, Section 11B(4) provides for the application to be treated as withdrawn. Do not rely on an assumption that a missed deadline can automatically be restored.
+If a request for examination is not made within the applicable prescribed period, the application is treated as withdrawn under Section 11B(4). Maintain an independently verified deadline calendar reflecting the applicable transitional rules. An outdated software reminder, administrative mistake or an intention to pursue the application does not automatically establish entitlement to restoration. Any request under Rule 138 must satisfy the applicable requirements and time limits.
 
 Rule 24C permits expedited examination for specified eligible applicants or circumstances. Eligibility for the lower filing fee does not necessarily mean eligibility for expedited examination. Check the rule, supporting documents, publication requirements and Form 18A before requesting it.
 
@@ -245,7 +245,7 @@ For the broader statutory and professional framework, see the [Intellectual Prop
 
 ## Primary references
 
-- [Patents Act, 1970 — India Code](https://www.indiacode.nic.in/handle/123456789/1392): Sections 2–4, 6–11B, 12–15, 21, 25, 29–40, 43, 48, 53, 57–62, 68–69, 117A, 118, 125–132, 142 and 146. Consult the [consolidated text including the 2026 amendment](https://www.indiacode.nic.in/bitstream/123456789/1392/1/a197039.pdf).
+- [Patents Act, 1970 — India Code](https://www.indiacode.nic.in/handle/123456789/1392): Sections 2–4, 6–11B, 12–15, 21, 25, 29–40, 43, 48, 53, 57–62, 68–69, 117A, 118, 125–132, 142 and 146. Consult the [official consolidated Patents Act incorporating amendments through 24 December 2026](https://www.ipindia.gov.in/storage/uploads/docs-operator/e9efc560-1634-49cc-a437-cc4abad2a9b3.pdf), the [SHANTI Act, 2025, Section 38 and Third Schedule](https://cdnbbsr.s3waas.gov.in/s35b8e4fd39d9786228649a8a8bec4e008/uploads/2026/06/20260605195774330.pdf), and [S.O. 6935(E), dated 24 December 2026](https://egazette.gov.in/WriteReadData/2026/279053.pdf), bringing that Act into force.
 - [Patents Rules, 2003 — IP India](https://ipindia.gov.in/acts/patent-rules-2003): Rules 7, 10, 12, 13, 24, 24A–24C, 29A, 55, 71, 80, 131 and 138.
 - [Patent rules and amendment notifications](https://ipindia.gov.in/resource/patents-resources-rules).
 - [Rule 24B — examination and transitional deadline](https://www.ipindia.gov.in/acts/patent-rules-2003/rule-24b).
