@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["IPR", "Trademark", "Trademark Registration", "Trademark Search", "Nice Classification", "Brand Protection"]
 author: "Chambers of AK"
 published: "2026-12-05T00:00:00+05:30"
-modified: "2026-12-05T00:00:00+05:30"
+modified: "2026-12-30T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-search-classification-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-search-classification-india-640.jpg"
 imageAlt: "Watercolour illustration of a trademark search screen, magnifying glass, classification folders and application documents"
@@ -19,7 +19,7 @@ draft: false
 
 Before applying to register a trademark in India, identify the goods and services for which the mark is used or genuinely intended to be used, select the relevant Nice classes, and search for potentially conflicting marks. A search with no exact match does not establish that a proposed mark is available for registration or safe to use.
 
-Section 7 of the Trade Marks Act, 1999 and Rule 20 of the Trade Marks Rules, 2017 govern classification. As at 5 December 2026, the applicable Nice edition is NCL(13-2026), effective from 1 January 2026.
+Section 7 of the Trade Marks Act, 1999 and Rule 20 of the Trade Marks Rules, 2017 govern classification. NCL(13-2026) applies through 31 December 2026. WIPO's next version, NCL(13-2027), enters into force on 1 January 2027. For filing, consult the version applicable on the filing date and the Registry's current classification resources.
 
 ## What is a trademark class?
 
@@ -62,7 +62,7 @@ Consider visual, phonetic and conceptual similarity, overall commercial impressi
 
 ## Common trademark classes for businesses
 
-The following examples illustrate selected classes, not their exhaustive official headings. Consult the [2026 Nice Classification](https://nclpub.wipo.int/enfr/?lang=en&menulang=en&notion=class_headings&version=20260101) for exact terms and explanatory notes.
+The following examples illustrate selected classes using the 2026 version and do not reproduce exhaustive official headings. For current filing, consult [WIPO’s official Nice Classification](https://www.wipo.int/en/web/classification-nice/index) and select the applicable version for exact terms and explanatory notes.
 
 | Class | Illustrative goods or services |
 | --- | --- |
@@ -157,6 +157,8 @@ For the separate trademark search certificate required for qualifying commercial
 - [Official trademark search directory](https://ipindia.gov.in/trade-marks-before-you-apply-search-existing-trademarks).
 - [WIPO Nice Classification](https://www.wipo.int/en/web/classification-nice/index).
 - [WIPO class headings and explanatory notes, 2026 version](https://nclpub.wipo.int/enfr/?lang=en&menulang=en&notion=class_headings&version=20260101).
+- [WIPO advance notice — NCL(13-2027)](https://www.wipo.int/en/web/classification-nice/w/news/2026/nice-classification-ncl-13-2027-advance-publication-now-available/).
+- [WIPO Nice 2027 revision instructions](https://www.wipo.int/classifications/data/nice/ITSupport_and_download_area/20270101/revision_files/ncl-20270101-EF-information.pdf).
 - [IP India forms and official fees](https://www.ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees).
 
 Classification versions, portal interfaces and fees may change. Review the applicable official resources on the filing date.

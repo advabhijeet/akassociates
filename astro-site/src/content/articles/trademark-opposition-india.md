@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["IPR", "Trademark", "Trademark Opposition", "Trademark Registration", "Counterstatement", "Brand Protection"]
 author: "Chambers of AK"
 published: "2026-12-06T00:00:00+05:30"
-modified: "2026-12-06T00:00:00+05:30"
+modified: "2026-12-30T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-trademark-opposition-india.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-trademark-opposition-india-640.jpg"
 imageAlt: "Watercolour editorial illustration of competing trademark application records, opposition papers, affidavit evidence and a hearing calendar"
@@ -125,7 +125,7 @@ Judicial interpretation of the evidence periods has not been uniform.
 - In V-Guard Industries Limited v. M/s Kangaro Industries, LPA No. 18 of 2026, decided on 30 July 2026, the Madras High Court Division Bench adopted the mandatory interpretation of Rule 45.
 - In Kumar Equipments (India) Pvt. Ltd. v. Registrar of Trademark, 2026:DHC:9718, paragraphs 14–27, the Delhi High Court treated valid service on the attorney of record as sufficient on the facts, rejected the use of review under Section 127(c) to reopen the abandoned opposition, and recognised the distinct remedy of rectification.
 
-The proceedings in Black Diamond Motors, SLP(C) No. 26470/2026, concern the conflicting interpretations. The Delhi High Court in Kumar Equipments (paragraph 23) records the issuance of notice and stay of the underlying rectification proceedings by the Supreme Court. The reported interim order is dated 24 August 2026. A case-specific stay is not a general extension of evidence deadlines. The complete current Supreme Court docket and subsequent orders could not be independently verified for this guide; no assertion is made that the interim order remains operative or that the issue has been finally decided. Check the latest docket before relying on any proposed extension or restoration.
+The proceedings in Black Diamond Motors, SLP(C) No. 26470/2026, concern the conflicting interpretations. By its order dated 24 August 2026, the Supreme Court issued notice and stayed the underlying rectification proceedings. On 16 December 2026, the Registrar directed respondent no. 2 to file its counter-affidavit by 4 January 2027 and directed listing before the Court thereafter. That procedural order does not expressly decide the merits or modify the earlier stay. A case-specific stay is not a general extension of evidence deadlines. The complete current Supreme Court docket and any later orders have not been independently verified for this guide; check the latest docket before relying on any proposed extension or restoration.
 
 The practical course is to comply within the original period, preserve proof of valid service and seek case-specific advice immediately if default has occurred. The availability and maintainability of an extension, further-evidence request, review or appeal depend on the facts and applicable authority.
 
@@ -219,6 +219,7 @@ For the wider registration process, see [Trademark Registration in India](/updat
 - [Mahesh Gupta v. Registrar of Trademarks and SAP SE v. Swiss Auto Products, 2024:DHC:2017 (judgment reproduction)](https://www.casemine.com/judgement/in/65f1c736e2644469636cca43), Delhi High Court Division Bench, 13 March 2024.
 - [Black Diamond Motors Pvt. Ltd. v. Registrar of Trade Marks, Mumbai (judgment reproduction)](https://www.casemine.com/judgement/in/6a32f7c64dd1ac63620306db), Commercial Miscellaneous Petition No. 23 of 2026, 17 June 2026.
 - [V-Guard Industries Limited v. M/s Kangaro Industries (judgment reproduction)](https://legalminuteindia.com/judgment/hc-mad-HCMA013075212025_1_2026-07-30/index.html), LPA No. 18 of 2026, 30 July 2026.
-- [Report of the Supreme Court interim order of 24 August 2026](https://www.livelawbiz.com/top-stories/supreme-court-issues-notice-on-plea-against-bombay-hc-ruling-trademark-evidence-filing-deadline-is-directory-not-mandatory-547480), SLP(C) No. 26470/2026 (secondary report). Current docket not independently verified.
+- [Supreme Court interim order of 24 August 2026](https://api.sci.gov.in/supremecourt/2026/42735/42735_2026_6_12_73718_Order_24-Aug-2026.pdf), Black Diamond Motors, SLP(C) No. 26470/2026.
+- [Supreme Court Registrar order of 16 December 2026](https://api.sci.gov.in/supremecourt/2026/42735/42735_2026_22_16_60669_Order_16-Dec-2026.pdf), Black Diamond Motors, SLP(C) No. 26470/2026. Current docket not independently verified.
 
 Verify the latest statutory amendments, applicable orders, fee schedule and procedural instructions before filing. 
