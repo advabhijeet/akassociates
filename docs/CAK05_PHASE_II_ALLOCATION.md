@@ -1,5 +1,23 @@
 # CAK-05 Phase II allocation — owner-approved allocation register
 
+## Subsequent accepted screening and deployment checkpoint — 30 December 2026
+
+The following current status supersedes stale screening/status fields in earlier dated sections and J/K table dispositions only at the batch level. Original article allocation, identity, reservations, detailed legal qualifications and historical records are retained; no per-article legal disposition beyond the verified changed-path crosswalk is inferred.
+
+| Batch | Screened | Current disposition |
+|---|---:|---|
+| F | 6/6 | Previous accepted screening; holds preserved |
+| G | 8/8 | Previous accepted screening; holds preserved |
+| H | 6/6 | Administrative scope only; amendment approvals in principle and holds preserved |
+| I | 6/6 | Previous accepted substantive/post-merge reconciliation; historical production qualification retained |
+| J | 16/16 | Closed 100% for approved scope; 11 amended, 5 retained; 19 substantive corrections and eight refinements; PR #251 integrated `c608f64aa3edf2bbf40ff780adc84dc5389586d3`, deployment 52548003177, historical live audit 312/312 PASS. Original executable/raw audit bytes unavailable; no indexing acceptance asserted. |
+| K | 10/10 | PR #252 integrated and deployed `8a90bc7280566d95f3043683495fc661c64fdcc0`; eight amended, two retained; CI 52577793244 and deployment 52588005150 passed. Original live audit 52670312213 attempt 1 failed eight OG applicability assertions; 272 passes and 8 accepted evidence reconciliations, all 280 fingerprints matched. Forty restricted and fresh control-plane verification outstanding; formal closure not authorized. |
+| L | 0/10 | Uncommenced |
+| M | 0/4 | Uncommenced |
+
+Phase II 52/66 (78.79%); 14 remain. Group I 19 and R six independent reservations unchanged (19 + 66 + 6 = 91). CAK-05 and CAK-14 overall milestones remain 20%; no new overall percentage. All original 34 explicitly listed holds, additional historical and J/K qualifications, 8 January 2027 Library review, 130 mandatory controls, source clearance, registration, hosting, publication, deployment and indexing gates retained. No retrospective waiver, new source IDs or article advancement under this documentation.
+
+
 Date: 27 December 2026. Structure approved in principle and final documentation approval granted on 27 December 2026.
 
 Accepted repository checkpoint: `e9099832e6be52759e61ba5a23e6c0620c236773`. Article titles and legacy canonicals extracted from historical inventory at `f0e5d59ea5cf1a953eecf1a5bbff3f335ed4682e`; current native routing rule verified at current HEAD. Owner accepted local article-identity validation at this exact baseline: 72 parsed, 72 PASS, 0 discrepancies, 0 duplicate groups; HEAD and status unchanged (console record 27 Dec 2026, Pasted text(20261227-094414).txt). This is source identity validation, not live URL or legal clearance. No repeat audit performed.

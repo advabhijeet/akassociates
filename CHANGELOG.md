@@ -1,3 +1,11 @@
+## 30 December 2026 — Content roadmap and subsequent release reconciliation (documentation candidate)
+
+- Reconcile Batch J owner-accepted closure (PR #251, 16/16 screened, 11 amended, five retained; deployment 52548003177 and historical 312/312 live PASS) and Batch K (PR #252, 10/10 screened, eight amended, two retained; deployment 52588005150 successful). Latest deployed release `8a90bc7280566d95f3043683495fc661c64fdcc0`; latest fully accepted batch J.
+- Preserve original Batch K live run 52670312213 attempt 1 failure: 272 passes, eight OG applicability failures; subsequent owner-accepted evidence reconciliation of eight, not fresh live passes. All 280 public fingerprints match. 40 restricted observations and fresh control-plane verification remain outstanding; no formal closure. Original assertion-level equivalence qualification retained.
+- Phase II 52/66 (78.79%), L/M 14 remain; CAK-05/14 20%, CAK-33 100%, CAK-34 45% controlled deferral; all 34 references, allocation, holds, 8 January 2027 review and original priority order preserved.
+- Reaffirm content-first public GitHub/Cloudflare architecture, confidential storage separate, zero incremental expenditure, existing protected release credential and portal boundary. Private repository transition, CAK-RA01, and CAK-CI-OPT-R01 integration deferred. Optimization candidate prepared/accepted offline only, complete operations workflow and actual CI validation outstanding.
+- Documentation-only reconciliation; no new source, implementation, workflow execution, deployment, publication, indexing or settings changes.
+
 ## 29 December 2026 — consolidated documentation reconciliation (candidate)
 
 - Records accepted CAK-34 inventory, administrative reconciliation, assessment, design and isolation checkpoints, and controlled runtime modernisation deferral at 45%; R06.2 implementation remains suspended. Five P1 findings remain open; weekly targeted reviews retained.
