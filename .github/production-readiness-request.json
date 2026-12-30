@@ -1,0 +1,23 @@
+{
+  "approved_commit": "07ce873cba7310a2577673e0d92b04867a08eb54",
+  "expected_live_release": "8a90bc7280566d95f3043683495fc661c64fdcc0",
+  "expected_live_manifest_sha256": "021099acdaa79c241e9e388334fe1313d6da12c8210f15dbb92106e13993cf9a",
+  "expected_ci_manifest_sha256": "90cd86fd72fcb7ad9dcda75c9b7e3deea58cc93666c89b9a1c66c62f36bf7e1d",
+  "expected_ci_artifact_sha256": "0028a7d2c57e3a0610009c1a59be0a790f09450601b720a7c555f9f3747c7b1f",
+  "expected_canonicals": 137,
+  "expected_articles": 91,
+  "ci_run_id": 52766600412,
+  "ci_artifact_id": 18246084631,
+  "expected_changed_urls": [
+    "https://chambersofak.in/updates/patent-registration-india.html",
+    "https://chambersofak.in/updates/trademark-infringement-passing-off-india.html",
+    "https://chambersofak.in/updates/trademark-opposition-india.html",
+    "https://chambersofak.in/updates/trademark-search-classification-india.html"
+  ],
+  "authorize_deployment": false,
+  "dry_run_fingerprint_scheme": "wrangler-4.177.0-readme-timestamp-v1",
+  "expected_dry_run_normalized_sha256": "8f52ba5d3a49b608c4d76285cfbc540d769d276b994590e2e9c86d55759e2ef9",
+  "expected_payload_sha256": "34176f35a2d61e3ec4aa0495800671b4f4ad9a9e0ed6d8374d5b257f136b5629",
+  "expected_payload_files": 423,
+  "expected_payload_bytes": 34547480
+}
