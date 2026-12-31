@@ -1,0 +1,20 @@
+{
+  "approved_commit": "a18dabca417a97b4121c2344e79baca698bf7a88",
+  "expected_live_release": "8e78e76b0a0b634d779f9fef448f55b0d5511bf8",
+  "expected_live_manifest_sha256": "da8c9f953116f2098e1c1c55b5122f51d13b5a8f4b4379d177ed4a65e3c8850a",
+  "expected_ci_manifest_sha256": "bfa8770009cf2dc4fdb95207b2f2ba6a795238a9cdccfc56e4a463da534fe964",
+  "expected_ci_artifact_sha256": "a894237a97df0220df66026d675002ee72fe2bf608c8f00638b8d8cf923211bf",
+  "expected_canonicals": 137,
+  "expected_articles": 91,
+  "ci_run_id": 52937426877,
+  "ci_artifact_id": 18317513933,
+  "expected_changed_urls": [
+    "https://chambersofak.in/updates/msefc-award-without-prior-conciliation.html"
+  ],
+  "authorize_deployment": false,
+  "dry_run_fingerprint_scheme": "wrangler-4.177.0-readme-timestamp-v1",
+  "expected_dry_run_normalized_sha256": "8f52ba5d3a49b608c4d76285cfbc540d769d276b994590e2e9c86d55759e2ef9",
+  "expected_payload_sha256": "5ac524db4325355b717cf43574ed5dd8e40aa9333d135e678d31e522a2ab965c",
+  "expected_payload_files": 423,
+  "expected_payload_bytes": 34583539
+}
