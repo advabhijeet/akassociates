@@ -1,0 +1,21 @@
+{
+  "approved_commit": "8e78e76b0a0b634d779f9fef448f55b0d5511bf8",
+  "expected_live_release": "07ce873cba7310a2577673e0d92b04867a08eb54",
+  "expected_live_manifest_sha256": "90cd86fd72fcb7ad9dcda75c9b7e3deea58cc93666c89b9a1c66c62f36bf7e1d",
+  "expected_ci_manifest_sha256": "da8c9f953116f2098e1c1c55b5122f51d13b5a8f4b4379d177ed4a65e3c8850a",
+  "expected_ci_artifact_sha256": "d7018fb86a4dd1a4210b612a691995d03dd9e9c99409c42e26951ebd3a451dff",
+  "expected_canonicals": 137,
+  "expected_articles": 91,
+  "ci_run_id": 52891800305,
+  "ci_artifact_id": 18300180555,
+  "expected_changed_urls": [
+    "https://chambersofak.in/updates/msme-documents-checklist.html",
+    "https://chambersofak.in/updates/non-reportable-judgments-online-publication-case-brief.html"
+  ],
+  "authorize_deployment": false,
+  "dry_run_fingerprint_scheme": "wrangler-4.177.0-readme-timestamp-v1",
+  "expected_dry_run_normalized_sha256": "8f52ba5d3a49b608c4d76285cfbc540d769d276b994590e2e9c86d55759e2ef9",
+  "expected_payload_sha256": "f35ae2cedc92701a5fca884fcd5db6c9e6d42a60b219a887babdd4b224ae806c",
+  "expected_payload_files": 423,
+  "expected_payload_bytes": 34569110
+}
