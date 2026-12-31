@@ -1,0 +1,79 @@
+name: CAK-24 R12 independent public live audit
+on:
+  push:
+    branches: [audit/cak24-r12-live]
+    paths: ['.github/workflows/cak24-r12-live.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cak24-r12-public-audit
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.repository == 'advabhijeet/akassociates' && github.ref == 'refs/heads/audit/cak24-r12-live' && github.event_name == 'push' && github.event.created == false && github.event.deleted == false && github.event.forced == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact candidate and protected source branch
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=a18dabca417a97b4121c2344e79baca698bf7a88
+          test "$(jq -er .before "$GITHUB_EVENT_PATH")" = "$base"
+          test "$(jq -er .after "$GITHUB_EVENT_PATH")" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git show -s --format=%P HEAD | wc -w)" = 1
+          test "$(git rev-parse "$base^{tree}")" = 102a5a2918baf46be955653c7313d006f53aa3ff
+          test "$(git rev-list --count "$base..HEAD")" = 1
+          test "$(git diff --name-status --no-renames "$base" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' '.github/workflows/cak24-r12-live.yml' 'tools/cak24-r12-public/audit.mjs' 'tools/cak24-r12-public/inputs.json' 'tools/cak24-r12-public/browser.mjs' | LC_ALL=C sort)"
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$base"
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = 1f7de255ccb4ee803c1fd724dc1179eb7d2c825b
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          printf '%s  %s\n' '713c7568a1016a8e1cdc6fa75880865d23b62b0116297d3dbaceb8a355603306' 'tools/cak24-r12-public/audit.mjs' '1a5a5b9bbba40263bd34e5ea333857d1128e23bcc53d78536aca57e0a9072131' 'tools/cak24-r12-public/inputs.json' '2ae402e84f1bb2d3d7aa5899af487d610d857953d375f4c2c8f548628fe560a5' 'tools/cak24-r12-public/browser.mjs' | sha256sum -c -
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Offline review and synthetic assertions
+        run: |
+          node tools/cak24-r12-public/audit.mjs --review
+          node tools/cak24-r12-public/audit.mjs --self-test
+      - name: Execute authorized independent public audit (GET and HEAD only)
+        env:
+          CAK_PUBLIC_PREFLIGHT: verified
+        run: node tools/cak24-r12-public/audit.mjs --live-public
+      - name: Install isolated browser tooling for public responsive audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cak-browser"
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-save --package-lock=false --no-audit --no-fund --ignore-scripts playwright
+          node "$RUNNER_TEMP/cak-browser/node_modules/playwright/cli.js" install chromium
+          if ! node -e "const {chromium}=require(process.env.RUNNER_TEMP+'/cak-browser/node_modules/playwright'); (async()=>{const b=await chromium.launch();await b.close()})().catch(()=>process.exit(1))"; then
+            sudo apt-get update -o Acquire::Retries=3
+            node "$RUNNER_TEMP/cak-browser/node_modules/playwright/cli.js" install-deps chromium
+          fi
+      - name: Verify amended live article at mobile and desktop widths
+        env:
+          CAK_PUBLIC_PREFLIGHT: verified
+        run: node tools/cak24-r12-public/browser.mjs
+      - name: Verify source and audit branch did not drift
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = a18dabca417a97b4121c2344e79baca698bf7a88
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = 1f7de255ccb4ee803c1fd724dc1179eb7d2c825b
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.preflight.outcome == 'success'
+        with:
+          name: cak24-r12-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tools/cak24-r12-public/public-audit-result-*/
+          retention-days: 30
+          if-no-files-found: error
