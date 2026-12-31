@@ -1,0 +1,99 @@
+{
+  "approved_commit": "00e17a55343071f526a4f645930a521ec1bb54da",
+  "expected_live_release": "a18dabca417a97b4121c2344e79baca698bf7a88",
+  "expected_live_manifest_sha256": "bfa8770009cf2dc4fdb95207b2f2ba6a795238a9cdccfc56e4a463da534fe964",
+  "expected_ci_manifest_sha256": "0d068cfc43e25597c39380bb1eae5957b5d357a5b673e7cc442bf1db376da58a",
+  "expected_ci_artifact_sha256": "9395d2a7c231728b9941a57495622c7a8d8389cd0d3ac03b8eb9ff1ff138b7f0",
+  "expected_canonicals": 137,
+  "expected_articles": 91,
+  "ci_run_id": 53018247457,
+  "ci_artifact_id": 18350908650,
+  "expected_changed_urls": [],
+  "authorize_deployment": false,
+  "dry_run_fingerprint_scheme": "wrangler-4.177.0-readme-timestamp-v1",
+  "expected_dry_run_normalized_sha256": "8f52ba5d3a49b608c4d76285cfbc540d769d276b994590e2e9c86d55759e2ef9",
+  "expected_payload_sha256": "fa62d77820ff5180e2a931f54ee016f8dd8bac0efef602bd6f9eb7edbaa8365b",
+  "expected_payload_files": 423,
+  "expected_payload_bytes": 34361662,
+  "release_kind": "artwork-only",
+  "artwork_baseline": {
+    "run_id": 52980834425,
+    "artifact_id": 18336456665,
+    "archive_sha256": "5f8535b6a03a862d6e2a60f8fe02b78b902a639d6ed85396022bd19a11df44eb",
+    "payload_sha256": "5ac524db4325355b717cf43574ed5dd8e40aa9333d135e678d31e522a2ab965c"
+  },
+  "expected_artwork_assets": [
+    {
+      "path": "assets/img/citadel/cards/citadel-thumb-delhi-rera-complaint-filing-procedure-640.jpg",
+      "before_sha256": "f89a4365e2b7852c700bbf8126116f9963e9a258fcb26b096e0604ce7eb1260b",
+      "sha256": "08bcca05c04936d68746ebd51bda8f8c2bacc50688ae60aee61a01c00e33be90",
+      "bytes": 68411
+    },
+    {
+      "path": "assets/img/citadel/cards/citadel-thumb-diac-arbitration-filing-procedure-delhi-640.jpg",
+      "before_sha256": "498cd0e8a8358ebfcf3db8bfbd15481d7a28aaeb75381ebc80d2a7d46abe7b22",
+      "sha256": "a9a713e990556da2071e222191ae3ffbc45c98db19b1e51b48cf6e3d0a74f370",
+      "bytes": 74809
+    },
+    {
+      "path": "assets/img/citadel/cards/citadel-thumb-haryana-msefc-filing-procedure-msme-delayed-payment-640.jpg",
+      "before_sha256": "9c0d30d2193fd9ba66053390235d34ea417dace2ced3469f9c7abfb46cb8f870",
+      "sha256": "d71b160d407ad91247a4d4d12476251e3ef95b7be95764ff50319d5a48b18713",
+      "bytes": 69795
+    },
+    {
+      "path": "assets/img/citadel/cards/citadel-thumb-hrera-gurugram-complaint-filing-procedure-640.jpg",
+      "before_sha256": "f5527965acf31db2b8bf4c76960f5661f94ba5b9886f63601f9bbd9fcba8becd",
+      "sha256": "78a74368a74ad384e755e9318186af716068013abfb3cffaa8355257b330ddf7",
+      "bytes": 75416
+    },
+    {
+      "path": "assets/img/citadel/cards/citadel-thumb-live-in-relationship-maintenance-spousal-status-640.jpg",
+      "before_sha256": "f0d5881ccecb92029676bfcbd72f9ca84a30901d768ab69c6e6ffe520f38ef0f",
+      "sha256": "d5ac7cb95c65ada7a3c99eded9679b6adbe17ccf5d0631b0e743bca8e09f1676",
+      "bytes": 43320
+    },
+    {
+      "path": "assets/img/citadel/cards/citadel-thumb-up-rera-complaint-filing-procedure-640.jpg",
+      "before_sha256": "35fd023cca082678562f6bdb8f05abaac094f43c1cf53addf79e089b35441714",
+      "sha256": "364f5771863507db59abfc2ba25028786332ae868dfe0078172c073673fa7bd0",
+      "bytes": 67442
+    },
+    {
+      "path": "assets/img/citadel/citadel-thumb-delhi-rera-complaint-filing-procedure.jpg",
+      "before_sha256": "3d1071b242ac3b2ba809c31450139fafd75c2826eeb7a0643e428b9cb690e99e",
+      "sha256": "d8d214e728bec488f4e0a8c201b5d3a299b283524084703b8a0283d591c23087",
+      "bytes": 203571
+    },
+    {
+      "path": "assets/img/citadel/citadel-thumb-diac-arbitration-filing-procedure-delhi.jpg",
+      "before_sha256": "3271c1303bd1ddc2c18943aad96fd4701c78a2fbe84174e8a3dd814446f4accc",
+      "sha256": "e3e033637f2d9f008d30cefe179aae9451a9f2175138ad379782e3d0181e48a9",
+      "bytes": 227440
+    },
+    {
+      "path": "assets/img/citadel/citadel-thumb-haryana-msefc-filing-procedure-msme-delayed-payment.jpg",
+      "before_sha256": "698834493fd71c7564beac6ea461686e71b08a072afbdd2440eb23220605991d",
+      "sha256": "a859fa85368e3113fc744fefe66b92f6a07a7c4547193c48ea28526c1bc29d28",
+      "bytes": 201243
+    },
+    {
+      "path": "assets/img/citadel/citadel-thumb-hrera-gurugram-complaint-filing-procedure.jpg",
+      "before_sha256": "cc03ede70b467eaed5a9d6c93ea064f7f04967fc7cf9d64ff3a5fd14bba80b5f",
+      "sha256": "b57284920a6b9ffd0dceaff06270a0085ead7f06ca438a596ce1de5a67c3f0a7",
+      "bytes": 228837
+    },
+    {
+      "path": "assets/img/citadel/citadel-thumb-live-in-relationship-maintenance-spousal-status.jpg",
+      "before_sha256": "d7bef30e07eee093c698ce061e383a394982b3489f8abd84da9fe1689d1b25b2",
+      "sha256": "890af44ec843d857779bf20c050a771a273aa8fc682c411ed818888290b3687c",
+      "bytes": 99513
+    },
+    {
+      "path": "assets/img/citadel/citadel-thumb-up-rera-complaint-filing-procedure.jpg",
+      "before_sha256": "088ac5e18ed0d21a4bf2e6c2ec20a62572fd817e89aa42af34f1727512563dbc",
+      "sha256": "769449cc2f397c3cdd8d868d5196fca0946c9c49dbd373ebef4c70062144397d",
+      "bytes": 203936
+    }
+  ]
+}

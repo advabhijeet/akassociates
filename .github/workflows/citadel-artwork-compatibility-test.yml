@@ -1,0 +1,55 @@
+name: Citadel artwork-only guard compatibility tests
+on:
+  push:
+    branches: [audit/citadel-artwork-compatibility]
+    paths: ['.github/workflows/citadel-artwork-compatibility-test.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    if: github.event.created == false && github.event.forced == false && github.run_attempt == 1 && github.ref == 'refs/heads/audit/citadel-artwork-compatibility'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact isolated compatibility scope
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 22393c54ddfb62cee4bbf6a146b856a1f4295238
+          test "$(git rev-parse HEAD:.github/workflows/production-remote-release.yml)" = 4dfca0425afdea92997e65a65130013e1ecd260a
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = 539da0d1eec6dc9fd139f55740b6e8ab34656de0
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = 1f7de255ccb4ee803c1fd724dc1179eb7d2c825b
+          test "$(git ls-remote origin refs/heads/editorial/citadel-six-thumbnail | cut -f1)" = 00e17a55343071f526a4f645930a521ec1bb54da
+      - name: Authenticate prior terminal evidence and exact public baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/citadel-artwork-compatibility/test.py prepare
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 00e17a55343071f526a4f645930a521ec1bb54da
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Exact candidate build, dry run and rejection controls
+        working-directory: candidate/astro-site
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 00e17a55343071f526a4f645930a521ec1bb54da
+          test "$(node --version)" = v22.23.4
+          test "$(npm --version)" = 10.9.9
+          npm ci --no-audit --no-fund
+          npm run build:production
+          python3 "$GITHUB_WORKSPACE/tools/citadel-artwork-compatibility/test.py" verify
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: citadel-artwork-compatibility-${{ github.run_id }}
+          path: ${{ runner.temp }}/artwork-compat-evidence/
+          if-no-files-found: error
