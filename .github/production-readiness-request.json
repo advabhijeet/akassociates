@@ -1,18 +1,16 @@
 {
-  "approved_commit": "07ce873cba7310a2577673e0d92b04867a08eb54",
-  "expected_live_release": "8a90bc7280566d95f3043683495fc661c64fdcc0",
-  "expected_live_manifest_sha256": "021099acdaa79c241e9e388334fe1313d6da12c8210f15dbb92106e13993cf9a",
-  "expected_ci_manifest_sha256": "90cd86fd72fcb7ad9dcda75c9b7e3deea58cc93666c89b9a1c66c62f36bf7e1d",
-  "expected_ci_artifact_sha256": "0028a7d2c57e3a0610009c1a59be0a790f09450601b720a7c555f9f3747c7b1f",
+  "approved_commit": "8e78e76b0a0b634d779f9fef448f55b0d5511bf8",
+  "expected_live_release": "07ce873cba7310a2577673e0d92b04867a08eb54",
+  "expected_live_manifest_sha256": "90cd86fd72fcb7ad9dcda75c9b7e3deea58cc93666c89b9a1c66c62f36bf7e1d",
+  "expected_ci_manifest_sha256": "da8c9f953116f2098e1c1c55b5122f51d13b5a8f4b4379d177ed4a65e3c8850a",
+  "expected_ci_artifact_sha256": "d7018fb86a4dd1a4210b612a691995d03dd9e9c99409c42e26951ebd3a451dff",
   "expected_canonicals": 137,
   "expected_articles": 91,
-  "ci_run_id": 52766600412,
-  "ci_artifact_id": 18246084631,
+  "ci_run_id": 52891800305,
+  "ci_artifact_id": 18300180555,
   "expected_changed_urls": [
-    "https://chambersofak.in/updates/patent-registration-india.html",
-    "https://chambersofak.in/updates/trademark-infringement-passing-off-india.html",
-    "https://chambersofak.in/updates/trademark-opposition-india.html",
-    "https://chambersofak.in/updates/trademark-search-classification-india.html"
+    "https://chambersofak.in/updates/msme-documents-checklist.html",
+    "https://chambersofak.in/updates/non-reportable-judgments-online-publication-case-brief.html"
   ],
   "authorize_deployment": false,
   "dry_run_fingerprint_scheme": "wrangler-4.177.0-readme-timestamp-v1"
