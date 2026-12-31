@@ -1,5 +1,29 @@
 # CAK-05 Phase II allocation — owner-approved allocation register
 
+## Batch M-R19 — Qualified closure checkpoint (31 December 2026)
+
+Upon separate owner acceptance and exact documentation integration, Phase II records **66/66 (100%)**; all earlier allocation and dated disposition records remain traceable. Group I 19 and six reserved articles remain separate (91 total). Batch M four screened, two amended and two retained qualified; six frozen packages deployed and independently live verified.
+
+| Batch | Screened | Current disposition upon integration |
+|---|---:|---|
+| F | 6/6 | Prior accepted scope unchanged |
+| G | 8/8 | Prior accepted scope unchanged |
+| H | 6/6 | Prior administrative scope and holds preserved |
+| I | 6/6 | Prior accepted qualified scope unchanged |
+| J | 16/16 | Prior closed scope unchanged |
+| K | 10/10 | Screening accounted; formal closure and deferred observations unchanged |
+| L | 10/10 | Prior qualified closure and CAK-14 transfer preserved |
+| M | 4/4 | Qualified closure; PR #256, R16 52903938960, R17 52909393850 (143 PASS + 8 QUALIFIED, 151/151 GET observations, 137/137 canonical hashes, 2/2 Markdown and 4/4 responsive); R18 Library reconciliation transferred to CAK-14 |
+
+| M reference | Disposition |
+|---|---|
+| M-01 | Amended A01/A02/A03; deployed and live verified; supplier eligibility, limitation, subsequent commencement and Council/ODR qualifications retained |
+| M-02 | Retained qualified, unchanged |
+| M-03 | Retained qualified, unchanged |
+| M-04 | Amended A01/A02/A03; deployed and live verified; Rule 151, masked judgment, appellate/interim status and DPDP qualifications retained |
+
+Preserve M-Q01–12: subsequent MSMED commencement instruments; Mediation Act Section 62 commencement; NBCC larger-Bench status; ODR/Council requirements; Gujarat Rules amendment chain; Delhi appellate/stay history; later Supreme Court dispositions; DPDP statutory currency; signature/certificate trust; Delhi portal QR verification; fresh issuer-byte equivalence; mandatory masking and public-source eligibility. Both government portal TLS observations and historical legal/source qualifications survive; release-only acceptance is not a waiver. No fresh exhaustive legal review, original-byte recertification or public-original clearance. Preserve all 34 named holds (H-R01–07, I-R01–07, LIB-000013–000032), 130 mandatory controls (114 + RB01–16), IU01–06, V01–16, QB01–08, EP01–06, existing 22-file technical allowlist, eight historical OG URL observations, five legacy modified-date warnings, all Batch K deferrals (including 40 restricted observations, original failure/assertion-equivalence and split-window qualifications), independent control-plane and original-source qualifications, CAK-14/8 January 2027 review, CAK-34 five P1 findings/weekly review, portal suspension and zero incremental expenditure. CAK-05/14 remain 20%, CAK-14A/33 100%, CAK-34 45%. No registration, hosting/publication, deployment, rollback or indexing under documentation authority. See controlling R19 roadmap checkpoint for release identities and evidence.
+
 ## Batch L-R20 — Qualified closure checkpoint (30 December 2026)
 
 Upon separate owner acceptance and documentation integration, Phase II advances to **62/66 (93.94%)**. Four Batch M articles remain uncommenced. All earlier allocations, identities and historical dispositions remain traceable. Batch L scope is ten screened, four amended and six retained qualified. See the current R20 roadmap checkpoint for exact evidence, source qualifications, and holds.
@@ -160,10 +184,10 @@ Focus: Statutory rules, deadlines, fees, licensing, jurisdiction, insolvency.
 Focus: Consistency, primary sources, practical accuracy, avoid duplication.
 | Ref | Article title (accepted source identity) | Source path | Canonical URL (accepted source identity) | Disposition |
 |---|---|---|---|---|
-| M-01 | MSME Documents Checklist for Delayed Payment Recovery | `updates/msme-documents-checklist.html` | https://chambersofak.in/updates/msme-documents-checklist.html | Pending |
-| M-02 | MSME Samadhaan Filing Checklist: Before and After Submission | `updates/msme-samadhaan-filing-checklist.html` | https://chambersofak.in/updates/msme-samadhaan-filing-checklist.html | Pending |
-| M-03 | How to Prepare an MSME Delayed-Payment Claim | `updates/prepare-msme-delayed-payment-claim.html` | https://chambersofak.in/updates/prepare-msme-delayed-payment-claim.html | Pending |
-| M-04 | Can Non-Reportable Judgments Be Published Online? | `updates/non-reportable-judgments-online-publication-case-brief.html` | https://chambersofak.in/updates/non-reportable-judgments-online-publication-case-brief.html | Pending |
+| M-01 | MSME Documents Checklist for Delayed Payment Recovery | `updates/msme-documents-checklist.html` | https://chambersofak.in/updates/msme-documents-checklist.html | Amended A01/A02/A03; deployed and live verified; qualifications retained |
+| M-02 | MSME Samadhaan Filing Checklist: Before and After Submission | `updates/msme-samadhaan-filing-checklist.html` | https://chambersofak.in/updates/msme-samadhaan-filing-checklist.html | Retained qualified — unchanged |
+| M-03 | How to Prepare an MSME Delayed-Payment Claim | `updates/prepare-msme-delayed-payment-claim.html` | https://chambersofak.in/updates/prepare-msme-delayed-payment-claim.html | Retained qualified — unchanged |
+| M-04 | Can Non-Reportable Judgments Be Published Online? | `updates/non-reportable-judgments-online-publication-case-brief.html` | https://chambersofak.in/updates/non-reportable-judgments-online-publication-case-brief.html | Amended A01/A02/A03; deployed and live verified; masking and qualifications retained |
 ## R — Reserved independent assignments (separate)
 Focus: Independent assignment gates.
 | Ref | Article title (accepted source identity) | Source path | Canonical URL (accepted source identity) | Disposition |
