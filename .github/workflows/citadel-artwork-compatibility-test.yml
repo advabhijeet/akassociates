@@ -19,7 +19,7 @@ jobs:
       - name: Verify exact isolated compatibility scope
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 22393c54ddfb62cee4bbf6a146b856a1f4295238
+          test "$(git rev-parse HEAD^)" = 5ec574b351206333ea4862ee2430b78713a492be
           test "$(git rev-parse HEAD:.github/workflows/production-remote-release.yml)" = 4dfca0425afdea92997e65a65130013e1ecd260a
           test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = 539da0d1eec6dc9fd139f55740b6e8ab34656de0
           test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = 1f7de255ccb4ee803c1fd724dc1179eb7d2c825b

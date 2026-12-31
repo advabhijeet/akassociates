@@ -38,7 +38,7 @@ def check():
     payload=call('INVENTORY_PY','dist-production').stdout
     (E/'payload.json').write_bytes(payload)
     print(call('ARTWORK_VERIFY_PY',E,'payload').stdout.decode(),end='')
-    out=pathlib.Path(os.environ['RUNNER_TEMP'])/'artwork-dry-run'
+    out=pathlib.Path(os.environ['RUNNER_TEMP'])/'wrangler-dry-run'
     from datetime import datetime,timezone
     now=lambda:datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
     assert subprocess.check_output(['npx','--yes','wrangler@4.177.0','--version'],text=True).strip().splitlines()[-1]=='4.177.0'
