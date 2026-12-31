@@ -1,0 +1,152 @@
+{
+  "candidate": "8a2416a3ed4921ef0a9b02f5ae1ddad55c7993f8",
+  "tree": "102a5a2918baf46be955653c7313d006f53aa3ff",
+  "origin": "https://chambersofak.in",
+  "manifestSha": "366735b018484806b4e9b2bdf784eb28d3e246e6ac4ef1f8036a268403a164ac",
+  "articles": [
+    {
+      "id": "CAK24",
+      "path": "astro-site/src/content/articles/msefc-award-without-prior-conciliation.md",
+      "outputPath": "updates/msefc-award-without-prior-conciliation.html",
+      "blob": "e205882492b0970737b4fb8ba214b8ee0ca77cb7",
+      "htmlSha": "d783545484a8066274cd70215af55aad36449cd59f416550ccd89511f8a44795",
+      "paragraphCount": 67,
+      "headingCount": 33,
+      "tableRows": 28,
+      "items": 19,
+      "groups": [
+        {
+          "id": "all-source-prose",
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ]
+        },
+        {
+          "id": "changed-prose",
+          "indices": [
+            0,
+            2,
+            3,
+            7,
+            13,
+            29,
+            30,
+            31,
+            32,
+            33,
+            41,
+            42,
+            56,
+            60,
+            65
+          ]
+        }
+      ],
+      "published": "2026-12-01T00:00:00+05:30",
+      "modified": "2026-12-31T00:00:00+05:30"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "links": [
+    {
+      "id": "N1",
+      "url": "https://api.sci.gov.in/supremecourt/2018/10785/10785_2018_12_1501_32117_Judgement_15-Dec-2021.pdf",
+      "pdf": true
+    },
+    {
+      "id": "N2",
+      "url": "https://egazette.gov.in/WriteReadData/2026/277080.pdf",
+      "pdf": true
+    },
+    {
+      "id": "N3",
+      "url": "https://egazette.gov.in/WriteReadData/2023/249277.pdf#page=2",
+      "pdf": true
+    },
+    {
+      "id": "N4",
+      "url": "https://hcservices.ecourts.gov.in/hcservices/main.php",
+      "pdf": false
+    },
+    {
+      "id": "N5",
+      "url": "https://indiacode.gov.in/server/api/core/bitstreams/c368a901-3738-47f6-acb8-9885147945ec/content",
+      "pdf": true
+    }
+  ]
+}
