@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Conciliation", "Section 18", "Arbitration", "Section 34", "Natural Justice", "Section 19", "Case Law"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-01T00:00:00+05:30"
+modified: "2026-12-31T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-msefc-award-without-prior-conciliation.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-msefc-award-without-prior-conciliation-640.jpg"
 imageAlt: "MSEFC Award Without Conciliation: Section 18 procedural challenge, with separate conciliation and arbitration files, calendar, legal books and scales of justice"
@@ -17,13 +17,13 @@ draft: false
 
 ## Answer in brief
 
-An order directing payment without following the mandatory stages of Section 18 of the Micro, Small and Medium Enterprises Development Act, 2006 (MSMED Act) may be vulnerable to challenge. Under the existing statutory conciliation framework, the Council must first attempt conciliation itself or through an appropriate institution. Only after that process fails and terminates without settlement can statutory arbitration follow.
+An order directing payment without following the mandatory stages of Section 18 of the Micro, Small and Medium Enterprises Development Act, 2006 (MSMED Act) may be vulnerable to challenge. Under the statutory conciliation framework considered in the cases below, the Council must first provide the statutory opportunity for conciliation, itself or through an appropriate institution. Where conciliation is undertaken, it must end without settlement before arbitration follows. An express rejection of the invitation may also permit the transition to arbitration, as explained in *Peerzada Professionals*.
 
 The Supreme Court in *Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan* set aside a payment direction issued without lawful arbitration. The Delhi High Court Division Bench in *Wapcos Ltd. v. Virgo Aqua*, decided on 1 July 2026, examined the Council's own record and set aside an award affected by deficient notices and an undocumented transition between the two stages.
 
-Failure to settle is not failure to conduct conciliation. A buyer cannot prevent statutory arbitration indefinitely by refusing to participate in a properly notified settlement process. The nature of the defect, procedural record, applicable statutory version and correct remedy must be examined separately.
+Failure to settle is not failure to conduct conciliation. In *Peerzada Professionals v. Chief Executive Officer, Doodhpathri Development Authority* (24 December 2026), the Jammu & Kashmir and Ladakh High Court accepted the Council's transition to arbitration after express refusal of conciliation, but upheld the setting aside of the award for independent defects in the arbitral proceedings. A refusal is not an admission of the claim. The nature of the defect, procedural record, applicable statutory version and correct remedy must be examined separately.
 
-This guide is reviewed as of 1 December 2026. The commencement of the revised central mediation framework and any later binding judgments require verification for the particular proceeding.
+This guide was originally reviewed as of 1 December 2026. The additional discussion of *Peerzada Professionals* and the related statutory provisions reflects a targeted review as of 31 December 2026. Subsequent orders, commencement instruments and the applicable transitional regime require verification for the particular proceeding.
 
 ## What does Section 18 require?
 
@@ -31,7 +31,7 @@ This guide is reviewed as of 1 December 2026. The commencement of the revised ce
 | --- | --- | --- |
 | Reference | Section 18(1) MSMED Act | Place a dispute concerning an amount due under Section 17 before the competent Council |
 | Conciliation | Section 18(2), read with Sections 65–81 of the Arbitration and Conciliation Act, 1996 | Attempt voluntary settlement |
-| Termination without settlement | Section 18(3), read with applicable Part III provisions | Establish that the settlement process has ended |
+| Rejection or termination without settlement | Section 18(3), read with the applicable Part III provisions and *Peerzada Professionals* | Establish the recorded basis for moving beyond conciliation |
 | Arbitration | Section 18(3), Arbitration Act Part I | Adjudicate the dispute after the unsuccessful conciliation |
 | Award and remedies | Arbitration Act and Section 19 MSMED Act | Make a reasoned determination and identify the applicable challenge and enforcement mechanisms |
 
@@ -43,7 +43,7 @@ See the [MSEFC process guide](/updates/msme-facilitation-council-process.html) a
 
 Section 76 of the Arbitration Act identifies four modes of termination: signing a settlement agreement; a written declaration by the conciliator following consultation that further efforts are unwarranted; a joint written declaration by the parties addressed to the conciliator; or a unilateral written declaration communicated to the other party and conciliator, where appointed. Section 79(3) also addresses suspension or written termination for non-payment of conciliation deposits.
 
-Section 62 governs commencement of ordinary conciliation and addresses rejection or absence of a response to an invitation. Its interaction with the special statutory obligation in Section 18 must be considered. Do not insist on an actual joint meeting or signed consent to settlement where a properly notified party refuses to participate. Equally, silence is not a finding on the merits.
+Section 62 governs commencement of ordinary conciliation. A written invitation identifies the dispute, and conciliation commences upon written acceptance. Under Section 62(3), rejection means that conciliation does not commence. Under Section 62(4), absence of a reply within thirty days or the other period specified in the invitation permits an election to treat the invitation as rejected; that election must be communicated in writing. Silence is not itself acceptance of liability. Although the legacy text of Section 18(2) expressly incorporates Sections 65–81, the High Court in *Peerzada Professionals* applied Section 62(3) to an express refusal communicated to the Council (paragraphs 14–17). This does not excuse failure to offer the statutory conciliation opportunity or establish a universal rule for every case of non-appearance.
 
 For an MSEFC reference, preserve the invitation, proof of service, procedural minutes, relevant declaration or failure report, and the Council's decision to proceed under Section 18(3). The record should make the change in procedural stage clear to both parties. The exact form and effect of a failure record depend on the applicable law and facts; not every clerical omission proves a jurisdictional nullity.
 
@@ -54,7 +54,7 @@ A signed settlement is a different outcome from termination without settlement. 
 | Situation | Initial assessment |
 | --- | --- |
 | No conciliation notice or attempt before a payment direction | Serious objection to statutory procedure and the character of the purported award |
-| Proper conciliation notice; buyer refuses settlement or does not appear | Failure may be recorded; arbitration can follow in accordance with law |
+| Proper conciliation invitation; express refusal or non-response | Distinguish documented rejection from silence; examine the applicable rejection or termination procedure before arbitration |
 | Conciliation undertaken, but termination or arbitration notice is unclear | Examine the complete record, actual knowledge, procedural compliance and prejudice |
 | Conciliation lawfully terminated; same Council subsequently arbitrates | Separate tribunal-composition question; examine Section 80, Section 24 and the larger-Bench reference |
 
@@ -70,7 +70,7 @@ The case also demonstrates that not every disposal order is necessarily an award
 
 ### Jharkhand Urja Vikas Nigam v. State of Rajasthan
 
-In [*Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan*](https://indiankanoon.org/doc/184375427/), Civil Appeal No. 2899 of 2021, decided on 15 December 2021, the Council issued a payment direction when the buyer did not participate. The Supreme Court examined the actual procedure, including the absence of lawful arbitral adjudication. Paragraphs 9–13 distinguish unsuccessful conciliation from arbitration and identify the applicable arbitral provisions, including Sections 20, 23, 24 and 25.
+In [*Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan*](https://api.sci.gov.in/supremecourt/2018/10785/10785_2018_12_1501_32117_Judgement_15-Dec-2021.pdf), Civil Appeal No. 2899 of 2021, decided on 15 December 2021, the Council issued a payment direction when the buyer did not participate. The Supreme Court examined the actual procedure, including the absence of lawful arbitral adjudication. Paragraphs 9–11 of the official judgment distinguish unsuccessful conciliation from arbitration and identify the applicable arbitral provisions, including Sections 20, 23, 24 and 25. These passages correspond to paragraphs 14–16 of (2021) 19 SCC 206, as reproduced in paragraph 21 of *Peerzada Professionals*. Paragraphs 12–14 of the official judgment address the particular order, its legal character and the disposition. An [accessible judgment reproduction](https://indiankanoon.org/doc/184375427/) is also available.
 
 The Court treated the particular order as legally ineffective rather than a valid arbitral award, and did not reject the challenge simply for failure to use Section 34. The decision does not establish that every ex parte award or every defective notice is necessarily a nullity. Its reasoning depends on the absence of the statutory arbitral process itself.
 
@@ -116,6 +116,18 @@ The earlier 2018 Single Judge decision on the same Council acting in both capaci
 
 ## Recent High Court decisions
 
+### Peerzada Professionals: express refusal and defective arbitration
+
+In *Peerzada Professionals v. Chief Executive Officer, Doodhpathri Development Authority*, Arb. App. No. 03/2026, decided on 24 December 2026, the Commercial Appellate Division of the High Court of Jammu & Kashmir and Ladakh at Srinagar heard the supplier's appeal under Section 37 against the setting aside of an MSEFC award dated 18 December 2024. The Commercial Court had treated the absence of proper conciliation as a basis for setting aside the award and directing fresh adjudication.
+
+The High Court found that the buyer had expressly communicated on 16 February 2022 that conciliation was not possible. Applying Section 62(3) of the Arbitration and Conciliation Act, 1996, it held that the Council need not proceed with further conciliation formalities following that refusal and could move to arbitration under Section 18(3) of the MSMED Act. It rejected the Commercial Court's reasoning on the conciliation issue (paragraphs 14–17).
+
+That finding did not validate the award. The High Court examined the Council's record and found no record of arbitral minutes, no material showing that the buyer was called upon to submit its defence, and no material establishing notice of arbitral proceedings. It applied Sections 23 and 24 independently of the failed conciliation stage, relying also on *Jharkhand Urja* (paragraphs 18–23).
+
+On those facts, the High Court sustained the setting aside on the grounds of lack of proper notice under Section 34(2)(a)(iii) and patent illegality under Section 34(2A). It dismissed the supplier's appeal and directed expeditious fresh arbitration in accordance with the Arbitration Act, particularly Sections 23 and 24 (paragraphs 24–27). This was a case-specific direction in a Section 37 appeal; it is not a general ruling that Section 34(4) authorises remand after an award has been set aside. Nor does it determine the wider writ-maintainability or same-member questions referred to a larger Bench in *Tamil Nadu Cements*.
+
+For suppliers and buyers, the distinction is practical: retain evidence of the invitation and the express rejection or other lawful conclusion of conciliation, but separately establish that arbitration was properly initiated, the claim and supporting material were communicated, and a fair opportunity to respond was afforded. The High Court did not restore the original award or decide the underlying payment claim on its merits. Complete subsequent appellate status requires verification before reliance on the decision.
+
 ### GG Construction Company: missing statutory stages and award signatures
 
 In [*GG Construction Company v. Engg. Susmita Punjabrao Suryawanshi*](https://indiankanoon.org/doc/59916207/), WP No. 7768 of 2025, 2026:BHC-AUG:14273, decided on 2 April 2026, the Bombay High Court considered an ex parte MSEFC award. It examined the missing conciliation and arbitration-stage records, as well as compliance with Section 31's award-signature requirements. It set aside the award in writ proceedings and directed fresh consideration.
@@ -143,7 +155,9 @@ In particular, examine:
 - Compliance with applicable default provisions under Section 25.
 - The signed award, its reasons, date and delivery under Section 31.
 
-Section 25(b) ordinarily prevents failure to submit a defence from being treated in itself as admission of the claim. Section 25(c) permits the tribunal to proceed in the specified circumstances and decide on the material before it. This is not permission to dispense with proper service, fair opportunity or independent assessment.
+Sections 18, 23 and 24 of the Arbitration Act require equality and a meaningful opportunity to present the case, statements of claim and defence, communication of materials and adequate advance notice of hearings or relevant meetings. Section 24(1) permits a document-based process, subject to the parties' agreement and the proviso requiring an oral hearing on a party's request unless the parties have agreed that no oral hearing will be held. The observations on oral hearings in *Peerzada Professionals*, paragraph 20, should be read with that statutory qualification. Sections 24(2) and (3) separately govern notice and communication.
+
+Section 25(b) ordinarily prevents failure to submit a defence from being treated in itself as admission of the claim. Section 25(c) permits the tribunal to proceed in the specified circumstances and decide on the material before it. This is not permission to dispense with proper service, fair opportunity or independent assessment. A default during conciliation is not, without more, a default in arbitration.
 
 Conciliation discussions require particular care. Sections 75 and 81 protect confidentiality and restrict reliance on settlement positions and specified admissions or proposals in later proceedings. Preserve procedural evidence of notices and termination without unnecessarily disclosing protected settlement communications.
 
@@ -190,7 +204,7 @@ The disposal period in the existing Section 18(5) and the separate arbitral mand
 
 The Bihar Gazette (Extraordinary) No. 1320 dated 29 October 2026 publishes revised MSEFC Rules. Rule 6 describes mediation preceding arbitration. Note 2 invokes Section 62 and the Seventh Schedule of the Mediation Act, 2023, and describes the revised statutory mediation framework. Rule 1 addresses immediate publication-based effect and pending references.
 
-The State rule's wording must be reconciled with the governing central statutory commencement. The 2026 MSMED Amendment Act's Section 18-related amendment was not commenced by S.O. 5575(E) dated 12 October 2026. A separate commencement of Section 62 of the Mediation Act and later instruments also require verification. Neither the State rule's publication nor the enactment of a central amendment alone conclusively establishes that a replacement statutory process applies to every pending reference.
+The State rule's wording must be reconciled with the governing central statutory commencement. Sections 8–10 of the 2026 MSMED Amendment Act, including the Section 18-related amendment, were not brought into force by [S.O. 5575(E) dated 12 October 2026](https://egazette.gov.in/WriteReadData/2026/277080.pdf). Section 62 of the Mediation Act, 2023 (distinct from Section 62 of the Arbitration Act, 1996), was not brought into force by [S.O. 4384(E) dated 9 October 2023](https://egazette.gov.in/WriteReadData/2023/249277.pdf#page=2). The targeted review through 31 December 2026 did not establish a later instrument commencing those provisions; verify subsequent notifications and applicable savings before relying on the legacy procedure. *Peerzada Professionals* concerned a reference and award preceding the 2026 amendment and applied the earlier conciliation framework. It is not a determination of the transitional regime applicable to all current or future references. Neither the State rule's publication nor the enactment of a central amendment alone conclusively establishes that a replacement statutory process applies to every pending reference.
 
 For the particular case, obtain the applicable central commencement notifications, State implementation or transfer orders, and the Council's recorded procedural directions. This guide analyses the existing conciliation framework; it does not assume that the revised mediation and arbitration deadlines are universally operative. The Gazette text was located through indexed official extracts and a text reproduction, but its original page images have not been visually verified in this review.
 
@@ -216,7 +230,7 @@ Ask for the complete Council record rather than drawing a conclusion from a shor
 
 ### Can the Council skip conciliation if the buyer refuses to attend?
 
-Refusal to participate need not prevent arbitration indefinitely. A properly notified unsuccessful process should be recorded and the Council must then follow the applicable arbitration procedure. Refusal alone does not justify an immediate adjudicatory payment direction.
+Refusal to participate need not prevent arbitration indefinitely. *Peerzada Professionals* applied Section 62(3) to an express written rejection. Silence requires separate consideration, including the written communication contemplated by Section 62(4) where applicable. Record the basis for proceeding to arbitration, then comply with the arbitral procedure. Refusal alone does not justify an immediate adjudicatory payment direction.
 
 ### Is a separate written failure record important?
 
@@ -236,7 +250,7 @@ No. A procedural objection is not an automatic exemption. The nature of the purp
 
 ### What happens after such an award is set aside?
 
-The debt is not necessarily extinguished. Fresh proceedings may be available subject to the court's directions, applicable law, limitation and the existing procedural record.
+The debt is not necessarily extinguished. Fresh proceedings may be available subject to the court's directions, applicable law, limitation and the existing procedural record. In *Peerzada Professionals*, paragraphs 26–27, the High Court directed fresh arbitration after upholding the setting aside on arbitral procedural grounds. That specific disposition does not establish a general post-set-aside remand power or decide the merits of the debt.
 
 ## Conclusion
 
@@ -245,7 +259,7 @@ A lawful transition from settlement efforts to adjudication is central to Sectio
 ## References / Sources
 
 1. [Vijeta Construction v. Indus Smelters Ltd.](https://api.sci.gov.in/supremecourt/2013/23067/23067_2013_43_7_30261_Order_23-Sep-2021.pdf), Supreme Court, 23 September 2021; [accessible judgment text](https://indiankanoon.org/doc/47867526/).
-2. [Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan](https://indiankanoon.org/doc/184375427/), Supreme Court, 15 December 2021, paragraphs 9–13.
+2. [Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan](https://api.sci.gov.in/supremecourt/2018/10785/10785_2018_12_1501_32117_Judgement_15-Dec-2021.pdf), Supreme Court, 15 December 2021, Civil Appeal No. 2899 of 2021, (2021) 19 SCC 206; official paragraphs 9–14, including official paragraphs 9–11 corresponding to reported paragraphs 14–16; [accessible judgment reproduction](https://indiankanoon.org/doc/184375427/).
 3. [Gujarat State Civil Supplies Corporation Ltd. v. Mahakali Foods Pvt. Ltd.](https://indiankanoon.org/doc/78592269/), Supreme Court, 31 October 2022.
 4. [Tamil Nadu Cements Corporation Ltd. v. MSEFC](https://api.sci.gov.in/supremecourt/2023/3776/3776_2023_1_1501_58592_Judgement_22-Jan-2025.pdf), Supreme Court, 2025 INSC 91, paragraph 19; [indexed October 2026 order](https://indiankanoon.org/doc/95409883/), full text retrieval unavailable.
 5. [Sonali Power Equipments Pvt. Ltd. v. Chairman, Maharashtra State Electricity Board](https://indiankanoon.org/doc/99709286/), Supreme Court, 17 July 2025.
@@ -255,3 +269,5 @@ A lawful transition from settlement efforts to adjudication is central to Sectio
 9. [Wapcos Ltd. v. Virgo Aqua](https://indiankanoon.org/doc/143017343/), Delhi High Court Division Bench, 1 July 2026.
 10. [India Code](https://www.indiacode.nic.in/), MSMED Act, 2006, Sections 18, 19 and 24; Arbitration and Conciliation Act, 1996, Parts I and III.
 11. [Bihar Gazette Extraordinary No. 1320, 29 October 2026](https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1320_2_2026.pdf), indexed text of Note 2 and Rule 6; [text reproduction](https://egazette.servantsofknowledge.in/details/in.gov.bih.gazette.2026-10-29.1320/).
+12. *Peerzada Professionals v. Chief Executive Officer, Doodhpathri Development Authority*, Arb. App. No. 03/2026, High Court of Jammu & Kashmir and Ladakh at Srinagar, Commercial Appellate Division, 24 December 2026, paragraphs 14–27; CNR JKHC010017842026. Search by case number or CNR in the [official High Court eCourts service](https://hcservices.ecourts.gov.in/hcservices/main.php).
+13. [Arbitration and Conciliation Act, 1996](https://indiacode.gov.in/server/api/core/bitstreams/c368a901-3738-47f6-acb8-9885147945ec/content), India Code consolidation as on 1 June 2026, Sections 18, 23–25, 34, 37, 62 and 76; [S.O. 5575(E)](https://egazette.gov.in/WriteReadData/2026/277080.pdf), and [S.O. 4384(E)](https://egazette.gov.in/WriteReadData/2023/249277.pdf#page=2).
