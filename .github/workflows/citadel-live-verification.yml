@@ -1,0 +1,34 @@
+name: Citadel independent live artwork and canonical audit
+on:
+  push:
+    branches: [audit/citadel-live-verification]
+    paths: ['.github/workflows/citadel-live-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'advabhijeet/akassociates' && github.ref == 'refs/heads/audit/citadel-live-verification' && github.event.created == false && github.event.forced == false && github.event.deleted == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify isolated exact scope and heads
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = fa112dcd3d189d2fe14b540585a5b66894d8897c
+          test "$(jq -er .before "$GITHUB_EVENT_PATH")" = fa112dcd3d189d2fe14b540585a5b66894d8897c
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = fa112dcd3d189d2fe14b540585a5b66894d8897c
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = d6f83de50cdbe976d441ade20c5a161a80773e8e
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = e3bafbf7b74110aaa5e26c15822be22bb3e8ab53
+          test "$(git diff --name-status HEAD^ HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' '.github/workflows/citadel-live-verification.yml' 'tools/citadel-live/audit.py' 'tools/citadel-live/inputs.json' | LC_ALL=C sort)"
+      - name: Public GET verification and cache diagnostics
+        run: python3 tools/citadel-live/audit.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: citadel-live-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/citadel-live-evidence/
+          if-no-files-found: error
