@@ -1,0 +1,30 @@
+name: CAK-24 R10 public baseline read-only
+on:
+  push:
+    branches: [audit/cak24-r10-public-baseline]
+    paths: ['.github/workflows/cak24-r10-public-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  public-baseline:
+    if: github.repository == 'advabhijeet/akassociates' && github.ref == 'refs/heads/audit/cak24-r10-public-baseline' && github.event.created == false && github.event.deleted == false && github.event.forced == false && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify unchanged public manifest only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(jq -er .before "$GITHUB_EVENT_PATH")" = 7fc2c0fd4acd049d182c63f4202d9cfef1f1e548
+          test "$(jq -er .after "$GITHUB_EVENT_PATH")" = "$GITHUB_SHA"
+          e="$RUNNER_TEMP/public-baseline"; mkdir -p "$e"
+          date -u +%FT%TZ > "$e/observed-at.txt"
+          curl -fsS --max-time 25 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json -o "$e/live-before.json"
+          test "$(sha256sum "$e/live-before.json" | cut -d' ' -f1)" = da8c9f953116f2098e1c1c55b5122f51d13b5a8f4b4379d177ed4a65e3c8850a
+          jq -e '.release=="8e78e76b0a0b634d779f9fef448f55b0d5511bf8" and (.urls|length)==137' "$e/live-before.json" >/dev/null
+          sha256sum "$e/live-before.json" | cut -d' ' -f1 > "$e/manifest-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cak24-r10-public-baseline
+          path: ${{ runner.temp }}/public-baseline/
+          if-no-files-found: error
