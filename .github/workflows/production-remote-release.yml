@@ -53,7 +53,27 @@ env:
     assert q['approved_commit']!=q['expected_live_release']
     for k in ('expected_live_manifest_sha256','expected_ci_manifest_sha256','expected_ci_artifact_sha256'): valid(k,r'[a-f0-9]{64}')
     for k in ('expected_canonicals','expected_articles','ci_run_id','ci_artifact_id'): assert type(q.get(k)) is int and q[k]>0,k
-    urls=q.get('expected_changed_urls'); assert isinstance(urls,list) and urls and len(set(urls))==len(urls) and all(isinstance(u,str) and u.startswith('https://chambersofak.in/') for u in urls)
+    urls=q.get('expected_changed_urls'); assert isinstance(urls,list) and len(set(urls))==len(urls) and all(isinstance(u,str) and u.startswith('https://chambersofak.in/') for u in urls)
+    kind=q.get('release_kind','content'); assert kind in ('content','artwork-only')
+    if kind=='content':
+        assert urls and 'artwork_baseline' not in q and 'expected_artwork_assets' not in q
+    else:
+        assert urls==[]
+        b=q.get('artwork_baseline'); assert type(b) is dict and set(b)=={'run_id','artifact_id','archive_sha256','payload_sha256'}
+        for k in ('run_id','artifact_id'): assert type(b[k]) is int and b[k]>0
+        for k in ('archive_sha256','payload_sha256'): assert isinstance(b[k],str) and re.fullmatch(r'[a-f0-9]{64}',b[k])
+        a=q.get('expected_artwork_assets'); assert type(a) is list and 2<=len(a)<=100 and len(a)%2==0
+        full=set(); cards=set(); paths=[]
+        for x in a:
+            assert type(x) is dict and set(x)=={'path','before_sha256','sha256','bytes'}
+            p=x['path']; assert isinstance(p,str)
+            m=re.fullmatch(r'assets/img/citadel/(cards/)?citadel-thumb-([a-z0-9]+(?:-[a-z0-9]+)*?)(-640)?\.jpg',p)
+            assert m and bool(m[1])==bool(m[3])
+            assert not m[2].endswith('-640')
+            (cards if m[1] else full).add(m[2]); paths.append(p)
+            for k in ('before_sha256','sha256'): assert isinstance(x[k],str) and re.fullmatch(r'[a-f0-9]{64}',x[k])
+            assert x['before_sha256']!=x['sha256'] and type(x['bytes']) is int and 0<x['bytes']<=5000000
+        assert paths==sorted(set(paths)) and full==cards and len(full)*2==len(a)
     assert mode in ('readiness','deploy')
     assert 'expected_dry_run_sha256' not in q, 'Legacy raw fingerprint schema rejected'
     assert q.get('dry_run_fingerprint_scheme')=='wrangler-4.177.0-readme-timestamp-v1'
@@ -65,6 +85,76 @@ env:
         for k in ('expected_active_deployment','expected_active_version'): valid(k,r'[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}')
     else:
         assert q.get('authorize_deployment',False) is False
+  ARTWORK_VERIFY_PY: |
+    import hashlib,json,pathlib,re,subprocess,sys,zipfile
+    e=pathlib.Path(sys.argv[1]); action=sys.argv[2]
+    q=json.loads((e/'request.json').read_bytes())
+    if q.get('release_kind','content')!='artwork-only': sys.exit(0)
+    sha=lambda b:hashlib.sha256(b).hexdigest()
+    a={x['path']:x for x in q['expected_artwork_assets']}
+    if action=='source':
+        lines=subprocess.check_output(['git','diff','--name-status','--no-renames',q['expected_live_release'],q['approved_commit']],text=True).splitlines()
+        pairs=[x.split('\t') for x in lines]
+        assert all(len(x)==2 and x[0]=='M' for x in pairs)
+        actual={x[1] for x in pairs}
+        images={'astro-site/public/'+p for p in a}
+        allowed_docs={'CHANGELOG.md','docs/PROJECT_ROADMAP.md','docs/CAK05_PHASE_II_ALLOCATION.md'}
+        assert images<=actual and actual-images<=allowed_docs, 'Non-artwork source delta'
+        print('Exact artwork source delta; only historical documentation drift additionally allowed')
+        sys.exit(0)
+    if action in ('before','after'):
+        for p,x in a.items():
+            result=subprocess.run(['curl','-fsS','--max-time','25','--max-filesize','5000000','-H','Cache-Control: no-cache','-H','Accept-Encoding: identity','-w','\n%{http_code}\n%{content_type}','https://chambersofak.in/'+p],check=True,capture_output=True).stdout
+            body,status,ctype=result.rsplit(b'\n',2)
+            assert status==b'200' and ctype.split(b';')[0]==b'image/jpeg',p
+            assert sha(body)==x['before_sha256' if action=='before' else 'sha256'],p
+            if action=='after': assert len(body)==x['bytes'],p
+        print('Exact public artwork hashes: '+action)
+        sys.exit(0)
+    assert action in ('baseline','payload')
+    raw=(e/'artwork-baseline.zip').read_bytes(); b=q['artwork_baseline']
+    assert sha(raw)==b['archive_sha256'], 'Prior terminal archive digest mismatch'
+    with zipfile.ZipFile(e/'artwork-baseline.zip') as z:
+        assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+        oldq=json.loads(z.read('request.json'))
+        oldmarker=z.read('live-after.json')
+        oldinv=z.read('payload.json')
+        assert z.read('ci-manifest.json')==oldmarker and z.read('payload-rebuild.json')==oldinv
+        assert oldq['authorize_deployment'] is True and oldq['approved_commit']==q['expected_live_release']
+        assert oldmarker==(e/'live-before.json').read_bytes() and sha(oldmarker)==q['expected_live_manifest_sha256']
+        assert json.loads(oldmarker)['release']==q['expected_live_release'] and oldq['expected_ci_manifest_sha256']==sha(oldmarker)
+        assert sha(oldinv)==b['payload_sha256']==oldq['expected_payload_sha256']
+        assert oldq['expected_canonicals']==q['expected_canonicals'] and oldq['expected_articles']==q['expected_articles']
+        assert oldq['expected_dry_run_normalized_sha256']==q['expected_dry_run_normalized_sha256'], 'Artwork release changes Worker fingerprint'
+        dep=json.loads(z.read('deployments-after.json')); assert dep['success'] is True
+        active=dep['result']['deployments'][0]; assert len(active['versions'])==1 and active['versions'][0]['percentage']==100
+        if q['authorize_deployment']:
+            assert active['id']==q['expected_active_deployment'] and active['versions'][0]['version_id']==q['expected_active_version']
+    def inventory(raw):
+        rows=json.loads(raw); assert isinstance(rows,list) and rows
+        paths=[]
+        for r in rows:
+            assert type(r) is dict and set(r)=={'path','bytes','sha256'}
+            p=r['path']; assert isinstance(p,str) and p and not p.startswith('/') and '\\' not in p and all(x not in ('','.','..') for x in p.split('/'))
+            assert type(r['bytes']) is int and r['bytes']>=0 and isinstance(r['sha256'],str) and re.fullmatch(r'[a-f0-9]{64}',r['sha256'])
+            paths.append(p)
+        assert paths==sorted(set(paths))
+        return {r['path']:r for r in rows}
+    old=inventory(oldinv); assert len(old)==oldq['expected_payload_files'] and sum(r['bytes'] for r in old.values())==oldq['expected_payload_bytes']
+    assert old['release-manifest.json']['sha256']==sha(oldmarker) and old['release-manifest.json']['bytes']==len(oldmarker)
+    assert all(p in old and old[p]['sha256']==x['before_sha256'] for p,x in a.items())
+    if action=='baseline':
+        print('Authenticated prior production payload and exact old asset hashes'); sys.exit(0)
+    newraw=(e/'payload.json').read_bytes(); new=inventory(newraw)
+    assert sha(newraw)==q['expected_payload_sha256'] and len(new)==q['expected_payload_files'] and sum(r['bytes'] for r in new.values())==q['expected_payload_bytes']
+    assert new.keys()==old.keys(), 'Payload paths added or removed'
+    assert {p for p in new if new[p]!=old[p]}==set(a)|{'release-manifest.json'}, 'Non-artwork payload delta or missing replacement'
+    marker=(e/'ci-manifest.json').read_bytes()
+    assert sha(marker)==q['expected_ci_manifest_sha256'] and json.loads(marker)['release']==q['approved_commit']
+    assert json.loads(marker)['urls']==json.loads(oldmarker)['urls'] and len(json.loads(marker)['urls'])==q['expected_canonicals']
+    assert new['release-manifest.json']=={'path':'release-manifest.json','bytes':len(marker),'sha256':sha(marker)}
+    for p,x in a.items(): assert new[p]=={'path':p,'bytes':x['bytes'],'sha256':x['sha256']},p
+    print('Exact artwork-only payload delta; every other payload entry unchanged')
   DRY_RUN_VERIFY_PY: |
     """Proposed R10-B03 verifier; not integrated. Python 3 standard library only."""
     import hashlib, json, pathlib, re, sys
@@ -223,6 +313,18 @@ jobs:
           curl -fsS --max-time 25 -H 'Cache-Control: no-cache' https://chambersofak.in/release-manifest.json -o "$e/live-before.json"
           test "$(sha256sum "$e/live-before.json" | cut -d' ' -f1)" = "$(jq -er .expected_live_manifest_sha256 "$request")"
           test "$(jq -er .release "$e/live-before.json")" = "$baseline"
+          if jq -e '.release_kind=="artwork-only"' "$request" >/dev/null; then
+            prior_run=$(jq -er .artwork_baseline.run_id "$request")
+            prior_artifact=$(jq -er .artwork_baseline.artifact_id "$request")
+            prior_meta=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prior_run")
+            jq -e '.head_branch=="ops/production-release" and .event=="push" and .status=="completed" and .conclusion=="success" and .path==".github/workflows/production-remote-release.yml"' <<<"$prior_meta" >/dev/null
+            prior_head=$(jq -er .head_sha <<<"$prior_meta"); prior_attempt=$(jq -er .run_attempt <<<"$prior_meta")
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$prior_artifact" | jq -e --arg sha "$prior_head" --argjson run "$prior_run" --arg name "production-release-evidence-$prior_run-$prior_attempt" --arg digest "sha256:$(jq -er .artwork_baseline.archive_sha256 "$request")" '.name==$name and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$sha and .digest==$digest' >/dev/null
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$prior_artifact/zip" > "$e/artwork-baseline.zip"
+            python3 -c "$ARTWORK_VERIFY_PY" "$e" baseline
+            python3 -c "$ARTWORK_VERIFY_PY" "$e" source
+            python3 -c "$ARTWORK_VERIFY_PY" "$e" before
+          fi
           run=$(jq -er .ci_run_id "$request"); artifact=$(jq -er .ci_artifact_id "$request")
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$e/ci-run.json"
           jq -e --arg sha "$target" '.head_sha==$sha and .head_branch=="astro-migration" and .event=="push" and .status=="completed" and .conclusion=="success" and .path==".github/workflows/production-candidate.yml"' "$e/ci-run.json" >/dev/null
@@ -274,6 +376,7 @@ jobs:
           payload=$(sha256sum "$e/payload.json" | cut -d' ' -f1)
           jq -n --arg sha "$payload" --argjson count "$(jq length "$e/payload.json")" --argjson bytes "$(jq '[.[].bytes]|add' "$e/payload.json")" '{sha256:$sha,files:$count,bytes:$bytes}' > "$e/payload-summary.json"
           jq -e --slurpfile q "$e/request.json" '.sha256==$q[0].expected_payload_sha256 and .files==$q[0].expected_payload_files and .bytes==$q[0].expected_payload_bytes' "$e/payload-summary.json" >/dev/null
+          python3 -c "$ARTWORK_VERIFY_PY" "$e" payload
           test "$(npx --yes wrangler@4.177.0 --version | tail -n1 | tr -d '\r')" = 4.177.0
           out="$RUNNER_TEMP/wrangler-dry-run"; test ! -e "$out"
           started=$(python3 -c 'from datetime import datetime,timezone; print(datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00","Z"))')
@@ -326,9 +429,10 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$EVIDENCE_ID/zip" > "$RUNNER_TEMP/readiness.zip"
           test "$(sha256sum "$RUNNER_TEMP/readiness.zip" | cut -d' ' -f1)" = "${EVIDENCE_DIGEST#sha256:}"
           python3 - "$RUNNER_TEMP/readiness.zip" "$e" <<'PY'
-          import pathlib,sys,zipfile
+          import json,pathlib,sys,zipfile
           expected={'request.json','live-before.json','ci-run.json','ci-artifact.json','ci.zip','ci-manifest.json','canonical-delta.json','payload.json','payload-summary.json','dry-run.log','dry-run-inventory.json','dry-run-normalized-inventory.json','dry-run-verification.json','dry-run-window.json','dry-run-raw/README.md','dry-run-raw/production-worker.js','dry-run-raw/production-worker.js.map'}
           with zipfile.ZipFile(sys.argv[1]) as z:
+              if json.loads(z.read('request.json')).get('release_kind')=='artwork-only': expected.add('artwork-baseline.zip')
               assert len(z.namelist())==len(expected) and set(z.namelist())==expected and z.testzip() is None
               for n in expected:
                   dest=pathlib.Path(sys.argv[2])/n
@@ -351,6 +455,7 @@ jobs:
           python3 -c "$VERIFY_BUILD_PY" "$e"
           python3 -c "$INVENTORY_PY" dist-production > "$e/payload-rebuild.json"
           cmp "$e/payload-rebuild.json" "$e/payload.json"
+          python3 -c "$ARTWORK_VERIFY_PY" "$e" payload
           test "$(sha256sum "$e/payload-rebuild.json" | cut -d' ' -f1)" = "$PAYLOAD"
           test "$PAYLOAD" = "$(jq -er .expected_payload_sha256 "$e/request.json")"
           test "$(npx --yes wrangler@4.177.0 --version | tail -n1 | tr -d '\r')" = 4.177.0
@@ -417,9 +522,10 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$EVIDENCE_ID/zip" > "$RUNNER_TEMP/readiness.zip"
           test "$(sha256sum "$RUNNER_TEMP/readiness.zip" | cut -d' ' -f1)" = "${EVIDENCE_DIGEST#sha256:}"
           python3 - "$RUNNER_TEMP/readiness.zip" "$e" <<'PY'
-          import pathlib,sys,zipfile
+          import json,pathlib,sys,zipfile
           expected={'request.json','live-before.json','ci-run.json','ci-artifact.json','ci.zip','ci-manifest.json','canonical-delta.json','payload.json','payload-summary.json','dry-run.log','dry-run-inventory.json','dry-run-normalized-inventory.json','dry-run-verification.json','dry-run-window.json','dry-run-raw/README.md','dry-run-raw/production-worker.js','dry-run-raw/production-worker.js.map'}
           with zipfile.ZipFile(sys.argv[1]) as z:
+              if json.loads(z.read('request.json')).get('release_kind')=='artwork-only': expected.add('artwork-baseline.zip')
               assert len(z.namelist())==len(expected) and set(z.namelist())==expected and z.testzip() is None
               for n in expected:
                   dest=pathlib.Path(sys.argv[2])/n
@@ -442,6 +548,7 @@ jobs:
           python3 -c "$VERIFY_BUILD_PY" "$e"
           python3 -c "$INVENTORY_PY" dist-production > "$e/payload-rebuild.json"
           cmp "$e/payload-rebuild.json" "$e/payload.json"
+          python3 -c "$ARTWORK_VERIFY_PY" "$e" payload
           test "$(sha256sum "$e/payload-rebuild.json" | cut -d' ' -f1)" = "$PAYLOAD"
           test "$PAYLOAD" = "$(jq -er .expected_payload_sha256 "$e/request.json")"
           test "$(npx --yes wrangler@4.177.0 --version | tail -n1 | tr -d '\r')" = 4.177.0
@@ -495,6 +602,8 @@ jobs:
           curl -fsS --max-time 25 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint/deployments" | jq '{success, result:{deployments:[.result.deployments[0] | {id, versions:[.versions[] | {version_id,percentage}]}]}}' > "$e/deployments-final-before.json"
           jq -e --arg d "$(jq -er .expected_active_deployment "$e/request.json")" --arg v "$(jq -er .expected_active_version "$e/request.json")" '.success==true and .result.deployments[0].id==$d and (.result.deployments[0].versions|length)==1 and .result.deployments[0].versions[0].version_id==$v and .result.deployments[0].versions[0].percentage==100' "$e/deployments-final-before.json" >/dev/null
           python3 -c "$INVENTORY_PY" dist-production | cmp - "$e/payload.json"
+          python3 -c "$ARTWORK_VERIFY_PY" "$e" payload
+          python3 -c "$ARTWORK_VERIFY_PY" "$e" before
           npx --yes wrangler@4.177.0 deploy --config wrangler.production.jsonc 2>&1 | tee "$e/deploy.log"
       - name: Confirm release marker and record active deployment (no indexing)
         env:
@@ -512,6 +621,7 @@ jobs:
           test "$(printf '%s' "$deployed" | grep -Ec '^[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}$')" = 1
           jq -e --arg new "$deployed" --arg old "$(jq -er .expected_active_version "$e/request.json")" '.success==true and (.result.deployments[0].versions|length)==1 and .result.deployments[0].versions[0].version_id==$new and $new!=$old and .result.deployments[0].versions[0].percentage==100' "$e/deployments-after.json" >/dev/null
           test "$matched" = true
+          python3 -c "$ARTWORK_VERIFY_PY" "$e" after
           echo 'Exact manifest now visible. Independent live audit required. No indexing or rollback initiated.'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
