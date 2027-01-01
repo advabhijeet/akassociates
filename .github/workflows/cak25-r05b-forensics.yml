@@ -1,0 +1,86 @@
+name: CAK25 R05B isolated canonical forensic evidence
+on:
+  push:
+    branches: [audit/cak25-r05b-forensics]
+    paths: ['.github/workflows/cak25-r05b-forensics.yml']
+permissions:
+  contents: read
+concurrency:
+  group: cak25-r05b-forensics
+  cancel-in-progress: false
+jobs:
+  forensic:
+    if: github.repository == 'advabhijeet/akassociates' && github.ref == 'refs/heads/audit/cak25-r05b-forensics' && github.event_name == 'push' && github.event.created == false && github.event.deleted == false && github.event.forced == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify isolated commit and protected refs
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=ccf7d8c5fa9ad47d144c1787c20a79e52d288c32
+          base=fa112dcd3d189d2fe14b540585a5b66894d8897c
+          test "$(jq -er .before "$GITHUB_EVENT_PATH")" = "$head"
+          test "$(jq -er .after "$GITHUB_EVENT_PATH")" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$head"
+          test "$(git show -s --format=%P HEAD | wc -w)" = 1
+          test "$(git rev-parse "$head^{tree}")" = af0fbd9153511549bafb899f39025f21c486403f
+          test "$(git rev-parse "$base^{tree}")" = 586f45b20af2ea4fa3da8cf27bfa1a7b40b571d3
+          test "$(git diff --name-status --no-renames "$head" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' '.github/workflows/cak25-r05b-forensics.yml' 'tools/cak25-r05b/compare.mjs' | LC_ALL=C sort)"
+          test "$(git diff --name-only "$base" "$head")" = astro-site/src/content/articles/writ-petition-against-msefc-proceedings.md
+          test "$(git ls-remote origin refs/heads/editorial/cak25-r04 | cut -f1)" = "$head"
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$base"
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = d6f83de50cdbe976d441ade20c5a161a80773e8e
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = e3bafbf7b74110aaa5e26c15822be22bb3e8ab53
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          test "$(date -u +%Y)" = 2027
+          mkdir -p "$RUNNER_TEMP/cak25-evidence"
+          printf '%s\n' "$GITHUB_SHA" "$base" "$head" "$(date -u +%FT%TZ)" > "$RUNNER_TEMP/cak25-evidence/preflight.txt"
+          git worktree add --detach "$RUNNER_TEMP/cak25-base" "$base"
+          git worktree add --detach "$RUNNER_TEMP/cak25-head" "$head"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Build both frozen trees in the same UTC year
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v22.23.4
+          for side in base head; do
+            cd "$RUNNER_TEMP/cak25-$side/astro-site"
+            test "$(git rev-parse HEAD:astro-site/package-lock.json)" = 14cacc14c2a98e788fffbdafd7487e18c2cb55ca
+            test "$(date -u +%Y)" = 2027
+            npm ci --no-audit --no-fund
+            npm run build:production
+            git diff --exit-code
+          done
+      - name: Authenticate outputs and compare exact year-only substitution
+        shell: bash
+        run: node tools/cak25-r05b/compare.mjs "$RUNNER_TEMP/cak25-base" "$RUNNER_TEMP/cak25-head" "$RUNNER_TEMP/cak25-evidence"
+      - name: Verify protected refs and tracked files after audit
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/editorial/cak25-r04 | cut -f1)" = ccf7d8c5fa9ad47d144c1787c20a79e52d288c32
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = fa112dcd3d189d2fe14b540585a5b66894d8897c
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = d6f83de50cdbe976d441ade20c5a161a80773e8e
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = e3bafbf7b74110aaa5e26c15822be22bb3e8ab53
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git -C "$RUNNER_TEMP/cak25-base" diff --exit-code
+          git -C "$RUNNER_TEMP/cak25-head" diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.preflight.outcome == 'success'
+        with:
+          name: cak25-r05b-forensic-evidence
+          path: ${{ runner.temp }}/cak25-evidence/
+          retention-days: 7
+          if-no-files-found: error
