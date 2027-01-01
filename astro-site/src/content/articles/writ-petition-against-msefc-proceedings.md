@@ -8,7 +8,7 @@ category: "Practical Guide"
 tags: ["MSME", "MSEFC", "Writ Petition", "Article 226", "Article 227", "Section 18", "Section 19", "Section 34", "Jurisdiction", "Case Law"]
 author: "Chambers of AK"
 published: "2026-12-01T00:00:00+05:30"
-modified: "2026-12-15T00:00:00+05:30"
+modified: "2027-01-01T00:00:00+05:30"
 thumbnail: "assets/img/citadel/citadel-thumb-writ-petition-against-msefc-proceedings.jpg"
 cardThumbnail: "assets/img/citadel/cards/citadel-thumb-writ-petition-against-msefc-proceedings-640.jpg"
 imageAlt: "Writ Petition Against MSEFC Proceedings, with a watercolour depiction of a High Court, legal books, writ petition, arbitral award and scales of justice"
@@ -21,9 +21,9 @@ A writ petition against a Micro and Small Enterprises Facilitation Council (MSEF
 
 In *India Glycols Ltd. v. Micro and Small Enterprises Facilitation Council*, decided on 6 November 2023, the Supreme Court rejected a constitutional challenge to an award where Section 34 of the Arbitration and Conciliation Act, 1996 provided the statutory remedy. It emphasised that writ jurisdiction should not be used to bypass Section 19 of the Micro, Small and Medium Enterprises Development Act, 2006 (MSMED Act).
 
-In *Tamil Nadu Cements Corporation Ltd. v. Micro and Small Enterprises Facilitation Council*, 2025 INSC 91, decided on 22 January 2025, the Supreme Court referred questions about the scope of constitutional review and the Council's dual role to a five-judge Bench. That reference has not itself overruled *India Glycols*.
+In *Tamil Nadu Cements Corporation Ltd. v. Micro and Small Enterprises Facilitation Council*, 2025 INSC 91, decided on 22 January 2025, the Supreme Court referred questions about the scope of constitutional review and the Council's dual role to a five-judge Bench. That reference has not itself overruled *India Glycols*. On 23 December 2026, the Kerala High Court in the common judgment concerning *Vedantha Exports* and *Superstone Properties*, 2026:KER:99893, applied the existing three-judge precedent and dismissed both award challenges. The Patna High Court's decision in *Union of India v. Nimbark Engineering Pvt. Ltd.*, dated 15 December 2026, separately illustrates why a pending statutory challenge should not be duplicated through a writ petition.
 
-The substantive case-law review date is 1 December 2026; the section 12 commencement position was updated on 15 December 2026. A final larger-Bench determination has not been verified in the sources reviewed. Check current Supreme Court orders and binding territorial precedent before choosing a remedy.
+The bounded case-law and statutory review date is 1 January 2027. No final larger-Bench determination or appellate order reversing or staying either of the December 2026 High Court decisions was verified in the sources reviewed; this is not a certification of the complete appellate dockets. Check current Supreme Court orders, applicable commencement notifications and binding territorial precedent before choosing a remedy.
 
 ## Identify the impugned action first
 
@@ -37,6 +37,7 @@ The Council performs different functions during the statutory process. Under the
 | Rejection of a Section 16 jurisdictional plea | Preserve objection for Section 34 challenge after award |
 | Acceptance of a Section 16(2) or (3) plea | Appeal under Section 37(2)(a), where applicable |
 | Arbitral award | Section 34, read with Section 19 of the MSMED Act where applicable |
+| Pending Section 34 challenge to the same award | Pursue the statutory proceeding; do not assume a parallel writ seeking substantially similar relief is entertainable |
 | Coercive payment order without arbitration at all | Examine whether an award exists in law and whether exceptional constitutional review is available |
 | Administrative inaction or refusal to perform a statutory duty | Consider representations, available statutory remedies and, in an appropriate case, mandamus |
 
@@ -58,7 +59,7 @@ In *India Glycols Ltd. v. MSEFC*, 2023 SCC OnLine SC 1852, Civil Appeal No. 7491
 
 The Supreme Court affirmed the Division Bench's conclusion. Sections 18 and 19 of the MSMED Act, read with Section 34 of the Arbitration Act, provided the statutory framework for challenging the award. Entertaining constitutional proceedings merely to avoid the deposit would undermine that framework.
 
-The Court also explained that once the writ was found not maintainable, the High Court did not need to determine the merits of the underlying dispute. Ordinary disagreements with findings on limitation, evidence, contractual liability or interest do not automatically establish a constitutional exception.
+The Court also explained that once the writ was found not maintainable, the High Court did not need to determine the merits of the underlying dispute. Ordinary disagreements with findings on limitation, evidence, contractual liability or interest do not automatically establish a constitutional exception. Paragraph 16 of *India Glycols* did not grant limitation protection for a later Section 34 application; the respondent remained entitled to raise all legally available objections.
 
 ## Jharkhand Urja: where there is no award in law
 
@@ -88,7 +89,11 @@ Paragraph 19 refers three issues to a larger Bench:
 
 The first two questions encompass action by the Council as conciliator and as arbitral tribunal. The third concerns the distinct issue of the Council's dual role.
 
-A reference to a larger Bench is not a final resolution of the questions referred. The existing authorities remain material pending authoritative resolution. The 22 January 2025 judgment and separate order identify the reference and connected matters. By a subsequent order dated 15 October 2026, the Supreme Court dismissed an application seeking de-tagging of SLP(C) No. 21758 of 2025 from the connected larger-Bench proceedings in NBCC. This procedural order does not resolve the substantive questions referred to the larger Bench. No final determination of those questions has been verified for this guide.
+A reference to a larger Bench is not a final resolution of the questions referred and does not, by itself, displace the binding precedent. The 22 January 2025 judgment and separate order identify the reference and connected matters. By a subsequent order dated 15 October 2026, the Supreme Court dismissed an application seeking de-tagging of SLP(C) No. 21758 of 2025 from the connected larger-Bench proceedings in NBCC. This procedural order does not resolve the substantive questions referred to the larger Bench. No final determination of those questions has been verified for this guide.
+
+### Vedantha Exports and Superstone Properties: application of the existing precedent
+
+In the common judgment in WP(C) Nos. 21157 and 32852 of 2026, 2026:KER:99893, dated 23 December 2026, the Kerala High Court considered writ challenges to Facilitation Council awards in which the petitioners alleged procedural and substantive defects. At paragraphs 11–15 and 20–23, it rejected the contention that the reference in *Tamil Nadu Cements* permitted a High Court to disregard *India Glycols*. Both petitions were dismissed, leaving other lawful remedies open. This is an application of the existing precedent, not a final resolution of the referred questions or a determination that constitutional jurisdiction itself has been extinguished.
 
 The separate registration-related reference in *NBCC (India) Ltd. v. State of West Bengal*, 2025 INSC 54, dated 10 January 2025, should also be distinguished. Registration timing and the availability of constitutional review are related jurisdictional questions but are not identical.
 
@@ -150,6 +155,12 @@ In CWJC No. 16233 of 2024, order dated 11 July 2025, the Patna High Court consid
 
 The Court relied on *Harcharan Dass Gupta v. Union of India*, decided on 14 May 2025, concerning statutory arbitration and supplier-location jurisdiction. It declined to entertain the writ before the Patna High Court and identified the competent statutory award-challenge route. It directed that an application challenging the award be considered with reference to Section 14 of the Limitation Act. The latter direction is case-specific, not an automatic entitlement to exclusion in other disputes.
 
+### Union of India v. Nimbark Engineering Pvt. Ltd.
+
+In CWJC No. 5913 of 2026, decided on 15 December 2026 (NAFR), the Patna High Court considered a challenge to a Bihar Facilitation Council order dated 5 July 2024. The Railways had already instituted Miscellaneous (Arbitration) Case No. 79 of 2025 under Section 34 on 10 September 2025 and subsequently filed the writ on 30 March 2026. At paragraphs 12–16, particularly paragraph 14, the Court held that the petitioner could not pursue parallel Article 226 proceedings seeking substantially similar relief against the same order while the statutory challenge was pending.
+
+At paragraphs 17–20, the Court expressly declined to examine the applicability of the MSMED Act, the Council's jurisdiction or the legality of the order on its merits. The writ was dismissed, leaving the petitioner free to pursue its existing statutory remedy, to be considered independently by the competent court. The decision did not resolve works-contract eligibility, limitation, an entitlement to stay execution or the substantive validity of the award. The Article 227 objection recorded in paragraph 16 was a submission by the Civil Court's counsel, not a separate determination of supervisory jurisdiction.
+
 A Bihar buyer or project site does not necessarily make Patna the proper court for every out-of-State Council dispute. Establish the statutory seat, competent court, relevant territorial facts and distinct constitutional jurisdiction requirements. See the [inter-State jurisdiction guide](/updates/msefc-jurisdiction-supplier-buyer-different-states.html).
 
 ## Documents for deciding whether a writ challenge is appropriate
@@ -167,7 +178,7 @@ A Bihar buyer or project site does not necessarily make Patna the proper court f
 | Execution notices and deposit orders | Interim protection and financial compliance |
 | Earlier proceedings and court orders | Exclusion of time, prior adjudication and procedural directions |
 
-For a proposed constitutional petition, identify the specific impugned act, the legal duty or jurisdictional defect, the available statutory remedy and the reason it is inadequate in the particular case. Explain territorial jurisdiction and the relief sought without treating the writ as a full merits appeal.
+For a proposed constitutional petition, identify the specific impugned act, the legal duty or jurisdictional defect, the available statutory remedy and the reason it is inadequate in the particular case. Explain territorial jurisdiction and the relief sought without treating the writ as a full merits appeal. Disclose any existing Section 34 and execution proceedings concerning the same order; identify the relief already sought and any actual stay or deposit directions. A jurisdictional allegation alone does not establish an entitlement to maintain a parallel constitutional proceeding.
 
 ## What about delay or refusal to act by the Council?
 
@@ -177,9 +188,9 @@ Consider the applicable statutory timetable, actual stage, reasons for delay, re
 
 ## The 2026 statutory transition
 
-The MSMED Amendment Act, 2026 provides for phased commencement. Under S.O. 5575(E), dated 12 October 2026, specified provisions commenced on 15 October 2026, and section 12 of the amending Act (Council composition) commenced on 15 December 2026. Sections 8–10 of the amending Act, concerning dispute resolution, enforcement and substituted Section 19, were not commenced by that notification.
+The MSMED Amendment Act, 2026 provides for phased commencement. Under S.O. 5575(E), dated 12 October 2026, sections 2–7, 11 and 13–17 of the amending Act commenced on 15 October 2026, and section 12 (Council composition) commenced on 15 December 2026. Sections 8–10 of the amending Act, concerning dispute resolution, enforcement and substituted Section 19, were not commenced by that notification.
 
-No later commencement instrument for those provisions has been independently verified for this draft. Check current Gazette notifications, the Mediation Act commencement position and applicable State rules. The existing statutory remedies discussed above should not be confused with enacted but unverified future procedures. See the [2026 amendment guide](/updates/msmed-amendment-act-2026.html).
+No later commencement instrument for sections 8–10 was verified in the bounded review through 1 January 2027. The statutory remedies discussed above therefore address the existing framework; do not assume that the substituted procedures are operative. Check current Gazette notifications, the commencement of the relevant Mediation Act provisions (including section 62), applicable savings and State rules for the dates and stage of the particular dispute. See the [2026 amendment guide](/updates/msmed-amendment-act-2026.html).
 
 ## Frequently asked questions
 
@@ -205,7 +216,7 @@ Not automatically. Compute the limitation independently. Any reliance on Section
 
 ### Has India Glycols been overruled?
 
-The 2025 reference expresses reservations and refers questions to a larger Bench. It does not itself overrule the earlier judgment. A final larger-Bench decision has not been verified for this guide.
+The 2025 reference expresses reservations and refers questions to a larger Bench. It does not itself overrule the earlier judgment. The Kerala High Court applied *India Glycols* in the December 2026 common judgment concerning *Superstone Properties* and *Vedantha Exports*. A final larger-Bench decision has not been verified for this guide.
 
 ## Conclusion
 
@@ -213,8 +224,8 @@ The correct remedy depends on what the Council actually did, not simply on wheth
 
 ## References / Sources
 
-1. [India Glycols Ltd. v. MSEFC](https://indiankanoon.org/doc/121203247/?type=print), Supreme Court, 6 November 2023, CA 7491/2023.
-2. [Tamil Nadu Cements Corporation Ltd. v. MSEFC](https://indiankanoon.org/doc/65828442/), 2025 INSC 91; [reference order](https://indiankanoon.org/doc/112696748/), 22 January 2025.
+1. [India Glycols Ltd. v. MSEFC](https://indiankanoon.org/doc/121203247/?type=print), Supreme Court, 6 November 2023, CA 7491/2023, (2025) 5 SCC 780, paragraphs 8–18; [Supreme Court order and record of proceedings](https://api.sci.gov.in/supremecourt/2023/18942/18942_2023_1_1_48065_Order_06-Nov-2023.pdf).
+2. [Tamil Nadu Cements Corporation Ltd. v. MSEFC](https://indiankanoon.org/doc/65828442/), 2025 INSC 91; [reference order](https://indiankanoon.org/doc/112696748/), 22 January 2025; [Supreme Court judgment](https://api.sci.gov.in/supremecourt/2023/3776/3776_2023_1_1501_58592_Judgement_22-Jan-2025.pdf), paragraphs 19–20 (referral, not final determination).
 3. [Jharkhand Urja Vikas Nigam Ltd. v. State of Rajasthan](https://indiankanoon.org/doc/184375427/), Supreme Court, 15 December 2021.
 4. [Bhaven Construction v. Executive Engineer](https://indiankanoon.org/doc/188959631/), Supreme Court, 6 January 2021.
 5. [Gujarat State Civil Supplies Corporation v. Mahakali Foods](https://indiankanoon.org/doc/78592269/), Supreme Court, 31 October 2022.
@@ -230,3 +241,5 @@ The correct remedy depends on what the Council actually did, not simply on wheth
 15. [Electrosteel Steel Ltd. v. Ispat Carrier Pvt. Ltd.](https://api.sci.gov.in/supremecourt/2023/28800/28800_2023_4_1503_61073_Judgement_21-Apr-2025.pdf), 2025 INSC 525, paragraphs 47–52.
 16. [Chhattisgarh High Court judgment repository](https://highcourt.cg.gov.in/hcbspjudgement/eilr.php), Jai Balaji Industries Ltd. v. Garuda Ispat Pvt. Ltd., 2026:CGHC:25518, paragraphs 30–38.
 17. [Ministry of MSME parliamentary response](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352404&lang=1&reg=48), phased commencement.
+18. [Vedantha Exports and Superstone Properties — common judgment](https://hckinfo.keralacourts.in/digicourt/orders/2026/215700211572026_11.pdf), Kerala High Court, 2026:KER:99893, WP(C) Nos. 21157 and 32852 of 2026, 23 December 2026, paragraphs 11–15 and 20–23.
+19. [Union of India v. Nimbark Engineering Pvt. Ltd.](https://patnahighcourt.gov.in/viewjudgment/MTUjNTkxMyMyMDI2IzEjTg==-8OnHsmLzaKA=), Patna High Court, CWJC No. 5913 of 2026, 15 December 2026, paragraphs 12–20 (NAFR).
