@@ -1,0 +1,81 @@
+name: CAK-25 R05Q independent public live audit
+on:
+  push:
+    branches: [audit/cak25-r05q-live]
+    paths: ['.github/workflows/cak25-r05q-live.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'advabhijeet/akassociates' && github.ref == 'refs/heads/audit/cak25-r05q-live' && github.event_name == 'push' && github.event.created == false && github.event.deleted == false && github.event.forced == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify isolated commit and exact protected refs
+        id: preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=4ea3490702788a06b26cf3d85401a2c1196f3ed9
+          test "$(jq -er .before "$GITHUB_EVENT_PATH")" = "$base"
+          test "$(jq -er .after "$GITHUB_EVENT_PATH")" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git rev-parse "$base^{tree}")" = 5b13c63e517d7dd0b7bfd74054d0cdce136bba13
+          test "$(git show -s --format=%P HEAD | wc -w)" = 1
+          test "$(git diff --name-status --no-renames HEAD^ HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' .github/workflows/cak25-r05q-live.yml tools/cak25-r05q/audit.py tools/cak25-r05q/browser.mjs tools/cak25-r05q/inputs.json | LC_ALL=C sort)"
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = "$base"
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = eb05a03232c5a7651d6e530f89883573b38ded01
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = e3bafbf7b74110aaa5e26c15822be22bb3e8ab53
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:tools/cak25-r05q/audit.py)" = f75f4146c9bc56bfd0949617954b3d2b07d22eac
+          test "$(git rev-parse HEAD:tools/cak25-r05q/browser.mjs)" = 6db2e889b97ae0446ddf13cbaeb4386f8b1aa11b
+          test "$(git rev-parse HEAD:tools/cak25-r05q/inputs.json)" = 5b94851f7d73aa0cf5a534f7fe66b867e504e384
+          mkdir -p "$RUNNER_TEMP/cak25-live-evidence"
+      - name: Authenticate exact deployed evidence and offline plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18409231127/zip" > "$RUNNER_TEMP/release.zip"
+          echo 'd9c73ee309c4a36147311b37e2e5dea8c05a0c51ab0332787fe4a4ca8b22a9a8  '"$RUNNER_TEMP/release.zip" | sha256sum -c -
+          python3 tools/cak25-r05q/audit.py "$RUNNER_TEMP/release.zip" "$RUNNER_TEMP/cak25-live-evidence" --offline
+      - name: Verify 282 bounded public responses
+        id: http
+        run: python3 tools/cak25-r05q/audit.py "$RUNNER_TEMP/release.zip" "$RUNNER_TEMP/cak25-live-evidence" http
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.4'
+      - name: Install pinned public browser audit tooling
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cak-browser"
+          npm install --prefix "$RUNNER_TEMP/cak-browser" --no-save --package-lock=false --no-audit --no-fund --ignore-scripts playwright@1.66.1
+          node "$RUNNER_TEMP/cak-browser/node_modules/playwright/cli.js" install chromium
+          node --check tools/cak25-r05q/browser.mjs
+      - name: Verify target responsive rendering
+        run: node tools/cak25-r05q/browser.mjs "$RUNNER_TEMP/cak25-live-evidence"
+      - name: Verify final live marker
+        if: always() && steps.http.outcome == 'success'
+        run: python3 tools/cak25-r05q/audit.py "$RUNNER_TEMP/release.zip" "$RUNNER_TEMP/cak25-live-evidence" final
+      - name: Verify protected refs and evidence checksums
+        if: always() && steps.preflight.outcome == 'success'
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/astro-migration | cut -f1)" = 4ea3490702788a06b26cf3d85401a2c1196f3ed9
+          test "$(git ls-remote origin refs/heads/ops/production-release | cut -f1)" = eb05a03232c5a7651d6e530f89883573b38ded01
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = e3bafbf7b74110aaa5e26c15822be22bb3e8ab53
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/cak25-live-evidence"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.preflight.outcome == 'success'
+        with:
+          name: cak25-r05q-live-evidence
+          path: ${{ runner.temp }}/cak25-live-evidence/
+          retention-days: 7
+          if-no-files-found: error
