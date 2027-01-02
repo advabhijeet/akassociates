@@ -2,10 +2,10 @@ import {readFileSync,lstatSync,readdirSync,mkdirSync,writeFileSync} from 'node:f
 import {resolve,join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {resolveLibraryRelease} from './library-release.mjs';
+import {PDF_LIMITS,PDF_PREFIX,validatePdfApprovalEntries} from './library-pdf-approval.mjs';
+export {PDF_LIMITS,PDF_PREFIX};
 
 // Separate exact file approvals. Metadata clearance is not file clearance.
-export const PDF_LIMITS=Object.freeze({files:10,perFile:10*1024*1024,total:50*1024*1024});
-export const PDF_PREFIX='/assets/docs/library/';
 export const PDF_INDEX='/_ak-library-pdf-index.json';
 const fail=m=>{throw Error('Library PDF gate: '+m);};
 const keys=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===k.slice().sort().join('|');
@@ -20,35 +20,11 @@ const official=s=>{
 };
 const safeFilename=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_-]{0,115}\.pdf$/.test(s)&&!/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\.pdf$/i.test(s);
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const fields=['instrumentId','version','sourceId','sha256','byteLength','pageCount','acquiredOn','verifiedOn','hostingApprovedOn','rightsBasis','rightsEvidenceUrl','rightsScope','originalFilename'];
-const bases=new Set(['gazette-non-act','laid-government-report','judicial-order','documented-permission']);
 export function resolveLibraryPdfRelease(records,release,manifest){
- const approved=resolveLibraryRelease(records,release);
- if(!keys(manifest,['schemaVersion','files'])||manifest.schemaVersion!==1||!Array.isArray(manifest.files))fail('invalid file manifest');
- if(manifest.files.length>PDF_LIMITS.files)fail('file count limit');
- const byId=new Map(approved.records.map(r=>[r.id,r]));
- const seen=new Set(),paths=new Set(),files=[];let total=0;
- for(const e of manifest.files){
-  if(!keys(e,fields)||typeof e.instrumentId!=='string'||!/^lib-[0-9]{6}$/.test(e.instrumentId)||!positive(e.version)||!localId(e.sourceId)||!digest(e.sha256)||!positive(e.byteLength)||!positive(e.pageCount)||!safeFilename(e.originalFilename))fail('invalid file entry');
-  if(e.byteLength>PDF_LIMITS.perFile)fail('per-file size limit');
-  total+=e.byteLength;if(total>PDF_LIMITS.total)fail('aggregate size limit');
-  const r=byId.get(e.instrumentId),v=r?.versions[e.version-1],s=v?.sources.find(x=>x.id===e.sourceId);
-  if(!r||!v||!s)fail('file requires exact released instrument, version and source');
-  if(!date(e.acquiredOn)||!date(e.verifiedOn)||!date(e.hostingApprovedOn)||e.acquiredOn>e.verifiedOn||e.verifiedOn>e.hostingApprovedOn||e.acquiredOn<v.acquiredOn||e.verifiedOn<v.verifiedOn||e.hostingApprovedOn<r.clearance.approvedOn)fail('invalid file approval chronology');
-  if(!bases.has(e.rightsBasis)||!official(e.rightsEvidenceUrl)||!short(e.rightsScope))fail('invalid reproduction rights evidence');
-  if(e.rightsBasis==='gazette-non-act'&&(s.kind!=='gazette'||r.type==='act'))fail('Gazette non-Act exception mismatch');
-  if(e.rightsBasis==='laid-government-report'&&r.type!=='report')fail('report exception mismatch');
-  if(e.rightsBasis==='judicial-order'&&(!['judgment','order'].includes(r.type)||s.kind!=='court-order'))fail('judicial order exception mismatch');
-  // Standalone bare Acts require documented permission in this pilot.
-  if(r.type==='act'&&e.rightsBasis!=='documented-permission')fail('standalone Act hosting not cleared');
-  const key=e.instrumentId+'/'+e.version+'/'+e.sourceId;
-  if(seen.has(key)||paths.has(e.sha256))fail('duplicate source or file digest');
-  seen.add(key);paths.add(e.sha256);
-  const relative=e.instrumentId+'/v'+e.version+'/'+e.sourceId+'-'+e.sha256+'.pdf';
-  files.push({...e,relative,path:PDF_PREFIX+relative,canonical:'/library/'+r.slug+'.html',sourceUrl:s.url});
- }
- return files.sort((a,b)=>a.path.localeCompare(b.path,'en'));
+ const approved=resolveLibraryRelease(records,release,manifest);
+ return validatePdfApprovalEntries(approved.records,manifest);
 }
+
 function stat(path){try{return lstatSync(path);}catch(e){if(e.code==='ENOENT')return null;throw e;}}
 function tree(root){
  const result=[];const st=stat(root);if(!st)return result;
