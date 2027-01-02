@@ -35,8 +35,8 @@ jobs:
           git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/library-paths"
           while IFS= read -r -d '' path; do
             case "$path" in
-              astro-site/library-pdf-source/*|docs/cak14a-source-retention.json|astro-site/src/data/library-pdf-release.mjs|astro-site/scripts/test-library-pdf-release.mjs|.github/workflows/library-candidate.yml) ;;
-              *) echo "Outside retention scope: $path" >&2; exit 1 ;;
+              astro-site/library-pdf-source/*|docs/cak14a-source-retention.json|astro-site/src/data/library-pdf-release.mjs|astro-site/scripts/test-library-pdf-release.mjs|astro-site/src/data/library-registry.mjs|astro-site/src/data/library-release.mjs|astro-site/src/data/library-pdf-approval.mjs|astro-site/src/data/library-source-policy.mjs|astro-site/src/data/library-search.mjs|astro-site/src/previews/LegalLibrary.astro|astro-site/src/previews/LibraryInstrument.astro|astro-site/scripts/test-library-source-policy.mjs|.github/workflows/library-candidate.yml) ;;
+              *) echo "Outside authorized Library scope: $path" >&2; exit 1 ;;
             esac
           done < "$RUNNER_TEMP/library-paths"
       - uses: actions/setup-node@v4
@@ -78,6 +78,9 @@ jobs:
           set -euo pipefail
           node scripts/test-library-registry.mjs
           node scripts/test-library-pdf-release.mjs
+          node scripts/test-library-release.mjs
+          node scripts/test-library-search.mjs
+          node scripts/test-library-source-policy.mjs
       - name: Build production package without deployment
         working-directory: astro-site
         env:

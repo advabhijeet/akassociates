@@ -1,4 +1,5 @@
 import {z} from 'astro/zod';
+import {isWipoSource} from './library-source-policy.mjs';
 
 // This module accepts ONLY already-cleared public metadata. Private intake,
 // reviewer records, internal IDs and document bytes must stay outside Git.
@@ -17,18 +18,26 @@ const maybeDate=date.nullable();
 const officialUrl=z.string().max(2048).refine(s=>{
  try{
   const u=new URL(s),h=u.hostname.toLowerCase();
-  const allowed=h.endsWith('.gov.in')||h.endsWith('.nic.in')||['gov.in','nic.in','dslsa.org','www.dslsa.org'].includes(h);
+  const allowed=h.endsWith('.gov.in')||h.endsWith('.nic.in')||['gov.in','nic.in','dslsa.org','www.dslsa.org'].includes(h)||isWipoSource(s);
   return s.startsWith('https://')&&allowed&&!u.username&&!u.password&&!u.port&&
    !/[\u0000-\u0020\\]/.test(s)&&
    ![...u.searchParams.keys()].some(k=>/token|secret|password|signature|credential|auth|session|key/i.test(k));
  }catch{return false;}
-},'Use an authorised official HTTPS source (link-only pilot)');
+},'Use an authorised official HTTPS source');
 const unique=(xs)=>new Set(xs).size===xs.length;
 const list=z.array(short).min(1).refine(unique,'Duplicate values');
+const locator=z.object({
+ mode:z.enum(['direct-document','official-search-portal']),
+ availability:z.enum(['accessible','unavailable','not-retested']),
+ provenance:z.enum(['court-source-saved-copy','official-gazette-copy','issuer-byte-matched','redacted-derivative','official-link-reference']),
+ authenticationNote:short,identityVerifiedOn:date,privacyReviewedOn:date,
+ caseSearch:z.object({court:short,docket:short,cnr:short.optional(),orderDate:date}).strict().optional()
+}).strict();
 const source=z.object({
  id:localId,url:officialUrl,authority:short,citation:short.nullable(),
  kind:z.enum(['gazette','official-text','court-order','official-form','official-guidance']),
- language:short,edition:short.nullable(),pages:z.number().int().positive().nullable(),accessedOn:date
+ language:short,edition:short.nullable(),pages:z.number().int().positive().nullable(),accessedOn:date,
+ locator:locator.optional()
 }).strict();
 const status=z.object({
  state:z.enum(['verification-pending','verified-operative','partially-amended','awaiting-commencement','superseded','repealed','historical','not-applicable']),
@@ -53,8 +62,8 @@ const dependency=z.object({
 }).strict();
 export const libraryRecordSchema=z.object({
  id,slug,title:short,
- type:z.enum(['act','amendment','rule','regulation','notification','circular','practice-direction','judgment','order','form','fee-schedule','report','specimen']),
- jurisdiction:z.object({country:z.literal('India'),region:short,forum:short.nullable()}).strict(),
+ type:z.enum(['act','amendment','rule','regulation','notification','circular','practice-direction','judgment','order','form','fee-schedule','report','specimen','classification']),
+ jurisdiction:z.object({country:z.enum(['India','International']),region:short,forum:short.nullable()}).strict(),
  authority:short,officialNumber:short.nullable(),
  subjects:z.array(z.enum(['commercial-litigation','civil-procedure','msme','arbitration','mediation','court-fees','court-filing','intellectual-property','criminal-law','constitutional-law','consumer-law','property','legal-aid','other'])).min(1).refine(unique),
  tags:list,issuedOn:maybeDate,publishedInGazetteOn:maybeDate,
@@ -95,13 +104,35 @@ export function validateLibraryRegistry(input){
   const e=r.editorial;
   if(e.state==='approved'&&(e.publishedAt!==null||e.modifiedAt!==null))fail('approved record cannot have publication timestamps');
   if(e.state==='published'&&(!e.publishedAt||!e.modifiedAt||Date.parse(e.modifiedAt)<Date.parse(e.publishedAt)||e.publishedAt.slice(0,10)<r.clearance.approvedOn))fail('invalid publication timestamps');
+  const judicial=['judgment','order'].includes(r.type);
+  const classification=r.type==='classification';
+  if(classification!==(r.jurisdiction.country==='International'))fail('classification jurisdiction mismatch');
+  if(classification&&!['WIPO','World Intellectual Property Organization','World Intellectual Property Organization (WIPO)'].includes(r.authority))fail('classification issuing authority mismatch');
+  if(judicial&&(!r.officialNumber||!r.issuedOn))fail('judicial record requires official number and order date');
   for(const [i,v] of r.versions.entries()){
    if(v.number!==i+1)fail('versions must be contiguous and ordered');
    if(v.verifiedOn<v.acquiredOn||v.reviewOn<v.verifiedOn||v.status.asOf>v.verifiedOn||(v.asOf&&v.asOf>v.verifiedOn))fail('invalid verification chronology');
    if(i&&v.verifiedOn<r.versions[i-1].verifiedOn)fail('version verification date regressed');
    const keys=v.sources.map(s=>s.id);
    if(!unique(keys)||!unique(v.sources.map(s=>s.url)))fail('duplicate source in version');
-   for(const s of v.sources)if(s.accessedOn>v.verifiedOn)fail('source accessed after verification');
+   if(judicial&&!v.sources.some(s=>s.kind==='court-order'))fail('judicial version requires court-order evidence');
+   for(const s of v.sources){
+    if(s.accessedOn>v.verifiedOn)fail('source accessed after verification');
+    const l=s.locator,wipo=isWipoSource(s.url);
+    if(wipo!==classification)fail('WIPO sources are restricted to classification records');
+    if(classification&&(s.kind!=='official-guidance'||!s.edition||!/WIPO|World Intellectual Property Organization/i.test(r.attribution)))fail('classification edition and attribution required');
+    if(judicial&&s.kind==='court-order'&&!l)fail('court-order source requires explicit locator and provenance');
+    if(!l)continue;
+    if(l.identityVerifiedOn<v.acquiredOn||l.identityVerifiedOn>v.verifiedOn||l.privacyReviewedOn<v.acquiredOn||l.privacyReviewedOn>v.verifiedOn)fail('invalid source identity/privacy review chronology');
+    if(l.mode==='official-search-portal'){
+     if(!judicial||s.kind!=='court-order'||!l.caseSearch||l.caseSearch.court!==r.authority||l.caseSearch.orderDate!==r.issuedOn)fail('portal source requires matching court, docket and order date');
+    }else{
+     if(l.caseSearch)fail('case-search particulars require portal mode');
+     if(judicial&&s.kind==='court-order'&&/^(?:\/|\/casemenu\.php\/?|\/case-status\/?|\/judgments\/?|\/judgements\/?)$/i.test(new URL(s.url).pathname))fail('court search locator cannot be marked direct document');
+    }
+    if((l.mode==='official-search-portal'||l.availability!=='accessible')&&l.provenance==='official-link-reference')fail('hosted-copy route requires file provenance');
+    if(classification&&(l.mode!=='direct-document'||l.availability!=='accessible'||l.provenance!=='official-link-reference'))fail('classification is link-only');
+   }
    const known=new Set(keys);
    const evidence=(keys)=>{if(keys.some(k=>!known.has(k)))fail('unknown version evidence source');};
    evidence(v.status.evidence);
