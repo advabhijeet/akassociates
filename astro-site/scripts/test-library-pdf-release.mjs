@@ -37,7 +37,7 @@ for(const change of [
  x=>x.files[0].rightsBasis='public-domain',x=>x.files[0].rightsBasis='judicial-order',
  x=>x.files[0].rightsEvidenceUrl='https://gov.in.evil.example/x',x=>x.files[0].rightsEvidenceUrl='https://gov.in/x?token=a',
  x=>x.files[0].rightsScope='',x=>x.files[0].verifiedOn='2026-02-30',x=>x.files[0].hostingApprovedOn='2026-12-08',
- x=>x.files[0].acquiredOn='2026-12-08',x=>x.files.push({...e}),x=>x.files=Array(11).fill(e)
+ x=>x.files[0].acquiredOn='2026-12-08',x=>x.files.push({...e}),x=>x.files=Array(PDF_LIMITS.files+1).fill(e)
 ]){
  const b=structuredClone(m);change(b);reject(()=>resolveLibraryPdfRelease(rows,release,b));
 }

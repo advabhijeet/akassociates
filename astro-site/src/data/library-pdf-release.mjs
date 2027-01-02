@@ -1,7 +1,7 @@
 import {readFileSync,lstatSync,readdirSync,mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
-import {resolveLibraryRelease} from './library-release.mjs';
+import {resolveLibraryRelease,recordDigest} from './library-release.mjs';
 import {PDF_LIMITS,PDF_PREFIX,validatePdfApprovalEntries} from './library-pdf-approval.mjs';
 export {PDF_LIMITS,PDF_PREFIX};
 
@@ -123,7 +123,17 @@ function retentionInteger(value){
  return positive(value)?value:null;
 }
 
-export function resolveLibraryPdfRetention(manifest,records,released){
+// The immutable retention ledger remains source-only. An independent exact
+// promotion ledger is required for any reserved ID entering public records.
+export function resolveLibraryPdfRetention(manifest,records,released,promotions={schemaVersion:1,entries:[]}){
+ if(!keys(promotions,['schemaVersion','entries'])||promotions.schemaVersion!==1||!Array.isArray(promotions.entries))fail('invalid promotion ledger');
+ const transitions=new Map();
+ for(const p of promotions.entries){
+  if(!keys(p,['instrumentId','originalSha256','originalGitBlobSha','sourceId','version','releasedSha256','recordSha256','approvedOn','copyKind','evidenceRef'])||
+    !/^lib-[0-9]{6}$/.test(p.instrumentId)||!digest(p.originalSha256)||!/^[a-f0-9]{40}$/.test(p.originalGitBlobSha)||!localId(p.sourceId)||p.version!==1||!digest(p.releasedSha256)||!digest(p.recordSha256)||!date(p.approvedOn)||
+    !['court-source-saved-copy','issuer-byte-matched','redacted-derivative'].includes(p.copyKind)||typeof p.evidenceRef!=='string'||!/^CAK-[A-Z0-9-]{3,80}$/.test(p.evidenceRef)||transitions.has(p.instrumentId))fail('invalid or duplicate promotion approval');
+  transitions.set(p.instrumentId,p);
+ }
  if(!keys(manifest,['status','limitations','records'])||
     manifest.status!=='proposed IDs; source retention only; not a release manifest'||
     !short(manifest.limitations)||!Array.isArray(manifest.records))
@@ -147,8 +157,9 @@ export function resolveLibraryPdfRetention(manifest,records,released){
      !/^[a-f0-9]{40}$/.test(e.git_blob_sha))
    fail('invalid retained identity');
 
-  if(ids.has(e.proposed_id))
-   fail('duplicate retained instrument ID');
+  const promotion=transitions.get(e.proposed_id);
+  const record=records.find(r=>r.id===e.proposed_id);
+  if(ids.has(e.proposed_id)&&(!promotion||!record))fail('duplicate retained instrument ID');
 
   if(!['not approved','not approved; corrigendum hold'].includes(e.publication))
    fail('retention cannot authorize publication');
@@ -178,8 +189,22 @@ export function resolveLibraryPdfRetention(manifest,records,released){
   if(e.path!=='astro-site/library-pdf-source/'+relative)
    fail('unsafe or inconsistent retained path');
 
-  if(paths.has(relative)||digests.has(e.sha256))
-   fail('duplicate retained source or file digest');
+  let exactOriginal=false;
+  if(promotion){
+   if(e.publication!=='not approved')fail('specific retained hold prevents promotion');
+   const matches=released.filter(f=>f.instrumentId===e.proposed_id);
+   const f=matches[0],source=record?.versions[0]?.sources.find(s=>s.id===e.source_id);
+   if(!record||record.editorial.state!=='published'||record.versions.length!==1||!['judgment','order'].includes(record.type)||matches.length!==1||!source?.locator||
+    promotion.originalSha256!==e.sha256||promotion.originalGitBlobSha!==e.git_blob_sha||promotion.recordSha256!==recordDigest(record)||promotion.sourceId!==e.source_id||
+    f.version!==1||f.sourceId!==e.source_id||promotion.releasedSha256!==f.sha256||f.copyReview?.copyKind!==promotion.copyKind||source.locator.provenance!==promotion.copyKind||
+    promotion.approvedOn<f.hostingApprovedOn||promotion.approvedOn>record.editorial.publishedAt.slice(0,10))fail('promotion requires exact record, retained identity and separately approved file');
+   exactOriginal=f.sha256===e.sha256;
+   if(exactOriginal){
+    if(f.relative!==relative||f.byteLength!==byteLength||f.pageCount!==pageCount||promotion.copyKind==='redacted-derivative')fail('original promotion dimensions or provenance mismatch');
+   }else if(promotion.copyKind!=='redacted-derivative')fail('changed copy requires separately approved redacted derivative');
+   transitions.delete(e.proposed_id);
+  }
+  if(!exactOriginal&&(paths.has(relative)||digests.has(e.sha256)))fail('duplicate retained source or file digest');
 
   const refs=typeof e.citation==='string'?[e.citation]:e.citation;
   if(!Array.isArray(refs)||refs.some(c=>!short(c)))
@@ -204,10 +229,12 @@ export function resolveLibraryPdfRetention(manifest,records,released){
    sha256:e.sha256,
    byteLength,
    pageCount,
-   gitBlobSha:e.git_blob_sha
+   gitBlobSha:e.git_blob_sha,
+   ...(exactOriginal?{releaseStrict:true}:{})
   });
  }
 
+ if(transitions.size)fail('promotion without retained source');
  return retained.sort((a,b)=>a.relative.localeCompare(b.relative,'en'));
 }
 
@@ -225,7 +252,7 @@ export function validatePdfSourceTree(sourceRoot,files){
    const blob=createHash('sha1').update(header).update(b).digest('hex');
    if(blob!==f.gitBlobSha)fail('retained Git blob mismatch '+f.instrumentId);
   }
-  if(f.gitBlobSha){
+  if(f.gitBlobSha&&!f.releaseStrict){
    assertRetainedPdfEnvelope(b);
   }else{
    assertPdfEnvelope(b);
@@ -261,9 +288,14 @@ export function loadLibraryPdfRelease(root=process.cwd()){
   if(!retentionStat.isFile()||retentionStat.isSymbolicLink())
    fail('unsafe retention manifest');
   const manifest=JSON.parse(readFileSync(retentionPath,'utf8'));
-  retained=resolveLibraryPdfRetention(manifest,records,files);
+  const promotionPath=resolve(root,'../docs/cak14-source-promotions.json');
+  const ps=stat(promotionPath);
+  if(ps&&(!ps.isFile()||ps.isSymbolicLink()))fail('unsafe promotion ledger');
+  const promotions=ps?JSON.parse(readFileSync(promotionPath,'utf8')):undefined;
+  retained=resolveLibraryPdfRetention(manifest,records,files,promotions);
  }
- validatePdfSourceTree(resolve(root,'library-pdf-source'),[...files,...retained]);
+ const originals=new Set(retained.filter(f=>f.releaseStrict).map(f=>f.relative));
+ validatePdfSourceTree(resolve(root,'library-pdf-source'),[...files.filter(f=>!originals.has(f.relative)),...retained]);
  return files;
 }
 // No raw PDF or serving index is ever emitted by the Astro preview build.
