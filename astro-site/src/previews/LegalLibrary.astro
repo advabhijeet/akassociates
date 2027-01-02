@@ -26,7 +26,8 @@ const groups=[
  {id:'notifications',title:'Notifications & directions',description:'Gazettes, circulars and practice directions.',types:['notification','circular','practice-direction']},
  {id:'decisions',title:'Judgments & orders',description:'Selected judicial decisions and orders.',types:['judgment','order']},
  {id:'forms',title:'Forms & specimens',description:'Official forms and independently approved specimens.',types:['form','specimen']},
- {id:'reference',title:'Fees & reports',description:'Fee schedules and institutional reports.',types:['fee-schedule','report','classification']}
+ {id:'reference',title:'Fees & reports',description:'Fee schedules and institutional reports.',types:['fee-schedule','report']},
+ {id:'classifications',title:'Official classifications',description:'Official classification editions and guidance.',types:['classification']}
 ];
 const typeNames:Record<string,string>={act:'Act',amendment:'Amending instrument',rule:'Rule',regulation:'Regulation',notification:'Notification',circular:'Circular','practice-direction':'Practice direction',judgment:'Judgment',order:'Order',form:'Official form','fee-schedule':'Fee schedule',report:'Report',specimen:'Specimen',classification:'Classification'};
 const statusNames:Record<string,string>={'verification-pending':'Verification pending','verified-operative':'Verified operative','partially-amended':'Partially amended','awaiting-commencement':'Awaiting commencement',superseded:'Superseded',repealed:'Repealed',historical:'Historical','not-applicable':'Reference only'};

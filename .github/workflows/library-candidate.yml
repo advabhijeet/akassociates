@@ -35,7 +35,7 @@ jobs:
           git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/library-paths"
           while IFS= read -r -d '' path; do
             case "$path" in
-              astro-site/library-pdf-source/*|docs/cak14a-source-retention.json|astro-site/src/data/library-pdf-release.mjs|astro-site/scripts/test-library-pdf-release.mjs|astro-site/src/data/library-registry.mjs|astro-site/src/data/library-release.mjs|astro-site/src/data/library-pdf-approval.mjs|astro-site/src/data/library-source-policy.mjs|astro-site/src/data/library-search.mjs|astro-site/src/previews/LegalLibrary.astro|astro-site/src/previews/LibraryInstrument.astro|astro-site/scripts/test-library-source-policy.mjs|.github/workflows/library-candidate.yml) ;;
+              astro-site/library-pdf-source/*|docs/cak14a-source-retention.json|astro-site/src/data/library-pdf-release.mjs|astro-site/scripts/test-library-pdf-release.mjs|astro-site/src/data/library-registry.mjs|astro-site/src/data/library-release.mjs|astro-site/src/data/library-pdf-approval.mjs|astro-site/src/data/library-source-policy.mjs|astro-site/src/data/library-search.mjs|astro-site/src/previews/LegalLibrary.astro|astro-site/src/previews/LibraryInstrument.astro|astro-site/scripts/test-library-source-policy.mjs|astro-site/scripts/test-library-source-browser.mjs|astro-site/scripts/test-library-preview.mjs|.github/workflows/library-candidate.yml) ;;
               *) echo "Outside authorized Library scope: $path" >&2; exit 1 ;;
             esac
           done < "$RUNNER_TEMP/library-paths"
@@ -100,6 +100,22 @@ jobs:
           }
           console.log('Exact candidate:',release.release,'Retained PDFs packaged: 0');
           JS
+      - name: Install isolated browser test tooling
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: astro-site
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+          if ! node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close();"; then
+            npx playwright install-deps chromium
+            node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close();"
+          fi
+      - name: Disposable synthetic source-route browser validation
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: astro-site
+        env:
+          AK_SYNTHETIC_SOURCE_BROWSER: 'YES'
+        run: node scripts/test-library-source-browser.mjs
       - name: Verify tracked files unchanged
         if: always()
         run: git diff --exit-code

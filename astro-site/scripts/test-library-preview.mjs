@@ -47,7 +47,7 @@ const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length,'Duplicate HTML IDs');
 for(const m of page.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'Broken preview anchor '+m[1]);
 // The compact list emits only populated groups; empty category cards/tabs are retired.
-const types={legislation:['act','amendment'],rules:['rule','regulation'],notifications:['notification','circular','practice-direction'],decisions:['judgment','order'],forms:['form','specimen'],reference:['fee-schedule','report']};
+const types={legislation:['act','amendment'],rules:['rule','regulation'],notifications:['notification','circular','practice-direction'],decisions:['judgment','order'],forms:['form','specimen'],reference:['fee-schedule','report'],classifications:['classification']};
 const groupType=r=>{
  if(r.type!=='amendment')return r.type;
  const targets=r.relations.filter(rel=>rel.type==='amends').map(rel=>records.find(x=>x.id===rel.target)?.type);
