@@ -13,7 +13,7 @@ assertLibraryHistory(rows,parsed);
 assert.equal(rows.length,8);
 assert.equal(resolveLibraryRelease(rows,release).records.length,6);
 assert.equal(resolveLibraryPdfRelease(rows,release,manifest).length,2);
-assert.deepEqual(PDF_LIMITS,{files:10,perFile:10*1024*1024,total:50*1024*1024});
+assert.deepEqual(PDF_LIMITS,{files:80,perFile:10*1024*1024,total:50*1024*1024});
 const day='2027-01-02';
 function fixture(){
  const x={id:'lib-999990',slug:'synthetic-portal-test',title:'Synthetic portal fixture',type:'judgment',jurisdiction:{country:'India',region:'Synthetic',forum:'Synthetic court'},authority:'Synthetic court',officialNumber:'TEST 1/2027',subjects:['other'],tags:['Synthetic'],issuedOn:day,publishedInGazetteOn:null,overview:'Synthetic test only.',limitations:'Not an actual judgment.',attribution:'Synthetic court',clearance:{decision:'link-only',approvedOn:day},editorial:{state:'published',publishedAt:day+'T10:00:00Z',modifiedAt:day+'T10:00:00Z'},versions:[{number:1,asOf:day,acquiredOn:day,verifiedOn:day,reviewOn:day,changeNote:'Synthetic only',sources:[{id:'judgment-copy',url:'https://example.gov.in/casemenu.php',authority:'Synthetic court',citation:'TEST 1/2027',kind:'court-order',language:'en',edition:null,pages:1,accessedOn:day,locator:{mode:'official-search-portal',availability:'accessible',provenance:'court-source-saved-copy',authenticationNote:'Archive hash verified; issuer equivalence not established.',identityVerifiedOn:day,privacyReviewedOn:day,caseSearch:{court:'Synthetic court',docket:'TEST 1/2027',cnr:'SYNTHETIC-CNR',orderDate:day}}}],status:{state:'verification-pending',scope:'Synthetic scope',asOf:day,evidence:['judgment-copy']},effectiveDates:[]}],relations:[],dependencies:[]};

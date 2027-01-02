@@ -35,7 +35,7 @@ jobs:
           git diff --name-only --no-renames -z "$BASE" HEAD > "$RUNNER_TEMP/library-paths"
           while IFS= read -r -d '' path; do
             case "$path" in
-              astro-site/library-pdf-source/*|docs/cak14a-source-retention.json|astro-site/src/data/library-pdf-release.mjs|astro-site/scripts/test-library-pdf-release.mjs|astro-site/src/data/library-registry.mjs|astro-site/src/data/library-release.mjs|astro-site/src/data/library-pdf-approval.mjs|astro-site/src/data/library-source-policy.mjs|astro-site/src/data/library-search.mjs|astro-site/src/previews/LegalLibrary.astro|astro-site/src/previews/LibraryInstrument.astro|astro-site/scripts/test-library-source-policy.mjs|astro-site/scripts/test-library-source-browser.mjs|astro-site/scripts/test-library-preview.mjs|.github/workflows/library-candidate.yml) ;;
+              astro-site/library-pdf-source/*|docs/cak14a-source-retention.json|astro-site/src/data/library-pdf-release.mjs|astro-site/scripts/test-library-pdf-release.mjs|astro-site/src/data/library-registry.mjs|astro-site/src/data/library-release.mjs|astro-site/src/data/library-pdf-approval.mjs|astro-site/src/data/library-source-policy.mjs|astro-site/src/data/library-search.mjs|astro-site/src/previews/LegalLibrary.astro|astro-site/src/previews/LibraryInstrument.astro|astro-site/scripts/test-library-source-policy.mjs|astro-site/scripts/test-library-source-browser.mjs|astro-site/scripts/test-library-preview.mjs|astro-site/deployment/library-pdf-serving.mjs|astro-site/scripts/test-library-capacity-promotion.mjs|docs/cak14-source-promotions.json|.github/workflows/library-candidate.yml) ;;
               *) echo "Outside authorized Library scope: $path" >&2; exit 1 ;;
             esac
           done < "$RUNNER_TEMP/library-paths"
@@ -81,6 +81,7 @@ jobs:
           node scripts/test-library-release.mjs
           node scripts/test-library-search.mjs
           node scripts/test-library-source-policy.mjs
+          node scripts/test-library-capacity-promotion.mjs
       - name: Build production package without deployment
         working-directory: astro-site
         env:
@@ -92,6 +93,8 @@ jobs:
           import assert from 'node:assert/strict';
           import {readFileSync,readdirSync} from 'node:fs';
           const m=JSON.parse(readFileSync('../docs/cak14a-source-retention.json','utf8'));
+          const promotions=JSON.parse(readFileSync('../docs/cak14-source-promotions.json','utf8'));
+          assert.deepEqual(promotions,{schemaVersion:1,entries:[]},'Capability candidate must not promote any actual source');
           const release=JSON.parse(readFileSync('dist-production/release-manifest.json','utf8'));
           assert.equal(release.release,process.env.TARGET);
           const paths=readdirSync('dist-production',{recursive:true}).map(String);

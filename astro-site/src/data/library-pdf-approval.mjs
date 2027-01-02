@@ -1,5 +1,5 @@
 // Separate exact file approvals. Metadata clearance is not file clearance.
-export const PDF_LIMITS=Object.freeze({files:10,perFile:10*1024*1024,total:50*1024*1024});
+export const PDF_LIMITS=Object.freeze({files:80,perFile:10*1024*1024,total:50*1024*1024});
 export const PDF_PREFIX='/assets/docs/library/';
 const fail=m=>{throw Error('Library PDF gate: '+m);};
 const keys=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===k.slice().sort().join('|');
